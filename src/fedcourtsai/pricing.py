@@ -5,10 +5,13 @@ are the source for every USD figure the pipeline prints: the ``usage.json``
 artifact records measured per-run tokens and applies them to turn a run into an
 estimated cost, which ``fedcourts usage-summary`` rolls up. ``docs/budget.md``
 sizes the program from those measurements rather than supplying them, so these
-rates are the one knob a maintainer updates when prices move.
+rates are the one knob a maintainer updates when prices move. A move is two
+edits: the new rate in ``MODEL_RATES``, and the outgoing rate in
+``EARLIER_RATES`` beside the date the new one takes effect, so a run dated
+before it still prices at what it was billed.
 
-Rates are USD per **one million** tokens, captured mid-2026; treat them as a
-snapshot and re-check each provider's published pricing before relying on a
+Rates are USD per **one million** tokens, as each provider published them;
+treat them as a snapshot and re-check each provider's published pricing before relying on a
 figure. The same snapshot caveat covers the search-fee shape below.
 
 Cost here is token-derived, so **hosted web search sits outside it**: all three
