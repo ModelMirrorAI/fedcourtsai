@@ -332,11 +332,11 @@ once the summaries and the labeler are. Milestone 2's AI-case watchlist
 very top of the count.
 
 The limits read the ledger, and the ledger prices each cell's tokens at the
-rate table in `src/fedcourtsai/pricing.py` as it stands when the cell is
-recorded. Gemini's doubling therefore reaches the measured total only once
-that table's gemini rows are edited, which is owed on 2026-12-01; a gemini
-cell recorded after that date and before the edit is recorded at half its
-bill.
+rate the table in `src/fedcourtsai/pricing.py` holds for the cell's run date.
+The table carries gemini's doubling by date: a gemini cell whose run is dated
+before 2026-12-01 (UTC) is recorded at the introductory rate, and one dated
+on or after it at $4 / $20 with $0.20 cached, so the doubling reaches the
+measured total with the first cell of that day.
 
 The envelope is also what unattended spend is held to. A predict, evaluate,
 case-summary or topic-label round skips the maintainer's release only while

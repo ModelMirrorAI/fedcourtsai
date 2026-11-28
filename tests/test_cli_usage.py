@@ -318,6 +318,52 @@ def test_record_usage_reads_gemini_telemetry_file(_data_root: Path, tmp_path: Pa
     assert usage.output_tokens == 5_000  # 4k + 1k thoughts
 
 
+@pytest.mark.parametrize(
+    ("run_id", "created_at", "cost"),
+    [
+        # 1M fresh input + 100K output on gemini-4-carbon: $2 / $10 through
+        # 2026-11-30, $4 / $20 from 2026-12-01, by the run's UTC date.
+        ("20261130T235959Z", None, 3.0),
+        ("20261201T000000Z", None, 6.0),
+        # An explicit timestamp is the run's date, whatever the run id says.
+        ("20261130T235959Z", "2026-12-01T00:10:00+00:00", 6.0),
+        # ... read in UTC: 20:00 at -05:00 on the 30th is the 1st.
+        ("20261130T235959Z", "2026-11-30T20:00:00-05:00", 6.0),
+    ],
+)
+def test_record_usage_prices_at_the_rate_in_force_on_the_run_date(
+    _data_root: Path, run_id: str, created_at: str | None, cost: float
+) -> None:
+    args = [
+        "record-usage",
+        "--court",
+        "ca9",
+        "--docket",
+        "123",
+        "--event",
+        "evt-motion-stay",
+        "--run-id",
+        run_id,
+        "--engine",
+        "gemini",
+        "--role",
+        "predictor",
+        "--actor",
+        "gemini-baseline",
+        "--input-tokens",
+        "1000000",
+        "--output-tokens",
+        "100000",
+    ]
+    if created_at is not None:
+        args += ["--created-at", created_at]
+    result = runner.invoke(app, args)
+    assert result.exit_code == 0, result.output
+    usage = iter_usage(_data_root)[0]
+    assert usage.model == "gemini-4-carbon"
+    assert usage.estimated_cost_usd == pytest.approx(cost)
+
+
 def test_record_usage_no_tokens_is_non_fatal_and_writes_nothing(_data_root: Path) -> None:
     result = runner.invoke(
         app,
