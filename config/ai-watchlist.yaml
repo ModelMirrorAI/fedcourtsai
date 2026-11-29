@@ -282,3 +282,4 @@ state_cases:
     added: 2026-11-29
     entries:
       - {date: 2025-08-26, kind: complaint}
+      - {date: 2025-10-22, kind: complaint}
