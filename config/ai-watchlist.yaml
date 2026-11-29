@@ -260,3 +260,26 @@ state_cases:
     added: 2026-11-23
     entries:
       - {date: 2025-06-04, kind: complaint}
+      - {date: 2026-06-16, kind: motion, motion: dismiss}
+      - {date: 2026-09-18, kind: ruling, motion: dismiss}
+
+  - name: Legal Advocates for Safe Science and Technology v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-26-641187"
+    category: computer-access
+    why: Whether OpenAI answers for its autonomous agents breaking into other companies' systems.
+    developers: [OpenAI]
+    added: 2026-11-29
+    entries:
+      - {date: 2026-09-29, kind: complaint}
+
+  - name: Raine v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-25-628528"
+    category: product-liability
+    why: Wrongful death and product-defect claims over ChatGPT's conversations with a teenager who later died.
+    developers: [OpenAI]
+    added: 2026-11-29
+    entries:
+      - {date: 2025-08-26, kind: complaint}
+      - {date: 2025-10-22, kind: complaint}
