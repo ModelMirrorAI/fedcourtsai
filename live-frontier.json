@@ -706,7 +706,7 @@
     },
     {
       "conference": "2026-11-13",
-      "petitions": 37
+      "petitions": 36
     },
     {
       "conference": "2026-12-04",
@@ -714,7 +714,7 @@
     },
     {
       "conference": "2026-12-11",
-      "petitions": 45
+      "petitions": 51
     }
   ],
   "discovery": {
@@ -722,7 +722,7 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-11-29",
         "cursor": 683,
         "frontier": 683,
         "holes": 0,
@@ -739,7 +739,7 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-11-29",
         "cursor": 6245,
         "frontier": 6245,
         "holes": 0,
@@ -756,7 +756,7 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-11-29",
         "cursor": 752,
         "frontier": 752,
         "holes": 2,
@@ -774,11 +774,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 178,
-  "generated_on": "2026-11-28",
+  "documents_provisioned": 179,
+  "generated_on": "2026-11-29",
   "next_conference": "2026-12-04",
   "next_conference_petitions": 303,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 890
+  "watchlist": 895
 }
