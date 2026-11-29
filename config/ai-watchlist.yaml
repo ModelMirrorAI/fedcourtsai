@@ -173,6 +173,7 @@ cases:
     added: 2026-10-30
     related:
       - {court: ca9, docket_id: 73136734, docket_number: "26-2011", relation: appeal}
+      - {court: ca9, docket_id: 75052464, docket_number: "26-7228", relation: appeal}
       - {court: cadc, docket_id: 72380208, docket_number: "26-1049", relation: companion}
       - {court: cadc, docket_id: 73496372, docket_number: "26-1162", relation: companion}
 
