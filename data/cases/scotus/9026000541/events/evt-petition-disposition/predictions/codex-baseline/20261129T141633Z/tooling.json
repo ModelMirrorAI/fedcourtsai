@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000541",
+  "run_id": "20261129T141633Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "Supreme Court docket feeds"],
+  "helpful": [
+    "Docket-number lookups confirmed both lead grants despite the changed caption in No. 25-238.",
+    "The staged First Circuit opinion identified the arguments the panel found waived."
+  ],
+  "gaps": [
+    "The same-question list missed both lead cases named by docket number in the petition and the opinion below."
+  ]
+}
