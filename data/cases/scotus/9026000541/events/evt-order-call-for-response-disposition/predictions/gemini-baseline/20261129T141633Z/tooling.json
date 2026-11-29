@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000541",
+  "run_id": "20261129T141633Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "courtlistener MCP (get_endpoint_item, search)",
+    "web_fetch (supremecourt.gov dockets and QP PDFs)",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Provisioned full text of decision-below.txt and petition.txt",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "fedcourts query --docket-number with --include-open for companion petitions",
+    "supremecourt.gov live docket and QP PDFs via web_fetch"
+  ],
+  "gaps": [
+    "fedcourts query lacks an --originating-court filter",
+    "same-question.json missed granted lead cases 25-238 and 25-566 at the 0.5 cosine threshold because QP 2 diluted whole-document similarity"
+  ],
+  "notes": "Per-QP similarity matching (scoring each numbered question presented separately rather than embedding all QPs as one block) would have surfaced granted lead cases 25-238 and 25-566 in record/same-question.json despite QP 2's unrelated dormant Commerce Clause text."
+}
