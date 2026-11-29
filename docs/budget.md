@@ -46,8 +46,8 @@ measured and part projected, engine by engine.
   (41 each), at $2 / $10 with $0.10 cached. That is about twice what
   `gemini-4-argon` spent on its cells at the same rate ($1.40 and $0.93), so
   Carbon spends more tokens on the same kind of cell. The rate doubles from
-  2026-12-01, which at equal tokens, and with the cached rate assumed to
-  double too, makes the runs about $5.28 and $3.94. Carbon's rate is the one
+  2026-12-01, which at equal tokens, and with the cached rate doubling
+  too, makes the runs about $5.28 and $3.94. Carbon's rate is the one
   reported at its release, not yet read from an invoice.
 - **Codex, projected.** `gpt-6.2-astra` runs from `proc-v24` and has no
   measured cell. It is priced at $8 / $40 with cached input at $0.40, four
@@ -332,11 +332,13 @@ once the summaries and the labeler are. Milestone 2's AI-case watchlist
 very top of the count.
 
 The limits read the ledger, and the ledger prices each cell's tokens at the
-rate table in `src/fedcourtsai/pricing.py` as it stands when the cell is
-recorded. Gemini's doubling therefore reaches the measured total only once
-that table's gemini rows are edited, which is owed on 2026-12-01; a gemini
-cell recorded after that date and before the edit is recorded at half its
-bill.
+rate the table in `src/fedcourtsai/pricing.py` holds for the cell's run date.
+The table carries gemini's doubling by date: a gemini cell whose run is dated
+before 2026-12-01 (UTC) is recorded at the introductory rate, and one dated
+on or after it at $4 / $20 with $0.20 cached, so the doubling reaches the
+measured total with the first cell of that day. The date is the run's, read
+from its run id, so a round minted on 2026-11-30 whose cells run past
+midnight is recorded at the introductory rate.
 
 The envelope is also what unattended spend is held to. A predict, evaluate,
 case-summary or topic-label round skips the maintainer's release only while

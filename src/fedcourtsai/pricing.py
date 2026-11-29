@@ -5,10 +5,13 @@ are the source for every USD figure the pipeline prints: the ``usage.json``
 artifact records measured per-run tokens and applies them to turn a run into an
 estimated cost, which ``fedcourts usage-summary`` rolls up. ``docs/budget.md``
 sizes the program from those measurements rather than supplying them, so these
-rates are the one knob a maintainer updates when prices move.
+rates are the one knob a maintainer updates when prices move. A move is two
+edits: the new rate in ``MODEL_RATES``, and the outgoing rate in
+``EARLIER_RATES`` beside the date the new one takes effect, so a run dated
+before it still prices at what it was billed.
 
-Rates are USD per **one million** tokens, captured mid-2026; treat them as a
-snapshot and re-check each provider's published pricing before relying on a
+Rates are USD per **one million** tokens, as each provider published them;
+treat them as a snapshot and re-check each provider's published pricing before relying on a
 figure. The same snapshot caveat covers the search-fee shape below.
 
 Cost here is token-derived, so **hosted web search sits outside it**: all three
@@ -23,6 +26,7 @@ cost (``usage.json``, ``fedcourts usage-summary``) is a mild undercount.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import UTC, date, datetime
 from typing import Final
 
 # Prompt-cache multipliers applied to the input rate. Cached *reads* bill at a
@@ -51,9 +55,8 @@ class ModelRate:
 # Keyed by the model id the engine actually ran. The production models are
 # claude-fable-5-2 (predict/evaluate), gpt-6.2-astra, and gemini-4-carbon (each
 # engine's frontier tier, the like-for-like comparators). The Carbon and Argon
-# rates are Google's introductory ones, each scheduled to double to $4 / $20
-# on 2026-12-01 (the cached rate with it); re-price both rows then, since
-# record-usage prices every cell at the table's current rate. Carbon's row is
+# rows are the $4 / $20 rate in force from 2026-12-01; a run dated before it
+# prices at the introductory rate ``EARLIER_RATES`` keeps. Carbon's row is
 # its rate as reported at release, to be confirmed against a billed cell, and
 # so is gpt-6.2-astra's. The
 # table is deliberately wider than what the registries route: the cheaper tier of each
@@ -99,12 +102,26 @@ MODEL_RATES: Final[dict[str, ModelRate]] = {
     "gpt-5.6-terra": ModelRate(2.0, 12.0),
     "gpt-5.6-luna": ModelRate(0.20, 1.20),
     "gpt-5.5": ModelRate(5.0, 30.0),
-    "gemini-4-carbon": ModelRate(2.0, 10.0, cache_read_per_mtok=0.10),
-    "gemini-4-argon": ModelRate(2.0, 10.0, cache_read_per_mtok=0.10),
+    "gemini-4-carbon": ModelRate(4.0, 20.0, cache_read_per_mtok=0.20),
+    "gemini-4-argon": ModelRate(4.0, 20.0, cache_read_per_mtok=0.20),
     "gemini-3.1-pro-preview": ModelRate(2.0, 12.0),
     "gemini-3.7-flash": ModelRate(0.75, 3.75),
     "gemini-3.6-flash": ModelRate(0.75, 3.75),
     "gemini-3.5-flash": ModelRate(1.5, 9.0),
+}
+
+# A published rate change takes effect on a date, and a run is billed at the
+# rate in force the day it ran, so a model whose rate has moved keeps each
+# earlier rate here beside the date its successor took effect: a run dated
+# before that date prices at the earlier rate, any other at ``MODEL_RATES``.
+# Dates are UTC, like run ids; the provider's own cutover hour is not
+# published, so a run within hours of midnight on the date may be priced on
+# the other side of it. A model's entries are in ascending date order.
+_GEMINI_4_INTRODUCTORY: Final = ModelRate(2.0, 10.0, cache_read_per_mtok=0.10)
+_GEMINI_4_INTRODUCTORY_ENDS: Final = date(2026, 12, 1)
+EARLIER_RATES: Final[dict[str, tuple[tuple[date, ModelRate], ...]]] = {
+    "gemini-4-carbon": ((_GEMINI_4_INTRODUCTORY_ENDS, _GEMINI_4_INTRODUCTORY),),
+    "gemini-4-argon": ((_GEMINI_4_INTRODUCTORY_ENDS, _GEMINI_4_INTRODUCTORY),),
 }
 
 # The model each engine runs when a predictor/evaluator pins no explicit override
@@ -150,13 +167,27 @@ class TokenCounts:
         )
 
 
-def estimate_cost_usd(model: str, counts: TokenCounts) -> float:
-    """Estimated on-demand USD cost of ``counts`` at ``model``'s rates.
+def rate_on(model: str, day: date) -> ModelRate:
+    """``model``'s rate in force on ``day`` (a UTC date).
 
+    Raises ``KeyError`` if ``model`` has no entry in ``MODEL_RATES``.
+    """
+    current = MODEL_RATES[model]
+    for superseded_on, earlier in EARLIER_RATES.get(model, ()):
+        if day < superseded_on:
+            return earlier
+    return current
+
+
+def estimate_cost_usd(model: str, counts: TokenCounts, *, on: date | None = None) -> float:
+    """Estimated on-demand USD cost of ``counts`` at ``model``'s rate on the day ``on``.
+
+    ``on`` is the UTC date the tokens were spent; left out, it is today's, which
+    is right for a caller pricing a call it has just made or is about to make.
     Raises ``KeyError`` if ``model`` has no entry in ``MODEL_RATES`` — callers
     decide whether an unknown model is fatal or merely skips cost capture.
     """
-    rate = MODEL_RATES[model]
+    rate = rate_on(model, on if on is not None else datetime.now(UTC).date())
     cache_read = (
         rate.cache_read_per_mtok
         if rate.cache_read_per_mtok is not None
