@@ -8423,8 +8423,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
       "score_max": 0.84,
       "score_min": 0.72,
       "score_range": 0.12,
@@ -44165,7 +44173,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-11-30",
+          "date": "2026-12-30",
           "kind": "response_due"
         }
       ],
