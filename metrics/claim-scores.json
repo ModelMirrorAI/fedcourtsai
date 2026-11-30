@@ -1768,7 +1768,7 @@
       "codex-baseline": 3,
       "gemini-baseline": 3
     },
-    "claimed_forward": 2271,
+    "claimed_forward": 2280,
     "excluded": 9,
     "policy": "exclude"
   },
@@ -2146,7 +2146,7 @@
     ]
   },
   "leakage_exclusion": {
-    "assessed": 2271,
+    "assessed": 2280,
     "by_predictor": {
       "gemini-baseline": 4
     },
