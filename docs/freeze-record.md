@@ -22792,8 +22792,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-11-30` (merge
+  commit `561a00ec458096573696da8cdb9a77009be1e172`, merged `2026-11-30T21:41:26Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_documents.py -k "double_spaced or
@@ -22907,8 +22907,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-11-30` (merge
+  commit `561a00ec458096573696da8cdb9a77009be1e172`, merged `2026-11-30T21:41:26Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_decision_below.py -k "lower_court_facts"` is
