@@ -319,3 +319,13 @@ state_cases:
     entries:
       - {date: 2025-08-26, kind: complaint}
       - {date: 2025-10-22, kind: complaint}
+
+  - name: People of the State of California v. OpenAI Foundation
+    court: ca-super-sf
+    case_number: "CGC-26-642640"
+    category: government
+    why: The state's abatement, injunction and civil-penalty claims over how OpenAI tests and contains autonomous AI agents.
+    developers: [OpenAI]
+    added: 2026-11-30
+    entries:
+      - {date: 2026-11-16, kind: complaint}
