@@ -22655,3 +22655,275 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-docket-order-day-writing' in {b.name for b in H})"`
     prints `True`.
+- **The city line of a double-spaced mailing block is withheld, and a
+  postal-code line left past blank lines below a withheld line is counted;
+  recorded 2026-11-30.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261126T141900Z`, that the
+  staged application of `scotus/9526000752` (`evt-motion-disposition`) kept
+  part of a self-represented applicant's mailing address in its signature
+  block while its manifest row read `contact_residuals: 0`. Read from the
+  content store: the filing is double-spaced, so one blank line sits between
+  the street line, which the scrub withheld, and the "City, State ZIP" line
+  under it. The city line was read only as the line directly below a
+  withheld street address or box, so the blank line kept it out, and the
+  `city-line` residual shape read the same adjacent line and nothing past
+  it, so nothing reported the miss.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
+  `contact_residuals`):
+  - **A mailing block is read past blank lines.** The city line is withheld
+    below a line ending on a withheld street address or box where the two
+    are adjacent or have one or two blank lines between them
+    (`MAILING_BLOCK_BLANK_LINES`), a blank line being one of blanks and tabs
+    alone. A unit line between the two is read the same way on either side
+    of it. A line of anything else between them, or a third blank line, ends
+    the block, and the city line is left alone as one on its own is.
+  - **The `city-line` residual shape reads the same gap**: a state and a ZIP
+    code on a line the scrub's city-line shape does not read, below a line
+    ending on the placeholder (or below a unit line under one), adjacent or
+    past one or two blank lines. Like every residual shape it withholds
+    nothing and is read on the opening and closing alone.
+  - **A docket-number line is no unit across a blank line.** A unit line
+    reading `No. 12` is withheld only with the street line and the city line
+    directly beside it, since a caption sets its docket number that way.
+  - **The two gaps are measured in different texts.** The scrub measures
+    its gap in the stored text, from where the withheld span ends; the
+    detector measures its own in the scrubbed text, where a value matched
+    across line breaks leaves those breaks after its placeholder. Under such
+    a value the scrub withholds a city line the detector's gap would not
+    reach, and a postal-code line the scrub does not read there is not
+    counted.
+  - **Neither withheld nor counted**: a city line more than two blank lines
+    below a withheld line, or past a page break's form feed; a postal-code
+    line more than two line breaks' worth of blank lines below a placeholder
+    in the scrubbed text; and a street line ending on `Dr`, `Ct` or `Pl`,
+    or one set in capitals past the opening, whose city line is not directly
+    below it or below a unit line directly under it (those two are a street
+    address only with the city line adjacent, which this change leaves as it
+    is).
+  - **Withheld beyond a filer's block, as the adjacent form is**: a
+    sentence ending on a street address takes a city line within two blank
+    lines below it, and a court or clerk street address takes its city line
+    with it.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, with and without the change.
+
+  **The executed check.** `scotus/9526000752`, provisioned from the
+  production content store on 2026-11-30 (blob
+  `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92`, newest
+  pull 2026-11-30, newest stored snapshot row 2026-07-13): at the parent
+  `provision-snapshot` withholds 10 details on the application, its one
+  stored document, and at this commit 11, with `contact_residuals: 0` at
+  both. The line below the withheld street line in the signature block is
+  the placeholder where it was a city, a two-letter state and a five-digit
+  ZIP code, and the courthouse address further down the same document,
+  whose city line sits under a line that is not withheld, is unchanged.
+
+  **The population**, over the same blob with
+  `scripts/checks/contact_scrub_residual_census.py --base` the parent: of
+  the 59,982 live-slice SCOTUS rows, 10,284 dockets are read as
+  self-represented and 24,498 of their documents are shape-scrubbed. This
+  change withholds 359 more spans across 199 of them and none fewer. By the
+  parent's own detector on the parent's scrub 728 documents are recorded
+  `contact_scrubbed: false`; at this commit 761 are, with 33 moving from
+  `true` to `false` (the summary lane then withholds them) and none from
+  `false` to `true`; every document shape-scrubbed here was shape-scrubbed
+  at the parent. Read with this commit's detector on both scrubs, the
+  documents flagged on their opening or closing are 760 at the parent and
+  761 here, 394 and 395 of them on the `city-line` shape: 32 of the 33 move
+  on the detector's wider gap alone, a postal-code line the city-line shape
+  does not read sitting past a blank line under a line withheld at both
+  commits, and one moves because a city line withheld here puts the
+  placeholder above such a line (`scotus/9526000698`, its application,
+  found on the sample below; the split of the 33 is the difference of the
+  two counts, not a per-document reading). On the 6,000
+  live-slice rows with the highest case ids, the change withholds 104 more
+  lines across 54 documents, 103 of them city lines and one a unit line; 85
+  sit past one blank line and 5 past two, and 14 read as past three in the
+  scrubbed text; on the two dockets checked among those 14
+  (`scotus/73282362`, `scotus/73283328`) the docket's own address value was
+  matched across two line breaks, with one blank line after it in the stored
+  text. A reading of the masked shapes (letters and digits replaced) of the
+  first 70 of the 104, in descending case-id order, found each a city, a
+  state and a ZIP code under a withheld line, and none a sentence. Ten of
+  the 33 documents that move to `false` are on those rows. The widened gap was set at two before the census ran, so the
+  figures are not in-sample to it. The span figure is an upper bound on what
+  a post-change cell reads differently, since a docket provisions only when
+  an event on it is owed.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-city-line-blank-lines`: every predictor,
+    reach `self-represented dockets`, not gradual, since provisioning reads
+    the stored documents and the next cell provisioned on an affected docket
+    reads the change. It is registered **pending** in the change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration. Its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`); until then
+    it is left out of `process_version.HARNESS_BOUNDARIES`, so no cell has a
+    side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus. A document on which the detector reads a postal-code line past
+  blank lines moves from `contact_scrubbed: true` to `false`, and the
+  summary lane then withholds it.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "double_spaced or
+    blank_separated or blank_lines or past_the_gap or blank_gap"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9526000752 --event evt-motion-disposition` writes
+    `application.txt` with `contact_replacements: 11` and
+    `contact_residuals: 0` on its manifest row;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-city-line-blank-lines' in {b.name for b in H})"` prints
+    `True`.
+- **A judgment date with a note on the line under it is read as its date;
+  recorded 2026-11-30.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261126T141900Z`, that the
+  `lower-court-docket.txt` staged for `scotus/9026000257`
+  (`evt-petition-disposition`) reports the judgment date as not served,
+  which left the rehearing entries unread, while the docket's own
+  judgment-date field carries a date. Read from the stored snapshot: the
+  `LowerCourtDecision` field holds the date, an HTML line break, then
+  `Rule 12.4`, the Court's mark on a petition that seeks review of more than
+  one judgment. `decision_below._served_date` parsed the whole field as one
+  date, so it read none. Without a judgment date no opinion cluster is
+  matched to the case and no docket entry is read, so the case stored no
+  `decision-below` row and a docket record with no judgment date and no rehearing reading.
+
+  **What moved.** In `pipeline.decision_below`, `_served_date` reads a field
+  that carries an HTML line break as the text ahead of the first break. A
+  field with no date ahead of the break, with other text beside the date, or
+  with a year in the note under it (a second date) still reads as no date. The same reader serves `DocketedDate` and
+  `LowerCourtRehearingDenied`. No request is added to a case that already
+  read a date. A case that newly reads one spends the requests of an
+  ordinary walk: two more on 26-257, for its cluster's sub-opinions and its
+  docket's entries.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte-equal with and without
+  the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change alters
+  what a cert or merits predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `lower-court-judgment-date-note`. It applies to
+    every predictor, and its reach is `all`, because no narrower registered
+    reach names petitions from the federal courts of appeals. It is
+    **gradual**: a stored row changes only when the fill walks its case, on
+    arrival or once its stamp is 30 days stale. It is registered **pending**
+    in this change's own PR (`fedcourts register-boundary`), under the
+    2026-10-14 merge-stamping declaration, and its `merge` and `at` stay
+    null until the promotion merge that carries it to `main` stamps them
+    (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case was walked again still reads the earlier rows, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** Read from blob
+  `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92` (newest
+  pull 2026-11-30, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer, which differed from `main`'s that day) and the case store on
+  2026-11-30, over the latest live snapshot of each live-slice SCOTUS row:
+  59,982 rows, 59,968 with a live snapshot.
+  - `LowerCourtDecision` is empty on 15,120, read as a date before the
+    change on 44,426, and not read on 422. All 422 are a date, a line break
+    and a rule note (420 read `Rule 12.4` and 2 read `Rule 11`, the mark
+    on a petition for certiorari before judgment), and all 422 read as a
+    date with the change. No other unread shape occurs in these snapshots.
+  - `LowerCourtRehearingDenied` (19,109 dates, 40,859 empty) and
+    `DocketedDate` (59,171 dates, 797 empty) hold no value the reader
+    misses, so neither moves on any stored docket.
+  - 281 of the 422 name a federal court of appeals the join maps. 26 of
+    those are rows the fill's rotation takes (not denied on cert, not
+    decided on the merits). 11 of the 26 carry a fill stamp, 10 of them
+    salience-selected, and are walked again once the stamp is 30 days
+    stale, though the rotation's case cap can hold a stale row longer; 15
+    carry none, none of them salience-selected, and wait their
+    turn in the rotation behind the selected rows.
+  - 11 of the 422 hold a `lower-court-docket` row, 10 of them among the 26
+    and one outside it, and none holds a `decision-below` row. Two of the
+    422 have committed forecasts of their petition's disposition:
+    `scotus/9026000257`, the flagged case, and `scotus/9026000018`, whose
+    petition was denied on 2026-11-09 and is not walked again.
+  - CourtListener was read for 26-257 only. On 2026-11-30, `uv run fedcourts
+    decision-below --docket 26-257` with this change prints one `matched`
+    case with judgment date 2026-04-21, cluster 10846394 on that date and a
+    complete rehearing reading over 4 entries that finds no petition filed;
+    without it the same run prints `no_cluster_on_date`, no judgment date
+    and a rehearing reading marked unavailable.
+
+  **What the change does not reach.** A petition under Rule 12.4 seeks
+  review of more than one judgment, and the docket serves one date: the
+  record is read against that date alone. A case whose rows predate
+  this change keeps them until the fill walks it again, and no walk is
+  brought forward: 26-257's stamp is dated 2026-11-26 and goes stale on
+  2026-12-26, and its three predictors forecast `evt-petition-disposition`
+  on the earlier record. A denied or decided petition is not walked again.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. A `decision-below` measurement over these
+  dockets reads a date where it read none, so its match rate can rise. No
+  skill movement is predicted, and a
+  movement in **either** direction across this boundary may not be read as a
+  model effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_decision_below.py -k "lower_court_facts"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where a CourtListener token is set, `uv run fedcourts decision-below
+    --docket 26-257` prints one `matched` case whose facts carry
+    `judgment_date` `2026-04-21`, while the docket still serves that date
+    with its note;
+  - once the fill has walked `scotus/9026000257` again after the promotion
+    (its stamp goes stale on 2026-12-26), its `lower-court-docket` row reads
+    "Judgment below (SCOTUS docket): 2026-04-21" and the case holds a
+    `decision-below` row;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('lower-court-judgment-date-note' in {b.name for b in H})"`
+    prints `True`.

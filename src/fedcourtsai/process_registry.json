@@ -1609,6 +1609,22 @@
       "predictors": null,
       "reach": "all",
       "gradual": true
+    },
+    {
+      "name": "scrub-city-line-blank-lines",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
+    },
+    {
+      "name": "lower-court-judgment-date-note",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
+      "gradual": true
     }
   ]
 }

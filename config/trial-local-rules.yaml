@@ -44,6 +44,15 @@
 # A row changes when the court amends its rule: re-read the source, and move
 # read_on and in_force with the periods.
 courts:
+  arwd:
+    cite: "W.D. Ark. Local Rule 7.2(b); 56.1(d)"
+    source: https://www.arwd.uscourts.gov/local-rules
+    read_on: 2026-11-30
+    in_force: 2011-02-22
+    opposition_days: 14
+    reply_days: null
+    motions:
+      trial-summary-judgment: {opposition_days: 14, reply_days: 7}
   cand:
     cite: "Civil L.R. 7-3(a), (c)"
     source: https://cand.uscourts.gov/rules-forms-fees/local-rules/civil-local-rules

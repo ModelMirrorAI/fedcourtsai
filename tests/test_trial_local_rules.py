@@ -124,6 +124,8 @@ def test_the_committed_rows_carry_the_periods_their_rules_state() -> None:
         rule.for_motion(TrialMoment.preliminary_injunction, day) is None for rule in rules.values()
     )
     assert rules["flnd"].for_motion(sj, day) == LocalRule(21, 7)
+    assert rules["arwd"].for_motion(dismissal, day) == LocalRule(14, None)
+    assert rules["arwd"].for_motion(sj, day) == LocalRule(14, 7)
     assert rules["paed"].for_motion(sj, day) == LocalRule(14, None)
     assert rules["txed"].for_motion(sj, day) == LocalRule(21, 7)
     # Delaware's amended rules took force on September 1, 2026.

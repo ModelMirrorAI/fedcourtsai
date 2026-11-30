@@ -1264,7 +1264,12 @@ ZIP" line directly below any withheld street address or box, the docket's own
 address value included, is withheld with it, as a placeholder of its own — a
 court or clerk street address takes its city line with it too. Where the block
 sets its unit on a line of its own between the two (`Suite 12`), the unit line
-is withheld with the city line. The city line's state is read as a two-letter
+is withheld with the city line. A double-spaced filing sets blank lines
+between the lines of its block, so the city line (and a unit line) is read
+past one or two blank lines, and no further: a line of anything else between
+the two, or a third blank line, ends the block, and a unit line reading
+`No. 12` is one only with no blank line on either side of it, since a
+caption's docket number is set that way. The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
 or both between the state and the ZIP code, a `+4` whose hyphen has a blank
@@ -1299,8 +1304,9 @@ telephone number in any 3-3-4 grouping of blanks, dots, hyphens or a slash, a
 street address opening its line with lower-case name words, a street line
 ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
-directly below a withheld line (or below a unit line under one) that the
-scrub's own city-line shape does not read,
+below a withheld line (or below a unit line under one), directly or past one
+or two blank lines of the scrubbed text, that the scrub's own city-line shape
+does not read,
 `box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
@@ -1374,7 +1380,8 @@ are a box spelled out in full, a number written with a slash or with no
 separators, a street line ending on `Dr`, `Ct` or `Pl` with no "City, State
 ZIP" line directly below it or below a unit line under it, a city/state/ZIP
 line under anything but a withheld street address or box (or under one on a docket the value pass alone scrubs) —
-that shape is also how the Court's own address line is set — a city line below
+that shape is also how the Court's own address line is set — a city line more
+than two blank lines below a withheld street address or box, a city line below
 a withheld one whose spelling the city-line shape does not read (a word after
 its ZIP code or a city in lower case, which the residual detector counts on
 the opening and closing; a state code in lower case or a `+4` set off by a

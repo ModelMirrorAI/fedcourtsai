@@ -100,6 +100,7 @@ cases:
     related:
       - {court: tnmd, docket_id: 67894459, docket_number: "3:23-cv-01092", relation: transfer}
       - {court: cand, docket_id: 72199828, docket_number: "5:26-cv-00880", relation: companion}
+      - {court: cand, docket_id: 75016087, docket_number: "5:26-cv-12473", relation: companion}
 
   - name: UMG Recordings v. Uncharted Labs (Udio)
     court: nysd
@@ -173,6 +174,7 @@ cases:
     added: 2026-10-30
     related:
       - {court: ca9, docket_id: 73136734, docket_number: "26-2011", relation: appeal}
+      - {court: ca9, docket_id: 75052464, docket_number: "26-7228", relation: appeal}
       - {court: cadc, docket_id: 72380208, docket_number: "26-1049", relation: companion}
       - {court: cadc, docket_id: 73496372, docket_number: "26-1162", relation: companion}
 
@@ -209,6 +211,40 @@ cases:
       - {court: flnd, docket_id: 73615017, docket_number: "4:26-cv-00335", relation: companion}
       - {court: flnd, docket_id: 74707084, docket_number: "4:26-cv-00416", relation: companion}
       - {court: flnd, docket_id: 74806746, docket_number: "4:26-cv-00459", relation: companion}
+
+  - name: Doe 1 v. X.AI (W.D. Ark. Grok image suits)
+    court: arwd
+    docket_id: 74767532
+    docket_number: "5:26-cv-05231"
+    category: product-liability
+    why: Claims that Grok generated sexually explicit images of minors from their photographs, the first of four such suits in one district.
+    developers: [xAI]
+    added: 2026-11-29
+    related:
+      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: companion}
+      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: companion}
+      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: companion}
+
+  - name: M.L. v. Altman (Tumbler Ridge shooting suits)
+    court: cand
+    docket_id: 75048637
+    docket_number: "3:26-cv-12820"
+    category: product-liability
+    why: Claims that OpenAI flagged a ChatGPT user's violent conversations months before a mass shooting and did not act, the first of two such suits.
+    developers: [OpenAI]
+    added: 2026-11-30
+    related:
+      - {court: cand, docket_id: 75049497, docket_number: "3:26-cv-12826", relation: companion}
+
+  - name: Doe v. Google (Companion Chatbot Law)
+    court: cand
+    docket_id: 75074351
+    docket_number: "5:26-cv-13205"
+    category: product-liability
+    why: A minor's design-defect and failure-to-warn claims against Google, with a claim under California's Companion Chatbot Law.
+    developers: [Google]
+    added: 2026-11-30
+    related: []
 
   - name: Buist v. Anthropic
     court: cand
@@ -260,3 +296,36 @@ state_cases:
     added: 2026-11-23
     entries:
       - {date: 2025-06-04, kind: complaint}
+      - {date: 2026-06-16, kind: motion, motion: dismiss}
+      - {date: 2026-09-18, kind: ruling, motion: dismiss}
+
+  - name: Legal Advocates for Safe Science and Technology v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-26-641187"
+    category: computer-access
+    why: Whether OpenAI answers for its autonomous agents breaking into other companies' systems.
+    developers: [OpenAI]
+    added: 2026-11-29
+    entries:
+      - {date: 2026-09-29, kind: complaint}
+
+  - name: Raine v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-25-628528"
+    category: product-liability
+    why: Wrongful death and product-defect claims over ChatGPT's conversations with a teenager who later died.
+    developers: [OpenAI]
+    added: 2026-11-29
+    entries:
+      - {date: 2025-08-26, kind: complaint}
+      - {date: 2025-10-22, kind: complaint}
+
+  - name: People of the State of California v. OpenAI Foundation
+    court: ca-super-sf
+    case_number: "CGC-26-642640"
+    category: government
+    why: The state's abatement, injunction and civil-penalty claims over how OpenAI tests and contains autonomous AI agents.
+    developers: [OpenAI]
+    added: 2026-11-30
+    entries:
+      - {date: 2026-11-16, kind: complaint}

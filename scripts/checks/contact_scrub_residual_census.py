@@ -16,7 +16,9 @@ detector (`pipeline.documents.residual_shape_matches`) on four regions: the
 document's opening (`OPENING_WINDOW_CHARS`), its closing (the same number of
 characters at the end, not overlapping the opening), `flagged` (either of the
 two, which is what the manifest's `contact_scrubbed` reads) and the whole
-text. As a
+text. The base's own verdict on its own scrub (its detector, not the
+checkout's) is counted beside it, with the documents whose `contact_scrubbed`
+moves either way between the two. As a
 comparison population it runs the checkout's shape pass and the detector over
 the documents of rows read as represented, where no scrub runs: a flag there
 is either a represented filer's professional detail the shape pass misses or
@@ -200,6 +202,11 @@ def main() -> int:  # noqa: PLR0912, PLR0915 - one linear census
                         counts["shape-scrubbed now, not at base"] += 1
                         continue
                     before.add(case_id, doc.kind, _regions(then.text))
+                    if not then.clean:
+                        counts["documents recorded contact_scrubbed: false at base"] += 1
+                    if then.clean != now.clean:
+                        moved = "true to false" if then.clean else "false to true"
+                        counts[f"  contact_scrubbed moves {moved}"] += 1
                     if now.replacements > then.replacements:
                         docs_more += 1
                         spans_more += now.replacements - then.replacements
