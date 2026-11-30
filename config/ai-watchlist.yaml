@@ -100,6 +100,7 @@ cases:
     related:
       - {court: tnmd, docket_id: 67894459, docket_number: "3:23-cv-01092", relation: transfer}
       - {court: cand, docket_id: 72199828, docket_number: "5:26-cv-00880", relation: companion}
+      - {court: cand, docket_id: 75016087, docket_number: "5:26-cv-12473", relation: companion}
 
   - name: UMG Recordings v. Uncharted Labs (Udio)
     court: nysd
@@ -223,6 +224,27 @@ cases:
       - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: companion}
       - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: companion}
       - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: companion}
+
+  - name: M.L. v. Altman (Tumbler Ridge shooting suits)
+    court: cand
+    docket_id: 75048637
+    docket_number: "3:26-cv-12820"
+    category: product-liability
+    why: Claims that OpenAI flagged a ChatGPT user's violent conversations months before a mass shooting and did not act, the first of two such suits.
+    developers: [OpenAI]
+    added: 2026-11-30
+    related:
+      - {court: cand, docket_id: 75049497, docket_number: "3:26-cv-12826", relation: companion}
+
+  - name: Doe v. Google (Companion Chatbot Law)
+    court: cand
+    docket_id: 75074351
+    docket_number: "5:26-cv-13205"
+    category: product-liability
+    why: A minor's design-defect and failure-to-warn claims against Google, with a claim under California's Companion Chatbot Law.
+    developers: [Google]
+    added: 2026-11-30
+    related: []
 
   - name: Buist v. Anthropic
     court: cand
