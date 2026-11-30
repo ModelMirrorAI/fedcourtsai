@@ -1267,7 +1267,9 @@ sets its unit on a line of its own between the two (`Suite 12`), the unit line
 is withheld with the city line. A double-spaced filing sets blank lines
 between the lines of its block, so the city line (and a unit line) is read
 past one or two blank lines, and no further: a line of anything else between
-the two, or a third blank line, ends the block. The city line's state is read as a two-letter
+the two, or a third blank line, ends the block, and a unit line reading
+`No. 12` is one only with no blank line on either side of it, since a
+caption's docket number is set that way. The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
 or both between the state and the ZIP code, a `+4` whose hyphen has a blank

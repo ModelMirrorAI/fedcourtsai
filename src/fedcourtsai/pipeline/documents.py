@@ -3548,7 +3548,11 @@ _UNIT_LINE_RE = re.compile(rf"{_UNIT_LINE}\r?\Z")
 # be read as one block: a double- or triple-spaced filing sets one or two
 # between its street line and its city line. A wider gap is a new block, and
 # the city line under it is left alone as a city line on its own is.
+# A unit line reading `No. 12` is also how a caption sets a docket number, so
+# it is a unit only with the street line and the city line directly beside it,
+# never across a blank line.
 MAILING_BLOCK_BLANK_LINES = 2
+_NUMBER_UNIT_LINE_RE = re.compile(r"[ \t]*+No\b")
 _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 
 # What follows a street line for it to open a mailing block: a "City, State
@@ -4021,11 +4025,14 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
     are both withheld. A double-spaced filing sets blank lines between the
     lines of its block, so "the line above" is the nearest line that is not
     blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines up; a line
-    of anything else between the two ends the block. Each is withheld as a span of its
-    own, so the block's lines each keep a placeholder rather than one spanning
-    the line break. A city line under anything else is left alone, since the
-    Court's own address line is set the same way with no street line above it;
-    under a court or clerk street address it is withheld like any other.
+    of anything else between the two ends the block, a page break's form feed
+    included, and a unit line reading `No. 12` is one only with no blank line
+    on either side of it, since a caption's docket number is set that way.
+    Each is withheld as a span of its own, so the block's lines each keep a
+    placeholder rather than one spanning the line break. A city line under
+    anything else is left alone, since the Court's own address line is set the
+    same way with no street line above it; under a court or clerk street
+    address it is withheld like any other.
     """
     found: list[tuple[int, int]] = []
 
@@ -4062,7 +4069,10 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
             found.append(trimmed(line_start, line_start + len(match.group())))
         elif _UNIT_LINE_RE.match(text, *above):
             street = line_above(above[0])
-            if street is not None and ends_on_withheld(*street):
+            if street is None or not ends_on_withheld(*street):
+                continue
+            adjacent = street[1] == above[0] - 1 and above[1] == line_start - 1
+            if adjacent or not _NUMBER_UNIT_LINE_RE.match(text, *above):
                 found.append(trimmed(*above))
                 found.append(trimmed(line_start, line_start + len(match.group())))
     return found

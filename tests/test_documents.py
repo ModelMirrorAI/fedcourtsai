@@ -5747,6 +5747,14 @@ def test_the_unit_line_of_a_double_spaced_mailing_block_is_withheld_with_its_cit
     assert scrubbed.replacements == 3
 
 
+def test_a_double_spaced_mailing_block_opening_the_text_with_crlf_line_ends_is_withheld() -> None:
+    text = "1234 Maple Street\r\n\r\n\r\nSuite 12\r\n\r\n\r\nCedar Hollow, VT 05999"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == "\r\n\r\n\r\n".join([CONTACT_PLACEHOLDER] * 3)
+
+
 @pytest.mark.parametrize(
     "above",
     [
@@ -5759,6 +5767,14 @@ def test_the_unit_line_of_a_double_spaced_mailing_block_is_withheld_with_its_cit
         "1234 Maple Street" + "\n" * (documents_module.MAILING_BLOCK_BLANK_LINES + 2),
         # A unit line that is not under a withheld line.
         "Jane Doe\n\nSuite 200\n\n",
+        # A caption's docket number, which reads as a unit only where no
+        # blank line sits beside it.
+        "1234 Maple Street\n\nNo. 24-5678\n\n",
+        "1234 Maple Street\nNo. 24-5678\n\n",
+        # A page break between the two lines.
+        "1234 Maple Street\n\f\n",
+        # Nothing above it at all.
+        "\n\n",
         # A telephone number, below which a city line is left on purpose.
         "(713) 555-0147\n\n",
     ],
