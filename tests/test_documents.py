@@ -5714,6 +5714,132 @@ def test_the_postal_code_residual_scans_state_dense_lines_in_linear_time() -> No
     assert time.perf_counter() - start < 5.0
 
 
+@pytest.mark.parametrize(
+    ("street", "gap"),
+    [
+        ("1234 Maple Street", "\n\n"),
+        ("1234 Maple Street", "\n\n\n"),
+        ("1234 Maple Street", "\r\n \t\r\n"),
+        ("1 First Street, N.E.", "\n\n"),
+        ("P.O. Box 4417", "\n\n"),
+    ],
+)
+def test_the_city_line_of_a_double_spaced_mailing_block_is_withheld(street: str, gap: str) -> None:
+    # A double-spaced signature block sets a blank line between its lines.
+    text = f"Jane Doe{gap}{street}{gap}Cedar Hollow, VT 05999{gap}QUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    lines = [line for line in scrubbed.text.splitlines() if line.strip()]
+    assert lines[1].startswith(CONTACT_PLACEHOLDER)
+    assert lines[2:] == [CONTACT_PLACEHOLDER, "QUESTION PRESENTED"]
+    assert scrubbed.text.count(gap) == 3
+    assert scrubbed.replacements == 2
+    assert scrubbed.residuals == 0
+
+
+def test_the_unit_line_of_a_double_spaced_mailing_block_is_withheld_with_its_city_line() -> None:
+    text = "Jane Doe\n\n1234 Maple Street\n\nSuite 12\n\nCedar Hollow, VT 05999\n\nx\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == "Jane Doe\n\n" + f"{CONTACT_PLACEHOLDER}\n\n" * 3 + "x\n"
+    assert scrubbed.replacements == 3
+
+
+def test_a_double_spaced_mailing_block_opening_the_text_with_crlf_line_ends_is_withheld() -> None:
+    text = "1234 Maple Street\r\n\r\n\r\nSuite 12\r\n\r\n\r\nCedar Hollow, VT 05999"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == "\r\n\r\n\r\n".join([CONTACT_PLACEHOLDER] * 3)
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        # No withheld line above it: a court's own address, double-spaced.
+        "Office of the Clerk\n\nCedar County Courthouse\n\n",
+        # A line of anything else between the street line and the city line.
+        "1234 Maple Street\n\nCedar County Courthouse\n\n",
+        "1234 Maple Street\nRoom 5 was empty\n\n",
+        # More blank lines than one block holds.
+        "1234 Maple Street" + "\n" * (documents_module.MAILING_BLOCK_BLANK_LINES + 2),
+        # A unit line that is not under a withheld line.
+        "Jane Doe\n\nSuite 200\n\n",
+        # A caption's docket number, which reads as a unit only where no
+        # blank line sits beside it.
+        "1234 Maple Street\n\nNo. 24-5678\n\n",
+        "1234 Maple Street\nNo. 24-5678\n\n",
+        # A page break between the two lines.
+        "1234 Maple Street\n\f\n",
+        # Nothing above it at all.
+        "\n\n",
+        # A telephone number, below which a city line is left on purpose.
+        "(713) 555-0147\n\n",
+    ],
+)
+def test_a_blank_separated_city_line_outside_a_mailing_block_is_left_alone(above: str) -> None:
+    text = f"{above}Cedar Hollow, VT 05999\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.endswith("Cedar Hollow, VT 05999\n\nQUESTION PRESENTED\n")
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "below",
+    [
+        "\nCedar Hollow, Vermont 05999-0001 USA",
+        "\n\ncedar hollow, vermont 05999 - 0001",
+        "\nSuite 12\n\nCedar Hollow Vermont 05999 Tel",
+    ],
+)
+def test_a_postal_code_line_left_below_blank_lines_under_a_withheld_line_is_a_residual(
+    below: str,
+) -> None:
+    text = f"Jane Doe\n\n1234 Maple Street\n{below}\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "city-line"
+    ]
+    assert scrubbed.residuals == 1
+
+
+@pytest.mark.parametrize(
+    "below",
+    [
+        # Past the block's gap.
+        "\n" * (documents_module.MAILING_BLOCK_BLANK_LINES + 1) + "Cedar Hollow, VT 05999 USA",
+        # A line of anything else in between.
+        "\nQUESTION PRESENTED\n\nCedar Hollow, VT 05999 USA",
+        # No postal-code line at all.
+        "\nPetitioner paid 12345 dollars",
+    ],
+)
+def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) -> None:
+    text = f"Jane Doe\n\n1234 Maple Street\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+    assert scrubbed.residuals == 0
+
+
+def test_the_blank_gap_shapes_scan_runs_of_blank_lines_in_linear_time() -> None:
+    blanks = (" " * 40 + "\n") * 3
+    text = (f"{CONTACT_PLACEHOLDER}\n{blanks}Cedar Hollow, VT 05999\n{blanks}") * 4_000
+    start = time.perf_counter()
+    scrub_contact_details("1234 Maple Street\n" + text)
+    documents_module.residual_shape_matches(text)
+
+    assert time.perf_counter() - start < 5.0
+
+
 def test_a_sentence_running_on_after_five_digits_is_no_city_line() -> None:
     # A `Ct` line is an address only above a city line, and a line that goes
     # on in words after its five digits is not one.
