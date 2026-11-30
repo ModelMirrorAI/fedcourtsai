@@ -158,6 +158,7 @@ COURT_NAMES: Final = {
     "waed": "E.D. Wash.",
     "vaed": "E.D. Va.",
     "gand": "N.D. Ga.",
+    "arwd": "W.D. Ark.",
     "cod": "D. Colo.",
     "azd": "D. Ariz.",
     "nvd": "D. Nev.",

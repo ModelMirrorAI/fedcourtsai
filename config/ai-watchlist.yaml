@@ -211,6 +211,19 @@ cases:
       - {court: flnd, docket_id: 74707084, docket_number: "4:26-cv-00416", relation: companion}
       - {court: flnd, docket_id: 74806746, docket_number: "4:26-cv-00459", relation: companion}
 
+  - name: Doe 1 v. X.AI (W.D. Ark. Grok image suits)
+    court: arwd
+    docket_id: 74767532
+    docket_number: "5:26-cv-05231"
+    category: product-liability
+    why: Claims that Grok generated sexually explicit images of minors from their photographs, the first of four such suits in one district.
+    developers: [xAI]
+    added: 2026-11-29
+    related:
+      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: companion}
+      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: companion}
+      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: companion}
+
   - name: Buist v. Anthropic
     court: cand
     docket_id: 74816200
