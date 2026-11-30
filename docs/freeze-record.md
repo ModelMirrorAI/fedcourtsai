@@ -22822,12 +22822,12 @@ freeze commit is recorded here.
   one judgment. `decision_below._served_date` parsed the whole field as one
   date, so it read none. Without a judgment date no opinion cluster is
   matched to the case and no docket entry is read, so the case stored no
-  `decision-below` row and a docket record with neither reading.
+  `decision-below` row and a docket record with no judgment date and no rehearing reading.
 
   **What moved.** In `pipeline.decision_below`, `_served_date` reads a field
-  that carries an HTML line break as the text ahead of the break. A field
-  with no date ahead of the break, or with other text beside the date, still
-  reads as no date. The same reader serves `DocketedDate` and
+  that carries an HTML line break as the text ahead of the first break. A
+  field with no date ahead of the break, with other text beside the date, or
+  with a year in the note under it (a second date) still reads as no date. The same reader serves `DocketedDate` and
   `LowerCourtRehearingDenied`. No request is added to a case that already
   read a date. A case that newly reads one spends the requests of an
   ordinary walk: two more on 26-257, for its cluster's sub-opinions and its
@@ -22865,9 +22865,9 @@ freeze commit is recorded here.
   59,982 rows, 59,968 with a live snapshot.
   - `LowerCourtDecision` is empty on 15,120, read as a date before the
     change on 44,426, and not read on 422. All 422 are a date, a line break
-    and a rule note (420 of the `Rule 99.9` shape, 2 of the `Rule 99`
-    shape), and all 422 read as a date with the change. No other unread
-    shape exists in the field.
+    and a rule note (420 read `Rule 12.4` and 2 read `Rule 11`, the mark
+    on a petition for certiorari before judgment), and all 422 read as a
+    date with the change. No other unread shape occurs in these snapshots.
   - `LowerCourtRehearingDenied` (19,109 dates, 40,859 empty) and
     `DocketedDate` (59,171 dates, 797 empty) hold no value the reader
     misses, so neither moves on any stored docket.
@@ -22875,13 +22875,14 @@ freeze commit is recorded here.
     those are rows the fill's rotation takes (not denied on cert, not
     decided on the merits). 11 of the 26 carry a fill stamp, 10 of them
     salience-selected, and are walked again once the stamp is 30 days
-    stale; 15 carry none, none of them salience-selected, and wait their
+    stale, though the rotation's case cap can hold a stale row longer; 15
+    carry none, none of them salience-selected, and wait their
     turn in the rotation behind the selected rows.
-  - 11 of the 422 hold a `lower-court-docket` row and none holds a
-    `decision-below` row. Two have committed
-    forecasts: `scotus/9026000257`, the flagged case, and
-    `scotus/9026000018`, whose petition was denied on 2026-11-09 and is not
-    walked again.
+  - 11 of the 422 hold a `lower-court-docket` row, 10 of them among the 26
+    and one outside it, and none holds a `decision-below` row. Two of the
+    422 have committed forecasts of their petition's disposition:
+    `scotus/9026000257`, the flagged case, and `scotus/9026000018`, whose
+    petition was denied on 2026-11-09 and is not walked again.
   - CourtListener was read for 26-257 only. On 2026-11-30, `uv run fedcourts
     decision-below --docket 26-257` with this change prints one `matched`
     case with judgment date 2026-04-21, cluster 10846394 on that date and a

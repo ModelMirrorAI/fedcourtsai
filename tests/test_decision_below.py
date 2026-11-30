@@ -116,6 +116,7 @@ def test_lower_court_facts_tolerates_absent_and_unparseable_values() -> None:
         "April 9, 2025 <br />Rule 12.4<br>",
         "Apr 9, 2025 <br>Rule 12.4",
         "04/09/2025 <br>Rule 12.4",
+        "April 9, 2025\n<br>Rule 12.4",
     ],
 )
 def test_lower_court_facts_reads_the_date_ahead_of_a_note_on_its_own_line(served: str) -> None:
@@ -134,6 +135,8 @@ def test_lower_court_facts_reads_the_date_ahead_of_a_note_on_its_own_line(served
         "April 9, 2025 Rule 12.4",
         "April 9, 2025 and May 1, 2025 <br>Rule 12.4",
         "sometime <br>April 9, 2025",
+        "April 9, 2025 <br>Rule 12.4 <br>May 1, 2025",
+        "April 9, 2025 <br>05/01/2025",
     ],
 )
 def test_lower_court_facts_reads_no_date_where_none_leads_the_field(served: str) -> None:
