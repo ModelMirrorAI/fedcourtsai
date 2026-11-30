@@ -68,6 +68,7 @@ from .schemas import (
     LeakageDigest,
     LeakageExclusionRecord,
     LiveFrontier,
+    MeasuredSpendWindow,
     MissReview,
     ModelUsage,
     OpenTriggerIssue,
@@ -90,7 +91,7 @@ from .schemas import (
     VoidedEventsRecord,
     WorkflowHealth,
 )
-from .spend import SpendVerdict
+from .spend import MeasuredSpend, SpendVerdict
 from .store import (
     EvaluationKey,
     PredictedEvent,
@@ -2445,6 +2446,35 @@ def build_ops_report(  # noqa: PLR0913 - aggregates independent read-only source
     )
 
 
+def measured_spend_window(
+    measured: MeasuredSpend, *, window_days: int, cells: int
+) -> MeasuredSpendWindow:
+    """The backstop's measured total, by source, as the snapshot carries it."""
+    return MeasuredSpendWindow(
+        window_days=window_days,
+        cells=cells,
+        cells_usd=round(measured.cells_usd, 6),
+        summaries_usd=round(measured.summaries_usd, 6),
+        labeler_usd=round(measured.labeler_usd, 6),
+        total_usd=round(measured.total_usd, 6),
+    )
+
+
+def _render_measured_spend(measured: MeasuredSpendWindow | None) -> list[str]:
+    """The trailing-window total the budget and the backstop read, under the run-rate."""
+    if measured is None:
+        return []
+    return [
+        "",
+        f"Trailing {measured.window_days}d measured spend **${measured.total_usd:,.2f}**: "
+        f"agent cells ${measured.cells_usd:,.2f} ({measured.cells}), summaries "
+        f"${measured.summaries_usd:,.2f}, topic labeler ${measured.labeler_usd:,.2f}. "
+        "This is the total the auto-release budget and the spend backstop are read "
+        "against; the cumulative figure above holds the agent cells alone, and test "
+        "and staging spend is off the ledger and in neither.",
+    ]
+
+
 def _fmt_duration(seconds: int | None) -> str:
     if seconds is None:
         return "—"
@@ -2830,6 +2860,7 @@ def render_markdown(report: OpsReport) -> str:
         f"${ce.actions_cost_usd:,.2f} over "
         f"{'—' if ce.window_days is None else f'{ce.window_days:g}d'} of run history) · "
         f"fixed ${ce.fixed_monthly_usd:,.0f}/mo.",
+        *_render_measured_spend(report.measured_spend),
         "",
         "> Rough estimate at the rates in `fedcourtsai.pricing` and this module "
         + "(Actions from run durations, no billing-API access); check the provider "

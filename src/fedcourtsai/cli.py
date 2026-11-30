@@ -303,6 +303,7 @@ from .ops import (
     build_ops_report,
     daily_digest_day_marker,
     daily_digest_title,
+    measured_spend_window,
     parse_iso,
     render_daily_digest,
     render_data_health,
@@ -654,6 +655,7 @@ from .schemas import (
     LeaderboardStageEntry,
     LeakageExclusionRecord,
     LiveFrontier,
+    MeasuredSpendWindow,
     MeritsBacktest,
     MeritsBacktestDispatch,
     MissReview,
@@ -699,7 +701,14 @@ from .schemas import (
 from .serialize import read_model, write_json, write_raw_json, write_text, write_yaml
 from .set_aside import IncrementTiming, increment_timing
 from .slug_migration import converge_event_slugs
-from .spend import SpendVerdict, check_spend, iter_labeler_runs, spend_over, verdict_over
+from .spend import (
+    SpendVerdict,
+    check_spend,
+    iter_labeler_runs,
+    measured_spend,
+    spend_over,
+    verdict_over,
+)
 from .store import (
     StratifiedRun,
     cases_due_for_pull,
@@ -18200,6 +18209,20 @@ def _weekly_production(data_root: Path, config_root: Path, when: datetime) -> We
     )
 
 
+def _measured_spend_window(
+    data_root: Path, config_root: Path, when: datetime
+) -> MeasuredSpendWindow:
+    """The backstop's own total over its own window, for the ops snapshot.
+
+    The snapshot's cumulative ``spend`` holds the agent cells alone, so it
+    carries this beside it: the figure the budget and the ceiling are read
+    against.
+    """
+    window_days = load_spend_config(config_root).window_days
+    measured, cells = measured_spend(data_root, window_days=window_days, now=when)
+    return measured_spend_window(measured, window_days=window_days, cells=cells)
+
+
 def _write_discovery_alarm(out: Path | None, frontier: LiveFrontier | None) -> None:
     """Write the discovery frontier alarm body when the snapshot carries the check's verdict."""
     if out is not None and frontier is not None and frontier.discovery is not None:
@@ -18412,8 +18435,14 @@ def ops_report(  # noqa: PLR0913 - one option per independent read-only feed
         data_health=data_health,
         open_triggers=open_triggers,
     )
-    if delivery is not None:
-        report = report.model_copy(update={"schedule_delivery": delivery})
+    report = report.model_copy(
+        update={
+            "measured_spend": _measured_spend_window(
+                settings.data_root, settings.config_root, _parse_when(when)
+            ),
+            **({"schedule_delivery": delivery} if delivery is not None else {}),
+        }
+    )
     if json_out is not None:
         write_json(json_out, report)
     if data_health_out is not None:

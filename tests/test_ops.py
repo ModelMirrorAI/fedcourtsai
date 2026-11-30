@@ -69,7 +69,7 @@ from fedcourtsai.schemas import (
     UsageRole,
 )
 from fedcourtsai.serialize import write_json, write_text, write_yaml
-from fedcourtsai.spend import SpendVerdict
+from fedcourtsai.spend import MeasuredSpend, SpendVerdict
 from fedcourtsai.store import (
     CellCensusRow,
     PredictedEventRef,
@@ -394,6 +394,31 @@ def test_render_markdown_smoke() -> None:
     # Spend and cost are one merged section, not two.
     assert "## Spend & cost" in md and "$0.25" in md
     assert "Run-rate" in md and "## Cost run-rate" not in md
+
+
+def test_measured_spend_window_carries_the_backstops_total_by_source() -> None:
+    window = ops.measured_spend_window(
+        MeasuredSpend(cells_usd=900.0, summaries_usd=80.0, labeler_usd=100.0),
+        window_days=30,
+        cells=800,
+    )
+    assert window.total_usd == 1080.0
+    report = ops.build_ops_report(
+        generated_at="2026-06-26T12:00:00+00:00", runs=[], usage=[_usage("a", 0.25)]
+    ).model_copy(update={"measured_spend": window})
+    assert OpsReport.model_validate(report.model_dump()) == report
+    md = ops.render_markdown(report)
+    # The budget's total is stated beside the cumulative cell ledger, by source.
+    assert "Trailing 30d measured spend **$1,080.00**" in md
+    assert "agent cells $900.00 (800)" in md and "topic labeler $100.00" in md
+
+
+def test_render_markdown_omits_measured_spend_when_the_snapshot_has_none() -> None:
+    report = ops.build_ops_report(
+        generated_at="2026-06-26T12:00:00+00:00", runs=[], usage=[_usage("a", 0.25)]
+    )
+    assert report.measured_spend is None
+    assert "measured spend" not in ops.render_markdown(report)
 
 
 def test_render_markdown_footnotes_a_level_triggered_gate_workflow() -> None:
@@ -2996,6 +3021,34 @@ def _commit_usage(data_root: Path, *, docket: int, cost: float, created_at: date
             estimated_cost_usd=cost,
         ),
     )
+
+
+def test_ops_report_snapshot_carries_the_backstops_trailing_total(tmp_path: Path) -> None:
+    """The snapshot's cumulative spend is lifetime; the windowed block is the budget's figure."""
+    data_root = tmp_path / "data"
+    when = datetime(2026, 11, 30, 8, tzinfo=UTC)
+    _commit_usage(data_root, docket=1, cost=40.0, created_at=when - timedelta(days=45))
+    _commit_usage(data_root, docket=2, cost=7.5, created_at=when - timedelta(days=3))
+    json_out = tmp_path / "ops.json"
+
+    result = runner.invoke(
+        app,
+        ["ops-report", "--json", str(json_out), "--generated-at", when.isoformat()],
+        env=_ops_env(tmp_path),
+    )
+
+    assert result.exit_code == 0, result.output
+    parsed = json.loads(json_out.read_text())
+    assert parsed["spend"]["estimated_cost_usd"] == 47.5
+    assert parsed["measured_spend"] == {
+        "window_days": 30,
+        "cells": 1,
+        "cells_usd": 7.5,
+        "summaries_usd": 0.0,
+        "labeler_usd": 0.0,
+        "total_usd": 7.5,
+    }
+    assert "Trailing 30d measured spend **$7.50**" in result.output
 
 
 @pytest.mark.parametrize(

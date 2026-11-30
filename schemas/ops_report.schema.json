@@ -1115,6 +1115,58 @@
       "title": "LiveFrontier",
       "type": "object"
     },
+    "MeasuredSpendWindow": {
+      "additionalProperties": false,
+      "description": "Measured spend over the spend backstop's trailing window, by source.\n\nThe total the ``spend`` backstop sums and the review hold's auto-release\nbudget projects over (:func:`fedcourtsai.spend.measured_spend`): agent cells,\ncommitted summaries and topic-labeler runs, each windowed on its own stamp.\n``SpendSummary`` beside it is cumulative and holds the agent cells alone, so\nthe difference between two snapshots' ``spend`` totals leaves out the\nsummaries and the labeler; a figure read against the budget or the ceiling\nis this one. Test and staging spend is recorded off the ledger and is in\nneither.",
+      "properties": {
+        "cells": {
+          "description": "usage.json records stamped inside the window",
+          "minimum": 0,
+          "title": "Cells",
+          "type": "integer"
+        },
+        "cells_usd": {
+          "description": "Estimated cost of those agent cells",
+          "minimum": 0.0,
+          "title": "Cells Usd",
+          "type": "number"
+        },
+        "labeler_usd": {
+          "description": "Topic-labeler run spend records stamped inside the window",
+          "minimum": 0.0,
+          "title": "Labeler Usd",
+          "type": "number"
+        },
+        "summaries_usd": {
+          "description": "Usage the committed summaries generated inside the window record",
+          "minimum": 0.0,
+          "title": "Summaries Usd",
+          "type": "number"
+        },
+        "total_usd": {
+          "description": "cells_usd + summaries_usd + labeler_usd, the backstop's total",
+          "minimum": 0.0,
+          "title": "Total Usd",
+          "type": "number"
+        },
+        "window_days": {
+          "description": "The backstop's trailing window, in days",
+          "minimum": 1,
+          "title": "Window Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "window_days",
+        "cells",
+        "cells_usd",
+        "summaries_usd",
+        "labeler_usd",
+        "total_usd"
+      ],
+      "title": "MeasuredSpendWindow",
+      "type": "object"
+    },
     "OpenTriggerIssue": {
       "additionalProperties": false,
       "description": "One open issue wearing a ``run:*`` fan-out label, on the ops report.\n\nNothing keys on those labels \u2014 no workflow triggers on ``issues: labeled``,\nand a predict or evaluate round derives its cases from committed state \u2014 so\nan issue carrying one is a marker somebody left behind, never queued work.\nThe report lists them with their age so a reader clears them instead of\nreading them as a round in flight.",
@@ -2173,6 +2225,18 @@
       ],
       "default": null,
       "description": "The evaluators' leakage grading rolled up across committed evaluation.json files; null on a report built before the field existed"
+    },
+    "measured_spend": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MeasuredSpendWindow"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Measured spend over the spend backstop's trailing window (agent cells, summaries and topic-labeler runs), the figure the auto-release budget and the backstop's ceiling are read against; null on a report built before the field existed"
     },
     "open_triggers": {
       "anyOf": [
