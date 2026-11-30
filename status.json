@@ -5,7 +5,7 @@
       "key": "historical-replay",
       "name": "Historical replay",
       "reading": "Retrospective: every outcome was public before the run, so this measures recall of known history, never foresight. It is an iteration instrument, and nothing here is a claimable performance figure. Read each lift only against its own row's floor. The pooled row mixes in courts this pipeline does not predict.",
-      "summary": "2 simple baseline predictor(s) replayed over 65,448 resolved events in the corpus. No model runs here.",
+      "summary": "2 simple baseline predictor(s) replayed over 65,450 resolved events in the corpus. No model runs here.",
       "table": {
         "columns": [
           "Predictor",
@@ -20,7 +20,7 @@
           [
             "constant-denied",
             "SCOTUS cert petitions",
-            "45,247",
+            "45,248",
             "95.1%",
             "95.1%",
             "+0.00%",
@@ -29,7 +29,7 @@
           [
             "constant-denied",
             "SCOTUS applications",
-            "13,240",
+            "13,241",
             "18.6%",
             "18.6%",
             "+0.00%",
@@ -47,7 +47,7 @@
           [
             "constant-denied",
             "All courts pooled",
-            "65,448",
+            "65,450",
             "70.2%",
             "70.2%",
             "+0.00%",
@@ -56,7 +56,7 @@
           [
             "prior-vote",
             "SCOTUS cert petitions",
-            "45,247",
+            "45,248",
             "82.1%",
             "95.1%",
             "-13.03%",
@@ -65,7 +65,7 @@
           [
             "prior-vote",
             "SCOTUS applications",
-            "13,240",
+            "13,241",
             "30.5%",
             "18.6%",
             "+11.88%",
@@ -83,7 +83,7 @@
           [
             "prior-vote",
             "All courts pooled",
-            "65,448",
+            "65,450",
             "63.6%",
             "70.2%",
             "-6.57%",
@@ -91,7 +91,7 @@
           ]
         ]
       },
-      "vintage": "2026-11-25"
+      "vintage": "2026-11-30"
     },
     {
       "artifact": "metrics/cert-backtest.json",
@@ -232,93 +232,93 @@
     }
   ],
   "coverage": {
-    "corpus_dockets": 2154400,
+    "corpus_dockets": 2154402,
     "documents_provisioned": 179,
     "evaluations_forward": 2079,
-    "events_predicted": 677,
-    "frontier_as_of": "2026-11-29",
+    "events_predicted": 679,
+    "frontier_as_of": "2026-11-30",
     "next_conference": "2026-12-04",
     "next_conference_petitions": 303,
     "predicted_resolved": 291,
-    "predictions": 2479,
+    "predictions": 2485,
     "public_cases": 14450,
-    "watchlist": 911
+    "watchlist": 920
   },
   "data_ok": true,
-  "generated_at": "2026-11-29T08:08:34.834655Z",
+  "generated_at": "2026-11-30T08:11:08.020707Z",
   "lanes": [
     {
       "delivered_24h": 16,
-      "expected_since": "2026-11-29T04:47:00Z",
+      "expected_since": "2026-11-30T04:47:00Z",
       "label": "Docket refresh",
       "lane": "run-pull",
-      "last_concluded_at": "2026-11-29T07:19:42Z",
+      "last_concluded_at": "2026-11-30T07:24:57Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T07:19:42Z",
-      "lateness_p50_min": 3,
-      "runs_7d": 90,
+      "last_started_at": "2026-11-30T07:24:57Z",
+      "lateness_p50_min": 4,
+      "runs_7d": 92,
       "schedule": "16 times a day",
       "slots_24h": 16,
       "state": "up",
-      "successes_7d": 90,
+      "successes_7d": 92,
       "what": "Polls the Supreme Court's docket pages for new filings and orders, and enriches tracked dockets from CourtListener."
     },
     {
       "delivered_24h": 4,
-      "expected_since": "2026-11-29T02:31:00Z",
+      "expected_since": "2026-11-30T02:31:00Z",
       "label": "Historical walker",
       "lane": "run-seed",
-      "last_concluded_at": "2026-11-29T02:36:03Z",
+      "last_concluded_at": "2026-11-30T02:37:13Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T02:36:03Z",
+      "last_started_at": "2026-11-30T02:37:13Z",
       "lateness_p50_min": 4,
-      "runs_7d": 22,
+      "runs_7d": 23,
       "schedule": "daily at 02:31, 08:31, 14:31 and 20:31 UTC",
       "slots_24h": 4,
       "state": "up",
-      "successes_7d": 22,
+      "successes_7d": 23,
       "what": "Adds decided petitions from past Terms to the corpus the base rates are read from."
     },
     {
       "delivered_24h": 2,
-      "expected_since": "2026-11-28T17:32:00Z",
+      "expected_since": "2026-11-29T17:32:00Z",
       "label": "Predict",
       "lane": "run-predict",
-      "last_concluded_at": "2026-11-28T17:33:30Z",
+      "last_concluded_at": "2026-11-29T17:33:46Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-28T17:33:30Z",
+      "last_started_at": "2026-11-29T17:33:46Z",
       "lateness_p50_min": 2,
-      "runs_7d": 15,
+      "runs_7d": 14,
       "schedule": "daily at 14:12 and 17:32 UTC",
       "slots_24h": 2,
       "state": "up",
-      "successes_7d": 14,
+      "successes_7d": 13,
       "what": "Runs each model on the events that are owed a forecast."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-28T15:39:00Z",
+      "expected_since": "2026-11-29T15:39:00Z",
       "label": "Evaluate",
       "lane": "run-evaluate",
-      "last_concluded_at": "2026-11-28T15:42:48Z",
+      "last_concluded_at": "2026-11-29T15:43:13Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-28T15:42:48Z",
-      "lateness_p50_min": 3,
-      "runs_7d": 5,
+      "last_started_at": "2026-11-29T15:43:13Z",
+      "lateness_p50_min": 4,
+      "runs_7d": 6,
       "schedule": "daily at 15:39 UTC",
       "slots_24h": 1,
       "state": "up",
-      "successes_7d": 5,
+      "successes_7d": 6,
       "what": "Grades the forecasts on events whose outcome is now known."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-29T03:43:00Z",
+      "expected_since": "2026-11-30T03:43:00Z",
       "label": "Case summaries",
       "lane": "summarize",
-      "last_concluded_at": "2026-11-29T03:44:11Z",
+      "last_concluded_at": "2026-11-30T03:44:54Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T03:44:11Z",
+      "last_started_at": "2026-11-30T03:44:54Z",
       "lateness_p50_min": 1,
       "runs_7d": 6,
       "schedule": "daily at 03:43 UTC",
@@ -328,29 +328,29 @@
       "what": "Writes the plain-language summaries of the predicted cases."
     },
     {
-      "delivered_24h": 3,
-      "expected_since": "2026-11-29T04:36:00Z",
+      "delivered_24h": 4,
+      "expected_since": "2026-11-30T05:41:00Z",
       "label": "Boards",
       "lane": "run-analytics",
-      "last_concluded_at": "2026-11-29T04:37:18Z",
+      "last_concluded_at": "2026-11-30T05:45:00Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T04:37:18Z",
-      "lateness_p50_min": 2,
-      "runs_7d": 23,
+      "last_started_at": "2026-11-30T05:45:00Z",
+      "lateness_p50_min": 4,
+      "runs_7d": 25,
       "schedule": "daily at 04:36, 15:33 and 16:09 UTC, plus Mondays at 05:41 and 12:59 UTC, plus Tuesdays at 09:08 and 21:21 UTC, plus Wednesdays at 09:04 and 09:22 UTC, plus Thursdays at 09:14 UTC, plus Fridays at 21:11 UTC",
-      "slots_24h": 3,
+      "slots_24h": 4,
       "state": "up",
-      "successes_7d": 23,
+      "successes_7d": 25,
       "what": "Rebuilds the big-case board daily and the metrics roll-ups weekly."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-28T08:00:00Z",
+      "expected_since": "2026-11-29T08:00:00Z",
       "label": "Status report",
       "lane": "run-ops",
-      "last_concluded_at": "2026-11-28T08:07:05Z",
+      "last_concluded_at": "2026-11-29T08:07:24Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T08:07:24Z",
+      "last_started_at": "2026-11-30T08:09:45Z",
       "lateness_p50_min": 7,
       "runs_7d": 5,
       "schedule": "daily at 08:00 UTC",
@@ -369,7 +369,7 @@
           "stage": "interim"
         },
         {
-          "cells": 72,
+          "cells": 60,
           "role": "predictor",
           "stage": "cert"
         },
@@ -377,18 +377,13 @@
           "cells": 3,
           "role": "predictor",
           "stage": "interim"
-        },
-        {
-          "cells": 3,
-          "role": "predictor",
-          "stage": "merits"
         }
       ],
-      "cells": 81,
+      "cells": 66,
       "days": 7,
-      "end": "2026-11-29",
-      "events": 25,
-      "start": "2026-11-22",
+      "end": "2026-11-30",
+      "events": 20,
+      "start": "2026-11-23",
       "term": null,
       "window": "7d"
     },
@@ -405,7 +400,7 @@
           "stage": "interim"
         },
         {
-          "cells": 475,
+          "cells": 458,
           "role": "predictor",
           "stage": "cert"
         },
@@ -420,11 +415,11 @@
           "stage": "merits"
         }
       ],
-      "cells": 865,
+      "cells": 848,
       "days": 30,
-      "end": "2026-11-29",
-      "events": 243,
-      "start": "2026-10-30",
+      "end": "2026-11-30",
+      "events": 241,
+      "start": "2026-10-31",
       "term": null,
       "window": "30d"
     },
@@ -441,7 +436,7 @@
           "stage": "interim"
         },
         {
-          "cells": 1064,
+          "cells": 1070,
           "role": "predictor",
           "stage": "cert"
         },
@@ -456,15 +451,15 @@
           "stage": "merits"
         }
       ],
-      "cells": 2133,
-      "days": 59,
-      "end": "2026-11-29",
-      "events": 576,
+      "cells": 2139,
+      "days": 60,
+      "end": "2026-11-30",
+      "events": 578,
       "start": "2026-10-01",
       "term": 2026,
       "window": "term"
     }
   ],
   "schema_version": "1.0",
-  "source_sha": "dc1bc0305c03507ce07c46ff4c1d9eeedd4ce348"
+  "source_sha": "c7cd2f5acc2b56de568cd21c27cdcff68c6fd14d"
 }
