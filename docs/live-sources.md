@@ -1305,7 +1305,8 @@ street address opening its line with lower-case name words, a street line
 ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
 below a withheld line (or below a unit line under one), directly or past one
-or two blank lines, that the scrub's own city-line shape does not read,
+or two blank lines of the scrubbed text, that the scrub's own city-line shape
+does not read,
 `box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two

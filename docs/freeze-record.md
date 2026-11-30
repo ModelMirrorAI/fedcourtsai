@@ -22685,11 +22685,28 @@ freeze commit is recorded here.
     ending on the placeholder (or below a unit line under one), adjacent or
     past one or two blank lines. Like every residual shape it withholds
     nothing and is read on the opening and closing alone.
+  - **A docket-number line is no unit across a blank line.** A unit line
+    reading `No. 12` is withheld only with the street line and the city line
+    directly beside it, since a caption sets its docket number that way.
+  - **The two gaps are measured in different texts.** The scrub measures
+    its gap in the stored text, from where the withheld span ends; the
+    detector measures its own in the scrubbed text, where a value matched
+    across line breaks leaves those breaks after its placeholder. Under such
+    a value the scrub withholds a city line the detector's gap would not
+    reach, and a postal-code line the scrub does not read there is not
+    counted.
   - **Neither withheld nor counted**: a city line more than two blank lines
-    below a withheld line, and a street line ending on `Dr`, `Ct` or `Pl`,
+    below a withheld line, or past a page break's form feed; a postal-code
+    line more than two line breaks' worth of blank lines below a placeholder
+    in the scrubbed text; and a street line ending on `Dr`, `Ct` or `Pl`,
     or one set in capitals past the opening, whose city line is not directly
-    below it (those two are a street address only with the city line
-    adjacent, which this change leaves as it is).
+    below it or below a unit line directly under it (those two are a street
+    address only with the city line adjacent, which this change leaves as it
+    is).
+  - **Withheld beyond a filer's block, as the adjacent form is**: a
+    sentence ending on a street address takes a city line within two blank
+    lines below it, and a court or clerk street address takes its city line
+    with it.
 
   No prompt byte and no field a digest reads moves: `uv run fedcourts
   process-digest --all` prints `proc-v24` with the Court's six digests and
@@ -22711,20 +22728,29 @@ freeze commit is recorded here.
   the 59,982 live-slice SCOTUS rows, 10,284 dockets are read as
   self-represented and 24,498 of their documents are shape-scrubbed. This
   change withholds 359 more spans across 199 of them and none fewer. By the
-  parent's own detector on the parent's scrub @@BASE_FALSE@@ documents are
-  recorded `contact_scrubbed: false`; at this commit 761 are, with
-  @@T2F@@ moving from `true` to `false` (the summary lane then withholds
-  them) and @@F2T@@ from `false` to `true`. Read with this commit's detector
-  on both scrubs, the documents carrying the `city-line` shape on their
-  opening or closing are 394 at the parent and 395 here. On the 6,000
+  parent's own detector on the parent's scrub 728 documents are recorded
+  `contact_scrubbed: false`; at this commit 761 are, with 33 moving from
+  `true` to `false` (the summary lane then withholds them) and none from
+  `false` to `true`; every document shape-scrubbed here was shape-scrubbed
+  at the parent. Read with this commit's detector on both scrubs, the
+  documents flagged on their opening or closing are 760 at the parent and
+  761 here, 394 and 395 of them on the `city-line` shape: 32 of the 33 move
+  on the detector's wider gap alone, a postal-code line the city-line shape
+  does not read sitting past a blank line under a line withheld at both
+  commits, and one moves because a city line withheld here puts the
+  placeholder above such a line (`scotus/9526000698`, its application,
+  found on the sample below; the split of the 33 is the difference of the
+  two counts, not a per-document reading). On the 6,000
   live-slice rows with the highest case ids, the change withholds 104 more
   lines across 54 documents, 103 of them city lines and one a unit line; 85
   sit past one blank line and 5 past two, and 14 read as past three in the
-  scrubbed text because the docket's own address value was matched across
-  two line breaks, with one blank line after it in the stored text. A
-  reading of the masked shapes (letters and digits replaced) of the first 70
-  found each a city, a state and a ZIP code under a withheld line, and none
-  a sentence. The widened gap was set at two before the census ran, so the
+  scrubbed text; on the two dockets checked among those 14
+  (`scotus/73282362`, `scotus/73283328`) the docket's own address value was
+  matched across two line breaks, with one blank line after it in the stored
+  text. A reading of the masked shapes (letters and digits replaced) of the
+  first 70 of the 104, in descending case-id order, found each a city, a
+  state and a ZIP code under a withheld line, and none a sentence. Ten of
+  the 33 documents that move to `false` are on those rows. The widened gap was set at two before the census ran, so the
   figures are not in-sample to it. The span figure is an upper bound on what
   a post-change cell reads differently, since a docket provisions only when
   an event on it is owed.
@@ -22770,8 +22796,8 @@ freeze commit is recorded here.
   commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
 
   The runnable effect check once it is live:
-  - `uv run pytest tests/test_documents.py -k "double_spaced or blank"` is
-    green;
+  - `uv run pytest tests/test_documents.py -k "double_spaced or
+    blank_separated or blank_lines or past_the_gap or blank_gap"` is green;
   - `uv run fedcourts process-digest --all` prints the same label and digests
     at the carrying merge as at its first parent;
   - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
