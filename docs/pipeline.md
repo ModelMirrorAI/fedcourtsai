@@ -101,7 +101,12 @@ week-old snapshot when one exists — else the newest,
 replay calibration vs the modern-cert deny base rate with the sample size beside
 every number, per-predictor evaluation-score distributions, and live-frontier
 readiness — each sub-block shown only once its feed exists), **spend & cost**
-(the `usage.json` ledger + Actions minutes from run durations), **agent signals**
+(the `usage.json` ledger + Actions minutes from run durations, and, as
+`measured_spend`, the spend backstop's own trailing-window total by source: agent
+cells, summaries and topic-labeler runs. The snapshot's `spend` block is
+cumulative and holds the agent cells alone, so a figure read against the
+auto-release budget or the backstop's ceiling is `measured_spend.total_usd`,
+never a difference between two snapshots' `spend` totals), **agent signals**
 (the committed `flags.json` / `tooling.json` and evaluator leakage gradings,
 scoped to a recent window so old, fixed flags age out of the summary — the
 `agent-feedback` issue and the raw ledger still keep every flag; the flags
