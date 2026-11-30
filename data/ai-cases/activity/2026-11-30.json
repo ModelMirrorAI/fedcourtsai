@@ -1,0 +1,23 @@
+{
+  "available": [
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-11-25",
+      "docket_id": 68117049,
+      "docket_number": "1:23-cv-11195",
+      "documents": 1,
+      "entry_id": 486987650,
+      "entry_number": 1907,
+      "kind": "exhibits",
+      "motion": "summary-judgment",
+      "url": "https://www.courtlistener.com/docket/68117049/1907/the-new-york-times-company-v-microsoft-corporation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-11-30",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

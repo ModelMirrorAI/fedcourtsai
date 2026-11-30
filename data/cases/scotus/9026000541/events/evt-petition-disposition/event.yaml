@@ -1,0 +1,13 @@
+case_id: scotus/9026000541
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-petition-disposition
+kind: petition
+moment: distribution
+opened_at: '2026-10-22'
+resolved: false
+schema_version: '1.0'
+stage: cert
+title: Gino Mario Recchia, III, Individually and as Owner of Mass Armament, LLC, et
+  al. v. Andrea J. Campbell, Attorney General of Massachusetts, et al.

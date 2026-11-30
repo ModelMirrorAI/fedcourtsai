@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000541",
+  "run_id": "20261129T141633Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp:courtlistener"
+  ],
+  "helpful": [
+    "provisioned decision-below.txt and petition.txt (Footnote 6 identified the granted consolidated AR-15 merits cases Nos. 25-238 and 25-566 that missed same-question.json's 0.5 threshold)",
+    "fedcourts query --docket-number (confirmed live OT2026 merits status and SG amicus participation in Nos. 25-238 and 25-566, plus GVR distribution-count priors)",
+    "record/context.json and metrics/statpack.md (cert_anchor, cert_amicus_line, and salience/relist/amicus base rates)",
+    "mcp:courtlistener (verified June 2026 Second Amendment merits decisions in Wolford v. Lopez and United States v. Hemani)"
+  ],
+  "gaps": [
+    "fedcourts query filter by originating_court or party/attorney substring on SCOTUS cert rows",
+    "same-question.json per-QP matching when a multi-question petition bundles a core shared QP with an idiosyncratic secondary QP"
+  ],
+  "notes": "Provisioned documents were complete and clean. Per-QP similarity in same-question.json would help surface granted lead cases when a trailer petition adds a secondary constitutional claim that dilutes full-text cosine similarity below 0.5."
+}
