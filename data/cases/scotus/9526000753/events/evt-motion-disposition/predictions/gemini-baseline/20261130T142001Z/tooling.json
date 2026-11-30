@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261130T142001Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_schema)"
+  ],
+  "helpful": [
+    "Full un-truncated application.txt including Appendix A (the Florida Supreme Court's November 24, 2026 opinion) made all state procedural bars and record facts immediately verifiable.",
+    "metrics/statpack.json interim per-Term applicant_cuts clearly separated private capital stay applications (10/288 over OT2016-OT2025, 0/88 in OT2024-OT2025) from state/federal stay-vacatur applications.",
+    "fedcourts query by docket number quickly surfaced the live Conference distribution status of companion petitions Jackson v. Florida (26-76) and Hunt v. Florida (26-78) as well as escalation signals on recent Florida capital stay priors (Overton 26A686, Trotter 25A926).",
+    "CourtListener RECAP document search confirmed the post-filing status of the parallel S.D. Fla. habeas docket (1:08-cv-22909)."
+  ],
+  "gaps": [
+    "A --capital or --application-kind filter on fedcourts query would allow filtering substantive capital stay applications directly without piping output through grep.",
+    "CourtListener's SCOTUS opinion index inconsistently captures chambers/order-list statements respecting denial of stays (e.g., Trotter 25A926 / Bowles 19-5617)."
+  ],
+  "notes": "Clean forward-mode interim arrival cell with complete document provisioning."
+}

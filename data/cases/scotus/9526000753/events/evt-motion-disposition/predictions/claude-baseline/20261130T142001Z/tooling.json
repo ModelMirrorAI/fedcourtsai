@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261130T142001Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "The applicant-class by capital table in the interim section",
+    "--docket-number lookups for the petitions the application asks to be held for"
+  ],
+  "gaps": [
+    "No filter for capital stay applications from one state court, to pull the recent Florida warrant-stage dispositions as a set",
+    "No published rate for referral or noted dissents among capital applications"
+  ],
+  "notes": "The petitions the application names (26-76, 26-78) were not staged under record/related because the docket links only 26-6246; I looked them up by docket number."
+}
