@@ -22655,3 +22655,130 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-docket-order-day-writing' in {b.name for b in H})"`
     prints `True`.
+- **The city line of a double-spaced mailing block is withheld, and a
+  postal-code line left past blank lines below a withheld line is counted;
+  recorded 2026-11-30.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261126T141900Z`, that the
+  staged application of `scotus/9526000752` (`evt-motion-disposition`) kept
+  part of a self-represented applicant's mailing address in its signature
+  block while its manifest row read `contact_residuals: 0`. Read from the
+  content store: the filing is double-spaced, so one blank line sits between
+  the street line, which the scrub withheld, and the "City, State ZIP" line
+  under it. The city line was read only as the line directly below a
+  withheld street address or box, so the blank line kept it out, and the
+  `city-line` residual shape read the same adjacent line and nothing past
+  it, so nothing reported the miss.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
+  `contact_residuals`):
+  - **A mailing block is read past blank lines.** The city line is withheld
+    below a line ending on a withheld street address or box where the two
+    are adjacent or have one or two blank lines between them
+    (`MAILING_BLOCK_BLANK_LINES`), a blank line being one of blanks and tabs
+    alone. A unit line between the two is read the same way on either side
+    of it. A line of anything else between them, or a third blank line, ends
+    the block, and the city line is left alone as one on its own is.
+  - **The `city-line` residual shape reads the same gap**: a state and a ZIP
+    code on a line the scrub's city-line shape does not read, below a line
+    ending on the placeholder (or below a unit line under one), adjacent or
+    past one or two blank lines. Like every residual shape it withholds
+    nothing and is read on the opening and closing alone.
+  - **Neither withheld nor counted**: a city line more than two blank lines
+    below a withheld line, and a street line ending on `Dr`, `Ct` or `Pl`,
+    or one set in capitals past the opening, whose city line is not directly
+    below it (those two are a street address only with the city line
+    adjacent, which this change leaves as it is).
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, with and without the change.
+
+  **The executed check.** `scotus/9526000752`, provisioned from the
+  production content store on 2026-11-30 (blob
+  `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92`, newest
+  pull 2026-11-30, newest stored snapshot row 2026-07-13): at the parent
+  `provision-snapshot` withholds 10 details on the application, its one
+  stored document, and at this commit 11, with `contact_residuals: 0` at
+  both. The line below the withheld street line in the signature block is
+  the placeholder where it was a city, a two-letter state and a five-digit
+  ZIP code, and the courthouse address further down the same document,
+  whose city line sits under a line that is not withheld, is unchanged.
+
+  **The population**, over the same blob with
+  `scripts/checks/contact_scrub_residual_census.py --base` the parent: of
+  the 59,982 live-slice SCOTUS rows, 10,284 dockets are read as
+  self-represented and 24,498 of their documents are shape-scrubbed. This
+  change withholds 359 more spans across 199 of them and none fewer. By the
+  parent's own detector on the parent's scrub @@BASE_FALSE@@ documents are
+  recorded `contact_scrubbed: false`; at this commit 761 are, with
+  @@T2F@@ moving from `true` to `false` (the summary lane then withholds
+  them) and @@F2T@@ from `false` to `true`. Read with this commit's detector
+  on both scrubs, the documents carrying the `city-line` shape on their
+  opening or closing are 394 at the parent and 395 here. On the 6,000
+  live-slice rows with the highest case ids, the change withholds 104 more
+  lines across 54 documents, 103 of them city lines and one a unit line; 85
+  sit past one blank line and 5 past two, and 14 read as past three in the
+  scrubbed text because the docket's own address value was matched across
+  two line breaks, with one blank line after it in the stored text. A
+  reading of the masked shapes (letters and digits replaced) of the first 70
+  found each a city, a state and a ZIP code under a withheld line, and none
+  a sentence. The widened gap was set at two before the census ran, so the
+  figures are not in-sample to it. The span figure is an upper bound on what
+  a post-change cell reads differently, since a docket provisions only when
+  an event on it is owed.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-city-line-blank-lines`: every predictor,
+    reach `self-represented dockets`, not gradual, since provisioning reads
+    the stored documents and the next cell provisioned on an affected docket
+    reads the change. It is registered **pending** in the change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration. Its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`); until then
+    it is left out of `process_version.HARNESS_BOUNDARIES`, so no cell has a
+    side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus. A document on which the detector reads a postal-code line past
+  blank lines moves from `contact_scrubbed: true` to `false`, and the
+  summary lane then withholds it.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "double_spaced or blank"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9526000752 --event evt-motion-disposition` writes
+    `application.txt` with `contact_replacements: 11` and
+    `contact_residuals: 0` on its manifest row;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-city-line-blank-lines' in {b.name for b in H})"` prints
+    `True`.
