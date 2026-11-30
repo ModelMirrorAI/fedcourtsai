@@ -107,6 +107,39 @@ def test_lower_court_facts_tolerates_absent_and_unparseable_values() -> None:
     assert facts.judgment_date is None
 
 
+@pytest.mark.parametrize(
+    "served",
+    [
+        "April 9, 2025 <br>Rule 12.4",
+        "April 9, 2025<br>Rule 12.4",
+        "April 9, 2025 <BR/>Rule 12.4",
+        "April 9, 2025 <br />Rule 12.4<br>",
+        "Apr 9, 2025 <br>Rule 12.4",
+        "04/09/2025 <br>Rule 12.4",
+    ],
+)
+def test_lower_court_facts_reads_the_date_ahead_of_a_note_on_its_own_line(served: str) -> None:
+    # A petition that seeks review of more than one judgment carries a Rule 12.4
+    # note under the judgment date, in the same field.
+    assert _facts(LowerCourtDecision=served).judgment_date == _JUDGMENT
+    assert _facts(LowerCourtRehearingDenied=served).rehearing_denied == _JUDGMENT
+
+
+@pytest.mark.parametrize(
+    "served",
+    [
+        "<br>Rule 12.4",
+        "Rule 12.4",
+        "Rule 12.4 <br>April 9, 2025",
+        "April 9, 2025 Rule 12.4",
+        "April 9, 2025 and May 1, 2025 <br>Rule 12.4",
+        "sometime <br>April 9, 2025",
+    ],
+)
+def test_lower_court_facts_reads_no_date_where_none_leads_the_field(served: str) -> None:
+    assert _facts(LowerCourtDecision=served).judgment_date is None
+
+
 def test_split_lower_numbers_keeps_order_and_drops_duplicates() -> None:
     assert split_lower_numbers("(2025-1812, 2025-1813)") == ["2025-1812", "2025-1813"]
     assert split_lower_numbers("(21-1; 21-1; 21-2)") == ["21-1", "21-2"]

@@ -5,7 +5,9 @@ supremecourt.gov docket JSON carries the facts that identify it: the lower
 court's name (``LowerCourt``), its case number or numbers
 (``LowerCourtCaseNumbers``), the judgment date (``LowerCourtDecision``) and,
 where one was denied, the date rehearing was denied
-(``LowerCourtRehearingDenied``). This module joins those facts to
+(``LowerCourtRehearingDenied``). A date field can carry a note on a line
+under its date (the Court marks a petition that seeks review of more than one
+judgment with ``Rule 12.4`` there) and reads as its date. This module joins those facts to
 CourtListener and reports what it finds there — the lower court's docket row,
 the opinion cluster dated on the judgment date (or the one that follows a
 judgment entered by order), whether that opinion carries a
@@ -517,12 +519,30 @@ def _text(value: object) -> str | None:
     return stripped or None
 
 
+#: The date formats a docket JSON date field is served in.
+_SERVED_DATE_FORMATS = ("%B %d, %Y", "%b %d, %Y", "%m/%d/%Y")
+
+#: A date field that carries a note under its date: the date, an HTML line
+#: break, then the note. The Court marks a petition that seeks review of more
+#: than one judgment this way (``"April 9, 2025 <br>Rule 12.4"``).
+_DATE_THEN_NOTE_RE = re.compile(r"^(?P<date>.+?)\s*<br\s*/?>", re.IGNORECASE | re.DOTALL)
+
+
 def _served_date(value: object) -> date | None:
-    """A docket JSON date (``"April 9, 2025"``), or ``None`` when it is not one."""
+    """A docket JSON date (``"April 9, 2025"``), or ``None`` when it is not one.
+
+    A field that carries a note on a line of its own under the date
+    (``"April 9, 2025 <br>Rule 12.4"``) reads as its date. A field with no
+    date ahead of the line break, or with other text beside the date, is not
+    a date.
+    """
     text = _text(value)
     if text is None:
         return None
-    for fmt in ("%B %d, %Y", "%b %d, %Y", "%m/%d/%Y"):
+    noted = _DATE_THEN_NOTE_RE.match(text)
+    if noted is not None:
+        text = noted["date"]
+    for fmt in _SERVED_DATE_FORMATS:
         try:
             return datetime.strptime(text, fmt).date()
         except ValueError:
