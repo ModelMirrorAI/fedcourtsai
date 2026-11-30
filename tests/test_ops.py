@@ -410,7 +410,7 @@ def test_measured_spend_window_carries_the_backstops_total_by_source() -> None:
     md = ops.render_markdown(report)
     # The budget's total is stated beside the cumulative cell ledger, by source.
     assert "Trailing 30d measured spend **$1,080.00**" in md
-    assert "agent cells $900.00 (800)" in md and "topic labeler $100.00" in md
+    assert "agent cells $900.00 (800 cells)" in md and "topic labeler $100.00" in md
 
 
 def test_render_markdown_omits_measured_spend_when_the_snapshot_has_none() -> None:

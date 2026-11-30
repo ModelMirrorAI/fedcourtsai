@@ -18435,6 +18435,12 @@ def ops_report(  # noqa: PLR0913 - one option per independent read-only feed
         data_health=data_health,
         open_triggers=open_triggers,
     )
+    # Written before the spend read below, which raises on a summary or labeler
+    # record that will not parse: the data-health verdict is what names a bad file.
+    if data_health_out is not None:
+        data_health_out.parent.mkdir(parents=True, exist_ok=True)
+        data_health_out.write_text(render_data_health(data_health))
+    _write_discovery_alarm(discovery_frontier_out, frontier)
     report = report.model_copy(
         update={
             "measured_spend": _measured_spend_window(
@@ -18445,10 +18451,6 @@ def ops_report(  # noqa: PLR0913 - one option per independent read-only feed
     )
     if json_out is not None:
         write_json(json_out, report)
-    if data_health_out is not None:
-        data_health_out.parent.mkdir(parents=True, exist_ok=True)
-        data_health_out.write_text(render_data_health(data_health))
-    _write_discovery_alarm(discovery_frontier_out, frontier)
     analytics = _weekly_analytics(settings.metrics_root)
     production = _weekly_production(settings.data_root, settings.config_root, _parse_when(when))
     if digest_out is not None:

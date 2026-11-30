@@ -2467,7 +2467,7 @@ def _render_measured_spend(measured: MeasuredSpendWindow | None) -> list[str]:
     return [
         "",
         f"Trailing {measured.window_days}d measured spend **${measured.total_usd:,.2f}**: "
-        f"agent cells ${measured.cells_usd:,.2f} ({measured.cells}), summaries "
+        f"agent cells ${measured.cells_usd:,.2f} ({measured.cells} cells), summaries "
         f"${measured.summaries_usd:,.2f}, topic labeler ${measured.labeler_usd:,.2f}. "
         "This is the total the auto-release budget and the spend backstop are read "
         "against; the cumulative figure above holds the agent cells alone, and test "
