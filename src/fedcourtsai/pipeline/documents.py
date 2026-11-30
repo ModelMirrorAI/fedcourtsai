@@ -3499,9 +3499,11 @@ _OHIO_REPORTER = (
 # speck read as `?` or `.`). A word or a number after it is another line's
 # shape.
 # On its own the line is left alone, since the Court's own address line is set
-# the same way; it is withheld only as the line directly below a line ending on
-# a withheld street address or box (`_city_line_spans`), and it is what makes a
-# street line ending on `Dr`, `Ct` or `Pl` an address (`_SHORT_SUFFIX_STREET_RE`).
+# the same way; it is withheld only as the line below a line ending on a
+# withheld street address or box, directly or past the few blank lines a
+# double-spaced filing sets between the two (`_city_line_spans`), and directly
+# below one it is what makes a street line ending on `Dr`, `Ct` or `Pl` an
+# address (`_SHORT_SUFFIX_STREET_RE`).
 # Every gap is `[ \t]`, so the line never reaches past its own line break.
 _STATE_NAMES = (
     "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|"
@@ -3532,14 +3534,22 @@ _STREET_LINE_TAIL_RE = re.compile(r"[ \t.,]*(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)?[
 
 # A mailing block's unit set on a line of its own between the street line and
 # the city line (`Suite 12`, `Apt. 4B`, `# 12`), the whole of its line. It is
-# withheld, with the city line below it, only where the line above it ends on
-# a withheld street address or box (`_city_line_spans`): on its own a line
+# withheld, with the city line below it, only where the line above it (past
+# any blank lines of a double-spaced block) ends on a withheld street address
+# or box (`_city_line_spans`): on its own a line
 # reading `Room 5` is as often a heading or a caption's courtroom.
 _UNIT_WORDS = (
     "Apt|Apartment|Suite|Ste|Unit|Floor|Fl|Rm|Room|No|APT|APARTMENT|SUITE|STE|UNIT|FLOOR|ROOM"
 )
 _UNIT_LINE = rf"[ \t]*+(?:(?:{_UNIT_WORDS})\b\.?[ \t]*+#?|#)[ \t]*+[\w-]{{1,8}}[ \t.,]*+"
 _UNIT_LINE_RE = re.compile(rf"{_UNIT_LINE}\r?\Z")
+
+# The blank lines a mailing block may hold between two of its lines and still
+# be read as one block: a double- or triple-spaced filing sets one or two
+# between its street line and its city line. A wider gap is a new block, and
+# the city line under it is left alone as a city line on its own is.
+MAILING_BLOCK_BLANK_LINES = 2
+_BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 
 # What follows a street line for it to open a mailing block: a "City, State
 # ZIP" line directly below it, or below a unit line directly below it, with
@@ -3855,8 +3865,9 @@ class ScrubbedText:
 # the abbreviation `Cir`, which is a circuit), and one ending on `Dr`, `Ct` or
 # `Pl` with a "City, State ZIP" line directly below it, which is the only
 # reading of a city line on its own that it counts, since the Court's own
-# address line is set that way; a state and a ZIP code on a line directly
-# below a withheld line that the scrub's city-line shape does not read (a word
+# address line is set that way; a state and a ZIP code on a line below a
+# withheld line, directly or past the blank lines of a double-spaced block,
+# that the scrub's city-line shape does not read (a word
 # after the ZIP code, a city in lower case), which below a withheld street or
 # box is a mailing block's second line the scrub took the first of;
 # `box` and a number in any case; and an `@` with two letters or digits on
@@ -3895,9 +3906,10 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
     rf"{_CITY_LINE}",
     re.MULTILINE,
 )
-# A postal-code line the scrub left directly below a line ending on a withheld
-# detail (punctuation or a compass quadrant may follow it), or below a unit
-# line under one: a state, then a ZIP code as the city line reads it, anywhere
+# A postal-code line the scrub left below a line ending on a withheld detail
+# (punctuation or a compass quadrant may follow it), or below a unit line
+# under one, directly or past the blank lines of a double-spaced block
+# (`MAILING_BLOCK_BLANK_LINES`): a state, then a ZIP code as the city line reads it, anywhere
 # on a line of bounded length, whatever else the scan set before or after it.
 # The state is one of the postal codes, initials, or a name; any two capitals
 # would count a reporter (`42 US 12345`). A line the scrub's own city-line
@@ -3916,7 +3928,8 @@ _RESIDUAL_STATE = (
 _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{re.escape(CONTACT_PLACEHOLDER)}"
     r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?\r?\n"
-    rf"(?:{_UNIT_LINE}\r?\n)?"
+    rf"{_BLOCK_BLANK_LINES}"
+    rf"(?:{_UNIT_LINE}\r?\n{_BLOCK_BLANK_LINES})?"
     rf"(?!{_CITY_LINE})"
     rf"[^\n]{{0,80}}?{_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++"
     rf"{_ZIP_CODE}(?![\w-])[^\n]{{0,40}}+$",
@@ -3998,14 +4011,17 @@ def _merged_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
 
 def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """The "City, State ZIP" lines directly below a line ending on one of ``spans``.
+    """The "City, State ZIP" lines below a line ending on one of ``spans``.
 
     ``spans`` are the withheld street addresses and boxes. A mailing block's
     second line carries the filer's city and ZIP code, and is withheld with the
     line above it where that line ends on one of them (punctuation or a compass
     quadrant may follow it). Where the block sets its unit on a line of its own
     between the two (`_UNIT_LINE_RE`), the unit line and the city line below it
-    are both withheld. Each is withheld as a span of its
+    are both withheld. A double-spaced filing sets blank lines between the
+    lines of its block, so "the line above" is the nearest line that is not
+    blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines up; a line
+    of anything else between the two ends the block. Each is withheld as a span of its
     own, so the block's lines each keep a placeholder rather than one spanning
     the line break. A city line under anything else is left alone, since the
     Court's own address line is set the same way with no street line above it;
@@ -4025,19 +4041,29 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
         lead = len(line) - len(line.lstrip(" \t"))
         return line_start + lead, line_start + len(line.rstrip(" \t\r"))
 
+    def line_above(line_start: int) -> tuple[int, int] | None:
+        # The nearest line above that is not blank, within the block's gap.
+        for _ in range(MAILING_BLOCK_BLANK_LINES + 1):
+            if line_start == 0:
+                return None
+            above_end = line_start - 1
+            above_start = text.rfind("\n", 0, above_end) + 1
+            if text[above_start:above_end].strip(" \t\r"):
+                return above_start, above_end
+            line_start = above_start
+        return None
+
     for match in _CITY_LINE_RE.finditer(text):
         line_start = match.start()
-        if line_start == 0:
+        above = line_above(line_start)
+        if above is None:
             continue
-        above_end = line_start - 1
-        above_start = text.rfind("\n", 0, above_end) + 1
-        if ends_on_withheld(above_start, above_end):
+        if ends_on_withheld(*above):
             found.append(trimmed(line_start, line_start + len(match.group())))
-        elif above_start > 0 and _UNIT_LINE_RE.match(text, above_start, above_end):
-            street_end = above_start - 1
-            street_start = text.rfind("\n", 0, street_end) + 1
-            if ends_on_withheld(street_start, street_end):
-                found.append(trimmed(above_start, above_end))
+        elif _UNIT_LINE_RE.match(text, *above):
+            street = line_above(above[0])
+            if street is not None and ends_on_withheld(*street):
+                found.append(trimmed(*above))
                 found.append(trimmed(line_start, line_start + len(match.group())))
     return found
 
@@ -4071,10 +4097,11 @@ def scrub_contact_details(
     readings a scan makes, and the blank-separated spelling where a label or a
     line of its own says what it is), a post-office box, and a street address
     (house number, name, street type, and any unit after it), with the "City,
-    State ZIP" line directly below a line ending on a withheld street address or
-    box, or below a unit line (`Suite 12`) directly below one, which is then
-    withheld too — each withheld as a span of its own, so each line keeps its
-    placeholder.
+    State ZIP" line below a line ending on a withheld street address or
+    box, or below a unit line (`Suite 12`) below one, which is then
+    withheld too, each read directly below or past the one or two blank lines
+    of a double-spaced block — each withheld as a span of its own, so each
+    line keeps its placeholder.
     Nothing else is a target — a
     docket number, a date, a pin cite and a reporter citation all lack the
     shapes above, which is why the patterns are anchored on what a contact
@@ -4108,6 +4135,8 @@ def scrub_contact_details(
     than a street type; a city/state/ZIP line under anything but a withheld
     street address or box, which is left alone because the two-letter state
     and five-digit ZIP shape is also how the Court's own address line is set;
+    a city line more than `MAILING_BLOCK_BLANK_LINES` blank lines below a
+    withheld street address or box;
     a city line below a withheld one with a word after its ZIP code or its
     city in lower case, which the residual detector counts, and one whose
     state code is in lower case or whose `+4` is set off by a blank alone,
