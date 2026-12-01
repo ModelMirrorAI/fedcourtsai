@@ -23110,8 +23110,8 @@ freeze commit is recorded here.
   that is the three events and no other. No skill movement is predicted,
   and the slice reports no skill figure.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-01` (merge
+  commit `c78a3438b4f3eee35cc1f3e4f05cba50530ffdc6`, merged `2026-12-01T16:26:19Z`).
 
   The runnable effect check once it is live:
   - the first pull window's watchlist refresh on the promoted code logs
@@ -23254,8 +23254,8 @@ freeze commit is recorded here.
   the reading of the committed forecasts frozen on the `dist-v2` count.
   Until the activation, 26-502 stays at count 2 and band `elevated`.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-01` (merge
+  commit `c78a3438b4f3eee35cc1f3e4f05cba50530ffdc6`, merged `2026-12-01T16:26:19Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run python -c "from fedcourtsai.pipeline.salience import
@@ -23398,8 +23398,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-01` (merge
+  commit `c78a3438b4f3eee35cc1f3e4f05cba50530ffdc6`, merged `2026-12-01T16:26:19Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_document_coverage.py -k "named_reply"` is

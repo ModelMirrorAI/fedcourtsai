@@ -1,12 +1,12 @@
 {
-  "cases": 443,
+  "cases": 445,
   "cases_at_court_next_conference": 45,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-04",
   "coverage": [
     {
-      "cases": 404,
+      "cases": 406,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1326,
+  "current_reads": 1332,
   "declared_no_view": 29,
   "frozen_process": {
     "digests": [
@@ -6129,124 +6129,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Quinones",
-      "caption": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000568",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Class-wide challenge to the government's reading of 8 U.S.C. 1225(b)(2)(A) mandating no-bond detention of every alien present without admission \u2014 an issue of national reach, though this petition rides as a hold behind the granted lead case.",
-          "big_case_score": 0.8,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261029T184840Z"
-        },
-        {
-          "big_case_rationale": "The underlying statutory question governs access to bond hearings for a broad population of immigrants arrested inside the United States, although this petition is a follow-on vehicle to an already-granted case.",
-          "big_case_score": 0.9,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261029T184840Z"
-        },
-        {
-          "big_case_rationale": "High-stakes statutory question whether 8 U.S.C. 1225(b)(2)(A) mandates detention without bond for millions of noncitizens present in the interior without admission, presented here in a class-action hold petition awaiting the lead decision in Rhoney v. Barbosa da Cunha, No. 26-104.",
-          "big_case_score": 0.72,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261030T142128Z"
-        }
-      ],
-      "docket_id": 9026000568,
-      "docket_number": "26-568",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-568.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Class-wide challenge to the government's reading of 8 U.S.C. 1225(b)(2)(A) mandating no-bond detention of every alien present without admission \u2014 an issue of national reach, though this petition rides as a hold behind the granted lead case.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261029T184840Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261029T184840Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "claude-baseline",
-              "probability": 0.56,
-              "run_id": "20261029T184840Z"
-            },
-            {
-              "big_case_rationale": "The underlying statutory question governs access to bond hearings for a broad population of immigrants arrested inside the United States, although this petition is a follow-on vehicle to an already-granted case.",
-              "big_case_score": 0.9,
-              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261029T184840Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261029T184840Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.82,
-              "run_id": "20261029T184840Z"
-            },
-            {
-              "big_case_rationale": "High-stakes statutory question whether 8 U.S.C. 1225(b)(2)(A) mandates detention without bond for millions of noncitizens present in the interior without admission, presented here in a class-action hold petition awaiting the lead decision in Rhoney v. Barbosa da Cunha, No. 26-104.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T142128Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T142128Z",
-              "confidence": 0.65,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.55,
-              "run_id": "20261030T142128Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.8067,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-29",
-      "n": 3,
-      "other_party": "Ramon Rodriguez Vazquez",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Quinones' case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Quinones' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.9,
-      "score_min": 0.72,
-      "score_range": 0.18,
-      "short_caption": "Quinones v. Ramon Rodriguez Vazquez",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "National Republican Congressional Committee",
       "caption": "National Republican Congressional Committee, et al. Applicants v. Sherrod Brown, et al.",
       "caption_event_id": "evt-brief-response-disposition",
@@ -9989,12 +9871,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-11-30",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.82,
       "score_min": 0.68,
@@ -13642,12 +13519,7 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-11-30",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.85,
       "score_min": 0.55,
@@ -14094,6 +13966,171 @@
       "score_min": 0.6,
       "score_range": 0.26,
       "short_caption": "Trump v. Cable News Network",
+      "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000630",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying question (mandatory no-bond detention of long-resident noncitizens under 8 U.S.C. 1225(b)(2)(A)) is nationally significant and this is a class case, but this petition is a follow-on to the already-granted lead case and will likely be resolved by a one-line order.",
+          "big_case_score": 0.45,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "The statutory question determines access to bond hearings for people arrested in the interior years after entering without inspection. Rhoney is already the vehicle for a nationwide answer.",
+          "big_case_score": 0.88,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "Certified statewide class challenge to mandatory no-bond detention under 8 U.S.C. 1225(b)(2)(A) for interior EWI noncitizens across a nine-circuit split, trailing already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
+          "big_case_score": 0.78,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        }
+      ],
+      "docket_id": 9026000630,
+      "docket_number": "26-630",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-630.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (no-bond mandatory detention under 8 U.S.C. 1225(b)(2)(A) for noncitizens who entered without inspection) is nationally important and affects thousands of detainees, and this is a certified New England class; but the Court already has the question under plenary review in No. 26-104, so this docket is most likely a follow-on.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261123T210705Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261123T210705Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.6,
+              "run_id": "20261123T210705Z"
+            },
+            {
+              "big_case_rationale": "The statutory rule determines access to bond hearings nationwide for people arrested inside the country after entering without inspection. The Court already has a lead case to decide it.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261123T210705Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261123T210705Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.69,
+              "run_id": "20261123T210705Z"
+            },
+            {
+              "big_case_rationale": "Underlying 8 U.S.C. 1225(b)(2)(A) mandatory-detention question and certified Massachusetts class carry major national immigration stakes, though No. 26-630 itself sits as a trailing Solicitor General hold petition behind already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261123T210705Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261123T210705Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.53,
+              "run_id": "20261123T210705Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (mandatory no-bond detention of long-resident noncitizens under 8 U.S.C. 1225(b)(2)(A)) is nationally significant and this is a class case, but this petition is a follow-on to the already-granted lead case and will likely be resolved by a one-line order.",
+              "big_case_score": 0.45,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/claude-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/claude-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.57,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "The statutory question determines access to bond hearings for people arrested in the interior years after entering without inspection. Rhoney is already the vehicle for a nationwide answer.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/codex-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/codex-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.67,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "Certified statewide class challenge to mandatory no-bond detention under 8 U.S.C. 1225(b)(2)(A) for interior EWI noncitizens across a nine-circuit split, trailing already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.61,
+              "run_id": "20261201T012406Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7033,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-13",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
+      "score_max": 0.88,
+      "score_min": 0.45,
+      "score_range": 0.43,
+      "short_caption": null,
       "status": "pending"
     },
     {
@@ -15815,113 +15852,6 @@
       "status": "pending"
     },
     {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000630",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "The underlying question (no-bond mandatory detention under 8 U.S.C. 1225(b)(2)(A) for noncitizens who entered without inspection) is nationally important and affects thousands of detainees, and this is a certified New England class; but the Court already has the question under plenary review in No. 26-104, so this docket is most likely a follow-on.",
-          "big_case_score": 0.6,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261123T210705Z"
-        },
-        {
-          "big_case_rationale": "The statutory rule determines access to bond hearings nationwide for people arrested inside the country after entering without inspection. The Court already has a lead case to decide it.",
-          "big_case_score": 0.88,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261123T210705Z"
-        },
-        {
-          "big_case_rationale": "Underlying 8 U.S.C. 1225(b)(2)(A) mandatory-detention question and certified Massachusetts class carry major national immigration stakes, though No. 26-630 itself sits as a trailing Solicitor General hold petition behind already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
-          "big_case_score": 0.55,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261123T210705Z"
-        }
-      ],
-      "docket_id": 9026000630,
-      "docket_number": "26-630",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-630.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "The underlying question (no-bond mandatory detention under 8 U.S.C. 1225(b)(2)(A) for noncitizens who entered without inspection) is nationally important and affects thousands of detainees, and this is a certified New England class; but the Court already has the question under plenary review in No. 26-104, so this docket is most likely a follow-on.",
-              "big_case_score": 0.6,
-              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261123T210705Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261123T210705Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "claude-baseline",
-              "probability": 0.6,
-              "run_id": "20261123T210705Z"
-            },
-            {
-              "big_case_rationale": "The statutory rule determines access to bond hearings nationwide for people arrested inside the country after entering without inspection. The Court already has a lead case to decide it.",
-              "big_case_score": 0.88,
-              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261123T210705Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261123T210705Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.69,
-              "run_id": "20261123T210705Z"
-            },
-            {
-              "big_case_rationale": "Underlying 8 U.S.C. 1225(b)(2)(A) mandatory-detention question and certified Massachusetts class carry major national immigration stakes, though No. 26-630 itself sits as a trailing Solicitor General hold petition behind already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261123T210705Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000630/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261123T210705Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.53,
-              "run_id": "20261123T210705Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.6767,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-11-13",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.88,
-      "score_min": 0.55,
-      "score_range": 0.33,
-      "short_caption": null,
-      "status": "pending"
-    },
-    {
       "asking_declined": null,
       "asking_party": "Trevino",
       "caption": "Jose A. Trevino, et al. v. Steven Hobbs, Secretary of State of Washington, et al.",
@@ -16155,6 +16085,236 @@
       "score_min": 0.62,
       "score_range": 0.16,
       "short_caption": "Kimberly Ann Polk v. Montgomery County Public Schools",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Quinones",
+      "caption": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated",
+      "caption_event_id": "evt-order-call-for-response-disposition",
+      "case_id": "scotus/9026000568",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying question (mandatory no-bond detention of all noncitizens present without admission) is very high-stakes, but this docket is a hold-behind for No. 26-104 and will be resolved by a derivative order, not its own decision.",
+          "big_case_score": 0.5,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "The statutory rule determines access to bond hearings for people arrested across the country, including years after entry. The immediate judgment governs a class of detainees in Tacoma, and Rhoney is already before the Court.",
+          "big_case_score": 0.87,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "High underlying stakes\u2014whether 8 U.S.C. 1225(b)(2)(A) mandates no-bond detention for millions of unadmitted interior noncitizens in a certified Rule 23(b)(2) class action\u2014moderated as a follow-on SG hold petition behind already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
+          "big_case_score": 0.65,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        }
+      ],
+      "docket_id": 9026000568,
+      "docket_number": "26-568",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-568.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-call-for-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (mandatory no-bond detention of all noncitizens present without admission) is very high-stakes, but this docket is a hold-behind for No. 26-104 and will be resolved by a derivative order, not its own decision.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "The statutory rule determines access to bond hearings for people arrested across the country, including years after entry. The immediate judgment governs a class of detainees in Tacoma, and Rhoney is already before the Court.",
+              "big_case_score": 0.87,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.68,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "High underlying stakes\u2014whether 8 U.S.C. 1225(b)(2)(A) mandates no-bond detention for millions of unadmitted interior noncitizens in a certified Rule 23(b)(2) class action\u2014moderated as a follow-on SG hold petition behind already-granted lead vehicle Rhoney v. Barbosa da Cunha (No. 26-104).",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.63,
+              "run_id": "20261201T012406Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Class-wide challenge to the government's reading of 8 U.S.C. 1225(b)(2)(A) mandating no-bond detention of every alien present without admission \u2014 an issue of national reach, though this petition rides as a hold behind the granted lead case.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261029T184840Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261029T184840Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.56,
+              "run_id": "20261029T184840Z"
+            },
+            {
+              "big_case_rationale": "The underlying statutory question governs access to bond hearings for a broad population of immigrants arrested inside the United States, although this petition is a follow-on vehicle to an already-granted case.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261029T184840Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261029T184840Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.82,
+              "run_id": "20261029T184840Z"
+            },
+            {
+              "big_case_rationale": "High-stakes statutory question whether 8 U.S.C. 1225(b)(2)(A) mandates detention without bond for millions of noncitizens present in the interior without admission, presented here in a class-action hold petition awaiting the lead decision in Rhoney v. Barbosa da Cunha, No. 26-104.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T142128Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T142128Z",
+              "confidence": 0.65,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.55,
+              "run_id": "20261030T142128Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The question (mandatory no-bond detention of everyone present without admission) is very high-stakes nationally, but this docket is a held follower of the granted lead case No. 26-104, so its own disposition will be derivative.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/claude-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/claude-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.62,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "The class judgment covers detainees in Tacoma, and the statutory question determines access to bond hearings for people arrested in the interior across the country.",
+              "big_case_score": 0.92,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/codex-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/codex-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.65,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "Whether 8 U.S.C. 1225(b)(2)(A) mandates detention without bond for millions of unadmitted noncitizens apprehended in the U.S. interior\u2014reversing nearly 30 years of post-IIRIRA practice across seven circuits\u2014is a major national immigration enforcement question, though No. 26-568 arrives as a follow-on SG hold petition behind granted lead case Rhoney v. Barbosa da Cunha (No. 26-104).",
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000568/events/evt-petition-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "confidence": 0.66,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.57,
+              "run_id": "20261201T012406Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Andre Quinones, Acting Director of the Seattle Field Office of U.S. Immigration and Customs Enforcement, et al. v. Ramon Rodriguez Vazquez, Individually and on Behalf of All Others Similarly Situated"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6733,
+      "moment": "evt-order-call-for-response-disposition",
+      "moment_opened_at": "2026-11-30",
+      "n": 3,
+      "other_party": "Ramon Rodriguez Vazquez",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Quinones' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Quinones' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        },
+        {
+          "date": "2026-12-30",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
+      "score_max": 0.87,
+      "score_min": 0.5,
+      "score_range": 0.37,
+      "short_caption": "Quinones v. Ramon Rodriguez Vazquez",
       "status": "pending"
     },
     {
@@ -29635,6 +29795,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Prestige Brand Holdings",
+      "caption": "Prestige Brand Holdings, Inc., et al. v. L.A. International Corp., et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000688",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Would be the Court's first Robinson-Patman Act decision since Volvo Trucks (2006) and would set the competitive-injury threshold for secondary-line price-discrimination suits nationwide; significant to antitrust and retail-pricing practice, modest general newsworthiness.",
+          "big_case_score": 0.4,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "The injury threshold affects nationwide supplier discounts, private treble-damages suits and federal enforcement in a specific area of antitrust law.",
+          "big_case_score": 0.56,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        },
+        {
+          "big_case_rationale": "If decided, this would be the Supreme Court's first Robinson-Patman Act decision in twenty years (since Volvo Trucks in 2006), determining whether secondary-line price-discrimination liability under 15 U.S.C. \u00a7 13(a) requires substantial competitive harm across national wholesale and big-box club-store pricing.",
+          "big_case_score": 0.58,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261201T012406Z"
+        }
+      ],
+      "docket_id": 9026000688,
+      "docket_number": "26-688",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-688.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Would be the Court's first Robinson-Patman Act decision since Volvo Trucks (2006) and would set the competitive-injury threshold for secondary-line price-discrimination suits nationwide; significant to antitrust and retail-pricing practice, modest general newsworthiness.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.13,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "The injury threshold affects nationwide supplier discounts, private treble-damages suits and federal enforcement in a specific area of antitrust law.",
+              "big_case_score": 0.56,
+              "cell_path": "data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261201T012406Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.24,
+              "run_id": "20261201T012406Z"
+            },
+            {
+              "big_case_rationale": "If decided, this would be the Supreme Court's first Robinson-Patman Act decision in twenty years (since Volvo Trucks in 2006), determining whether secondary-line price-discrimination liability under 15 U.S.C. \u00a7 13(a) requires substantial competitive harm across national wholesale and big-box club-store pricing.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000688/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261201T012406Z",
+              "confidence": 0.72,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.18,
+              "run_id": "20261201T012406Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Prestige Brand Holdings, Inc., et al. v. L.A. International Corp., et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5133,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-11-30",
+      "n": 3,
+      "other_party": "L.A. International",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Prestige Brand Holdings' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Prestige Brand Holdings' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-30",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.58,
+      "score_min": 0.4,
+      "score_range": 0.18,
+      "short_caption": "Prestige Brand Holdings v. L.A. International",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Scanlan",
       "caption": "David M. Scanlan, Secretary of State of New Hampshire, et al. v. Coalition for Open Democracy",
       "caption_event_id": "evt-brief-response-disposition",
@@ -31281,12 +31564,7 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-11-30",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.6,
       "score_min": 0.3,
@@ -35446,6 +35724,124 @@
       "score_min": 0.4,
       "score_range": 0.08,
       "short_caption": "Maxwell v. Dinis",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Gonzalez",
+      "caption": "Ricardo Gonzalez v. Florida, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000753",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A warrant-stage capital stay application: life-or-death for the applicant and tied to pending petitions on non-unanimous death recommendations, but one of many such Florida applications with little doctrinal reach of its own.",
+          "big_case_score": 0.3,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261130T142001Z"
+        },
+        {
+          "big_case_rationale": "Gonzalez\u2019s life is at stake, and a ruling on Florida\u2019s deadline for intellectual-disability claims or its 8\u20134 death recommendations could reach other prisoners.",
+          "big_case_score": 0.68,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261130T142001Z"
+        },
+        {
+          "big_case_rationale": "Staying a Florida execution on a 25-year-final 8-4 jury death sentence would signal potential collateral reach for pending nonunanimous-jury review, though bounded to legacy capital sentences rather than nationwide policy.",
+          "big_case_score": 0.35,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261130T142001Z"
+        }
+      ],
+      "docket_id": 9526000753,
+      "docket_number": "26A753",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a753.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A warrant-stage capital stay application: life-or-death for the applicant and tied to pending petitions on non-unanimous death recommendations, but one of many such Florida applications with little doctrinal reach of its own.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.03,
+              "run_id": "20261130T142001Z"
+            },
+            {
+              "big_case_rationale": "Gonzalez\u2019s life is at stake, and a ruling on Florida\u2019s deadline for intellectual-disability claims or its 8\u20134 death recommendations could reach other prisoners.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261130T142001Z"
+            },
+            {
+              "big_case_rationale": "Staying a Florida execution on a 25-year-final 8-4 jury death sentence would signal potential collateral reach for pending nonunanimous-jury review, though bounded to legacy capital sentences rather than nationwide policy.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261130T142001Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ricardo Gonzalez v. Florida, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.4433,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-11-29",
+      "n": 3,
+      "other_party": "Florida",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Gonzalez gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gonzalez does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.68,
+      "score_min": 0.3,
+      "score_range": 0.38,
+      "short_caption": "Gonzalez v. Florida",
       "status": "pending"
     },
     {
@@ -64996,5 +65392,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1288
+  "scored_reads": 1294
 }
