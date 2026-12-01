@@ -1612,16 +1612,16 @@
     },
     {
       "name": "scrub-city-line-blank-lines",
-      "merge": null,
-      "at": null,
+      "merge": "561a00ec458096573696da8cdb9a77009be1e172",
+      "at": "2026-11-30T21:41:26Z",
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
     },
     {
       "name": "lower-court-judgment-date-note",
-      "merge": null,
-      "at": null,
+      "merge": "561a00ec458096573696da8cdb9a77009be1e172",
+      "at": "2026-11-30T21:41:26Z",
       "predictors": null,
       "reach": "all",
       "gradual": true

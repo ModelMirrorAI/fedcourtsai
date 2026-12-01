@@ -1,0 +1,27 @@
+{
+  "actor_id": "gemini-baseline",
+  "case_id": "scotus/9026000630",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "event_id": "evt-petition-disposition",
+      "issue": null,
+      "message": "During two initial google_web_search queries scoped to site:justice.gov and site:supremecourt.gov for docket 26-630, Gemini Search's internal grounding source list included fedcourts.ai URLs despite the site: operators. However, zero forecast, call, or probability text surfaced in the returned summaries (which restated only public docket metadata and the 8 U.S.C. 1225(b)(2)(A) vs. 1226(a) statutory issue), no fedcourts.ai page was fetched, -site:fedcourts.ai was appended to all subsequent searches, and nothing from fedcourts.ai shaped this prediction.",
+      "normalised": false,
+      "severity": "info",
+      "source": "agent"
+    },
+    {
+      "category": "forecast-exposure",
+      "event_id": "evt-petition-disposition",
+      "issue": null,
+      "message": "Harness check: this cell's logged tool calls named the project's public site or this repository, where every predictor's forecasts are published: 6 call(s), e.g. '-site:fedcourts.ai'. Read from retrieval_log.json, which records what a call named, not what it returned; check the transcript before treating it as a read.",
+      "normalised": false,
+      "severity": "warning",
+      "source": "harness"
+    }
+  ],
+  "role": "predictor",
+  "run_id": "20261201T012406Z",
+  "schema_version": "1.0"
+}

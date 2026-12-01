@@ -1,0 +1,88 @@
+{
+  "big_case_rationale": "The pleading standard for output-based infringement claims against an AI developer matters to several related music-publisher suits stayed behind this one, but this motion itself is being overtaken by an amended complaint.",
+  "big_case_score": 0.45,
+  "case_id": "cand/72199828",
+  "claim_distributions": [
+    {
+      "claim_id": "trial-ruling",
+      "probabilities": {
+        "denied": 0.02,
+        "granted": 0.015,
+        "granted-in-part": 0.025,
+        "mooted": 0.93,
+        "withdrawn": 0.01
+      }
+    },
+    {
+      "claim_id": "trial-leave",
+      "probabilities": {
+        "mixed": 0.06,
+        "unstated": 0.2,
+        "with-leave": 0.7,
+        "without-leave": 0.04
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "trial-ruling-granted",
+      "probability": 0.04
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": null,
+    "band_refused": null,
+    "cert_amicus_briefs": null,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": null,
+    "mode": "forward",
+    "paper_only_filings": null,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": null,
+    "schema_version": "1.0",
+    "signals_observable": false,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:fd5663458ec5695c511036676871c8b9ac6fc89a4340e693042dbf8aa3372df7",
+    "term": null,
+    "vide_links": null
+  },
+  "created_at": "2026-12-01T04:08:49.494406Z",
+  "engine": "claude-code",
+  "event_id": "evt-motion-trial-dismissal-103",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": null,
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-trial",
+  "probability": 0.04,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595",
+    "label": "ai-watchlist-v1",
+    "pipeline_sha": "6ea75e4f77d3f15414e67a2e283de9a979c82fde",
+    "stamped_at": "2026-12-01T04:08:49.494406Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261201T022713Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

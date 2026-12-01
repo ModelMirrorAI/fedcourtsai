@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261201T054842Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json"
+  ],
+  "helpful": [
+    "The private-applicant capital-case counts establish how often stays in this posture succeed.",
+    "Docket-number queries identified the two prior applications cited in the stay request."
+  ],
+  "gaps": [
+    "The reporter-citation query returned no row for Hall v. Florida."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/74816200",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "mcp_courtlistener_get_endpoint_schema",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full extracted plain_text in snapshot 2026-11-26.json for Complaint (ECF 1), SpaceXAI transfer/arbitration briefing (ECF 35, 47, 49), and discovery strike order (ECF 56, 57)",
+    "CourtListener docket-entries endpoint confirming no filings postdated ECF 57 (2026-11-24)",
+    "CourtListener opinion search and read_document for Judge Cousins and Ninth Circuit Sherman Act Section 1 precedents",
+    "Web search surfacing factual reporting on the November 30, 2026 'We Must Pace the Frontier, Part 2' legislative proposal and unilateral pretraining delay"
+  ],
+  "gaps": [
+    "Extracted text for ECF 52 (Judge Cousins's Nov. 13, 2026 Order Denying SpaceXAI's Motion to Transfer Without Prejudice) was unavailable in both the provisioned snapshot and RECAP",
+    "Opinion text for D'Augusta v. American Petroleum Institute, 117 F.4th 1094 (9th Cir. 2024), returned unavailable on CourtListener read_document"
+  ],
+  "notes": "Although ECF 52 lacked full text in RECAP, subsequent filings with full text (ECF 56 and ECF 57) stated ECF 52's core rationale directly."
+}

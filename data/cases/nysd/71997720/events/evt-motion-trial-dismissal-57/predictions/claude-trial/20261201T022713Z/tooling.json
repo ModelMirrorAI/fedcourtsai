@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/71997720",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq on snapshot", "CourtListener MCP call_endpoint (docket-entries)", "CourtListener MCP search"],
+  "helpful": ["Brief text in the snapshot", "record/trial.json briefing pointers", "Sibling docket entries via MCP to identify a blank-description order"],
+  "gaps": ["Docket text for entries 95-104 was blank in the snapshot and via the API", "No opinion text for the 2026 authorities the briefs rely on (Cox v. Sony, Weekend Warrior) was pulled"],
+  "notes": "Related dockets list in trial.json was empty although the Tribune case (25-cv-10094) shares the consolidated briefing and judge."
+}

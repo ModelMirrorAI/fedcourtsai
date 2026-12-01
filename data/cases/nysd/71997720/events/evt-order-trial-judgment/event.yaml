@@ -1,0 +1,12 @@
+case_id: nysd/71997720
+decision_target: judgment
+description: The district court's final disposition of the case.
+docket_entry_id: null
+event_id: evt-order-trial-judgment
+kind: order
+moment: trial-judgment
+opened_at: '2026-12-01'
+resolved: false
+schema_version: '1.0'
+stage: trial
+title: The New York Times Company v. Perplexity AI, Inc.

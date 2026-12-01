@@ -1,0 +1,10 @@
+{
+  "case_id": "cand/75048637",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "flags": [
+    {"category": "data-quality", "severity": "info", "event_id": "evt-order-trial-judgment", "message": "record/trial.json and the snapshot header name Magistrate Judge Cisneros as assigned, but entries 10 and 18 show the case was related and reassigned to Judge Corley as part of lead case 3:26-cv-03701 (In re Tumbler Ridge Shooting Litigation). The lead docket is not among related_dockets."},
+    {"category": "ambiguous-event", "severity": "info", "event_id": "evt-order-trial-judgment", "message": "A forum non conveniens motion applies to this case (hearing 12/17/2026). The prompt does not say whether an FNC dismissal resolves as 'defendant' or 'no-merits-decision'; I split that mass between the two labels. The headline binary is unaffected."}
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "actor_id": "claude-trial",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "841972c635e39122",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict-trial.md\"}",
+      "result_capture": "captured",
+      "result_digest": "45d6c22502be5fad",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:05.800Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "7e55b4aaca29e066",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/nysd/69280523 && find . -type f | head -100 && wc -c record/*",
+      "result_capture": "captured",
+      "result_digest": "944980d07cea8ef7",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:06.638Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6b4efbfe98785b4a",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/nysd/69280523 && cat record/context.json record/trial.json events/evt-order-trial-judgment/event.yaml; S=record/snapshots/2026-11-30.json; wc -c $S; jq 'del(.docket_entries) | with_entries(select(.value|type!=\"array\" and type!=\"object\"))' $S; jq -r '.docket_entries[] | \"\\(.entry_number)\\t\\(.date_filed)\\t\\([.recap_documents[]?|(.plain_text|length)]|join(\",\"))\\t\\(.description[0:300])\"' $S; cd ../../../..; cat schemas/agent_flags.schema.json |",
+      "result_capture": "captured",
+      "result_digest": "8b550616055dabf0",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:11.162Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "abe88fa9eebe7468",
+      "query": "F=/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/148c8461-0954-4377-a4ec-b570267c8e1b/tool-results/b4frut34n.txt; grep -n -P '^\\S+\\t20\\d\\d-' $F | cut -c1-330 | tail -150",
+      "result_capture": "captured",
+      "result_digest": "215ad0924794fe9a",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:13.742Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "51f27a1a1445ac61",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/nysd/69280523 && S=record/snapshots/2026-11-30.json; jq -r '.docket_entries|length' $S; jq -r '.docket_entries | sort_by(.date_filed, .entry_number)[] | \"\\(.entry_number)\\t\\(.date_filed)\\t\\([.recap_documents[]?|(.plain_text|length)]|join(\",\"))\\t\\(.description[0:230])\"' $S | tail -75",
+      "result_capture": "captured",
+      "result_digest": "dd96328892546ad2",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:17.160Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6ed75f11db96eebd",
+      "query": "S=record/snapshots/2026-11-30.json; jq -r '.docket_entries | sort_by(.date_filed, .entry_number)[] | select(.description|test(\"MOTION to Dismiss|OPINION|Transfer|AMENDED COMPLAINT|ANSWER|CASE MANAGEMENT|settle|mediat\";\"i\")) | \"\\(.entry_number)\\t\\(.date_filed)\\t\\(.description[0:500])\"' $S | head -40; jq -r '.docket_entries[]|select(.entry_number==205)|.recap_documents[0].plain_text' $S | head -150",
+      "result_capture": "captured",
+      "result_digest": "8fcf4502c92be16f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:21.235Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e94100285eda4286",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai && jq -c '.properties, .required' schemas/agent_tooling.schema.json | cut -c1-1500\nD=data/cases/nysd/69280523/events/evt-order-trial-judgment/predictions/claude-trial/20261201T022713Z; mkdir -p $D; cd $D\ncat > prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"nysd/69280523\",\n  \"event_id\": \"evt-order-trial-judgment\",\n  \"predictor_id\": \"claude-trial\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261201T022713Z\"",
+      "result_capture": "captured",
+      "result_digest": "0efe383470af5d4d",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:46:51.716Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d8a46583715578b2",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai && D=data/cases/nysd/69280523/events/evt-order-trial-judgment/predictions/claude-trial/20261201T022713Z; sed -i 's/\"notes\": \\[\"\\(.*\\)\"\\]/\"notes\": \"\\1\"/' $D/tooling.json && uv run fedcourts validate data --cell $D",
+      "result_capture": "captured",
+      "result_digest": "2446e656e14ef9f8",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-01T04:47:04.465Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "nysd/69280523",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 0,
+    "queries_ok": 0
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261201T022713Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

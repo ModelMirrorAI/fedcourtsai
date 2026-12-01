@@ -1,0 +1,12 @@
+case_id: cand/72199828
+decision_target: ruling
+description: The district court's ruling on a motion to dismiss.
+docket_entry_id: 473130046
+event_id: evt-motion-trial-dismissal-103
+kind: motion
+moment: trial-dismissal
+opened_at: '2026-12-01'
+resolved: false
+schema_version: '1.0'
+stage: trial
+title: Concord Music Group, Inc. v. Anthropic PBC

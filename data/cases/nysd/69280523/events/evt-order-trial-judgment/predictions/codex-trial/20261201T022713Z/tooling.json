@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/69280523",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Provisioned RECAP snapshot",
+    "CourtListener MCP opinion and document search",
+    "fedcourts paths and validate"
+  ],
+  "helpful": [
+    "ECF 205 includes the settlement history and discovery schedule.",
+    "The answer and Second Circuit opinions identify what evidence would distinguish search from substitutive display."
+  ],
+  "gaps": [
+    "The sealed October discovery order and the underlying production were unavailable."
+  ]
+}

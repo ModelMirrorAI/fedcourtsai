@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000568",
+  "run_id": "20261201T012406Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "record/same-question.json immediately surfaced the 1.0-match granted lead case (No. 26-104, Rhoney v. Barbosa da Cunha), which together with petition.txt established that No. 26-568 is an express Solicitor General hold petition.",
+    "fedcourts query --docket-number 26-104 and 25-5 quickly confirmed the docket state, originating circuit, counsel overlap, and prior SCOTUS judgment without external leakage risk.",
+    "record/context.json frozen cert_anchor (0.731) and cert_amicus_line (0.689) alongside metrics/statpack.md merits disturbed rates (70.5%) grounded the GVR vs. denial decomposition."
+  ],
+  "gaps": [
+    "CourtListener MCP read_document returned 'No text is available for this document' on very recent 2026 opinions (11451136, 11547574) whose html_with_citations field is not yet populated upstream, and hit transient 25/min HTTP 429 throttling."
+  ],
+  "notes": "Provisioned inputs and same-question index worked cleanly together for hold-petition analysis."
+}

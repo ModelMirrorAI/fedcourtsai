@@ -1,0 +1,78 @@
+{
+  "big_case_rationale": "One of several coordinated suits testing whether an AI developer owes a duty to third-party victims of a user's violence; the lead docket's rulings matter more than this member case's own ending.",
+  "big_case_score": 0.6,
+  "case_id": "cand/75048637",
+  "claim_distributions": [
+    {
+      "claim_id": "trial-judgment",
+      "probabilities": {
+        "defendant": 0.305,
+        "mixed": 0.01,
+        "no-merits-decision": 0.665,
+        "plaintiff": 0.02
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "trial-judgment-for-plaintiff",
+      "probability": 0.03
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": null,
+    "band_refused": null,
+    "cert_amicus_briefs": null,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": null,
+    "mode": "forward",
+    "paper_only_filings": null,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": null,
+    "schema_version": "1.0",
+    "signals_observable": false,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:fd5663458ec5695c511036676871c8b9ac6fc89a4340e693042dbf8aa3372df7",
+    "term": null,
+    "vide_links": null
+  },
+  "created_at": "2026-12-01T04:21:48.411745Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-trial-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": null,
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-trial",
+  "probability": 0.03,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595",
+    "label": "ai-watchlist-v1",
+    "pipeline_sha": "6ea75e4f77d3f15414e67a2e283de9a979c82fde",
+    "stamped_at": "2026-12-01T04:21:48.411745Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261201T022713Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

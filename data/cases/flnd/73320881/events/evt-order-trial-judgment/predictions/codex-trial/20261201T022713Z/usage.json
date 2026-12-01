@@ -1,0 +1,24 @@
+{
+  "actor_id": "codex-trial",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1073543,
+  "case_id": "flnd/73320881",
+  "created_at": "2026-12-01T02:27:13Z",
+  "engine": "codex",
+  "engine_version": "0.172.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 1.3411852,
+  "event_id": "evt-order-trial-judgment",
+  "input_tokens": 85291,
+  "model": "gpt-6.2-astra",
+  "output_tokens": 5736,
+  "pipeline_sha": "6ea75e4f77d3f15414e67a2e283de9a979c82fde",
+  "post_run_poll": null,
+  "pre_mint_poll": null,
+  "role": "predictor",
+  "run_id": "20261201T022713Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gpt-6.2-astra"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "paed/73583744",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-order-trial-judgment",
+      "message": "This forward trial-judgment cell is already decided in the provisioned snapshot (2026-11-08.json) and confirmed on the CourtListener docket (id 73583744): Entry #7 (filed 2026-08-07, accompanying Memorandum Opinion at Entry #6) granted leave to proceed in forma pauperis under 28 U.S.C. § 1915, dismissed the Complaint with prejudice, and directed the Clerk to close the case, followed by an administrative email-update order at Entry #8 (2026-08-13) and a Notice of Appeal at Entry #9 (2026-09-09, docketed in the Third Circuit as No. 26-3299). Provisioning likely missed the termination because CourtListener's docket header still reports date_terminated as null and Entry #7's docket text contains the clerk typo 'CLOSE THSI CASE'. Per the prompt contract, Entry #6's opinion text was not read and the forecast was produced strictly from the pre-decision record (Entries #1-#5)."
+    }
+  ]
+}

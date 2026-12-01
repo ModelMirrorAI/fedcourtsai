@@ -835,6 +835,31 @@ _SAL_V9 = SalienceScorer(
     admits=_sal_v5_admits,  # sal-v8's segment: Rule 20 writs out
 )
 
+# sal-v10: registered, not active (docs/salience.md). sal-v9 with the
+# distribution parse pinned to `dist-v3`, and nothing else: the score, band,
+# vocabulary, carve-in, reachable ladder and writ scope are sal-v9's as the SAME
+# callables, so the two versions cannot drift in anything but the parse. What
+# moves is the input the relist count is read from. `dist-v2` reads every
+# entry-initial distribution as the petition's own; `dist-v3` leaves out one
+# dated before the docket's docketed date, which is a motion's or an
+# application's trip to conference carried onto the petition's docket. Its
+# matches are a subset of `dist-v2`'s, so a count can only fall and a row's
+# sal-v10 band is its sal-v9 band or weaker. It pins a parse the default does
+# not name, so its activation moves `SALIENCE_VERSION` and
+# `cert_signals.DEFAULT_DISTRIBUTION_PARSE` in one commit, after the stored
+# column is re-derived, as sal-v4's did.
+_SAL_V10 = SalienceScorer(
+    version="sal-v10",
+    score=_sal_v5_score,  # sal-v9's score, unchanged; the parse moves its input
+    band=_sal_v9_band,  # sal-v9's band rule, unchanged
+    bands=_SAL_V2_BAND_ORDER,  # the same band vocabulary, in the same order
+    carve_out=_sal_v9_carve_out,
+    selects_arrivals=True,
+    reachable=_sal_v9_reachable,  # caption-v6's partition
+    distribution_parse="dist-v3",
+    admits=_sal_v5_admits,  # sal-v9's segment: Rule 20 writs out
+)
+
 # Every registered version, keyed by label. A past ranking replays against the
 # function that produced it, so a version is only ever added here — never edited
 # and never removed, whatever the live pass currently scores with.
@@ -849,6 +874,7 @@ SCORERS: Mapping[str, SalienceScorer] = MappingProxyType(
         _SAL_V7.version: _SAL_V7,
         _SAL_V8.version: _SAL_V8,
         _SAL_V9.version: _SAL_V9,
+        _SAL_V10.version: _SAL_V10,
     }
 )
 

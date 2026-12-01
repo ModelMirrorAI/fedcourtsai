@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/69450881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-order-trial-judgment",
+      "message": "Provisioned snapshot 2026-11-19.json already contains the dispositive final order closing this action: Entry 118 (filed 2026-10-21; empty clerk docket description '' in CourtListener, with attached RECAP Document 118 id=498148422, 'Order on Motion to Dismiss', signed by District Judge Rodney Gilstrap on October 21, 2026), which granted the parties' Joint Motion to Dismiss (Entry 117), dismissed all claims and causes of action with prejudice, denied pending requests as moot, and directed the Clerk to close the case. Provisioning screening appears to have missed Entry 118 because the snapshot header still carries date_terminated=null and Entries 114-118 have empty clerk description strings. Per the forward-mode contract, Entry 118 was set aside and not folded into the forecast, which was reasoned from the pre-decision record (Entries 1-117) and general legal context."
+    }
+  ]
+}

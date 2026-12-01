@@ -17848,26 +17848,26 @@
             ]
           },
           {
-            "cases": 4,
+            "cases": 5,
             "labels": [
               "proc-v24"
             ],
-            "rank_agreement": 0.6666666666666666,
+            "rank_agreement": 0.8,
             "signature": [
               {
                 "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
                 "evaluator_id": "claude-judge",
-                "n": 5
+                "n": 6
               },
               {
                 "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
                 "evaluator_id": "codex-judge",
-                "n": 5
+                "n": 6
               },
               {
                 "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
                 "evaluator_id": "gemini-judge",
-                "n": 5
+                "n": 6
               }
             ]
           },
@@ -17896,8 +17896,8 @@
             ]
           }
         ],
-        "cases": 210,
-        "rank_agreement": 0.8382644060408777,
+        "cases": 211,
+        "rank_agreement": 0.8389944517706543,
         "rubrics": [
           {
             "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -17932,7 +17932,7 @@
           {
             "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
             "evaluator_id": "claude-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -17957,7 +17957,7 @@
           {
             "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
             "evaluator_id": "codex-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -18012,7 +18012,7 @@
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -18082,7 +18082,7 @@
             "process_window": "proc-v23"
           },
           {
-            "n": 9,
+            "n": 12,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           }
@@ -23535,26 +23535,26 @@
             ]
           },
           {
-            "cases": 4,
+            "cases": 5,
             "labels": [
               "proc-v24"
             ],
-            "rank_agreement": 0.5477225575051661,
+            "rank_agreement": 0.7378647873726218,
             "signature": [
               {
                 "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
                 "evaluator_id": "claude-judge",
-                "n": 5
+                "n": 6
               },
               {
                 "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
                 "evaluator_id": "codex-judge",
-                "n": 5
+                "n": 6
               },
               {
                 "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
                 "evaluator_id": "gemini-judge",
-                "n": 5
+                "n": 6
               }
             ]
           },
@@ -23583,8 +23583,8 @@
             ]
           }
         ],
-        "cases": 204,
-        "rank_agreement": 0.7855796558584137,
+        "cases": 205,
+        "rank_agreement": 0.78584941060716,
         "rubrics": [
           {
             "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -23619,7 +23619,7 @@
           {
             "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
             "evaluator_id": "claude-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -23644,7 +23644,7 @@
           {
             "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
             "evaluator_id": "codex-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -23699,7 +23699,7 @@
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
-            "n": 5
+            "n": 6
           },
           {
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -23769,7 +23769,7 @@
             "process_window": "proc-v23"
           },
           {
-            "n": 9,
+            "n": 12,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           }
@@ -26389,7 +26389,7 @@
           ]
         },
         {
-          "cases": 4,
+          "cases": 5,
           "labels": [
             "proc-v24"
           ],
@@ -26398,17 +26398,17 @@
             {
               "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
               "evaluator_id": "claude-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
               "evaluator_id": "codex-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
               "evaluator_id": "gemini-judge",
-              "n": 15
+              "n": 18
             }
           ]
         },
@@ -26437,8 +26437,8 @@
           ]
         }
       ],
-      "events": 196,
-      "rank_agreement": 0.8520932588568261,
+      "events": 197,
+      "rank_agreement": 0.8529160399028739,
       "rubrics": [
         {
           "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -26473,7 +26473,7 @@
         {
           "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
           "evaluator_id": "claude-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -26498,7 +26498,7 @@
         {
           "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
           "evaluator_id": "codex-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -26553,7 +26553,7 @@
         {
           "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
           "evaluator_id": "gemini-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -26623,7 +26623,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "claude-baseline",
           "process_window": "proc-v24"
         },
@@ -26683,7 +26683,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "codex-baseline",
           "process_window": "proc-v24"
         },
@@ -26743,7 +26743,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "gemini-baseline",
           "process_window": "proc-v24"
         }
@@ -26933,26 +26933,26 @@
           ]
         },
         {
-          "cases": 4,
+          "cases": 5,
           "labels": [
             "proc-v24"
           ],
-          "rank_agreement": 0.3333333333333333,
+          "rank_agreement": 0.6,
           "signature": [
             {
               "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
               "evaluator_id": "claude-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
               "evaluator_id": "codex-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
               "evaluator_id": "gemini-judge",
-              "n": 15
+              "n": 18
             }
           ]
         },
@@ -26981,8 +26981,8 @@
           ]
         }
       ],
-      "events": 101,
-      "rank_agreement": 0.8534692566605375,
+      "events": 102,
+      "rank_agreement": 0.8559658044403997,
       "rubrics": [
         {
           "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -27017,7 +27017,7 @@
         {
           "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
           "evaluator_id": "claude-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -27042,7 +27042,7 @@
         {
           "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
           "evaluator_id": "codex-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -27097,7 +27097,7 @@
         {
           "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
           "evaluator_id": "gemini-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -27167,7 +27167,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "claude-baseline",
           "process_window": "proc-v24"
         },
@@ -27227,7 +27227,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "codex-baseline",
           "process_window": "proc-v24"
         },
@@ -27287,7 +27287,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "gemini-baseline",
           "process_window": "proc-v24"
         }
@@ -27477,26 +27477,26 @@
           ]
         },
         {
-          "cases": 4,
+          "cases": 5,
           "labels": [
             "proc-v24"
           ],
-          "rank_agreement": 0.0,
+          "rank_agreement": 0.4,
           "signature": [
             {
               "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
               "evaluator_id": "claude-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
               "evaluator_id": "codex-judge",
-              "n": 15
+              "n": 18
             },
             {
               "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
               "evaluator_id": "gemini-judge",
-              "n": 15
+              "n": 18
             }
           ]
         },
@@ -27525,8 +27525,8 @@
           ]
         }
       ],
-      "events": 193,
-      "rank_agreement": 0.7697738635759893,
+      "events": 194,
+      "rank_agreement": 0.7713934198082321,
       "rubrics": [
         {
           "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -27561,7 +27561,7 @@
         {
           "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
           "evaluator_id": "claude-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -27586,7 +27586,7 @@
         {
           "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
           "evaluator_id": "codex-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -27641,7 +27641,7 @@
         {
           "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
           "evaluator_id": "gemini-judge",
-          "n": 15
+          "n": 18
         },
         {
           "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -27711,7 +27711,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "claude-baseline",
           "process_window": "proc-v24"
         },
@@ -27771,7 +27771,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "codex-baseline",
           "process_window": "proc-v24"
         },
@@ -27831,7 +27831,7 @@
           "process_window": "proc-v23"
         },
         {
-          "n": 3,
+          "n": 4,
           "predictor_id": "gemini-baseline",
           "process_window": "proc-v24"
         }
@@ -27845,7 +27845,7 @@
       "codex-baseline": 3,
       "gemini-baseline": 3
     },
-    "claimed_forward": 2271,
+    "claimed_forward": 2280,
     "excluded": 9,
     "policy": "exclude"
   },
@@ -28224,7 +28224,7 @@
     ]
   },
   "leakage_exclusion": {
-    "assessed": 2271,
+    "assessed": 2280,
     "by_predictor": {
       "gemini-baseline": 4
     },
@@ -70286,8 +70286,64 @@
         },
         {
           "evaluators": 3,
-          "events_scored": 2,
-          "forward": null,
+          "events_scored": 3,
+          "forward": {
+            "accuracy": 1.0,
+            "accuracy_events_scored": 1,
+            "accuracy_lift": 0.0,
+            "accuracy_scored": 3,
+            "always_deny_accuracy": 1.0,
+            "evaluations": 3,
+            "event_accuracy": 1.0,
+            "event_accuracy_lift": 0.0,
+            "event_always_deny_accuracy": 1.0,
+            "events_scored": 1,
+            "grants_expected": null,
+            "grants_expected_scored": null,
+            "grants_realized": null,
+            "grants_realized_expected_scored": null,
+            "in_sample_events_scored": 0,
+            "in_sample_grant_rate": null,
+            "in_sample_skill_scored": 0,
+            "mean_brier_score": 0.0001,
+            "mean_reasoning_quality": 0.7866666666666666,
+            "mean_vote_accuracy": null,
+            "population_brier_skill_score": 0.9926546309993426,
+            "population_in_sample_skill_score": null,
+            "population_realized_term_skill_score": null,
+            "realized_term_skill_scored": 0,
+            "reasoning_quality_rubrics": [
+              {
+                "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                "evaluator_id": "claude-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.75,
+                "n": 1
+              },
+              {
+                "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                "evaluator_id": "codex-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.83,
+                "n": 1
+              },
+              {
+                "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                "evaluator_id": "gemini-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.78,
+                "n": 1
+              }
+            ],
+            "skill_scored": 3,
+            "vote_cells_scored": 0
+          },
           "predictor_id": "claude-baseline",
           "procedural": null,
           "process_window": "proc-v24",
@@ -71015,8 +71071,64 @@
         },
         {
           "evaluators": 3,
-          "events_scored": 2,
-          "forward": null,
+          "events_scored": 3,
+          "forward": {
+            "accuracy": 1.0,
+            "accuracy_events_scored": 1,
+            "accuracy_lift": 0.0,
+            "accuracy_scored": 3,
+            "always_deny_accuracy": 1.0,
+            "evaluations": 3,
+            "event_accuracy": 1.0,
+            "event_accuracy_lift": 0.0,
+            "event_always_deny_accuracy": 1.0,
+            "events_scored": 1,
+            "grants_expected": null,
+            "grants_expected_scored": null,
+            "grants_realized": null,
+            "grants_realized_expected_scored": null,
+            "in_sample_events_scored": 0,
+            "in_sample_grant_rate": null,
+            "in_sample_skill_scored": 0,
+            "mean_brier_score": 0.0004,
+            "mean_reasoning_quality": 0.79,
+            "mean_vote_accuracy": null,
+            "population_brier_skill_score": 0.9706185239973701,
+            "population_in_sample_skill_score": null,
+            "population_realized_term_skill_score": null,
+            "realized_term_skill_scored": 0,
+            "reasoning_quality_rubrics": [
+              {
+                "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                "evaluator_id": "claude-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.7,
+                "n": 1
+              },
+              {
+                "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                "evaluator_id": "codex-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.93,
+                "n": 1
+              },
+              {
+                "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                "evaluator_id": "gemini-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.74,
+                "n": 1
+              }
+            ],
+            "skill_scored": 3,
+            "vote_cells_scored": 0
+          },
           "predictor_id": "codex-baseline",
           "procedural": null,
           "process_window": "proc-v24",
@@ -71803,8 +71915,64 @@
         },
         {
           "evaluators": 3,
-          "events_scored": 2,
-          "forward": null,
+          "events_scored": 3,
+          "forward": {
+            "accuracy": 1.0,
+            "accuracy_events_scored": 1,
+            "accuracy_lift": 0.0,
+            "accuracy_scored": 3,
+            "always_deny_accuracy": 1.0,
+            "evaluations": 3,
+            "event_accuracy": 1.0,
+            "event_accuracy_lift": 0.0,
+            "event_always_deny_accuracy": 1.0,
+            "events_scored": 1,
+            "grants_expected": null,
+            "grants_expected_scored": null,
+            "grants_realized": null,
+            "grants_realized_expected_scored": null,
+            "in_sample_events_scored": 0,
+            "in_sample_grant_rate": null,
+            "in_sample_skill_scored": 0,
+            "mean_brier_score": 2.5e-05,
+            "mean_reasoning_quality": 0.8833333333333333,
+            "mean_vote_accuracy": null,
+            "population_brier_skill_score": 0.9981636577498356,
+            "population_in_sample_skill_score": null,
+            "population_realized_term_skill_score": null,
+            "realized_term_skill_scored": 0,
+            "reasoning_quality_rubrics": [
+              {
+                "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                "evaluator_id": "claude-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.85,
+                "n": 1
+              },
+              {
+                "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                "evaluator_id": "codex-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.84,
+                "n": 1
+              },
+              {
+                "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                "evaluator_id": "gemini-judge",
+                "labels": [
+                  "proc-v24"
+                ],
+                "mean_reasoning_quality": 0.96,
+                "n": 1
+              }
+            ],
+            "skill_scored": 3,
+            "vote_cells_scored": 0
+          },
           "predictor_id": "gemini-baseline",
           "procedural": null,
           "process_window": "proc-v24",
@@ -71871,7 +72039,7 @@
         {
           "boundaries": [
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "scrub-ocr-and-served-values",
@@ -71879,7 +72047,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "pro-se-snapshot-scrub",
@@ -71887,7 +72055,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-respondent",
@@ -71895,7 +72063,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-amicus",
@@ -71903,7 +72071,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-in-re-self-filer",
@@ -71911,7 +72079,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-titled-joinder-self-filer",
@@ -71919,7 +72087,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "merits-brief-spellings-consolidated-lead",
@@ -71928,7 +72096,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-11T23:41:22Z",
               "before": 6,
               "boundary": "merits-brief-partial-support",
@@ -71937,7 +72105,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "scrub-withheld-petitioner-block",
@@ -71945,7 +72113,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "single-entry-trigger-placement",
@@ -71953,7 +72121,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "query-clock-prior-last-pull-mask",
@@ -71961,7 +72129,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "scrub-scanned-caption-residuals",
@@ -71969,7 +72137,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "interim-pool-one-row-per-number",
@@ -71978,7 +72146,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "scrub-ohio-reporter-citation",
@@ -71986,7 +72154,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -71995,7 +72163,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "cert-exit-guard-and-plural-nouns",
@@ -72004,7 +72172,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "direct-appeal-plenary-review-grant",
@@ -72013,7 +72181,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "merits-brief-confession-of-error",
@@ -72022,7 +72190,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "vide-related-dockets",
@@ -72030,7 +72198,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "direct-appeal-summary-exit",
@@ -72039,7 +72207,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "context-vide-links",
@@ -72047,7 +72215,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "context-paper-only-filings",
@@ -72055,7 +72223,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "qp-cutter-split-and-review-headings",
@@ -72064,7 +72232,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "recut-head-cut-documents",
@@ -72073,7 +72241,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "scrub-abbreviated-street-mailing-block",
@@ -72081,7 +72249,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "combined-row-per-filing-cut",
@@ -72090,7 +72258,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "context-snapshot-contact-scrub",
@@ -72098,7 +72266,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "agent-shell-fedcourts-on-path",
@@ -72106,7 +72274,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-30T16:38:43Z",
               "before": 10,
               "boundary": "cert-same-question-list",
@@ -72114,7 +72282,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-31T13:36:41Z",
               "before": 10,
               "boundary": "context-band-refused",
@@ -72122,7 +72290,7 @@
               "unstamped": 0
             },
             {
-              "after": 12,
+              "after": 13,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "opposition-cut-by-brief",
@@ -72130,7 +72298,7 @@
               "unstamped": 0
             },
             {
-              "after": 12,
+              "after": 13,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "decision-below-documents",
@@ -72139,7 +72307,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-05T14:54:07Z",
               "before": 16,
               "boundary": "truncated-docketed-date-cut",
@@ -72147,7 +72315,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-06T17:45:46Z",
               "before": 16,
               "boundary": "vided-amicus-related-dockets",
@@ -72156,7 +72324,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "sg-memorandum-opposition",
@@ -72165,7 +72333,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "vide-multi-number-entries",
@@ -72173,7 +72341,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T17:53:00Z",
               "before": 16,
               "boundary": "sg-posted-briefs",
@@ -72182,7 +72350,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-08T18:17:04Z",
               "before": 16,
               "boundary": "scrub-apostrophe-and-unit-line",
@@ -72190,7 +72358,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "supplemental-response-captions",
@@ -72199,7 +72367,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "direct-appeal-answer-papers",
@@ -72208,7 +72376,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "ocr-thin-text-rows",
@@ -72217,7 +72385,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "decision-below-later-opinions",
@@ -72226,7 +72394,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "united-states-amicus-supported-side-caption",
@@ -72235,7 +72403,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "decision-below-unread-entries",
@@ -72244,7 +72412,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "unread-page-runs",
@@ -72253,7 +72421,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T01:17:26Z",
               "before": 22,
               "boundary": "decision-below-consolidated-search",
@@ -72262,7 +72430,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 22,
               "boundary": "vided-party-related-dockets",
@@ -72271,28 +72439,37 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 22,
               "boundary": "decision-below-opinion-follows-order",
               "gradual": true,
               "scope": "all",
               "unstamped": 0
+            },
+            {
+              "after": 1,
+              "at": "2026-11-19T21:36:42Z",
+              "before": 24,
+              "boundary": "cert-reply-every-reply",
+              "gradual": true,
+              "scope": "all",
+              "unstamped": 0
             }
           ],
           "evaluators": 3,
-          "events_scored": 24,
+          "events_scored": 25,
           "forward": {
-            "accuracy": 0.8947368421052632,
-            "accuracy_events_scored": 19,
-            "accuracy_lift": 0.052631578947368474,
-            "accuracy_scored": 57,
-            "always_deny_accuracy": 0.8421052631578947,
-            "evaluations": 57,
-            "event_accuracy": 0.8947368421052632,
-            "event_accuracy_lift": 0.052631578947368474,
-            "event_always_deny_accuracy": 0.8421052631578947,
-            "events_scored": 19,
+            "accuracy": 0.9,
+            "accuracy_events_scored": 20,
+            "accuracy_lift": 0.050000000000000044,
+            "accuracy_scored": 60,
+            "always_deny_accuracy": 0.85,
+            "evaluations": 60,
+            "event_accuracy": 0.9,
+            "event_accuracy_lift": 0.050000000000000044,
+            "event_always_deny_accuracy": 0.85,
+            "events_scored": 20,
             "grants_expected": null,
             "grants_expected_scored": null,
             "grants_realized": null,
@@ -72300,10 +72477,10 @@
             "in_sample_events_scored": 0,
             "in_sample_grant_rate": null,
             "in_sample_skill_scored": 0,
-            "mean_brier_score": 0.06382336842105263,
-            "mean_reasoning_quality": 0.7928070175438596,
+            "mean_brier_score": 0.060637199999999995,
+            "mean_reasoning_quality": 0.7925,
             "mean_vote_accuracy": null,
-            "population_brier_skill_score": 0.5335843826263431,
+            "population_brier_skill_score": 0.5359756994542932,
             "population_in_sample_skill_score": null,
             "population_realized_term_skill_score": null,
             "realized_term_skill_scored": 0,
@@ -72366,8 +72543,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.8,
-                "n": 1
+                "mean_reasoning_quality": 0.775,
+                "n": 2
               },
               {
                 "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -72404,8 +72581,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.78,
-                "n": 1
+                "mean_reasoning_quality": 0.8049999999999999,
+                "n": 2
               },
               {
                 "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -72505,8 +72682,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.84,
-                "n": 1
+                "mean_reasoning_quality": 0.81,
+                "n": 2
               },
               {
                 "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -72527,7 +72704,7 @@
                 "n": 4
               }
             ],
-            "skill_scored": 57,
+            "skill_scored": 60,
             "vote_cells_scored": 0
           },
           "predictor_id": "claude-baseline",
@@ -72654,7 +72831,7 @@
             "vote_cells_scored": 0
           },
           "self_provisioning": {
-            "cells": 19,
+            "cells": 20,
             "reached": 0,
             "target_blind": 5,
             "unlogged": 0
@@ -72701,7 +72878,7 @@
               "process_window": "proc-v23"
             },
             {
-              "n": 6,
+              "n": 9,
               "opens": "2026-11-18T22:03:05Z",
               "process_window": "proc-v24"
             }
@@ -72710,7 +72887,7 @@
         {
           "boundaries": [
             {
-              "after": 19,
+              "after": 20,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "scrub-ocr-and-served-values",
@@ -72718,7 +72895,7 @@
               "unstamped": 0
             },
             {
-              "after": 19,
+              "after": 20,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "pro-se-snapshot-scrub",
@@ -72726,7 +72903,7 @@
               "unstamped": 0
             },
             {
-              "after": 19,
+              "after": 20,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-respondent",
@@ -72734,7 +72911,7 @@
               "unstamped": 0
             },
             {
-              "after": 19,
+              "after": 20,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-amicus",
@@ -72742,7 +72919,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-in-re-self-filer",
@@ -72750,7 +72927,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-titled-joinder-self-filer",
@@ -72758,7 +72935,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "merits-brief-spellings-consolidated-lead",
@@ -72767,7 +72944,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-11T00:12:02Z",
               "before": 6,
               "boundary": "predict-cell-record-hide",
@@ -72775,7 +72952,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-11T00:12:02Z",
               "before": 6,
               "boundary": "widened-document-kinds-freshness",
@@ -72784,7 +72961,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-11T23:41:22Z",
               "before": 6,
               "boundary": "merits-brief-partial-support",
@@ -72793,7 +72970,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "scrub-withheld-petitioner-block",
@@ -72801,7 +72978,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "single-entry-trigger-placement",
@@ -72809,7 +72986,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "query-clock-prior-last-pull-mask",
@@ -72817,7 +72994,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "scrub-scanned-caption-residuals",
@@ -72825,7 +73002,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "interim-pool-one-row-per-number",
@@ -72834,7 +73011,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "scrub-ohio-reporter-citation",
@@ -72842,7 +73019,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -72851,7 +73028,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "cert-exit-guard-and-plural-nouns",
@@ -72860,7 +73037,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "direct-appeal-plenary-review-grant",
@@ -72869,7 +73046,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "merits-brief-confession-of-error",
@@ -72878,7 +73055,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "vide-related-dockets",
@@ -72886,7 +73063,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "direct-appeal-summary-exit",
@@ -72895,7 +73072,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "context-vide-links",
@@ -72903,7 +73080,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "context-paper-only-filings",
@@ -72911,7 +73088,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "qp-cutter-split-and-review-headings",
@@ -72920,7 +73097,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "recut-head-cut-documents",
@@ -72929,7 +73106,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "scrub-abbreviated-street-mailing-block",
@@ -72937,7 +73114,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "combined-row-per-filing-cut",
@@ -72946,7 +73123,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "context-snapshot-contact-scrub",
@@ -72954,7 +73131,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "agent-shell-fedcourts-on-path",
@@ -72962,7 +73139,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-30T16:38:43Z",
               "before": 10,
               "boundary": "cert-same-question-list",
@@ -72970,7 +73147,7 @@
               "unstamped": 0
             },
             {
-              "after": 13,
+              "after": 14,
               "at": "2026-10-31T13:36:41Z",
               "before": 10,
               "boundary": "context-band-refused",
@@ -72978,7 +73155,7 @@
               "unstamped": 0
             },
             {
-              "after": 11,
+              "after": 12,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "opposition-cut-by-brief",
@@ -72986,7 +73163,7 @@
               "unstamped": 0
             },
             {
-              "after": 11,
+              "after": 12,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "decision-below-documents",
@@ -72995,7 +73172,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-05T14:54:07Z",
               "before": 16,
               "boundary": "truncated-docketed-date-cut",
@@ -73003,7 +73180,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-06T17:45:46Z",
               "before": 16,
               "boundary": "vided-amicus-related-dockets",
@@ -73012,7 +73189,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "sg-memorandum-opposition",
@@ -73021,7 +73198,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "vide-multi-number-entries",
@@ -73029,7 +73206,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-07T17:53:00Z",
               "before": 16,
               "boundary": "sg-posted-briefs",
@@ -73038,7 +73215,7 @@
               "unstamped": 0
             },
             {
-              "after": 7,
+              "after": 8,
               "at": "2026-11-08T18:17:04Z",
               "before": 16,
               "boundary": "scrub-apostrophe-and-unit-line",
@@ -73046,7 +73223,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "supplemental-response-captions",
@@ -73055,7 +73232,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "direct-appeal-answer-papers",
@@ -73064,7 +73241,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "ocr-thin-text-rows",
@@ -73073,7 +73250,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "decision-below-later-opinions",
@@ -73082,7 +73259,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "united-states-amicus-supported-side-caption",
@@ -73091,7 +73268,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "decision-below-unread-entries",
@@ -73100,7 +73277,7 @@
               "unstamped": 0
             },
             {
-              "after": 4,
+              "after": 5,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "unread-page-runs",
@@ -73109,7 +73286,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T01:17:26Z",
               "before": 21,
               "boundary": "decision-below-consolidated-search",
@@ -73118,7 +73295,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 21,
               "boundary": "vided-party-related-dockets",
@@ -73127,28 +73304,37 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 21,
               "boundary": "decision-below-opinion-follows-order",
               "gradual": true,
               "scope": "all",
               "unstamped": 0
+            },
+            {
+              "after": 1,
+              "at": "2026-11-19T21:36:42Z",
+              "before": 23,
+              "boundary": "cert-reply-every-reply",
+              "gradual": true,
+              "scope": "all",
+              "unstamped": 0
             }
           ],
           "evaluators": 3,
-          "events_scored": 23,
+          "events_scored": 24,
           "forward": {
-            "accuracy": 0.8947368421052632,
-            "accuracy_events_scored": 19,
-            "accuracy_lift": 0.052631578947368474,
-            "accuracy_scored": 57,
-            "always_deny_accuracy": 0.8421052631578947,
-            "evaluations": 57,
-            "event_accuracy": 0.8947368421052632,
-            "event_accuracy_lift": 0.052631578947368474,
-            "event_always_deny_accuracy": 0.8421052631578947,
-            "events_scored": 19,
+            "accuracy": 0.9,
+            "accuracy_events_scored": 20,
+            "accuracy_lift": 0.050000000000000044,
+            "accuracy_scored": 60,
+            "always_deny_accuracy": 0.85,
+            "evaluations": 60,
+            "event_accuracy": 0.9,
+            "event_accuracy_lift": 0.050000000000000044,
+            "event_always_deny_accuracy": 0.85,
+            "events_scored": 20,
             "grants_expected": null,
             "grants_expected_scored": null,
             "grants_realized": null,
@@ -73156,10 +73342,10 @@
             "in_sample_events_scored": 0,
             "in_sample_grant_rate": null,
             "in_sample_skill_scored": 0,
-            "mean_brier_score": 0.0687,
-            "mean_reasoning_quality": 0.7910526315789475,
+            "mean_brier_score": 0.06528500000000001,
+            "mean_reasoning_quality": 0.791,
             "mean_vote_accuracy": null,
-            "population_brier_skill_score": 0.4979463838044518,
+            "population_brier_skill_score": 0.5004085534766369,
             "population_in_sample_skill_score": null,
             "population_realized_term_skill_score": null,
             "realized_term_skill_scored": 0,
@@ -73222,8 +73408,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.65,
-                "n": 1
+                "mean_reasoning_quality": 0.675,
+                "n": 2
               },
               {
                 "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -73260,8 +73446,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.91,
-                "n": 1
+                "mean_reasoning_quality": 0.92,
+                "n": 2
               },
               {
                 "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -73361,8 +73547,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.82,
-                "n": 1
+                "mean_reasoning_quality": 0.78,
+                "n": 2
               },
               {
                 "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -73383,7 +73569,7 @@
                 "n": 4
               }
             ],
-            "skill_scored": 57,
+            "skill_scored": 60,
             "vote_cells_scored": 0
           },
           "predictor_id": "codex-baseline",
@@ -73480,7 +73666,7 @@
             "vote_cells_scored": 0
           },
           "self_provisioning": {
-            "cells": 19,
+            "cells": 20,
             "reached": 0,
             "target_blind": 0,
             "unlogged": 0
@@ -73527,7 +73713,7 @@
               "process_window": "proc-v23"
             },
             {
-              "n": 6,
+              "n": 9,
               "opens": "2026-11-18T22:03:05Z",
               "process_window": "proc-v24"
             }
@@ -73536,7 +73722,7 @@
         {
           "boundaries": [
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "scrub-ocr-and-served-values",
@@ -73544,7 +73730,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-09-29T23:30:38Z",
               "before": 4,
               "boundary": "pro-se-snapshot-scrub",
@@ -73552,7 +73738,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-respondent",
@@ -73560,7 +73746,7 @@
               "unstamped": 0
             },
             {
-              "after": 20,
+              "after": 21,
               "at": "2026-10-01T16:15:45Z",
               "before": 4,
               "boundary": "scrub-pro-se-amicus",
@@ -73568,7 +73754,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-in-re-self-filer",
@@ -73576,7 +73762,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "scrub-titled-joinder-self-filer",
@@ -73584,7 +73770,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-03T19:08:49Z",
               "before": 6,
               "boundary": "merits-brief-spellings-consolidated-lead",
@@ -73593,7 +73779,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-11T00:12:02Z",
               "before": 6,
               "boundary": "predict-cell-record-hide",
@@ -73601,7 +73787,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-11T00:12:02Z",
               "before": 6,
               "boundary": "widened-document-kinds-freshness",
@@ -73610,7 +73796,7 @@
               "unstamped": 0
             },
             {
-              "after": 18,
+              "after": 19,
               "at": "2026-10-11T23:41:22Z",
               "before": 6,
               "boundary": "merits-brief-partial-support",
@@ -73619,7 +73805,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "scrub-withheld-petitioner-block",
@@ -73627,7 +73813,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "single-entry-trigger-placement",
@@ -73635,7 +73821,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-16T20:17:17Z",
               "before": 7,
               "boundary": "query-clock-prior-last-pull-mask",
@@ -73643,7 +73829,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "scrub-scanned-caption-residuals",
@@ -73651,7 +73837,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-18T01:06:13Z",
               "before": 7,
               "boundary": "interim-pool-one-row-per-number",
@@ -73660,7 +73846,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "scrub-ohio-reporter-citation",
@@ -73668,7 +73854,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -73677,7 +73863,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "cert-exit-guard-and-plural-nouns",
@@ -73686,7 +73872,7 @@
               "unstamped": 0
             },
             {
-              "after": 17,
+              "after": 18,
               "at": "2026-10-20T15:24:42Z",
               "before": 7,
               "boundary": "direct-appeal-plenary-review-grant",
@@ -73695,7 +73881,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "merits-brief-confession-of-error",
@@ -73704,7 +73890,7 @@
               "unstamped": 0
             },
             {
-              "after": 16,
+              "after": 17,
               "at": "2026-10-22T22:40:22Z",
               "before": 8,
               "boundary": "vide-related-dockets",
@@ -73712,7 +73898,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "direct-appeal-summary-exit",
@@ -73721,7 +73907,7 @@
               "unstamped": 0
             },
             {
-              "after": 15,
+              "after": 16,
               "at": "2026-10-23T02:37:11Z",
               "before": 9,
               "boundary": "context-vide-links",
@@ -73729,7 +73915,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "context-paper-only-filings",
@@ -73737,7 +73923,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "qp-cutter-split-and-review-headings",
@@ -73746,7 +73932,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-25T13:40:46Z",
               "before": 10,
               "boundary": "recut-head-cut-documents",
@@ -73755,7 +73941,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "scrub-abbreviated-street-mailing-block",
@@ -73763,7 +73949,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-28T20:36:01Z",
               "before": 10,
               "boundary": "combined-row-per-filing-cut",
@@ -73772,7 +73958,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "context-snapshot-contact-scrub",
@@ -73780,7 +73966,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-29T14:16:26Z",
               "before": 10,
               "boundary": "agent-shell-fedcourts-on-path",
@@ -73788,7 +73974,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-30T16:38:43Z",
               "before": 10,
               "boundary": "cert-same-question-list",
@@ -73796,7 +73982,7 @@
               "unstamped": 0
             },
             {
-              "after": 14,
+              "after": 15,
               "at": "2026-10-31T13:36:41Z",
               "before": 10,
               "boundary": "context-band-refused",
@@ -73804,7 +73990,7 @@
               "unstamped": 0
             },
             {
-              "after": 12,
+              "after": 13,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "opposition-cut-by-brief",
@@ -73812,7 +73998,7 @@
               "unstamped": 0
             },
             {
-              "after": 12,
+              "after": 13,
               "at": "2026-11-01T17:45:59Z",
               "before": 12,
               "boundary": "decision-below-documents",
@@ -73821,7 +74007,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-05T14:54:07Z",
               "before": 16,
               "boundary": "truncated-docketed-date-cut",
@@ -73829,7 +74015,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-06T17:45:46Z",
               "before": 16,
               "boundary": "vided-amicus-related-dockets",
@@ -73838,7 +74024,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "sg-memorandum-opposition",
@@ -73847,7 +74033,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T15:59:33Z",
               "before": 16,
               "boundary": "vide-multi-number-entries",
@@ -73855,7 +74041,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-07T17:53:00Z",
               "before": 16,
               "boundary": "sg-posted-briefs",
@@ -73864,7 +74050,7 @@
               "unstamped": 0
             },
             {
-              "after": 8,
+              "after": 9,
               "at": "2026-11-08T18:17:04Z",
               "before": 16,
               "boundary": "scrub-apostrophe-and-unit-line",
@@ -73872,7 +74058,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "supplemental-response-captions",
@@ -73881,7 +74067,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "direct-appeal-answer-papers",
@@ -73890,7 +74076,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "ocr-thin-text-rows",
@@ -73899,7 +74085,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-11T13:05:46Z",
               "before": 19,
               "boundary": "decision-below-later-opinions",
@@ -73908,7 +74094,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "united-states-amicus-supported-side-caption",
@@ -73917,7 +74103,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "decision-below-unread-entries",
@@ -73926,7 +74112,7 @@
               "unstamped": 0
             },
             {
-              "after": 5,
+              "after": 6,
               "at": "2026-11-13T17:00:26Z",
               "before": 19,
               "boundary": "unread-page-runs",
@@ -73935,7 +74121,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T01:17:26Z",
               "before": 22,
               "boundary": "decision-below-consolidated-search",
@@ -73944,7 +74130,7 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 22,
               "boundary": "vided-party-related-dockets",
@@ -73953,28 +74139,37 @@
               "unstamped": 0
             },
             {
-              "after": 2,
+              "after": 3,
               "at": "2026-11-18T22:03:05Z",
               "before": 22,
               "boundary": "decision-below-opinion-follows-order",
               "gradual": true,
               "scope": "all",
               "unstamped": 0
+            },
+            {
+              "after": 1,
+              "at": "2026-11-19T21:36:42Z",
+              "before": 24,
+              "boundary": "cert-reply-every-reply",
+              "gradual": true,
+              "scope": "all",
+              "unstamped": 0
             }
           ],
           "evaluators": 3,
-          "events_scored": 24,
+          "events_scored": 25,
           "forward": {
-            "accuracy": 0.7894736842105263,
-            "accuracy_events_scored": 19,
-            "accuracy_lift": -0.05263157894736836,
-            "accuracy_scored": 57,
-            "always_deny_accuracy": 0.8421052631578947,
-            "evaluations": 57,
-            "event_accuracy": 0.7894736842105263,
-            "event_accuracy_lift": -0.05263157894736836,
-            "event_always_deny_accuracy": 0.8421052631578947,
-            "events_scored": 19,
+            "accuracy": 0.8,
+            "accuracy_events_scored": 20,
+            "accuracy_lift": -0.04999999999999993,
+            "accuracy_scored": 60,
+            "always_deny_accuracy": 0.85,
+            "evaluations": 60,
+            "event_accuracy": 0.8,
+            "event_accuracy_lift": -0.04999999999999993,
+            "event_always_deny_accuracy": 0.85,
+            "events_scored": 20,
             "grants_expected": null,
             "grants_expected_scored": null,
             "grants_realized": null,
@@ -73982,10 +74177,10 @@
             "in_sample_events_scored": 0,
             "in_sample_grant_rate": null,
             "in_sample_skill_scored": 0,
-            "mean_brier_score": 0.118176,
-            "mean_reasoning_quality": 0.69,
+            "mean_brier_score": 0.11226845,
+            "mean_reasoning_quality": 0.6996666666666667,
             "mean_vote_accuracy": null,
-            "population_brier_skill_score": 0.13638008518886313,
+            "population_brier_skill_score": 0.1408691531831835,
             "population_in_sample_skill_score": null,
             "population_realized_term_skill_score": null,
             "realized_term_skill_scored": 0,
@@ -74048,8 +74243,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.9,
-                "n": 1
+                "mean_reasoning_quality": 0.875,
+                "n": 2
               },
               {
                 "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -74086,8 +74281,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.94,
-                "n": 1
+                "mean_reasoning_quality": 0.8899999999999999,
+                "n": 2
               },
               {
                 "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -74187,8 +74382,8 @@
                 "labels": [
                   "proc-v24"
                 ],
-                "mean_reasoning_quality": 0.95,
-                "n": 1
+                "mean_reasoning_quality": 0.955,
+                "n": 2
               },
               {
                 "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -74209,7 +74404,7 @@
                 "n": 4
               }
             ],
-            "skill_scored": 57,
+            "skill_scored": 60,
             "vote_cells_scored": 0
           },
           "predictor_id": "gemini-baseline",
@@ -74336,7 +74531,7 @@
             "vote_cells_scored": 0
           },
           "self_provisioning": {
-            "cells": 19,
+            "cells": 20,
             "reached": 1,
             "target_blind": 0,
             "unlogged": 0
@@ -74383,32 +74578,32 @@
               "process_window": "proc-v23"
             },
             {
-              "n": 6,
+              "n": 9,
               "opens": "2026-11-18T22:03:05Z",
               "process_window": "proc-v24"
             }
           ]
         }
       ],
-      "evaluations_total": 213,
-      "events_scored": 24,
-      "forward_evaluations": 171,
+      "evaluations_total": 222,
+      "events_scored": 25,
+      "forward_evaluations": 180,
       "paired": {
         "band_mismatches": 0,
         "common_record": {
           "entries": [
             {
               "forward": {
-                "accuracy": 0.9230769230769231,
-                "accuracy_events_scored": 13,
-                "accuracy_lift": 0.07692307692307698,
-                "accuracy_scored": 39,
-                "always_deny_accuracy": 0.8461538461538461,
-                "evaluations": 39,
-                "event_accuracy": 0.9230769230769231,
-                "event_accuracy_lift": 0.07692307692307698,
-                "event_always_deny_accuracy": 0.8461538461538461,
-                "events_scored": 13,
+                "accuracy": 0.9285714285714286,
+                "accuracy_events_scored": 14,
+                "accuracy_lift": 0.07142857142857151,
+                "accuracy_scored": 42,
+                "always_deny_accuracy": 0.8571428571428571,
+                "evaluations": 42,
+                "event_accuracy": 0.9285714285714286,
+                "event_accuracy_lift": 0.07142857142857151,
+                "event_always_deny_accuracy": 0.8571428571428571,
+                "events_scored": 14,
                 "grants_expected": null,
                 "grants_expected_scored": null,
                 "grants_realized": null,
@@ -74416,10 +74611,10 @@
                 "in_sample_events_scored": 0,
                 "in_sample_grant_rate": null,
                 "in_sample_skill_scored": 0,
-                "mean_brier_score": 0.039749538461538454,
-                "mean_reasoning_quality": 0.775897435897436,
+                "mean_brier_score": 0.036917428571428566,
+                "mean_reasoning_quality": 0.7766666666666666,
                 "mean_vote_accuracy": null,
-                "population_brier_skill_score": 0.703846053450521,
+                "population_brier_skill_score": 0.7060820089778095,
                 "population_in_sample_skill_score": null,
                 "population_realized_term_skill_score": null,
                 "realized_term_skill_scored": 0,
@@ -74477,6 +74672,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                    "evaluator_id": "claude-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.75,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
                     "evaluator_id": "claude-judge",
                     "labels": [
@@ -74495,6 +74699,15 @@
                     ],
                     "mean_reasoning_quality": 0.7224999999999999,
                     "n": 4
+                  },
+                  {
+                    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                    "evaluator_id": "codex-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.83,
+                    "n": 1
                   },
                   {
                     "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -74580,6 +74793,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                    "evaluator_id": "gemini-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.78,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
                     "evaluator_id": "gemini-judge",
                     "labels": [
@@ -74598,7 +74820,7 @@
                     "n": 1
                   }
                 ],
-                "skill_scored": 39,
+                "skill_scored": 42,
                 "vote_cells_scored": 0
               },
               "predictor_id": "claude-baseline"
@@ -74606,15 +74828,15 @@
             {
               "forward": {
                 "accuracy": 1.0,
-                "accuracy_events_scored": 13,
-                "accuracy_lift": 0.15384615384615385,
-                "accuracy_scored": 39,
-                "always_deny_accuracy": 0.8461538461538461,
-                "evaluations": 39,
+                "accuracy_events_scored": 14,
+                "accuracy_lift": 0.1428571428571429,
+                "accuracy_scored": 42,
+                "always_deny_accuracy": 0.8571428571428571,
+                "evaluations": 42,
                 "event_accuracy": 1.0,
-                "event_accuracy_lift": 0.15384615384615385,
-                "event_always_deny_accuracy": 0.8461538461538461,
-                "events_scored": 13,
+                "event_accuracy_lift": 0.1428571428571429,
+                "event_always_deny_accuracy": 0.8571428571428571,
+                "events_scored": 14,
                 "grants_expected": null,
                 "grants_expected_scored": null,
                 "grants_realized": null,
@@ -74622,10 +74844,10 @@
                 "in_sample_events_scored": 0,
                 "in_sample_grant_rate": null,
                 "in_sample_skill_scored": 0,
-                "mean_brier_score": 0.01950769230769231,
-                "mean_reasoning_quality": 0.78,
+                "mean_brier_score": 0.018142857142857145,
+                "mean_reasoning_quality": 0.7807142857142857,
                 "mean_vote_accuracy": null,
-                "population_brier_skill_score": 0.8546579334352253,
+                "population_brier_skill_score": 0.855555700134593,
                 "population_in_sample_skill_score": null,
                 "population_realized_term_skill_score": null,
                 "realized_term_skill_scored": 0,
@@ -74683,6 +74905,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                    "evaluator_id": "claude-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.7,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
                     "evaluator_id": "claude-judge",
                     "labels": [
@@ -74701,6 +74932,15 @@
                     ],
                     "mean_reasoning_quality": 0.8875,
                     "n": 4
+                  },
+                  {
+                    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                    "evaluator_id": "codex-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.93,
+                    "n": 1
                   },
                   {
                     "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -74786,6 +75026,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                    "evaluator_id": "gemini-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.74,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
                     "evaluator_id": "gemini-judge",
                     "labels": [
@@ -74804,23 +75053,23 @@
                     "n": 1
                   }
                 ],
-                "skill_scored": 39,
+                "skill_scored": 42,
                 "vote_cells_scored": 0
               },
               "predictor_id": "codex-baseline"
             },
             {
               "forward": {
-                "accuracy": 0.9230769230769231,
-                "accuracy_events_scored": 13,
-                "accuracy_lift": 0.07692307692307698,
-                "accuracy_scored": 39,
-                "always_deny_accuracy": 0.8461538461538461,
-                "evaluations": 39,
-                "event_accuracy": 0.9230769230769231,
-                "event_accuracy_lift": 0.07692307692307698,
-                "event_always_deny_accuracy": 0.8461538461538461,
-                "events_scored": 13,
+                "accuracy": 0.9285714285714286,
+                "accuracy_events_scored": 14,
+                "accuracy_lift": 0.07142857142857151,
+                "accuracy_scored": 42,
+                "always_deny_accuracy": 0.8571428571428571,
+                "evaluations": 42,
+                "event_accuracy": 0.9285714285714286,
+                "event_accuracy_lift": 0.07142857142857151,
+                "event_always_deny_accuracy": 0.8571428571428571,
+                "events_scored": 14,
                 "grants_expected": null,
                 "grants_expected_scored": null,
                 "grants_realized": null,
@@ -74828,10 +75077,10 @@
                 "in_sample_events_scored": 0,
                 "in_sample_grant_rate": null,
                 "in_sample_skill_scored": 0,
-                "mean_brier_score": 0.05886769230769231,
-                "mean_reasoning_quality": 0.7451282051282051,
+                "mean_brier_score": 0.05466464285714286,
+                "mean_reasoning_quality": 0.755,
                 "mean_vote_accuracy": null,
-                "population_brier_skill_score": 0.5614062432938063,
+                "population_brier_skill_score": 0.564787618470491,
                 "population_in_sample_skill_score": null,
                 "population_realized_term_skill_score": null,
                 "realized_term_skill_scored": 0,
@@ -74889,6 +75138,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+                    "evaluator_id": "claude-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.85,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
                     "evaluator_id": "claude-judge",
                     "labels": [
@@ -74907,6 +75165,15 @@
                     ],
                     "mean_reasoning_quality": 0.755,
                     "n": 4
+                  },
+                  {
+                    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+                    "evaluator_id": "codex-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.84,
+                    "n": 1
                   },
                   {
                     "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -74992,6 +75259,15 @@
                     "n": 3
                   },
                   {
+                    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+                    "evaluator_id": "gemini-judge",
+                    "labels": [
+                      "proc-v24"
+                    ],
+                    "mean_reasoning_quality": 0.96,
+                    "n": 1
+                  },
+                  {
                     "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
                     "evaluator_id": "gemini-judge",
                     "labels": [
@@ -75010,19 +75286,19 @@
                     "n": 1
                   }
                 ],
-                "skill_scored": 39,
+                "skill_scored": 42,
                 "vote_cells_scored": 0
               },
               "predictor_id": "gemini-baseline"
             }
           ],
-          "events": 13
+          "events": 14
         },
         "entries": [
           {
             "boundaries": [
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "scrub-ocr-and-served-values",
@@ -75030,7 +75306,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "pro-se-snapshot-scrub",
@@ -75038,7 +75314,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-respondent",
@@ -75046,7 +75322,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-amicus",
@@ -75054,7 +75330,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-in-re-self-filer",
@@ -75062,7 +75338,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-titled-joinder-self-filer",
@@ -75070,7 +75346,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "merits-brief-spellings-consolidated-lead",
@@ -75079,7 +75355,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T23:41:22Z",
                 "before": 6,
                 "boundary": "merits-brief-partial-support",
@@ -75088,7 +75364,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "scrub-withheld-petitioner-block",
@@ -75096,7 +75372,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "single-entry-trigger-placement",
@@ -75104,7 +75380,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "query-clock-prior-last-pull-mask",
@@ -75112,7 +75388,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "scrub-scanned-caption-residuals",
@@ -75120,7 +75396,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "interim-pool-one-row-per-number",
@@ -75129,7 +75405,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "scrub-ohio-reporter-citation",
@@ -75137,7 +75413,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -75146,7 +75422,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "cert-exit-guard-and-plural-nouns",
@@ -75155,7 +75431,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "direct-appeal-plenary-review-grant",
@@ -75164,7 +75440,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "merits-brief-confession-of-error",
@@ -75173,7 +75449,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "vide-related-dockets",
@@ -75181,7 +75457,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "direct-appeal-summary-exit",
@@ -75190,7 +75466,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "context-vide-links",
@@ -75198,7 +75474,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "context-paper-only-filings",
@@ -75206,7 +75482,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "qp-cutter-split-and-review-headings",
@@ -75215,7 +75491,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "recut-head-cut-documents",
@@ -75224,7 +75500,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "scrub-abbreviated-street-mailing-block",
@@ -75232,7 +75508,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "combined-row-per-filing-cut",
@@ -75241,7 +75517,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "context-snapshot-contact-scrub",
@@ -75249,7 +75525,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "agent-shell-fedcourts-on-path",
@@ -75257,7 +75533,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-30T16:38:43Z",
                 "before": 10,
                 "boundary": "cert-same-question-list",
@@ -75265,7 +75541,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-31T13:36:41Z",
                 "before": 10,
                 "boundary": "context-band-refused",
@@ -75273,7 +75549,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "opposition-cut-by-brief",
@@ -75281,7 +75557,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "decision-below-documents",
@@ -75290,7 +75566,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-05T14:54:07Z",
                 "before": 14,
                 "boundary": "truncated-docketed-date-cut",
@@ -75298,7 +75574,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-06T17:45:46Z",
                 "before": 14,
                 "boundary": "vided-amicus-related-dockets",
@@ -75307,7 +75583,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "sg-memorandum-opposition",
@@ -75316,7 +75592,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "vide-multi-number-entries",
@@ -75324,7 +75600,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T17:53:00Z",
                 "before": 14,
                 "boundary": "sg-posted-briefs",
@@ -75333,7 +75609,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-08T18:17:04Z",
                 "before": 14,
                 "boundary": "scrub-apostrophe-and-unit-line",
@@ -75341,7 +75617,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "supplemental-response-captions",
@@ -75350,7 +75626,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "direct-appeal-answer-papers",
@@ -75359,7 +75635,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "ocr-thin-text-rows",
@@ -75368,7 +75644,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "decision-below-later-opinions",
@@ -75377,7 +75653,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "united-states-amicus-supported-side-caption",
@@ -75386,7 +75662,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "decision-below-unread-entries",
@@ -75395,26 +75671,62 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "unread-page-runs",
                 "gradual": true,
                 "scope": "all",
                 "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T01:17:26Z",
+                "before": 19,
+                "boundary": "decision-below-consolidated-search",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "vided-party-related-dockets",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "decision-below-opinion-follows-order",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-19T21:36:42Z",
+                "before": 19,
+                "boundary": "cert-reply-every-reply",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
               }
             ],
             "forward": {
-              "accuracy": 0.8947368421052632,
-              "accuracy_events_scored": 19,
-              "accuracy_lift": 0.052631578947368474,
-              "accuracy_scored": 57,
-              "always_deny_accuracy": 0.8421052631578947,
-              "evaluations": 57,
-              "event_accuracy": 0.8947368421052632,
-              "event_accuracy_lift": 0.052631578947368474,
-              "event_always_deny_accuracy": 0.8421052631578947,
-              "events_scored": 19,
+              "accuracy": 0.9,
+              "accuracy_events_scored": 20,
+              "accuracy_lift": 0.050000000000000044,
+              "accuracy_scored": 60,
+              "always_deny_accuracy": 0.85,
+              "evaluations": 60,
+              "event_accuracy": 0.9,
+              "event_accuracy_lift": 0.050000000000000044,
+              "event_always_deny_accuracy": 0.85,
+              "events_scored": 20,
               "grants_expected": null,
               "grants_expected_scored": null,
               "grants_realized": null,
@@ -75422,10 +75734,10 @@
               "in_sample_events_scored": 0,
               "in_sample_grant_rate": null,
               "in_sample_skill_scored": 0,
-              "mean_brier_score": 0.06382336842105263,
-              "mean_reasoning_quality": 0.7928070175438596,
+              "mean_brier_score": 0.060637199999999995,
+              "mean_reasoning_quality": 0.7925,
               "mean_vote_accuracy": null,
-              "population_brier_skill_score": 0.5335843826263431,
+              "population_brier_skill_score": 0.5359756994542932,
               "population_in_sample_skill_score": null,
               "population_realized_term_skill_score": null,
               "realized_term_skill_scored": 0,
@@ -75488,8 +75800,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.8,
-                  "n": 1
+                  "mean_reasoning_quality": 0.775,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -75526,8 +75838,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.78,
-                  "n": 1
+                  "mean_reasoning_quality": 0.8049999999999999,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -75627,8 +75939,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.84,
-                  "n": 1
+                  "mean_reasoning_quality": 0.81,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -75649,13 +75961,13 @@
                   "n": 4
                 }
               ],
-              "skill_scored": 57,
+              "skill_scored": 60,
               "vote_cells_scored": 0
             },
             "predictor_id": "claude-baseline",
             "rank": null,
             "self_provisioning": {
-              "cells": 19,
+              "cells": 20,
               "reached": 0,
               "target_blind": 5,
               "unlogged": 0
@@ -75701,13 +76013,18 @@
                 "n": 3,
                 "opens": "2026-11-14T15:51:37Z",
                 "process_window": "proc-v23"
+              },
+              {
+                "n": 3,
+                "opens": "2026-11-18T22:03:05Z",
+                "process_window": "proc-v24"
               }
             ]
           },
           {
             "boundaries": [
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "scrub-ocr-and-served-values",
@@ -75715,7 +76032,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "pro-se-snapshot-scrub",
@@ -75723,7 +76040,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-respondent",
@@ -75731,7 +76048,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-amicus",
@@ -75739,7 +76056,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-in-re-self-filer",
@@ -75747,7 +76064,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-titled-joinder-self-filer",
@@ -75755,7 +76072,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "merits-brief-spellings-consolidated-lead",
@@ -75764,7 +76081,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T00:12:02Z",
                 "before": 6,
                 "boundary": "predict-cell-record-hide",
@@ -75772,7 +76089,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T00:12:02Z",
                 "before": 6,
                 "boundary": "widened-document-kinds-freshness",
@@ -75781,7 +76098,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T23:41:22Z",
                 "before": 6,
                 "boundary": "merits-brief-partial-support",
@@ -75790,7 +76107,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "scrub-withheld-petitioner-block",
@@ -75798,7 +76115,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "single-entry-trigger-placement",
@@ -75806,7 +76123,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "query-clock-prior-last-pull-mask",
@@ -75814,7 +76131,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "scrub-scanned-caption-residuals",
@@ -75822,7 +76139,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "interim-pool-one-row-per-number",
@@ -75831,7 +76148,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "scrub-ohio-reporter-citation",
@@ -75839,7 +76156,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -75848,7 +76165,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "cert-exit-guard-and-plural-nouns",
@@ -75857,7 +76174,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "direct-appeal-plenary-review-grant",
@@ -75866,7 +76183,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "merits-brief-confession-of-error",
@@ -75875,7 +76192,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "vide-related-dockets",
@@ -75883,7 +76200,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "direct-appeal-summary-exit",
@@ -75892,7 +76209,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "context-vide-links",
@@ -75900,7 +76217,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "context-paper-only-filings",
@@ -75908,7 +76225,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "qp-cutter-split-and-review-headings",
@@ -75917,7 +76234,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "recut-head-cut-documents",
@@ -75926,7 +76243,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "scrub-abbreviated-street-mailing-block",
@@ -75934,7 +76251,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "combined-row-per-filing-cut",
@@ -75943,7 +76260,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "context-snapshot-contact-scrub",
@@ -75951,7 +76268,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "agent-shell-fedcourts-on-path",
@@ -75959,7 +76276,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-30T16:38:43Z",
                 "before": 10,
                 "boundary": "cert-same-question-list",
@@ -75967,7 +76284,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-31T13:36:41Z",
                 "before": 10,
                 "boundary": "context-band-refused",
@@ -75975,7 +76292,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "opposition-cut-by-brief",
@@ -75983,7 +76300,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "decision-below-documents",
@@ -75992,7 +76309,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-05T14:54:07Z",
                 "before": 14,
                 "boundary": "truncated-docketed-date-cut",
@@ -76000,7 +76317,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-06T17:45:46Z",
                 "before": 14,
                 "boundary": "vided-amicus-related-dockets",
@@ -76009,7 +76326,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "sg-memorandum-opposition",
@@ -76018,7 +76335,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "vide-multi-number-entries",
@@ -76026,7 +76343,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T17:53:00Z",
                 "before": 14,
                 "boundary": "sg-posted-briefs",
@@ -76035,7 +76352,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-08T18:17:04Z",
                 "before": 14,
                 "boundary": "scrub-apostrophe-and-unit-line",
@@ -76043,7 +76360,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "supplemental-response-captions",
@@ -76052,7 +76369,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "direct-appeal-answer-papers",
@@ -76061,7 +76378,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "ocr-thin-text-rows",
@@ -76070,7 +76387,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "decision-below-later-opinions",
@@ -76079,7 +76396,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "united-states-amicus-supported-side-caption",
@@ -76088,7 +76405,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "decision-below-unread-entries",
@@ -76097,26 +76414,62 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "unread-page-runs",
                 "gradual": true,
                 "scope": "all",
                 "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T01:17:26Z",
+                "before": 19,
+                "boundary": "decision-below-consolidated-search",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "vided-party-related-dockets",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "decision-below-opinion-follows-order",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-19T21:36:42Z",
+                "before": 19,
+                "boundary": "cert-reply-every-reply",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
               }
             ],
             "forward": {
-              "accuracy": 0.8947368421052632,
-              "accuracy_events_scored": 19,
-              "accuracy_lift": 0.052631578947368474,
-              "accuracy_scored": 57,
-              "always_deny_accuracy": 0.8421052631578947,
-              "evaluations": 57,
-              "event_accuracy": 0.8947368421052632,
-              "event_accuracy_lift": 0.052631578947368474,
-              "event_always_deny_accuracy": 0.8421052631578947,
-              "events_scored": 19,
+              "accuracy": 0.9,
+              "accuracy_events_scored": 20,
+              "accuracy_lift": 0.050000000000000044,
+              "accuracy_scored": 60,
+              "always_deny_accuracy": 0.85,
+              "evaluations": 60,
+              "event_accuracy": 0.9,
+              "event_accuracy_lift": 0.050000000000000044,
+              "event_always_deny_accuracy": 0.85,
+              "events_scored": 20,
               "grants_expected": null,
               "grants_expected_scored": null,
               "grants_realized": null,
@@ -76124,10 +76477,10 @@
               "in_sample_events_scored": 0,
               "in_sample_grant_rate": null,
               "in_sample_skill_scored": 0,
-              "mean_brier_score": 0.0687,
-              "mean_reasoning_quality": 0.7910526315789475,
+              "mean_brier_score": 0.06528500000000001,
+              "mean_reasoning_quality": 0.791,
               "mean_vote_accuracy": null,
-              "population_brier_skill_score": 0.4979463838044518,
+              "population_brier_skill_score": 0.5004085534766369,
               "population_in_sample_skill_score": null,
               "population_realized_term_skill_score": null,
               "realized_term_skill_scored": 0,
@@ -76190,8 +76543,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.65,
-                  "n": 1
+                  "mean_reasoning_quality": 0.675,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -76228,8 +76581,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.91,
-                  "n": 1
+                  "mean_reasoning_quality": 0.92,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -76329,8 +76682,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.82,
-                  "n": 1
+                  "mean_reasoning_quality": 0.78,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -76351,13 +76704,13 @@
                   "n": 4
                 }
               ],
-              "skill_scored": 57,
+              "skill_scored": 60,
               "vote_cells_scored": 0
             },
             "predictor_id": "codex-baseline",
             "rank": null,
             "self_provisioning": {
-              "cells": 19,
+              "cells": 20,
               "reached": 0,
               "target_blind": 0,
               "unlogged": 0
@@ -76403,13 +76756,18 @@
                 "n": 3,
                 "opens": "2026-11-14T15:51:37Z",
                 "process_window": "proc-v23"
+              },
+              {
+                "n": 3,
+                "opens": "2026-11-18T22:03:05Z",
+                "process_window": "proc-v24"
               }
             ]
           },
           {
             "boundaries": [
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "scrub-ocr-and-served-values",
@@ -76417,7 +76775,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-09-29T23:30:38Z",
                 "before": 4,
                 "boundary": "pro-se-snapshot-scrub",
@@ -76425,7 +76783,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-respondent",
@@ -76433,7 +76791,7 @@
                 "unstamped": 0
               },
               {
-                "after": 15,
+                "after": 16,
                 "at": "2026-10-01T16:15:45Z",
                 "before": 4,
                 "boundary": "scrub-pro-se-amicus",
@@ -76441,7 +76799,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-in-re-self-filer",
@@ -76449,7 +76807,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "scrub-titled-joinder-self-filer",
@@ -76457,7 +76815,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-03T19:08:49Z",
                 "before": 6,
                 "boundary": "merits-brief-spellings-consolidated-lead",
@@ -76466,7 +76824,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T00:12:02Z",
                 "before": 6,
                 "boundary": "predict-cell-record-hide",
@@ -76474,7 +76832,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T00:12:02Z",
                 "before": 6,
                 "boundary": "widened-document-kinds-freshness",
@@ -76483,7 +76841,7 @@
                 "unstamped": 0
               },
               {
-                "after": 13,
+                "after": 14,
                 "at": "2026-10-11T23:41:22Z",
                 "before": 6,
                 "boundary": "merits-brief-partial-support",
@@ -76492,7 +76850,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "scrub-withheld-petitioner-block",
@@ -76500,7 +76858,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "single-entry-trigger-placement",
@@ -76508,7 +76866,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-16T20:17:17Z",
                 "before": 7,
                 "boundary": "query-clock-prior-last-pull-mask",
@@ -76516,7 +76874,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "scrub-scanned-caption-residuals",
@@ -76524,7 +76882,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-18T01:06:13Z",
                 "before": 7,
                 "boundary": "interim-pool-one-row-per-number",
@@ -76533,7 +76891,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "scrub-ohio-reporter-citation",
@@ -76541,7 +76899,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "merits-judgment-parser-summary-ruling-consolidated",
@@ -76550,7 +76908,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "cert-exit-guard-and-plural-nouns",
@@ -76559,7 +76917,7 @@
                 "unstamped": 0
               },
               {
-                "after": 12,
+                "after": 13,
                 "at": "2026-10-20T15:24:42Z",
                 "before": 7,
                 "boundary": "direct-appeal-plenary-review-grant",
@@ -76568,7 +76926,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "merits-brief-confession-of-error",
@@ -76577,7 +76935,7 @@
                 "unstamped": 0
               },
               {
-                "after": 11,
+                "after": 12,
                 "at": "2026-10-22T22:40:22Z",
                 "before": 8,
                 "boundary": "vide-related-dockets",
@@ -76585,7 +76943,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "direct-appeal-summary-exit",
@@ -76594,7 +76952,7 @@
                 "unstamped": 0
               },
               {
-                "after": 10,
+                "after": 11,
                 "at": "2026-10-23T02:37:11Z",
                 "before": 9,
                 "boundary": "context-vide-links",
@@ -76602,7 +76960,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "context-paper-only-filings",
@@ -76610,7 +76968,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "qp-cutter-split-and-review-headings",
@@ -76619,7 +76977,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-25T13:40:46Z",
                 "before": 10,
                 "boundary": "recut-head-cut-documents",
@@ -76628,7 +76986,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "scrub-abbreviated-street-mailing-block",
@@ -76636,7 +76994,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-28T20:36:01Z",
                 "before": 10,
                 "boundary": "combined-row-per-filing-cut",
@@ -76645,7 +77003,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "context-snapshot-contact-scrub",
@@ -76653,7 +77011,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-29T14:16:26Z",
                 "before": 10,
                 "boundary": "agent-shell-fedcourts-on-path",
@@ -76661,7 +77019,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-30T16:38:43Z",
                 "before": 10,
                 "boundary": "cert-same-question-list",
@@ -76669,7 +77027,7 @@
                 "unstamped": 0
               },
               {
-                "after": 9,
+                "after": 10,
                 "at": "2026-10-31T13:36:41Z",
                 "before": 10,
                 "boundary": "context-band-refused",
@@ -76677,7 +77035,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "opposition-cut-by-brief",
@@ -76685,7 +77043,7 @@
                 "unstamped": 0
               },
               {
-                "after": 7,
+                "after": 8,
                 "at": "2026-11-01T17:45:59Z",
                 "before": 12,
                 "boundary": "decision-below-documents",
@@ -76694,7 +77052,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-05T14:54:07Z",
                 "before": 14,
                 "boundary": "truncated-docketed-date-cut",
@@ -76702,7 +77060,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-06T17:45:46Z",
                 "before": 14,
                 "boundary": "vided-amicus-related-dockets",
@@ -76711,7 +77069,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "sg-memorandum-opposition",
@@ -76720,7 +77078,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T15:59:33Z",
                 "before": 14,
                 "boundary": "vide-multi-number-entries",
@@ -76728,7 +77086,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-07T17:53:00Z",
                 "before": 14,
                 "boundary": "sg-posted-briefs",
@@ -76737,7 +77095,7 @@
                 "unstamped": 0
               },
               {
-                "after": 5,
+                "after": 6,
                 "at": "2026-11-08T18:17:04Z",
                 "before": 14,
                 "boundary": "scrub-apostrophe-and-unit-line",
@@ -76745,7 +77103,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "supplemental-response-captions",
@@ -76754,7 +77112,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "direct-appeal-answer-papers",
@@ -76763,7 +77121,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "ocr-thin-text-rows",
@@ -76772,7 +77130,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-11T13:05:46Z",
                 "before": 17,
                 "boundary": "decision-below-later-opinions",
@@ -76781,7 +77139,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "united-states-amicus-supported-side-caption",
@@ -76790,7 +77148,7 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "decision-below-unread-entries",
@@ -76799,26 +77157,62 @@
                 "unstamped": 0
               },
               {
-                "after": 2,
+                "after": 3,
                 "at": "2026-11-13T17:00:26Z",
                 "before": 17,
                 "boundary": "unread-page-runs",
                 "gradual": true,
                 "scope": "all",
                 "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T01:17:26Z",
+                "before": 19,
+                "boundary": "decision-below-consolidated-search",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "vided-party-related-dockets",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-18T22:03:05Z",
+                "before": 19,
+                "boundary": "decision-below-opinion-follows-order",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
+              },
+              {
+                "after": 1,
+                "at": "2026-11-19T21:36:42Z",
+                "before": 19,
+                "boundary": "cert-reply-every-reply",
+                "gradual": true,
+                "scope": "all",
+                "unstamped": 0
               }
             ],
             "forward": {
-              "accuracy": 0.7894736842105263,
-              "accuracy_events_scored": 19,
-              "accuracy_lift": -0.05263157894736836,
-              "accuracy_scored": 57,
-              "always_deny_accuracy": 0.8421052631578947,
-              "evaluations": 57,
-              "event_accuracy": 0.7894736842105263,
-              "event_accuracy_lift": -0.05263157894736836,
-              "event_always_deny_accuracy": 0.8421052631578947,
-              "events_scored": 19,
+              "accuracy": 0.8,
+              "accuracy_events_scored": 20,
+              "accuracy_lift": -0.04999999999999993,
+              "accuracy_scored": 60,
+              "always_deny_accuracy": 0.85,
+              "evaluations": 60,
+              "event_accuracy": 0.8,
+              "event_accuracy_lift": -0.04999999999999993,
+              "event_always_deny_accuracy": 0.85,
+              "events_scored": 20,
               "grants_expected": null,
               "grants_expected_scored": null,
               "grants_realized": null,
@@ -76826,10 +77220,10 @@
               "in_sample_events_scored": 0,
               "in_sample_grant_rate": null,
               "in_sample_skill_scored": 0,
-              "mean_brier_score": 0.118176,
-              "mean_reasoning_quality": 0.69,
+              "mean_brier_score": 0.11226845,
+              "mean_reasoning_quality": 0.6996666666666667,
               "mean_vote_accuracy": null,
-              "population_brier_skill_score": 0.13638008518886313,
+              "population_brier_skill_score": 0.1408691531831835,
               "population_in_sample_skill_score": null,
               "population_realized_term_skill_score": null,
               "realized_term_skill_scored": 0,
@@ -76892,8 +77286,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.9,
-                  "n": 1
+                  "mean_reasoning_quality": 0.875,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
@@ -76930,8 +77324,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.94,
-                  "n": 1
+                  "mean_reasoning_quality": 0.8899999999999999,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -77031,8 +77425,8 @@
                   "labels": [
                     "proc-v24"
                   ],
-                  "mean_reasoning_quality": 0.95,
-                  "n": 1
+                  "mean_reasoning_quality": 0.955,
+                  "n": 2
                 },
                 {
                   "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
@@ -77053,13 +77447,13 @@
                   "n": 4
                 }
               ],
-              "skill_scored": 57,
+              "skill_scored": 60,
               "vote_cells_scored": 0
             },
             "predictor_id": "gemini-baseline",
             "rank": null,
             "self_provisioning": {
-              "cells": 19,
+              "cells": 20,
               "reached": 1,
               "target_blind": 0,
               "unlogged": 0
@@ -77105,11 +77499,16 @@
                 "n": 3,
                 "opens": "2026-11-14T15:51:37Z",
                 "process_window": "proc-v23"
+              },
+              {
+                "n": 3,
+                "opens": "2026-11-18T22:03:05Z",
+                "process_window": "proc-v24"
               }
             ]
           }
         ],
-        "events": 19,
+        "events": 20,
         "predictors": [
           "claude-baseline",
           "codex-baseline",

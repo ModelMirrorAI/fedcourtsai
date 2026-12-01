@@ -1,12 +1,12 @@
 {
-  "cases": 442,
+  "cases": 443,
   "cases_at_court_next_conference": 45,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-04",
   "coverage": [
     {
-      "cases": 403,
+      "cases": 404,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1323,
+  "current_reads": 1326,
   "declared_no_view": 29,
   "frozen_process": {
     "digests": [
@@ -13086,8 +13086,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
       "score_max": 0.72,
       "score_min": 0.7,
       "score_range": 0.02,
@@ -14075,7 +14083,12 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.86,
       "score_min": 0.6,
@@ -19265,8 +19278,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
       "score_max": 0.7,
       "score_min": 0.55,
       "score_range": 0.15,
@@ -26269,8 +26290,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
       "score_max": 0.65,
       "score_min": 0.45,
       "score_range": 0.2,
@@ -26457,6 +26486,179 @@
       "score_range": 0.0,
       "short_caption": "Americans for Citizen Voting - Michigan v. Michigan Board of State Canvassers",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Gino Mario Recchia",
+      "caption": "Gino Mario Recchia, III, Individually and as Owner of Mass Armament, LLC, et al. v. Andrea J. Campbell, Attorney General of Massachusetts, et al.",
+      "caption_event_id": "evt-order-call-for-response-disposition",
+      "case_id": "scotus/9026000541",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying question (AR-15 bans) is very high-stakes, but it will be decided in Viramontes/Grant; this petition is a follow-on whose own disposition matters mainly to the parties and Massachusetts.",
+          "big_case_score": 0.3,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261129T141633Z"
+        },
+        {
+          "big_case_rationale": "A ruling on civilian possession of commonly owned semiautomatic rifles would affect similar state laws nationwide. The consolidated cases are likely to supply the governing rule.",
+          "big_case_score": 0.72,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261129T141633Z"
+        },
+        {
+          "big_case_rationale": "Challenges Massachusetts's 2024 AR-15 ban under the Second Amendment and dormant Commerce Clause\u2014high-stakes substantively if decided on the merits, though overshadowed as a follow-on to already-granted lead cases Nos. 25-238 and 25-566.",
+          "big_case_score": 0.62,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261129T141633Z"
+        }
+      ],
+      "docket_id": 9026000541,
+      "docket_number": "26-541",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-541.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-call-for-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (AR-15 bans) is very high-stakes, but it will be decided in Viramontes/Grant; this petition is a follow-on whose own disposition matters mainly to the parties and Massachusetts.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.52,
+              "run_id": "20261129T141633Z"
+            },
+            {
+              "big_case_rationale": "A ruling on civilian possession of commonly owned semiautomatic rifles would affect similar state laws nationwide. The consolidated cases are likely to supply the governing rule.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.75,
+              "run_id": "20261129T141633Z"
+            },
+            {
+              "big_case_rationale": "Challenges Massachusetts's 2024 AR-15 ban under the Second Amendment and dormant Commerce Clause\u2014high-stakes substantively if decided on the merits, though overshadowed as a follow-on to already-granted lead cases Nos. 25-238 and 25-566.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.54,
+              "run_id": "20261129T141633Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Gino Mario Recchia, III, Individually and as Owner of Mass Armament, LLC, et al. v. Andrea J. Campbell, Attorney General of Massachusetts, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The AR-15-ban question is among the Term's biggest, but this petition is a follower behind the argued lead cases (Nos. 25-238, 25-566) and would not itself be the vehicle; its own stakes are Massachusetts's 2024 assault-style firearm law.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/claude-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/claude-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.55,
+              "run_id": "20261129T141633Z"
+            },
+            {
+              "big_case_rationale": "A ruling on which semiautomatic rifles the Constitution protects would affect several states' laws. A remand here would chiefly determine who gets to invoke that ruling in Massachusetts.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/codex-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/codex-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.74,
+              "run_id": "20261129T141633Z"
+            },
+            {
+              "big_case_rationale": "Facial Second Amendment and dormant Commerce Clause challenge to Massachusetts's 2024 statewide ban on AR-15s and assault-style firearms\u2014high-salience subject matter, though a derivative trailer vehicle behind the already-granted consolidated AR-15 merits cases (Nos. 25-238 and 25-566) with zero cert-stage amici.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/gemini-baseline/20261129T141633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000541/events/evt-petition-disposition/predictions/gemini-baseline/20261129T141633Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.54,
+              "run_id": "20261129T141633Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Gino Mario Recchia, III, Individually and as Owner of Mass Armament, LLC, et al. v. Andrea J. Campbell, Attorney General of Massachusetts, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5467,
+      "moment": "evt-order-call-for-response-disposition",
+      "moment_opened_at": "2026-11-06",
+      "n": 3,
+      "other_party": "Campbell",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Gino Mario Recchia's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gino Mario Recchia's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-07",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.72,
+      "score_min": 0.3,
+      "score_range": 0.42,
+      "short_caption": "Gino Mario Recchia v. Campbell",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -28865,7 +29067,12 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
+      "schedule": [
+        {
+          "date": "2027-01-19",
+          "kind": "response_due"
+        }
+      ],
       "scheduled": null,
       "score_max": 0.58,
       "score_min": 0.45,
@@ -42781,8 +42988,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
       "score_max": 0.48,
       "score_min": 0.28,
       "score_range": 0.2,
@@ -46192,7 +46407,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-04",
+          "date": "2027-01-19",
           "kind": "response_due"
         }
       ],
@@ -50508,7 +50723,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-02",
+          "date": "2027-01-04",
           "kind": "response_due"
         }
       ],
@@ -64781,5 +64996,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1285
+  "scored_reads": 1288
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/71997720",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "courtlistener.search",
+    "courtlistener.call_endpoint",
+    "courtlistener.read_document",
+    "courtlistener.search_document"
+  ],
+  "helpful": [
+    "Full plain_text of FAC (Dkt. 44), MTD (Dkt. 58), Opposition (Dkt. 59), Reply (Dkt. 68), and prior MTD (Dkt. 43) inside provisioned snapshot",
+    "CourtListener read_document for Cox Communications (2026), sister S.D.N.Y. RAG rulings (Dow Jones, Cohere, Ziff Davis), and Judge Preska's Sept. 2026 Rule 12(b)(6) opinions (Moody's, Strilio)"
+  ],
+  "gaps": [
+    "Coordinated docket 1:25-cv-10094-LAP (Chicago Tribune v. Perplexity) was not listed in trial.json related_dockets, though easily located from the motion papers via CourtListener",
+    "Plain text for Perplexity's supplemental authority notices (Dkts. 72, 79) and recent entries 95-104 was absent in the snapshot, though companion docket entries and Plaintiffs' responses supplied the citations and order text"
+  ],
+  "notes": "Three late exploratory CourtListener search/endpoint calls hit the 300/hour HTTP 429 rate limit after all primary opinions and docket checks had already been retrieved."
+}

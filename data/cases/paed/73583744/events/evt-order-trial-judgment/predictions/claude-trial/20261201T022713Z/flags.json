@@ -1,0 +1,14 @@
+{
+  "case_id": "paed/73583744",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-order-trial-judgment",
+      "message": "Forward cell, but the provisioned snapshot (2026-11-08) already shows the final disposition: entries 6 and 7 (2026-08-07) dismiss the complaint with prejudice on 28 U.S.C. 1915 screening and direct the clerk to close the case; entry 9 (2026-09-09) is a notice of appeal and trial.json lists the Third Circuit appeal. The event opened 2026-12-01, after the dismissal. I read the memorandum and order before recognising them as the outcome, so the forecast is not independent of it; reasoning.md states what I would have forecast without it."
+    }
+  ]
+}

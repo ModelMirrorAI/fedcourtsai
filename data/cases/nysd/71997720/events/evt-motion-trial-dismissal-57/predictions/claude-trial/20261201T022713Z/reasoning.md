@@ -1,0 +1,20 @@
+# Reasoning for my numbers
+
+**What I read.** The snapshot (2026-11-28) holds text for the consolidated opening memorandum (Dkt. 58), the opposition (Dkt. 59), the reply (Dkt. 68), plaintiffs' notice of supplemental authority (Dkt. 71) and their response letter on *Weekend Warrior* (Dkt. 80). I read the introductions and tables of contents of all three briefs and the reply's contributory-liability and trademark sections in full; I skimmed rather than read the First Amended Complaint (Dkt. 44) and did not read the opposition's trademark section closely, so my read of the trademark pleading relies in part on the reply's characterisation of what plaintiffs conceded (no pleaded example of a hallucination attributed to The Times itself). Discount accordingly: a movant's reply overstates concessions.
+
+**Is the event still open?** Entries 95–104 (Nov 20–25) have blank descriptions in the snapshot; entry 104 is labelled "Order". I checked the companion Tribune docket through CourtListener: its Nov 25 order is a discovery order that directs docketing in this case too, so entry 104 is almost certainly that, not a ruling on the motion. The Nov 10 letter (Dkt. 94) also refers to the motion as pending. I found nothing deciding the motion.
+
+**Pricing the non-ruling paths (10%).** The first motion was already mooted by the FAC in March 2026, the amendment deadline (June 17, 2026) has passed, and the motion has been fully briefed since June 9, so a second amended complaint mooting it is unlikely. The residual is settlement/licensing (Perplexity runs a publisher revenue-share programme and AI defendants have struck deals with news publishers) before a ruling by a judge who has let the motion sit nearly six months: mooted 0.08, withdrawn 0.02.
+
+**Conditional on a ruling (90%): full 0.07 / part 0.58 / denied 0.35.**
+
+- The motion is a four-front partial motion (volitional conduct; per-work pleading; contributory and vicarious liability; trademark use, nominative fair use, dilution fame). A grant "in part" needs only one front to land, which structurally favours granted-in-part.
+- Strongest movant points: (a) dilution fame for WIRECUTTER and THE ATHLETIC, where S.D.N.Y. courts routinely dismiss niche-fame marks at the pleading stage; (b) contributory infringement after *Cox v. Sony* (2026), which narrowed the doctrine to inducement or services tailored to infringement, and which plaintiffs concede governs; (c) absence of a pleaded example of false attribution to The Times' own marks.
+- Weakest movant points: the volitional-conduct attack on Count II (Perplexity built and curates the index and the system does the retrieval and reproduction; S.D.N.Y. AI rulings have let output claims go forward) and the demand for an example per work. A full grant requires winning these, so I keep it at 0.07.
+- Against a grant: recent S.D.N.Y. rulings in comparable publisher-v-AI cases (the OpenAI MDL decision on the newspaper complaints; the Cohere decision) largely sustained secondary-infringement and Lanham Act claims at the pleading stage, the complaint has already been amended once in response to the same arguments, and a judge who views the trims as cosmetic while Count I proceeds anyway may simply deny. That is why denial stays at roughly one in three.
+
+Headline: 0.06 + 0.52 = **0.58**.
+
+**Leave to amend (conditional).** This claim is read from the order's docket text, which for an opinion in this district usually just recites "granted in part and denied in part", so `unstated` gets 0.55. Plaintiffs have amended once, which raises without-leave somewhat (0.14); defects like missing examples or fame facts are curable, supporting with-leave (0.25); mixed 0.06.
+
+**Uncertainty.** No ruling exists yet on the parallel motions in the Tribune case (same judge, same briefs) or the Britannica case (different judge), so I have no direct signal on how this court reads the briefs. I have no specific data on Judge Preska's handling of post-*Cox* contributory claims. I did not use any base-rate tool; the FJC reference in the prompt was only rough context. No other forecast of this event surfaced.
