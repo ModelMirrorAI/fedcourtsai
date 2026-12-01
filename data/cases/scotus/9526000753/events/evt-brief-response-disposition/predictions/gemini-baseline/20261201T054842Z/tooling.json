@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261201T054842Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "courtlistener MCP (search, call_endpoint)",
+    "web_fetch (supremecourt.gov dockets and opinions relating to orders)"
+  ],
+  "helpful": [
+    "Provisioned non-truncated application.txt (including the Florida Supreme Court opinion) and application-response.txt gave the full legal and factual record immediately.",
+    "metrics/statpack.md and metrics/statpack.json provided clean strictly-prior 10-Term (OT2016-OT2025) finer_granted/finer_resolved counts and the private-vs-government capital applicant breakdown.",
+    "fedcourts query --docket-number surfaced exact conference/relist state on companion and related petitions (26-6246, 25-6623, 26-76, 26-78) and signal flags (referred_to_court, response_requested, amicus_briefs) on recent capital stay priors (26A686 Overton, 26A716 Dennes, 25A926 Trotter).",
+    "CourtListener MCP RECAP lookup confirmed Judge Dimitrouleas's Nov. 29, 2026 denial of the Rule 60(b)(6) stay motion and Nov. 30 Notice of Appeal in S.D. Fla. No. 1:08-cv-22909."
+  ],
+  "gaps": [
+    "A --capital-case or --application-kind filter on `fedcourts query` would allow pulling resolved capital substantive stay priors directly without scanning broader SCOTUS denied rows."
+  ],
+  "notes": "Forward-mode interim prediction completed cleanly with full document provisioning and zero leakage or third-party forecast exposure."
+}
