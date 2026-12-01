@@ -207,7 +207,7 @@ live:
   # newest `outside_documents` order documents, and per stream `lookahead`
   # serials past the cursor plus `hole_reprobes_per_stream` skipped serials,
   # about 70 requests a day, plus the re-probes and document fetches of a
-  # skipped serial it onboards. It moves a cursor only across an unserved run
+  # skipped serial, or a number past an unserved run, it onboards. It moves a cursor only across an unserved run
   # the look-ahead finds a served number past.
   frontier_check:
     enabled: true

@@ -116,8 +116,9 @@ applications):
   reads as a quiet day.
 - **Holes.** Serials at or below the cursor with no corpus row: numbers the
   walk stepped over inside the `frontier_misses` tolerance and never returned
-  to, and the numbers of an unserved run the look-ahead crossed. The Court posts some dockets after the cursor has passed their numbers,
-  so a rotating sample of `hole_reprobes_per_stream` is re-probed, and one that
+  to, and the numbers of an unserved run the look-ahead crossed. The Court
+  posts some dockets after the cursor has passed their numbers, so a rotating
+  sample of `hole_reprobes_per_stream` is re-probed, and one that
   now serves is onboarded on the spot through the walk's own onboarding step
   (`onboard_serving_holes`): identity reconciled, snapshot stored, events
   defined, and for an already-distributed petition the gate would queue,
@@ -136,9 +137,10 @@ applications):
   onboards the look-ahead's served numbers in order through the walk's own
   onboarding step and sets the cursor on each, so the next cycle's walk resumes
   beyond the run, and the unserved numbers in it become holes the re-probe
-  returns to from the next reading. It stops at a number that will not onboard,
-  which stays a look-ahead hit and is tried again at the next reading; with the
-  crossing switched off every such number is a hit.
+  returns to from the next reading. It stops at the first number that will not
+  onboard; the served numbers past the run that it did not reach stay
+  look-ahead hits and are tried again at the next reading. With the crossing
+  switched off every served number past a run is a hit.
 
 The probes run inside the live cycle, after its own work and inside what is
 left of its soft budget (the client's request deadline is that remainder,
@@ -172,7 +174,11 @@ look-ahead past an unserved run, and moves a cursor only in the second; a
 number past the look-ahead stays missing until discovery reaches it or a
 maintainer acts. It is
 monitoring, not a scored figure; none of its counts enters a board or a base
-rate. The historical
+rate. A crossing does move the cursor the statpack's per-Term filings census
+is read from: the census counts every number through the cursor, withheld
+ones included, so a crossed run is counted as soon as a number past it
+serves, and the Term reads incomplete until the walk stamps the frontier
+again. The historical
 walker's cursors are outside it.
 
 ## Architecture: a third channel, the same corpus

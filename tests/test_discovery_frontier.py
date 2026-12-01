@@ -447,6 +447,61 @@ def test_a_crossing_stops_at_a_number_that_will_not_onboard_and_switched_off_onl
     assert row.alarms == ["26A5, 26A6 served past an unserved run the sequential probe stops at"]
 
 
+def test_intake_with_no_run_to_cross_is_left_to_the_walk(
+    tmp_path: Path, no_lists: df.OutsideFrontier
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _seed(db, {"26A1": "2026-11-10"}, {"application": 1})
+    onboard, calls = _onboarder(db, set())
+    # 26A2 and 26A4 serve with one unserved number between: the walk reaches both.
+    with _client({"26A2", "26A4"}) as client:
+        ledger = df.run_frontier_check(
+            client, db, 26, CONFIG, frontier_misses=2, today=TODAY, onboard=onboard
+        )
+    assert calls == []
+    assert (ledger["lookahead_crossed"], ledger["lookahead_hits"]) == (0, 0)
+    with corpus.connect(db) as conn:
+        assert corpus.get_live_cursor(conn, 26, "application") == 1
+
+
+def test_a_crossing_cut_off_or_read_short_keeps_what_it_reached(
+    tmp_path: Path, no_lists: df.OutsideFrontier
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _seed(db, {"26A1": "2026-11-10"}, {"application": 1})
+    store, calls = _onboarder(db, set())
+
+    def cut_off(stream: str, serial: int, payload: dict[str, object]) -> None:
+        if serial == 5:
+            raise supremecourt.DeadlineExceeded("https://www.supremecourt.gov/x")
+        store(stream, serial, payload)
+
+    # The deadline falls inside the second onboarding: 26A4 is in and the cursor
+    # is on it, no reading is stored, and the stream is due again.
+    with _client({"26A4", "26A5"}) as client, pytest.raises(supremecourt.DeadlineExceeded):
+        df.run_frontier_check(
+            client, db, 26, CONFIG, frontier_misses=2, today=TODAY, onboard=cut_off
+        )
+    with corpus.connect(db) as conn:
+        assert corpus.get_live_cursor(conn, 26, "application") == 4
+        assert corpus.live_frontier_checks(conn, 26) == {}
+
+    # The next cycle's reading starts from 26A4. Its look-ahead reads 26A7 past
+    # the unserved 26A5 and 26A6 and then meets an upstream error: the crossing
+    # runs on what was read, and the reading records where the probe stopped.
+    with _client({"26A7"}, failing={"26A8"}) as client:
+        ledger = df.run_frontier_check(
+            client, db, 26, CONFIG, frontier_misses=2, today=TODAY, onboard=store
+        )
+    assert calls == ["26A4", "26A7"]
+    assert ledger["lookahead_crossed"] == 1
+    with corpus.connect(db) as conn:
+        stored = corpus.live_frontier_checks(conn, 26)["application"]
+        assert corpus.get_live_cursor(conn, 26, "application") == 7
+    assert (stored.cursor_serial, stored.lookahead_probed, stored.lookahead_hits) == (7, 3, ())
+    assert stored.problems == ("look-ahead stopped at 26A8: HTTPStatusError",)
+
+
 def test_a_known_serving_hole_outside_the_sample_is_re_probed_only_to_onboard_it(
     tmp_path: Path, no_lists: df.OutsideFrontier
 ) -> None:

@@ -511,10 +511,13 @@ class FrontierCheckConfig(BaseModel):
     # number still enters the corpus. Off, the reading only reports it.
     onboard_serving_holes: bool = True
     # Cross an unserved run the look-ahead finds a served number past: onboard
-    # the look-ahead's served numbers in order through the same step and move
-    # the cursor onto the last, so the walk resumes beyond the run and the
-    # unserved numbers in it become skipped serials the re-probe returns to.
-    # Off, the reading only reports the served number.
+    # the look-ahead's served numbers in order through the same step, any
+    # ordinary intake ahead of the run included, and move the cursor onto the
+    # last, so the walk resumes beyond the run and the unserved numbers in it
+    # become skipped serials the re-probe returns to. At most `lookahead`
+    # onboardings per stream per reading. A look-ahead with no served number
+    # past a run onboards nothing: that intake is the walk's. Off, the reading
+    # only reports the served number.
     cross_unserved_runs: bool = True
     # The Court's newest order lists and miscellaneous orders read for the
     # docket numbers they name. 0 reads no list, the Granted & Noted list

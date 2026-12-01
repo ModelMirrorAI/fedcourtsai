@@ -449,8 +449,8 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
     ``onboard_serving_holes`` is set, a skipped number the re-probe finds
     serving is onboarded on the spot, so a docket the Court posted after the
     cursor passed it enters the corpus within a rotation of the sample; without
-    it the reading only reports such numbers. Where ``cross_unserved_runs`` is
-    set as well, a served number the look-ahead finds past an unserved run is
+    it the reading only reports such numbers. Where ``onboard`` is given and
+    ``cross_unserved_runs`` is set, a served number the look-ahead finds past an unserved run is
     onboarded and the cursor moved onto it, so the next cycle's walk resumes
     beyond the run instead of stopping at it every cycle.
 
