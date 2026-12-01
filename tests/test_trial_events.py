@@ -690,6 +690,14 @@ def test_the_refresh_command_runs_the_pass_and_reports_it(
         lambda *_a, **_k: WatchlistRefreshReport(),
     )
     out = tmp_path / "report.json"
+    # The command reads the wall clock, so the moments wait on a day no run
+    # reaches rather than on the committed day, which the clock passes.
+    declared = moments.trial_spec
+    monkeypatch.setattr(
+        moments,
+        "trial_spec",
+        lambda m: dataclasses.replace(declared(m), forecastable=True, opens_from=date.max),
+    )
 
     result = CliRunner().invoke(app, ["watchlist-refresh", "--report", str(out)])
 
