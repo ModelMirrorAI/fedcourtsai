@@ -1,0 +1,12 @@
+case_id: cand/68889092
+decision_target: ruling
+description: The district court's ruling on one party's motion for summary judgment.
+docket_entry_id: 461666355
+event_id: evt-motion-trial-summary-judgment-693
+kind: motion
+moment: trial-summary-judgment
+opened_at: '2026-12-01'
+resolved: false
+schema_version: '1.0'
+stage: trial
+title: Concord Music Group, Inc. v. Anthropic PBC

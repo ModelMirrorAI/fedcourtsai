@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "paed/73583744",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_search"
+  ],
+  "helpful": [
+    "Snapshot plain_text for Complaint (ECF No. 1)",
+    "record/trial.json judge and related-appeal pointers",
+    "CourtListener MCP docket metadata verification"
+  ],
+  "gaps": [
+    "Plain text of Motion to Proceed In Forma Pauperis (ECF No. 5) not in RECAP archive",
+    "CourtListener MCP search hit shared 25/min and 300/hour HTTP 429 rate limits during pre-decision case-law lookups",
+    "Provisioning termination filter missed ECF No. 7 case-closing order due to null date_terminated and clerk typo ('CLOSE THSI CASE')"
+  ],
+  "notes": "Proceeded strictly on the pre-decision record (ECF Nos. 1-5) without reading ECF No. 6 after identifying ECF No. 7's case-closing order in the snapshot."
+}

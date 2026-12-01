@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/68889092",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "uv run fedcourts paths",
+    "python3 (local snapshot inspection)",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "uv run fedcourts validate data --cell"
+  ],
+  "helpful": [
+    "Provisioned snapshot 2026-12-01.json contained full plain_text for the core summary judgment briefs (#693, #756, #801), supplemental GitHub briefs (#911, #912), the Second Amended Complaint (#728), prior dispositive orders (#321, #322, #461, #716), and Judge Lee's pre-hearing questions (#918).",
+    "CourtListener MCP read_document allowed fast retrieval of the recent Ninth Circuit opinion in Doe v. GitHub, Inc. and Third Circuit opinion in Thomson Reuters v. Ross Intelligence, whose exhibit attachments in the snapshot had empty plain_text."
+  ],
+  "gaps": [
+    "No transcript of the October 21, 2026 summary judgment hearing (#913) was available on the docket.",
+    "Sealed portions of the summary judgment briefs, separate statements, expert reports, and underlying exhibits were redacted in the public RECAP filings."
+  ],
+  "notes": "Consulted the prompt's FJC 2006 summary-judgment reference figures solely as general civil context while resting the probability distribution on the multi-claim structure of #693 and the case-specific record."
+}

@@ -1,0 +1,2 @@
+1. CourtListener MCP `search` for Ninth Circuit opinions in docket 24-7700 filed between September 15 and 18, 2026. Returned the September 16 opinion in *Doe v. GitHub, Inc.*, cited in ECF 125 (opinion ID 11442341).
+2. CourtListener MCP `read_document` for opinion 11442341. The panel affirmed dismissal of the programmers’ copyright-information claim on the output allegations before it and held that they had forfeited their input theory. [Opinion](https://www.courtlistener.com/opinion/10974713/doe-v-github-inc/)

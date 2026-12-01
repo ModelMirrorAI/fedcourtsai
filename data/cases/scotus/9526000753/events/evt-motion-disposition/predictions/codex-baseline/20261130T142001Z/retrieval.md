@@ -1,0 +1,9 @@
+I used the committed interim-docket section and applicant-class table in `metrics/statpack.md` and summed the 2016–2025 per-Term finer counts in `metrics/statpack.json`.
+
+All corpus commands below used `UV_NO_CACHE=1`. I consulted `uv run fedcourts query --help` before the first lookup. For path resolution, the first local `uv run fedcourts paths --court scotus --docket 9526000753 --event evt-motion-disposition --role predictor` failed at cache initialization. The same command with caching disabled returned the case and event paths.
+
+- `uv run fedcourts query --court scotus --docket-number 25A926 --limit 1` returned *Trotter v. Florida*. The full Court denied the application on February 24, 2026. The row records a referral, no response request and zero amicus briefs. Transfer reported `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 22A941 --limit 1` returned *Glossip v. Oklahoma*. The full Court granted the application on May 5, 2023. The row records a referral, no response request and zero amicus briefs. Transfer reported `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 26-76 --limit 1` returned *Jackson v. Florida*, distributed three times and listed for December 11, 2026, with the petition still pending. Transfer reported `ranged corpus reads: 0 GET(s), 0 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 26-78 --limit 1` returned *Hunt v. Florida*, distributed twice and listed for December 11, 2026, with the petition still pending. Transfer reported `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 25-6623 --limit 1` returned *Kian v. Florida* and confirmed the June 15, 2026 grant of review. The argument date and question come from Gonzalez’s application. Transfer reported `ranged corpus reads: 1 GET(s), 262144 byte(s)`.

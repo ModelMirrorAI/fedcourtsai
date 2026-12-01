@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/68878697",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "trial.json companion-docket pointer (nysd/73641108)",
+    "RECAP full text in snapshot 2026-12-01.json",
+    "CourtListener docket-entries endpoint for companion and comparator dockets",
+    "CourtListener read_document for recent appellate precedent"
+  ],
+  "gaps": [
+    "ECF No. 192 (2026-11-30 Order) lacked RECAP text, though companion docket 1:26-cv-06120 ECF No. 28 supplied Judge Vargas's identical reassignment notice",
+    "ECF No. 162 unredacted Second Motion to Amend memorandum sealed/unavailable in RECAP",
+    "CourtListener people endpoint lacked biographical entry for Judge Jeannette A. Vargas"
+  ],
+  "notes": "Checked `fedcourts stats --court nysd` once (returned skipped because no local corpus is pulled for trial cells); relied on the provisioned snapshot and CourtListener MCP for companion-docket filings, Judge Vargas's copyright rulings, and appellate AI fair-use / DMCA § 1201 precedent."
+}

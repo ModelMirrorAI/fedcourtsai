@@ -1,7 +1,7 @@
 {
   "by_band": {
     "(none)": {
-      "cells": 105,
+      "cells": 108,
       "missed": 22
     },
     "sal-v4/baseline": {
@@ -47,15 +47,15 @@
   },
   "by_predictor": {
     "claude-baseline": {
-      "cells": 230,
+      "cells": 231,
       "missed": 15
     },
     "codex-baseline": {
-      "cells": 230,
+      "cells": 231,
       "missed": 17
     },
     "gemini-baseline": {
-      "cells": 230,
+      "cells": 231,
       "missed": 25
     }
   },
@@ -65,7 +65,7 @@
       "missed": 2
     },
     "none": {
-      "cells": 355,
+      "cells": 358,
       "missed": 35
     },
     "unlogged": {
@@ -83,7 +83,7 @@
       "missed": 19
     },
     "truncated": {
-      "cells": 108,
+      "cells": 111,
       "missed": 8
     }
   },
@@ -119,7 +119,7 @@
       "shared": 0
     },
     "interim@arrival": {
-      "events": 19,
+      "events": 20,
       "missed": 4,
       "shared": 1
     },
@@ -135,11 +135,11 @@
     }
   },
   "cells": {
-    "cells": 690,
+    "cells": 693,
     "missed": 57
   },
   "events": {
-    "events": 230,
+    "events": 231,
     "missed": 28,
     "shared": 11
   },

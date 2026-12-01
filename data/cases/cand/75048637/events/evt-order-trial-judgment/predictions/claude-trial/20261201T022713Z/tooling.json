@@ -1,0 +1,12 @@
+{
+  "case_id": "cand/75048637",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "courtlistener search"],
+  "helpful": ["Snapshot plain_text for the complaint and the scheduling order", "trial.json related-docket pointers"],
+  "gaps": ["trial.json lists the originally assigned magistrate judge, not the district judge the case was reassigned to on relation", "The lead docket (3:26-cv-03701), where the operative motions are briefed, is not staged or listed in related_dockets", "No stated convention for how a forum non conveniens dismissal resolves on the trial-judgment labels"],
+  "notes": "Did not read the FNC or 12(b)(6) briefs; forecast rests on the complaint, docket text and general law."
+}

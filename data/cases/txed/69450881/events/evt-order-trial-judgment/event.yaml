@@ -1,0 +1,12 @@
+case_id: txed/69450881
+decision_target: judgment
+description: The district court's final disposition of the case.
+docket_entry_id: null
+event_id: evt-order-trial-judgment
+kind: order
+moment: trial-judgment
+opened_at: '2026-12-01'
+resolved: false
+schema_version: '1.0'
+stage: trial
+title: A.F., on behalf of J.F. v. CHARACTER TECHNOLOGIES, INC.

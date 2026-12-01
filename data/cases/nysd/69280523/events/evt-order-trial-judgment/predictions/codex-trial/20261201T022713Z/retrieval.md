@@ -1,0 +1,4 @@
+- CourtListener opinion search for 804 F.3d 202 in the Second Circuit returned *Authors Guild v. Google, Inc.*, decided October 16, 2015. [Opinion](https://www.courtlistener.com/opinion/3124896/authors-guild-v-google-inc/)
+- CourtListener opinion search for 883 F.3d 169 in the Second Circuit returned *Fox News Network, LLC v. TVEyes, Inc.*, decided February 27, 2018. [Opinion](https://www.courtlistener.com/opinion/4471221/fox-news-network-llc-v-tveyes-inc/)
+- CourtListener document search for “substitute” in opinion 3124896 returned the court’s explanation that Google’s search and limited excerpts gave readers information about books while preserving the market for the protected text.
+- CourtListener document search for “market” in majority opinion 9880229 returned the court’s discussion of competing substitutes and the licensing market for television clips.

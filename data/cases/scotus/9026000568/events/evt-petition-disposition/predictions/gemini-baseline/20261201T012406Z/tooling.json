@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000568",
+  "run_id": "20261201T012406Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "google_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "record/same-question.json immediately surfaced granted lead case No. 26-104 (score 1.0)",
+    "fedcourts query --docket-number resolved companion holds (25-1415, 26-43) and GVR distribution counts",
+    "provisioned petition.txt and decision-below.txt had complete, clean text of the SG hold request and 9th Cir. opinions"
+  ],
+  "gaps": [
+    "CourtListener read_document returned 'No text is available for this document' on newly ingested 2026 opinions (11551050, 11547574) whose text is not yet populated in html_with_citations"
+  ],
+  "notes": "Provisioned inputs and base-rate artifacts (context.json, same-question.json, statpack.md) worked seamlessly together to identify the hold-petition posture and calibrate the GVR vs. denial split."
+}
