@@ -6639,7 +6639,10 @@ def mark_resolved_without_outcome(
     (:func:`fedcourtsai.pipeline.outcome.record_lost_outcomes`): a
     corpus-resolved declared moment the pass could not attribute stays closed,
     and carries the mark and its reason so a census can tell it from one closed
-    by a recorded outcome. ``reason`` must come from :data:`NO_OUTCOME_REASONS`.
+    by a recorded outcome. The trial stage's pass
+    (:mod:`fedcourtsai.pipeline.trial_events`) writes the same mark on an
+    event a maintainer's row dates as decided before it opened. ``reason``
+    must come from :data:`NO_OUTCOME_REASONS`.
     A no-op if ``(case_id, event_id)`` is not a known event.
     """
     if reason not in NO_OUTCOME_REASONS:

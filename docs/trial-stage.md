@@ -194,7 +194,7 @@ withdrawn, mooted by an amended complaint, or overtaken by settlement resolves
 as such, and the forecast prices that in. A forecaster who thinks a motion will
 be mooted puts weight on that outcome.
 
-The resolver is `pipeline/trial_resolver.py` (rule `trial-resolver-v3`). It is
+The resolver is `pipeline/trial_resolver.py` (rule `trial-resolver-v4`). It is
 deterministic, runs no agent, and is built to miss rather than misread: a text
 it cannot read leaves the event open, or sends it to triage, and never records
 a guessed outcome. It reads the four motion moments and the final
@@ -437,15 +437,32 @@ already wrote stays open until the resolver or an adjudication closes it. The
 pass lists each event it held that way, with the entry weighed, in the
 refresh's report. A reading the resolver sends to triage writes no outcome: the event
 stays open, and the pass lists it, with the reason and the entries weighed,
-in the refresh's report and its log. So does a result dated before its event
-opened or read from an undated entry, and a stored motion event the opener no
-longer reads. A maintainer
+in the refresh's report and its log. So does a result the resolver reads as
+dated before its event opened or reads from an undated entry, and a stored
+motion event the opener no longer reads. A maintainer
 settles a triaged event by a pull request that records the result, the entry
 it rests on and that entry's date in the committed adjudication list
 (`config/trial-adjudications.yaml`), which the pass reads ahead of the
 resolver's own rule for an event it wrote and has not closed. An outcome's
 `source` names the docket entry it rests on, and says so where the entry was
 adjudicated.
+
+**An event opened after its decision closes with no outcome.** The net can
+miss a decision, and the pass then opens an event the court had already
+decided. A row of the adjudication list that dates the result before the
+event opened closes it: the pass writes no outcome, marks the event closed
+`opened-after-decision` in the corpus (the mark every stage gives a moment
+opened after its decision, [data-pipeline.md](data-pipeline.md)) and sets
+`resolved` in its committed definition. No outcome is attributed to such an
+event, so the evaluate queue owes no grading of it, no forecast of it enters
+any figure, and its committed
+forecasts stay in the ledger as they were made. It is not a void: *Nothing is
+voided* is about a motion that ends another way than by a ruling, and this is
+an event that was never a forward question. The pass lists each event it
+closed that way in the refresh's report. A figure over the slice states them
+as events closed with no outcome, apart from the events held, and leaves
+their forecasts out of every `n`. The row's `result` is the record of what
+the court did and is never written as an outcome.
 
 **Scope.** With the slice switched on, the predict and evaluate queues admit
 the slice's dockets beside the Court's, and the fan-out admits a trial event
@@ -542,7 +559,34 @@ standing or scheduling order is never a sign. The judgment event's cell is
 refused when any entry may show the action over, unless the notation is
 negated, conditional, or made of one party alone; an entry from before a
 transfer in or a reopening counts, so an action that was closed once and
-reopened holds its judgment event, as does one closed administratively. That
+reopened holds its judgment event, as does one closed administratively. A
+complaint dismissed with prejudice is such a notation where it is the
+complaint itself and whole (not one count of it, not "in part", and not a
+third party's, a counterclaim's or an intervenor's), and the clerk's
+direction to close the case is read with "this" or "the" between "close" and
+"case", or a slip of either.
+
+**An entry stored with no docket text is read by its event names.** The
+archive learns of a new filing from the court's notice of it, and stores the
+entry with no docket text until the docket sheet is read again: all it holds
+is the name CM/ECF gives the filing's event ("Order on Motion to Dismiss",
+"Terminate Civil Case"), on the entry's main document, several events joined
+by "AND". The newest entries of a docket are the ones most often stored so.
+The net reads such an entry by each of its event names, as it would read a
+docket text that said only that: for a motion, an order on a motion of its
+kind, the event that terminates pending motions, an amended complaint after a
+motion to dismiss; for the action, a closure, a judgment, the clerk's
+termination of the case, and the court's order on a motion to dismiss after
+which the court has entered nothing on a later day (no order, opinion,
+ruling, hearing, conference or minute entry; a proposed order and a transcript order are a
+party's and a reporter's), since the name does not say what the order dismissed and an
+action it left standing goes on. One more sign reads an event name beside a
+docket text: a bare order filed with the event that terminates pending
+motions, whose docket text places no ruling on a numbered entry and whose
+other event names say no more than that it is an order, is a sign for every
+motion filed before it, because nothing says which motions it terminated. The
+resolver reads no event name: a name states that the court ruled and not how.
+That
 net refuses some motions still pending: an order on another party's motion of
 the same kind, a ruling on the restraining order a motion for a preliminary
 injunction also asked for, and, for a motion to dismiss, the dismissal of a
