@@ -458,8 +458,10 @@ event, so no forecast of it is graded or enters any figure, and its committed
 forecasts stay in the ledger as they were made. It is not a void: *Nothing is
 voided* is about a motion that ends another way than by a ruling, and this is
 an event that was never a forward question. The pass lists each event it
-closed that way in the refresh's report. A figure over the slice counts them
-beside the events held.
+closed that way in the refresh's report. A figure over the slice states them
+as events closed with no outcome, apart from the events held, and leaves
+their forecasts out of every `n`. The row's `result` is the record of what
+the court did and is never written as an outcome.
 
 **Scope.** With the slice switched on, the predict and evaluate queues admit
 the slice's dockets beside the Court's, and the fan-out admits a trial event
@@ -572,8 +574,8 @@ docket text that said only that: for a motion, an order on a motion of its
 kind, the event that terminates pending motions, an amended complaint after a
 motion to dismiss; for the action, a closure, a judgment, the clerk's
 termination of the case, and the court's order on a motion to dismiss after
-which the court has entered nothing on a later day (no order, hearing or
-conference), since the name does not say what the order dismissed and an
+which the court has entered nothing on a later day (no order, opinion,
+ruling, hearing, conference or minute entry), since the name does not say what the order dismissed and an
 action it left standing goes on. One more sign reads an event name beside a
 docket text: a bare order filed with the event that terminates pending
 motions, whose docket text places no ruling on a numbered entry and whose

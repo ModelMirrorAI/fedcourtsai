@@ -22966,10 +22966,25 @@ freeze commit is recorded here.
     document.
 
   None of the three is a late discovery: each docket was stored, with the
-  deciding entry in it, before 2026-12-01 (snapshots of 2026-11-19,
-  2026-11-08 and 2026-12-01). The final-disposition event opens with the
-  slice on every listed case, however old, and the net is all that keeps a
-  finished case out.
+  deciding entry in it, before the pass read it (stored snapshots dated
+  2026-11-19, 2026-11-08 and 2026-12-01, the last written by the refresh
+  the pass follows in the same run). The final-disposition event opens with
+  the slice on every listed case, however old, and the net is all that keeps
+  a finished case out.
+
+  **How it was found, and what the other 17 show.** By the cells' own
+  flags, with all 60 forecasts already committed. Read at `main`
+  `1a10f58ad`: 17 of the 60 cells wrote a `flags.json`, and every one was
+  read. The nine above are the only flags that say the record already
+  decides the event. The flags on the other 17 events are of other kinds: a
+  record field out of date, a companion docket id, a label the prompt does
+  not define, a party's own prediction met in a filing, an earlier order
+  mooting one portion of the summary-judgment motion on `cand/68889092`
+  whose other portions the flag reads as still pending, and one entry
+  stored with its event name alone on `cand/71874820`, which names no
+  ruling on the action.
+  No flag is a reading of the docket, so an event whose decision no cell
+  noticed is not excluded by this.
 
   **What changes**, in `pipeline/trial_resolver.py` (the net:
   `action_over_signal`, `motion_disposal_signal`) and
@@ -22981,7 +22996,8 @@ freeze commit is recorded here.
     as it would a docket text that said only that. Two names are new signs
     that the action may be over: the clerk's termination of the case, and
     the court's order on a motion to dismiss after which the court has
-    entered no order, hearing or conference on a later day.
+    entered nothing on a later day (no order, opinion, ruling, hearing,
+    conference or minute entry).
   - *A bare order filed with the event that terminates pending motions* is
     a sign for every motion filed before it, where its docket text places
     no ruling on a numbered entry and its other event names say no more
@@ -23005,10 +23021,42 @@ freeze commit is recorded here.
   decision; judgment for the defendant; mooted), so the first pass on the
   promoted code closes all three with no outcome. Their nine forecasts
   stay in the ledger as committed. No outcome exists for them, so none is
-  graded, by any judge, and none enters any figure: there is no score to
-  publish, and none existed when this was recorded (no `evaluation.json`
-  under any of the three events on `main`). A figure over the slice counts
-  the three beside the events held, as events closed with no outcome.
+  graded, by any judge, and none enters any figure. None was graded when
+  this was recorded: `git ls-tree -r --name-only origin/main data/cases |
+  grep -v '^data/cases/scotus' | grep -c evaluation.json` printed 0 at
+  `1a10f58ad`.
+
+  **The closure is decided with the forecasts in view, so they are
+  published here.** The test that closes an event reads no forecast: the
+  deciding entry's filing date is before the event's `opened_at`. Every
+  event later found to have been decided before it opened is closed the
+  same way, whatever its forecasts said. Had the rows' results been
+  recorded as outcomes, each headline would have resolved 0, and the nine
+  committed headline probabilities and their Brier scores would have been:
+
+  | Event | `claude-trial` | `codex-trial` | `gemini-trial` |
+  | --- | --- | --- | --- |
+  | `txed/69450881` judgment | 0.01 (0.0001) | 0.004 (0.000016) | 0.02 (0.0004) |
+  | `paed/73583744` judgment | 0.02 (0.0004) | 0.04 (0.0016) | 0.02 (0.0004) |
+  | `cand/72199828` dismissal 103 | 0.04 (0.0016) | 0.35 (0.1225) | 0.62 (0.3844) |
+
+  Eight would have been correct and one wrong, and all nine cells read the
+  decision in their record. The closure removes them alike.
+
+  **How a figure over the slice counts them.** Of the 20 events opened on
+  the switch-on day, 3 are closed with no outcome and 17 can resolve; of
+  the 60 forecasts, 9 are on closed events and are in no `n`. A figure
+  states the three as events closed with no outcome, apart from the events
+  held, and all three belong to the switch-on-day cohort.
+
+  **The prompt's sentence stands unedited.** `.github/prompts/predict-trial.md`
+  tells a predictor that "Every opened event resolves and is scored,
+  whatever happens to it." That is not true of an event opened after its
+  decision, which closes unscored. The sentence is left as it is: it is
+  right for every event a cell should be given, the forward gate now
+  refuses a cell on an event the net signs, and an edit would move three
+  predictor digests to restate a case no cell should meet. A later
+  re-bless of the prompt can say it.
 
   **Why not a void, a set-aside, or a recorded outcome.** A void's sole
   ground is an outcome that describes another case, and a provisioning
@@ -23021,16 +23069,18 @@ freeze commit is recorded here.
   registration's *Nothing is voided* stands: it is about a motion that
   ends otherwise than by a ruling, and prices that as an outcome.
 
-  **Measured.** Over corpus blob
+  **Measured.** `uv run fedcourts process-digest --all` prints the same 12
+  lines at this commit as at its base on `staging` (`2a20ff449`). Over
+  corpus blob
   `63d9485946020be6ad9caf1d110bda0e2e1c115bf7f4330a958e8cb51902ae84`
-  (newest pull stamp 2026-12-01, newest stored snapshot row 2026-07-13,
-  across the whole blob; each of the three dockets was last pulled
-  2026-12-01), the pass's plan with the read day 2026-12-01 and an empty
+  (newest pull stamp 2026-12-01 and newest snapshot row 2026-07-13 as
+  `corpus-info` prints them for the whole blob; each of the three dockets
+  was last pulled 2026-12-01), the pass's plan with the read day 2026-12-01 and an empty
   ledger, before and after the change: 20 opened and 8 held before; **17
   opened and 11 held** after. The three events above are the only ones
   that move, each to held (on entries 118, 7, and for the motion an
   unnumbered hearing entry of 2026-11-04 named as an order on a motion to
-  dismiss, ahead of entry 144). The other 17 open as before, and none of
+  dismiss, ahead of entry 144, whose terminating event signs as well). The other 17 open as before, and none of
   the 8 held before is released. Two readings that were tried and narrowed
   are why the two new signs carry their conditions: an order on a motion
   to dismiss with no docket text held the judgment event of
