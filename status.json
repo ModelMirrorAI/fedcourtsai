@@ -232,77 +232,77 @@
     }
   ],
   "coverage": {
-    "corpus_dockets": 2154402,
-    "documents_provisioned": 179,
+    "corpus_dockets": 2154436,
+    "documents_provisioned": 180,
     "evaluations_forward": 2079,
-    "events_predicted": 679,
-    "frontier_as_of": "2026-11-30",
+    "events_predicted": 685,
+    "frontier_as_of": "2026-12-01",
     "next_conference": "2026-12-04",
     "next_conference_petitions": 303,
     "predicted_resolved": 291,
-    "predictions": 2485,
-    "public_cases": 14450,
-    "watchlist": 920
+    "predictions": 2503,
+    "public_cases": 14471,
+    "watchlist": 945
   },
-  "data_ok": true,
-  "generated_at": "2026-11-30T08:11:08.020707Z",
+  "data_ok": false,
+  "generated_at": "2026-12-01T08:11:44.826956Z",
   "lanes": [
     {
       "delivered_24h": 16,
-      "expected_since": "2026-11-30T04:47:00Z",
+      "expected_since": "2026-12-01T04:47:00Z",
       "label": "Docket refresh",
       "lane": "run-pull",
-      "last_concluded_at": "2026-11-30T07:24:57Z",
+      "last_concluded_at": "2026-12-01T07:31:45Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-30T07:24:57Z",
+      "last_started_at": "2026-12-01T07:31:45Z",
       "lateness_p50_min": 4,
-      "runs_7d": 92,
+      "runs_7d": 91,
       "schedule": "16 times a day",
       "slots_24h": 16,
       "state": "up",
-      "successes_7d": 92,
+      "successes_7d": 91,
       "what": "Polls the Supreme Court's docket pages for new filings and orders, and enriches tracked dockets from CourtListener."
     },
     {
       "delivered_24h": 4,
-      "expected_since": "2026-11-30T02:31:00Z",
+      "expected_since": "2026-12-01T02:31:00Z",
       "label": "Historical walker",
       "lane": "run-seed",
-      "last_concluded_at": "2026-11-30T02:37:13Z",
+      "last_concluded_at": "2026-12-01T02:44:08Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-30T02:37:13Z",
-      "lateness_p50_min": 4,
-      "runs_7d": 23,
+      "last_started_at": "2026-12-01T02:44:08Z",
+      "lateness_p50_min": 6,
+      "runs_7d": 22,
       "schedule": "daily at 02:31, 08:31, 14:31 and 20:31 UTC",
       "slots_24h": 4,
       "state": "up",
-      "successes_7d": 23,
+      "successes_7d": 22,
       "what": "Adds decided petitions from past Terms to the corpus the base rates are read from."
     },
     {
       "delivered_24h": 2,
-      "expected_since": "2026-11-29T17:32:00Z",
+      "expected_since": "2026-11-30T17:32:00Z",
       "label": "Predict",
       "lane": "run-predict",
-      "last_concluded_at": "2026-11-29T17:33:46Z",
+      "last_concluded_at": "2026-12-01T05:12:06Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T17:33:46Z",
-      "lateness_p50_min": 2,
-      "runs_7d": 14,
+      "last_started_at": "2026-12-01T05:12:06Z",
+      "lateness_p50_min": 4,
+      "runs_7d": 15,
       "schedule": "daily at 14:12 and 17:32 UTC",
       "slots_24h": 2,
       "state": "up",
-      "successes_7d": 13,
+      "successes_7d": 15,
       "what": "Runs each model on the events that are owed a forecast."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-29T15:39:00Z",
+      "expected_since": "2026-11-30T15:39:00Z",
       "label": "Evaluate",
       "lane": "run-evaluate",
-      "last_concluded_at": "2026-11-29T15:43:13Z",
+      "last_concluded_at": "2026-11-30T15:43:08Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-29T15:43:13Z",
+      "last_started_at": "2026-11-30T15:43:08Z",
       "lateness_p50_min": 4,
       "runs_7d": 6,
       "schedule": "daily at 15:39 UTC",
@@ -313,13 +313,13 @@
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-30T03:43:00Z",
+      "expected_since": "2026-12-01T03:43:00Z",
       "label": "Case summaries",
       "lane": "summarize",
-      "last_concluded_at": "2026-11-30T03:44:54Z",
+      "last_concluded_at": "2026-12-01T03:53:00Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-30T03:44:54Z",
-      "lateness_p50_min": 1,
+      "last_started_at": "2026-12-01T03:53:00Z",
+      "lateness_p50_min": 10,
       "runs_7d": 6,
       "schedule": "daily at 03:43 UTC",
       "slots_24h": 1,
@@ -329,29 +329,29 @@
     },
     {
       "delivered_24h": 4,
-      "expected_since": "2026-11-30T05:41:00Z",
+      "expected_since": "2026-12-01T04:36:00Z",
       "label": "Boards",
       "lane": "run-analytics",
-      "last_concluded_at": "2026-11-30T05:45:00Z",
+      "last_concluded_at": "2026-12-01T04:45:38Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-30T05:45:00Z",
-      "lateness_p50_min": 4,
-      "runs_7d": 25,
+      "last_started_at": "2026-12-01T04:45:38Z",
+      "lateness_p50_min": 6,
+      "runs_7d": 22,
       "schedule": "daily at 04:36, 15:33 and 16:09 UTC, plus Mondays at 05:41 and 12:59 UTC, plus Tuesdays at 09:08 and 21:21 UTC, plus Wednesdays at 09:04 and 09:22 UTC, plus Thursdays at 09:14 UTC, plus Fridays at 21:11 UTC",
       "slots_24h": 4,
       "state": "up",
-      "successes_7d": 25,
+      "successes_7d": 22,
       "what": "Rebuilds the big-case board daily and the metrics roll-ups weekly."
     },
     {
       "delivered_24h": 1,
-      "expected_since": "2026-11-29T08:00:00Z",
+      "expected_since": "2026-11-30T08:00:00Z",
       "label": "Status report",
       "lane": "run-ops",
-      "last_concluded_at": "2026-11-29T08:07:24Z",
+      "last_concluded_at": "2026-11-30T08:09:45Z",
       "last_conclusion": "success",
-      "last_started_at": "2026-11-30T08:09:45Z",
-      "lateness_p50_min": 7,
+      "last_started_at": "2026-12-01T08:10:22Z",
+      "lateness_p50_min": 9,
       "runs_7d": 5,
       "schedule": "daily at 08:00 UTC",
       "slots_24h": 1,
@@ -369,21 +369,26 @@
           "stage": "interim"
         },
         {
-          "cells": 60,
+          "cells": 63,
           "role": "predictor",
           "stage": "cert"
         },
         {
-          "cells": 3,
+          "cells": 9,
           "role": "predictor",
           "stage": "interim"
+        },
+        {
+          "cells": 60,
+          "role": "predictor",
+          "stage": "undeclared"
         }
       ],
-      "cells": 66,
+      "cells": 135,
       "days": 7,
-      "end": "2026-11-30",
-      "events": 20,
-      "start": "2026-11-23",
+      "end": "2026-12-01",
+      "events": 43,
+      "start": "2026-11-24",
       "term": null,
       "window": "7d"
     },
@@ -400,7 +405,7 @@
           "stage": "interim"
         },
         {
-          "cells": 458,
+          "cells": 453,
           "role": "predictor",
           "stage": "cert"
         },
@@ -413,13 +418,18 @@
           "cells": 46,
           "role": "predictor",
           "stage": "merits"
+        },
+        {
+          "cells": 60,
+          "role": "predictor",
+          "stage": "undeclared"
         }
       ],
-      "cells": 848,
+      "cells": 903,
       "days": 30,
-      "end": "2026-11-30",
-      "events": 241,
-      "start": "2026-10-31",
+      "end": "2026-12-01",
+      "events": 264,
+      "start": "2026-11-01",
       "term": null,
       "window": "30d"
     },
@@ -436,12 +446,12 @@
           "stage": "interim"
         },
         {
-          "cells": 1070,
+          "cells": 1082,
           "role": "predictor",
           "stage": "cert"
         },
         {
-          "cells": 136,
+          "cells": 142,
           "role": "predictor",
           "stage": "interim"
         },
@@ -449,17 +459,22 @@
           "cells": 138,
           "role": "predictor",
           "stage": "merits"
+        },
+        {
+          "cells": 60,
+          "role": "predictor",
+          "stage": "undeclared"
         }
       ],
-      "cells": 2139,
-      "days": 60,
-      "end": "2026-11-30",
-      "events": 578,
+      "cells": 2217,
+      "days": 61,
+      "end": "2026-12-01",
+      "events": 604,
       "start": "2026-10-01",
       "term": 2026,
       "window": "term"
     }
   ],
   "schema_version": "1.0",
-  "source_sha": "c7cd2f5acc2b56de568cd21c27cdcff68c6fd14d"
+  "source_sha": "32e26a8f1ba00b1732139bc526b2ed87de202c79"
 }
