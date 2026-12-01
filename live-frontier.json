@@ -714,17 +714,17 @@
     },
     {
       "conference": "2026-12-11",
-      "petitions": 81
+      "petitions": 91
     }
   ],
   "discovery": {
-    "ok": true,
+    "ok": false,
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-11-30",
-        "cursor": 684,
-        "frontier": 684,
+        "checked_on": "2026-12-01",
+        "cursor": 691,
+        "frontier": 691,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -739,9 +739,9 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-11-30",
-        "cursor": 6247,
-        "frontier": 6247,
+        "checked_on": "2026-12-01",
+        "cursor": 6256,
+        "frontier": 6256,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -755,15 +755,19 @@
         "stream": "ifp"
       },
       {
-        "alarms": [],
-        "checked_on": "2026-11-30",
-        "cursor": 753,
-        "frontier": 753,
+        "alarms": [
+          "26A767 served past an unserved run the sequential probe stops at"
+        ],
+        "checked_on": "2026-12-01",
+        "cursor": 760,
+        "frontier": 760,
         "holes": 2,
         "holes_reprobed": 2,
         "holes_serving": [],
-        "lookahead_hits": [],
-        "newest_filed": "2026-11-29",
+        "lookahead_hits": [
+          767
+        ],
+        "newest_filed": "2026-11-30",
         "outside_serial": 716,
         "outside_source": "miscellaneous-order 2026-11-19",
         "problems": [],
@@ -774,11 +778,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 179,
-  "generated_on": "2026-11-30",
+  "documents_provisioned": 180,
+  "generated_on": "2026-12-01",
   "next_conference": "2026-12-04",
   "next_conference_petitions": 303,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 920
+  "watchlist": 930
 }
