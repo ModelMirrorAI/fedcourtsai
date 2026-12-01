@@ -3,7 +3,11 @@
 # has moved on and its rule cannot read how; the watchlist pass lists such an
 # event in its report, and a row here records the result. The pass reads a row
 # ahead of the resolver's own rule, for an event it has written and not yet
-# closed.
+# closed. A row whose `resolved_at` is before the day its event opened closes
+# the event with no outcome: the decision was on the docket before any
+# forecast of it, so nothing is attributed and no forecast of it is graded.
+# Its `result` is the record of what the court did, never written as an
+# outcome.
 #
 # A row:
 #   - case_id: cand/12345678        # the docket that owns the event
@@ -18,4 +22,20 @@
 #                                   # mixed, unstated)
 #     entry_number: 112             # the docket entry the result rests on
 #     resolved_at: 2027-01-15       # the day that entry was filed
-adjudications: []
+adjudications:
+  # Decided before the event opened on 2026-12-01: each closes with no outcome.
+  - case_id: txed/69450881
+    event_id: evt-order-trial-judgment
+    result: no-merits-decision
+    entry_number: 118
+    resolved_at: 2026-10-21
+  - case_id: paed/73583744
+    event_id: evt-order-trial-judgment
+    result: defendant
+    entry_number: 7
+    resolved_at: 2026-08-07
+  - case_id: cand/72199828
+    event_id: evt-motion-trial-dismissal-103
+    result: mooted
+    entry_number: 144
+    resolved_at: 2026-11-16

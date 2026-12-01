@@ -13,6 +13,7 @@ from datetime import date
 import pytest
 
 from fedcourtsai import corpus
+from fedcourtsai.pipeline import cert_signals
 from fedcourtsai.pipeline.cert_signals import (
     _DIRECT_APPEAL_EXIT_SIGNALS,
     _ENTRY_SIGNALS,
@@ -30,7 +31,10 @@ from fedcourtsai.pipeline.cert_signals import (
 )
 from fedcourtsai.pipeline.historical import _payload_disposition
 from fedcourtsai.pipeline.ingest import (
+    _Docketing,
+    _docketing,
     _live_distribution_count,
+    _live_entries,
     _live_resolution,
     from_live_record,
     map_live_docket,
@@ -943,6 +947,9 @@ _ANCILLARY_DISTRIBUTIONS = (
     "Suggestion of mootness DISTRIBUTED for Conference of 5/19/2026.",
 )
 
+#: No dates to place an entry by: a docketed-bound parse then reads by pattern alone.
+_UNDATED = _Docketing(None, {})
+
 #: The petition's own distribution, which the clerk always enters entry-initial.
 _OWN_DISTRIBUTION = "DISTRIBUTED for Conference of 3/24/2023."
 
@@ -984,8 +991,8 @@ def test_an_ancillary_papers_distribution_counts_only_under_dist_v1(text: str) -
     assert snapshot_distribution_count(_live_payload(text), parse="dist-v1") == 1
     assert snapshot_distribution_count(_live_payload(text), parse="dist-v2") == 0
     # The corpus-side counter reads the same registry, so it cannot disagree.
-    assert _live_distribution_count(_entries(text), parse="dist-v1") == 1
-    assert _live_distribution_count(_entries(text), parse="dist-v2") == 0
+    assert _live_distribution_count(_entries(text), docketing=_UNDATED, parse="dist-v1") == 1
+    assert _live_distribution_count(_entries(text), docketing=_UNDATED, parse="dist-v2") == 0
 
 
 def test_the_petitions_own_distribution_counts_under_both_parses() -> None:
@@ -993,7 +1000,10 @@ def test_the_petitions_own_distribution_counts_under_both_parses() -> None:
     for parse in DISTRIBUTION_PARSES:
         assert snapshot_distribution_count(_payload(_OWN_DISTRIBUTION), parse=parse) == 1
         assert snapshot_distribution_count(_live_payload(_OWN_DISTRIBUTION), parse=parse) == 1
-        assert _live_distribution_count(_entries(_OWN_DISTRIBUTION), parse=parse) == 1
+        assert (
+            _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketing=_UNDATED, parse=parse)
+            == 1
+        )
 
 
 def test_dist_v2_matches_are_contained_in_dist_v1s() -> None:
@@ -1015,7 +1025,7 @@ def test_dist_v2_tolerates_leading_whitespace_before_the_entry() -> None:
     """Indentation is upstream formatting, not a paper naming itself."""
     padded = f"  \n\t{_OWN_DISTRIBUTION}"
     assert snapshot_distribution_count(_payload(padded), parse="dist-v2") == 1
-    assert _live_distribution_count(_entries(padded), parse="dist-v2") == 1
+    assert _live_distribution_count(_entries(padded), docketing=_UNDATED, parse="dist-v2") == 1
 
 
 def test_a_mixed_docket_sheds_exactly_the_ancillary_entries() -> None:
@@ -1048,10 +1058,161 @@ def test_the_conference_date_dedupe_survives_both_parses() -> None:
                     "DISTRIBUTED for Conference of 3/24/2023.",
                     "DISTRIBUTED for Conference of March 24, 2023.",
                 ),
+                docketing=_UNDATED,
                 parse=parse,
             )
             == 1
         )
+
+
+#: A petition that reached the paid docket through a motion for leave: the
+#: motion's own trip to conference rides along as a bare entry-initial
+#: distribution, dated before the petition was docketed.
+_LEAVE_DOCKETED = "October 15, 2026"
+_LEAVE_PROCEEDINGS = (
+    ("Aug 28 2026", "Motion of petitioner for leave to file a petition under seal filed."),
+    ("Sep 16 2026", "DISTRIBUTED for Conference of 10/9/2026."),
+    ("Oct 13 2026", "Motion Granted."),
+    ("Nov 24 2026", "DISTRIBUTED for Conference of 12/11/2026."),
+)
+
+
+def _leave_payload(docketed: str | None = _LEAVE_DOCKETED) -> dict[str, object]:
+    payload: dict[str, object] = {
+        "ProceedingsandOrder": [{"Date": day, "Text": text} for day, text in _LEAVE_PROCEEDINGS]
+    }
+    if docketed is not None:
+        payload["DocketedDate"] = docketed
+    return payload
+
+
+def _leave_entries() -> list[dict[str, object]]:
+    return _live_entries(_leave_payload())
+
+
+def test_dist_v3_leaves_out_a_distribution_entered_before_the_docketing() -> None:
+    """A motion's conference carried onto the paid docket is not the petition's.
+
+    The entry names no paper, so the entry-initial anchor reads it; its date,
+    before the docketed date, is what places it with the motion. Both counters
+    read the rule from the registry, so they agree on it.
+    """
+    payload = _leave_payload()
+    assert snapshot_distribution_count(payload, parse="dist-v2") == 2
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 1
+    docketing = _docketing(payload)
+    assert docketing.docketed == date(2026, 10, 15)
+    assert _live_distribution_count(_leave_entries(), docketing=docketing, parse="dist-v2") == 2
+    assert _live_distribution_count(_leave_entries(), docketing=docketing, parse="dist-v3") == 1
+
+
+@pytest.mark.parametrize("partial", ["Sep 2026", "2026", "", "not a date"])
+def test_the_two_counters_place_a_partially_dated_entry_alike(partial: str) -> None:
+    """A date that is not fully specified places nothing, on either counter.
+
+    Ingest's synthesized entries carry a leniently parsed date, which fills a
+    partial string from the day of the parse; the count reads the strict date
+    the snapshot counter reads, so the column and its re-derivation agree.
+    """
+    payload = _leave_payload()
+    payload["ProceedingsandOrder"][1]["Date"] = partial  # type: ignore[index]
+    for parse in DISTRIBUTION_PARSES:
+        assert snapshot_distribution_count(payload, parse=parse) == _live_distribution_count(
+            _live_entries(payload), docketing=_docketing(payload), parse=parse
+        )
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
+
+
+def test_dist_v3_counts_a_distribution_entered_on_the_docketing_day() -> None:
+    """The bound is strict: an entry dated on the docketed date is the petition's."""
+    payload = _leave_payload(docketed="September 16, 2026")
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
+
+
+@pytest.mark.parametrize("docketed", [None, "", "2026", "not a date"])
+def test_dist_v3_reads_as_dist_v2_where_the_docketing_is_undated(docketed: str | None) -> None:
+    """With nothing to place an entry by, the anchored phrase alone decides."""
+    payload = _leave_payload(docketed=docketed)
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
+    assert _live_distribution_count(_leave_entries(), docketing=_UNDATED, parse="dist-v3") == 2
+
+
+def test_dist_v3_reads_an_undated_entry_as_dist_v2_does() -> None:
+    payload = _leave_payload()
+    payload["ProceedingsandOrder"][1]["Date"] = ""  # type: ignore[index]
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
+
+
+def test_dist_v3_matches_are_contained_in_dist_v2s() -> None:
+    """`dist-v3` only ever removes entries, so a count under it can only fall."""
+    texts = (*_ANCILLARY_DISTRIBUTIONS, _OWN_DISTRIBUTION, "   " + _OWN_DISTRIBUTION)
+    days = (None, date(2026, 9, 16), date(2026, 10, 15), date(2026, 11, 24))
+    for text in texts:
+        for filed in days:
+            for docketed in days:
+                if cert_signals.distribution_match("dist-v3", text, filed, docketed):
+                    assert cert_signals.distribution_match("dist-v2", text, filed, docketed)
+
+
+def test_dist_v3_agrees_with_dist_v2_on_a_docket_distributed_after_docketing() -> None:
+    payload = {
+        "DocketedDate": "August 1, 2026",
+        "ProceedingsandOrder": [
+            {"Date": "Sep 16 2026", "Text": "DISTRIBUTED for Conference of 10/9/2026."},
+            {"Date": "Oct 13 2026", "Text": "DISTRIBUTED for Conference of 10/30/2026."},
+        ],
+    }
+    assert snapshot_distribution_count(payload, parse="dist-v2") == 2
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
+
+
+def test_the_petition_readers_follow_the_default_parse(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The relist trigger, the history and the conference list read the count's entries.
+
+    Under the default parse, so they move with the column when the default
+    does and never read a conference the count leaves out.
+    """
+    payload = _leave_payload()
+    through = date(2026, 12, 1)
+    assert [c for _, c in cert_signals.petition_distributions(payload, through=through)] == [
+        date(2026, 10, 9),
+        date(2026, 12, 11),
+    ]
+    history = cert_signals.conference_history(payload)
+    assert history is not None and len(history) == 2
+    monkeypatch.setattr(cert_signals, "DEFAULT_DISTRIBUTION_PARSE", "dist-v3")
+    assert [c for _, c in cert_signals.petition_distributions(payload, through=through)] == [
+        date(2026, 12, 11)
+    ]
+    history = cert_signals.conference_history(payload)
+    assert history is not None
+    assert [(step.conference, step.transition) for step in history] == [
+        (date(2026, 12, 11), "first")
+    ]
+    assert cert_signals.first_relist_date(payload) is None
+    assert cert_signals.considering_conference(payload, through, date(2026, 11, 1)) == (
+        None,
+        "undistributed",
+    )
+
+
+def test_a_motions_conference_is_not_read_as_the_petitions_relist(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A petition distributed soon after its motion's conference is not relisted.
+
+    Under the entry-initial reading the motion's conference stands as the one
+    before, and a first distribution within the relist window of it reads as a
+    relist; under the docketed-bound reading it is the petition's first.
+    """
+    payload = _leave_payload()
+    payload["ProceedingsandOrder"][3] = {  # type: ignore[index]
+        "Date": "Oct 20 2026",
+        "Text": "DISTRIBUTED for Conference of 11/6/2026.",
+    }
+    assert cert_signals.first_relist_date(payload) == date(2026, 10, 20)
+    monkeypatch.setattr(cert_signals, "DEFAULT_DISTRIBUTION_PARSE", "dist-v3")
+    assert cert_signals.first_relist_date(payload) is None
 
 
 def test_an_unregistered_parse_raises_rather_than_falling_back() -> None:
@@ -1059,7 +1220,7 @@ def test_an_unregistered_parse_raises_rather_than_falling_back() -> None:
     with pytest.raises(KeyError):
         snapshot_distribution_count(_payload(_OWN_DISTRIBUTION), parse="dist-v0")
     with pytest.raises(KeyError):
-        _live_distribution_count(_entries(_OWN_DISTRIBUTION), parse="dist-v0")
+        _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketing=_UNDATED, parse="dist-v0")
 
 
 def test_a_payload_with_no_proceedings_is_unobservable_under_every_parse() -> None:

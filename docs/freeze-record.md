@@ -22927,3 +22927,494 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-judgment-date-note' in {b.name for b in H})"`
     prints `True`.
+
+- **The trial stage's net reads an entry's event names, and an event opened
+  after its decision closes with no outcome (`trial-resolver-v4`); recorded
+  2026-12-01.** A change to the opener and resolver rules of the
+  `ai-watchlist-v1` registration, which sit outside the digests and are
+  recorded here before they take effect, and the follow-up that registration
+  owes on its first pass. **No digest moves**, no label, window or blessing
+  moves, no harness boundary is registered (nothing a cell is given
+  changes), and no Supreme Court figure is touched.
+
+  **The count of record.** The first pass with the moments switched on ran
+  in the pull window of 2026-12-01 (run-pull run `46554156974`, started
+  01:32Z): 34 dockets read, **20 events opened**, all dated 2026-12-01 (17
+  `trial-judgment`, 2 `trial-dismissal`, 1 `trial-summary-judgment`), **8
+  held** because a stored entry may already decide them, none resolved, none
+  to triage. The registration's provisional count was 17 opened and 8 held
+  over 26 dockets. Predict run `20261201T022713Z` forecast all 20, three
+  predictors each, 60 forecasts.
+
+  **Why.** On three of the 20, all three predictors flagged that the
+  provisioned record already held the decision (nine flags, three per
+  event). Read from the stored dockets, each was decided before the stage
+  switched on, and the net that holds such an event back did not see it:
+  - `txed/69450881`, `evt-order-trial-judgment`: entry 118 (2026-10-21)
+    grants a joint motion to dismiss with prejudice after a settlement and
+    closes the case. The entry, like the four before it, is stored with no
+    docket text. The net read docket text only.
+  - `paed/73583744`, `evt-order-trial-judgment`: entry 7 (2026-08-07)
+    dismisses the complaint with prejudice on screening and directs the
+    clerk to close the case. Its docket text says "complaint", where the net
+    read a dismissed case or action, and misspells the word between "close"
+    and "case", where the net read "this" or "the".
+  - `cand/72199828`, `evt-motion-trial-dismissal-103`: entry 144
+    (2026-11-16) is a joint status report the court signed as its order,
+    which denies the motion as moot. Its docket text speaks of a schedule
+    for an amended complaint and of no ruling; the ruling is in the
+    document.
+
+  None of the three is a late discovery: each docket was stored, with the
+  deciding entry in it, before the pass read it (stored snapshots dated
+  2026-11-19, 2026-11-08 and 2026-12-01, the last written by the refresh
+  the pass follows in the same run). The final-disposition event opens with
+  the slice on every listed case, however old, and the net is all that keeps
+  a finished case out.
+
+  **How it was found, and what the other 17 show.** By the cells' own
+  flags, with all 60 forecasts already committed. Read at `main`
+  `1a10f58ad`: 17 of the 60 cells wrote a `flags.json`, and every one was
+  read. The nine above are the only flags that say the record already
+  decides the event. The flags on the other 17 events are of other kinds: a
+  record field out of date, a companion docket id, a label the prompt does
+  not define, a party's own prediction met in a filing, an earlier order
+  mooting one portion of the summary-judgment motion on `cand/68889092`
+  whose other portions the flag reads as still pending, and one entry
+  stored with its event name alone on `cand/71874820`, which names no
+  ruling on the action.
+  No flag is a reading of the docket, so an event whose decision no cell
+  noticed is not excluded by this.
+
+  **What changes**, in `pipeline/trial_resolver.py` (the net:
+  `action_over_signal`, `motion_disposal_signal`) and
+  `pipeline/trial_events.py`, as [trial-stage.md](trial-stage.md) states
+  them at this commit:
+  - *An entry stored with no docket text is read by its event names.* The
+    archive stores a newly noticed filing with only the name CM/ECF gives
+    its event, on the entry's main document. The net reads each such name
+    as it would a docket text that said only that. Two names are new signs
+    that the action may be over: the clerk's termination of the case, and
+    the court's order on a motion to dismiss after which the court has
+    entered nothing on a later day (no order, opinion, ruling, hearing,
+    conference or minute entry).
+  - *A bare order filed with the event that terminates pending motions* is
+    a sign for every motion filed before it, where its docket text places
+    no ruling on a numbered entry and its other event names say no more
+    than that it is an order.
+  - *Two docket-text notations are added:* the complaint itself dismissed
+    with prejudice, whole (not one count, not in part, not a third
+    party's, a counterclaim's or an intervenor's), and the clerk's
+    direction to close the case with a slip of "this" or "the" between
+    "close" and "case".
+  - *An event opened after its decision closes with no outcome.* A row of
+    `config/trial-adjudications.yaml` that dates the result before the
+    event opened no longer goes to triage: the pass writes no outcome,
+    marks the event `opened-after-decision` in the corpus, the mark every
+    stage gives a moment opened after its decision, and sets `resolved` in
+    its committed definition. The slice's evaluate queue owes no grading
+    of an event closed with no outcome
+    (`slice_backlog.derive_slice_evaluate_backlog`); before this it would
+    have listed one that held forecasts.
+  - The resolver's own reading, which records outcomes, is unchanged: it
+    reads no event name. The rule label moves to `trial-resolver-v4`
+    because the net is part of that module's rule; the opener stays
+    `trial-opener-v2`.
+
+  **The three events and their nine forecasts.** This commit adds a row
+  for each, citing the entry and its date above (results: no merits
+  decision; judgment for the defendant; mooted), so the first pass on the
+  promoted code closes all three with no outcome. Their nine forecasts
+  stay in the ledger as committed. No outcome exists for them, so none is
+  graded, by any judge, and none enters any figure. None was graded when
+  this was recorded: `git ls-tree -r --name-only origin/main data/cases |
+  grep -v '^data/cases/scotus' | grep -c evaluation.json` printed 0 at
+  `1a10f58ad`.
+
+  **The closure is decided with the forecasts in view, so they are
+  published here.** The test that closes an event reads no forecast: the
+  deciding entry's filing date is before the event's `opened_at`. Every
+  event later found to have been decided before it opened is closed the
+  same way, whatever its forecasts said. Had the rows' results been
+  recorded as outcomes, each headline would have resolved 0, and the nine
+  committed headline probabilities and their Brier scores would have been:
+
+  | Event | `claude-trial` | `codex-trial` | `gemini-trial` |
+  | --- | --- | --- | --- |
+  | `txed/69450881` judgment | 0.01 (0.0001) | 0.004 (0.000016) | 0.02 (0.0004) |
+  | `paed/73583744` judgment | 0.02 (0.0004) | 0.04 (0.0016) | 0.02 (0.0004) |
+  | `cand/72199828` dismissal 103 | 0.04 (0.0016) | 0.35 (0.1225) | 0.62 (0.3844) |
+
+  Eight would have been correct and one wrong, and all nine cells read the
+  decision in their record. The closure removes them alike.
+
+  **How a figure over the slice counts them.** Of the 20 events opened on
+  the switch-on day, 3 are closed with no outcome and 17 can resolve; of
+  the 60 forecasts, 9 are on closed events and are in no `n`. A figure
+  states the three as events closed with no outcome, apart from the events
+  held, and all three belong to the switch-on-day cohort.
+
+  **The prompt's sentence stands unedited.** `.github/prompts/predict-trial.md`
+  tells a predictor that "Every opened event resolves and is scored,
+  whatever happens to it." That is not true of an event opened after its
+  decision, which closes unscored. The sentence is left as it is: it is
+  right for every event a cell should be given, the forward gate now
+  refuses a cell on an event the net signs, and an edit would move three
+  predictor digests to restate a case no cell should meet. A later
+  re-bless of the prompt can say it.
+
+  **Why not a void, a set-aside, or a recorded outcome.** A void's sole
+  ground is an outcome that describes another case, and a provisioning
+  defect on the right case is named as never one
+  ([process-version.md](process-version.md), *Voiding an event*). A
+  set-aside is for a cell the record cannot show to be forward and keeps
+  it in a sensitivity figure; here the record shows the decision came
+  first. A recorded outcome would attribute a decision to an event opened
+  after it, which the outcome writer refuses at every stage. The
+  registration's *Nothing is voided* stands: it is about a motion that
+  ends otherwise than by a ruling, and prices that as an outcome.
+
+  **Measured.** `uv run fedcourts process-digest --all` prints the same 12
+  lines at this commit as at its base on `staging` (`2a20ff449`). Over
+  corpus blob
+  `63d9485946020be6ad9caf1d110bda0e2e1c115bf7f4330a958e8cb51902ae84`
+  (newest pull stamp 2026-12-01 and newest snapshot row 2026-07-13 as
+  `corpus-info` prints them for the whole blob; each of the three dockets
+  was last pulled 2026-12-01), the pass's plan with the read day 2026-12-01 and an empty
+  ledger, before and after the change: 20 opened and 8 held before; **17
+  opened and 11 held** after. The three events above are the only ones
+  that move, each to held (on entries 118, 7, and for the motion an
+  unnumbered hearing entry of 2026-11-04 named as an order on a motion to
+  dismiss, ahead of entry 144, whose terminating event signs as well). The other 17 open as before, and none of
+  the 8 held before is released. Two readings that were tried and narrowed
+  are why the two new signs carry their conditions: an order on a motion
+  to dismiss with no docket text held the judgment event of
+  `cand/66831340`, whose court entered orders on through 2026-11-30, and the
+  terminating event beside a related-case order held a summary-judgment
+  motion on `cand/68889092`. Then, in a scratch copy of `main`'s three
+  event directories and the same blob, the pass with the three rows closed
+  the three events (`resolved: true`, no `outcome.json`, corpus mark
+  `opened-after-decision`), `fedcourts validate` passed on the result, and
+  a second pass did nothing more.
+
+  **What the net still cannot see.** A ruling stated only in an order's
+  document, behind a docket text or an event name that says nothing of it,
+  as entry 144's would have been without its terminating event. An event
+  opened on such a decision is closed by a row, as these three are.
+
+  **What does not move.** No committed prediction, grading or outcome is
+  rewritten, and no board changes: no published board reads the slice. The
+  17 other events stay open with their forecasts. The forward gate of
+  provisioning reads the same net, so a forward cell on an event the wider
+  net now signs is refused where it was provisioned before; on this blob
+  that is the three events and no other. No skill movement is predicted,
+  and the slice reports no skill figure.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - the first pull window's watchlist refresh on the promoted code logs
+    `trial events (trial-opener-v2, trial-resolver-v4)` with `3 closed with
+    no outcome (decided before the event opened)`, and one `closed with no
+    outcome` line for each of the three events;
+  - on `main` after that run's data commit, `grep -c "resolved: true"` on
+    each of
+    `data/cases/txed/69450881/events/evt-order-trial-judgment/event.yaml`,
+    `data/cases/paed/73583744/events/evt-order-trial-judgment/event.yaml`
+    and
+    `data/cases/cand/72199828/events/evt-motion-trial-dismissal-103/event.yaml`
+    prints 1, none of the three directories holds an `outcome.json`, and
+    `uv run fedcourts validate data` passes;
+  - `uv run fedcourts process-digest --all` prints the same labels and
+    digests at the carrying merge as at its first parent;
+  - no later evaluate round's collect PR holds an `evaluation.json` under
+    any of the three events.
+
+- **`dist-v3` and `sal-v10` registered, inactive; recorded 2026-12-01.** No
+  freeze commit belongs to this entry, on the `sal-v9` registration's
+  pattern: the salience version sits outside the process digest, carries its
+  own data-visible boundary (`context.salience_version`), and a registration
+  re-blesses nothing. `uv run fedcourts process-digest --all` prints the same
+  digests before and after this change, and no harness boundary is
+  registered. `SALIENCE_VERSION` stays `sal-v9` and
+  `cert_signals.DEFAULT_DISTRIBUTION_PARSE` stays `dist-v2`, so nothing the
+  live pass counts, selects, latches or stamps moves, and no cell's frozen
+  count or band moves; `statpack.json` and `salience-replay.json` carry a
+  further version's bands from their next render. No prompt text or other
+  digest input changes.
+
+  **What `dist-v3` is.** `dist-v2`, the entry-initial reading of
+  "DISTRIBUTED for Conference of …", which also leaves out an entry dated
+  before the docket's docketed date (the live payload's `DocketedDate`). An
+  entry dated on the docketed date counts. Where the entry or the docket
+  carries no fully specified date the entry is read as `dist-v2` reads it.
+  `dist-v1` and `dist-v2` are unchanged. Both counters, ingest's and the
+  snapshot reader's, read the rule from one function
+  (`cert_signals.distribution_match`).
+
+  **What `sal-v10` is.** `sal-v9`'s score, relist count, writ scope,
+  cutpoints, band vocabulary, carve-in, reachable ladder and arrival draw, as
+  the same callables, with the parse pin changed to `dist-v3`.
+
+  **Why.** Predict run `20261126T141900Z` froze `distribution_count` 2 and
+  band `elevated` on 26-502 (`scotus/9026000502`), and all three predictors
+  flagged it. The petition was filed with a motion for leave to file under
+  seal (26M23). The Clerk distributed the motion for the conference of
+  2026-10-09, the motion was granted on 2026-10-13, and the petition was
+  docketed on 2026-10-15 and first distributed, on 2026-11-24, for the
+  conference of 2026-12-11. The paid docket carries the motion's distribution
+  as a bare entry-initial entry naming no paper, so `dist-v2` counts it and
+  reads a petition that has never been to conference as relisted once. The
+  entry's date is what marks it: the Court cannot have distributed a
+  petition it had not docketed.
+
+  **What the parse moves.** On the blob
+  `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92` (newest
+  pull 2026-11-30, newest stored snapshot row 2026-07-13), payloads read from
+  the per-case content store on 2026-12-01, `uv run python
+  scripts/checks/docketed_bound_distribution_census.py` reads the latest
+  live-shaped snapshot of each of the 59,982 live-slice SCOTUS rows, the
+  frame `rederive-distribution-counts` writes over; 16 are unobservable. Each
+  snapshot is read twice, under `dist-v2` and under `dist-v3`:
+  - 52 rows count differently, every one lower by exactly one conference and
+    none higher: 41 resolved and 11 pending.
+  - 48 of the 52 change band under `sal-v9`'s band function: 45 `elevated`
+    to `baseline` (8 pending, 37 resolved) and 3 `high` to `elevated`, all
+    resolved. The other 4 keep their band: 3 pending rows falling from one
+    distribution to none, and one resolved `state` row.
+  - 23 of the 52 are in the distribution census's frame (the gate's scored
+    segment with a parseable Term): 4 pending, 19 resolved. 20 of the 23
+    change band, all `elevated` to `baseline`, 2 pending and 18 resolved. The
+    other 29 are outside the scored segment, in forma pauperis dockets for
+    the most part, and carry no scored band.
+  - Each of the 52 dockets' entries dated before its docketed date were
+    read. On every one the distribution left out is another paper's, entered
+    before the petition was docketed: on 45, a motion's (for leave to file
+    the petition under seal or out of time, or to proceed as a veteran), one
+    of those dockets also carrying an application's; on the other 7, an
+    application's referred to the Court. No moved docket shows a distribution of the petition
+    itself before its docketing.
+  - The 11 pending rows are 26-461, 26-463, 26-502, 26-670, 26-5748,
+    26-5750, 26-5766, 26-5774, 26-5807, 26-5808 and 26-5873.
+  - Four moved dockets hold committed forecasts of
+    `evt-petition-disposition`, each frozen on the `dist-v2` count: 26-502
+    and 26-461, pending, three forecasts each; 26-462, resolved, three; and
+    26-173, resolved, six over two runs. This registration moves none of
+    them and decides nothing about them.
+
+  The same listing counts 27 rows whose stored column differs from a
+  `dist-v2` recount of the newest snapshot. They are not the parse, and they
+  are untriaged: the blob read is a day older than the content store's
+  newest snapshots, and the control pass at activation settles what they
+  are. The dry runs on the same blob reconcile with the listing: `uv run
+  fedcourts rederive-distribution-counts --parse dist-v2`, the control,
+  would rewrite those 27 rows, 2 down and 25 up, with no band move; `--parse
+  dist-v3` would rewrite 79, 54 down and 25 up, and reports 20 band moves
+  over its 14,300 observable census-frame rows, every one `elevated` to
+  `baseline`.
+
+  **What the readers of the petition's conferences would read.** The relist
+  trigger, the conference history, the count after a call for response and
+  the conference that considered the petition read the default parse from
+  this change on, where they read `dist-v2` by name. Nothing they return
+  moves while the default is `dist-v2`. Read under `dist-v3` on the 52
+  snapshots: `conference_history` loses one step on all 52;
+  `first_relist_date` and the relist count change on 3, all resolved
+  (`scotus/72469806`, `scotus/72483665`, `scotus/72483830`), where a first
+  distribution entered within 14 days after the motion's conference reads
+  as a relist under `dist-v2` and as the first distribution under
+  `dist-v3`; `distributions_after_call` changes on none. Two of those three
+  dockets hold a committed event. Which cells the admission guard, the
+  missed-forecast bound and the set-aside census read differently was not
+  counted.
+
+  **What it does not show.** `distribution-census --candidate-parse dist-v3`,
+  the two-reading matrix over the gate's scored segment, was not run to
+  completion for this entry; the figures above are the listing's, over the
+  wider frame, with its census-frame sub-count. The entry measures which
+  rows move and that each move is right on its entries. It does not measure
+  selection: no `salience-replay` was read, and none is offered as licence.
+  The bar an activation clears is the rule's outcome-free precision, here 52 of 52 on the entries read. The relist-tier rates are
+  not re-measured.
+
+  **Not owed by this registration, owed by an activation**
+  (`docs/salience.md`, the `sal-v10` section): `distribution-census
+  --candidate-parse dist-v3` run to completion, with its matrix, its
+  per-Term maturity and its changed ids; the control pass and the
+  re-derivation of the stored column on run-repair's
+  `rederive-distribution-parse` pass, run again once the flip has landed;
+  the commit moving `SALIENCE_VERSION` and `DEFAULT_DISTRIBUTION_PARSE`
+  together, which also moves the readers of the petition's conferences
+  that follow the default, and with them the relist-moment trigger, the
+  admission guard, the missed-forecast bound and the set-aside census, each
+  counted over the moved rows before the flip; the statpack
+  rebuild and the tier re-measure; what becomes of `conference_history` and
+  `distributed_after_call` on the moved rows, which are fill-in latched; and
+  the reading of the committed forecasts frozen on the `dist-v2` count.
+  Until the activation, 26-502 stays at count 2 and band `elevated`.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.pipeline.salience import
+    SALIENCE_VERSION, SCORERS; from fedcourtsai.pipeline.cert_signals import
+    DEFAULT_DISTRIBUTION_PARSE, DISTRIBUTION_PARSES;
+    print(SALIENCE_VERSION, DEFAULT_DISTRIBUTION_PARSE,
+    SCORERS['sal-v10'].distribution_parse, 'dist-v3' in
+    DISTRIBUTION_PARSES)"` prints `sal-v9 dist-v2 dist-v3 True`;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings as g; from
+    fedcourtsai.pipeline.cert_signals import snapshot_distribution_count as
+    n; s = g(); c = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); p =
+    corpus.latest_live_snapshot(c, 'scotus/9026000502')[1]; print(n(p,
+    parse='dist-v2'), n(p, parse='dist-v3'))"` prints `2 1`, while the
+    petition's docket still shows both distributions;
+  - after the first post-promotion metrics refresh, `jq -r
+    '[.terms[].alt_segments[].salience_version] | unique | join(" ")'
+    metrics/statpack.json` includes `sal-v10` and `.terms[].salience_version`
+    stays `sal-v9`.
+
+- **A cert-stage reply entered under the petitioner's name alone is stored;
+  recorded 2026-12-01.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261126T141900Z`, that the
+  petitioner's reply on `scotus/9026000256` (`evt-petition-disposition`),
+  entered 2026-11-24 with a readable PDF, was not among the staged documents.
+  Read from the stored snapshot of 2026-11-27: the entry has the shape "Reply
+  of <name> submitted." and posts a `Main Document` link, and the case's
+  stored documents hold no `cert-reply` row. That is the wording the Court's
+  electronic filing system gives an entry before the Clerk has reviewed the
+  paper. It names the filer and no side, and the cert-stage reply was read by
+  the word "petitioner", so the entry was passed over. The case was
+  distributed on 2026-11-24 for the conference of 2026-12-11, and the entry
+  was still in that form in the snapshot taken three days later. On some
+  dockets it has stayed in that form past the petition's disposition (see the
+  population below), so the gap is not only the days before the Clerk's
+  review.
+
+  **What moved.** `pipeline.documents.select_documents` reads a second form of
+  the cert-stage reply entry. Where an entry is, whole, the reply caption
+  ("Reply of", "Reply brief of", "for" in place of "of", "Redacted" allowed
+  in front), a name, the verb
+  ("filed" or "submitted") and nothing after it but the Clerk's tails (a
+  parenthesis, "VIDED"), and it carries no side word, the name is compared
+  with the docket's own party lists. The entry is the petitioner's reply where
+  the name's tokens equal those of a party served under `Petitioner` and of
+  none served under `Respondent` or `Other`. Names are compared as whole sets
+  of name tokens, never one inside the other, with the side words, the
+  Clerk's connectives and tails ("and", "et al.") and the entity suffixes
+  ("Inc.", "Corp.", "LLC") dropped and order ignored, so "Acme, Inc." reads as
+  "Acme Corp." does. An entry saying "in support", or that the Clerk did
+  not accept or rejected the paper, is refused. The name says who filed and
+  not what the paper answers, so the entry is read this way only after an
+  opposition has been read on the same docket, and never on a docket whose
+  entries above it carry an application, since an applicant's reply to the
+  response is entered the same way. The bounds are the ones every cert-stage
+  reply is read under: before the grant, before the first disposition entry,
+  from the `Main Document` link alone, and none of the existing exclusions is
+  relaxed. The reading the entry had before, by the word "petitioner", is
+  unchanged, and an entry that reading takes is still taken. The paper-only
+  fill (`pipeline.sg_briefs`) reads reply entries by the side word alone, as
+  before.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte-equal with and without
+  the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a cert predict cell reads under unchanged digests. It is composition,
+  not a cut. The pooled default and the paired figure keep both sides and
+  list each engine's `n` before and after. It cuts only a figure that reads
+  its own effect.
+  - **The registry row** is `cert-reply-named-petitioner`. It applies to every
+    predictor, and its reach is `all`, because no narrower registered reach
+    names the dockets whose reply is entered this way. It is **gradual**: a
+    stored row appears only when the case's documents are next fetched, which
+    the live document-freshness pass does for an undecided predict-relevant
+    docket whose stored set no longer matches the selection. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`), under
+    the 2026-10-14 merge-stamping declaration, and its `merge` and `at` stay
+    null until the promotion merge that carries it to `main` stamps them
+    (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket's documents were fetched again stages no reply, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/named_reply_census.py`, run with the change, read-only over
+  blob `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92`
+  (newest pull 2026-11-30, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer, which differed from `main`'s that day) with payloads from the
+  per-case content store on 2026-12-01, asking the selector for the replies
+  on each docket's latest snapshot.
+  - Of the live-polled OT2016 to OT2026 cert dockets, 46,670 were read, none
+    without a snapshot. The selector takes 3,701 replies from an entry naming
+    a side and 14 from an entry naming the filer alone. The same script run
+    the same day against the selector without the change counts the same
+    3,701 and none of the 14, so the 14 are what this change adds. All 14 are entered as
+    "submitted", each on a docket carrying no other reply: 21-146, 21-6073,
+    21-6909, 24-6071, 25-1197, 25-1303, 26-110, 26-198, 26-256, 26-316,
+    26-448, 26-5336, 26-5472 and 26-5726.
+  - Six of the 14 have a disposition, all denials, and their entries still
+    read "submitted" at their last stored snapshot. Eight are undecided. None
+    of the 14 holds a stored `cert-reply` row. Two of the undecided hold
+    stored documents and committed forecasts on `main`: `scotus/9026000256`,
+    the flagged case, with three of its petition's disposition, and
+    `scotus/9026000110` with three of its petition's disposition and three
+    of its call-for-response order. The other six hold no stored document.
+  - Four entries open as a reply of a named filer with no side word, post a
+    `Main Document` link, sit before the first disposition entry and are not
+    taken, on 21-118, 25-327, 26-589 and 26-594. Read one by one on
+    2026-12-01: three are a respondent's reply in support of a request or a
+    motion for more time, and one names a party the docket serves as the
+    respondent. None is a petitioner's reply to the opposition.
+  - Each docket is read at its last stored snapshot, so an entry the Clerk
+    has since rewritten is counted under its rewritten wording. The count of
+    14 is therefore the dockets whose entry stands in the unreviewed form
+    today, not the number that passed through it.
+
+  **What the change does not reach.** A reply whose entry posts no
+  `Main Document` link stores nothing, as before. A name the entry spells
+  differently from the served party name (a middle initial on one side only)
+  is not matched, and neither is a name served on both sides of the docket,
+  a named reply with no opposition above it, or one on a docket carrying an
+  application; all stay unstored rather than guessed. The opposition, the supplemental
+  brief and the party letter are not read by name: a filer the Clerk names
+  without a side word stays a known loss on those rows. The forecasts
+  already committed on 26-256 and 26-110 were made on the earlier documents.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_document_coverage.py -k "named_reply"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings; s = get_settings();
+    conn = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); print(sorted({d.kind for d in
+    corpus.documents_for_case(conn, 'scotus/9026000256')}))"` lists
+    `cert-reply` once the live pass has fetched the case's documents again,
+    or, if that petition has been disposed of first, the same read does
+    over an undecided docket the census lists that holds stored documents;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('cert-reply-named-petitioner' in {b.name for b in H})"` prints
+    `True`.

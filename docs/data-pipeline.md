@@ -154,8 +154,9 @@ already holds for a document, and an incremental read, which never leaves text
 out, fills it for an entry that changes; a document that first arrives on such
 a page is stored without its text until its entry changes. The run prints, per
 docket, how many pages were read that way. Like pull, a run stops at a wall-clock budget or a run
-of transient failures and defers the rest. Corpus validation accepts these rows
-outside the tracked courts by name, and no other row of those courts. A refresh
+of transient failures and defers the rest. Corpus validation accepts these dockets'
+case rows and their events outside the tracked courts by name, and no other
+row of those courts. A refresh
 that finds entries the stored docket lacked records the significant ones
 (`fedcourtsai.ai_activity`: opinions, judgments, rulings on principal motions,
 those motions, complaints, appeals, settlements and dismissals; routine business
@@ -1784,7 +1785,9 @@ or network.
      writer over every gap at any age, and marks the corpus-resolved ones it
      cannot attribute `resolved_without_outcome` with the reason
      (`no-snapshot`, `undated`, `opened-after-decision`, `redocketed`,
-     `declined`) — a
+     `declined`; the trial stage's pass gives the same
+     `opened-after-decision` mark to an event a maintainer's row dates as
+     decided before it opened, [trial-stage.md](trial-stage.md)) — a
      first-mint `ingested-decided` closure it cannot attribute is re-marked
      with the pass's own reason, which says why it is still unrecorded. A
      merits event the merits backfill closed as `merits-terminated` is no gap

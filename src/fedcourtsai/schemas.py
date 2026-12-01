@@ -16601,6 +16601,33 @@ class ScheduleDelivery(_Strict):
     workflows: list[WorkflowDelivery] = Field(default_factory=list)
 
 
+class MeasuredSpendWindow(_Strict):
+    """Measured spend over the spend backstop's trailing window, by source.
+
+    The total the ``spend`` backstop sums and the review hold's auto-release
+    budget projects over (:func:`fedcourtsai.spend.measured_spend`): agent cells,
+    committed summaries and topic-labeler runs, each windowed on its own stamp.
+    ``SpendSummary`` beside it is cumulative and holds the agent cells alone, so
+    the difference between two snapshots' ``spend`` totals leaves out the
+    summaries and the labeler; a figure read against the budget or the ceiling
+    is this one. Test and staging spend is recorded off the ledger and is in
+    neither.
+    """
+
+    window_days: int = Field(ge=1, description="The backstop's trailing window, in days")
+    cells: int = Field(ge=0, description="usage.json records stamped inside the window")
+    cells_usd: float = Field(ge=0.0, description="Estimated cost of those agent cells")
+    summaries_usd: float = Field(
+        ge=0.0, description="Usage the committed summaries generated inside the window record"
+    )
+    labeler_usd: float = Field(
+        ge=0.0, description="Topic-labeler run spend records stamped inside the window"
+    )
+    total_usd: float = Field(
+        ge=0.0, description="cells_usd + summaries_usd + labeler_usd, the backstop's total"
+    )
+
+
 class OpsReport(_Strict):
     """``metrics/ops.json`` — an operational snapshot: health, substance, spend, cost.
 
@@ -16625,6 +16652,13 @@ class OpsReport(_Strict):
     health: list[WorkflowHealth] = Field(default_factory=list)
     spend: SpendSummary
     cost: CostEstimate
+    measured_spend: MeasuredSpendWindow | None = Field(
+        default=None,
+        description="Measured spend over the spend backstop's trailing window (agent "
+        "cells, summaries and topic-labeler runs), the figure the auto-release budget "
+        "and the backstop's ceiling are read against; null on a report built before "
+        "the field existed",
+    )
     substance: SubstanceDigest | None = Field(
         default=None,
         description="Substantive results (scored cells, calibration, readiness); "

@@ -28,7 +28,7 @@ from fedcourtsai.pipeline import moments, trial_events
 from fedcourtsai.pipeline.trial_events import plan_docket, run_pass
 from fedcourtsai.pipeline.watchlist_refresh import WatchlistRefreshReport
 from fedcourtsai.schemas import Moment, Outcome, PredictableEvent, Stage
-from fedcourtsai.serialize import read_model
+from fedcourtsai.serialize import read_model, write_yaml
 from fedcourtsai.store import forecastable_event_ids
 from fedcourtsai.trial_adjudications import (
     TRIAL_ADJUDICATIONS_FILENAME,
@@ -253,6 +253,154 @@ def test_an_action_that_may_be_over_opens_no_judgment_event(switched_on: None) -
     ]
 
 
+def named(number: int | None, description: str, day: str, *names: str) -> dict[str, Any]:
+    """An entry whose main document carries CM/ECF event names, beside an attachment."""
+    return {
+        **entry(number, description, day),
+        "recap_documents": [
+            {"attachment_number": 1, "description": "Proposed Order"},
+            {"attachment_number": None, "description": " AND ".join(names)},
+        ],
+    }
+
+
+def _held(entries: list[dict[str, Any]], *, judgment: bool = False) -> list[tuple[str, Any]]:
+    plan = plan_docket(CASE, "Listed v. Developer", entries, {}, today=TODAY, judgment=judgment)
+    return [(h.event_id, h.entries) for h in plan.held_ruled]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "MEMORANDUM AND ORDER THAT THE COMPLAINT IS DISMISSED WITH PREJUDICE FOR THE "
+        + "REASONS IN THE COURT'S MEMORANDUM.",
+        # The clerk's slip between "close" and "case".
+        "ORDER. THE CLERK OF COURT IS DIRECTED TO CLOSE THSI CASE.",
+    ],
+)
+def test_a_screening_dismissal_shows_the_action_over(switched_on: None, text: str) -> None:
+    assert _held([entry(7, text, "2026-08-07")], judgment=True) == [(JUDGMENT, (7,))]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ORDER. The complaint is dismissed with prejudice as to Defendant Roe.",
+        "ORDER. Count III of the complaint is dismissed with prejudice.",
+        "ORDER. The third-party complaint is dismissed with prejudice.",
+        "ORDER. The complaint is dismissed with prejudice in part.",
+        "ORDER. The Clerk shall close member case 26-cv-2.",
+        "ORDER. The Clerk is directed to terminate pending case deadlines.",
+    ],
+)
+def test_what_does_not_show_the_action_over(switched_on: None, text: str) -> None:
+    assert _held([entry(7, text, "2026-08-07")], judgment=True) == []
+
+
+def test_an_entry_with_no_docket_text_is_read_by_its_event_names(switched_on: None) -> None:
+    # The clerk's termination of the case, on an entry stored with its event
+    # name alone.
+    terminated = named(80, "", "2026-07-01", "Terminate Civil Case")
+    assert _held([*BRIEFED, terminated], judgment=True) == [
+        (DISMISSAL, (80,)),
+        (JUDGMENT, (80,)),
+    ]
+    # An order on a motion of the event's kind, whatever else the entry was.
+    ruled = named(None, "", "2026-06-10", "Motion Hearing", "Order on Motion to Dismiss")
+    assert _held([*BRIEFED, ruled]) == [(DISMISSAL, ())]
+    # An order on another kind of motion is no sign, and neither is an
+    # attachment's name.
+    other = named(60, "", "2026-06-10", "Order on Motion to Appear Pro Hac Vice")
+    assert _held([*BRIEFED, other], judgment=True) == []
+    attached = {
+        **entry(60, "", "2026-06-10"),
+        "recap_documents": [{"attachment_number": 1, "description": "Order on Motion to Dismiss"}],
+    }
+    assert _held([*BRIEFED, attached], judgment=True) == []
+
+
+def test_an_unread_dismissal_order_shows_the_action_over_while_the_court_does_nothing_more(
+    switched_on: None,
+) -> None:
+    joint = named(117, "", "2026-10-15", "Dismiss")
+    order = named(118, "", "2026-10-21", "Order on Motion to Dismiss")
+    assert _held([joint, order], judgment=True) == [(JUDGMENT, (118,))]
+    # A party's later filing and the court of appeals' do not show the action going on.
+    appeal = named(119, "", "2026-11-02", "Notice of Appeal")
+    mandate = entry(120, "USCA Order dismissing the appeal.", "2026-11-09")
+    assert _held([joint, order, appeal, mandate], judgment=True) == [(JUDGMENT, (118,))]
+    # An order, a hearing or a conference on a later day does, with docket text or without.
+    for later in (
+        entry(119, "ORDER setting Case Management Conference.", "2026-11-02"),
+        named(119, "", "2026-11-02", "Case Management Conference - Further"),
+    ):
+        assert _held([joint, order, later], judgment=True) == []
+    # A proposed order and a transcript order are not the court's.
+    for label in ("Proposed Order", "Stipulation and Proposed Order", "Transcript Order"):
+        filed = named(119, "", "2026-11-02", label)
+        assert _held([joint, order, filed], judgment=True) == [(JUDGMENT, (118,))]
+    # The order by a fuller name, and beside an unnamed document.
+    fuller = named(118, "", "2026-10-21", "Memorandum Opinion and Order on Motion to Dismiss")
+    assert _held([joint, fuller], judgment=True) == [(JUDGMENT, (118,))]
+    twice = {
+        **entry(118, "", "2026-10-21"),
+        "recap_documents": [
+            {"attachment_number": None, "description": ""},
+            {"attachment_number": None, "description": "Order on Motion to Dismiss"},
+        ],
+    }
+    assert _held([joint, twice], judgment=True) == [(JUDGMENT, (118,))]
+    # The same day's entries are the order's own: its hearing is no later act.
+    hearing = named(None, "", "2026-10-21", "Motion Hearing")
+    assert _held([joint, order, hearing], judgment=True) == [(JUDGMENT, (118,))]
+
+
+def test_an_event_name_is_not_read_beside_a_docket_text_that_says_more(switched_on: None) -> None:
+    scheduling = named(
+        60,
+        "ORDER setting hearing on 45 Motion to Dismiss for 9/1/2026.",
+        "2026-06-10",
+        "Order on Motion to Dismiss",
+    )
+    assert _held([*BRIEFED, scheduling], judgment=True) == []
+
+
+def test_a_bare_order_that_terminates_motions_it_does_not_number_is_a_sign(
+    switched_on: None,
+) -> None:
+    text = "Joint Status Report and Order re: Schedule for amending the complaint."
+    bare = named(
+        144,
+        text,
+        "2026-06-10",
+        "Order",
+        "~Util - Set Deadlines/Hearings",
+        "~Util - Terminate Motions",
+    )
+    assert _held([*BRIEFED, bare]) == [(DISMISSAL, (144,))]
+    # An order whose event names say what it ruled on terminated that.
+    related = named(
+        144,
+        "Related Case Order. Case No. 26-cv-1 is related to this case.",
+        "2026-06-10",
+        "Order Relating Case",
+        "~Util - Terminate Motions",
+    )
+    assert _held([*BRIEFED, related]) == []
+    # So did one whose docket text places its ruling on a numbered entry.
+    numbered = named(
+        144,
+        "ORDER granting 97 Administrative Motion to File Under Seal.",
+        "2026-06-10",
+        "Order",
+        "~Util - Terminate Motions",
+    )
+    assert _held([*BRIEFED, numbered]) == []
+    # A party's filing is never the court's order.
+    filed = named(144, "STIPULATION WITH PROPOSED ORDER re schedule.", "2026-06-10", "Order")
+    assert _held([*BRIEFED, filed]) == []
+
+
 def test_what_opens_nothing(switched_on: None) -> None:
     def opened(entries: list[dict[str, Any]], **kw: Any) -> list[str]:
         return [e.event_id for e in plan_docket(CASE, "", entries, {}, today=TODAY, **kw).opens]
@@ -406,6 +554,82 @@ def test_an_adjudication_dated_after_the_day_read_settles_nothing() -> None:
     assert [(t.reason, t.entries) for t in plan.triage] == [
         ("its adjudication is dated 2026-12-01, after the day read", (71,))
     ]
+
+
+def test_an_adjudication_dated_before_the_event_opened_closes_it_with_no_outcome() -> None:
+    opened = date(2026, 8, 1)
+    settled = {(CASE, DISMISSAL): _adjudication()}
+    plan = plan_docket(
+        CASE,
+        "",
+        BRIEFED,
+        {DISMISSAL: stored(DISMISSAL, opened_at=opened)},
+        today=TODAY,
+        adjudicated=settled,
+    )
+    assert plan.outcomes == {} and plan.triage == []
+    assert [(c.event_id, c.reason, c.entries) for c in plan.closed_unattributed] == [
+        (
+            DISMISSAL,
+            "its adjudication is dated 2026-07-21, before the event opened on 2026-08-01",
+            (71,),
+        )
+    ]
+    # Dated the day the event opened, the result is the event's own.
+    same_day = {(CASE, DISMISSAL): _adjudication(resolved_at="2026-08-01")}
+    plan = plan_docket(
+        CASE,
+        "",
+        BRIEFED,
+        {DISMISSAL: stored(DISMISSAL, opened_at=opened)},
+        today=TODAY,
+        adjudicated=same_day,
+    )
+    assert plan.closed_unattributed == [] and DISMISSAL in plan.outcomes
+
+
+def test_the_pass_closes_an_event_decided_before_it_opened(
+    tmp_path: Path, switched_on: None
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    data = tmp_path / "data"
+    _store(db, CASE, BRIEFED)
+    first = run_pass(db, data, _watchlist(), today=TODAY)
+    assert (CASE, DISMISSAL) in first.opened
+    paths = CasePaths(data, "cand", 100).event(DISMISSAL)
+    assert read_model(paths.event_file, PredictableEvent).resolved is False
+
+    # The row dates the ruling before the day the event opened.
+    row = _adjudication(result="mooted", leave=None, entry_number=57, resolved_at="2026-01-30")
+    closed = run_pass(db, data, _watchlist(), today=TODAY, adjudicated={(CASE, DISMISSAL): row})
+
+    assert closed.resolved == [] and closed.triage == [] and closed.failed == {}
+    assert [(c.case_id, c.event_id) for c in closed.closed_unattributed] == [(CASE, DISMISSAL)]
+    assert closed.as_json()["closed_unattributed"][0]["entries"] == [57]
+    assert "1 closed with no outcome" in closed.summary_line()
+    assert not paths.outcome.exists()
+    assert read_model(paths.event_file, PredictableEvent).resolved is True
+    with corpus.connect(db) as conn:
+        (event,) = [e for e in corpus.events_for_case(conn, CASE) if e.event_id == DISMISSAL]
+    assert (event.resolved, event.resolved_without_outcome_reason) == (
+        True,
+        "opened-after-decision",
+    )
+    assert_valid(data)
+
+    # A close that stopped after the corpus mark is finished by the next pass.
+    write_yaml(
+        paths.event_file,
+        read_model(paths.event_file, PredictableEvent).model_copy(update={"resolved": False}),
+    )
+    mended = run_pass(db, data, _watchlist(), today=TODAY)
+    assert mended.closed_unattributed == []
+    assert read_model(paths.event_file, PredictableEvent).resolved is True
+
+    # Closed once: a later pass does nothing more to it.
+    again = run_pass(db, data, _watchlist(), today=TODAY, adjudicated={(CASE, DISMISSAL): row})
+    assert again.closed_unattributed == [] and again.opened == [] and again.resolved == []
+    assert "closed with no outcome" not in again.summary_line()
 
 
 def test_an_adjudication_settles_only_an_event_the_pass_wrote(switched_on: None) -> None:
@@ -690,6 +914,14 @@ def test_the_refresh_command_runs_the_pass_and_reports_it(
         lambda *_a, **_k: WatchlistRefreshReport(),
     )
     out = tmp_path / "report.json"
+    # The command reads the wall clock, so the moments wait on a day no run
+    # reaches rather than on the committed day, which the clock passes.
+    declared = moments.trial_spec
+    monkeypatch.setattr(
+        moments,
+        "trial_spec",
+        lambda m: dataclasses.replace(declared(m), forecastable=True, opens_from=date.max),
+    )
 
     result = CliRunner().invoke(app, ["watchlist-refresh", "--report", str(out)])
 

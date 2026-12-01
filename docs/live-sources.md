@@ -400,7 +400,7 @@ read past an extension application that precedes it, classified `certiorari`
 habeas corpus with no certiorari), `ambiguous` (both) or `other`. The entry
 text decides, never the caption: a Rule 20 petition is captioned "In re …", and
 so is a sealed certiorari petition. It is the scope input of `sal-v5`,
-`sal-v6`, `sal-v7`, `sal-v8` and `sal-v9` ([salience.md](salience.md)). Cert branch only, fill-in latched, withheld from
+`sal-v6`, `sal-v7`, `sal-v8`, `sal-v9` and `sal-v10` ([salience.md](salience.md)). Cert branch only, fill-in latched, withheld from
 the `query` rows, and null on a row polled before the column existed.
 
 `vided_amicus` keys each filing the docket marks `VIDED` — one filing the
@@ -431,7 +431,7 @@ distributed for after the Court called for a response
 by petition distributions (the entry-initial `dist-v2` reading) filed after the
 first `Response Requested` entry, less any conference a distribution filed on or
 before the call, or undated, also names. It is the relist-count input of
-`sal-v5`, `sal-v6`, `sal-v7`, `sal-v8` and `sal-v9`.
+`sal-v5`, `sal-v6`, `sal-v7`, `sal-v8`, `sal-v9` and `sal-v10`.
 Cert branch only, fill-in latched, withheld from the `query` rows, and null where
 the docket shows no dated call or on a row polled before the column existed.
 
@@ -645,7 +645,20 @@ the docket form, so one function serves both lanes:
   opposition" is exactly this filing — while any reply naming a motion, an
   application, a letter or a suggestion of mootness (collateral practice,
   "in support of" it or "to the response to" it), replies supporting the other
-  side, amici's replies and rehearing and supplemental papers are. On a
+  side, amici's replies and rehearing and supplemental papers are. The Court's
+  electronic filing system enters the same reply as "Reply of <name>
+  submitted." until the Clerk has reviewed the paper, and on some dockets the
+  entry is never rewritten. That entry names no side, so it is read off the
+  docket's own party lists: the name between the opening and the verb must be
+  a party served under `Petitioner` and none served under `Respondent` or
+  `Other`, compared as whole sets of name tokens (entity suffixes and
+  connectives dropped, order ignored), with nothing after the verb but the
+  Clerk's tails. A respondent's paper under the same caption, a reply in
+  support of anything, a paper the Clerk did not accept and an entry naming
+  any other side are out. The name says who filed and not what the paper
+  answers, so the entry is read this way only after an opposition on the same
+  docket, and never on a docket carrying an application, whose response draws
+  a reply entered the same way. On a
   **direct appeal** the same kind holds the **appellant's answer to the motion
   to dismiss or affirm** (Rule 18.8), under whichever caption the Clerk gives
   it: "Opposition to motion to dismiss or affirm of appellants … filed.",
