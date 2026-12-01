@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000688",
+  "run_id": "20261201T012406Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["decision-below.txt with the en banc dissent", "cert_anchor in context.json", "lower-court-docket.txt en banc reading"],
+  "gaps": ["A base-rate cut for petitions whose decision below drew a dissent from denial of rehearing en banc", "Topic or statute filter on SCOTUS corpus rows"],
+  "notes": "The query help example could name the era vocabulary up front; 'modern' is used in the prompt's prose but is not a valid --era token."
+}

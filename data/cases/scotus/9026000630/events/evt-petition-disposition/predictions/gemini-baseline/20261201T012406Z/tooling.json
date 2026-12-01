@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000630",
+  "run_id": "20261201T012406Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "mcp_courtlistener_search",
+    "google_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "fedcourts query --disposition granted found lead granted vehicle 26-104 immediately",
+    "decision-below.txt full opinion and dissent cataloged the 9-circuit split",
+    "record/context.json cert_anchor and cert_amicus_line framed federal baselines",
+    "fedcourts query --disposition gvr verified clean-up distribution_count behavior",
+    "mcp_courtlistener_search retrieved June 2026 SCOTUS INA syllabi (Al Otro Lado, Lau)"
+  ],
+  "gaps": [
+    "same-question.json returned petitions: null because paper-only Rule 34.6 filings lacked QP text to match against 26-104",
+    "fedcourts query lacks a --party or --counsel substring filter for finding sibling petitions by caption or counsel",
+    "google_web_search grounding can cite fedcourts.ai even with site:supremecourt.gov unless -site:fedcourts.ai is passed"
+  ],
+  "notes": "For paper-only Rule 34.6 SG petitions, indexing QP or lower-court citation links from decision-below.txt into same-question.json would automatically surface already-granted lead cases like No. 26-104 even on replay cells."
+}
