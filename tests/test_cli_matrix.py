@@ -3981,13 +3981,23 @@ def test_predict_plan_is_byte_identical_with_the_slices_key_absent_or_empty(
     }
 
 
-def _switch_trial_moments_on(monkeypatch: pytest.MonkeyPatch) -> None:
+def _switch_trial_moments(monkeypatch: pytest.MonkeyPatch, opens_from: date) -> None:
     declared = moments.trial_spec
     monkeypatch.setattr(
         moments,
         "trial_spec",
-        lambda m: dataclasses.replace(declared(m), forecastable=True, opens_from=date(2026, 1, 1)),
+        lambda m: dataclasses.replace(declared(m), forecastable=True, opens_from=opens_from),
     )
+
+
+def _switch_trial_moments_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    _switch_trial_moments(monkeypatch, date(2026, 1, 1))
+
+
+def _hold_trial_moments_before_their_day(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The commands read the wall clock, so "not switched on yet" is a switch-on
+    # day no run reaches rather than the committed day, which the clock passes.
+    _switch_trial_moments(monkeypatch, date.max)
 
 
 _TRIAL_EVENT = "evt-motion-trial-dismissal-45"
@@ -4050,7 +4060,10 @@ def test_an_enabled_slice_admits_its_dockets_and_forecasts_none_while_switched_o
         ) in result.stderr
 
 
-def test_a_request_the_slice_rule_empties_is_not_reported_as_the_re_check(tmp_path: Path) -> None:
+def test_a_request_the_slice_rule_empties_is_not_reported_as_the_re_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _hold_trial_moments_before_their_day(monkeypatch)
     env = _slice_env(tmp_path, slices=("ai-watchlist",))
     _slice_trial_body(tmp_path, listed=True)
     result = _slice_invoke(tmp_path, env, "predict-matrix")
@@ -4077,6 +4090,7 @@ def test_a_slice_docket_is_forecast_on_its_trial_event_only_once_switched_on(
     _store_trial_event(tmp_path)
     _slice_trial_body(tmp_path, listed=listed)
 
+    _hold_trial_moments_before_their_day(monkeypatch)
     off = _slice_invoke(tmp_path, env, "predict-matrix")
     assert off.exit_code == 0, off.output
     assert _cells(off.stdout) == []
