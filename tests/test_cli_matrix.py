@@ -4037,8 +4037,9 @@ def _store_trial_event(tmp_path: Path) -> None:
 
 
 def test_an_enabled_slice_admits_its_dockets_and_forecasts_none_while_switched_off(
-    tmp_path: Path,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    _hold_trial_moments_before_their_day(monkeypatch)
     env = _slice_env(tmp_path, slices=("ai-watchlist",))
     result = _slice_invoke(tmp_path, env, "predict-matrix")
     assert result.exit_code == 0, result.output
@@ -4193,10 +4194,18 @@ def test_a_scheduled_round_queues_a_slice_dockets_open_motion_with_no_request(
 
 
 def test_a_scheduled_round_queues_no_slice_docket_while_the_moments_are_off(
-    tmp_path: Path,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     env = _slice_env(tmp_path, slices=("ai-watchlist",))
     _store_trial_event(tmp_path)
+    with corpus.connect(corpus.corpus_db_path(tmp_path / "corpus")) as conn:
+        # Read today, so the switch alone keeps the docket out of the backlog.
+        conn.execute(
+            "UPDATE cases SET last_pulled = ? WHERE case_id = 'cand/101'",
+            (date.today().isoformat(),),
+        )
+        conn.commit()
+    _hold_trial_moments_before_their_day(monkeypatch)
     result = runner.invoke(app, ["predict-matrix", "--run-id", "RID"], env=env)
     assert result.exit_code == 0, result.output
     assert "Slice backlog" not in result.stderr
