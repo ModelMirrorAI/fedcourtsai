@@ -23005,9 +23005,10 @@ freeze commit is recorded here.
   per-case content store on 2026-12-01, asking the selector for the replies
   on each docket's latest snapshot.
   - Of the live-polled OT2016 to OT2026 cert dockets, 46,670 were read, none
-    without a snapshot. The selector takes 3,703 replies from an entry naming
-    a side, which it took before, and 14 from an entry naming the filer
-    alone, which are the ones this change adds. All 14 are entered as
+    without a snapshot. The selector takes 3,701 replies from an entry naming
+    a side and 14 from an entry naming the filer alone. The same script run
+    the same day against the selector without the change counts the same
+    3,701 and none of the 14, so the 14 are what this change adds. All 14 are entered as
     "submitted", each on a docket carrying no other reply: 21-146, 21-6073,
     21-6909, 24-6071, 25-1197, 25-1303, 26-110, 26-198, 26-256, 26-316,
     26-448, 26-5336, 26-5472 and 26-5726.
