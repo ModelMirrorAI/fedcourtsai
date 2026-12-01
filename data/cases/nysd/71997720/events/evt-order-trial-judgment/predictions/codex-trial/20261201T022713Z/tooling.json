@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/71997720",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Local docket snapshot and filing text",
+    "CourtListener MCP opinion search",
+    "fedcourts paths and validate"
+  ],
+  "helpful": [
+    "The snapshot included the amended complaint and all three dismissal briefs."
+  ],
+  "gaps": [
+    "Several late-November filings had only document labels.",
+    "CourtListener opinion searches were throttled."
+  ]
+}

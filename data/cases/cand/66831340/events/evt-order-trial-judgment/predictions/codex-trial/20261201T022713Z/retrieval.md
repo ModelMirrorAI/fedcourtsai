@@ -1,0 +1,2 @@
+- CourtListener MCP `read_document`, RECAP document 493588746, chunk 0. I requested the applicants’ September 14, 2026 class certification motion (ECF 418). The service reported that no text was available.
+- CourtListener MCP `read_document`, RECAP document 500979401, chunk 0. I requested Workday’s November 10, 2026 opposition (ECF 449). The service reported that no text was available.

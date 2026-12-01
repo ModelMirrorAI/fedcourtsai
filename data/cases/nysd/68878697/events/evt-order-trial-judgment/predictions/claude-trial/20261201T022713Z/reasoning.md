@@ -1,0 +1,17 @@
+# Reasoning for my numbers
+
+**Distribution:** no-merits-decision 0.82, defendant 0.07, mixed 0.06, plaintiff 0.05. Headline P(plaintiff or mixed judgment) = 0.11.
+
+## What I read
+The provisioned snapshot (2026-12-01), `context.json` (forward mode), `trial.json`, and the event definition. I read the docket listing in full for the period from September 2025 on, and the text of the order denying the partial motion to dismiss (entry 156, first pages), the order denying leave to amend (entry 183), and the latest joint extension letter (entry 191). I did not read the complaint, the answer or the dismissal briefs in detail; the forecast is a case-posture forecast, not a merits read. I made no retrieval calls. The final snapshot entry (192, 2026-11-30) has no description; I take it to be the order on the extension letter or the reassignment notice, but cannot confirm.
+
+## What drove the number
+- **Two of three plaintiff groups have already settled out.** Stipulated dismissals by the UMG plaintiffs (entry 138, Nov. 2025) and the Warner plaintiffs (entry 140, Nov. 2025) cut the case from 12 plaintiffs to 3 and from 1,670 works to 333 (per entry 183). That is strong evidence the defendant is willing and able to settle through licensing deals, and that the remaining group is the holdout rather than a party with a categorically different position. From general knowledge (training data, not retrieval), those dismissals accompanied publicly announced licensing arrangements. Base rates for commercial copyright cases between sophisticated parties also strongly favor settlement.
+- **The case is far from a merits ruling.** Filed June 2024; document discovery still open after eleven joint extensions; a neutral statistician is still designing a sample of prompt/output logs; no expert discovery or summary-judgment schedule visible. The November 2026 reassignment to Judge Vargas adds delay. Long runway means many more opportunities to settle.
+- **Why not higher than 0.82 for no-merits:** the Sony plaintiffs have kept litigating for a year after the others left, tried to add about 30,000 works (denied, entry 183), and there is a companion 2026 docket listed in `trial.json` (which I did not open; I assume it is a separate action over additional works). That is behaviour of a plaintiff pursuing leverage or precedent, not one about to fold. The defendant, for its part, told the court it wants a timely ruling on whether training is transformative. So a litigated fair-use judgment is a real, if minority, possibility; I give it about 0.18 in total.
+- **Splitting the 0.18:** fair-use law on generative-AI training is unsettled and results in other courts have been divided; the complaint also carries a DMCA anti-circumvention count that survived dismissal and does not depend on fair use the same way. A split final judgment is therefore about as likely as a clean win for either side. I put defendant slightly ahead (0.07) because a full fair-use win ends everything, while plaintiffs need to win on more than one front for a clean `plaintiff` label; mixed 0.06, plaintiff 0.05. These three are low-confidence guesses.
+
+## Where to discount me
+- I did not check the companion docket or any news on the status of Sony–Udio negotiations; a reader with that information should update.
+- A consent judgment would resolve as no-merits under the event's definitions, which I have priced in.
+- The new judge's approach to scheduling and summary judgment is unknown to me.

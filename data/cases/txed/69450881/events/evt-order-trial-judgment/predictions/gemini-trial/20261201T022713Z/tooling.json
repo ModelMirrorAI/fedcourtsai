@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/69450881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": true,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp:courtlistener:search",
+    "mcp:courtlistener:call_endpoint",
+    "mcp:courtlistener:read_document"
+  ],
+  "helpful": [
+    "Snapshot plain_text for First Amended Complaint, Answers, arbitration-disaffirmance filings, and settlement-stay orders",
+    "CourtListener MCP RECAP search and read_document for parallel Garcia v. Character Technologies orders and E.D. Tex. minor-settlement practice"
+  ],
+  "gaps": [
+    "Entries 114-118 in snapshot 2026-11-19.json carried empty clerk docket description strings (''), and Entries 108-110, 112, and 117 lacked RECAP plain_text (guardian ad litem motion/order, status reports, and joint motion to dismiss).",
+    "Snapshot termination screening missed Entry 118 closing the action because date_terminated was null and entry.description was empty even though attached Document 118's plain_text dismissed the entire action with prejudice."
+  ],
+  "notes": "Ranged corpus queries via fedcourts query succeeded cleanly; district-court priors in the corpus are still sparse (only txed/69450881 and flmd/69300919 under 365 Personal Inj. Prod. Liability)."
+}

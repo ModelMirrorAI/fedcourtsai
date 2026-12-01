@@ -1,0 +1,2 @@
+- CourtListener MCP `search` for *Meta Platforms v. BrandTotal*, 605 F. Supp. 3d 1218, in the Northern District of California. It returned the June 6, 2022 summary-judgment opinion, cluster 11120396, opinion 11646169. [CourtListener](https://www.courtlistener.com/opinion/11120396/meta-platforms-inc-v-brandtotal-ltd/)
+- CourtListener MCP `search_document` for “actively” in opinion 11646169, to check the court’s distinction between receiving user data and initiating access. The service reported that it had no text for the opinion.

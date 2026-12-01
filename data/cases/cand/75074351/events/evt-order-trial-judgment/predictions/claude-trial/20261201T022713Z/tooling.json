@@ -1,0 +1,12 @@
+{
+  "case_id": "cand/75074351",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "fedcourts validate"],
+  "helpful": ["Notice of removal text in the snapshot"],
+  "gaps": ["Complaint (Exhibit A to entry 1) has no extracted text in the snapshot", "No stated rule for how a remand to state court resolves the trial-judgment event"],
+  "notes": "Assumed remand resolves as no-merits-decision."
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/69450881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Python for snapshot inspection",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "The extracted documents showed what the settlement notice covered and supplied operative text for an order with an empty docket description."
+  ],
+  "gaps": [
+    "The status report at ECF 110 and the extension motion at ECF 112 had no extracted text."
+  ]
+}

@@ -1,0 +1,14 @@
+# Reasoning for my numbers
+
+**Distribution:** no-merits-decision 0.70, defendant 0.11, mixed 0.10, plaintiff 0.09. Headline P(plaintiff or mixed) = 0.19; call = 0.
+
+**What I read.** The provisioned snapshot (2026-11-30, 277 entries; last entry Dkt. 231 of 2026-11-06), `context.json` (forward mode), `trial.json` (Judge Failla, no referral, no related dockets) and the event definition. I read the docket text throughout and the Third Amended Case Management Plan (Dkt. 205); I did not read the complaint, the motion-to-dismiss briefing or the opinion at Dkt. 65 in full, so the forecast rests mostly on docket text and general knowledge of this litigation. I made no retrieval calls.
+
+**Not already decided.** Nothing in the snapshot reads as a judgment, dismissal or settlement notice; the case is in active discovery.
+
+**What drives the number.**
+- Base expectation: the large majority of civil cases, and of commercial copyright cases between well-funded parties, end without a merits judgment. Publisher-versus-AI disputes in particular have a visible pattern of resolving in licensing deals, and the plaintiffs' parent has licensed content to another AI developer. The case plan records that settlement discussions have taken place.
+- Against a quick settlement: the motion to dismiss/transfer was denied in full (Dkt. 65, Aug. 2025); the parties have litigated two-plus years, with repeated, hard-fought motions to compel (log data, Discord communications, sealed disputes into Oct. 2026), four schedule extensions, and Perplexity adding a second major firm's AI-copyright team in Sept. 2026 (Dkts. 206–214). That looks like preparation for a summary-judgment fight on fair use, not for an exit. Other publishers suing Perplexity are seeking access to the sealed discovery rulings (Dkts. 215, 228, 230), which raises the stakes of any merits ruling for the defendant and gives both sides a reason to want either a win or a quiet resolution.
+- So I put about 30% on the court entering a merits final judgment — higher than a generic civil case — and split it nearly evenly: fair use on RAG-style retrieval and output is genuinely open, the case has several distinct claims (input copying, output copying, trademark), which makes a split judgment plausible, and a defendant win on summary judgment is a cleaner path to a one-sided judgment than a plaintiff win, which would usually need a jury trial on damages.
+
+**Uncertainty / where to discount me.** I have no visibility into the sealed filings or the state of settlement talks. Settlement timing is unknowable, and a summary-judgment ruling for either side would change bargaining positions sharply. The split among plaintiff / mixed / defendant is soft; the 0.70 on no-merits is the firmer number, and it could reasonably be anywhere from 0.6 to 0.8. How a partial summary judgment followed by settlement would be recorded (I assume no-merits-decision) also matters.

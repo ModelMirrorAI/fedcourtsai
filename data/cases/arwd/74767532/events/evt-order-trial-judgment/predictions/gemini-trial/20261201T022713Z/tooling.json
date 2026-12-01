@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "arwd/74767532",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_schema, read_document)"
+  ],
+  "helpful": [
+    "CourtListener MCP read_document access to the lead consolidated docket's Nov. 20, 2026 Order (5:26-cv-05193-TLB Doc 33) and JPML MDL No. 3205 transfer briefs",
+    "Provisioned snapshot extracted text for the removed 12-count Complaint (Entry 2-2) and stay brief (Entry 18)",
+    "trial.json companion docket pointers"
+  ],
+  "gaps": [
+    "Unarchived RECAP filings on arwd/74767532: Notice of Removal (Entry 2), Plaintiffs' Stay Opposition (Entry 23), Joint Motion for Case Coordination (Entry 25), and Initial Scheduling Order (Entry 33)",
+    "trial.json related_dockets listed three later W.D. Ark. companions but omitted the designated W.D. Ark. lead consolidated docket (arwd/73729630, 5:26-cv-05193) and JPML MDL No. 3205 (jpml/74927317), though both were easily located via CourtListener MCP",
+    "Full opinion text unavailable via CourtListener MCP read_document for two recent appellate clusters (148 F.4th 635 and 122 F.4th 1266)"
+  ],
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "notes": "CourtListener MCP retrieval of companion lead-docket and JPML filings materially improved procedural visibility into Rule 42(a) consolidation, pleading/Rule 12 schedules, and MDL transferee alignment."
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "flnd/73320881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "fedcourts validate"],
+  "helpful": ["Snapshot carried text for the complaint, the motion to dismiss, the opposition and the Rule 26(f) report"],
+  "gaps": ["No text for the reply brief (ECF 67) or the amicus briefs", "No guidance on how a default judgment against a non-appearing co-defendant resolves the trial-judgment labels"],
+  "notes": "Made no CourtListener MCP calls; forecast rests on the provisioned snapshot and general legal context."
+}

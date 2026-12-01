@@ -1,0 +1,23 @@
+{
+  "case_id": "ded/17131648",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "jq",
+    "mcp__courtlistener__call_endpoint",
+    "mcp__courtlistener__search",
+    "mcp__courtlistener__get_more_results",
+    "mcp__courtlistener__search_document"
+  ],
+  "helpful": [
+    "The related_dockets pointer in record/trial.json led straight to the appeal docket, which carried the decisive signal."
+  ],
+  "gaps": [
+    "The Third Circuit opinion text could not be read: the id from search results returned 404 in search_document.",
+    "The district snapshot ends in June 2025 because the case is stayed; the appeal docket is not staged."
+  ],
+  "notes": "Whether a stipulated final judgment after affirmed summary judgment resolves as plaintiff or no-merits-decision is unclear from the prompt."
+}

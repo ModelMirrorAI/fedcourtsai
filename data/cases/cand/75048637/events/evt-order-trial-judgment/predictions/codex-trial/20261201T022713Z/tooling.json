@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75048637",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Provisioned docket and RECAP text",
+    "CourtListener MCP docket and opinion lookups",
+    "fedcourts paths and validate"
+  ],
+  "helpful": [
+    "M.L. ECF 18 supplied the master docket number.",
+    "The docket-entries endpoint returned the master briefs with their text."
+  ],
+  "gaps": [
+    "The structured record omits the master-docket link and retains the initial judicial assignment."
+  ]
+}

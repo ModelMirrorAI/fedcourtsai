@@ -1,0 +1,1 @@
+- CourtListener MCP `read_document` for RECAP document 499381969 (ECF 79, the October 29 joint motion to stay proceedings), chunk 0, 16,000 characters requested. CourtListener returned no text for the document.
