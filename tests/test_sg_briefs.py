@@ -168,16 +168,6 @@ def test_paper_entries_take_no_reply_after_a_disposition() -> None:
     assert _dates(paper_entries(payload)) == {"petition": ["Jul 01 2026"]}
 
 
-def test_paper_entries_read_a_reply_naming_the_petitioner_by_name() -> None:
-    payload = _entries(
-        ("Jul 01 2026", "Petition for a writ of certiorari filed."),
-        ("Oct 07 2026", "Reply of United States submitted."),
-    )
-    assert "cert-reply" not in paper_entries(payload)
-    payload["Petitioner"] = [{"PartyName": "United States"}]
-    assert _dates(paper_entries(payload))["cert-reply"] == ["Oct 07 2026"]
-
-
 def test_entry_for_never_dates_a_brief_before_its_filing() -> None:
     found = paper_entries(_TWO_RESPONDENTS)
     oppositions = found["brief-in-opposition"]

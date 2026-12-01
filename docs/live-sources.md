@@ -651,10 +651,14 @@ the docket form, so one function serves both lanes:
   entry is never rewritten. That entry names no side, so it is read off the
   docket's own party lists: the name between the opening and the verb must be
   a party served under `Petitioner` and none served under `Respondent` or
-  `Other`, compared as whole names, with nothing after the verb but the
+  `Other`, compared as whole sets of name tokens (entity suffixes and
+  connectives dropped, order ignored), with nothing after the verb but the
   Clerk's tails. A respondent's paper under the same caption, a reply in
-  support of anything, a paper "not accepted for filing" and an entry naming
-  any other side are out. On a
+  support of anything, a paper the Clerk did not accept and an entry naming
+  any other side are out. The name says who filed and not what the paper
+  answers, so the entry is read this way only after an opposition on the same
+  docket, and never on a docket carrying an application, whose response draws
+  a reply entered the same way. On a
   **direct appeal** the same kind holds the **appellant's answer to the motion
   to dismiss or affirm** (Rule 18.8), under whichever caption the Clerk gives
   it: "Opposition to motion to dismiss or affirm of appellants … filed.",
