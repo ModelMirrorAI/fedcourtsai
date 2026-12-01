@@ -22972,8 +22972,8 @@ freeze commit is recorded here.
   the per-case content store on 2026-12-01, `uv run python
   scripts/checks/docketed_bound_distribution_census.py` reads the latest
   live-shaped snapshot of each of the 59,982 live-slice SCOTUS rows, the
-  frame `rederive-distribution-counts` writes over; 16 are unobservable. Two
-  readings of each snapshot, `dist-v2` against `dist-v3`:
+  frame `rederive-distribution-counts` writes over; 16 are unobservable. Each
+  snapshot is read twice, under `dist-v2` and under `dist-v3`:
   - 52 rows count differently, every one lower by exactly one conference and
     none higher: 41 resolved and 11 pending.
   - 48 of the 52 change band under `sal-v9`'s band function: 45 `elevated`
@@ -22988,9 +22988,9 @@ freeze commit is recorded here.
   - Each of the 52 dockets' entries dated before its docketed date were
     read. On every one the distribution left out is another paper's, entered
     before the petition was docketed: on 45, a motion's (for leave to file
-    the petition under seal or out of time, or to proceed as a veteran), on
-    7, an application's referred to the Court, one docket carrying both
-    kinds of paper. No moved docket shows a distribution of the petition
+    the petition under seal or out of time, or to proceed as a veteran), one
+    of those dockets also carrying an application's; on the other 7, an
+    application's referred to the Court. No moved docket shows a distribution of the petition
     itself before its docketing.
   - The 11 pending rows are 26-461, 26-463, 26-502, 26-670, 26-5748,
     26-5750, 26-5766, 26-5774, 26-5807, 26-5808 and 26-5873.
@@ -23001,29 +23001,51 @@ freeze commit is recorded here.
     them and decides nothing about them.
 
   The same listing counts 27 rows whose stored column differs from a
-  `dist-v2` recount of the newest snapshot. That is the distance between the
-  blob and the content store on the day of the read, not the parse: the
-  dry run `uv run fedcourts rederive-distribution-counts --parse dist-v3`
-  on the same blob would rewrite 79 rows, 54 down and 25 up, and reports 20
-  band moves in the census frame, every one `elevated` to `baseline`.
+  `dist-v2` recount of the newest snapshot. They are not the parse, and they
+  are untriaged: the blob read is a day older than the content store's
+  newest snapshots, and the control pass at activation settles what they
+  are. The dry runs on the same blob reconcile with the listing: `uv run
+  fedcourts rederive-distribution-counts --parse dist-v2`, the control,
+  would rewrite those 27 rows, 2 down and 25 up, with no band move; `--parse
+  dist-v3` would rewrite 79, 54 down and 25 up, and reports 20 band moves
+  over its 14,300 observable census-frame rows, every one `elevated` to
+  `baseline`.
+
+  **What the readers of the petition's conferences would read.** The relist
+  trigger, the conference history, the count after a call for response and
+  the conference that considered the petition read the default parse from
+  this change on, where they read `dist-v2` by name. Nothing they return
+  moves while the default is `dist-v2`. Read under `dist-v3` on the 52
+  snapshots: `conference_history` loses one step on all 52;
+  `first_relist_date` and the relist count change on 3, all resolved
+  (`scotus/72469806`, `scotus/72483665`, `scotus/72483830`), where a first
+  distribution entered within 14 days after the motion's conference reads
+  as a relist under `dist-v2` and as the first distribution under
+  `dist-v3`; `distributions_after_call` changes on none. Two of those three
+  dockets hold a committed event. Which cells the admission guard, the
+  missed-forecast bound and the set-aside census read differently was not
+  counted.
 
   **What it does not show.** `distribution-census --candidate-parse dist-v3`,
   the two-reading matrix over the gate's scored segment, was not run to
   completion for this entry; the figures above are the listing's, over the
   wider frame, with its census-frame sub-count. The entry measures which
   rows move and that each move is right on its entries. It does not measure
-  selection: no `salience-replay` was read, and with 20 band moves on a
-  14,300-row frame a replay has close to no power to license or refuse the
-  parse on recall. The bar an activation clears is the rule's outcome-free
-  precision, here 52 of 52 on the entries read. The relist-tier rates are
+  selection: no `salience-replay` was read, and none is offered as licence.
+  The bar an activation clears is the rule's outcome-free precision, here 52 of 52 on the entries read. The relist-tier rates are
   not re-measured.
 
   **Not owed by this registration, owed by an activation**
-  (`docs/salience.md`, the `sal-v10` section): the control pass and the
+  (`docs/salience.md`, the `sal-v10` section): `distribution-census
+  --candidate-parse dist-v3` run to completion, with its matrix, its
+  per-Term maturity and its changed ids; the control pass and the
   re-derivation of the stored column on run-repair's
-  `rederive-distribution-parse` pass; the commit moving `SALIENCE_VERSION`
-  and `DEFAULT_DISTRIBUTION_PARSE` together, which also moves the readers
-  of the petition's conferences that follow the default; the statpack
+  `rederive-distribution-parse` pass, run again once the flip has landed;
+  the commit moving `SALIENCE_VERSION` and `DEFAULT_DISTRIBUTION_PARSE`
+  together, which also moves the readers of the petition's conferences
+  that follow the default, and with them the relist-moment trigger, the
+  admission guard, the missed-forecast bound and the set-aside census, each
+  counted over the moved rows before the flip; the statpack
   rebuild and the tier re-measure; what becomes of `conference_history` and
   `distributed_after_call` on the moved rows, which are fill-in latched; and
   the reading of the committed forecasts frozen on the `dist-v2` count.

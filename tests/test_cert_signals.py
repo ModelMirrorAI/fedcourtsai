@@ -31,6 +31,8 @@ from fedcourtsai.pipeline.cert_signals import (
 )
 from fedcourtsai.pipeline.historical import _payload_disposition
 from fedcourtsai.pipeline.ingest import (
+    _UNDATED,
+    _docketing,
     _live_distribution_count,
     _live_entries,
     _live_resolution,
@@ -986,8 +988,8 @@ def test_an_ancillary_papers_distribution_counts_only_under_dist_v1(text: str) -
     assert snapshot_distribution_count(_live_payload(text), parse="dist-v1") == 1
     assert snapshot_distribution_count(_live_payload(text), parse="dist-v2") == 0
     # The corpus-side counter reads the same registry, so it cannot disagree.
-    assert _live_distribution_count(_entries(text), docketed=None, parse="dist-v1") == 1
-    assert _live_distribution_count(_entries(text), docketed=None, parse="dist-v2") == 0
+    assert _live_distribution_count(_entries(text), docketing=_UNDATED, parse="dist-v1") == 1
+    assert _live_distribution_count(_entries(text), docketing=_UNDATED, parse="dist-v2") == 0
 
 
 def test_the_petitions_own_distribution_counts_under_both_parses() -> None:
@@ -996,7 +998,8 @@ def test_the_petitions_own_distribution_counts_under_both_parses() -> None:
         assert snapshot_distribution_count(_payload(_OWN_DISTRIBUTION), parse=parse) == 1
         assert snapshot_distribution_count(_live_payload(_OWN_DISTRIBUTION), parse=parse) == 1
         assert (
-            _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketed=None, parse=parse) == 1
+            _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketing=_UNDATED, parse=parse)
+            == 1
         )
 
 
@@ -1019,7 +1022,7 @@ def test_dist_v2_tolerates_leading_whitespace_before_the_entry() -> None:
     """Indentation is upstream formatting, not a paper naming itself."""
     padded = f"  \n\t{_OWN_DISTRIBUTION}"
     assert snapshot_distribution_count(_payload(padded), parse="dist-v2") == 1
-    assert _live_distribution_count(_entries(padded), docketed=None, parse="dist-v2") == 1
+    assert _live_distribution_count(_entries(padded), docketing=_UNDATED, parse="dist-v2") == 1
 
 
 def test_a_mixed_docket_sheds_exactly_the_ancillary_entries() -> None:
@@ -1052,7 +1055,7 @@ def test_the_conference_date_dedupe_survives_both_parses() -> None:
                     "DISTRIBUTED for Conference of 3/24/2023.",
                     "DISTRIBUTED for Conference of March 24, 2023.",
                 ),
-                docketed=None,
+                docketing=_UNDATED,
                 parse=parse,
             )
             == 1
@@ -1094,10 +1097,27 @@ def test_dist_v3_leaves_out_a_distribution_entered_before_the_docketing() -> Non
     payload = _leave_payload()
     assert snapshot_distribution_count(payload, parse="dist-v2") == 2
     assert snapshot_distribution_count(payload, parse="dist-v3") == 1
-    docketed = cert_signals.docketed_date(payload)
-    assert docketed == date(2026, 10, 15)
-    assert _live_distribution_count(_leave_entries(), docketed=docketed, parse="dist-v2") == 2
-    assert _live_distribution_count(_leave_entries(), docketed=docketed, parse="dist-v3") == 1
+    docketing = _docketing(payload)
+    assert docketing.docketed == date(2026, 10, 15)
+    assert _live_distribution_count(_leave_entries(), docketing=docketing, parse="dist-v2") == 2
+    assert _live_distribution_count(_leave_entries(), docketing=docketing, parse="dist-v3") == 1
+
+
+@pytest.mark.parametrize("partial", ["Sep 2026", "2026", "", "not a date"])
+def test_the_two_counters_place_a_partially_dated_entry_alike(partial: str) -> None:
+    """A date that is not fully specified places nothing, on either counter.
+
+    Ingest's synthesized entries carry a leniently parsed date, which fills a
+    partial string from the day of the parse; the count reads the strict date
+    the snapshot counter reads, so the column and its re-derivation agree.
+    """
+    payload = _leave_payload()
+    payload["ProceedingsandOrder"][1]["Date"] = partial  # type: ignore[index]
+    for parse in DISTRIBUTION_PARSES:
+        assert snapshot_distribution_count(payload, parse=parse) == _live_distribution_count(
+            _live_entries(payload), docketing=_docketing(payload), parse=parse
+        )
+    assert snapshot_distribution_count(payload, parse="dist-v3") == 2
 
 
 def test_dist_v3_counts_a_distribution_entered_on_the_docketing_day() -> None:
@@ -1111,7 +1131,7 @@ def test_dist_v3_reads_as_dist_v2_where_the_docketing_is_undated(docketed: str |
     """With nothing to place an entry by, the anchored phrase alone decides."""
     payload = _leave_payload(docketed=docketed)
     assert snapshot_distribution_count(payload, parse="dist-v3") == 2
-    assert _live_distribution_count(_leave_entries(), docketed=None, parse="dist-v3") == 2
+    assert _live_distribution_count(_leave_entries(), docketing=_UNDATED, parse="dist-v3") == 2
 
 
 def test_dist_v3_reads_an_undated_entry_as_dist_v2_does() -> None:
@@ -1197,7 +1217,7 @@ def test_an_unregistered_parse_raises_rather_than_falling_back() -> None:
     with pytest.raises(KeyError):
         snapshot_distribution_count(_payload(_OWN_DISTRIBUTION), parse="dist-v0")
     with pytest.raises(KeyError):
-        _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketed=None, parse="dist-v0")
+        _live_distribution_count(_entries(_OWN_DISTRIBUTION), docketing=_UNDATED, parse="dist-v0")
 
 
 def test_a_payload_with_no_proceedings_is_unobservable_under_every_parse() -> None:

@@ -28,7 +28,7 @@ from collections.abc import Iterable, Mapping
 from datetime import date
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Final, Literal
+from typing import Any, Final, Literal, NamedTuple
 
 from dateutil import parser as date_parser
 from pydantic import BaseModel, ConfigDict, Field
@@ -57,6 +57,7 @@ from .cert_signals import (
     distributions_after_call,
     docket_disposition_signals,
     docketed_date,
+    entry_date,
     first_relist_date,
     opening_writ,
     proceedings_entries,
@@ -821,10 +822,42 @@ def _live_conference_date(entries: list[dict[str, Any]]) -> date | None:
     return conference
 
 
+class _Docketing(NamedTuple):
+    """What a docketed-bound parse places a live docket's entries by.
+
+    ``docketed`` is the payload's docketed date and ``filed`` each proceedings
+    entry's own date, keyed by the 1-based position :func:`_live_entries` gives
+    it as ``id``. Both are read strictly, by the functions the snapshot counter
+    reads them with, and not off the synthesized entries' ``date_filed``, which
+    is parsed leniently: a partial date there takes its missing parts from the
+    day of the parse, and the two counters would place such an entry
+    differently.
+    """
+
+    docketed: date | None
+    filed: Mapping[int, date | None]
+
+
+#: No dates to place an entry by: a docketed-bound parse then reads by pattern alone.
+_UNDATED = _Docketing(None, {})
+
+
+def _docketing(payload: Mapping[str, Any]) -> _Docketing:
+    """The strict dates of a live payload (:class:`_Docketing`)."""
+    return _Docketing(
+        docketed_date(payload),
+        {
+            index: entry_date(str(entry.get("Date")) if entry.get("Date") else None)
+            for index, entry in enumerate(payload.get("ProceedingsandOrder") or [], start=1)
+            if isinstance(entry, Mapping)
+        },
+    )
+
+
 def _live_distribution_count(
     entries: list[dict[str, Any]],
     *,
-    docketed: date | None,
+    docketing: _Docketing,
     parse: str = DEFAULT_DISTRIBUTION_PARSE,
 ) -> int:
     """How many distinct conferences the proceedings distribute this petition for.
@@ -839,16 +872,18 @@ def _live_distribution_count(
     entry is read through the registry's own
     :func:`~fedcourtsai.pipeline.cert_signals.distribution_match`, so the corpus
     column and a snapshot re-derivation cannot disagree about what a parse label
-    means. ``docketed`` is the payload's docketed date
-    (:func:`~fedcourtsai.pipeline.cert_signals.docketed_date`), which a
-    docketed-bound parse places each entry against; it is required so that no
-    caller reads such a parse without it by leaving it out.
+    means. ``docketing`` carries the dates a docketed-bound parse places each
+    entry against (:func:`_docketing`); it is required so that no caller reads
+    such a parse without them by leaving it out.
     """
     conferences: set[date] = set()
     for entry in entries:
-        filed_raw = entry.get("date_filed")
-        filed = date.fromisoformat(filed_raw) if isinstance(filed_raw, str) else None
-        match = distribution_match(parse, str(entry.get("description") or ""), filed, docketed)
+        match = distribution_match(
+            parse,
+            str(entry.get("description") or ""),
+            docketing.filed.get(entry.get("id", 0)),
+            docketing.docketed,
+        )
         if match is None:
             continue
         try:
@@ -1319,7 +1354,7 @@ def map_live_docket(
         "distribution_count": (
             None
             if form == "application"
-            else _live_distribution_count(entries, docketed=docketed_date(payload))
+            else _live_distribution_count(entries, docketing=_docketing(payload))
         ),
         "cvsg_date": cvsg.isoformat() if cvsg else None,
         "sg_brief_filed": sg_brief.isoformat() if sg_brief else None,
@@ -1738,7 +1773,7 @@ def backfill_live_signals(db_path: Path) -> tuple[int, int]:
                 "originating_court_name = COALESCE(originating_court_name, ?) "
                 "WHERE case_id = ?",
                 (
-                    _live_distribution_count(entries, docketed=docketed_date(payload)),
+                    _live_distribution_count(entries, docketing=_docketing(payload)),
                     cvsg.isoformat() if cvsg else None,
                     lower_court,
                     case_id,

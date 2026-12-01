@@ -534,7 +534,7 @@ def test_the_frozen_count_agrees_with_what_ingest_would_record(
     about one payload, or the frozen band cannot be re-derived by an auditor."""
     payload = _DISTRIBUTED_PAYLOAD
     assert cert_signals.snapshot_distribution_count(payload) == ingest._live_distribution_count(
-        ingest._live_entries(payload), docketed=cert_signals.docketed_date(payload)
+        ingest._live_entries(payload), docketing=ingest._docketing(payload)
     )
 
 

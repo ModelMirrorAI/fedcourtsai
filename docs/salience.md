@@ -1616,7 +1616,10 @@ counted under `dist-v3` off each reconstruction, and a `sal-v10` block in every
 pack rendered after it. That block is **not `sal-v10`'s pool** until the column
 is re-derived: the pack bands every version off the one stored column, which
 holds `dist-v2` counts, so the block equals the active `sal-v9` segments and no
-figure from it may be quoted as a `dist-v3` reading.
+figure from it may be quoted as a `dist-v3` reading. A replay cell is a
+`dist-v3` reading only where its reconstruction keeps the docketed date: a
+payload cut on or before the docketing day has had `DocketedDate` cut with its
+other dated fields, and reads there as `dist-v2`.
 
 **What the parse moves.** The registration's listing
 (`scripts/checks/docketed_bound_distribution_census.py`, over the frame and the
@@ -1630,17 +1633,23 @@ activation is the three pieces of work [above](#the-distribution-parse),
 in that order, and one commit moving `SALIENCE_VERSION` and
 `DEFAULT_DISTRIBUTION_PARSE` together:
 
+- `distribution-census --candidate-parse dist-v3` run to completion, which
+  the registration did not do;
 - the stored column re-derived under `dist-v3` on run-repair's
   `rederive-distribution-parse` pass, after the control pass under `dist-v2`
   is read;
-- the flip, in one commit, promoted with the re-derivation and not after a
-  gap: until the default moves, a re-polled row is written back under
-  `dist-v2`, which the max latch takes;
+- the flip, in one commit, promoted close behind the re-derivation, and the
+  re-derivation run again once the flip is live: until the default moves, a
+  re-polled row is written back under `dist-v2`, which the max latch takes,
+  and every pending moved row is re-polled;
 - the statpack rebuilt by the first metrics refresh after the flip's
-  promotion, and the relist tiers re-measured.
+  promotion, with the decision step 2 asks for on the outgoing version's
+  `alt_segments`, and the relist tiers re-measured.
 
-The flip also moves the unversioned readers, since they follow the default.
-Two stored columns they feed are fill-in latched and are not re-derived by the
+The flip also moves the unversioned readers, since they follow the default,
+and so what reads them: the relist-moment trigger, the admission guard, the
+missed-forecast bound and the set-aside census. Each is counted over the
+moved rows before the flip. Two stored columns they feed are fill-in latched and are not re-derived by the
 pass above: `conference_history`, which keeps a step for the left-out
 conference on a moved row, and `distributed_after_call`. The moved rows are
 few enough to name, and what to do with those columns on them is the

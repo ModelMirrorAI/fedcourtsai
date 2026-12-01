@@ -432,7 +432,7 @@ def distribution_conference_considered(
     else is read. The column and the deciding read parse the docket
     differently — the column takes the latest "DISTRIBUTED for Conference"
     entry of any paper, the deciding read only the petition's own
-    (entry-initial, ``dist-v2``) — so the column only selects which rows are
+    (the default parse) — so the column only selects which rows are
     read, and never decides a refusal on its own. Once the column names a
     conference on or before ``day`` (the conference day itself counts as sat,
     as the census counts a cell run that day), the case's latest live payload

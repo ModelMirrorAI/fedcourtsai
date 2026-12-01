@@ -911,10 +911,11 @@ DISTRIBUTION_PARSES: Mapping[str, re.Pattern[str]] = MappingProxyType(
 
 #: The parses that read a distribution as the petition's own only where its
 #: entry is dated on or after the docket's docketed date. A petition filed with
-#: a motion for leave (to file under seal, or out of time) first sits on the
-#: motion's docket, and the Clerk sends the *motion* to conference. Once the
-#: motion is granted and the petition is docketed under its own number, the
-#: paid docket carries the motion's history with it, and the motion's
+#: a motion for leave (to file under seal, or out of time), or behind an
+#: application referred to the Court, first sits on that paper's docket, and
+#: the Clerk sends the *paper* to conference. Once the
+#: petition is docketed under its own number, its docket carries that history
+#: with it, and the paper's
 #: distribution arrives as a bare entry-initial "DISTRIBUTED for Conference of
 #: …" that names no paper. Its date is what marks it: the Court cannot have
 #: distributed a petition it had not yet docketed. An entry or a docket with no

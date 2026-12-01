@@ -841,8 +841,8 @@ _SAL_V9 = SalienceScorer(
 # callables, so the two versions cannot drift in anything but the parse. What
 # moves is the input the relist count is read from. `dist-v2` reads every
 # entry-initial distribution as the petition's own; `dist-v3` leaves out one
-# dated before the docket's docketed date, which is a motion for leave's trip to
-# conference carried onto the paid docket once the petition is docketed. Its
+# dated before the docket's docketed date, which is a motion's or an
+# application's trip to conference carried onto the petition's docket. Its
 # matches are a subset of `dist-v2`'s, so a count can only fall and a row's
 # sal-v10 band is its sal-v9 band or weaker. It pins a parse the default does
 # not name, so its activation moves `SALIENCE_VERSION` and

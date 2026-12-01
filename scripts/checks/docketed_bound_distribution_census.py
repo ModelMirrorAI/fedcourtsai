@@ -8,7 +8,7 @@ Declared in a pull request's description as
 
 it reads every live-slice SCOTUS row's latest live-shaped snapshot — the frame
 and the read `rederive-distribution-counts` uses — counts its conference
-distributions under both registered parses, and reports to the file named by
+distributions under `dist-v2` and `dist-v3`, and reports to the file named by
 `CHECK_SUMMARY`:
 
 - the frame: rows read, rows with no live-shaped snapshot or no proceedings

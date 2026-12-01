@@ -2982,7 +2982,9 @@ the rendered table) and
   resolved one on the blob `docs/salience.md`'s `sal-v9` section names.
   `sal-v10` is `sal-v9` with the distribution parse pinned to `dist-v3`, which
   leaves out a distribution entered before the petition was docketed. Its
-  replay cells count under `dist-v3` and are a reading of it. Its statpack
+  replay cells count under `dist-v3` and are a reading of it wherever the
+  reconstruction keeps the docketed date; one cut on or before the docketing
+  day reads as `dist-v2`. Its statpack
   block is not: the pack bands every version off the one stored column, which
   holds `dist-v2` counts, so the block equals the active `sal-v9` segments
   until the column is re-derived, and no figure from it may be quoted as a
