@@ -1,0 +1,6 @@
+- The first `uv run fedcourts paths --court scotus --docket 9526000762 --event evt-motion-disposition --role predictor` failed at uv’s read-only cache. Repeating it with `UV_NO_CACHE=1 UV_NO_SYNC=1` resolved the paths. Subsequent uv commands used those settings.
+- `uv run fedcourts query --help` returned the supported filters.
+- `uv run fedcourts query --court scotus --citation '574 U.S. 373' --limit 2` returned no rows. The service reported sparse citation coverage and printed `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- CourtListener MCP `search` for opinions with case name `Christeson v. Roper` in `scotus`, filed between January 1 and February 1, 2015, returned the January 20 opinion, ID 2771250.
+- CourtListener MCP `read_document` for opinion 2771250, chunk 0 of size 7,400 characters, returned the Court’s account of the missed habeas deadline, the conflict, and its reversal of the decision refusing substitution. [Christeson v. Roper](https://www.courtlistener.com/opinion/2771250/christeson-v-roper/)
+- Read the committed interim docket and applicant-class tables in `metrics/statpack.md` and summed the corresponding OT2016–OT2025 finer-disposition counts in `metrics/statpack.json`.
