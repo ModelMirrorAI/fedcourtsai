@@ -28,7 +28,7 @@ from fedcourtsai.pipeline import moments, trial_events
 from fedcourtsai.pipeline.trial_events import plan_docket, run_pass
 from fedcourtsai.pipeline.watchlist_refresh import WatchlistRefreshReport
 from fedcourtsai.schemas import Moment, Outcome, PredictableEvent, Stage
-from fedcourtsai.serialize import read_model
+from fedcourtsai.serialize import read_model, write_yaml
 from fedcourtsai.store import forecastable_event_ids
 from fedcourtsai.trial_adjudications import (
     TRIAL_ADJUDICATIONS_FILENAME,
@@ -282,11 +282,19 @@ def test_a_screening_dismissal_shows_the_action_over(switched_on: None, text: st
     assert _held([entry(7, text, "2026-08-07")], judgment=True) == [(JUDGMENT, (7,))]
 
 
-def test_a_complaint_dismissed_as_to_one_party_leaves_the_action_open(switched_on: None) -> None:
-    partial = entry(
-        7, "ORDER. The complaint is dismissed with prejudice as to Defendant Roe.", "2026-08-07"
-    )
-    assert _held([partial], judgment=True) == []
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ORDER. The complaint is dismissed with prejudice as to Defendant Roe.",
+        "ORDER. Count III of the complaint is dismissed with prejudice.",
+        "ORDER. The third-party complaint is dismissed with prejudice.",
+        "ORDER. The complaint is dismissed with prejudice in part.",
+        "ORDER. The Clerk shall close member case 26-cv-2.",
+        "ORDER. The Clerk is directed to terminate pending case deadlines.",
+    ],
+)
+def test_what_does_not_show_the_action_over(switched_on: None, text: str) -> None:
+    assert _held([entry(7, text, "2026-08-07")], judgment=True) == []
 
 
 def test_an_entry_with_no_docket_text_is_read_by_its_event_names(switched_on: None) -> None:
@@ -327,6 +335,21 @@ def test_an_unread_dismissal_order_shows_the_action_over_while_the_court_does_no
         named(119, "", "2026-11-02", "Case Management Conference - Further"),
     ):
         assert _held([joint, order, later], judgment=True) == []
+    # A proposed order and a transcript order are not the court's.
+    for label in ("Proposed Order", "Stipulation and Proposed Order", "Transcript Order"):
+        filed = named(119, "", "2026-11-02", label)
+        assert _held([joint, order, filed], judgment=True) == [(JUDGMENT, (118,))]
+    # The order by a fuller name, and beside an unnamed document.
+    fuller = named(118, "", "2026-10-21", "Memorandum Opinion and Order on Motion to Dismiss")
+    assert _held([joint, fuller], judgment=True) == [(JUDGMENT, (118,))]
+    twice = {
+        **entry(118, "", "2026-10-21"),
+        "recap_documents": [
+            {"attachment_number": None, "description": ""},
+            {"attachment_number": None, "description": "Order on Motion to Dismiss"},
+        ],
+    }
+    assert _held([joint, twice], judgment=True) == [(JUDGMENT, (118,))]
     # The same day's entries are the order's own: its hearing is no later act.
     hearing = named(None, "", "2026-10-21", "Motion Hearing")
     assert _held([joint, order, hearing], judgment=True) == [(JUDGMENT, (118,))]
@@ -593,6 +616,15 @@ def test_the_pass_closes_an_event_decided_before_it_opened(
         "opened-after-decision",
     )
     assert_valid(data)
+
+    # A close that stopped after the corpus mark is finished by the next pass.
+    write_yaml(
+        paths.event_file,
+        read_model(paths.event_file, PredictableEvent).model_copy(update={"resolved": False}),
+    )
+    mended = run_pass(db, data, _watchlist(), today=TODAY)
+    assert mended.closed_unattributed == []
+    assert read_model(paths.event_file, PredictableEvent).resolved is True
 
     # Closed once: a later pass does nothing more to it.
     again = run_pass(db, data, _watchlist(), today=TODAY, adjudicated={(CASE, DISMISSAL): row})

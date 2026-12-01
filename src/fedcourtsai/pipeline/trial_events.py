@@ -52,7 +52,9 @@ from ..schemas import (
     Disposition,
     Moment,
     Outcome,
+    PredictableEvent,
 )
+from ..serialize import read_model
 from ..trial_adjudications import Adjudication
 from . import moments, trial_opener
 from . import trial_resolver as resolver
@@ -577,6 +579,13 @@ def _read_docket(
     )
 
 
+def _committed_resolved(event_file: Path) -> bool:
+    """Whether the committed definition at ``event_file`` reads resolved; false where absent."""
+    if not event_file.exists():
+        return False
+    return read_model(event_file, PredictableEvent).resolved
+
+
 class NotRehearsable(ValueError):
     """The trial stage plans nothing on the docket: it is not one it reads, or is not stored."""
 
@@ -670,7 +679,22 @@ def _pass_docket(  # noqa: PLR0913 - one docket of the pass and what it reads
             corpus.mark_resolved_without_outcome(
                 conn, case_id, closed.event_id, OPENED_AFTER_DECISION
             )
-            persist_moment_events(conn, data_root, court, int(docket), [held[closed.event_id]])
+        # The committed definition follows the mark, and a close that stopped
+        # between the two is finished by the next pass: every event the
+        # corpus holds closed this way is written wherever its file still
+        # says open.
+        marked = [
+            event
+            for event_id, event in sorted(held.items())
+            if event_id in {c.event_id for c in plan.closed_unattributed}
+            or (
+                event.resolved_without_outcome_reason == OPENED_AFTER_DECISION
+                and moments.trial_spec_for(event_id) is not None
+                and not _committed_resolved(case.event(event_id).event_file)
+            )
+        ]
+        if marked:
+            persist_moment_events(conn, data_root, court, int(docket), marked)
     report.closed_unattributed.extend(plan.closed_unattributed)
     report.opened.extend((case_id, e.event_id) for e in plan.opens)
     report.would_open.extend((case_id, e.event_id) for e in plan.would_open)

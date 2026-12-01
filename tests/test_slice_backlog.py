@@ -221,6 +221,15 @@ def test_a_resolved_predicted_motion_is_owed_until_every_slice_judge_grades_it(
     assert _evaluate(tmp_path, db) == []
 
 
+def test_an_event_closed_with_no_outcome_owes_no_grading(tmp_path: Path) -> None:
+    db = _corpus(tmp_path)
+    seed_prediction(tmp_path / "data", "cand", 101, MOTION, predictor_id="slice-a")
+    with corpus.connect(db) as conn:
+        corpus.mark_resolved_without_outcome(conn, "cand/101", MOTION, "opened-after-decision")
+
+    assert _evaluate(tmp_path, db) == []
+
+
 def test_an_open_motion_and_a_slice_with_no_judge_owe_no_grading(tmp_path: Path) -> None:
     seed_prediction(tmp_path / "data", "cand", 101, MOTION, predictor_id="slice-a")
 

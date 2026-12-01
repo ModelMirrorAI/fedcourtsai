@@ -1022,12 +1022,14 @@ _LABEL_CASE_TERMINATED = re.compile(
     r"^\s*(?:~?util\s*-\s*)?terminated?\s+(?:civil\s+)?case\b", re.I
 )
 _LABEL_DISMISSAL_ORDER = re.compile(
-    r"^\s*(?:\w+\s+)?order\s+on\s+(?:[\w-]+\s+){0,3}?motions?\s+to\s+dismiss\b", re.I
+    r"^\s*(?:[\w-]+\s+){0,4}?order\s+on\s+(?:[\w-]+\s+){0,3}?motions?\s+to\s+dismiss\b", re.I
 )
 _COURT_ACTS = re.compile(
     r"\border(?:ed)?\b|\bhearing\b|\bconference\b|\bopinion\b|\bruling\b|^\s*minute\s+entry\b",
     re.I,
 )
+# An event name with "order" in it that is a party's or a reporter's filing.
+_LABEL_NOT_THE_COURTS = re.compile(r"\bproposed\b|^\s*transcript\b", re.I)
 # The utility event CM/ECF files with an order that terminates pending
 # motions. It does not say which. An order whose other event names say what
 # it ruled on ("Order Relating Case", "Order on Stipulation") terminated
@@ -1047,7 +1049,8 @@ def _event_labels(entry: Mapping[str, Any]) -> list[str]:
     for document in documents:
         if isinstance(document, Mapping) and document.get("attachment_number") is None:
             label = _clean(str(document.get("description") or ""))
-            return [part for part in _LABEL_JOIN.split(label) if part]
+            if label:
+                return [part for part in _LABEL_JOIN.split(label) if part]
     return []
 
 
@@ -1196,22 +1199,29 @@ _CONDITIONAL = re.compile(
     r"\b(?:if|unless|until|once|when|should|why|could|may|might|would)\b", re.I
 )
 # The notation negated, or made of one party or one claim alone.
-_NOT_OVER_BEFORE = re.compile(r"\b(?:not|no|default|partial)\s+(?:\w+\s+){0,2}$", re.I)
+_NOT_OVER_BEFORE = re.compile(
+    r"\b(?:not|no|default|partial)\s+(?:\w+\s+){0,2}$|"
+    r"\b(?:counts?|claims?|causes?\s+of\s+action)\b[^.;]{0,40}\bof\s+(?:the\s+)?(?:\w+\s+){0,2}$",
+    re.I,
+)
 _NOT_OVER_AFTER = re.compile(
     r"\w*\s*(?:(?:with|without)\s+prejudice\s+)?(?:as\s+to|until|unless|if|is\s+vacated)\b",
     re.I,
 )
 # The clerk's and the court's notations that an action is over or has left the
 # court: closed, terminated, dismissed, transferred, remanded, or in judgment.
-# The word between "close" and "case" is whatever the clerk typed there
-# ("this", "the", or a slip of either), and a complaint dismissed with
-# prejudice leaves nothing of the action.
+# The word between "close" and "case" is "this" or "the", or a slip of either
+# ("thsi"), and a complaint dismissed with prejudice leaves nothing of the
+# action, where it is the complaint itself (not a third party's, a
+# counterclaim's or an intervenor's), whole, and not one count of it.
 _ACTION_OVER = re.compile(
     r"\b(?:case|action|matter)\s+(?:is\s+|shall\s+be\s+|be\s+)?(?:hereby\s+)?"
     r"(?:closed|terminated|dismissed|remanded|transferred\s+(?:to|out))\b|"
-    r"\bclerk\b[^.;]{0,80}?\b(?:close|terminate)\s+(?:\w+\s+)?(?:case|action|file|matter)\b"
+    r"\bclerk\b[^.;]{0,80}?\b(?:close|terminate)\s+(?:th\w+\s+)?(?:case|action|file|matter)\b"
     r"(?!\s+no\.?\s+\S+\s+(?:ecf|dkt|doc)\b)|"
-    r"\bcomplaint\s+(?:is\s+|shall\s+be\s+|be\s+)?(?:hereby\s+)?dismissed\s+with\s+prejudice\b|"
+    r"(?<!third-party\s)(?<!third\sparty\s)(?<!counter-)(?<!cross-)(?<!intervenor\s)"
+    r"\bcomplaint\s+(?:is\s+|shall\s+be\s+|be\s+)?(?:hereby\s+)?dismissed\s+with\s+prejudice\b"
+    r"(?!\s+in\s+part\b)|"
     r"\bclerk\b[^.;]{0,80}?\b(?:case|action|file|matter)\s+(?:as\s+)?closed\b|"
     r"\border\s+(?:of\s+dismissal|(?:dismissing|transferring|remanding)\s+"
     r"(?:this\s+|the\s+)?(?:case|action))\b|\bdismissal\s+order\b|"
@@ -1312,7 +1322,10 @@ def _court_acted_after(entry: Mapping[str, Any], later: Sequence[Mapping[str, An
             )
         else:
             acted = any(
-                _COURT_ACTS.search(label) and not _APPELLATE.search(label)
+                _COURT_ACTS.search(label)
+                and not _APPELLATE.search(label)
+                and not _PARTY_FILING.search(label)
+                and not _LABEL_NOT_THE_COURTS.search(label)
                 for label in _event_labels(other)
             )
         if acted:

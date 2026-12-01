@@ -454,7 +454,8 @@ event opened closes it: the pass writes no outcome, marks the event closed
 `opened-after-decision` in the corpus (the mark every stage gives a moment
 opened after its decision, [data-pipeline.md](data-pipeline.md)) and sets
 `resolved` in its committed definition. No outcome is attributed to such an
-event, so no forecast of it is graded or enters any figure, and its committed
+event, so the evaluate queue owes no grading of it, no forecast of it enters
+any figure, and its committed
 forecasts stay in the ledger as they were made. It is not a void: *Nothing is
 voided* is about a motion that ends another way than by a ruling, and this is
 an event that was never a forward question. The pass lists each event it
@@ -559,9 +560,11 @@ refused when any entry may show the action over, unless the notation is
 negated, conditional, or made of one party alone; an entry from before a
 transfer in or a reopening counts, so an action that was closed once and
 reopened holds its judgment event, as does one closed administratively. A
-complaint dismissed with prejudice is such a notation, and the clerk's
-direction to close the case is read whatever one word stands between "close"
-and "case".
+complaint dismissed with prejudice is such a notation where it is the
+complaint itself and whole (not one count of it, not "in part", and not a
+third party's, a counterclaim's or an intervenor's), and the clerk's
+direction to close the case is read with "this" or "the" between "close" and
+"case", or a slip of either.
 
 **An entry stored with no docket text is read by its event names.** The
 archive learns of a new filing from the court's notice of it, and stores the
@@ -575,7 +578,8 @@ kind, the event that terminates pending motions, an amended complaint after a
 motion to dismiss; for the action, a closure, a judgment, the clerk's
 termination of the case, and the court's order on a motion to dismiss after
 which the court has entered nothing on a later day (no order, opinion,
-ruling, hearing, conference or minute entry), since the name does not say what the order dismissed and an
+ruling, hearing, conference or minute entry; a proposed order and a transcript order are a
+party's and a reporter's), since the name does not say what the order dismissed and an
 action it left standing goes on. One more sign reads an event name beside a
 docket text: a bare order filed with the event that terminates pending
 motions, whose docket text places no ruling on a numbered entry and whose

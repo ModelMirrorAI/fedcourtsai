@@ -23002,15 +23002,20 @@ freeze commit is recorded here.
     a sign for every motion filed before it, where its docket text places
     no ruling on a numbered entry and its other event names say no more
     than that it is an order.
-  - *Two docket-text notations are added:* a complaint dismissed with
-    prejudice, and the clerk's direction to close the case with any one
-    word between "close" and "case".
+  - *Two docket-text notations are added:* the complaint itself dismissed
+    with prejudice, whole (not one count, not in part, not a third
+    party's, a counterclaim's or an intervenor's), and the clerk's
+    direction to close the case with a slip of "this" or "the" between
+    "close" and "case".
   - *An event opened after its decision closes with no outcome.* A row of
     `config/trial-adjudications.yaml` that dates the result before the
     event opened no longer goes to triage: the pass writes no outcome,
     marks the event `opened-after-decision` in the corpus, the mark every
     stage gives a moment opened after its decision, and sets `resolved` in
-    its committed definition.
+    its committed definition. The slice's evaluate queue owes no grading
+    of an event closed with no outcome
+    (`slice_backlog.derive_slice_evaluate_backlog`); before this it would
+    have listed one that held forecasts.
   - The resolver's own reading, which records outcomes, is unchanged: it
     reads no event name. The rule label moves to `trial-resolver-v4`
     because the net is part of that module's rule; the opener stays
