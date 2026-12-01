@@ -1628,8 +1628,8 @@
     },
     {
       "name": "cert-reply-named-petitioner",
-      "merge": null,
-      "at": null,
+      "merge": "c78a3438b4f3eee35cc1f3e4f05cba50530ffdc6",
+      "at": "2026-12-01T16:26:19Z",
       "predictors": null,
       "reach": "all",
       "gradual": true
