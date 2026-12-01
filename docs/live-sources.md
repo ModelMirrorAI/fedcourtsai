@@ -645,7 +645,16 @@ the docket form, so one function serves both lanes:
   opposition" is exactly this filing — while any reply naming a motion, an
   application, a letter or a suggestion of mootness (collateral practice,
   "in support of" it or "to the response to" it), replies supporting the other
-  side, amici's replies and rehearing and supplemental papers are. On a
+  side, amici's replies and rehearing and supplemental papers are. The Court's
+  electronic filing system enters the same reply as "Reply of <name>
+  submitted." until the Clerk has reviewed the paper, and on some dockets the
+  entry is never rewritten. That entry names no side, so it is read off the
+  docket's own party lists: the name between the opening and the verb must be
+  a party served under `Petitioner` and none served under `Respondent` or
+  `Other`, compared as whole names, with nothing after the verb but the
+  Clerk's tails. A respondent's paper under the same caption, a reply in
+  support of anything, a paper "not accepted for filing" and an entry naming
+  any other side are out. On a
   **direct appeal** the same kind holds the **appellant's answer to the motion
   to dismiss or affirm** (Rule 18.8), under whichever caption the Clerk gives
   it: "Opposition to motion to dismiss or affirm of appellants … filed.",

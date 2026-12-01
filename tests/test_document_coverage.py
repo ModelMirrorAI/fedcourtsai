@@ -136,6 +136,103 @@ def test_a_paper_that_is_not_the_cert_reply_is_not_selected(words: str) -> None:
     )
 
 
+def _served(payload: dict[str, Any], **sides: list[str]) -> dict[str, Any]:
+    """``payload`` with each side's counsel blocks naming the given parties."""
+    for side, names in sides.items():
+        payload[side] = [{"PartyName": name, "Attorney": "A. Lawyer"} for name in names]
+    return payload
+
+
+def _named_reply_docket(words: str, **sides: list[str]) -> dict[str, Any]:
+    sides.setdefault("Petitioner", ["Acme Corp., et al."])
+    sides.setdefault("Respondent", ["Coastal Freight Lines"])
+    return _served(_docket(_BIO, _entry("Apr 27 2026", words, url=_REPLY_URL)), **sides)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        # The filing system's entry before the Clerk's review: the filer's
+        # served name and no side word.
+        "Reply of Acme Corp., et al. submitted.",
+        "Reply brief of Acme Corp., et al. submitted.",
+        "Reply of Acme Corp., et al. filed.  (Distributed)",
+        "Reply of Acme Corp., et al. filed (April 27, 2026). VIDED.",
+    ],
+)
+def test_a_reply_naming_the_petitioner_by_name_is_the_cert_reply(words: str) -> None:
+    refs = _kinds(_named_reply_docket(words))
+    assert refs[KIND_CERT_REPLY] == _REPLY_URL
+
+
+def test_a_named_reply_reads_each_petitioner_block_on_its_own() -> None:
+    payload = _named_reply_docket(
+        "Reply of Jane Roe submitted.", Petitioner=["Acme Corp., et al.", "Jane Roe"]
+    )
+    assert _kinds(payload)[KIND_CERT_REPLY] == _REPLY_URL
+
+
+@pytest.mark.parametrize(
+    ("words", "sides"),
+    [
+        # The other side's paper under the same caption.
+        ("Reply of Coastal Freight Lines submitted.", {}),
+        # A name the docket serves on both sides places nothing.
+        ("Reply of Acme Corp., et al. submitted.", {"Respondent": ["Acme Corp."]}),
+        ("Reply of Acme Corp., et al. submitted.", {"Other": ["Acme Corp."]}),
+        # A name inside a petitioner's, or holding one, is not that petitioner.
+        ("Reply of Acme submitted.", {"Petitioner": ["Acme Holdings Group"]}),
+        ("Reply of Acme Holdings Group submitted.", {"Petitioner": ["Acme Holdings"]}),
+        # A filer the docket does not serve at all, and a docket serving nobody.
+        ("Reply of Pilots Union submitted.", {}),
+        ("Reply of Acme Corp., et al. submitted.", {"Petitioner": []}),
+        # Collateral practice, and a paper the Clerk did not take.
+        ("Reply of Acme Corp., et al. in support of motion to expedite filed.", {}),
+        ("Reply of Acme Corp., et al. in support of request for more time filed.", {}),
+        (
+            "Reply of Acme Corp., et al. not accepted for filing. (Corrected version submitted)",
+            {},
+        ),
+        # A side word that is not the petitioner's, even beside a petitioner's name.
+        ("Reply of intervenor Acme Corp., et al. submitted.", {}),
+        ("Reply of applicant Acme Corp., et al. submitted.", {}),
+    ],
+)
+def test_a_named_reply_that_is_not_the_petitioners_is_not_selected(
+    words: str, sides: dict[str, list[str]]
+) -> None:
+    assert KIND_CERT_REPLY not in _kinds(_named_reply_docket(words, **sides))
+
+
+def test_a_named_reply_is_bounded_to_the_pending_petition() -> None:
+    after_grant = _served(
+        _docket(
+            _BIO,
+            {"Date": "Jun 01 2026", "Text": "Petition GRANTED.", "Links": []},
+            _entry("Sep 01 2026", "Reply of Acme Corp. submitted.", url=_REPLY_URL),
+        ),
+        Petitioner=["Acme Corp."],
+    )
+    after_denial = _served(
+        _docket(
+            _BIO,
+            {"Date": "Jun 01 2026", "Text": "Petition DENIED.", "Links": []},
+            _entry("Jun 20 2026", "Reply of Acme Corp. submitted.", url=_REPLY_URL),
+        ),
+        Petitioner=["Acme Corp."],
+    )
+    assert KIND_CERT_REPLY not in _kinds(after_grant)
+    assert KIND_CERT_REPLY not in _kinds(after_denial)
+
+
+def test_a_named_reply_and_its_rewritten_entry_are_one_reply() -> None:
+    # The Clerk's review rewrites the entry in place: the same link, read under
+    # either wording, is one row at one link.
+    submitted = _named_reply_docket("Reply of Acme Corp., et al. submitted.")
+    rewritten = _named_reply_docket("Reply of petitioners Acme Corp., et al. filed.")
+    assert _kinds(submitted)[KIND_CERT_REPLY] == _kinds(rewritten)[KIND_CERT_REPLY]
+
+
 def test_a_reply_after_the_grant_is_the_merits_reply_not_the_cert_reply() -> None:
     payload = _docket(
         _BIO,

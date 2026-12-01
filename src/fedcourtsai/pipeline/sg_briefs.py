@@ -424,7 +424,9 @@ def paper_entries(payload: Mapping[str, Any]) -> dict[str, tuple[PaperEntry, ...
             kind = KIND_PETITION
         elif _is_bio_entry(text, filed=filed, granted_on=granted_on):
             kind = KIND_BRIEF_IN_OPPOSITION
-        elif not disposed and _is_cert_reply_entry(text, filed=filed, granted_on=granted_on):
+        elif not disposed and _is_cert_reply_entry(
+            text, filed=filed, granted_on=granted_on, payload=payload
+        ):
             kind = KIND_CERT_REPLY
         if kind is not None and filed is not None:
             found.setdefault(kind, []).append(PaperEntry(filed=filed, text_date=text_date))

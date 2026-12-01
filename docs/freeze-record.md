@@ -22927,3 +22927,129 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-judgment-date-note' in {b.name for b in H})"`
     prints `True`.
+
+- **A cert-stage reply entered under the petitioner's name alone is stored;
+  recorded 2026-12-01.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261126T141900Z`, that the
+  petitioner's reply on `scotus/9026000256` (`evt-petition-disposition`),
+  entered 2026-11-24 with a readable PDF, was not among the staged documents.
+  Read from the stored snapshot of 2026-11-27: the entry has the shape "Reply
+  of <name> submitted." and posts a `Main Document` link, and the case's
+  stored documents hold no `cert-reply` row. That is the wording the Court's
+  electronic filing system gives an entry before the Clerk has reviewed the
+  paper. It names the filer and no side, and the cert-stage reply was read by
+  the word "petitioner", so the entry was passed over. The entry was still in
+  that form on the day the case was distributed for conference, and on some
+  dockets it is never rewritten (see the population below), so the gap is not
+  only the days before the Clerk's review.
+
+  **What moved.** `pipeline.documents.select_documents` reads a second form of
+  the cert-stage reply entry. Where an entry is, whole, the reply caption
+  ("Reply of", "Reply brief of", "for" in place of "of"), a name, the verb
+  ("filed" or "submitted") and nothing after it but the Clerk's tails (a
+  parenthesis, "VIDED"), and it carries no side word, the name is compared
+  with the docket's own party lists. The entry is the petitioner's reply where
+  the name's tokens equal those of a party served under `Petitioner` and of
+  none served under `Respondent` or `Other`. Names are compared whole, never
+  one inside the other. The bounds are the ones every cert-stage reply is read
+  under: before the grant, before the first disposition entry, from the
+  `Main Document` link alone, and none of the existing exclusions is relaxed.
+  The reading the entry had before, by the word "petitioner", is unchanged,
+  and an entry that reading takes is still taken. The paper-only fill
+  (`pipeline.sg_briefs.paper_entries`) reads a reply entry through the same
+  function, so it dates such an entry too.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte-equal with and without
+  the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a cert predict cell reads under unchanged digests. It is composition,
+  not a cut. The pooled default and the paired figure keep both sides and
+  list each engine's `n` before and after. It cuts only a figure that reads
+  its own effect.
+  - **The registry row** is `cert-reply-named-petitioner`. It applies to every
+    predictor, and its reach is `all`, because no narrower registered reach
+    names the dockets whose reply is entered this way. It is **gradual**: a
+    stored row appears only when the case's documents are next fetched, which
+    the live document-freshness pass does for an undecided predict-relevant
+    docket whose stored set no longer matches the selection. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`), under
+    the 2026-10-14 merge-stamping declaration, and its `merge` and `at` stay
+    null until the promotion merge that carries it to `main` stamps them
+    (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket's documents were fetched again stages no reply, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/named_reply_census.py`, run with the change, read-only over
+  blob `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92`
+  (newest pull 2026-11-30, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer, which differed from `main`'s that day) with payloads from the
+  per-case content store on 2026-12-01, asking the selector for the replies
+  on each docket's latest snapshot.
+  - Of the live-polled OT2016 to OT2026 cert dockets, 46,670 were read, none
+    without a snapshot. The selector takes 3,703 replies from an entry naming
+    a side, which it took before, and 14 from an entry naming the filer
+    alone, which are the ones this change adds. All 14 are entered as
+    "submitted", each on a docket carrying no other reply: 21-146, 21-6073,
+    21-6909, 24-6071, 25-1197, 25-1303, 26-110, 26-198, 26-256, 26-316,
+    26-448, 26-5336, 26-5472 and 26-5726.
+  - Six of the 14 have a disposition, all denials, and their entries still
+    read "submitted", so those were never rewritten. Eight are undecided. None
+    of the 14 holds a stored `cert-reply` row. Two of the undecided hold
+    stored documents and committed forecasts of their petition's disposition
+    on `main`: `scotus/9026000256`, the flagged case, with three, and
+    `scotus/9026000110` with six. The other six hold no stored document.
+  - Four entries open as a reply of a named filer with no side word, post a
+    `Main Document` link, sit before the first disposition entry and are not
+    taken, on 21-118, 25-327, 26-589 and 26-594. Read one by one on
+    2026-12-01: three are a respondent's reply in support of a request or a
+    motion for more time, and one names a party the docket serves as the
+    respondent. None is a petitioner's reply to the opposition.
+  - Each docket is read at its last stored snapshot, so an entry the Clerk
+    has since rewritten is counted under its rewritten wording. The count of
+    14 is therefore the dockets whose entry stands in the unreviewed form
+    today, not the number that passed through it.
+
+  **What the change does not reach.** A reply whose entry posts no
+  `Main Document` link stores nothing, as before. A name the entry spells
+  differently from the served party name (a middle initial on one side only)
+  is not matched, and neither is a name served on both sides of the docket;
+  both stay unstored rather than guessed. The opposition, the supplemental
+  brief and the party letter are not read by name: a filer the Clerk names
+  without a side word stays a known loss on those rows. The forecasts
+  already committed on 26-256 and 26-110 were made on the earlier documents.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_document_coverage.py -k "named_reply"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings; s = get_settings();
+    conn = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); print(sorted({d.kind for d in
+    corpus.documents_for_case(conn, 'scotus/9026000256')}))"` lists
+    `cert-reply` once the live pass has fetched the case's documents again,
+    or, if that petition has been disposed of first, the same read over the
+    next undecided predict-relevant docket the census lists does;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('cert-reply-named-petitioner' in {b.name for b in H})"` prints
+    `True`.

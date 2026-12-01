@@ -599,6 +599,40 @@ _CERT_REPLY_EXCLUDE_RE = re.compile(
     re.IGNORECASE,
 )
 
+# The same reply as the Court's electronic filing system enters it, before the
+# Clerk has reviewed the paper — and on some dockets for good, since not every
+# such entry is rewritten:
+#
+#   "Reply of Jane Roe submitted."
+#   "Reply of Acme Corp., et al. submitted."
+#
+# The entry names the filer and no side, so the side is read off the docket: the
+# filer clause, everything between the opening and the verb, must name a party
+# the docket serves under ``Petitioner`` and none it serves under ``Respondent``
+# or ``Other`` (:func:`_names_petitioner_alone`). The names are compared as
+# whole token sets, never one inside the other, because the filing system copies
+# the party's served name into the entry: a looser match would buy no reply and
+# would admit a respondent whose name contains a petitioner's. That comparison
+# is what keeps out the other side's paper under the same caption ("Reply of
+# California submitted.", where California is the respondent) and a movant's.
+#
+# The whole entry is the caption, the name and the verb, with nothing after the
+# verb but the Clerk's tails (a parenthesis, "VIDED"). A reply "in support of"
+# anything is therefore out without a word list, since those words would fall
+# inside the name, and so is "not accepted for filing", which carries no verb
+# this reads. An entry naming any side word is not this arm's: the petitioner's
+# is the reading above, and another side's is not the petitioner's reply.
+_NAMED_REPLY_RE = re.compile(
+    r"^\s*(?:redacted\s+)?reply\s+(?:brief\s+)?(?:of|for)\s+(?P<filer>.+?)\s+"
+    + r"(?:filed|submitted)\b(?:\s*[.,;]|\s*\([^)]*\)|\s*vided\b)*\s*$",
+    re.IGNORECASE | re.DOTALL,
+)
+_NAMED_REPLY_SIDE_WORD_RE = re.compile(
+    r"\b(?:petitioners?|respondents?|appellants?|appellees?|applicants?|intervenors?"
+    + r"|movants?|amic(?:us|i))\b",
+    re.IGNORECASE,
+)
+
 
 # The applicant's **reply** to the response to an application, as the Clerk
 # enters it:
@@ -631,10 +665,45 @@ def _is_application_reply_entry(text: str) -> bool:
     )
 
 
-def _is_cert_reply_entry(text: str, *, filed: date | None, granted_on: date | None) -> bool:
+def _party_name_tokens(payload: Mapping[str, Any], side: str) -> set[frozenset[str]]:
+    """The name tokens of each party ``payload`` serves under ``side``, nameless blocks dropped."""
+    names = {
+        _name_tokens(str(block.get("PartyName") or "")) for block in _served_blocks(payload, side)
+    }
+    names.discard(frozenset())
+    return names
+
+
+def _names_petitioner_alone(text: str, payload: Mapping[str, Any]) -> bool:
+    """Whether a reply entry naming no side names a petitioner of this docket.
+
+    The reading :data:`_NAMED_REPLY_RE` describes: the filer clause's name
+    tokens equal those of a party served under ``Petitioner`` and of none
+    served under ``Respondent`` or ``Other``. A name the docket serves on both
+    sides places nothing, and neither does a docket serving no petitioner
+    block: the reply is then left unstored, which the coverage report can see,
+    where a reply stored under the wrong side's label could not be told from
+    the petitioner's own.
+    """
+    match = _NAMED_REPLY_RE.search(text)
+    if match is None or _NAMED_REPLY_SIDE_WORD_RE.search(text):
+        return False
+    filer = _name_tokens(match.group("filer"))
+    if not filer or filer not in _party_name_tokens(payload, "Petitioner"):
+        return False
+    return not any(
+        filer in _party_name_tokens(payload, side) for side in ("Respondent", OTHER_LIST)
+    )
+
+
+def _is_cert_reply_entry(
+    text: str, *, filed: date | None, granted_on: date | None, payload: Mapping[str, Any]
+) -> bool:
     """Whether an entry is the petitioner's reply at the **cert** stage.
 
-    The text reading (:data:`_CERT_REPLY_RE`) bounded to the cert stage the way
+    The text reading (:data:`_CERT_REPLY_RE`), or for an entry that names its
+    filer and no side the docket's own party lists
+    (:func:`_names_petitioner_alone`), bounded to the cert stage the way
     :func:`_is_bio_entry` is: a reply filed after the grant is the merits reply,
     which the merits arms take under their own kind. An entry the bound cannot
     judge stays in, for the reason the opposition does — the merits arm refuses
@@ -643,7 +712,9 @@ def _is_cert_reply_entry(text: str, *, filed: date | None, granted_on: date | No
     """
     if _is_post_grant(filed, granted_on) or not _BIO_VERB_RE.search(text):
         return False
-    return bool(_CERT_REPLY_RE.search(text)) and not _CERT_REPLY_EXCLUDE_RE.search(text)
+    if _CERT_REPLY_EXCLUDE_RE.search(text):
+        return False
+    return bool(_CERT_REPLY_RE.search(text)) or _names_petitioner_alone(text, payload)
 
 
 # A **direct appeal's answer papers**. On a mandatory-jurisdiction appeal there
@@ -1359,7 +1430,11 @@ def select_documents(
       from its ``Main Document`` link alone, distinct URLs in docket order,
       combined by :func:`fetch_case_documents` into the one row. A petition
       ordinarily draws one; a respondent whose response is filed after it
-      can draw a second. The merits reply arm below reads the same words
+      can draw a second. An entry naming its filer and no side ("Reply of
+      <name> submitted.", the filing system's wording before the Clerk's
+      review) is the petitioner's where the docket serves that name under
+      ``Petitioner`` alone (:func:`_names_petitioner_alone`). The merits reply
+      arm below reads the same words
       after the grant; the date is the only thing between them. On a direct
       appeal the **appellant's answer to the motion to dismiss or affirm**
       (:func:`_is_appeal_reply_entry`) is stored under the same kind: the
@@ -1594,7 +1669,7 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
         elif (
             not (direct_appeal and cert_replies)
             and not disposed
-            and _is_cert_reply_entry(text, filed=filed, granted_on=granted_on)
+            and _is_cert_reply_entry(text, filed=filed, granted_on=granted_on, payload=payload)
         ):
             # One on a direct appeal, whichever reading takes it.
             # Every one, as the opposition arm takes every respondent's brief:
