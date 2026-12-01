@@ -155,7 +155,7 @@ class LiveResult:
     # membership, read off any paper's distribution, so an ancillary motion's
     # sets it too. The caller compares it against the pre-poll value.
     distributed: date | None = None
-    # The petition's own distributions after this poll (the ``dist-v2``
+    # The petition's own distributions after this poll (the ``dist-v3``
     # trajectory count), and whether there is at least one
     # (:func:`fedcourtsai.store.petition_distributed`). The predict trigger is
     # a rise in that count (:func:`_distribution_transition`), never a move of
@@ -1399,7 +1399,7 @@ def _distribution_transition(row: corpus.CorpusRow, result: LiveResult) -> bool:
     ``row`` is the pre-poll corpus row. The petition must be distributed in its
     own right after the poll: an ancillary paper's distribution moves the
     membership column but opens no distribution moment. Where both sides carry
-    the petition's own count (the ``dist-v2`` trajectory), a rise in it is the
+    the petition's own count (the ``dist-v3`` trajectory), a rise in it is the
     transition and nothing else is: a first distribution, a relist, or a
     reschedule to a new date each add a distinct conference, a petition
     distributed for the conference an ancillary paper already named still

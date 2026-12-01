@@ -592,7 +592,7 @@ class CorpusRow(BaseModel):
         description="How many conferences the petition was first distributed for "
         "after the Court called for a response "
         "(`pipeline.cert_signals.distributions_after_call`): distinct conference "
-        "dates named by petition distributions (the `dist-v2` reading "
+        "dates named by petition distributions (the `dist-v3` reading "
         "`distribution_count` holds) filed after `call_for_response_at`'s entry, "
         "less any a distribution filed on or before it also names. The sal-v5 "
         "relist count's input. Written by the live cert branch at ingest; "

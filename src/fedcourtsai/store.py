@@ -334,8 +334,8 @@ def petition_distributed(row: DistributionColumns) -> bool:
     """Whether the petition **itself** has been distributed for a conference.
 
     The distribution moment opens at the petition's own first distribution, so
-    this reads the trajectory count, which ingest takes under the entry-initial
-    parse (``dist-v2``, :data:`~fedcourtsai.pipeline.cert_signals.DISTRIBUTION_PARSES`)
+    this reads the trajectory count, which ingest takes under the default
+    parse (``dist-v3``, :data:`~fedcourtsai.pipeline.cert_signals.DISTRIBUTION_PARSES`)
     that leaves out an ancillary paper's distribution ("Motion (26M8)
     DISTRIBUTED for Conference of …"). The ``distributed_for_conference``
     column cannot answer it: it is the docket's conference *membership*, read

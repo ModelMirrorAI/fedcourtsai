@@ -27,9 +27,9 @@ distributions under `dist-v2` and `dist-v3`, and reports to the file named by
   bands, its shape, and how many entry-initial distributions the docketed-date
   rule leaves out.
 
-`distribution-census --candidate-parse dist-v3` is the measure of record over
-the gate's scored segment; this listing names the rows behind it so the entries
-can be read locally, which the summary cannot carry: counts and identifiers
+`distribution-census --baseline-parse dist-v2 --candidate-parse dist-v3` is the
+measure of record over the gate's scored segment; this listing names the rows
+behind it so the entries can be read locally, which the summary cannot carry: counts and identifiers
 only reach `CHECK_SUMMARY`, never an entry's text (docs/corpus-check.md).
 
 The census exits non-zero, with a `FAILED:` line, when a count rises or when

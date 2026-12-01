@@ -538,7 +538,7 @@ def test_per_term_segments_carry_the_salience_band_base_rate(
     # Every Term emits all three bands in the fixed strongest-first order, tagged
     # with the frozen scorer version — a stable JSON shape even for empty bands.
     resolved_term = _term(pack, 2022)
-    assert resolved_term.salience_version == "sal-v9"
+    assert resolved_term.salience_version == "sal-v10"
     assert [s.band for s in resolved_term.segments] == list(_BANDS)
     by_band = {s.band: s for s in resolved_term.segments}
     # scotus/304 is one relist -> elevated; its denial counts once in the rate.
@@ -847,7 +847,7 @@ def test_render_statpack_markdown_renders_the_segment_base_rate(
     md = analytics.render_statpack_markdown(_pack(fixture_corpus))
     # The pack-wide band section (blended) and the leakage-safe per-Term table.
     assert "## Cert petitions by salience band" in md
-    assert "### Segment base rate by salience band (sal-v9)" in md
+    assert "### Segment base rate by salience band (sal-v10)" in md
     assert "| Term | federal | high | state | elevated | baseline |" in md
     # OT22's lone scored petition is an elevated denial. A cell leads with
     # the scored (terminal) rate and brackets the risk-set one. `high` is empty —
@@ -2086,7 +2086,7 @@ def test_alt_segments_carry_exactly_the_non_active_versions(
 ) -> None:
     """The block exists for every non-active registered version — today, sal-v1,
     sal-v2, the superseded sal-v3, sal-v4, sal-v6, sal-v7 and sal-v8, the
-    never-activated sal-v5 and the registered sal-v10, beside the active sal-v9 — and never
+    never-activated sal-v5 and the superseded sal-v9, beside the active sal-v10 — and never
     repeats the active one, so a prediction frozen at any registered version
     keeps a published base rate."""
     pack = _pack(fixture_corpus)
@@ -2101,7 +2101,7 @@ def test_alt_segments_carry_exactly_the_non_active_versions(
             "sal-v6",
             "sal-v7",
             "sal-v8",
-            "sal-v10",
+            "sal-v9",
         }, versions
     payload = pack.model_dump(mode="json")
     assert all("alt_segments" in term for term in payload["terms"])
@@ -2128,7 +2128,7 @@ def test_a_second_version_publishes_its_own_bands_beside_the_active_ones(
             "sal-v6",
             "sal-v7",
             "sal-v8",
-            "sal-v10",
+            "sal-v9",
         }
         # Each version's own vocabulary, not the active scorer's — a band name
         # means something only under the function that assigned it.
@@ -2137,7 +2137,7 @@ def test_a_second_version_publishes_its_own_bands_beside_the_active_ones(
         assert [s.band for s in alts["sal-v2"].segments] == list(
             _BANDS
         )  # one caption-banded vocabulary
-        # sal-v3, sal-v4, sal-v6, sal-v7 and sal-v8 share the active sal-v9's band
+        # sal-v3, sal-v4, sal-v6, sal-v7 and sal-v8 share the active sal-v10's band
         # vocabulary exactly; the pack bands every version off the one column.
         assert [s.band for s in alts["sal-v3"].segments] == list(_BANDS)
         assert [s.band for s in alts["sal-v4"].segments] == list(_BANDS)
@@ -2148,13 +2148,14 @@ def test_a_second_version_publishes_its_own_bands_beside_the_active_ones(
         assert alts["sal-v8"].segments == alts["sal-v7"].segments
         # caption-v6 moves a row only where the office is the petitioner side's
         # sole counsel of record under a party label the caption does not
-        # carry; the fixture corpus holds none, so the active sal-v9 pools
+        # carry; the fixture corpus holds none, so the superseded sal-v9 pools
         # sal-v8's segments.
         assert [s.band for s in alts["sal-v8"].segments] == list(_BANDS)
-        assert alts["sal-v8"].segments == term.segments
-        # The pack bands every version off the one stored column, so sal-v10,
-        # which is sal-v9 under another parse pin, pools the active segments.
-        assert alts["sal-v10"].segments == term.segments
+        assert alts["sal-v8"].segments == alts["sal-v9"].segments
+        # The pack bands every version off the one stored column, so sal-v9,
+        # which is the active sal-v10 under another parse pin, pools the active
+        # segments.
+        assert alts["sal-v9"].segments == term.segments
     # And it survives serialization rather than being dropped by the wrap serializer.
     payload = pack.model_dump(mode="json")
     assert all(len(term["alt_segments"]) == 10 for term in payload["terms"])

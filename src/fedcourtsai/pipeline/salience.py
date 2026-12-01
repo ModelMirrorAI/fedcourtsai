@@ -94,7 +94,7 @@ logger = logging.getLogger(__name__)
 # and stamps with. A refit is a NEW version registered alongside, never an
 # in-place edit, so any past ranking replays against the function that produced
 # it — see :data:`SCORERS`.
-SALIENCE_VERSION = "sal-v9"
+SALIENCE_VERSION = "sal-v10"
 
 # sal-v1 builds a ranking score from empirical grant rates. Every constant below
 # is a real SCOTUS cert grant rate from ``metrics/statpack.md``,
@@ -771,7 +771,8 @@ _SAL_V5 = SalienceScorer(
 # superseded by sal-v7 (docs/salience.md). It is sal-v5's relist rule and
 # writ scope over sal-v3's caption-v2 carve-out and reachable ladder, reusing
 # each as the SAME callable so the versions cannot drift in what they share. It
-# pins `dist-v2`, the default parse, so its activation moved one constant.
+# pins `dist-v2`, the default parse at its activation, so that moved one
+# constant.
 _SAL_V6 = SalienceScorer(
     version="sal-v6",
     score=_sal_v5_score,  # sal-v5's relist count; the caption never weights it
@@ -787,8 +788,8 @@ _SAL_V6 = SalienceScorer(
 # sal-v7: registered inactive first, flipped active as a separate step, and
 # superseded by sal-v8 (docs/salience.md). sal-v6's relist rule, writ scope and
 # parse pin as the same callables, with the band, carve-in and reachable ladder
-# read through caption-v4. It pins `dist-v2`, the default parse, so its
-# activation moved one constant.
+# read through caption-v4. It pins `dist-v2`, the default parse at its
+# activation, so that moved one constant.
 _SAL_V7 = SalienceScorer(
     version="sal-v7",
     score=_sal_v5_score,  # sal-v6's score, unchanged; the caption never weights it
@@ -805,7 +806,7 @@ _SAL_V7 = SalienceScorer(
 # superseded by sal-v9 (docs/salience.md). sal-v7's score, writ scope and parse
 # pin as the same callables, with the band, carve-in and reachable ladder read
 # through caption-v5, which reads every stored row as caption-v4 does. It pins
-# `dist-v2`, the default parse, so its activation moved one constant.
+# `dist-v2`, the default parse at its activation, so that moved one constant.
 _SAL_V8 = SalienceScorer(
     version="sal-v8",
     score=_sal_v5_score,  # sal-v7's score, unchanged; the caption never weights it
@@ -818,11 +819,11 @@ _SAL_V8 = SalienceScorer(
     admits=_sal_v5_admits,  # sal-v7's segment: Rule 20 writs out
 )
 
-# sal-v9: the ACTIVE version (`SALIENCE_VERSION`), registered inactive first and
-# flipped as a separate step (docs/salience.md). sal-v8's score, writ scope and
-# parse pin as the same callables, with the band, carve-in and reachable ladder
-# read through caption-v6. It pins `dist-v2`, the default parse, so its
-# activation moved one constant.
+# sal-v9: registered inactive first, flipped active as a separate step, and
+# superseded by sal-v10 (docs/salience.md). sal-v8's score, writ scope and parse
+# pin as the same callables, with the band, carve-in and reachable ladder read
+# through caption-v6. It pins `dist-v2`, the default parse at its activation,
+# which moved one constant.
 _SAL_V9 = SalienceScorer(
     version="sal-v9",
     score=_sal_v5_score,  # sal-v8's score, unchanged; the caption never weights it
@@ -835,7 +836,8 @@ _SAL_V9 = SalienceScorer(
     admits=_sal_v5_admits,  # sal-v8's segment: Rule 20 writs out
 )
 
-# sal-v10: registered, not active (docs/salience.md). sal-v9 with the
+# sal-v10: the ACTIVE version (`SALIENCE_VERSION`), registered inactive first
+# and flipped as a separate step (docs/salience.md). sal-v9 with the
 # distribution parse pinned to `dist-v3`, and nothing else: the score, band,
 # vocabulary, carve-in, reachable ladder and writ scope are sal-v9's as the SAME
 # callables, so the two versions cannot drift in anything but the parse. What
@@ -844,10 +846,10 @@ _SAL_V9 = SalienceScorer(
 # dated before the docket's docketed date, which is a motion's or an
 # application's trip to conference carried onto the petition's docket. Its
 # matches are a subset of `dist-v2`'s, so a count can only fall and a row's
-# sal-v10 band is its sal-v9 band or weaker. It pins a parse the default does
-# not name, so its activation moves `SALIENCE_VERSION` and
+# sal-v10 band is its sal-v9 band or weaker. It pins a parse the default did
+# not name at its registration, so its activation moved `SALIENCE_VERSION` and
 # `cert_signals.DEFAULT_DISTRIBUTION_PARSE` in one commit, after the stored
-# column is re-derived, as sal-v4's did.
+# column was re-derived, as sal-v4's did.
 _SAL_V10 = SalienceScorer(
     version="sal-v10",
     score=_sal_v5_score,  # sal-v9's score, unchanged; the parse moves its input

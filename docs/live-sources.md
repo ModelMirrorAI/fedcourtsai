@@ -313,7 +313,7 @@ transition is the **petition's own**: an ancillary paper's distribution (a
 sealing motion or a motion for leave under its own M-number, "Motion (26M8)
 DISTRIBUTED for Conference of …") moves the conference-membership column but
 opens no distribution moment. The trigger is a rise in the petition's own
-`dist-v2` count below (`store.petition_distributed`), so the petition's first
+`dist-v3` count below (`store.petition_distributed`), so the petition's first
 distribution triggers even when it names the conference that paper already
 did, and a paper distributed for another conference after the petition does
 not trigger; only a row never live-parsed, with no count to compare, falls
@@ -390,8 +390,8 @@ from the `query` rows, and null on a decided row polled before the column
 existed.
 
 `relisted_at` is the same shape for the petition's **first relist**: the first
-petition distribution (the entry-initial `dist-v2` reading, so an ancillary
-paper's distribution never counts) naming a later conference than the one
+petition distribution (the `dist-v3` reading, so an ancillary paper's
+distribution, and one entered before the petition was docketed, never counts) naming a later conference than the one
 before it, docketed after that earlier conference and within two weeks of it
 (`cert_signals.RELIST_ENTRY_WINDOW`), where no call for response or bare
 reschedule follows the earlier distribution in docket order on or before its
@@ -443,7 +443,7 @@ polled before the column existed.
 `distributed_after_call` counts the conferences a petition was first
 distributed for after the Court called for a response
 (`cert_signals.distributions_after_call`): the distinct conference dates named
-by petition distributions (the entry-initial `dist-v2` reading) filed after the
+by petition distributions (the `dist-v3` reading) filed after the
 first `Response Requested` entry, less any conference a distribution filed on or
 before the call, or undated, also names. It is the relist-count input of
 `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8`, `sal-v9` and `sal-v10`.
@@ -483,7 +483,7 @@ scanned image with no text layer.
 
 The same cert-branch parse keeps the petition's **conference history**
 (`conference_history`, `pipeline.cert_signals.conference_history`): every
-conference a petition distribution (the `dist-v2` reading) names, one step per
+conference a petition distribution (the `dist-v3` reading) names, one step per
 distinct date in the order the docket first names it, each with the filing date
 of that entry and its transition from the conference before. A `relist` is the
 reading `relisted_at` dates: the conference before sat on the petition (no
