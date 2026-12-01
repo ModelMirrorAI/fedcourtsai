@@ -2947,7 +2947,7 @@ the rendered table) and
   versions is not a claim this artifact supports.
 
   **The superseded `sal-v6`, `sal-v7` and `sal-v8`, the never-activated
-  `sal-v5` and the active `sal-v9`.** Their cells and their statpack blocks cover a narrower population
+  `sal-v5`, the active `sal-v9` and the registered `sal-v10`.** Their cells and their statpack blocks cover a narrower population
   than every other version's: Rule 20 writs are outside their segment, so their
   `eligible`, recall and band pools leave them out, and a cross-version
   comparison spans that population change as well as the scoring. `sal-v6` is
@@ -2979,12 +2979,21 @@ the rendered table) and
   cells read `caption-v4`'s fact, so they equal `sal-v8`'s and say nothing
   about that reading; its statpack block bands stored rows, and differs from
   `sal-v8`'s only where such a row exists, which is one pending row and no
-  resolved one on the blob `docs/salience.md`'s `sal-v9` section names. Any of these blocks over past Terms is
+  resolved one on the blob `docs/salience.md`'s `sal-v9` section names.
+  `sal-v10` is `sal-v9` with the distribution parse pinned to `dist-v3`, which
+  leaves out a distribution entered before the petition was docketed. Its
+  replay cells count under `dist-v3` and are a reading of it wherever the
+  reconstruction keeps the docketed date; one cut on or before the docketing
+  day reads as `dist-v2`. Its statpack
+  block is not: the pack bands every version off the one stored column, which
+  holds `dist-v2` counts, so the block equals the active `sal-v9` segments
+  until the column is re-derived, and no figure from it may be quoted as a
+  `dist-v3` reading. Any of these blocks over past Terms is
   **not that version's pool** on a pack rendered before the run-repair
   back-fill filled `distributed_after_call` and `opening_writ` on the decided
   rows: on such a pack those rows read as `sal-v4` reads them, mixed with the
   rows the live poll has re-read, and no figure from the block may be quoted
-  (`docs/salience.md`, the `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8` and `sal-v9` sections).
+  (`docs/salience.md`, the `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8`, `sal-v9` and `sal-v10` sections).
 
   **What may not.** Nothing here is predictor skill — no model
   ran — and nothing is ex-ante: every replayed petition had resolved before

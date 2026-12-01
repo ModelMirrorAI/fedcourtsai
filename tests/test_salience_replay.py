@@ -643,7 +643,8 @@ def test_a_second_version_doubles_the_cells_over_one_shared_projection(
 
     The parse is the one axis that splits the reconstruction rather than riding
     it: the active sal-v9 and the registered sal-v4, sal-v5, sal-v6, sal-v7 and sal-v8 pin
-    `dist-v2` and share one projection, apart from the four `dist-v1` versions.
+    `dist-v2` and share one projection, apart from the four `dist-v1` versions
+    and from sal-v10, which pins `dist-v3`.
     Its projection-derived counts still match theirs — a parse changes
     the *count* read off a docket, never which dockets the frame holds or which
     of them disclosed a snapshot — so those figures are pinned across the parse
@@ -656,6 +657,7 @@ def test_a_second_version_doubles_the_cells_over_one_shared_projection(
         SALIENCE_VERSION,
         "sal-toy",
         "sal-v1",
+        "sal-v10",
         "sal-v2",
         "sal-v3",
         "sal-v4",
@@ -666,16 +668,17 @@ def test_a_second_version_doubles_the_cells_over_one_shared_projection(
     ]
     assert report.salience_versions == versions
     assert report.salience_version == SALIENCE_VERSION  # the report names the ACTIVE one
-    assert report.cells_evaluated == 10  # one (term, policy) cell x 10 registered versions
+    assert report.cells_evaluated == 11  # one (term, policy) cell x 11 registered versions
     by_version = {cell.salience_version: cell for cell in report.cells}
     assert set(by_version) == set(versions)
-    active, toy, v1, v2, v3, v4, v5, v6, v7, v8 = (by_version[v] for v in versions)
+    active, toy, v1, v10, v2, v3, v4, v5, v6, v7, v8 = (by_version[v] for v in versions)
     # Each cell records the parse its reconstruction was counted under.
     assert {c.distribution_parse for c in (active, v4, v5, v6, v7, v8)} == {"dist-v2"}
     assert {c.distribution_parse for c in (toy, v1, v2, v3)} == {"dist-v1"}
+    assert v10.distribution_parse == "dist-v3"
 
     # The projection is shared, so every projection-derived figure matches.
-    for other in (toy, v1, v2, v3, v4, v5, v6, v7, v8):
+    for other in (toy, v1, v10, v2, v3, v4, v5, v6, v7, v8):
         assert active.eligible == other.eligible
         assert active.skipped_no_snapshot == other.skipped_no_snapshot
         assert active.provenance == other.provenance
@@ -691,6 +694,7 @@ def test_a_second_version_doubles_the_cells_over_one_shared_projection(
     assert set(v6.bands) <= caption_bands
     assert set(v7.bands) <= caption_bands
     assert set(v8.bands) <= caption_bands
+    assert set(v10.bands) <= caption_bands
     assert set(toy.bands) <= {"hot", "cold", "unobservable"}
     assert set(v1.bands) <= {"high", "elevated", "baseline", "unobservable"}
     assert (
