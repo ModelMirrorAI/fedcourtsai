@@ -1,0 +1,12 @@
+case_id: nysd/71997720
+decision_target: ruling
+description: The district court's ruling on a motion to dismiss.
+docket_entry_id: 461205131
+event_id: evt-motion-trial-dismissal-57
+kind: motion
+moment: trial-dismissal
+opened_at: '2026-12-01'
+resolved: false
+schema_version: '1.0'
+stage: trial
+title: The New York Times Company v. Perplexity AI, Inc.
