@@ -151,6 +151,8 @@ def derive_slice_evaluate_backlog(
                 event.event_id
                 for event in corpus.events_for_case(conn, case_id)
                 if event.resolved
+                # Closed with no outcome: there is nothing to grade against.
+                and not event.resolved_without_outcome
                 and event.stage == Stage.trial
                 and not is_voided(case_id, event.event_id)
                 and event_has_predictions(data_root, court, docket, event.event_id)

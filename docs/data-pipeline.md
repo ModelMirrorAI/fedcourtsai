@@ -1785,7 +1785,9 @@ or network.
      writer over every gap at any age, and marks the corpus-resolved ones it
      cannot attribute `resolved_without_outcome` with the reason
      (`no-snapshot`, `undated`, `opened-after-decision`, `redocketed`,
-     `declined`) — a
+     `declined`; the trial stage's pass gives the same
+     `opened-after-decision` mark to an event a maintainer's row dates as
+     decided before it opened, [trial-stage.md](trial-stage.md)) — a
      first-mint `ingested-decided` closure it cannot attribute is re-marked
      with the pass's own reason, which says why it is still unrecorded. A
      merits event the merits backfill closed as `merits-terminated` is no gap
