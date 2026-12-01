@@ -412,7 +412,7 @@ a parse is added to the registry rather than edited — the same discipline the
 scorer registry itself keeps, for the same reason: a reading that changed under
 a stable label would silently redefine every band derived from it.
 
-Two readings are registered. **`dist-v1`** matches the conference phrase
+Three readings are registered. **`dist-v1`** matches the conference phrase
 anywhere in an entry. **`dist-v2`** matches it only at the start of the entry,
 which excludes a distribution belonging to some paper other than the petition:
 a motion, an application, or a suggestion of mootness going to conference always
@@ -420,8 +420,20 @@ names that paper first (`Motion (25M82) DISTRIBUTED for Conference of …`), whi
 the petition's own distribution opens its entry with the word. Under `dist-v1`
 that ancillary traffic counts toward the petition's trajectory, which reads a
 petition as relisted on the strength of a motion's trip to conference.
+**`dist-v3`** is `dist-v2` that also leaves out an entry dated before the
+docket's docketed date (the payload's `DocketedDate`). A petition filed with a
+motion for leave (to file under seal, out of time, or as a veteran), or behind
+an application referred to the Court, waits on that paper's docket, and the
+Clerk sends the *paper* to conference. Once the petition is docketed under its
+own number the paid docket carries that history with it, and the paper's
+distribution arrives as a bare entry-initial `DISTRIBUTED for Conference of …`
+naming no paper, which `dist-v2` reads as the petition's. Its date is what
+marks it: the Court cannot have distributed a petition it had not docketed. An
+entry dated on the docketed date counts, and where the entry or the docket has
+no fully specified date the entry is read as `dist-v2` reads it
+(`cert_signals.distribution_match`).
 
-Both parses share the rest of the machinery — the same capture group, the same
+The parses share the rest of the machinery — the same capture group, the same
 date parse, the same distinct-conference-date dedupe — so two counts of one
 docket differ by exactly which entries were read. The parse governs the
 trajectory **count** only: `distributed_for_conference`, the cohort key, stays
@@ -430,7 +442,13 @@ petition is on and a case must sit in one cohort rather than one per parse.
 
 `sal-v1` through `sal-v3` pin `dist-v1`; `sal-v4` pins `dist-v2` (below), and
 so do `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8` and the **active** `sal-v9`, which is also the reading the corpus's
-`distribution_count` column now holds. The active scorer's parse and the column's therefore agree, which is the
+`distribution_count` column now holds. `sal-v10` pins `dist-v3` and is
+registered, not active ([below](#sal-v10-sal-v9-reading-dist-v3)). The readers
+of the petition's own conferences that carry no parse argument (the relist
+trigger, the conference history, the count after a call for response, and the
+conference that considered the petition) read the default parse
+(`cert_signals.DEFAULT_DISTRIBUTION_PARSE`), so they mean the entries the
+column counts and move with it. The active scorer's parse and the column's therefore agree, which is the
 alignment that is load-bearing beyond banding: the relist-increment
 claim reads its prediction-time count from the frozen context (which follows the
 active scorer's parse) and its resolution-time count from the corpus column
@@ -1579,6 +1597,54 @@ them, with where each stands; the activation entry of
   under `sal-v9`, whose new latches are the moved pending rows and no others.
   Met: 1 new latch, 26-630's arrival, where `sal-v8` plans 0, and both refuse
   the same 258 rows.
+
+### `sal-v10`: `sal-v9` reading `dist-v3`
+
+`sal-v10` is `sal-v9` with the pinned distribution parse changed to `dist-v3`
+and nothing else: the score, the relist count, the writ scope, the cutpoints,
+the band vocabulary, the carve-in, the reachable ladder and the arrival draw
+are `sal-v9`'s, as the same callables. What moves is the input the relist
+count is read off. `dist-v3`'s matches are a subset of `dist-v2`'s and every
+registered band function is monotone in the count, so a row's `sal-v10` band
+is its `sal-v9` band or weaker, never stronger.
+
+`sal-v10` is **registered, not active**. `SALIENCE_VERSION` names `sal-v9` and
+`DEFAULT_DISTRIBUTION_PARSE` names `dist-v2`, so the live pass, every frozen
+band, the stored column and the readers of the petition's conferences are
+where they were. Registration puts a `sal-v10` cell in every `salience-replay`,
+counted under `dist-v3` off each reconstruction, and a `sal-v10` block in every
+pack rendered after it. That block is **not `sal-v10`'s pool** until the column
+is re-derived: the pack bands every version off the one stored column, which
+holds `dist-v2` counts, so the block equals the active `sal-v9` segments and no
+figure from it may be quoted as a `dist-v3` reading.
+
+**What the parse moves.** The registration's listing
+(`scripts/checks/docketed_bound_distribution_census.py`, over the frame and the
+read `rederive-distribution-counts` uses) and the rows it names are in
+[freeze-record.md](freeze-record.md). Each moved row's entries were read: on
+every one the distribution left out is a motion's or an application's, entered
+before the petition was docketed.
+
+**Activation.** `sal-v10` pins a parse the default does not name, so its
+activation is the three pieces of work [above](#the-distribution-parse),
+in that order, and one commit moving `SALIENCE_VERSION` and
+`DEFAULT_DISTRIBUTION_PARSE` together:
+
+- the stored column re-derived under `dist-v3` on run-repair's
+  `rederive-distribution-parse` pass, after the control pass under `dist-v2`
+  is read;
+- the flip, in one commit, promoted with the re-derivation and not after a
+  gap: until the default moves, a re-polled row is written back under
+  `dist-v2`, which the max latch takes;
+- the statpack rebuilt by the first metrics refresh after the flip's
+  promotion, and the relist tiers re-measured.
+
+The flip also moves the unversioned readers, since they follow the default.
+Two stored columns they feed are fill-in latched and are not re-derived by the
+pass above: `conference_history`, which keeps a step for the left-out
+conference on a moved row, and `distributed_after_call`. The moved rows are
+few enough to name, and what to do with those columns on them is the
+activation's to settle.
 
 ## Selection — deterministic rank-and-cap, sticky per conference
 

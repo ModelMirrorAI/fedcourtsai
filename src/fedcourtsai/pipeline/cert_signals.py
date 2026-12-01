@@ -893,15 +893,34 @@ _DISTRIBUTED_ENTRY_INITIAL_RE = re.compile(
 #: (:attr:`~fedcourtsai.pipeline.salience.SalienceScorer.distribution_parse`).
 #:
 #: Every parse captures the conference phrase in group 1 and is read with
-#: ``.search``, so the pattern is the whole of the difference between two
-#: versions — ``dist-v2``'s ``^`` anchor is what excludes an ancillary paper's
-#: distribution, and both feed the same date parse and same distinct-date dedupe
-#: below. The two counters — ingest's over a synthesized entry list, the
-#: snapshot reader's over a raw payload — both take their pattern from here, so
-#: a parse cannot move for only one of them.
+#: ``.search``. ``dist-v2``'s ``^`` anchor is what excludes an ancillary paper's
+#: distribution. ``dist-v3`` reads the same anchored phrase and also leaves out
+#: an entry dated before the docket's docketed date
+#: (:data:`DOCKETED_BOUND_PARSES`). All three feed the same date parse and the
+#: same distinct-date dedupe below. The two counters — ingest's over a
+#: synthesized entry list, the snapshot reader's over a raw payload — take
+#: their pattern and their docketed-date rule from here
+#: (:func:`distribution_match`), so a parse cannot move for only one of them.
 DISTRIBUTION_PARSES: Mapping[str, re.Pattern[str]] = MappingProxyType(
-    {"dist-v1": DISTRIBUTED_RE, "dist-v2": _DISTRIBUTED_ENTRY_INITIAL_RE}
+    {
+        "dist-v1": DISTRIBUTED_RE,
+        "dist-v2": _DISTRIBUTED_ENTRY_INITIAL_RE,
+        "dist-v3": _DISTRIBUTED_ENTRY_INITIAL_RE,
+    }
 )
+
+#: The parses that read a distribution as the petition's own only where its
+#: entry is dated on or after the docket's docketed date. A petition filed with
+#: a motion for leave (to file under seal, or out of time) first sits on the
+#: motion's docket, and the Clerk sends the *motion* to conference. Once the
+#: motion is granted and the petition is docketed under its own number, the
+#: paid docket carries the motion's history with it, and the motion's
+#: distribution arrives as a bare entry-initial "DISTRIBUTED for Conference of
+#: …" that names no paper. Its date is what marks it: the Court cannot have
+#: distributed a petition it had not yet docketed. An entry or a docket with no
+#: fully specified date is read as the entry-initial parse reads it, since
+#: there is then nothing to place the entry by.
+DOCKETED_BOUND_PARSES: frozenset[str] = frozenset({"dist-v3"})
 
 #: The parse every counter reads unless its caller names another — the reading
 #: the corpus's stored ``distribution_count`` column holds.
@@ -923,6 +942,32 @@ def distribution_pattern(parse: str) -> re.Pattern[str]:
         raise KeyError(
             f"unregistered distribution parse {parse!r}; registered: {registered}"
         ) from None
+
+
+def distribution_match(
+    parse: str, text: str, filed: date | None, docketed: date | None
+) -> re.Match[str] | None:
+    """The match ``parse`` reads a distribution off one entry by, or ``None``.
+
+    The whole of what a registered parse decides about an entry: its pattern,
+    and for a docketed-bound parse (:data:`DOCKETED_BOUND_PARSES`) whether the
+    entry predates the docketing. ``filed`` is the entry's own date and
+    ``docketed`` the docket's (:func:`docketed_date`); either left ``None``
+    leaves the docketed-date rule with nothing to place the entry by, and the
+    pattern alone decides. An unregistered label raises, as
+    :func:`distribution_pattern` does.
+    """
+    match = distribution_pattern(parse).search(text)
+    if match is None:
+        return None
+    if (
+        parse in DOCKETED_BOUND_PARSES
+        and filed is not None
+        and docketed is not None
+        and filed < docketed
+    ):
+        return None
+    return match
 
 
 def proceedings_entries(payload: Mapping[str, Any]) -> list[tuple[str, str | None]]:
@@ -981,6 +1026,18 @@ def entry_date(raw: str | None) -> date | None:
     except (ValueError, OverflowError, TypeError):
         return None
     return first if first == second else None
+
+
+def docketed_date(payload: Mapping[str, Any]) -> date | None:
+    """The day the Clerk docketed the matter under this number, or ``None``.
+
+    The live channel's ``DocketedDate``, read strictly (:func:`entry_date`).
+    ``None`` where the payload carries none or it is not a full date: a REST
+    record has no such field, and a payload reconstructed at a cutoff before
+    the docketing has had it cut.
+    """
+    raw = payload.get("DocketedDate")
+    return entry_date(str(raw)) if raw else None
 
 
 def cert_grant_date(payload: Mapping[str, Any]) -> date | None:
@@ -1046,10 +1103,13 @@ def snapshot_distribution_count(
     """
     if not snapshot_carries_proceedings(payload):
         return None
-    pattern = distribution_pattern(parse)
+    distribution_pattern(parse)  # an unregistered label raises on an empty docket too
+    docketed = docketed_date(payload)
+    bound = parse in DOCKETED_BOUND_PARSES and docketed is not None
     conferences: set[date] = set()
-    for text, _ in proceedings_entries(payload):
-        match = pattern.search(text)
+    for text, raw in proceedings_entries(payload):
+        filed = entry_date(raw) if bound else None  # read only where the rule needs it
+        match = distribution_match(parse, text, filed, docketed)
         if match is None:
             continue
         parsed = conference_date(match.group(1))
@@ -1165,9 +1225,25 @@ def sg_brief_date(payload: Mapping[str, Any]) -> date | None:
     return entry_date(proceedings_entries(payload)[position][1])
 
 
-#: A distribution of the petition itself: the entry-initial parse, which leaves out
-#: an ancillary paper's distribution ("Motion (…) DISTRIBUTED for Conference of …").
-_PETITION_DISTRIBUTED_RE = distribution_pattern("dist-v2")
+def _petition_distribution(
+    text: str, raw: str | None, docketed: date | None
+) -> re.Match[str] | None:
+    """A distribution of the petition itself, under the default parse.
+
+    The reading the corpus's ``distribution_count`` column holds
+    (:data:`DEFAULT_DISTRIBUTION_PARSE`), so every reader of the petition's
+    conferences below — the relist trigger, the conference history, the count
+    after a call for response, the conference that considered it — means the
+    same entries the count does, and moves with it when the default does.
+    ``raw`` is the entry's date string and ``docketed`` the docket's
+    (:func:`docketed_date`).
+    """
+    parse = DEFAULT_DISTRIBUTION_PARSE
+    if distribution_pattern(parse).search(text) is None:
+        return None
+    return distribution_match(parse, text, entry_date(raw), docketed)
+
+
 #: A call for response: takes a petition off the conference it was distributed for.
 _RESPONSE_REQUESTED_RE = re.compile(r"^\s*response\s+requested\b", re.I)
 #: A bare reschedule entry: takes a petition off the conference it was distributed for.
@@ -1267,8 +1343,8 @@ def distributions_after_call(payload: Mapping[str, Any]) -> int | None:
     The ingest latch behind the corpus's ``distributed_after_call`` column, the
     input sal-v5's relist count reads. ``None`` where the docket shows no dated
     call for response (:func:`call_for_response_date`). Otherwise the number of
-    distinct conference dates named by **petition** distributions (the
-    entry-initial ``dist-v2`` parse, the reading ``distribution_count`` holds)
+    distinct conference dates named by **petition** distributions (the default
+    parse, the reading ``distribution_count`` holds)
     filed strictly after the call, less any conference a distribution filed on
     or before the call, or undated, also names. Counted over the whole docket,
     as ``distribution_count`` is, so every conference counted here is one that
@@ -1278,10 +1354,11 @@ def distributions_after_call(payload: Mapping[str, Any]) -> int | None:
     called = call_for_response_date(payload)
     if called is None:
         return None
+    docketed = docketed_date(payload)
     after: set[date] = set()
     other: set[date] = set()
     for text, raw in proceedings_entries(payload):
-        match = _PETITION_DISTRIBUTED_RE.search(text)
+        match = _petition_distribution(text, raw, docketed)
         if match is None:
             continue
         conference = conference_date(match.group(1))
@@ -1298,14 +1375,15 @@ def distributions_after_call(payload: Mapping[str, Any]) -> int | None:
 def petition_distributions(payload: Mapping[str, Any], *, through: date) -> list[tuple[date, date]]:
     """Every petition distribution filed on or before ``through``: ``(filed, conference)``.
 
-    In docket order, under the entry-initial parse (``dist-v2``), so an
-    ancillary paper's distribution never appears; an entry whose date or
+    In docket order, under the default parse (:func:`_petition_distribution`),
+    so an ancillary paper's distribution never appears; an entry whose date or
     conference will not parse is skipped.
     """
+    docketed = docketed_date(payload)
     found: list[tuple[date, date]] = []
     for text, raw in proceedings_entries(payload):
         filed = entry_date(raw)
-        match = _PETITION_DISTRIBUTED_RE.search(text)
+        match = _petition_distribution(text, raw, docketed)
         if filed is None or match is None or filed > through:
             continue
         parsed = conference_date(match.group(1))
@@ -1403,10 +1481,10 @@ def first_relist_date(payload: Mapping[str, Any]) -> date | None:
     """When the Court first relisted the petition, or ``None``.
 
     The trigger of the cert stage's relist moment: the strict date
-    (:func:`entry_date`) of the first **petition** distribution (the
-    entry-initial ``dist-v2`` parse, so an ancillary paper's distribution never
-    counts) that names a later conference than the one before it, docketed after
-    that earlier conference and within :data:`RELIST_ENTRY_WINDOW` of it, where
+    (:func:`entry_date`) of the first **petition** distribution (the default
+    parse, so an ancillary paper's distribution never counts) that names a
+    later conference than the one before it, docketed after that earlier
+    conference and within :data:`RELIST_ENTRY_WINDOW` of it, where
     the earlier conference **sat on the petition**: no call for response or bare
     reschedule follows its distribution in docket order dated on or before the
     conference day. Docket order rather than date decides which distribution an
@@ -1420,6 +1498,7 @@ def first_relist_date(payload: Mapping[str, Any]) -> date | None:
     it. Only the first relist opens the moment; a later one is the same signal
     again.
     """
+    docketed = docketed_date(payload)
     previous: date | None = None  # the conference the latest distribution named
     taken_off = False  # whether an entry after that distribution took it off
     for text, raw in proceedings_entries(payload):
@@ -1430,7 +1509,7 @@ def first_relist_date(payload: Mapping[str, Any]) -> date | None:
             if previous is not None and taken is not None and taken <= previous:
                 taken_off = True
             continue
-        match = _PETITION_DISTRIBUTED_RE.search(text)
+        match = _petition_distribution(text, raw, docketed)
         if match is None:
             continue
         filed = entry_date(raw)
@@ -1467,8 +1546,8 @@ def conference_history(payload: Mapping[str, Any]) -> list[ConferenceStep] | Non
     """Every conference the petition was distributed for, in docket order, each classified.
 
     The ingest latch behind the corpus's ``conference_history`` column. Reads
-    the **petition** distributions (the entry-initial ``dist-v2`` parse, the
-    reading ``distribution_count`` holds), one step per distinct conference
+    the **petition** distributions (the default parse, the reading
+    ``distribution_count`` holds), one step per distinct conference
     date in the order the docket first names it, so the steps are exactly the
     conferences ``distribution_count`` counts and the relists among them are at
     most ``distribution_count - 1``. A later entry naming a conference already
@@ -1492,6 +1571,7 @@ def conference_history(payload: Mapping[str, Any]) -> list[ConferenceStep] | Non
     """
     if not snapshot_carries_proceedings(payload):
         return None
+    docketed = docketed_date(payload)
     steps: list[ConferenceStep] = []
     seen: set[date] = set()
     previous: date | None = None  # the conference the latest distribution named
@@ -1506,7 +1586,7 @@ def conference_history(payload: Mapping[str, Any]) -> list[ConferenceStep] | Non
             if previous is not None and taken is not None and taken <= previous:
                 taken_off = True
             continue
-        match = _PETITION_DISTRIBUTED_RE.search(text)
+        match = _petition_distribution(text, raw, docketed)
         if match is None:
             continue
         conference = conference_date(match.group(1))
@@ -1558,7 +1638,7 @@ def considering_conference(
 
     The conference is the one the petition was distributed for as at the run:
     the latest **petition** distribution filed on or before ``run_day``, read
-    under the entry-initial parse (``dist-v2``), so a "Motion (…) DISTRIBUTED"
+    under the default parse (:func:`_petition_distribution`), so a "Motion (…) DISTRIBUTED"
     entry for an ancillary paper never stands in for the petition's own
     conference, and never the current ``distributed_for_conference`` column. A
     later distribution or a reschedule entered before the run moves it. It

@@ -2085,8 +2085,8 @@ def test_alt_segments_carry_exactly_the_non_active_versions(
     fixture_corpus: FixtureCorpus,
 ) -> None:
     """The block exists for every non-active registered version — today, sal-v1,
-    sal-v2, the superseded sal-v3, sal-v4, sal-v6, sal-v7 and sal-v8 and the
-    never-activated sal-v5, beside the active sal-v9 — and never
+    sal-v2, the superseded sal-v3, sal-v4, sal-v6, sal-v7 and sal-v8, the
+    never-activated sal-v5 and the registered sal-v10, beside the active sal-v9 — and never
     repeats the active one, so a prediction frozen at any registered version
     keeps a published base rate."""
     pack = _pack(fixture_corpus)
@@ -2101,6 +2101,7 @@ def test_alt_segments_carry_exactly_the_non_active_versions(
             "sal-v6",
             "sal-v7",
             "sal-v8",
+            "sal-v10",
         }, versions
     payload = pack.model_dump(mode="json")
     assert all("alt_segments" in term for term in payload["terms"])
@@ -2127,6 +2128,7 @@ def test_a_second_version_publishes_its_own_bands_beside_the_active_ones(
             "sal-v6",
             "sal-v7",
             "sal-v8",
+            "sal-v10",
         }
         # Each version's own vocabulary, not the active scorer's — a band name
         # means something only under the function that assigned it.
@@ -2150,9 +2152,12 @@ def test_a_second_version_publishes_its_own_bands_beside_the_active_ones(
         # sal-v8's segments.
         assert [s.band for s in alts["sal-v8"].segments] == list(_BANDS)
         assert alts["sal-v8"].segments == term.segments
+        # The pack bands every version off the one stored column, so sal-v10,
+        # which is sal-v9 under another parse pin, pools the active segments.
+        assert alts["sal-v10"].segments == term.segments
     # And it survives serialization rather than being dropped by the wrap serializer.
     payload = pack.model_dump(mode="json")
-    assert all(len(term["alt_segments"]) == 9 for term in payload["terms"])
+    assert all(len(term["alt_segments"]) == 10 for term in payload["terms"])
 
 
 def test_both_versions_count_the_same_rows_into_their_own_bands(

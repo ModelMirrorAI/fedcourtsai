@@ -211,6 +211,9 @@ def test_the_carve_out_set_is_exactly_the_strongest_band(version: str) -> None:
         "sal-v8": ("federal", "high"),
         # sal-v9 is sal-v8 with the carve-in read through caption-v6.
         "sal-v9": ("federal", "high"),
+        # sal-v10 carves with sal-v9's own predicate: the parse pin moves the
+        # count a band is read off, never the always-include rule.
+        "sal-v10": ("federal", "high"),
         # Indexed, never `.get` with a self-satisfying fallback: a prefix
         # compared against a prefix of its own length passes for any version,
         # so a new registration must state its carve prefix here or KeyError.
@@ -1943,6 +1946,7 @@ def test_a_second_version_is_reachable_and_the_active_one_is_unchanged(
         SALIENCE_VERSION,
         "sal-toy",
         "sal-v1",
+        "sal-v10",
         "sal-v2",
         "sal-v3",
         "sal-v4",
@@ -2285,6 +2289,7 @@ def test_every_registered_scorer_pins_a_registered_distribution_parse(version: s
         "sal-v7": "dist-v2",
         "sal-v8": "dist-v2",
         "sal-v9": "dist-v2",
+        "sal-v10": "dist-v3",
     }
     assert SCORERS[version].distribution_parse in DISTRIBUTION_PARSES
     assert SCORERS[version].distribution_parse == expected[version]

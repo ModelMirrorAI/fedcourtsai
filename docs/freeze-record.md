@@ -22927,3 +22927,129 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-judgment-date-note' in {b.name for b in H})"`
     prints `True`.
+
+- **`dist-v3` and `sal-v10` registered, inactive; recorded 2026-12-01.** No
+  freeze commit belongs to this entry, on the `sal-v9` registration's
+  pattern: the salience version sits outside the process digest, carries its
+  own data-visible boundary (`context.salience_version`), and a registration
+  re-blesses nothing. `uv run fedcourts process-digest --all` prints the same
+  digests before and after this change, and no harness boundary is
+  registered. `SALIENCE_VERSION` stays `sal-v9` and
+  `cert_signals.DEFAULT_DISTRIBUTION_PARSE` stays `dist-v2`, so nothing the
+  live pass counts, selects, latches or stamps moves, and no cell's frozen
+  count or band moves; `statpack.json` and `salience-replay.json` carry a
+  further version's bands from their next render. No prompt text or other
+  digest input changes.
+
+  **What `dist-v3` is.** `dist-v2`, the entry-initial reading of
+  "DISTRIBUTED for Conference of …", which also leaves out an entry dated
+  before the docket's docketed date (the live payload's `DocketedDate`). An
+  entry dated on the docketed date counts. Where the entry or the docket
+  carries no fully specified date the entry is read as `dist-v2` reads it.
+  `dist-v1` and `dist-v2` are unchanged. Both counters, ingest's and the
+  snapshot reader's, read the rule from one function
+  (`cert_signals.distribution_match`).
+
+  **What `sal-v10` is.** `sal-v9`'s score, relist count, writ scope,
+  cutpoints, band vocabulary, carve-in, reachable ladder and arrival draw, as
+  the same callables, with the parse pin changed to `dist-v3`.
+
+  **Why.** Predict run `20261126T141900Z` froze `distribution_count` 2 and
+  band `elevated` on 26-502 (`scotus/9026000502`), and all three predictors
+  flagged it. The petition was filed with a motion for leave to file under
+  seal (26M23). The Clerk distributed the motion for the conference of
+  2026-10-09, the motion was granted on 2026-10-13, and the petition was
+  docketed on 2026-10-15 and first distributed, on 2026-11-24, for the
+  conference of 2026-12-11. The paid docket carries the motion's distribution
+  as a bare entry-initial entry naming no paper, so `dist-v2` counts it and
+  reads a petition that has never been to conference as relisted once. The
+  entry's date is what marks it: the Court cannot have distributed a
+  petition it had not docketed.
+
+  **What the parse moves.** On the blob
+  `74c32d5ba8c75a21ea49fdf674548f622d99b49a42573d1408533ae61e1dba92` (newest
+  pull 2026-11-30, newest stored snapshot row 2026-07-13), payloads read from
+  the per-case content store on 2026-12-01, `uv run python
+  scripts/checks/docketed_bound_distribution_census.py` reads the latest
+  live-shaped snapshot of each of the 59,982 live-slice SCOTUS rows, the
+  frame `rederive-distribution-counts` writes over; 16 are unobservable. Two
+  readings of each snapshot, `dist-v2` against `dist-v3`:
+  - 52 rows count differently, every one lower by exactly one conference and
+    none higher: 41 resolved and 11 pending.
+  - 48 of the 52 change band under `sal-v9`'s band function: 45 `elevated`
+    to `baseline` (8 pending, 37 resolved) and 3 `high` to `elevated`, all
+    resolved. The other 4 keep their band: 3 pending rows falling from one
+    distribution to none, and one resolved `state` row.
+  - 23 of the 52 are in the distribution census's frame (the gate's scored
+    segment with a parseable Term): 4 pending, 19 resolved. 20 of the 23
+    change band, all `elevated` to `baseline`, 2 pending and 18 resolved. The
+    other 29 are outside the scored segment, in forma pauperis dockets for
+    the most part, and carry no scored band.
+  - Each of the 52 dockets' entries dated before its docketed date were
+    read. On every one the distribution left out is another paper's, entered
+    before the petition was docketed: on 45, a motion's (for leave to file
+    the petition under seal or out of time, or to proceed as a veteran), on
+    7, an application's referred to the Court, one docket carrying both
+    kinds of paper. No moved docket shows a distribution of the petition
+    itself before its docketing.
+  - The 11 pending rows are 26-461, 26-463, 26-502, 26-670, 26-5748,
+    26-5750, 26-5766, 26-5774, 26-5807, 26-5808 and 26-5873.
+  - Four moved dockets hold committed forecasts of
+    `evt-petition-disposition`, each frozen on the `dist-v2` count: 26-502
+    and 26-461, pending, three forecasts each; 26-462, resolved, three; and
+    26-173, resolved, six over two runs. This registration moves none of
+    them and decides nothing about them.
+
+  The same listing counts 27 rows whose stored column differs from a
+  `dist-v2` recount of the newest snapshot. That is the distance between the
+  blob and the content store on the day of the read, not the parse: the
+  dry run `uv run fedcourts rederive-distribution-counts --parse dist-v3`
+  on the same blob would rewrite 79 rows, 54 down and 25 up, and reports 20
+  band moves in the census frame, every one `elevated` to `baseline`.
+
+  **What it does not show.** `distribution-census --candidate-parse dist-v3`,
+  the two-reading matrix over the gate's scored segment, was not run to
+  completion for this entry; the figures above are the listing's, over the
+  wider frame, with its census-frame sub-count. The entry measures which
+  rows move and that each move is right on its entries. It does not measure
+  selection: no `salience-replay` was read, and with 20 band moves on a
+  14,300-row frame a replay has close to no power to license or refuse the
+  parse on recall. The bar an activation clears is the rule's outcome-free
+  precision, here 52 of 52 on the entries read. The relist-tier rates are
+  not re-measured.
+
+  **Not owed by this registration, owed by an activation**
+  (`docs/salience.md`, the `sal-v10` section): the control pass and the
+  re-derivation of the stored column on run-repair's
+  `rederive-distribution-parse` pass; the commit moving `SALIENCE_VERSION`
+  and `DEFAULT_DISTRIBUTION_PARSE` together, which also moves the readers
+  of the petition's conferences that follow the default; the statpack
+  rebuild and the tier re-measure; what becomes of `conference_history` and
+  `distributed_after_call` on the moved rows, which are fill-in latched; and
+  the reading of the committed forecasts frozen on the `dist-v2` count.
+  Until the activation, 26-502 stays at count 2 and band `elevated`.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.pipeline.salience import
+    SALIENCE_VERSION, SCORERS; from fedcourtsai.pipeline.cert_signals import
+    DEFAULT_DISTRIBUTION_PARSE, DISTRIBUTION_PARSES;
+    print(SALIENCE_VERSION, DEFAULT_DISTRIBUTION_PARSE,
+    SCORERS['sal-v10'].distribution_parse, 'dist-v3' in
+    DISTRIBUTION_PARSES)"` prints `sal-v9 dist-v2 dist-v3 True`;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings as g; from
+    fedcourtsai.pipeline.cert_signals import snapshot_distribution_count as
+    n; s = g(); c = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); p =
+    corpus.latest_live_snapshot(c, 'scotus/9026000502')[1]; print(n(p,
+    parse='dist-v2'), n(p, parse='dist-v3'))"` prints `2 1`, while the
+    petition's docket still shows both distributions;
+  - after the first post-promotion metrics refresh, `jq -r
+    '[.terms[].alt_segments[].salience_version] | unique | join(" ")'
+    metrics/statpack.json` includes `sal-v10` and `.terms[].salience_version`
+    stays `sal-v9`.
