@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75074351",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Provisioned docket and RECAP text",
+    "CourtListener MCP",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "The removal notice identifies each cause of action and the claimed basis for statutory damages.",
+    "The Garcia order and settlement notice provide a procedural comparison."
+  ],
+  "gaps": [
+    "The corrected complaint at ECF 6-2 had no accessible text."
+  ]
+}

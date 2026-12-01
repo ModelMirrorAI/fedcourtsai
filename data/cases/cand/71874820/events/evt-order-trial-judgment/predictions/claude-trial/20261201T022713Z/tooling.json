@@ -1,0 +1,12 @@
+{
+  "case_id": "cand/71874820",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq over the snapshot", "courtlistener call_endpoint (docket-entries, recap-documents)", "courtlistener read_document", "fedcourts validate"],
+  "helpful": ["Snapshot plain_text for the Ninth Circuit opinion and the motion-to-dismiss briefing", "read_document for the 30 November order the snapshot held no text for"],
+  "gaps": ["Entry 142 (order on the motion to dismiss) had an empty description and no text in the snapshot; several recent entries have blank docket text", "No transcript of the 20 November 2026 hearing"],
+  "notes": "The newest order was the decisive input and was only reachable by retrieval."
+}

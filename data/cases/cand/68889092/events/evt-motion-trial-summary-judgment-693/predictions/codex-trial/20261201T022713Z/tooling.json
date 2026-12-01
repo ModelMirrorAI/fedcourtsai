@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/68889092",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Python snapshot inspection",
+    "CourtListener MCP search and document reader",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Public briefs and the court\u2019s hearing questions in the snapshot",
+    "Appellate opinion text and district orders from RECAP"
+  ],
+  "gaps": [
+    "The public briefs have redactions, and ECF 922 has no hearing transcript text in the snapshot."
+  ]
+}

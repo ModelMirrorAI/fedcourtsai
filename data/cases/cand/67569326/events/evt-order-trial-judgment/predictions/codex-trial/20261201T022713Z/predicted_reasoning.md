@@ -1,0 +1,3 @@
+Judge Chhabria will leave a factual dispute for trial on at least some of the authors’ books. The torrent logs will support an inference that Meta sent portions of those books to other users, while the parties’ experts will dispute what a recipient could reconstruct. The earlier fair-use ruling on copies made for Llama training will stand. Sending another user a readable copy serves a different purpose and could substitute for a sale (ECF 598, 700, 714, 716).
+
+I expect the parties to settle the remaining torrenting claims before a jury decides which books Meta distributed or helped others copy. Kadrey will close on agreed terms, with neither side obtaining a contested final judgment on those claims.

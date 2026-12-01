@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/67569326",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Provisioned docket and RECAP text",
+    "CourtListener MCP opinion search and document reading",
+    "fedcourts paths and cell validation"
+  ],
+  "helpful": [
+    "The complaint, answer and orders identify the claims left for judgment.",
+    "The October conference minutes distinguish the Kadrey class proceedings from the scheduled individual trials."
+  ],
+  "gaps": [
+    "The next round of summary-judgment briefs on the torrenting claims was still forthcoming."
+  ]
+}

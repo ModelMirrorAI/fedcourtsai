@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75048637",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-order-trial-judgment",
+      "message": "The snapshot header and trial.json list initial assignee Magistrate Judge Cisneros. Master ECF 77 relates this case to 3:26-cv-03701-JSC, and Judge Corley signed M.L. ECF 18 applying the master briefing to this action. The related_dockets field omits that master docket (cand/73260511)."
+    }
+  ]
+}

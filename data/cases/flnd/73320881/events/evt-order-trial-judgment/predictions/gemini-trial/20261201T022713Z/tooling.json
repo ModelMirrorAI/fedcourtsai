@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "flnd/73320881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": true,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Provisioned snapshot 2026-11-28.json carried full plain text of the Complaint (#1), status/Rule 26(f) reports (#19, #20), OpenAI's Motion to Dismiss (#33), Plaintiff's Opposition (#46), and the Clark Declaration (#52-1).",
+    "CourtListener MCP read_document retrieved both court-accepted amicus briefs on docket 73320881 (#57-1 NetChoice/Chamber of Progress and #69-1 Law Professors) as well as Judge Conway's full May 21, 2025 Rule 12(b)(6) order (#115) in Garcia v. Character Technologies, Inc. (flmd/69300919).",
+    "CourtListener docket-entries lookups confirmed Garcia's subsequent settlement and October 2026 dismissal with prejudice (#278, #280) and verified that no post-snapshot orders have issued in Joshi."
+  ],
+  "gaps": [
+    "RECAP lacks archived PDFs/plain_text for OpenAI's November 3, 2026 reply brief (#67), the November 5, 2026 First Joint Discovery Status Report (#71), the November 24, 2026 Consolidated Motion to Dismiss the companion First Amended Complaints (#75), and the chat-log exhibit attachment (#33-2 / #52-2)."
+  ],
+  "notes": "Three companion case_id values in record/trial.json returned empty dockets on CourtListener; active N.D. Fla. docket IDs were resolved via CourtListener RECAP search and ranged corpus query and noted in flags.json."
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "cand/72199828",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq over the provisioned snapshot", "fedcourts validate"],
+  "helpful": ["Snapshot carried the text of the post-hearing order (ECF 141) and the signed joint status report (ECF 144), which settle the question."],
+  "gaps": ["The snapshot does not show which motion a 'Terminate Motions' utility event applied to; the hearing transcript (ECF 142) is not available."],
+  "notes": "Provisioning's already-decided screen appears to have missed a stipulated moot denial recorded in a scheduling order."
+}

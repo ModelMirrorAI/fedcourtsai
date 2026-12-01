@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/71997720",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint)",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full plain_text in provisioned snapshot 2026-11-28.json for the First Amended Complaint (Dkt. 44), complete Rule 12(b)(6) briefing (Dkts. 58, 59, 68), Case Management Plan (Dkt. 65), supplemental authority notices (Dkts. 71, 80), and November 2026 discovery letters (Dkts. 91, 93, 94).",
+    "CourtListener MCP docket-entries lookup on companion case Chicago Tribune Co. v. Perplexity AI, Inc. (docket 71996467), which surfaced the full text of Judge Preska's cross-docketed November 25, 2026 discovery order corresponding to Entry #104."
+  ],
+  "gaps": [
+    "Entries 95-104 (Nov. 20-25, 2026) in snapshot 2026-11-28.json had empty docket descriptions and no plain_text in RECAP.",
+    "CourtListener MCP hit shared 300/hour HTTP 429 rate limits on four calls when checking parallel Perplexity dockets.",
+    "No empirical federal district-court disposition base-rate table by nature-of-suit (e.g., NOS 820 Copyright in S.D.N.Y.) in the local CLI."
+  ],
+  "notes": "Descending sort on entry_number in CourtListener docket-entries places null entry_number rows first; sorting by -id cleanly retrieves the most recent docket entries."
+}

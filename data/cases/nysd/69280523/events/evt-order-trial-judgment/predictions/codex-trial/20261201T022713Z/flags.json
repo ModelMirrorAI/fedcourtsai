@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/69280523",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-order-trial-judgment",
+      "message": "In its preliminary statement at ECF 80, Perplexity expressly predicted a defense win. I encountered that statement while reading the provisioned answer and gave the party\u2019s prediction no weight."
+    }
+  ]
+}

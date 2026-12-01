@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "arwd/74767532",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "courtlistener-mcp search", "courtlistener-mcp call_endpoint"],
+  "helpful": ["Complaint text inside the removal notice in the snapshot", "JPML docket entries via MCP"],
+  "gaps": ["Entries 30-33 (stay order, coordination order, initial scheduling order) have no docket text or document text, so the case's current posture had to be inferred from document labels"],
+  "notes": "trial.json lists three companion dockets; the JPML docket shows more related W.D. Ark. actions."
+}

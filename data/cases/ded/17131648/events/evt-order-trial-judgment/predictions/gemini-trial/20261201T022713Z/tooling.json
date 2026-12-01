@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ded/17131648",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts cell-outputs",
+    "fedcourts validate",
+    "mcp_courtlistener_get_endpoint_schema",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Provisioned snapshot 2026-11-30.json embedded full plain_text for virtually all critical opinions, pleadings, pretrial orders, and briefs (D.I. 1, 170, 225, 541, 547, 633, 669, 770, 787, 791, 794, 796, 804).",
+    "record/trial.json explicitly linked related appeal ca3/70622297 (No. 25-2153), enabling immediate retrieval of the Third Circuit's September 29-30, 2026 precedential affirmance and ROSS's November 3, 2026 rehearing en banc petition via CourtListener MCP."
+  ],
+  "gaps": [
+    "Attachments D.I. 795-1 and D.I. 795-2 (Thomson Reuters's proposed jury instructions and proposed verdict form) had empty plain_text in the RECAP snapshot, though ROSS's proposed verdict form (D.I. 794) and the Joint Amended Proposed Pretrial Order (D.I. 796) had full text.",
+    "fedcourts query --judge triggers many ranged HTTP reads across the SCOTUS corpus blob when no local corpus.db is pulled."
+  ],
+  "notes": "Forward trial-judgment prediction informed by both the complete D. Del. summary-judgment/pretrial record and the Third Circuit's September 2026 precedential affirmance in No. 25-2153."
+}

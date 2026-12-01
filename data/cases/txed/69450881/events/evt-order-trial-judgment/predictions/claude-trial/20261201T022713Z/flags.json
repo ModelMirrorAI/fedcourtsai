@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/69450881",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-order-trial-judgment",
+      "message": "Forward cell appears mis-provisioned: the event is already decided in the provisioned snapshot (2026-11-19). Docket entry 118 (filed 2026-10-21) is an order signed by Judge Gilstrap granting the parties' joint motion to dismiss (entry 117), dismissing all claims with prejudice after a settlement, and directing the clerk to close the case. The entry descriptions for 114-118 are empty in the snapshot and the header's date_terminated is null, which may be why the screen missed it; the order's text is in plain_text. I read that order before forecasting. My forecast rests on the pre-decision record (notice of settlement at entry 106 and the stays at 107, 111, 113), which points the same way, but the cell should be discounted."
+    }
+  ]
+}

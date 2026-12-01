@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "nysd/68878697",
+  "run_id": "20261201T022713Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "Python for snapshot text",
+    "CourtListener MCP",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "The snapshot contains the signed partial dismissals. The companion docket pointer led to Udio\u2019s admission about licensing terms."
+  ],
+  "gaps": [
+    "ECF 192 has no substantive docket description or extracted text in the snapshot."
+  ]
+}
