@@ -838,10 +838,6 @@ class _Docketing(NamedTuple):
     filed: Mapping[int, date | None]
 
 
-#: No dates to place an entry by: a docketed-bound parse then reads by pattern alone.
-_UNDATED = _Docketing(None, {})
-
-
 def _docketing(payload: Mapping[str, Any]) -> _Docketing:
     """The strict dates of a live payload (:class:`_Docketing`)."""
     return _Docketing(

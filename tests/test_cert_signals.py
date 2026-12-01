@@ -31,7 +31,7 @@ from fedcourtsai.pipeline.cert_signals import (
 )
 from fedcourtsai.pipeline.historical import _payload_disposition
 from fedcourtsai.pipeline.ingest import (
-    _UNDATED,
+    _Docketing,
     _docketing,
     _live_distribution_count,
     _live_entries,
@@ -946,6 +946,9 @@ _ANCILLARY_DISTRIBUTIONS = (
     "Application (23A242) DISTRIBUTED for Conference of 5/19/2026.",
     "Suggestion of mootness DISTRIBUTED for Conference of 5/19/2026.",
 )
+
+#: No dates to place an entry by: a docketed-bound parse then reads by pattern alone.
+_UNDATED = _Docketing(None, {})
 
 #: The petition's own distribution, which the clerk always enters entry-initial.
 _OWN_DISTRIBUTION = "DISTRIBUTED for Conference of 3/24/2023."
