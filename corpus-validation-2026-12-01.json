@@ -9,15 +9,15 @@
       "problems": []
     },
     {
-      "checked": 2154436,
-      "detail": "2154436 rows vs baseline 2154436",
+      "checked": 2154443,
+      "detail": "2154443 rows vs baseline 2154436",
       "failures": 0,
       "name": "row_count_monotonic",
       "passed": true,
       "problems": []
     },
     {
-      "checked": 4312359,
+      "checked": 4312373,
       "detail": "",
       "failures": 0,
       "name": "required_columns_non_empty",
@@ -25,7 +25,7 @@
       "problems": []
     },
     {
-      "checked": 2154436,
+      "checked": 2154443,
       "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
       "failures": 0,
       "name": "docket_numbers_carry_no_capital_marking",
@@ -33,7 +33,7 @@
       "problems": []
     },
     {
-      "checked": 2154436,
+      "checked": 2154443,
       "detail": "every stored weight is 1 or unset",
       "failures": 0,
       "name": "sample_weights_are_unit",
@@ -57,7 +57,7 @@
       "problems": []
     },
     {
-      "checked": 2154436,
+      "checked": 2154443,
       "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-01); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
       "failures": 75,
       "name": "case_dates_ordered",
@@ -86,36 +86,15 @@
       ]
     },
     {
-      "checked": 4309286,
+      "checked": 4309300,
       "detail": "",
-      "failures": 20,
+      "failures": 0,
       "name": "domain_values_valid",
-      "passed": false,
-      "problems": [
-        "event ('arwd/74767532', 'evt-order-trial-judgment') is in untracked court 'arwd'",
-        "event ('cand/66831340', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/67569326', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/68889092', 'evt-motion-trial-summary-judgment-693') is in untracked court 'cand'",
-        "event ('cand/68889092', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/69013420', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/71112094', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/71874820', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/72199828', 'evt-motion-trial-dismissal-103') is in untracked court 'cand'",
-        "event ('cand/74816200', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/75048637', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('cand/75074351', 'evt-order-trial-judgment') is in untracked court 'cand'",
-        "event ('ded/17131648', 'evt-order-trial-judgment') is in untracked court 'ded'",
-        "event ('flnd/73320881', 'evt-order-trial-judgment') is in untracked court 'flnd'",
-        "event ('nysd/68878697', 'evt-order-trial-judgment') is in untracked court 'nysd'",
-        "event ('nysd/69280523', 'evt-order-trial-judgment') is in untracked court 'nysd'",
-        "event ('nysd/71997720', 'evt-motion-trial-dismissal-57') is in untracked court 'nysd'",
-        "event ('nysd/71997720', 'evt-order-trial-judgment') is in untracked court 'nysd'",
-        "event ('paed/73583744', 'evt-order-trial-judgment') is in untracked court 'paed'",
-        "event ('txed/69450881', 'evt-order-trial-judgment') is in untracked court 'txed'"
-      ]
+      "passed": true,
+      "problems": []
     },
     {
-      "checked": 4312359,
+      "checked": 4312373,
       "detail": "",
       "failures": 0,
       "name": "no_duplicate_cases_or_events",
@@ -243,9 +222,9 @@
       "problems": []
     }
   ],
-  "corpus_events": 2154850,
-  "corpus_rows": 2154436,
-  "ok": false,
+  "corpus_events": 2154857,
+  "corpus_rows": 2154443,
+  "ok": true,
   "schema_version": "1.0",
   "skipped": false
 }
