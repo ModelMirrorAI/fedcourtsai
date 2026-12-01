@@ -718,13 +718,13 @@
     }
   ],
   "discovery": {
-    "ok": false,
+    "ok": true,
     "streams": [
       {
         "alarms": [],
         "checked_on": "2026-12-01",
-        "cursor": 693,
-        "frontier": 693,
+        "cursor": 696,
+        "frontier": 696,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -740,8 +740,8 @@
       {
         "alarms": [],
         "checked_on": "2026-12-01",
-        "cursor": 6261,
-        "frontier": 6261,
+        "cursor": 6273,
+        "frontier": 6273,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -755,19 +755,15 @@
         "stream": "ifp"
       },
       {
-        "alarms": [
-          "26A767 served past an unserved run the sequential probe stops at"
-        ],
+        "alarms": [],
         "checked_on": "2026-12-01",
-        "cursor": 760,
-        "frontier": 760,
-        "holes": 2,
+        "cursor": 773,
+        "frontier": 773,
+        "holes": 4,
         "holes_reprobed": 2,
         "holes_serving": [],
-        "lookahead_hits": [
-          767
-        ],
-        "newest_filed": "2026-11-30",
+        "lookahead_hits": [],
+        "newest_filed": "2026-12-01",
         "outside_serial": 716,
         "outside_source": "miscellaneous-order 2026-11-19",
         "problems": [],
