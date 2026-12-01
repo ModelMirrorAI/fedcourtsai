@@ -922,8 +922,8 @@ def check_domain_values(
     tracked-court half is skipped
     when no court set is supplied, keeping the verdict a pure function of its inputs.
     ``admitted_case_ids`` are cases admitted by name rather than by court (the AI
-    watchlist's dockets): their rows may sit in an untracked court, and no other
-    row of that court may.
+    watchlist's dockets): their case rows and their events may sit in an untracked
+    court, and no other row of that court may.
     """
     checked = corpus.count(conn) + corpus.event_count(conn)
     problems: list[str] = []
@@ -970,8 +970,8 @@ def check_domain_values(
             problems.append(f"case {r['case_id']!r} is in untracked court {r['court']!r}")
         for r in conn.execute(
             f"SELECT case_id, event_id, court FROM events WHERE court NOT IN ({court_ph}) "
-            f"ORDER BY case_id, event_id LIMIT ?",
-            (*courts, _MAX_PROBLEMS),
+            f"{admitted_clause}ORDER BY case_id, event_id LIMIT ?",
+            (*courts, *admitted, _MAX_PROBLEMS),
         ):
             problems.append(
                 f"event ({r['case_id']!r}, {r['event_id']!r}) is in untracked court {r['court']!r}"

@@ -1021,11 +1021,7 @@ def test_untracked_court_fails_when_set_supplied(tmp_path: Path) -> None:
 
 def test_a_case_admitted_by_name_may_sit_in_an_untracked_court(tmp_path: Path) -> None:
     db = tmp_path / "corpus.db"
-    _seed_corpus(db)  # corpus court is ca9
-    with corpus.connect(db) as conn:
-        # The watchlist pass stores no events; an event's court is held strictly.
-        conn.execute("DELETE FROM events")
-        conn.commit()
+    _seed_corpus(db)  # corpus court is ca9, and the case carries one event
     admitted = run_corpus_validation(
         corpus_db_path=db,
         data_root=tmp_path / "data",
@@ -1042,6 +1038,35 @@ def test_a_case_admitted_by_name_may_sit_in_an_untracked_court(tmp_path: Path) -
     )
     assert _verdict_by_check(admitted)[CHECK_DOMAIN_VALUES] is True
     assert _verdict_by_check(other)[CHECK_DOMAIN_VALUES] is False
+
+
+def test_an_event_in_an_untracked_court_needs_its_own_case_admitted(tmp_path: Path) -> None:
+    # Admission is by case, never by court: an admitted docket's event passes, and
+    # another case's event in the same untracked court still fails.
+    db = tmp_path / "corpus.db"
+    _seed_corpus(db)  # ca9/1 and its event, in ca9
+    with corpus.connect(db) as conn:
+        corpus.upsert_events(
+            conn,
+            [
+                corpus.CorpusEvent(
+                    event_id="evt-motion-stay",
+                    case_id="ca9/2",
+                    court="ca9",
+                    kind=EventKind.motion,
+                )
+            ],
+        )
+    verdict = run_corpus_validation(
+        corpus_db_path=db,
+        data_root=tmp_path / "data",
+        today=TODAY,
+        tracked_courts=["ca1"],
+        admitted_case_ids=frozenset({"ca9/1"}),
+    )
+    check = next(c for c in verdict.checks if c.name == CHECK_DOMAIN_VALUES)
+    assert not check.passed
+    assert check.problems == ["event ('ca9/2', 'evt-motion-stay') is in untracked court 'ca9'"]
 
 
 def test_tracked_court_passes(tmp_path: Path) -> None:

@@ -154,8 +154,9 @@ already holds for a document, and an incremental read, which never leaves text
 out, fills it for an entry that changes; a document that first arrives on such
 a page is stored without its text until its entry changes. The run prints, per
 docket, how many pages were read that way. Like pull, a run stops at a wall-clock budget or a run
-of transient failures and defers the rest. Corpus validation accepts these rows
-outside the tracked courts by name, and no other row of those courts. A refresh
+of transient failures and defers the rest. Corpus validation accepts these dockets'
+case rows and their events outside the tracked courts by name, and no other
+row of those courts. A refresh
 that finds entries the stored docket lacked records the significant ones
 (`fedcourtsai.ai_activity`: opinions, judgments, rulings on principal motions,
 those motions, complaints, appeals, settlements and dismissals; routine business
