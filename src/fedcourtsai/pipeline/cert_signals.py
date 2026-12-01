@@ -925,7 +925,7 @@ DOCKETED_BOUND_PARSES: frozenset[str] = frozenset({"dist-v3"})
 
 #: The parse every counter reads unless its caller names another — the reading
 #: the corpus's stored ``distribution_count`` column holds.
-DEFAULT_DISTRIBUTION_PARSE = "dist-v2"
+DEFAULT_DISTRIBUTION_PARSE = "dist-v3"
 
 
 def distribution_pattern(parse: str) -> re.Pattern[str]:

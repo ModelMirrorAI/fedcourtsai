@@ -287,7 +287,7 @@ widening under the old label would re-point a published constant at a
 population it was never measured on.
 
 `sal-v3` is a **frozen, superseded** scorer: `sal-v4` below is `sal-v3` read
-under a second distribution parse, and the active version is `sal-v9`. Everything in
+under a second distribution parse, and the active version is `sal-v10`. Everything in
 this section is `sal-v3`'s own record — the caption widening it registered, the
 review that licensed it, and the pools its frozen predictions still replay
 against — and none of it moved when the pointer did. Registration and activation are separate
@@ -441,9 +441,9 @@ unversioned, because an ancillary paper is distributed for the conference the
 petition is on and a case must sit in one cohort rather than one per parse.
 
 `sal-v1` through `sal-v3` pin `dist-v1`; `sal-v4` pins `dist-v2` (below), and
-so do `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8` and the **active** `sal-v9`, which is also the reading the corpus's
-`distribution_count` column now holds. `sal-v10` pins `dist-v3` and is
-registered, not active ([below](#sal-v10-sal-v9-reading-dist-v3)). The readers
+so do `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8` and `sal-v9`. The **active**
+`sal-v10` pins `dist-v3` ([below](#sal-v10-sal-v9-reading-dist-v3)), which is
+also the reading the corpus's `distribution_count` column holds. The readers
 of the petition's own conferences that carry no parse argument (the relist
 trigger, the conference history, the count after a call for response, and the
 conference that considered the petition) read the default parse
@@ -979,7 +979,7 @@ as
 (`pipeline.salience.call_for_response_superseded`.) `distributed_after_call` is
 a withheld corpus column the live poll latches at ingest
 (`cert_signals.distributions_after_call`): the distinct conference dates named
-by petition distributions (the `dist-v2` reading `distribution_count` holds)
+by petition distributions (the `dist-v3` reading `distribution_count` holds)
 filed strictly after the first call for response, less any conference that a
 distribution filed on or before the call, or undated, also names. `NULL` means
 the docket shows no dated call. So `s = 1` says the petition was distributed
@@ -1021,7 +1021,7 @@ entry, read past an extension application), fill-in latched and kept off the
 (`corpus.RETRIEVAL_WITHHELD_COLUMNS`). The release's sensitivity line reads the
 same entry through the same reader, so the two never disagree about which
 dockets are writs. The scope is `sal-v5`'s and `sal-v6`'s, not Tier 0: a writ
-stays in predict scope, and under the active `sal-v9`, whose segment is `sal-v6`'s, it is neither scored nor
+stays in predict scope, and under the active `sal-v10`, whose segment is `sal-v6`'s, it is neither scored nor
 selected. The live pass stamps it with the active version and no score, so the
 gate reads it as deferred, not as a row no pass has reached, which the gate's
 fail-open would fund; a writ latched under `sal-v4` keeps its latch, since the
@@ -1090,7 +1090,7 @@ statpack's risk sets rest on holds, as under `sal-v3` and `sal-v4`.
 `sal-v6` is a **frozen, superseded** scorer: `sal-v7` below is `sal-v6` read
 through `caption-v4`, and its bands stay published in `alt_segments` for the
 cells that froze them. It
-pins `dist-v2`, the parse `DEFAULT_DISTRIBUTION_PARSE` already names, so the
+pins `dist-v2`, the default parse at its activation, so the
 flip moved one constant. It was registered inactive first, on the pattern
 `sal-v5` set, and the back-fill state above reads the same for it: a past-Term
 `sal-v6` pool measures the registered rule only on a pack rendered after the
@@ -1166,8 +1166,8 @@ class through `caption-v4` exactly as `sal-v6` reads it through `caption-v2`.
 
 `sal-v7` is a **frozen, superseded** scorer: `sal-v8` below is `sal-v7` read
 through `caption-v5`, and its bands stay published in `alt_segments` for the
-cells that froze them. It pins `dist-v2`, the parse `DEFAULT_DISTRIBUTION_PARSE`
-already names, so its flip moved one constant. It was registered inactive
+cells that froze them. It pins `dist-v2`, the default parse at its activation,
+so its flip moved one constant. It was registered inactive
 first, which put its bands in every rendered pack's `alt_segments`, its cells
 in every `salience-replay` and its frame in the distribution census before any
 selection read it. The activation record is in
@@ -1466,13 +1466,11 @@ cutpoints, the band vocabulary and the arrival draw are `sal-v8`'s, as the same
 callables, and the band, the carve-in and the reachable ladder read the class
 through `caption-v6` exactly as `sal-v8` reads it through `caption-v5`.
 
-`sal-v9` is the **active** scorer: `SALIENCE_VERSION` names it, so the live
-pass scores, latches and stamps under it, every band a cell freezes is a
-`sal-v9` band, and the pack's `segments` are its bands from the first refresh
-after the promotion that carries the flip, with `sal-v8`'s in `alt_segments`.
-It bands every stored row as `sal-v8` does but the rows `caption-v6` moves,
-which are pending, so the pack's resolved pools do not move at the flip. It
-pins `dist-v2`, so the flip moved one constant. It was registered inactive
+`sal-v9` was the active scorer until [`sal-v10`](#sal-v10-sal-v9-reading-dist-v3)
+superseded it, and its bands are in the pack's `alt_segments`. It bands every
+stored row as `sal-v8` does but the rows `caption-v6` moves, which were
+pending at its flip, so the pack's resolved pools did not move there. It pins
+`dist-v2`, the default at the time, so its flip moved one constant. It was registered inactive
 first, which put its bands in every pack rendered after the registration and
 its cells in every `salience-replay`. The registration and activation records
 are in [freeze-record.md](freeze-record.md).
@@ -1608,52 +1606,71 @@ count is read off. `dist-v3`'s matches are a subset of `dist-v2`'s and every
 registered band function is monotone in the count, so a row's `sal-v10` band
 is its `sal-v9` band or weaker, never stronger.
 
-`sal-v10` is **registered, not active**. `SALIENCE_VERSION` names `sal-v9` and
-`DEFAULT_DISTRIBUTION_PARSE` names `dist-v2`, so the live pass, every frozen
-band, the stored column and the readers of the petition's conferences are
-where they were. Registration puts a `sal-v10` cell in every `salience-replay`,
-counted under `dist-v3` off each reconstruction, and a `sal-v10` block in every
-pack rendered after it. That block is **not `sal-v10`'s pool** until the column
-is re-derived: the pack bands every version off the one stored column, which
-holds `dist-v2` counts, so the block equals the active `sal-v9` segments and no
-figure from it may be quoted as a `dist-v3` reading. A replay cell is a
-`dist-v3` reading only where its reconstruction keeps the docketed date: a
-payload cut on or before the docketing day has had `DocketedDate` cut with its
-other dated fields, and reads there as `dist-v2`.
+`sal-v10` is the **active** scorer: `SALIENCE_VERSION` names it and
+`DEFAULT_DISTRIBUTION_PARSE` names `dist-v3`, moved in one commit, so the live
+pass scores, latches and stamps under it, ingest writes the stored column
+under `dist-v3`, every band and count a cell freezes is a `sal-v10` reading,
+and the pack's `segments` are its bands from the first refresh after the
+promotion that carries the flip, with `sal-v9`'s in `alt_segments`. It was
+registered inactive first, which put its cells in every `salience-replay`.
+The registration and activation records are in
+[freeze-record.md](freeze-record.md). A replay cell is a `dist-v3` reading
+only where its reconstruction keeps the docketed date: a payload cut on or
+before the docketing day has had `DocketedDate` cut with its other dated
+fields, and reads there as `dist-v2`.
 
-**What the parse moves.** The registration's listing
+**What the parse moves.** The listing
 (`scripts/checks/docketed_bound_distribution_census.py`, over the frame and the
 read `rederive-distribution-counts` uses) and the rows it names are in
-[freeze-record.md](freeze-record.md). Each moved row's entries were read: on
-every one the distribution left out is a motion's or an application's, entered
-before the petition was docketed.
+[freeze-record.md](freeze-record.md): 52 rows of the live slice, each one
+conference lower, 23 of them in the gate's scored segment. The re-derivation
+rewrote 54: those 52 and two OT2018 rows outside the scored segment whose
+stored count was still a `dist-v1` one. Each moved row's
+entries were read: on every one the distribution left out is a motion's or an
+application's, entered before the petition was docketed.
 
-**Activation.** `sal-v10` pins a parse the default does not name, so its
-activation is the three pieces of work [above](#the-distribution-parse),
-in that order, and one commit moving `SALIENCE_VERSION` and
-`DEFAULT_DISTRIBUTION_PARSE` together:
+**What the activation settled.** The pieces of work
+[above](#the-distribution-parse), in that order, with one substitution: the
+`distribution-census` matrix was not read to completion, and the listing with
+the repair pass's own census-frame count (23 counts change, 20 rows change
+band) stands in for its changed-row figures, nothing for its per-Term
+maturity:
 
-- `distribution-census --candidate-parse dist-v3` run to completion, which
-  the registration did not do;
 - the stored column re-derived under `dist-v3` on run-repair's
   `rederive-distribution-parse` pass, after the control pass under `dist-v2`
-  is read;
-- the flip, in one commit, promoted close behind the re-derivation, and the
-  re-derivation run again once the flip is live: until the default moves, a
-  re-polled row is written back under `dist-v2`, which the max latch takes,
-  and every pending moved row is re-polled;
-- the statpack rebuilt by the first metrics refresh after the flip's
-  promotion, with the decision step 2 asks for on the outgoing version's
-  `alt_segments`, and the relist tiers re-measured.
+  was read, and run again once the flip is live, since until the default moved
+  a re-polled row was written back under `dist-v2`. A metrics refresh on
+  `main` came between the first apply and the flip's promotion, so the
+  committed pack published a `sal-v10` block before a cell froze under it;
+- **the outgoing version's frozen predictions re-baseline; the block does not
+  record its parse**, the decision `sal-v4`'s activation took. The pack bands
+  every version off the one stored column, so after the rebuild a `sal-v9`
+  cell's published baseline is `sal-v9`'s band rule over `dist-v3` counts,
+  which is `sal-v10`'s pool under `sal-v9`'s name, as the `dist-v2` versions
+  before it. The difference is bounded by the rows that change band in the
+  scored segment: 20 of its 1,360 `elevated` rows, 1.5% of the band, which
+  `baseline` gains. The `elevated` anchor an OT2026 docket pools moves from
+  24.81% to 25.01%; `baseline`'s, a risk-set rate, does not move, and no
+  other band's does;
+- **the relist-tier cutpoints do not move**, and the re-measure is published
+  in the activation record: 18 resolved rows leave the one-relist tier for
+  the no-relist tier, none of them granted, and the two-or-more tier is
+  untouched.
 
-The flip also moves the unversioned readers, since they follow the default,
-and so what reads them: the relist-moment trigger, the admission guard, the
-missed-forecast bound and the set-aside census. Each is counted over the
-moved rows before the flip. Two stored columns they feed are fill-in latched and are not re-derived by the
-pass above: `conference_history`, which keeps a step for the left-out
-conference on a moved row, and `distributed_after_call`. The moved rows are
-few enough to name, and what to do with those columns on them is the
-activation's to settle.
+The flip also moved the readers of the petition's conferences, since they
+follow the default: the relist trigger, the conference history, the count
+after a call for response and the conference that considered the petition,
+and with them the admission guard, the missed-forecast bound and the
+set-aside census. What each reads differently on the moved rows is counted in
+the activation record.
+
+**The declared residual.** Three stored columns those readers feed are
+fill-in latched and are not re-derived: `conference_history` keeps a step for
+the left-out conference on a row polled before the flip, `relisted_at` keeps
+a date on a resolved row whose first distribution followed a motion's
+conference closely, and `distributed_after_call` keeps its count. So on such a
+row the history can list one conference more than `distribution_count`
+counts. A row first polled after the flip carries none of it.
 
 ## Selection — deterministic rank-and-cap, sticky per conference
 

@@ -1174,6 +1174,7 @@ def test_the_petition_readers_follow_the_default_parse(monkeypatch: pytest.Monke
     """
     payload = _leave_payload()
     through = date(2026, 12, 1)
+    monkeypatch.setattr(cert_signals, "DEFAULT_DISTRIBUTION_PARSE", "dist-v2")
     assert [c for _, c in cert_signals.petition_distributions(payload, through=through)] == [
         date(2026, 10, 9),
         date(2026, 12, 11),
@@ -1210,6 +1211,7 @@ def test_a_motions_conference_is_not_read_as_the_petitions_relist(
         "Date": "Oct 20 2026",
         "Text": "DISTRIBUTED for Conference of 11/6/2026.",
     }
+    monkeypatch.setattr(cert_signals, "DEFAULT_DISTRIBUTION_PARSE", "dist-v2")
     assert cert_signals.first_relist_date(payload) == date(2026, 10, 20)
     monkeypatch.setattr(cert_signals, "DEFAULT_DISTRIBUTION_PARSE", "dist-v3")
     assert cert_signals.first_relist_date(payload) is None
