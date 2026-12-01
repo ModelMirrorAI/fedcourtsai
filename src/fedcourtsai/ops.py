@@ -575,7 +575,8 @@ def render_substance(digest: SubstanceDigest) -> str:
         reasons = ", ".join(f"{count} {reason}" for reason, count in held.by_reason.items())
         lines.append(
             f"Set aside: **{held.excluded}** graded cell(s) the record cannot show to "
-            f"be forward ({reasons}), out of the counts above; the boards publish "
+            f"be forward, or to stand at the state they froze ({reasons}), out of the "
+            f"counts above; the boards publish "
             f"each figure they moved with them counted (`set_aside_sensitivity`)."
         )
     if frozen_empty:
@@ -1401,7 +1402,7 @@ def _left_out_line(board: Leaderboard) -> list[str]:
             f"{leakage.excluded} excluded for suspected leakage" + (f" ({who})" if who else "")
         )
     if board.set_aside is not None and board.set_aside.excluded:
-        left_out.append(f"{board.set_aside.excluded} set aside as not shown to be forward")
+        left_out.append(f"{board.set_aside.excluded} set aside from the default figures")
     if not left_out:
         return []
     return [

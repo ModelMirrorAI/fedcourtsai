@@ -1870,7 +1870,8 @@ boundary is the ancestry of a cell's `pipeline_sha` against the carrying
 merge, and the freeze record fixes the population.
 
 **The set-aside, and its sensitivity reading.** A cell every rule above kept,
-but whose record **cannot show it was made before its outcome was public**, is
+but whose record **cannot show it was made before its outcome was public**, or
+that it stood at the state it was frozen at, is
 set aside from the default figures (`fedcourtsai.set_aside`, applied by the same
 `store.stratify` pass). Unlike the three exclusions it is not "an observation of
 nothing" — the cell may be a genuine forecast — so it is **put back in a
@@ -1888,7 +1889,7 @@ default-only, and so are `claim-scores.json`'s judge-agreement pairs
 per-band, per-link or judge-agreement figure is read without the set-aside cells. The default is
 the headline; a sensitivity line is a disclosure, never a rank key, and never
 stacked with another departure. Each reason is a dated freeze-record entry.
-Three cell-grain reasons exist, and one claim-grain reason (below):
+Four cell-grain reasons exist, and one claim-grain reason (below):
 
 - **`interim-decision-day`** — a forward interim cell whose harness clock,
   dated in Court time (America/New_York, the clock `resolved_at` is dated in),
@@ -1939,6 +1940,20 @@ Three cell-grain reasons exist, and one claim-grain reason (below):
   own distribution (`store.petition_distributed`). A row sets aside every
   cell on its event, and no later cell is minted on it for a predictor that
   already holds a counted one.
+- **`pre-docketing-distribution-count`** — every cell on a cert event whose
+  forward frozen-scope cells froze a `distribution_count` that counts a
+  conference distribution entered before the petition's docketed date (a
+  motion for leave's, an application's), one more than the petition's own
+  distributions by their run day. The cell was made in time; what it froze
+  is a relist the petition never had, and with it a band and a reference
+  rate the petition was not in, so its skill over that reference cannot be
+  read. The reading needs the docket entries, so these events are **listed**
+  in the same file, each row naming the run and the count it froze. A row
+  sets aside every cell on its event, and no later cell is minted on it for a
+  predictor that already holds a counted one. A cell
+  banded under a version that pins `dist-v3` does not count an entry dated
+  before the docketing, so
+  the reason reaches only cells frozen under the earlier parses.
 
 **`increment-run-day`**, the claim grain. One claim inside a cell is set aside
 and the cell stays counted: a resolved `cvsg-increment`,

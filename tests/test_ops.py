@@ -3792,8 +3792,8 @@ def test_the_weekly_digest_leads_its_scored_blocks_with_the_forward_record() -> 
     # A predictor with no forward stratum is not printed as a row of dashes.
     assert "idle-baseline" not in md
     assert (
-        "3 excluded for suspected leakage (`gemini-baseline` 3); 129 set aside as not "
-        "shown to be forward." in md
+        "3 excluded for suspected leakage (`gemini-baseline` 3); 129 set aside from "
+        "the default figures." in md
     )
     assert "not subtractable from the figures above" in md
 

@@ -272,7 +272,7 @@ Five blocks, in the order a reader needs them:
   reference, the band rate split on a cert-stage amicus brief, against the
   frozen band anchor and each engine on the line's own events, once any paired
   event carries one. Under them, the gradings the build dropped for
-  suspected leakage (by predictor) or set aside as not shown to be forward,
+  suspected leakage (by predictor) or set aside from the default figures,
   counted across every stage and so not subtractable from the cert figures. It
   leads the scored
   blocks because it is the program's output; the back-tests after it are

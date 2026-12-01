@@ -23604,3 +23604,101 @@ freeze commit is recorded here.
     '.context.salience_version'
     data/cases/scotus/*/events/*/predictions/*/<run_id>/prediction.json |
     sort -u` prints `sal-v10` (and `null` on an unbanded cell).
+
+- **A cert event whose frozen-scope cells froze a distribution entered before
+  the petition was docketed as the petition's own is set aside from the
+  ongoing boards' default figures; recorded 2026-12-01.** A
+  **membership-rule** entry under unchanged digests: it adds one listed
+  reason to the set-aside the 2026-10-16 entry registered and moves which
+  cells the default figures count, no value a cell reads. `uv run fedcourts
+  process-digest --all` prints `proc-v24` and `ai-watchlist-v1` with the
+  same twelve digests on either side of the change. The maintainer chose
+  this reading on 2026-12-01, the one the `sal-v10` activation entry above
+  leaves open.
+
+  **`pre-docketing-distribution-count`.** Every cell on a cert event whose
+  forward frozen-scope cells froze a `distribution_count` that counts a
+  conference distribution entered before the petition's docketed date, one
+  more than the petition's own distributions by their run day. Such a cell
+  was made before its outcome; what the record cannot support is the state
+  it was frozen at: a relist the petition never had, the band that relist
+  earns and the reference rate that band pools, so the cell's skill over
+  its frozen reference is not a reading of the forecast. The rule keys on
+  the docket entries and the frozen count and reads no outcome. Which entry
+  predates the docketing reads the docket, which lives in the corpus, so the
+  event is **listed**, a `SetAsideReason` value with its own row shape
+  (`PreDocketingCountSetAsideEvent`: the event, `frozen_run_id`, the harness
+  run of the first such cells, and `frozen_distribution_count`).
+  `src/fedcourtsai/set_aside_events.json` lists two events under it:
+  `scotus/9026000173` `evt-petition-disposition` and `scotus/9026000502`
+  `evt-petition-disposition`. Like every listed row, each sets aside every
+  cell on its event; the row's run and count are the census's record and no
+  reader keys on them.
+
+  **The census.** On blob
+  `3726cc66282b618fbd59b1a0a2178cece8a44537398375be63a5a5393aece6e1` (newest
+  pull 2026-12-01, newest stored snapshot row 2026-07-13), payloads from the
+  per-case content store on 2026-12-01, the 52 live-slice dockets whose
+  count differs between `dist-v2` and `dist-v3` are the frame (the
+  activation entry's listing). Four of them hold committed predict cells,
+  all of `evt-petition-disposition`, and on each the entries dated by the
+  run day were counted under both parses:
+  - `scotus/9026000173` (26-173, denied 2026-10-05): run `20260918T174135Z`,
+    three cells stamped `proc-v8` inside each predictor's counting window,
+    froze 2 under `sal-v4`, band `elevated`; the petition's own
+    distributions by that day number 1. Its run `20260820T181919Z`, three
+    cells stamped `proc-v3`, froze 1 where the petition's own number 0;
+    `window_of` places those in no counting window, so they are in no
+    frozen-scope figure, and the event grain covers them all the same.
+  - `scotus/9026000502` (26-502, pending, conference 2026-12-11): run
+    `20261126T141900Z`, three cells stamped `proc-v24` inside each
+    predictor's counting window, froze 2 under `sal-v9`, band `elevated`;
+    the petition's own number 1.
+  - `scotus/9026000461` and `scotus/9026000462`: run `20261008T143010Z`
+    froze 1 where the petition's own number 0. Both events are already
+    listed under `post-conference-first-forecast` by the 2026-10-16 entry,
+    one event holds one reason, and they stay under it.
+  No other committed cell sits on a moved docket. The frame is the listing's:
+  a docket whose latest live-shaped snapshot was unobservable (16 rows) or
+  that left the live slice is not in it.
+
+  **What it moves.** `uv run fedcourts leaderboard` built from the ledger at
+  `origin/main` `7e1cee432` with and without the two rows: nine gradings of
+  26-173 (three cells, three judges) leave the default `cert@distribution`
+  figures, 1,539 forward cert evaluations over 171 events to 1,530 over 170,
+  and `set_aside` counts 156 where it counted 147. All three predictors
+  forecast that denial well, so each default figure worsens slightly: forward
+  mean Brier 0.03224 to 0.03243 (claude-baseline), 0.03291 to 0.03310
+  (codex-baseline) and 0.05293 to 0.05324 (gemini-baseline), and the
+  population Brier skill score 0.4993 to 0.4980, 0.4890 to 0.4877 and
+  0.1781 to 0.1760; the `sal-v4/elevated` band goes from 49 events to 48.
+  The gradings are counted back in the sensitivity lines, and
+  `metrics/claim-scores.json` follows by the same pass; its figures were not
+  rebuilt for this entry. 26-502 has no outcome, so nothing of it moves
+  yet; when it resolves its gradings sit in the sensitivity lines only.
+  **No later cell on either event is minted for these three predictors**:
+  each holds a counted cell, so the fan-out's already-predicted skip drops
+  it and the re-predict rule does not re-owe it, whenever 26-502 is
+  relisted. Two paths could still mint one, and the event grain would set it
+  aside with the rest: a predictor enabled later, and a revocation of the
+  window that de-counts these cells. 26-502 therefore has no default-figure
+  forecast of its petition's disposition, and the public update, which
+  leaves a listed event out, does not report its three forecasts when it
+  resolves, though the update of 2026-W48 published them as new. **Release 1 is
+  unchanged**: its figures build without the set-aside. No harness boundary
+  is registered: a cell banded under `sal-v10` counts under `dist-v3` and
+  does not count an entry dated before the docketing, and a cell minted on a moved docket between
+  the column's re-derivation and the activation's promotion is a row this
+  reason owes, appended with its own dated entry.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live: `uv run python -c "from
+  fedcourtsai.set_aside import SET_ASIDE_EVENTS as S; print([S[(c,
+  'evt-petition-disposition')].reason for c in ('scotus/9026000173',
+  'scotus/9026000502')])"` prints `pre-docketing-distribution-count` twice,
+  and after the first metrics refresh on the far side, `jq
+  '.set_aside.by_reason["pre-docketing-distribution-count"]'
+  metrics/leaderboard.json` prints `9` while 26-502 is ungraded, and `18`
+  once its three cells are graded by the three judges.
