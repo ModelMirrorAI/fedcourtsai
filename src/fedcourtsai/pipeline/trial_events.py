@@ -18,9 +18,15 @@ resolver (:mod:`fedcourtsai.pipeline.trial_resolver`) and does three things:
   outcome is written beside the event and the event is closed.
 - **Lists for triage** an event it wrote whose docket has moved on in a way
   the resolver cannot read. Nothing is written for it and it stays open.
+- **Closes with no outcome** an event it wrote that a maintainer's row shows
+  was decided before it opened.
 
 A motion the court ruled on before the pass first read it opens nothing: its
-outcome already exists, so no forecast of it could be a forward one.
+outcome already exists, so no forecast of it could be a forward one. Where the
+pass opened an event on a decision its net missed, a maintainer's row that
+dates the decision before the event opened closes it with no outcome
+(``opened-after-decision``, the mark every stage gives a moment opened after
+its decision): nothing is attributed to it, so no forecast of it is graded.
 
 The planning half (:func:`plan_docket`) is pure; :func:`run_pass` reads the
 corpus and writes through the two paths every other event uses
@@ -46,7 +52,9 @@ from ..schemas import (
     Disposition,
     Moment,
     Outcome,
+    PredictableEvent,
 )
+from ..serialize import read_model
 from ..trial_adjudications import Adjudication
 from . import moments, trial_opener
 from . import trial_resolver as resolver
@@ -82,6 +90,14 @@ class DocketPlan:
     #: already decide them. The event id is the one that would have been
     #: written; no such event exists.
     held_ruled: list[Triage] = field(default_factory=list)
+    #: Open events to close with no outcome: a maintainer's row dates the
+    #: decision before the event opened.
+    closed_unattributed: list[Triage] = field(default_factory=list)
+
+
+#: The mark an event closed with no outcome carries
+#: (:data:`fedcourtsai.corpus.NO_OUTCOME_REASONS`): it opened after its decision.
+OPENED_AFTER_DECISION = "opened-after-decision"
 
 
 def _source(entry_number: int | None, *, adjudicated: bool = False) -> str:
@@ -181,6 +197,42 @@ def _place(plan: DocketPlan, event: corpus.CorpusEvent, opens_on: date, today: d
         plan.opens.append(event.model_copy(update={"opened_at": max(opens_on, spec.opens_from)}))
 
 
+def _set_aside_row(
+    plan: DocketPlan, stored: corpus.CorpusEvent, adjudication: Adjudication, today: date
+) -> bool:
+    """File a row that records no outcome on ``stored``; whether it was one.
+
+    A row dated after the day read settles nothing yet and goes to triage. A
+    row dated before the event opened shows the decision was on the docket
+    first, which the net missed: no outcome is attributed to an event opened
+    after its decision, at any stage, so the event closes with none.
+    """
+    case_id, event_id = stored.case_id, stored.event_id
+    cited = (adjudication.entry_number,)
+    if adjudication.resolved_at > today:
+        plan.triage.append(
+            Triage(
+                case_id,
+                event_id,
+                f"its adjudication is dated {adjudication.resolved_at}, after the day read",
+                cited,
+            )
+        )
+        return True
+    if stored.opened_at is not None and adjudication.resolved_at < stored.opened_at:
+        plan.closed_unattributed.append(
+            Triage(
+                case_id,
+                event_id,
+                f"its adjudication is dated {adjudication.resolved_at}, before the event "
+                f"opened on {stored.opened_at}",
+                cited,
+            )
+        )
+        return True
+    return False
+
+
 def _settle(
     plan: DocketPlan,
     stored: corpus.CorpusEvent,
@@ -193,15 +245,7 @@ def _settle(
     """Resolve one open stored event, send it to triage, or leave it open."""
     case_id, event_id = stored.case_id, stored.event_id
     outcome: Outcome | None = None
-    if adjudication is not None and adjudication.resolved_at > today:
-        plan.triage.append(
-            Triage(
-                case_id,
-                event_id,
-                f"its adjudication is dated {adjudication.resolved_at}, after the day read",
-                (adjudication.entry_number,),
-            )
-        )
+    if adjudication is not None and _set_aside_row(plan, stored, adjudication, today):
         return
     if adjudication is not None:
         outcome = _adjudicated_outcome(adjudication)
@@ -392,6 +436,8 @@ class TrialPassReport:
     triage: list[Triage] = field(default_factory=list)
     #: Events not written because an entry may already decide them.
     held_ruled: list[Triage] = field(default_factory=list)
+    #: Events closed with no outcome: decided before they opened.
+    closed_unattributed: list[Triage] = field(default_factory=list)
     #: Member dockets whose lead docket is not stored: no motion opens on them.
     held_for_lead: list[str] = field(default_factory=list)
     #: case id -> the type of the error that stopped the pass on that docket.
@@ -425,6 +471,7 @@ class TrialPassReport:
             "failed": dict(sorted(self.failed.items())),
             "triage": listed(self.triage),
             "held_ruled": listed(self.held_ruled),
+            "closed_unattributed": listed(self.closed_unattributed),
         }
 
     def summary_line(self) -> str:
@@ -434,6 +481,12 @@ class TrialPassReport:
             f"{len(self.resolved)} resolved, {len(self.triage)} to triage, "
             f"{len(self.would_open)} not opened (moment switched off), "
             f"{len(self.held_ruled)} held (an entry may already decide the event)"
+            + (
+                f", {len(self.closed_unattributed)} closed with no outcome (decided before "
+                "the event opened)"
+                if self.closed_unattributed
+                else ""
+            )
             + (f", {len(self.failed)} docket(s) failed" if self.failed else "")
         )
 
@@ -526,6 +579,13 @@ def _read_docket(
     )
 
 
+def _committed_resolved(event_file: Path) -> bool:
+    """Whether the committed definition at ``event_file`` reads resolved; false where absent."""
+    if not event_file.exists():
+        return False
+    return read_model(event_file, PredictableEvent).resolved
+
+
 class NotRehearsable(ValueError):
     """The trial stage plans nothing on the docket: it is not one it reads, or is not stored."""
 
@@ -613,6 +673,29 @@ def _pass_docket(  # noqa: PLR0913 - one docket of the pass and what it reads
         ]
         if plan.opens or unwritten:
             persist_moment_events(conn, data_root, court, int(docket), [*unwritten, *plan.opens])
+        # Corpus first, then the committed definition from the closed row, as
+        # every event write goes.
+        for closed in plan.closed_unattributed:
+            corpus.mark_resolved_without_outcome(
+                conn, case_id, closed.event_id, OPENED_AFTER_DECISION
+            )
+        # The committed definition follows the mark, and a close that stopped
+        # between the two is finished by the next pass: every event the
+        # corpus holds closed this way is written wherever its file still
+        # says open.
+        marked = [
+            event
+            for event_id, event in sorted(held.items())
+            if event_id in {c.event_id for c in plan.closed_unattributed}
+            or (
+                event.resolved_without_outcome_reason == OPENED_AFTER_DECISION
+                and moments.trial_spec_for(event_id) is not None
+                and not _committed_resolved(case.event(event_id).event_file)
+            )
+        ]
+        if marked:
+            persist_moment_events(conn, data_root, court, int(docket), marked)
+    report.closed_unattributed.extend(plan.closed_unattributed)
     report.opened.extend((case_id, e.event_id) for e in plan.opens)
     report.would_open.extend((case_id, e.event_id) for e in plan.would_open)
     report.triage.extend(plan.triage)

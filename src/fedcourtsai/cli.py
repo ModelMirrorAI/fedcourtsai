@@ -19614,6 +19614,11 @@ def _trial_pass(
         typer.echo(
             f"watchlist-refresh: triage {item.case_id} {item.event_id}: {item.reason}{cited}"
         )
+    for item in done.closed_unattributed:
+        typer.echo(
+            f"watchlist-refresh: closed with no outcome {item.case_id} {item.event_id}: "
+            f"{item.reason}"
+        )
     return done
 
 

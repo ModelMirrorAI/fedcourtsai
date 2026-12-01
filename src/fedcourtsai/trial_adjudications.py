@@ -7,7 +7,9 @@ such an event by a pull request that adds a row here: the event, the result,
 the docket entry the result rests on and the day that entry was filed. The
 watchlist pass (:mod:`fedcourtsai.pipeline.trial_events`) reads a row ahead of
 the resolver's own rule, for an event it has already written and not yet
-closed; a row for any other event does nothing.
+closed; a row for any other event does nothing. A row dated before its event
+opened closes the event with no outcome, since a decision that preceded the
+event is attributed to none.
 """
 
 from __future__ import annotations

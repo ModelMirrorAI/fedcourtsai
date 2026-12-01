@@ -1088,7 +1088,7 @@ def test_an_injunction_ruling_reads_like_any_motion_ruling() -> None:
     assert isinstance(resolved, MotionResolution)
     assert resolved.ruling is MotionRuling.denied
     assert resolved.leave is None
-    assert resolved.rule == "trial-resolver-v3"
+    assert resolved.rule == "trial-resolver-v4"
 
 
 COMBINED = entry(
