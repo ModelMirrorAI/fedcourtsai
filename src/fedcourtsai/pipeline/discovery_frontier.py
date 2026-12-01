@@ -16,7 +16,9 @@ nor forecast. This module asks the question from outside the walk, four ways:
   re-probed, and one that now serves is onboarded through the walk's own step
   (or, with that switched off, counted).
 - **Look-ahead.** A fixed run of serials past the cursor is probed, so a short
-  run of unserved numbers cannot pin the stream unnoticed.
+  run of unserved numbers cannot pin the stream: a served number past the run
+  is onboarded and the cursor moved onto it (or, with that switched off,
+  reported).
 
 Two halves, kept apart. :func:`run_frontier_check` is the network half: it runs
 inside the live cycle at most once a UTC day, spends supremecourt.gov requests
@@ -25,10 +27,14 @@ at the live client's pacing, and stores one reading per stream
 half: it sets the stored reading beside the corpus as it stands and applies the
 thresholds, wherever the corpus is pulled.
 
-The check never moves a cursor, and none of its counts is a scored figure. Its
-one write beyond its own readings is the onboarding of a skipped number it
-finds serving: the Court posts some dockets after the cursor has passed their
-numbers, and the walk has no step that goes back for them.
+None of its counts is a scored figure. It writes two things beyond its own
+readings, both through the walk's own onboarding step. A skipped number it
+finds serving is onboarded: the Court posts some dockets after the cursor has
+passed their numbers, and the walk has no step that goes back for them. And a
+served number the look-ahead finds past an unserved run is onboarded with the
+cursor moved onto it: the Court also posts numbers out of order, and the walk
+stops at the run every cycle until the numbers in it are posted, which may be
+never.
 """
 
 from __future__ import annotations
@@ -318,6 +324,55 @@ def _probe(
     return probed, served, None
 
 
+def _look_ahead(  # noqa: PLR0913 - one stream's look-ahead plus the corpus a crossing writes
+    client: SupremeCourtClient,
+    corpus_db_path: Path,
+    term: int,
+    stream: StreamName,
+    cursor: int,
+    config: FrontierCheckConfig,
+    *,
+    frontier_misses: int,
+    onboard: Callable[[StreamName, int, dict[str, Any]], None] | None,
+    problems: list[str],
+) -> tuple[int, list[int], list[int]]:
+    """Probe past ``cursor``: ``(probed, still pinned, crossed)``.
+
+    A served number past the unserved run proves the run is not the stream's
+    frontier. Where ``onboard`` is given and the config allows it, the walk's
+    own step is taken here: each served number of the look-ahead is onboarded
+    in order and the cursor set on it, as sequential discovery does, and those
+    are the numbers crossed. The unserved numbers in between fall below the
+    cursor and become holes the re-probe returns to. The crossing stops at the
+    first number that will not onboard, cursor short of it, so that number and
+    any past it stay pinned and are tried again at the next reading.
+    """
+    payloads: dict[int, dict[str, Any]] = {}
+    ahead = range(cursor + 1, cursor + 1 + config.lookahead)
+    probed, served, problem = _probe(client, term, stream, ahead, payloads.__setitem__)
+    if problem is not None:
+        problems.append(f"look-ahead stopped at {problem}")
+    pinned = unreachable_hits(cursor, probed, served, frontier_misses)
+    crossed: list[int] = []
+    if not pinned or onboard is None or not config.cross_unserved_runs:
+        return len(probed), pinned, crossed
+    for serial in served:
+        try:
+            onboard(stream, serial, payloads[serial])
+        except DeadlineExceeded:
+            raise
+        except Exception as exc:
+            problems.append(
+                f"onboarding {_slug(term, stream, serial)} failed: {type(exc).__name__}"
+            )
+            break
+        with corpus.connect(corpus_db_path) as conn:
+            corpus.set_live_cursor(conn, term, stream, serial)
+        crossed.append(serial)
+    reached = crossed[-1] if crossed else cursor
+    return len(probed), [serial for serial in pinned if serial > reached], crossed
+
+
 def owed_onboardings(sample: Sequence[int], known_serving: Iterable[int], size: int) -> list[int]:
     """Up to ``size`` holes a past reading found serving that today's sample leaves out.
 
@@ -394,7 +449,10 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
     ``onboard_serving_holes`` is set, a skipped number the re-probe finds
     serving is onboarded on the spot, so a docket the Court posted after the
     cursor passed it enters the corpus within a rotation of the sample; without
-    it the reading only reports such numbers.
+    it the reading only reports such numbers. Where ``onboard`` is given and
+    ``cross_unserved_runs`` is set, a served number the look-ahead finds past an unserved run is
+    onboarded and the cursor moved onto it, so the next cycle's walk resumes
+    beyond the run instead of stopping at it every cycle.
 
     Runs after the live cycle's own work. No stream is started once the soft
     budget is spent, and the caller's client carries the request deadline that
@@ -430,6 +488,7 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
     checked = 0
     outside_ahead = 0
     pinned_total = 0
+    crossed_total = 0
     serving_total = 0
     onboarded_total = 0
     deferred = 0
@@ -440,12 +499,22 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
         cursor = cursors[stream]
         assert cursor is not None  # a due stream has a cursor
         problems = list(outside.problems)
-        ahead = range(cursor + 1, cursor + 1 + config.lookahead)
-        probed, served, problem = _probe(client, term, stream, ahead)
-        if problem is not None:
-            problems.append(f"look-ahead stopped at {problem}")
-        pinned = unreachable_hits(cursor, probed, served, frontier_misses)
+        # Today's holes are the ones below the cursor the reading started at;
+        # a run crossed below is re-probed from the next reading on.
         holes = stream_holes(held[stream], base, cursor)
+        probed, pinned, crossed = _look_ahead(
+            client,
+            corpus_db_path,
+            term,
+            stream,
+            cursor,
+            config,
+            frontier_misses=frontier_misses,
+            onboard=onboard,
+            problems=problems,
+        )
+        # Stored and judged against the cursor the reading left.
+        cursor = crossed[-1] if crossed else cursor
         reprobed, serving, onboarded = _reprobe_holes(
             client,
             term,
@@ -476,7 +545,7 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
                     cursor_serial=cursor,
                     outside_serial=named[0] if named is not None else None,
                     outside_source=named[1] if named is not None else None,
-                    lookahead_probed=len(probed),
+                    lookahead_probed=probed,
                     lookahead_hits=tuple(pinned),
                     holes_reprobed=reprobed,
                     holes_serving=tuple(serving),
@@ -486,6 +555,7 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
         checked += 1
         outside_ahead += int(named is not None and named[0] > cursor)
         pinned_total += len(pinned)
+        crossed_total += len(crossed)
         serving_total += len(serving)
         onboarded_total += len(onboarded)
     return {
@@ -493,6 +563,7 @@ def run_frontier_check(  # noqa: PLR0913 - soft-budget deadline + injected clock
         "checked": checked,
         "outside_ahead": outside_ahead,
         "lookahead_hits": pinned_total,
+        "lookahead_crossed": crossed_total,
         "holes_serving": serving_total,
         "holes_onboarded": onboarded_total,
         "deferred": deferred,

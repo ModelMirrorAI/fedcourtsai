@@ -9206,13 +9206,15 @@ def _run_frontier_check(
     """The live poll's once-a-day discovery frontier reading, which only ever warns.
 
     It runs after the cycle's own work and a failure costs one cycle's reading,
-    never the poll's facts or queues. A skipped number it finds serving is
-    onboarded through the walk's own step, with the cycle's gate. It queues
+    never the poll's facts or queues. A skipped number it finds serving, and a
+    served number past an unserved run the walk stops at, is onboarded through
+    the walk's own step, with the cycle's gate. It queues
     nothing itself: the row joins the poll rotation, and an already-distributed
     petition reaches predict through the selection sweep. The client's request
     deadline is what is left of the cycle's soft budget, capped at the reading's
     own, so the reading cannot outrun either; a stream the deadline cuts off
-    stores nothing and is due again next cycle.
+    stores no reading and is due again next cycle, keeping any docket it had
+    already onboarded and the cursor a crossing had already moved.
     """
     budget = discovery_frontier.READING_DEADLINE_SECONDS
     if deadline is not None:
@@ -26639,7 +26641,8 @@ def live_poll(
     the refreshed corpus (warning, never failing, if either breaks). At most
     once a UTC day the cycle also takes the discovery frontier check's reading
     for each numbering stream and stores it in the corpus, onboarding a skipped
-    serial that now serves and warning on a failure.
+    serial that now serves, and a served number past an unserved run with the
+    cursor moved onto it, and warning on a failure.
     """
     settings = get_settings()
     live_cfg = load_live_config(settings.config_root)
