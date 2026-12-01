@@ -20,8 +20,9 @@ only where it falls in the forward stratum as the scored boards draw it —
 committed before the outcome existed, on an outcome that is not
 mootness-basis, with no breach of its own forward claim, and not set aside
 (:func:`fedcourtsai.set_aside.set_aside_reason`): a cell the record cannot show
-was made before its outcome was public is left out of the default figures, so it
-is never presented here as a forecast made in advance. The same rules keep a
+was made before its outcome was public, or stood at the state it was frozen at,
+is left out of the default figures, so it is never presented here as a counted
+forecast. The same rules keep a
 cell stamped on or after its outcome, and a cell on a listed set-aside event,
 out of the new-forecasts list.
 

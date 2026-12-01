@@ -6553,6 +6553,7 @@ SetAsideReason = Literal[
     "post-conference-first-forecast",
     "increment-run-day",
     "pre-distribution-mint",
+    "pre-docketing-distribution-count",
 ]
 
 
@@ -6608,9 +6609,42 @@ class PreDistributionSetAsideEvent(_Strict):
     declared: date = Field(description="The date of the freeze-record entry that sets it aside")
 
 
+class PreDocketingCountSetAsideEvent(_Strict):
+    """One cert event set aside because its cells froze another paper's distribution as its own.
+
+    A cert cell freezes the petition's `distribution_count`, its band and the
+    base rate that band pools. Where the docket carries a distribution entered
+    before the petition was docketed (a motion for leave's, an application's),
+    a reading that counts it freezes the petition one conference further along
+    than it was: a relist it never had, and the reference rate of a band it
+    was not in. The cell is a forecast, but of a petition at a state the
+    record shows it had not reached, so its skill over that reference cannot
+    be read. Which entry predates the docketing reads the docket, which lives
+    in the corpus, so the event is listed rather than computed.
+    """
+
+    case_id: str = Field(pattern=CASE_ID_PATTERN, description="The event's case id")
+    event_id: str = Field(pattern=EVENT_ID_PATTERN, description="The event's id")
+    reason: Literal["pre-docketing-distribution-count"] = Field(
+        description="Why its cells are set aside. `pre-docketing-distribution-count`: the "
+        "event's forward frozen-scope cells froze a `distribution_count` that counts a "
+        "conference distribution entered before the petition's docketed date, one more "
+        "than the petition's own distributions by their run day"
+    )
+    frozen_run_id: str = Field(
+        description="The harness run id of the event's first forward frozen-scope cells "
+        "that froze the count"
+    )
+    frozen_distribution_count: int = Field(
+        ge=1, description="The `distribution_count` those cells froze"
+    )
+    declared: date = Field(description="The date of the freeze-record entry that sets it aside")
+
+
 #: One row of the listed set-aside registry, its shape chosen by its reason.
 ListedSetAsideEvent = Annotated[
-    SetAsideEvent | PreDistributionSetAsideEvent, Field(discriminator="reason")
+    SetAsideEvent | PreDistributionSetAsideEvent | PreDocketingCountSetAsideEvent,
+    Field(discriminator="reason"),
 ]
 
 
@@ -6718,8 +6752,9 @@ class ReleaseManifest(_Strict):
 class SetAsideRecord(_Strict):
     """The cells a board's build set aside from its default figures, and why.
 
-    A set-aside cell is one the record cannot show to be forward
-    (:mod:`fedcourtsai.set_aside`): it leaves the default figures — every
+    A set-aside cell is one the record cannot show to be forward, or to stand
+    at the state it was frozen at (:mod:`fedcourtsai.set_aside`): it leaves the
+    default figures — every
     stratum, rank key and composition count — and is put back in the
     sensitivity figures beside them, so the default and the reading with the
     cell counted are both published and the set-aside is never silent. It

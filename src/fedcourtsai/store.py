@@ -1691,7 +1691,8 @@ class StratifiedRun(NamedTuple):
     all-versions pass, whose cells carry no window.
 
     ``set_aside`` is the fourth ledger, and the only one whose cells keep
-    their stratum: cells the record cannot show to be forward
+    their stratum: cells the record cannot show to be forward, or to stand at
+    the state they were frozen at
     (:func:`fedcourtsai.set_aside.set_aside_reason`), which leave ``cells`` —
     the default figures — and are put back in ``with_set_aside``, the same
     pass's cells in path order with them counted, which a sensitivity figure

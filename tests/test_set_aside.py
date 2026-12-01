@@ -30,7 +30,7 @@ from fedcourtsai.leaderboard import (
     set_aside_record,
 )
 from fedcourtsai.paths import CasePaths
-from fedcourtsai.pipeline import cert_signals
+from fedcourtsai.pipeline import cert_signals, salience
 from fedcourtsai.process_version import window_of
 from fedcourtsai.schemas import (
     DocketPollRecord,
@@ -42,6 +42,7 @@ from fedcourtsai.schemas import (
     Prediction,
     PredictionContext,
     PreDistributionSetAsideEvent,
+    PreDocketingCountSetAsideEvent,
     SetAsideEvent,
     Stage,
     UsageRole,
@@ -158,7 +159,9 @@ def _listed(case_id: str, event_id: str = "evt-petition-disposition") -> SetAsid
     )
 
 
-def _registry(*rows: SetAsideEvent | PreDistributionSetAsideEvent) -> str:
+def _registry(
+    *rows: SetAsideEvent | PreDistributionSetAsideEvent | PreDocketingCountSetAsideEvent,
+) -> str:
     return json.dumps(
         {"schema_version": "1.0", "events": [row.model_dump(mode="json") for row in rows]}
     )
@@ -254,6 +257,8 @@ def test_a_pre_distribution_event_is_set_aside_with_its_reason(
 def _listed_run(event: object) -> str:
     if isinstance(event, PreDistributionSetAsideEvent):
         return event.minted_run_id
+    if isinstance(event, PreDocketingCountSetAsideEvent):
+        return event.frozen_run_id
     assert isinstance(event, SetAsideEvent)
     return event.first_forward_run_id
 
@@ -288,6 +293,82 @@ def test_every_pre_distribution_row_names_forward_frozen_cells_minted_undistribu
             assert prediction.context is not None, path
             assert prediction.context.mode == "forward", path
             assert prediction.context.distribution_count == 0, path
+            assert window_of(prediction.process_version) is not None, path
+
+
+def _pre_docketing_count(case_id: str) -> PreDocketingCountSetAsideEvent:
+    return PreDocketingCountSetAsideEvent(
+        case_id=case_id,
+        event_id="evt-petition-disposition",
+        reason="pre-docketing-distribution-count",
+        frozen_run_id="20261126T141900Z",
+        frozen_distribution_count=2,
+        declared=date(2026, 12, 1),
+    )
+
+
+def test_a_pre_docketing_count_row_carries_its_own_fields_only() -> None:
+    listed = set_aside.load_set_aside_events(_registry(_pre_docketing_count("scotus/3")))
+    row = listed[("scotus/3", "evt-petition-disposition")]
+    assert isinstance(row, PreDocketingCountSetAsideEvent)
+    raw = json.loads(_registry(_pre_docketing_count("scotus/3")))
+    raw["events"][0]["minted_run_id"] = "20261126T141900Z"
+    with pytest.raises(ValidationError):
+        set_aside.load_set_aside_events(json.dumps(raw))
+    del raw["events"][0]["minted_run_id"]
+    raw["events"][0]["frozen_distribution_count"] = 0
+    with pytest.raises(ValidationError):
+        set_aside.load_set_aside_events(json.dumps(raw))
+
+
+def test_a_pre_docketing_count_event_is_set_aside_with_its_reason(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        set_aside,
+        "SET_ASIDE_EVENTS",
+        {("scotus/3", "evt-petition-disposition"): _pre_docketing_count("scotus/3")},
+    )
+    cell = _prediction(datetime(2026, 11, 26, 14, 42, tzinfo=UTC))
+    assert (
+        set_aside.set_aside_reason(
+            "scotus/3",
+            "evt-petition-disposition",
+            cell,
+            _outcome(date(2026, 12, 14)),
+            Stage.cert,
+            lambda: None,
+        )
+        == "pre-docketing-distribution-count"
+    )
+
+
+@pytest.mark.reads_data
+def test_every_pre_docketing_count_row_names_forward_frozen_cells_on_an_unbound_parse() -> None:
+    # The committed half of the row's fact: the run it names holds forward,
+    # frozen-scope cells that froze the row's count under a salience version
+    # whose parse counts an entry dated before the docketing. The corpus half
+    # (the docket carries such an entry, and the petition's own distributions
+    # by the run day number one fewer) is the declaring entry's census.
+    rows = [
+        event
+        for event in set_aside.SET_ASIDE_EVENTS.values()
+        if isinstance(event, PreDocketingCountSetAsideEvent)
+    ]
+    assert rows, "no pre-docketing-distribution-count row is listed"
+    for event in rows:
+        base = Path("data/cases") / event.case_id / "events" / event.event_id
+        cells = sorted(base.glob(f"predictions/*/{event.frozen_run_id}/prediction.json"))
+        assert cells, (event.case_id, event.frozen_run_id)
+        for path in cells:
+            prediction = Prediction.model_validate_json(path.read_text(encoding="utf-8"))
+            context = prediction.context
+            assert context is not None, path
+            assert context.mode == "forward", path
+            assert context.distribution_count == event.frozen_distribution_count, path
+            assert context.salience_version is not None, path
+            pinned = salience.SCORERS[context.salience_version].distribution_parse
+            assert pinned not in cert_signals.DOCKETED_BOUND_PARSES, path
             assert window_of(prediction.process_version) is not None, path
 
 
