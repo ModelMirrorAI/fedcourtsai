@@ -22927,3 +22927,151 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-judgment-date-note' in {b.name for b in H})"`
     prints `True`.
+
+- **The trial stage's net reads an entry's event names, and an event opened
+  after its decision closes with no outcome (`trial-resolver-v4`); recorded
+  2026-12-01.** A change to the opener and resolver rules of the
+  `ai-watchlist-v1` registration, which sit outside the digests and are
+  recorded here before they take effect, and the follow-up that registration
+  owes on its first pass. **No digest moves**, no label, window or blessing
+  moves, no harness boundary is registered (nothing a cell is given
+  changes), and no Supreme Court figure is touched.
+
+  **The count of record.** The first pass with the moments switched on ran
+  in the pull window of 2026-12-01 (run-pull run `46554156974`, started
+  01:32Z): 34 dockets read, **20 events opened**, all dated 2026-12-01 (17
+  `trial-judgment`, 2 `trial-dismissal`, 1 `trial-summary-judgment`), **8
+  held** because a stored entry may already decide them, none resolved, none
+  to triage. The registration's provisional count was 17 opened and 8 held
+  over 26 dockets. Predict run `20261201T022713Z` forecast all 20, three
+  predictors each, 60 forecasts.
+
+  **Why.** On three of the 20, all three predictors flagged that the
+  provisioned record already held the decision (nine flags, three per
+  event). Read from the stored dockets, each was decided before the stage
+  switched on, and the net that holds such an event back did not see it:
+  - `txed/69450881`, `evt-order-trial-judgment`: entry 118 (2026-10-21)
+    grants a joint motion to dismiss with prejudice after a settlement and
+    closes the case. The entry, like the four before it, is stored with no
+    docket text. The net read docket text only.
+  - `paed/73583744`, `evt-order-trial-judgment`: entry 7 (2026-08-07)
+    dismisses the complaint with prejudice on screening and directs the
+    clerk to close the case. Its docket text says "complaint", where the net
+    read a dismissed case or action, and misspells the word between "close"
+    and "case", where the net read "this" or "the".
+  - `cand/72199828`, `evt-motion-trial-dismissal-103`: entry 144
+    (2026-11-16) is a joint status report the court signed as its order,
+    which denies the motion as moot. Its docket text speaks of a schedule
+    for an amended complaint and of no ruling; the ruling is in the
+    document.
+
+  None of the three is a late discovery: each docket was stored, with the
+  deciding entry in it, before 2026-12-01 (snapshots of 2026-11-19,
+  2026-11-08 and 2026-12-01). The final-disposition event opens with the
+  slice on every listed case, however old, and the net is all that keeps a
+  finished case out.
+
+  **What changes**, in `pipeline/trial_resolver.py` (the net:
+  `action_over_signal`, `motion_disposal_signal`) and
+  `pipeline/trial_events.py`, as [trial-stage.md](trial-stage.md) states
+  them at this commit:
+  - *An entry stored with no docket text is read by its event names.* The
+    archive stores a newly noticed filing with only the name CM/ECF gives
+    its event, on the entry's main document. The net reads each such name
+    as it would a docket text that said only that. Two names are new signs
+    that the action may be over: the clerk's termination of the case, and
+    the court's order on a motion to dismiss after which the court has
+    entered no order, hearing or conference on a later day.
+  - *A bare order filed with the event that terminates pending motions* is
+    a sign for every motion filed before it, where its docket text places
+    no ruling on a numbered entry and its other event names say no more
+    than that it is an order.
+  - *Two docket-text notations are added:* a complaint dismissed with
+    prejudice, and the clerk's direction to close the case with any one
+    word between "close" and "case".
+  - *An event opened after its decision closes with no outcome.* A row of
+    `config/trial-adjudications.yaml` that dates the result before the
+    event opened no longer goes to triage: the pass writes no outcome,
+    marks the event `opened-after-decision` in the corpus, the mark every
+    stage gives a moment opened after its decision, and sets `resolved` in
+    its committed definition.
+  - The resolver's own reading, which records outcomes, is unchanged: it
+    reads no event name. The rule label moves to `trial-resolver-v4`
+    because the net is part of that module's rule; the opener stays
+    `trial-opener-v2`.
+
+  **The three events and their nine forecasts.** This commit adds a row
+  for each, citing the entry and its date above (results: no merits
+  decision; judgment for the defendant; mooted), so the first pass on the
+  promoted code closes all three with no outcome. Their nine forecasts
+  stay in the ledger as committed. No outcome exists for them, so none is
+  graded, by any judge, and none enters any figure: there is no score to
+  publish, and none existed when this was recorded (no `evaluation.json`
+  under any of the three events on `main`). A figure over the slice counts
+  the three beside the events held, as events closed with no outcome.
+
+  **Why not a void, a set-aside, or a recorded outcome.** A void's sole
+  ground is an outcome that describes another case, and a provisioning
+  defect on the right case is named as never one
+  ([process-version.md](process-version.md), *Voiding an event*). A
+  set-aside is for a cell the record cannot show to be forward and keeps
+  it in a sensitivity figure; here the record shows the decision came
+  first. A recorded outcome would attribute a decision to an event opened
+  after it, which the outcome writer refuses at every stage. The
+  registration's *Nothing is voided* stands: it is about a motion that
+  ends otherwise than by a ruling, and prices that as an outcome.
+
+  **Measured.** Over corpus blob
+  `63d9485946020be6ad9caf1d110bda0e2e1c115bf7f4330a958e8cb51902ae84`
+  (newest pull stamp 2026-12-01, newest stored snapshot row 2026-07-13,
+  across the whole blob; each of the three dockets was last pulled
+  2026-12-01), the pass's plan with the read day 2026-12-01 and an empty
+  ledger, before and after the change: 20 opened and 8 held before; **17
+  opened and 11 held** after. The three events above are the only ones
+  that move, each to held (on entries 118, 7, and for the motion an
+  unnumbered hearing entry of 2026-11-04 named as an order on a motion to
+  dismiss, ahead of entry 144). The other 17 open as before, and none of
+  the 8 held before is released. Two readings that were tried and narrowed
+  are why the two new signs carry their conditions: an order on a motion
+  to dismiss with no docket text held the judgment event of
+  `cand/66831340`, whose court entered orders on through 2026-11-30, and the
+  terminating event beside a related-case order held a summary-judgment
+  motion on `cand/68889092`. Then, in a scratch copy of `main`'s three
+  event directories and the same blob, the pass with the three rows closed
+  the three events (`resolved: true`, no `outcome.json`, corpus mark
+  `opened-after-decision`), `fedcourts validate` passed on the result, and
+  a second pass did nothing more.
+
+  **What the net still cannot see.** A ruling stated only in an order's
+  document, behind a docket text or an event name that says nothing of it,
+  as entry 144's would have been without its terminating event. An event
+  opened on such a decision is closed by a row, as these three are.
+
+  **What does not move.** No committed prediction, grading or outcome is
+  rewritten, and no board changes: no published board reads the slice. The
+  17 other events stay open with their forecasts. The forward gate of
+  provisioning reads the same net, so a forward cell on an event the wider
+  net now signs is refused where it was provisioned before; on this blob
+  that is the three events and no other. No skill movement is predicted,
+  and the slice reports no skill figure.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - the first pull window's watchlist refresh on the promoted code logs
+    `trial events (trial-opener-v2, trial-resolver-v4)` with `3 closed with
+    no outcome (decided before the event opened)`, and one `closed with no
+    outcome` line for each of the three events;
+  - on `main` after that run's data commit, `grep -c "resolved: true"` on
+    each of
+    `data/cases/txed/69450881/events/evt-order-trial-judgment/event.yaml`,
+    `data/cases/paed/73583744/events/evt-order-trial-judgment/event.yaml`
+    and
+    `data/cases/cand/72199828/events/evt-motion-trial-dismissal-103/event.yaml`
+    prints 1, none of the three directories holds an `outcome.json`, and
+    `uv run fedcourts validate data` passes;
+  - `uv run fedcourts process-digest --all` prints the same labels and
+    digests at the carrying merge as at its first parent;
+  - no later evaluate round's collect PR holds an `evaluation.json` under
+    any of the three events.

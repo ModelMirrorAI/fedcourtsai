@@ -60,7 +60,7 @@ from enum import StrEnum
 from typing import Any, Final, Literal
 
 #: The label of the reading rule below. A changed rule is a new label.
-RESOLVER_RULE: Final = "trial-resolver-v3"
+RESOLVER_RULE: Final = "trial-resolver-v4"
 
 
 class TrialMoment(StrEnum):
@@ -1004,6 +1004,53 @@ def find_closure(entries: Iterable[Mapping[str, Any]]) -> Mapping[str, Any] | No
 # nothing. A motion it holds that is in fact pending costs one forecast; a
 # ruling it misses hands a forecast its answer.
 
+# An entry the archive learned of from the court's notice of the filing, not
+# from the docket sheet, is stored with no docket text: all it carries is the
+# name CM/ECF gives the filing's event ("Order on Motion to Dismiss",
+# "Terminate Civil Case"), on its main document, several events joined by
+# " AND ". The newest entries of a docket are the likeliest to be stored so,
+# and they are where a ruling the net exists for would be. The net reads such
+# an entry by that name, each event on its own; the resolver never does, since
+# a name states that the court ruled and not how.
+_LABEL_JOIN = re.compile(r"\s+AND\s+")
+# Event names that may end the action which no docket-text notation matches.
+# The clerk's termination of the case always may. The court's order on a
+# motion to dismiss does not say what it dismissed, so it may only while it
+# is the last thing the court did: an action the order left standing goes on
+# to further orders, hearings and conferences.
+_LABEL_CASE_TERMINATED = re.compile(
+    r"^\s*(?:~?util\s*-\s*)?terminated?\s+(?:civil\s+)?case\b", re.I
+)
+_LABEL_DISMISSAL_ORDER = re.compile(
+    r"^\s*(?:\w+\s+)?order\s+on\s+(?:[\w-]+\s+){0,3}?motions?\s+to\s+dismiss\b", re.I
+)
+_COURT_ACTS = re.compile(
+    r"\border(?:ed)?\b|\bhearing\b|\bconference\b|\bopinion\b|\bruling\b|^\s*minute\s+entry\b",
+    re.I,
+)
+# The utility event CM/ECF files with an order that terminates pending
+# motions. It does not say which. An order whose other event names say what
+# it ruled on ("Order Relating Case", "Order on Stipulation") terminated
+# that; one filed as a bare order may have terminated any motion.
+_LABEL_TERMINATES_MOTIONS = re.compile(r"\bterminate\s+motions\b", re.I)
+_LABEL_UTILITY = re.compile(r"^\s*~?util\s*-|^\s*\d+\s*-\s*terminate\b", re.I)
+_LABEL_BARE_ORDER = re.compile(
+    r"^\s*(?:(?:oral|minute|text|sealed|memorandum\s+and)\s+)?order\s*$|^\s*so\s+ordered\s*$", re.I
+)
+
+
+def _event_labels(entry: Mapping[str, Any]) -> list[str]:
+    """The CM/ECF event names on the entry's main document, one per event."""
+    documents = entry.get("recap_documents")
+    if not isinstance(documents, list):
+        return []
+    for document in documents:
+        if isinstance(document, Mapping) and document.get("attachment_number") is None:
+            label = _clean(str(document.get("description") or ""))
+            return [part for part in _LABEL_JOIN.split(label) if part]
+    return []
+
+
 # A party's filing, by its leading noun: never the court's ruling. A notice of
 # withdrawal is the one party filing that disposes of a motion.
 _PARTY_FILING = re.compile(
@@ -1156,11 +1203,15 @@ _NOT_OVER_AFTER = re.compile(
 )
 # The clerk's and the court's notations that an action is over or has left the
 # court: closed, terminated, dismissed, transferred, remanded, or in judgment.
+# The word between "close" and "case" is whatever the clerk typed there
+# ("this", "the", or a slip of either), and a complaint dismissed with
+# prejudice leaves nothing of the action.
 _ACTION_OVER = re.compile(
     r"\b(?:case|action|matter)\s+(?:is\s+|shall\s+be\s+|be\s+)?(?:hereby\s+)?"
     r"(?:closed|terminated|dismissed|remanded|transferred\s+(?:to|out))\b|"
-    r"\bclerk\b[^.;]{0,80}?\b(?:close|terminate)\s+(?:this\s+|the\s+)?(?:case|action|file|matter)\b"
+    r"\bclerk\b[^.;]{0,80}?\b(?:close|terminate)\s+(?:\w+\s+)?(?:case|action|file|matter)\b"
     r"(?!\s+no\.?\s+\S+\s+(?:ecf|dkt|doc)\b)|"
+    r"\bcomplaint\s+(?:is\s+|shall\s+be\s+|be\s+)?(?:hereby\s+)?dismissed\s+with\s+prejudice\b|"
     r"\bclerk\b[^.;]{0,80}?\b(?:case|action|file|matter)\s+(?:as\s+)?closed\b|"
     r"\border\s+(?:of\s+dismissal|(?:dismissing|transferring|remanding)\s+"
     r"(?:this\s+|the\s+)?(?:case|action))\b|\bdismissal\s+order\b|"
@@ -1201,7 +1252,11 @@ def action_over_signal(
     entry that is not a party's filing or the court of appeals', that the
     case is closed, terminated, dismissed, transferred, remanded or in
     judgment. A sentence that states it as a condition ("if no amended
-    complaint is filed, the Clerk shall close the case") is not one. With
+    complaint is filed, the Clerk shall close the case") is not one. An entry
+    stored with no docket text is read by its event names
+    (:func:`_event_labels`): one that is a closure or such a notation, the
+    clerk's termination of the case, or the court's order on a motion to
+    dismiss after which the court has entered nothing on a later day. With
     ``after``, only the notations entered after that entry are read: a motion
     filed in an action is not disposed of by what the docket said before it.
     """
@@ -1209,13 +1264,60 @@ def action_over_signal(
     closure = find_closure(listed)
     if closure is not None:
         return cite(closure)
-    for entry in listed:
+    for index, entry in enumerate(listed):
         text = _clean(_entry_text(entry))
+        if not text:
+            labels = _event_labels(entry)
+            if any(_label_action_over(label) for label in labels):
+                return cite(entry)
+            if any(_LABEL_DISMISSAL_ORDER.search(label) for label in labels) and not (
+                _court_acted_after(entry, listed[index + 1 :])
+            ):
+                return cite(entry)
+            continue
         if _APPELLATE.search(text) or _PARTY_FILING.search(text):
             continue
         if _action_over(text):
             return cite(entry)
     return None
+
+
+def _label_action_over(label: str) -> bool:
+    """Whether one event name of an entry with no docket text may show the action over."""
+    if _closes(label):
+        return True
+    if _APPELLATE.search(label) or _PARTY_FILING.search(label):
+        return False
+    return _action_over(label) or _LABEL_CASE_TERMINATED.search(label) is not None
+
+
+def _court_acted_after(entry: Mapping[str, Any], later: Sequence[Mapping[str, Any]]) -> bool:
+    """Whether the court entered anything on a day after ``entry``'s.
+
+    An order, a hearing or a conference, by the entry's docket text or, where
+    it has none, by its event names; never a party's filing or the court of
+    appeals'.
+    """
+    filed = _filed(entry)
+    for other in later:
+        other_filed = _filed(other)
+        if filed is None or other_filed is None or other_filed <= filed:
+            continue
+        text = _clean(_entry_text(other))
+        if text:
+            acted = (
+                not _APPELLATE.search(text)
+                and not _PARTY_FILING.search(text)
+                and _COURT_ACTS.search(text) is not None
+            )
+        else:
+            acted = any(
+                _COURT_ACTS.search(label) and not _APPELLATE.search(label)
+                for label in _event_labels(other)
+            )
+        if acted:
+            return True
+    return False
 
 
 def _own_cited(text: str, own: int) -> list[int]:
@@ -1368,7 +1470,12 @@ def motion_disposal_signal(
     rules on a neighbouring motion is no sign, while the motion's number
     joined to such a ruling, or standing in a list a ruling follows, is one.
     The court's standing or scheduling
-    order is never one.
+    order is never one. An entry stored with no docket text is read the same
+    way by each of its event names (:func:`_event_labels`). And a bare order
+    the court filed with the event that terminates pending motions is a sign
+    where its docket text places no ruling on a numbered entry and its event
+    names say no more than that it is an order: nothing says which motions it
+    terminated, so this one may be among them.
     """
     listed = list(entries)
     if not any(_number(e) == event.entry_number for e in listed):
@@ -1377,9 +1484,31 @@ def motion_disposal_signal(
     if over is not None:
         return over
     for entry in _after(listed, event.entry_number):
-        if _entry_may_dispose(_clean(_entry_text(entry)), event):
+        text = _clean(_entry_text(entry))
+        labels = _event_labels(entry)
+        if not text:
+            if any(_entry_may_dispose(label, event) for label in labels):
+                return cite(entry)
+            continue
+        if _entry_may_dispose(text, event) or _terminates_unnamed(text, labels):
             return cite(entry)
     return None
+
+
+def _terminates_unnamed(text: str, labels: Sequence[str]) -> bool:
+    """Whether the court's entry terminates motions its docket text does not number."""
+    if not any(_LABEL_TERMINATES_MOTIONS.search(label) for label in labels):
+        return False
+    named = [label for label in labels if not _LABEL_UTILITY.search(label)]
+    if not all(_LABEL_BARE_ORDER.search(label) for label in named):
+        return False
+    if _APPELLATE.search(text) or _PARTY_FILING.search(text):
+        return False
+    return not (
+        _RULES_ON_NUMBER.search(text)
+        or _LIST_IS_RULED.search(text)
+        or _NUMBER_IS_RULED.search(text)
+    )
 
 
 def _entry_may_dispose(text: str, event: MotionEvent) -> bool:
