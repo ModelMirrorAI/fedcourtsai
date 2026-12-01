@@ -116,8 +116,9 @@ applications):
   reads as a quiet day.
 - **Holes.** Serials at or below the cursor with no corpus row: numbers the
   walk stepped over inside the `frontier_misses` tolerance and never returned
-  to. The Court posts some dockets after the cursor has passed their numbers,
-  so a rotating sample of `hole_reprobes_per_stream` is re-probed, and one that
+  to, and the numbers of an unserved run the look-ahead crossed. The Court
+  posts some dockets after the cursor has passed their numbers, so a rotating
+  sample of `hole_reprobes_per_stream` is re-probed, and one that
   now serves is onboarded on the spot through the walk's own onboarding step
   (`onboard_serving_holes`): identity reconciled, snapshot stored, events
   defined, and for an already-distributed petition the gate would queue,
@@ -131,7 +132,15 @@ applications):
 - **Look-ahead.** `lookahead` serials past the cursor are probed. A served
   number before the walk's own stopping point is ordinary new intake the next
   cycle onboards; one past a run of `frontier_misses` unserved numbers is a
-  docket the walk cannot reach.
+  docket the walk cannot reach while the run stands, and the Court does post
+  numbers out of order. The check crosses the run (`cross_unserved_runs`): it
+  onboards the look-ahead's served numbers in order through the walk's own
+  onboarding step and sets the cursor on each, so the next cycle's walk resumes
+  beyond the run, and the unserved numbers in it become holes the re-probe
+  returns to from the next reading. It stops at the first number that will not
+  onboard; the served numbers past the run that it did not reach stay
+  look-ahead hits and are tried again at the next reading. With the crossing
+  switched off every served number past a run is a hit.
 
 The probes run inside the live cycle, after its own work and inside what is
 left of its soft budget (the client's request deadline is that remainder,
@@ -148,7 +157,7 @@ report renders one line per stream.
 | --- | --- | --- |
 | Outside number above the cursor | a list read names a number the cursor has not reached | the cursor passes it |
 | Stalled stream | `stall_business_days` quiet business days have passed since the newest held docket was filed (`ifp_stall_business_days` for IFP, `recess_stall_business_days` for every stream July through September) | a newer docket is onboarded |
-| Look-ahead hit | a served number sits past an unserved run the walk stops at | the cursor passes it (a raised `frontier_misses` lets the walk cross the run) |
+| Look-ahead hit | a served number sits past an unserved run the walk stops at, and the check did not cross the run: its onboarding failed, or the crossing is switched off | the cursor passes it (the next reading's crossing, or a raised `frontier_misses`) |
 | Holes now serving | more than `hole_alarm_over` skipped numbers of one stream serve and were not onboarded | a row holds them |
 | Stale reading | the stored reading is more than `stale_check_days` old | the probes run again |
 
@@ -159,11 +168,17 @@ snapshot itself is fresh.
 
 An alarm opens the latched **Discovery frontier behind** issue under
 `pipeline-health` ([pipeline.md](pipeline.md), *run-ops*), refreshed each ops
-run and closed when every stream is clean. The check moves no cursor, and the
-one docket it adds is a skipped number it finds serving; a number past the
-cursor stays missing until discovery reaches it or a maintainer acts. It is
+run and closed when every stream is clean. The check adds a docket in two
+cases only, a skipped number it finds serving and a served number inside the
+look-ahead past an unserved run, and moves a cursor only in the second; a
+number past the look-ahead stays missing until discovery reaches it or a
+maintainer acts. It is
 monitoring, not a scored figure; none of its counts enters a board or a base
-rate. The historical
+rate. A crossing does move the cursor the statpack's per-Term filings census
+is read from: the census counts every number through the cursor, withheld
+ones included, so a crossed run is counted as soon as a number past it
+serves, and the Term reads incomplete until the walk stamps the frontier
+again. The historical
 walker's cursors are outside it.
 
 ## Architecture: a third channel, the same corpus
@@ -298,7 +313,7 @@ transition is the **petition's own**: an ancillary paper's distribution (a
 sealing motion or a motion for leave under its own M-number, "Motion (26M8)
 DISTRIBUTED for Conference of …") moves the conference-membership column but
 opens no distribution moment. The trigger is a rise in the petition's own
-`dist-v2` count below (`store.petition_distributed`), so the petition's first
+`dist-v3` count below (`store.petition_distributed`), so the petition's first
 distribution triggers even when it names the conference that paper already
 did, and a paper distributed for another conference after the petition does
 not trigger; only a row never live-parsed, with no count to compare, falls
@@ -375,8 +390,8 @@ from the `query` rows, and null on a decided row polled before the column
 existed.
 
 `relisted_at` is the same shape for the petition's **first relist**: the first
-petition distribution (the entry-initial `dist-v2` reading, so an ancillary
-paper's distribution never counts) naming a later conference than the one
+petition distribution (the `dist-v3` reading, so an ancillary paper's
+distribution, and one entered before the petition was docketed, never counts) naming a later conference than the one
 before it, docketed after that earlier conference and within two weeks of it
 (`cert_signals.RELIST_ENTRY_WINDOW`), where no call for response or bare
 reschedule follows the earlier distribution in docket order on or before its
@@ -428,7 +443,7 @@ polled before the column existed.
 `distributed_after_call` counts the conferences a petition was first
 distributed for after the Court called for a response
 (`cert_signals.distributions_after_call`): the distinct conference dates named
-by petition distributions (the entry-initial `dist-v2` reading) filed after the
+by petition distributions (the `dist-v3` reading) filed after the
 first `Response Requested` entry, less any conference a distribution filed on or
 before the call, or undated, also names. It is the relist-count input of
 `sal-v5`, `sal-v6`, `sal-v7`, `sal-v8`, `sal-v9` and `sal-v10`.
@@ -468,7 +483,7 @@ scanned image with no text layer.
 
 The same cert-branch parse keeps the petition's **conference history**
 (`conference_history`, `pipeline.cert_signals.conference_history`): every
-conference a petition distribution (the `dist-v2` reading) names, one step per
+conference a petition distribution (the `dist-v3` reading) names, one step per
 distinct date in the order the docket first names it, each with the filing date
 of that entry and its transition from the conference before. A `relist` is the
 reading `relisted_at` dates: the conference before sat on the petition (no

@@ -7,7 +7,10 @@ cell is an observation of nothing; a set-aside cell may well be a genuine
 forecast, but the record cannot show that it was made before its outcome was
 public. So it leaves the **default** figures and is put back in a
 **sensitivity** figure published beside each default it moved: both readings
-are on the board, and the default is the one a headline quotes.
+are on the board, and the default is the one a headline quotes. One listed
+reason reaches past timing to the frozen state: a cell made in time, on a
+petition frozen one conference further along than the docket shows it was,
+whose skill over its frozen reference rate cannot be read.
 
 Each reason is one value of :data:`~fedcourtsai.schemas.SetAsideReason` and one
 dated ``docs/freeze-record.md`` entry, because a reason moves a published
@@ -19,14 +22,16 @@ the fact comes from:
   it identically. :func:`interim_decision_day` is one.
 * **Listed** in ``set_aside_events.json`` (:data:`SET_ASIDE_EVENTS`), for a
   reason only the corpus can decide — the post-conference reason reads the
-  petition's docket entries, and the pre-distribution reason reads whether the
+  petition's docket entries; the pre-distribution reason reads whether the
   petition, not only an ancillary paper, was distributed before its
-  distribution-moment cells were minted. The list is a committed census,
-  appended from the corpus by a reviewed edit, so the boards stay offline and
-  deterministic. A listed row's shape is its reason's
+  distribution-moment cells were minted; the pre-docketing-count reason reads
+  which distribution was entered before the petition was docketed. The list
+  is a committed census, appended from the corpus by a reviewed edit, so the
+  boards stay offline and deterministic. A listed row's shape is its reason's
   (:data:`~fedcourtsai.schemas.ListedSetAsideEvent`), and it sets aside every
   cell on its event: its run field records the census, and nothing keys on it.
-  For a pre-distribution row that grain reaches no later cell from a predictor
+  For a pre-distribution or pre-docketing-count row that grain reaches no
+  later cell from a predictor
   already holding a counted one, since the fan-out's already-predicted skip
   drops it and the re-predict rule does not re-owe it; a predictor enabled
   later, or a revocation that de-counts the listed cells, can mint one, and

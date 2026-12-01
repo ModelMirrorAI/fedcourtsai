@@ -292,27 +292,28 @@ def test_sal_v4_is_sal_v3_with_the_parse_pin_moved_and_nothing_else() -> None:
     }
 
 
-def test_sal_v4_moved_the_default_parse_with_it_and_the_active_version_still_pins_it() -> None:
-    """sal-v4's activation was one commit moving two constants, and this is the pair.
+def test_the_active_version_pins_the_default_parse_and_earlier_pins_stay() -> None:
+    """An activation that changes the pinned parse is one commit moving two constants.
 
     A sal-v4 context frozen while the corpus `distribution_count` column still
     held `dist-v1` counts would compare a narrower prediction-time count against
     a wider resolution-time one, breaking the relist-increment claim's "the count
     never falls" premise upward. So the parse registry's default — the reading
     the column is written at — moves in the same commit as the active version,
-    and the column is re-derived under `dist-v2` before either does.
+    and the column is re-derived under the incoming parse before either does.
+    sal-v4's activation moved the pair to `dist-v2`, and sal-v10's to `dist-v3`.
     """
-    assert DEFAULT_DISTRIBUTION_PARSE == "dist-v2"
-    # Not `salience_bands()`: sal-v4 shares sal-v3's band tuple object, so a band
-    # comparison passes either way and would guard nothing. The parse is the
-    # field the two versions differ in, so it is the one that distinguishes an
-    # active sal-v3 from an active sal-v4 — and sal-v6, active after it, pins the
-    # same parse, so its activation moved one constant, not two.
-    assert SCORERS["sal-v4"].distribution_parse == "dist-v2"
-    assert scorer().distribution_parse == "dist-v2"
+    assert DEFAULT_DISTRIBUTION_PARSE == "dist-v3"
+    # Not `salience_bands()`: sal-v10 shares sal-v9's band tuple object, so a
+    # band comparison passes either way and would guard nothing. The parse is
+    # the field the two versions differ in, so it is the one that distinguishes
+    # an active sal-v9 from an active sal-v10.
+    assert scorer().distribution_parse == "dist-v3"
     assert scorer().distribution_parse == DEFAULT_DISTRIBUTION_PARSE
-    # sal-v3 stays registered and unmoved: activation re-points the pointer, it
-    # never edits the version it points away from.
+    # The versions pointed away from stay registered and unmoved: activation
+    # re-points the pointer, it never edits a version.
+    assert SCORERS["sal-v9"].distribution_parse == "dist-v2"
+    assert SCORERS["sal-v4"].distribution_parse == "dist-v2"
     assert SCORERS["sal-v3"].distribution_parse == "dist-v1"
 
 
@@ -569,18 +570,22 @@ def test_sal_v6_reads_as_sal_v4_without_a_call_or_a_writ() -> None:
                 assert v6.in_segment(row), key
 
 
-def test_sal_v9_is_the_active_version() -> None:
-    """sal-v9 is the active scorer: the live pass scores, latches and stamps under
-    it, it leads every all-versions report, and it pins the default parse, so its
-    activation moved the version pointer alone. It is sal-v8's relist rule, writ
-    scope and parse pin as the same callables, as sal-v8 is sal-v7's and sal-v7
-    is sal-v6's."""
-    assert "sal-v9" in SCORERS
-    assert SALIENCE_VERSION == "sal-v9"
-    assert scorer().version == "sal-v9"
-    assert registered_versions()[0] == "sal-v9"
-    assert scorer().distribution_parse == DEFAULT_DISTRIBUTION_PARSE
+def test_sal_v10_is_the_active_version() -> None:
+    """sal-v10 is the active scorer: the live pass scores, latches and stamps under
+    it, it leads every all-versions report, and it pins the default parse, which
+    moved with it. It is sal-v9 in everything but the parse pin, as the same
+    callables; sal-v9 is sal-v8's relist rule, writ scope and parse pin, as
+    sal-v8 is sal-v7's and sal-v7 is sal-v6's."""
+    assert "sal-v10" in SCORERS
+    assert SALIENCE_VERSION == "sal-v10"
+    assert scorer().version == "sal-v10"
+    assert registered_versions()[0] == "sal-v10"
+    assert scorer().distribution_parse == DEFAULT_DISTRIBUTION_PARSE == "dist-v3"
     v6, v7, v8, v9 = (scorer(f"sal-v{n}") for n in (6, 7, 8, 9))
+    v10 = scorer("sal-v10")
+    assert v10.bands == v9.bands and v10.selects_arrivals is v9.selects_arrivals
+    assert v10.score is v9.score and v10.band is v9.band and v10.admits is v9.admits
+    assert v10.carve_out is v9.carve_out and v10.reachable is v9.reachable
     assert v9.bands == v8.bands == v7.bands == v6.bands
     assert {v.distribution_parse for v in (v6, v7, v8, v9)} == {"dist-v2"}
     assert v9.selects_arrivals is v8.selects_arrivals is v7.selects_arrivals is True
@@ -720,7 +725,7 @@ def test_the_live_pass_leaves_a_rule_20_writ_out_under_the_active_version(
             apply=True,
             as_of=_PASS_DATE,
         )
-    assert result.version == "sal-v9"
+    assert result.version == "sal-v10"
     assert _selected_ids(db) == {"scotus/cert"}
 
 
@@ -1946,7 +1951,6 @@ def test_a_second_version_is_reachable_and_the_active_one_is_unchanged(
         SALIENCE_VERSION,
         "sal-toy",
         "sal-v1",
-        "sal-v10",
         "sal-v2",
         "sal-v3",
         "sal-v4",
@@ -1954,6 +1958,7 @@ def test_a_second_version_is_reachable_and_the_active_one_is_unchanged(
         "sal-v6",
         "sal-v7",
         "sal-v8",
+        "sal-v9",
     )
     row = _petition("scotus/1", distribution_count=3, cvsg=True)
     assert scorer("sal-toy").band(row) == "hot"
@@ -2272,7 +2277,7 @@ def test_every_registered_scorer_pins_a_registered_distribution_parse(version: s
 
     The pin is per version and stated here rather than derived, so neither a
     registration nor an activation can quietly move a frozen version's reading:
-    sal-v1 through sal-v3 pin ``dist-v1`` and the active sal-v4 pins ``dist-v2``.
+    sal-v1 through sal-v3 pin ``dist-v1`` and sal-v4 pins ``dist-v2``.
     Those three keep ``dist-v1`` **after** the flip, which is the whole point of
     the registry — a prediction frozen at sal-v3 replays against the reading its
     band was derived from, whatever the corpus column now holds. The separate
@@ -2847,7 +2852,7 @@ def test_a_cells_frozen_count_follows_the_active_scorers_parse(
     makes the hand-off in `cell_context` look delete-safe: read the default
     instead and every committed cell would be unchanged. What distinguishes them
     is an active scorer pinning the *other* registered reading, which is what the
-    stand-in below supplies. It pins `dist-v1` while the default is `dist-v2`, so
+    stand-in below supplies. It pins `dist-v1` while the default is `dist-v3`, so
     the widened count can only have come from the scorer's pin.
     """
     wide = SalienceScorer(
@@ -2871,7 +2876,7 @@ def test_a_cells_frozen_count_follows_the_active_scorers_parse(
         ],
     }
     built = cell_context.build("scotus/1", date(2026, 8, 1), payload, "forward")
-    assert built.distribution_count == 1  # dist-v2: only the petition's own trip counts
+    assert built.distribution_count == 1  # the default parse: only the petition's own trip counts
 
     monkeypatch.setattr(salience_module, "SCORERS", {**SCORERS, "sal-test": wide})
     monkeypatch.setattr(salience_module, "SALIENCE_VERSION", "sal-test")

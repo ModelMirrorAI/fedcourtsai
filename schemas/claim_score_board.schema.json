@@ -149,7 +149,8 @@
             "interim-decision-day",
             "post-conference-first-forecast",
             "increment-run-day",
-            "pre-distribution-mint"
+            "pre-distribution-mint",
+            "pre-docketing-distribution-count"
           ],
           "title": "Reason",
           "type": "string"
@@ -704,7 +705,7 @@
     },
     "SetAsideRecord": {
       "additionalProperties": false,
-      "description": "The cells a board's build set aside from its default figures, and why.\n\nA set-aside cell is one the record cannot show to be forward\n(:mod:`fedcourtsai.set_aside`): it leaves the default figures \u2014 every\nstratum, rank key and composition count \u2014 and is put back in the\nsensitivity figures beside them, so the default and the reading with the\ncell counted are both published and the set-aside is never silent. It\nchanges which cells the default figure counts, never what any cell scored.\nOmitted where nothing in scope is set aside.",
+      "description": "The cells a board's build set aside from its default figures, and why.\n\nA set-aside cell is one the record cannot show to be forward, or to stand\nat the state it was frozen at (:mod:`fedcourtsai.set_aside`): it leaves the\ndefault figures \u2014 every\nstratum, rank key and composition count \u2014 and is put back in the\nsensitivity figures beside them, so the default and the reading with the\ncell counted are both published and the set-aside is never silent. It\nchanges which cells the default figure counts, never what any cell scored.\nOmitted where nothing in scope is set aside.",
       "properties": {
         "by_predictor": {
           "additionalProperties": {

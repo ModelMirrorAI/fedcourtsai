@@ -44,6 +44,57 @@
       "title": "PreDistributionSetAsideEvent",
       "type": "object"
     },
+    "PreDocketingCountSetAsideEvent": {
+      "additionalProperties": false,
+      "description": "One cert event set aside because its cells froze another paper's distribution as its own.\n\nA cert cell freezes the petition's `distribution_count`, its band and the\nbase rate that band pools. Where the docket carries a distribution entered\nbefore the petition was docketed (a motion for leave's, an application's),\na reading that counts it freezes the petition one conference further along\nthan it was: a relist it never had, and the reference rate of a band it\nwas not in. The cell is a forecast, but of a petition at a state the\nrecord shows it had not reached, so its skill over that reference cannot\nbe read. Which entry predates the docketing reads the docket, which lives\nin the corpus, so the event is listed rather than computed.",
+      "properties": {
+        "case_id": {
+          "description": "The event's case id",
+          "pattern": "^[a-z0-9._-]+/[0-9]+$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "declared": {
+          "description": "The date of the freeze-record entry that sets it aside",
+          "format": "date",
+          "title": "Declared",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "The event's id",
+          "pattern": "^evt-[a-z0-9._]+-[a-z0-9._-]+$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "frozen_distribution_count": {
+          "description": "The `distribution_count` those cells froze",
+          "minimum": 1,
+          "title": "Frozen Distribution Count",
+          "type": "integer"
+        },
+        "frozen_run_id": {
+          "description": "The harness run id of the event's first forward frozen-scope cells that froze the count",
+          "title": "Frozen Run Id",
+          "type": "string"
+        },
+        "reason": {
+          "const": "pre-docketing-distribution-count",
+          "description": "Why its cells are set aside. `pre-docketing-distribution-count`: the event's forward frozen-scope cells froze a `distribution_count` that counts a conference distribution entered before the petition's docketed date, one more than the petition's own distributions by their run day",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case_id",
+        "event_id",
+        "reason",
+        "frozen_run_id",
+        "frozen_distribution_count",
+        "declared"
+      ],
+      "title": "PreDocketingCountSetAsideEvent",
+      "type": "object"
+    },
     "SetAsideEvent": {
       "additionalProperties": false,
       "description": "One event whose cells are set aside from the default figures, and the census row behind it.\n\nThe reasons a committed artifact alone cannot decide sit here \u2014 the\npost-conference reason reads the petition's docket entries, which live in\nthe corpus \u2014 so the set-aside is a committed fact every offline board reads\nthe same way. A reason the committed ledger decides by itself is computed\ninstead and never listed.",
@@ -105,7 +156,8 @@
         "discriminator": {
           "mapping": {
             "post-conference-first-forecast": "#/$defs/SetAsideEvent",
-            "pre-distribution-mint": "#/$defs/PreDistributionSetAsideEvent"
+            "pre-distribution-mint": "#/$defs/PreDistributionSetAsideEvent",
+            "pre-docketing-distribution-count": "#/$defs/PreDocketingCountSetAsideEvent"
           },
           "propertyName": "reason"
         },
@@ -115,6 +167,9 @@
           },
           {
             "$ref": "#/$defs/PreDistributionSetAsideEvent"
+          },
+          {
+            "$ref": "#/$defs/PreDocketingCountSetAsideEvent"
           }
         ]
       },

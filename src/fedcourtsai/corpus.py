@@ -592,7 +592,7 @@ class CorpusRow(BaseModel):
         description="How many conferences the petition was first distributed for "
         "after the Court called for a response "
         "(`pipeline.cert_signals.distributions_after_call`): distinct conference "
-        "dates named by petition distributions (the `dist-v2` reading "
+        "dates named by petition distributions (the `dist-v3` reading "
         "`distribution_count` holds) filed after `call_for_response_at`'s entry, "
         "less any a distribution filed on or before it also names. The sal-v5 "
         "relist count's input. Written by the live cert branch at ingest; "
@@ -1295,19 +1295,21 @@ CREATE TABLE IF NOT EXISTS live_discovery_cursors (
 -- poller: what a probe past the cursor, a re-probe of skipped serials and the
 -- Court's own published lists said on `checked_on`. Monitoring state, written
 -- by the live lane at most once a UTC day and read by the readiness snapshot;
--- nothing in discovery reads it back, so it never moves a cursor.
+-- nothing in discovery reads it back; the table itself moves no cursor.
 CREATE TABLE IF NOT EXISTS live_frontier_checks (
     term             INTEGER NOT NULL,
     stream           TEXT NOT NULL,
     checked_on       TEXT NOT NULL,
-    -- The cursor the reading was taken against.
+    -- The cursor the reading left: the one it started at, or the last number
+    -- a crossing moved it onto.
     cursor_serial    INTEGER NOT NULL,
     -- The highest serial of this stream named on a list the cursor does not
     -- drive, and which list; NULL when no list read named one.
     outside_serial   INTEGER,
     outside_source   TEXT,
     lookahead_probed INTEGER NOT NULL DEFAULT 0,
-    -- Served serials past the cursor that sequential probing cannot reach.
+    -- Served serials past the cursor that sequential probing cannot reach and
+    -- the check did not cross.
     lookahead_hits   TEXT NOT NULL DEFAULT '[]',
     holes_reprobed   INTEGER NOT NULL DEFAULT 0,
     -- Serials below the cursor with no corpus row that served on a re-probe,

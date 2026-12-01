@@ -23418,3 +23418,287 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('cert-reply-named-petitioner' in {b.name for b in H})"` prints
     `True`.
+
+- **`sal-v10` activated, and `dist-v3` made the default parse; recorded
+  2026-12-01.** A distinct entry from the `dist-v3` and `sal-v10`
+  registration entry above, on the `sal-v9` activation's pattern. No freeze
+  commit belongs to this entry: the salience version sits outside the
+  process digest, carries its own data-visible boundary
+  (`context.salience_version`), and a flip re-blesses nothing. `uv run
+  fedcourts process-digest --all` prints the same digests before and after
+  this change, and no harness boundary is registered.
+
+  **The flip is two constants in one commit.** `SALIENCE_VERSION` goes
+  `sal-v9` → `sal-v10` and `cert_signals.DEFAULT_DISTRIBUTION_PARSE` goes
+  `dist-v2` → `dist-v3`. They move together because the active version must
+  pin the parse the stored column is counted under, which a test asserts.
+  `sal-v10` is `sal-v9`'s callables with the parse pin changed, so the score,
+  relist rule, writ scope, cutpoints, band vocabulary, carve-in, reachable
+  ladder and arrival draw are unchanged. The readers of the petition's own
+  conferences that follow the default (`first_relist_date`,
+  `conference_history`, `distributions_after_call`, `petition_distributions`
+  and `considering_conference`) move with it.
+
+  **The readings.** On blob
+  `3726cc66282b618fbd59b1a0a2178cece8a44537398375be63a5a5393aece6e1` (newest
+  pull 2026-12-01, newest stored snapshot row 2026-07-13; `origin/main`
+  `7e1cee432`), read on 2026-12-01, payloads from the per-case content
+  store:
+
+  - `uv run python scripts/checks/docketed_bound_distribution_census.py
+    --version sal-v9`: of 60,014 live-slice rows, 16 unobservable, the same
+    52 rows as the registration read count one lower under `dist-v3`, none
+    higher: 41 resolved, 11 pending; 23 in the distribution census's frame,
+    20 of them a band move, each `elevated` to `baseline`, 2 pending and 18
+    resolved. Two rows' stored column differs from the `dist-v2` recount,
+    the control's two below.
+  - The control, run-repair's `rederive-distribution-parse` dry run with
+    target `dist-v2` on `main` (run 46729724135): 2 rows would change, both
+    down, with no band move. They are `scotus/66722696` and
+    `scotus/66722851`, OT2018 rows whose stored count holds an entry
+    `dist-v1` counted and `dist-v2` does not, a motion's distribution the
+    entry names as the motion's. The 27 drift rows the registration left
+    untriaged were a day's lag between its blob and the content store: 25 of
+    them are gone on this blob, and these 2 are the rest.
+  - The candidate, the same dry run with target `dist-v3` (run
+    46729913269): 54 rows would change, all down and none up, the 52 and the
+    control's 2; 23 counts change among the 14,310 observable of 14,311
+    census-frame rows, with 20 band moves, every one `elevated` to
+    `baseline`.
+  - `uv run python scripts/checks/salience_activation_dry_run.py` with each
+    version active, as of 2026-12-01, on the stored column before the
+    re-derivation: 20,923 eligible and scored under both, no row newly
+    selected, and the same 260 rows refused with the same latch and stamp
+    breakdown. The same script with `sal-v10` active over a copy of the
+    index whose 52 counts were lowered to their `dist-v3` values:
+    no row newly selected and the same output line for line. Fifteen of
+    the 52 rows hold a latch, four of them pending (26-461, 26-463, 26-502
+    and 26-670).
+  - The relist tiers, re-measured over the resolved census-frame rows of
+    that blob by the stored column and by the column with the 52 lowered
+    (granted, then grant family, of rows): no relist 145 and 230 of 11,266
+    (1.287%, 2.042%) against 145 and 230 of 11,284 (1.285%, 2.038%); one
+    relist 266 and 397 of 1,596 (16.667%, 24.875%) against 266 and 397 of
+    1,578 (16.857%, 25.158%); two or more 188 and 290 of 726 (25.895%,
+    39.945%), unchanged. The 18 resolved rows that leave the one-relist tier
+    were all denied. The tier cutpoints do not move.
+  - `uv run fedcourts statpack` rendered from that blob and from the same
+    copy, `sal-v10` active: in both, every Term's `sal-v9` block equals the
+    `sal-v10` segments apart from `ingested`, since the pack bands every
+    version off the one stored column. Between the two packs, 20 rows leave
+    `elevated` for `baseline` across OT2018, OT2020, OT2021, OT2024, OT2025
+    and OT2026 (1,360 `elevated` rows to 1,340). `uv run fedcourts
+    segment-anchors --term 2026 --salience-version <v> --statpack <pack>`
+    pools the same anchors for `sal-v9` and `sal-v10` on each pack, and
+    between the packs moves one: `elevated` from 24.81% (2,011) to 25.01%
+    (1,995). Federal 73.11% (212), high 34.88% (777), state 23.52% (421) and
+    baseline 5.18% (12,668) read the same on both; the baseline anchor is a
+    risk-set rate, and each moved row already sat in baseline's risk set.
+  - The readers that follow the default, on the 52 snapshots:
+    `conference_history` loses one step on all 52; `first_relist_date` and
+    the relist count change on 3 resolved rows (`scotus/72469806`,
+    `scotus/72483665`, `scotus/72483830`), two of which hold an event and none a
+    prediction;
+    `distributions_after_call` changes on none. `uv run python
+    scripts/checks/post_conference_census.py` with `dist-v3` the default
+    reads 14 census events and no cell owed a listing it lacks; it no longer
+    finds two listed rows, `scotus/9026000461` and `scotus/9026000462`,
+    whose first run (`20261008T143010Z`) it reads as made before the
+    petition was distributed where `dist-v2` read it as made after the
+    conference of 2026-09-28. Both stay listed, and a listed row is set
+    aside by its listing, so no scored figure moves.
+
+  **The apply.** Run-repair's `rederive-distribution-parse` pass, applied
+  with target `dist-v3` on `main` on 2026-12-01 (run 46736046134, finished
+  20:30Z), rewrote 54 of 59,998 observable rows, 54 down and none up, with
+  20 band moves over 14,310 census-frame rows and 23 counts changed there,
+  as its dry run planned. It wrote blob
+  `361eb7b6f9d9b72661320948ab18b782975abf28619f792400782e38ba970815`. The
+  copy the simulations above read differs from that column by the control's
+  two rows, which lie outside the census frame and change no band, so the
+  selection, tier and pack figures are a simulation of the applied column
+  that the first refresh after the apply confirms or corrects.
+
+  **Owed by the registration and not delivered here.**
+  - `distribution-census --baseline-parse dist-v2 --candidate-parse
+    dist-v3`, the two-reading matrix: started for this entry and unfinished
+    when it was recorded. Its changed-count and band-move figures are stood
+    in for by the listing and the repair pass's census-frame count (23
+    counts, 20 moves); its per-Term maturity and its transition square by
+    nothing.
+  - The admission guard and the missed-forecast bound: not counted cell by
+    cell. They read `considering_conference`, which can differ only on the
+    52 rows, and the post-conference census above is the one count made of
+    them.
+  - The reading of the fifteen committed forecasts frozen on a `dist-v2`
+    count: left to the maintainer, below.
+
+  **What it does not show.** No `salience-replay` was read, and none is
+  offered as licence: the bar is the registration's, the rule's outcome-free
+  precision over the 52 dockets whose entries were read. The activation dry
+  run is one selection as of one date, not a per-cohort replay: "no row
+  newly selected" does not measure rank displacement inside a cohort that
+  has yet to be selected.
+
+  **The order the activation runs in.** The stored column was re-derived
+  before this flip reaches `main`, by the apply above. Until the
+  flip is live the ingest still counts under `dist-v2`, so a moved row that
+  is polled again takes its `dist-v2` count back under the column's max
+  latch; the same apply is therefore run again once the carrying promotion
+  has merged, and a predict round planned between the first apply and that
+  second one may freeze a `dist-v2` count on such a row. A metrics refresh
+  on `main` after the registration's promotion, and after the first apply,
+  precedes the flip's promotion: the committed pack read on 2026-12-01
+  (`17fc5b78e`) holds no `sal-v10` block, and a cell banded under a version
+  the committed pack does not publish freezes an anchor with a null rate.
+  That pack is banded over a column the `dist-v2` ingest may have raised
+  again on a moved row polled since the apply, so its `elevated` count can
+  sit between the 1,340 and the 1,360 above.
+
+  **What it moves.** No frozen band or count changes: a prediction keeps
+  the version and the count it was frozen with. From the flip, the live pass
+  counts, scores, latches and stamps under `sal-v10`, and a cell minted on
+  one of the moved rows freezes the lower count: 26-502 reads one
+  distribution and `baseline`. The `sal-v9` cells frozen on a count the
+  motion's or application's distribution inflated stay as frozen: 26-502 and
+  26-461, pending, three forecasts each; 26-462, resolved, three; 26-173,
+  resolved, six over two runs. This entry voids none, sets none aside and
+  re-predicts none; that reading is the maintainer's and is not made here.
+  The scored window opens at the first post-promotion metrics refresh, as
+  for every earlier flip.
+
+  **The declared residual.** `conference_history`, `relisted_at` and
+  `distributed_after_call` are fill-in latched and are not re-derived: on
+  the 52 rows the stored history keeps the step `dist-v3` no longer counts.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.pipeline.salience import
+    SALIENCE_VERSION, SCORERS; from fedcourtsai.pipeline.cert_signals import
+    DEFAULT_DISTRIBUTION_PARSE; print(SALIENCE_VERSION,
+    DEFAULT_DISTRIBUTION_PARSE,
+    SCORERS[SALIENCE_VERSION].distribution_parse)"` prints `sal-v10 dist-v3
+    dist-v3`;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, after the apply that follows the promotion,
+    `uv run python -c "from fedcourtsai import corpus; from
+    fedcourtsai.config import get_settings as g; from fedcourtsai.pipeline
+    import salience; from fedcourtsai.pipeline.cert_signals import
+    snapshot_distribution_count as n; s = g(); m =
+    corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend); c = m.__enter__(); r = corpus.get_row(c,
+    'scotus/9026000502'); print(n(corpus.latest_live_snapshot(c,
+    r.case_id)[1]), r.distribution_count, salience.scorer().band(r))"` prints
+    `1 1 baseline` while the petition stands distributed once (the read
+    needs the per-case content store), and that apply's report names the
+    rows it rewrote, none where no moved row was polled in between;
+  - after the first post-promotion metrics refresh, `jq -r
+    '.terms[].salience_version' metrics/statpack.json | sort -u` prints
+    `sal-v10`, every Term's `alt_segments` holds a `sal-v9` block, and `uv
+    run fedcourts segment-anchors --term 2026` prints an `elevated` pool
+    smaller than the 2,011 of the pack at `17fc5b78e`;
+  - on the first predict run's collect PR after the carrying merge, `jq -r
+    '.context.salience_version'
+    data/cases/scotus/*/events/*/predictions/*/<run_id>/prediction.json |
+    sort -u` prints `sal-v10` (and `null` on an unbanded cell).
+
+- **A cert event whose frozen-scope cells froze a distribution entered before
+  the petition was docketed as the petition's own is set aside from the
+  ongoing boards' default figures; recorded 2026-12-01.** A
+  **membership-rule** entry under unchanged digests: it adds one listed
+  reason to the set-aside the 2026-10-16 entry registered and moves which
+  cells the default figures count, no value a cell reads. `uv run fedcourts
+  process-digest --all` prints `proc-v24` and `ai-watchlist-v1` with the
+  same twelve digests on either side of the change. The maintainer chose
+  this reading on 2026-12-01, the one the `sal-v10` activation entry above
+  leaves open.
+
+  **`pre-docketing-distribution-count`.** Every cell on a cert event whose
+  forward frozen-scope cells froze a `distribution_count` that counts a
+  conference distribution entered before the petition's docketed date, one
+  more than the petition's own distributions by their run day. Such a cell
+  was made before its outcome; what the record cannot support is the state
+  it was frozen at: a relist the petition never had, the band that relist
+  earns and the reference rate that band pools, so the cell's skill over
+  its frozen reference is not a reading of the forecast. The rule keys on
+  the docket entries and the frozen count and reads no outcome. Which entry
+  predates the docketing reads the docket, which lives in the corpus, so the
+  event is **listed**, a `SetAsideReason` value with its own row shape
+  (`PreDocketingCountSetAsideEvent`: the event, `frozen_run_id`, the harness
+  run of the first such cells, and `frozen_distribution_count`).
+  `src/fedcourtsai/set_aside_events.json` lists two events under it:
+  `scotus/9026000173` `evt-petition-disposition` and `scotus/9026000502`
+  `evt-petition-disposition`. Like every listed row, each sets aside every
+  cell on its event; the row's run and count are the census's record and no
+  reader keys on them.
+
+  **The census.** On blob
+  `3726cc66282b618fbd59b1a0a2178cece8a44537398375be63a5a5393aece6e1` (newest
+  pull 2026-12-01, newest stored snapshot row 2026-07-13), payloads from the
+  per-case content store on 2026-12-01, the 52 live-slice dockets whose
+  count differs between `dist-v2` and `dist-v3` are the frame (the
+  activation entry's listing). Four of them hold committed predict cells,
+  all of `evt-petition-disposition`, and on each the entries dated by the
+  run day were counted under both parses:
+  - `scotus/9026000173` (26-173, denied 2026-10-05): run `20260918T174135Z`,
+    three cells stamped `proc-v8` inside each predictor's counting window,
+    froze 2 under `sal-v4`, band `elevated`; the petition's own
+    distributions by that day number 1. Its run `20260820T181919Z`, three
+    cells stamped `proc-v3`, froze 1 where the petition's own number 0;
+    `window_of` places those in no counting window, so they are in no
+    frozen-scope figure, and the event grain covers them all the same.
+  - `scotus/9026000502` (26-502, pending, conference 2026-12-11): run
+    `20261126T141900Z`, three cells stamped `proc-v24` inside each
+    predictor's counting window, froze 2 under `sal-v9`, band `elevated`;
+    the petition's own number 1.
+  - `scotus/9026000461` and `scotus/9026000462`: run `20261008T143010Z`
+    froze 1 where the petition's own number 0. Both events are already
+    listed under `post-conference-first-forecast` by the 2026-10-16 entry,
+    one event holds one reason, and they stay under it.
+  No other committed cell sits on a moved docket. The frame is the listing's:
+  a docket whose latest live-shaped snapshot was unobservable (16 rows) or
+  that left the live slice is not in it.
+
+  **What it moves.** `uv run fedcourts leaderboard` built from the ledger at
+  `origin/main` `7e1cee432` with and without the two rows: nine gradings of
+  26-173 (three cells, three judges) leave the default `cert@distribution`
+  figures, 1,539 forward cert evaluations over 171 events to 1,530 over 170,
+  and `set_aside` counts 156 where it counted 147. All three predictors
+  forecast that denial well, so each default figure worsens slightly: forward
+  mean Brier 0.03224 to 0.03243 (claude-baseline), 0.03291 to 0.03310
+  (codex-baseline) and 0.05293 to 0.05324 (gemini-baseline), and the
+  population Brier skill score 0.4993 to 0.4980, 0.4890 to 0.4877 and
+  0.1781 to 0.1760; the `sal-v4/elevated` band goes from 49 events to 48.
+  The gradings are counted back in the sensitivity lines, and
+  `metrics/claim-scores.json` follows by the same pass; its figures were not
+  rebuilt for this entry. 26-502 has no outcome, so nothing of it moves
+  yet; when it resolves its gradings sit in the sensitivity lines only.
+  **No later cell on either event is minted for these three predictors**:
+  each holds a counted cell, so the fan-out's already-predicted skip drops
+  it and the re-predict rule does not re-owe it, whenever 26-502 is
+  relisted. Two paths could still mint one, and the event grain would set it
+  aside with the rest: a predictor enabled later, and a revocation of the
+  window that de-counts these cells. 26-502 therefore has no default-figure
+  forecast of its petition's disposition, and the public update, which
+  leaves a listed event out, does not report its three forecasts when it
+  resolves, though the update of 2026-W48 published them as new. **Release 1 is
+  unchanged**: its figures build without the set-aside. No harness boundary
+  is registered: a cell banded under `sal-v10` counts under `dist-v3` and
+  does not count an entry dated before the docketing, and a cell minted on a moved docket between
+  the column's re-derivation and the activation's promotion is a row this
+  reason owes, appended with its own dated entry.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live: `uv run python -c "from
+  fedcourtsai.set_aside import SET_ASIDE_EVENTS as S; print([S[(c,
+  'evt-petition-disposition')].reason for c in ('scotus/9026000173',
+  'scotus/9026000502')])"` prints `pre-docketing-distribution-count` twice,
+  and after the first metrics refresh on the far side, `jq
+  '.set_aside.by_reason["pre-docketing-distribution-count"]'
+  metrics/leaderboard.json` prints `9` while 26-502 is ungraded, and `18`
+  once its three cells are graded by the three judges.
