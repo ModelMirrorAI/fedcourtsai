@@ -499,7 +499,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4311048327082586,
           "population_in_sample_skill_score": 0.42162187500000003,
-          "population_realized_term_skill_score": 0.37791470891267387,
+          "population_realized_term_skill_score": 0.3795442816478626,
           "realized_term_skill_scored": 120,
           "reasoning_quality_rubrics": [
             {
@@ -869,7 +869,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.5415137437935713,
           "population_in_sample_skill_score": 0.5,
-          "population_realized_term_skill_score": 0.5332655826558266,
+          "population_realized_term_skill_score": 0.5316244079130676,
           "realized_term_skill_scored": 6,
           "reasoning_quality_rubrics": [
             {
@@ -1162,7 +1162,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.45684550306681115,
           "population_in_sample_skill_score": 0.496286056,
-          "population_realized_term_skill_score": 0.38410026378349327,
+          "population_realized_term_skill_score": 0.38486182892995346,
           "realized_term_skill_scored": 378,
           "reasoning_quality_rubrics": [
             {
@@ -1417,7 +1417,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.45684550306681115,
         "population_in_sample_skill_score": 0.496286056,
-        "population_realized_term_skill_score": 0.38410026378349327,
+        "population_realized_term_skill_score": 0.38486182892995346,
         "realized_term_skill_scored": 378,
         "reasoning_quality_rubrics": [
           {
@@ -1988,7 +1988,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": -0.5985215760099956,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": -1.3716,
+          "population_realized_term_skill_score": -1.2858866455409697,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -2212,7 +2212,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9385711027044,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.9321959246443675,
+          "population_realized_term_skill_score": 0.93114624,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -2475,7 +2475,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.7441309610861141,
           "population_in_sample_skill_score": 0.9042996333333333,
-          "population_realized_term_skill_score": 0.7885427704627449,
+          "population_realized_term_skill_score": 0.7858902022797422,
           "realized_term_skill_scored": 42,
           "reasoning_quality_rubrics": [
             {
@@ -2658,7 +2658,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.7441309610861141,
         "population_in_sample_skill_score": 0.9042996333333333,
-        "population_realized_term_skill_score": 0.7885427704627449,
+        "population_realized_term_skill_score": 0.7858902022797422,
         "realized_term_skill_scored": 42,
         "reasoning_quality_rubrics": [
           {
@@ -3334,7 +3334,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.8118740020322253,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.7923500192233757,
+          "population_realized_term_skill_score": 0.78913536,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -3449,7 +3449,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.8118740020322253,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.7923500192233757,
+          "population_realized_term_skill_score": 0.78913536,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -3565,7 +3565,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.8118740020322253,
         "population_in_sample_skill_score": null,
-        "population_realized_term_skill_score": 0.7923500192233757,
+        "population_realized_term_skill_score": 0.78913536,
         "realized_term_skill_scored": 3,
         "reasoning_quality_rubrics": [
           {
@@ -3888,7 +3888,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9387112583190481,
           "population_in_sample_skill_score": 0.9128000000000001,
-          "population_realized_term_skill_score": 0.9459396421481102,
+          "population_realized_term_skill_score": 0.9456116983148484,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -4003,7 +4003,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9330302149477165,
           "population_in_sample_skill_score": 0.9419908,
-          "population_realized_term_skill_score": 0.9395701819662993,
+          "population_realized_term_skill_score": 0.9392038314090723,
           "realized_term_skill_scored": 15,
           "reasoning_quality_rubrics": [
             {
@@ -4119,7 +4119,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.9330302149477165,
         "population_in_sample_skill_score": 0.9419908,
-        "population_realized_term_skill_score": 0.9395701819662993,
+        "population_realized_term_skill_score": 0.9392038314090723,
         "realized_term_skill_scored": 15,
         "reasoning_quality_rubrics": [
           {
@@ -6818,7 +6818,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.31936811086996086,
           "population_in_sample_skill_score": 0.3062866869918699,
-          "population_realized_term_skill_score": 0.20430862868668376,
+          "population_realized_term_skill_score": 0.20654457312382124,
           "realized_term_skill_scored": 123,
           "reasoning_quality_rubrics": [
             {
@@ -7218,7 +7218,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9363835012508601,
           "population_in_sample_skill_score": 0.9082,
-          "population_realized_term_skill_score": 0.9329825464949928,
+          "population_realized_term_skill_score": 0.9324176712103793,
           "realized_term_skill_scored": 9,
           "reasoning_quality_rubrics": [
             {
@@ -7539,7 +7539,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4782200744389541,
           "population_in_sample_skill_score": 0.5632101449275363,
-          "population_realized_term_skill_score": 0.40287241552083775,
+          "population_realized_term_skill_score": 0.4031241062156117,
           "realized_term_skill_scored": 414,
           "reasoning_quality_rubrics": [
             {
@@ -7794,7 +7794,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.4782200744389541,
         "population_in_sample_skill_score": 0.5632101449275363,
-        "population_realized_term_skill_score": 0.40287241552083775,
+        "population_realized_term_skill_score": 0.4031241062156117,
         "realized_term_skill_scored": 414,
         "reasoning_quality_rubrics": [
           {
@@ -9020,7 +9020,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9222540518602563,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.9141854671280276,
+          "population_realized_term_skill_score": 0.9128569599999999,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -9135,7 +9135,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9222540518602563,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.9141854671280276,
+          "population_realized_term_skill_score": 0.9128569599999999,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -9251,7 +9251,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.9222540518602563,
         "population_in_sample_skill_score": null,
-        "population_realized_term_skill_score": 0.9141854671280276,
+        "population_realized_term_skill_score": 0.9128569599999999,
         "realized_term_skill_scored": 3,
         "reasoning_quality_rubrics": [
           {
@@ -9574,7 +9574,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9707613342439496,
           "population_in_sample_skill_score": 0.9584,
-          "population_realized_term_skill_score": 0.9805382711733197,
+          "population_realized_term_skill_score": 0.9804202113933455,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -9689,7 +9689,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9427152807779747,
           "population_in_sample_skill_score": 0.95038,
-          "population_realized_term_skill_score": 0.9527944806714682,
+          "population_realized_term_skill_score": 0.9525083012839918,
           "realized_term_skill_scored": 15,
           "reasoning_quality_rubrics": [
             {
@@ -9805,7 +9805,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.9427152807779747,
         "population_in_sample_skill_score": 0.95038,
-        "population_realized_term_skill_score": 0.9527944806714682,
+        "population_realized_term_skill_score": 0.9525083012839918,
         "realized_term_skill_scored": 15,
         "reasoning_quality_rubrics": [
           {
@@ -12504,7 +12504,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": -0.040562565285175545,
           "population_in_sample_skill_score": -0.06056168699186992,
-          "population_realized_term_skill_score": -0.38921608051948686,
+          "population_realized_term_skill_score": -0.3853122930973707,
           "realized_term_skill_scored": 123,
           "reasoning_quality_rubrics": [
             {
@@ -12904,7 +12904,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": -0.3383372898613979,
           "population_in_sample_skill_score": -0.9312499999999999,
-          "population_realized_term_skill_score": -0.4098851533937371,
+          "population_realized_term_skill_score": -0.42176876334373437,
           "realized_term_skill_scored": 9,
           "reasoning_quality_rubrics": [
             {
@@ -13225,7 +13225,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.06266277165785428,
           "population_in_sample_skill_score": 0.2153408514492755,
-          "population_realized_term_skill_score": -0.19900567531840196,
+          "population_realized_term_skill_score": -0.19850029157914295,
           "realized_term_skill_scored": 414,
           "reasoning_quality_rubrics": [
             {
@@ -13480,7 +13480,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.06266277165785428,
         "population_in_sample_skill_score": 0.2153408514492755,
-        "population_realized_term_skill_score": -0.19900567531840196,
+        "population_realized_term_skill_score": -0.19850029157914295,
         "realized_term_skill_scored": 414,
         "reasoning_quality_rubrics": [
           {
@@ -14706,7 +14706,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.8838609910505064,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.8718079200307575,
+          "population_realized_term_skill_score": 0.86982336,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -14821,7 +14821,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.8838609910505064,
           "population_in_sample_skill_score": null,
-          "population_realized_term_skill_score": 0.8718079200307575,
+          "population_realized_term_skill_score": 0.86982336,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -14937,7 +14937,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.8838609910505064,
         "population_in_sample_skill_score": null,
-        "population_realized_term_skill_score": 0.8718079200307575,
+        "population_realized_term_skill_score": 0.86982336,
         "realized_term_skill_scored": 3,
         "reasoning_quality_rubrics": [
           {
@@ -15260,7 +15260,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9897383528836938,
           "population_in_sample_skill_score": 0.9854,
-          "population_realized_term_skill_score": 0.9913503427436976,
+          "population_realized_term_skill_score": 0.9912978717303758,
           "realized_term_skill_scored": 3,
           "reasoning_quality_rubrics": [
             {
@@ -15375,7 +15375,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9889198746230289,
           "population_in_sample_skill_score": 0.9904024,
-          "population_realized_term_skill_score": 0.9904130250016047,
+          "population_realized_term_skill_score": 0.9903549047929548,
           "realized_term_skill_scored": 15,
           "reasoning_quality_rubrics": [
             {
@@ -15491,7 +15491,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.9889198746230289,
         "population_in_sample_skill_score": 0.9904024,
-        "population_realized_term_skill_score": 0.9904130250016047,
+        "population_realized_term_skill_score": 0.9903549047929548,
         "realized_term_skill_scored": 15,
         "reasoning_quality_rubrics": [
           {
@@ -18698,7 +18698,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4856744850553911,
           "population_in_sample_skill_score": 0.48172916666666676,
-          "population_realized_term_skill_score": 0.4642477039599484,
+          "population_realized_term_skill_score": 0.4649691403547225,
           "realized_term_skill_scored": 126,
           "reasoning_quality_rubrics": [
             {
@@ -19098,7 +19098,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.7432469162785642,
           "population_in_sample_skill_score": 0.528,
-          "population_realized_term_skill_score": 0.7257415654520918,
+          "population_realized_term_skill_score": 0.7228669228082432,
           "realized_term_skill_scored": 12,
           "reasoning_quality_rubrics": [
             {
@@ -19816,7 +19816,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.47735162547806775,
           "population_in_sample_skill_score": 0.5627375285714284,
-          "population_realized_term_skill_score": 0.4083300700722692,
+          "population_realized_term_skill_score": 0.4085794517180924,
           "realized_term_skill_scored": 420,
           "reasoning_quality_rubrics": [
             {
@@ -20068,7 +20068,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.6145497219909191,
           "population_in_sample_skill_score": 0.6197323235294119,
-          "population_realized_term_skill_score": 0.8712572298360266,
+          "population_realized_term_skill_score": 0.87007100428288,
           "realized_term_skill_scored": 48,
           "reasoning_quality_rubrics": [
             {
@@ -20214,7 +20214,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.49934612602530415,
         "population_in_sample_skill_score": 0.5710700727934486,
-        "population_realized_term_skill_score": 0.4743831831598109,
+        "population_realized_term_skill_score": 0.47388801056138363,
         "realized_term_skill_scored": 468,
         "reasoning_quality_rubrics": [
           {
@@ -21550,7 +21550,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.3960122712349232,
           "population_in_sample_skill_score": 0.3913791666666667,
-          "population_realized_term_skill_score": 0.33323913948790695,
+          "population_realized_term_skill_score": 0.334136990145645,
           "realized_term_skill_scored": 126,
           "reasoning_quality_rubrics": [
             {
@@ -21950,7 +21950,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.9321127439651796,
           "population_in_sample_skill_score": 0.8752,
-          "population_realized_term_skill_score": 0.9274842105263158,
+          "population_realized_term_skill_score": 0.9267241355221796,
           "realized_term_skill_scored": 12,
           "reasoning_quality_rubrics": [
             {
@@ -22668,7 +22668,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4785110353694041,
           "population_in_sample_skill_score": 0.5637075238095237,
-          "population_realized_term_skill_score": 0.402890124131455,
+          "population_realized_term_skill_score": 0.40314179864802135,
           "realized_term_skill_scored": 420,
           "reasoning_quality_rubrics": [
             {
@@ -22920,7 +22920,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.5437991455228042,
           "population_in_sample_skill_score": 0.5499330294117646,
-          "population_realized_term_skill_score": 0.9011878084034268,
+          "population_realized_term_skill_score": 0.9002773607993789,
           "realized_term_skill_scored": 48,
           "reasoning_quality_rubrics": [
             {
@@ -23066,7 +23066,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.48897750255076544,
         "population_in_sample_skill_score": 0.5621868639672429,
-        "population_realized_term_skill_score": 0.47399010734970815,
+        "population_realized_term_skill_score": 0.47349456444279003,
         "realized_term_skill_scored": 468,
         "reasoning_quality_rubrics": [
           {
@@ -24402,7 +24402,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.08066459207959376,
           "population_in_sample_skill_score": 0.07361250000000019,
-          "population_realized_term_skill_score": -0.15990619024509622,
+          "population_realized_term_skill_score": -0.15834427712526145,
           "realized_term_skill_scored": 126,
           "reasoning_quality_rubrics": [
             {
@@ -24802,7 +24802,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.031083489990208713,
           "population_in_sample_skill_score": -0.7811999999999999,
-          "population_realized_term_skill_score": -0.03497695681511481,
+          "population_realized_term_skill_score": -0.04582507858889273,
           "realized_term_skill_scored": 12,
           "reasoning_quality_rubrics": [
             {
@@ -25520,7 +25520,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.06318794000696126,
           "population_in_sample_skill_score": 0.21623642857142844,
-          "population_realized_term_skill_score": -0.19896607817305267,
+          "population_realized_term_skill_score": -0.1984607286213227,
           "realized_term_skill_scored": 420,
           "reasoning_quality_rubrics": [
             {
@@ -25772,7 +25772,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.7799551940644932,
           "population_in_sample_skill_score": 0.7829138235294117,
-          "population_realized_term_skill_score": 0.9428391715143125,
+          "population_realized_term_skill_score": 0.9423124962275962,
           "realized_term_skill_scored": 48,
           "reasoning_quality_rubrics": [
             {
@@ -25918,7 +25918,7 @@
         "mean_vote_accuracy": null,
         "population_brier_skill_score": 0.17809432837753814,
         "population_in_sample_skill_score": 0.295840982711556,
-        "population_realized_term_skill_score": -0.036046729651706855,
+        "population_realized_term_skill_score": -0.0370227675842405,
         "realized_term_skill_scored": 468,
         "reasoning_quality_rubrics": [
           {
@@ -28273,7 +28273,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.6145897497781949,
             "population_in_sample_skill_score": 0.6727256673553719,
-            "population_realized_term_skill_score": 0.623023468421766,
+            "population_realized_term_skill_score": 0.6224070444099533,
             "realized_term_skill_scored": 351,
             "reasoning_quality_rubrics": [
               {
@@ -28501,7 +28501,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.5762746514284331,
             "population_in_sample_skill_score": 0.6401900816115702,
-            "population_realized_term_skill_score": 0.5881736903557537,
+            "population_realized_term_skill_score": 0.5875002807275784,
             "realized_term_skill_scored": 351,
             "reasoning_quality_rubrics": [
               {
@@ -28729,7 +28729,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.47014592662769583,
             "population_in_sample_skill_score": 0.5500699886363636,
-            "population_realized_term_skill_score": 0.4230018131001023,
+            "population_realized_term_skill_score": 0.4220583179289614,
             "realized_term_skill_scored": 351,
             "reasoning_quality_rubrics": [
               {
@@ -29554,7 +29554,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.4856744850553911,
             "population_in_sample_skill_score": 0.48172916666666676,
-            "population_realized_term_skill_score": 0.4642477039599484,
+            "population_realized_term_skill_score": 0.4649691403547225,
             "realized_term_skill_scored": 126,
             "reasoning_quality_rubrics": [
               {
@@ -29954,7 +29954,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.7432469162785642,
             "population_in_sample_skill_score": 0.528,
-            "population_realized_term_skill_score": 0.7257415654520918,
+            "population_realized_term_skill_score": 0.7228669228082432,
             "realized_term_skill_scored": 12,
             "reasoning_quality_rubrics": [
               {
@@ -30671,7 +30671,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.49934612602530415,
           "population_in_sample_skill_score": 0.5710700727934486,
-          "population_realized_term_skill_score": 0.4743831831598109,
+          "population_realized_term_skill_score": 0.47388801056138363,
           "realized_term_skill_scored": 468,
           "reasoning_quality_rubrics": [
             {
@@ -31580,7 +31580,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.3960122712349232,
             "population_in_sample_skill_score": 0.3913791666666667,
-            "population_realized_term_skill_score": 0.33323913948790695,
+            "population_realized_term_skill_score": 0.334136990145645,
             "realized_term_skill_scored": 126,
             "reasoning_quality_rubrics": [
               {
@@ -31980,7 +31980,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9321127439651796,
             "population_in_sample_skill_score": 0.8752,
-            "population_realized_term_skill_score": 0.9274842105263158,
+            "population_realized_term_skill_score": 0.9267241355221796,
             "realized_term_skill_scored": 12,
             "reasoning_quality_rubrics": [
               {
@@ -32697,7 +32697,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.48897750255076544,
           "population_in_sample_skill_score": 0.5621868639672429,
-          "population_realized_term_skill_score": 0.47399010734970815,
+          "population_realized_term_skill_score": 0.47349456444279003,
           "realized_term_skill_scored": 468,
           "reasoning_quality_rubrics": [
             {
@@ -33606,7 +33606,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.08066459207959376,
             "population_in_sample_skill_score": 0.07361250000000019,
-            "population_realized_term_skill_score": -0.15990619024509622,
+            "population_realized_term_skill_score": -0.15834427712526145,
             "realized_term_skill_scored": 126,
             "reasoning_quality_rubrics": [
               {
@@ -34006,7 +34006,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.031083489990208713,
             "population_in_sample_skill_score": -0.7811999999999999,
-            "population_realized_term_skill_score": -0.03497695681511481,
+            "population_realized_term_skill_score": -0.04582507858889273,
             "realized_term_skill_scored": 12,
             "reasoning_quality_rubrics": [
               {
@@ -34723,7 +34723,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.17809432837753814,
           "population_in_sample_skill_score": 0.295840982711556,
-          "population_realized_term_skill_score": -0.036046729651706855,
+          "population_realized_term_skill_score": -0.0370227675842405,
           "realized_term_skill_scored": 468,
           "reasoning_quality_rubrics": [
             {
@@ -35084,7 +35084,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4672573247916755,
           "population_in_sample_skill_score": 0.5695842402439024,
-          "population_realized_term_skill_score": 0.4722156227339074,
+          "population_realized_term_skill_score": 0.47171845984252847,
           "realized_term_skill_scored": 489,
           "reasoning_quality_rubrics": [
             {
@@ -35342,7 +35342,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.4873510492653593,
           "population_in_sample_skill_score": 0.5858184487804878,
-          "population_realized_term_skill_score": 0.4719870428815991,
+          "population_realized_term_skill_score": 0.4714896646723268,
           "realized_term_skill_scored": 489,
           "reasoning_quality_rubrics": [
             {
@@ -35600,7 +35600,7 @@
           "mean_vote_accuracy": null,
           "population_brier_skill_score": 0.1817060887048214,
           "population_in_sample_skill_score": 0.33888045406504075,
-          "population_realized_term_skill_score": -0.037488891367460475,
+          "population_realized_term_skill_score": -0.038466186261404633,
           "realized_term_skill_scored": 489,
           "reasoning_quality_rubrics": [
             {
@@ -36869,7 +36869,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5748158545568915,
               "population_in_sample_skill_score": 0.6391527066929135,
-              "population_realized_term_skill_score": 0.5847163402475759,
+              "population_realized_term_skill_score": 0.5840373835619018,
               "realized_term_skill_scored": 369,
               "reasoning_quality_rubrics": [
                 {
@@ -37097,7 +37097,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.6128380459076969,
               "population_in_sample_skill_score": 0.67142156003937,
-              "population_realized_term_skill_score": 0.6192720591547651,
+              "population_realized_term_skill_score": 0.6186495983986307,
               "realized_term_skill_scored": 369,
               "reasoning_quality_rubrics": [
                 {
@@ -37325,7 +37325,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.46950077391792355,
               "population_in_sample_skill_score": 0.5497734055118111,
-              "population_realized_term_skill_score": 0.42037302550520916,
+              "population_realized_term_skill_score": 0.4194253802023217,
               "realized_term_skill_scored": 369,
               "reasoning_quality_rubrics": [
                 {
@@ -38167,7 +38167,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.3960122712349232,
               "population_in_sample_skill_score": 0.3913791666666667,
-              "population_realized_term_skill_score": 0.33323913948790695,
+              "population_realized_term_skill_score": 0.334136990145645,
               "realized_term_skill_scored": 126,
               "reasoning_quality_rubrics": [
                 {
@@ -38585,7 +38585,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9321127439651796,
               "population_in_sample_skill_score": 0.8752,
-              "population_realized_term_skill_score": 0.9274842105263158,
+              "population_realized_term_skill_score": 0.9267241355221796,
               "realized_term_skill_scored": 12,
               "reasoning_quality_rubrics": [
                 {
@@ -39302,7 +39302,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.4873510492653593,
             "population_in_sample_skill_score": 0.5858184487804878,
-            "population_realized_term_skill_score": 0.4719870428815991,
+            "population_realized_term_skill_score": 0.4714896646723268,
             "realized_term_skill_scored": 489,
             "reasoning_quality_rubrics": [
               {
@@ -40194,7 +40194,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.4856744850553911,
               "population_in_sample_skill_score": 0.48172916666666676,
-              "population_realized_term_skill_score": 0.4642477039599484,
+              "population_realized_term_skill_score": 0.4649691403547225,
               "realized_term_skill_scored": 126,
               "reasoning_quality_rubrics": [
                 {
@@ -40612,7 +40612,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.7432469162785642,
               "population_in_sample_skill_score": 0.528,
-              "population_realized_term_skill_score": 0.7257415654520918,
+              "population_realized_term_skill_score": 0.7228669228082432,
               "realized_term_skill_scored": 12,
               "reasoning_quality_rubrics": [
                 {
@@ -41329,7 +41329,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.4672573247916755,
             "population_in_sample_skill_score": 0.5695842402439024,
-            "population_realized_term_skill_score": 0.4722156227339074,
+            "population_realized_term_skill_score": 0.47171845984252847,
             "realized_term_skill_scored": 489,
             "reasoning_quality_rubrics": [
               {
@@ -42238,7 +42238,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.08066459207959376,
               "population_in_sample_skill_score": 0.07361250000000019,
-              "population_realized_term_skill_score": -0.15990619024509622,
+              "population_realized_term_skill_score": -0.15834427712526145,
               "realized_term_skill_scored": 126,
               "reasoning_quality_rubrics": [
                 {
@@ -42656,7 +42656,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.031083489990208713,
               "population_in_sample_skill_score": -0.7811999999999999,
-              "population_realized_term_skill_score": -0.03497695681511481,
+              "population_realized_term_skill_score": -0.04582507858889273,
               "realized_term_skill_scored": 12,
               "reasoning_quality_rubrics": [
                 {
@@ -43373,7 +43373,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.1817060887048214,
             "population_in_sample_skill_score": 0.33888045406504075,
-            "population_realized_term_skill_score": -0.037488891367460475,
+            "population_realized_term_skill_score": -0.038466186261404633,
             "realized_term_skill_scored": 489,
             "reasoning_quality_rubrics": [
               {
@@ -50574,7 +50574,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.49108041483099807,
               "population_in_sample_skill_score": 0.2704,
-              "population_realized_term_skill_score": 0.4673645525353679,
+              "population_realized_term_skill_score": 0.46287508622105433,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -50748,7 +50748,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.49108041483099807,
               "population_in_sample_skill_score": 0.2704,
-              "population_realized_term_skill_score": 0.4673645525353679,
+              "population_realized_term_skill_score": 0.46287508622105433,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -50923,7 +50923,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.49108041483099807,
             "population_in_sample_skill_score": 0.2704,
-            "population_realized_term_skill_score": 0.4673645525353679,
+            "population_realized_term_skill_score": 0.46287508622105433,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -51102,7 +51102,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.1473713611138575,
               "population_in_sample_skill_score": -0.22235000000000005,
-              "population_realized_term_skill_score": 0.10763851533937363,
+              "population_realized_term_skill_score": 0.1001169978650025,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -51276,7 +51276,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.1473713611138575,
               "population_in_sample_skill_score": -0.22235000000000005,
-              "population_realized_term_skill_score": 0.10763851533937363,
+              "population_realized_term_skill_score": 0.1001169978650025,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -51451,7 +51451,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.1473713611138575,
             "population_in_sample_skill_score": -0.22235000000000005,
-            "population_realized_term_skill_score": 0.10763851533937363,
+            "population_realized_term_skill_score": 0.1001169978650025,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -51630,7 +51630,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5657861269631255,
               "population_in_sample_skill_score": 0.37750000000000006,
-              "population_realized_term_skill_score": 0.545551581624543,
+              "population_realized_term_skill_score": 0.5417211364756118,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -51804,7 +51804,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5657861269631255,
               "population_in_sample_skill_score": 0.37750000000000006,
-              "population_realized_term_skill_score": 0.545551581624543,
+              "population_realized_term_skill_score": 0.5417211364756118,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -51979,7 +51979,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.5657861269631255,
             "population_in_sample_skill_score": 0.37750000000000006,
-            "population_realized_term_skill_score": 0.545551581624543,
+            "population_realized_term_skill_score": 0.5417211364756118,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -52160,7 +52160,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.49108041483099807,
               "population_in_sample_skill_score": 0.2704,
-              "population_realized_term_skill_score": 0.4673645525353679,
+              "population_realized_term_skill_score": 0.46287508622105433,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -52334,7 +52334,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.49108041483099807,
               "population_in_sample_skill_score": 0.2704,
-              "population_realized_term_skill_score": 0.4673645525353679,
+              "population_realized_term_skill_score": 0.46287508622105433,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -52509,7 +52509,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.49108041483099807,
             "population_in_sample_skill_score": 0.2704,
-            "population_realized_term_skill_score": 0.4673645525353679,
+            "population_realized_term_skill_score": 0.46287508622105433,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -52701,7 +52701,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.1473713611138575,
               "population_in_sample_skill_score": -0.22235000000000005,
-              "population_realized_term_skill_score": 0.10763851533937363,
+              "population_realized_term_skill_score": 0.1001169978650025,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -52875,7 +52875,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.1473713611138575,
               "population_in_sample_skill_score": -0.22235000000000005,
-              "population_realized_term_skill_score": 0.10763851533937363,
+              "population_realized_term_skill_score": 0.1001169978650025,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -53050,7 +53050,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.1473713611138575,
             "population_in_sample_skill_score": -0.22235000000000005,
-            "population_realized_term_skill_score": 0.10763851533937363,
+            "population_realized_term_skill_score": 0.1001169978650025,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -53242,7 +53242,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5657861269631255,
               "population_in_sample_skill_score": 0.37750000000000006,
-              "population_realized_term_skill_score": 0.545551581624543,
+              "population_realized_term_skill_score": 0.5417211364756118,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -53416,7 +53416,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5657861269631255,
               "population_in_sample_skill_score": 0.37750000000000006,
-              "population_realized_term_skill_score": 0.545551581624543,
+              "population_realized_term_skill_score": 0.5417211364756118,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -53591,7 +53591,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.5657861269631255,
             "population_in_sample_skill_score": 0.37750000000000006,
-            "population_realized_term_skill_score": 0.545551581624543,
+            "population_realized_term_skill_score": 0.5417211364756118,
             "realized_term_skill_scored": 9,
             "reasoning_quality_rubrics": [
               {
@@ -53793,7 +53793,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.4471399243396009,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.38976332179930795,
+                "population_realized_term_skill_score": 0.38031616,
                 "realized_term_skill_scored": 3,
                 "reasoning_quality_rubrics": [
                   {
@@ -53909,7 +53909,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.24749600812890116,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.16940007689350245,
+                "population_realized_term_skill_score": 0.15654144000000003,
                 "realized_term_skill_scored": 3,
                 "reasoning_quality_rubrics": [
                   {
@@ -54025,7 +54025,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.5140878241266025,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.46365916955017306,
+                "population_realized_term_skill_score": 0.4553560000000001,
                 "realized_term_skill_scored": 3,
                 "reasoning_quality_rubrics": [
                   {
@@ -54157,7 +54157,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.49108041483099807,
                 "population_in_sample_skill_score": 0.2704,
-                "population_realized_term_skill_score": 0.4673645525353679,
+                "population_realized_term_skill_score": 0.46287508622105433,
                 "realized_term_skill_scored": 9,
                 "reasoning_quality_rubrics": [
                   {
@@ -54330,7 +54330,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.49108041483099807,
               "population_in_sample_skill_score": 0.2704,
-              "population_realized_term_skill_score": 0.4673645525353679,
+              "population_realized_term_skill_score": 0.46287508622105433,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -54521,7 +54521,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.1473713611138575,
                 "population_in_sample_skill_score": -0.22235000000000005,
-                "population_realized_term_skill_score": 0.10763851533937363,
+                "population_realized_term_skill_score": 0.1001169978650025,
                 "realized_term_skill_scored": 9,
                 "reasoning_quality_rubrics": [
                   {
@@ -54694,7 +54694,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.1473713611138575,
               "population_in_sample_skill_score": -0.22235000000000005,
-              "population_realized_term_skill_score": 0.10763851533937363,
+              "population_realized_term_skill_score": 0.1001169978650025,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -54885,7 +54885,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.5657861269631255,
                 "population_in_sample_skill_score": 0.37750000000000006,
-                "population_realized_term_skill_score": 0.545551581624543,
+                "population_realized_term_skill_score": 0.5417211364756118,
                 "realized_term_skill_scored": 9,
                 "reasoning_quality_rubrics": [
                   {
@@ -55058,7 +55058,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.5657861269631255,
               "population_in_sample_skill_score": 0.37750000000000006,
-              "population_realized_term_skill_score": 0.545551581624543,
+              "population_realized_term_skill_score": 0.5417211364756118,
               "realized_term_skill_scored": 9,
               "reasoning_quality_rubrics": [
                 {
@@ -64580,7 +64580,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9222540518602563,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9141854671280276,
+              "population_realized_term_skill_score": 0.9128569599999999,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -64693,7 +64693,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9222540518602563,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9141854671280276,
+              "population_realized_term_skill_score": 0.9128569599999999,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -64807,7 +64807,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9222540518602563,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.9141854671280276,
+            "population_realized_term_skill_score": 0.9128569599999999,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -64925,7 +64925,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9040173479756252,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8940561322568243,
+              "population_realized_term_skill_score": 0.8924160000000001,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65040,7 +65040,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9040173479756252,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8940561322568243,
+              "population_realized_term_skill_score": 0.8924160000000001,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65156,7 +65156,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9040173479756252,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.8940561322568243,
+            "population_realized_term_skill_score": 0.8924160000000001,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -65276,7 +65276,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.965446245271225,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9618602076124567,
+              "population_realized_term_skill_score": 0.96126976,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65389,7 +65389,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.965446245271225,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9618602076124567,
+              "population_realized_term_skill_score": 0.96126976,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65503,7 +65503,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.965446245271225,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.9618602076124567,
+            "population_realized_term_skill_score": 0.96126976,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -65621,7 +65621,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9385711027044,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9321959246443675,
+              "population_realized_term_skill_score": 0.93114624,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65736,7 +65736,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9385711027044,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9321959246443675,
+              "population_realized_term_skill_score": 0.93114624,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -65852,7 +65852,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9385711027044,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.9321959246443675,
+            "population_realized_term_skill_score": 0.93114624,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -65972,7 +65972,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -66085,7 +66085,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -66199,7 +66199,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.8838609910505064,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.8718079200307575,
+            "population_realized_term_skill_score": 0.86982336,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -66317,7 +66317,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -66432,7 +66432,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 3,
               "reasoning_quality_rubrics": [
                 {
@@ -66548,7 +66548,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.8838609910505064,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.8718079200307575,
+            "population_realized_term_skill_score": 0.86982336,
             "realized_term_skill_scored": 3,
             "reasoning_quality_rubrics": [
               {
@@ -66698,7 +66698,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9131356999179407,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.904120799692426,
+              "population_realized_term_skill_score": 0.90263648,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -66841,7 +66841,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9131356999179407,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.904120799692426,
+              "population_realized_term_skill_score": 0.90263648,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -66985,7 +66985,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9131356999179407,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.904120799692426,
+            "population_realized_term_skill_score": 0.90263648,
             "realized_term_skill_scored": 6,
             "reasoning_quality_rubrics": [
               {
@@ -67179,7 +67179,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9520086739878125,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9470280661284122,
+              "population_realized_term_skill_score": 0.9462079999999999,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -67322,7 +67322,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9520086739878125,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9470280661284122,
+              "population_realized_term_skill_score": 0.9462079999999999,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -67466,7 +67466,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.9520086739878125,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.9470280661284122,
+            "population_realized_term_skill_score": 0.9462079999999999,
             "realized_term_skill_scored": 6,
             "reasoning_quality_rubrics": [
               {
@@ -67660,7 +67660,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -67803,7 +67803,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -67947,7 +67947,7 @@
             "mean_vote_accuracy": null,
             "population_brier_skill_score": 0.8838609910505064,
             "population_in_sample_skill_score": null,
-            "population_realized_term_skill_score": 0.8718079200307575,
+            "population_realized_term_skill_score": 0.86982336,
             "realized_term_skill_scored": 6,
             "reasoning_quality_rubrics": [
               {
@@ -68123,7 +68123,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.9131356999179407,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.904120799692426,
+                "population_realized_term_skill_score": 0.90263648,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -68267,7 +68267,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.9520086739878125,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.9470280661284122,
+                "population_realized_term_skill_score": 0.9462079999999999,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -68411,7 +68411,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.8838609910505064,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.8718079200307575,
+                "population_realized_term_skill_score": 0.86982336,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -68599,7 +68599,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.9131356999179407,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.904120799692426,
+                "population_realized_term_skill_score": 0.90263648,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -68741,7 +68741,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9131356999179407,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.904120799692426,
+              "population_realized_term_skill_score": 0.90263648,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -68934,7 +68934,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.9520086739878125,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.9470280661284122,
+                "population_realized_term_skill_score": 0.9462079999999999,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -69076,7 +69076,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.9520086739878125,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.9470280661284122,
+              "population_realized_term_skill_score": 0.9462079999999999,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {
@@ -69269,7 +69269,7 @@
                 "mean_vote_accuracy": null,
                 "population_brier_skill_score": 0.8838609910505064,
                 "population_in_sample_skill_score": null,
-                "population_realized_term_skill_score": 0.8718079200307575,
+                "population_realized_term_skill_score": 0.86982336,
                 "realized_term_skill_scored": 6,
                 "reasoning_quality_rubrics": [
                   {
@@ -69411,7 +69411,7 @@
               "mean_vote_accuracy": null,
               "population_brier_skill_score": 0.8838609910505064,
               "population_in_sample_skill_score": null,
-              "population_realized_term_skill_score": 0.8718079200307575,
+              "population_realized_term_skill_score": 0.86982336,
               "realized_term_skill_scored": 6,
               "reasoning_quality_rubrics": [
                 {

@@ -1,7 +1,177 @@
 {
-  "cases": 14450,
-  "eligible": 14450,
+  "cases": 14471,
+  "eligible": 14453,
   "entries": [
+    {
+      "case_id": "arwd/74767532",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/66831340",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/67569326",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/68889092",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/69013420",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/71112094",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/71874820",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/72199828",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/74816200",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/75048637",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "cand/75074351",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "ded/17131648",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "flnd/73320881",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "nysd/68878697",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "nysd/69280523",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "nysd/71997720",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "paed/73583744",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
     {
       "case_id": "scotus/1119228",
       "out_of_scope_reason": null,
@@ -143153,6 +143323,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000540",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v9",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000541",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143404,6 +143584,16 @@
     },
     {
       "case_id": "scotus/9026000669",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": true,
+      "salience_version": "sal-v9",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000688",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
@@ -144501,6 +144691,26 @@
       "salience_selected": true,
       "salience_version": "sal-v9",
       "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000753",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v9",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "txed/69450881",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
     }
   ],
   "excluded": 736,

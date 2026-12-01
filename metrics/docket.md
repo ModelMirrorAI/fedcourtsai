@@ -2,9 +2,9 @@
 
 Facts about the dockets themselves: what the Supreme Court is asked to take, from which court below, on which fee stream, after how many relists, and how it disposes of what it is asked. It carries **no claim about this project's predictions** — no accuracy, no model ranking, no measure of which petitions are worth predicting — so it is readable and citable without any interest in whether those models are any good.
 
-**Corpus.** 2154402 case(s): 89455 resolved, 2064947 open, pulled through 2026-11-30. Most rows are an unlabeled bulk import, so the two overview sections below describe the **labeled subset only** — read `resolved` against `cases` before quoting one.
+**Corpus.** 2154443 case(s): 89468 resolved, 2064975 open, pulled through 2026-12-01. Most rows are an unlabeled bulk import, so the two overview sections below describe the **labeled subset only** — read `resolved` against `cases` before quoting one.
 
-**Live/historical slice.** 59982 case(s), 58488 resolved — matters read from the Court's own docket pages, the population the cert statistics below draw from. It also carries the interim application rows, which no cert statistic aggregates, so a cert denominator can sit below this count; 46669 docketed filing(s) across the walked Terms.
+**Live/historical slice.** 60014 case(s), 58501 resolved — matters read from the Court's own docket pages, the population the cert statistics below draw from. It also carries the interim application rows, which no cert statistic aggregates, so a cert denominator can sit below this count; 46694 docketed filing(s) across the walked Terms.
 
 **How to read the tables.** Each section states its own scope: the court and the population. **Every count in the breakdown tables is a count of stored rows, each row counted once**: no row stands in for another, so a count describes the rows on hand and nothing beyond them. Every rate carries its denominator, written `n=`. In the breakdown tables that denominator is the `resolved` column beside the rate; the per-Term census states its own the same way.
 
@@ -17,8 +17,8 @@ _Scope: all courts; includes the frozen bulk import; counts are stored rows, eac
 
 | court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| scotus | 592292 | 58784 | 533508 | denied 77.4%, granted 19.4%, dismissed 1.7%, gvr 1.1%, other 0.4%, withdrawn 0.1% (n=58784) |
-| ca9 | 247638 | 1463 | 246175 | other 94.5%, dismissed 2.6%, denied 2.0%, granted 0.8%, withdrawn 0.1% (n=1463) |
+| scotus | 592324 | 58797 | 533527 | denied 77.4%, granted 19.4%, dismissed 1.7%, gvr 1.1%, other 0.4%, withdrawn 0.1% (n=58797) |
+| ca9 | 247639 | 1463 | 246176 | other 94.5%, dismissed 2.6%, denied 2.0%, granted 0.8%, withdrawn 0.1% (n=1463) |
 | ca5 | 203464 | 1502 | 201962 | other 91.0%, dismissed 4.0%, denied 3.5%, granted 1.5% (n=1502) |
 | ca4 | 187218 | 15593 | 171625 | other 63.2%, dismissed 36.2%, denied 0.4%, granted 0.2%, granted-in-part 0.0% (n=15593) |
 | ca6 | 142307 | 1320 | 140987 | other 93.9%, dismissed 3.4%, denied 1.4%, granted 1.3% (n=1320) |
@@ -31,9 +31,10 @@ _Scope: all courts; includes the frozen bulk import; counts are stored rows, eac
 | cafc | 72586 | 11 | 72575 | other 100.0% (n=11) |
 | cadc | 57037 | 3042 | 53995 | other 94.3%, dismissed 2.2%, denied 2.0%, granted 1.5% (n=3042) |
 | ca1 | 45337 | 599 | 44738 | other 86.3%, dismissed 8.0%, denied 5.0%, granted 0.7% (n=599) |
-| cand | 10 | 0 | 10 | — |
+| cand | 14 | 0 | 14 | — |
 | nysd | 7 | 0 | 7 | — |
 | flnd | 5 | 0 | 5 | — |
+| arwd | 4 | 0 | 4 | — |
 | ded | 2 | 0 | 2 | — |
 | flmd | 1 | 0 | 1 | — |
 | jpml | 1 | 0 | 1 | — |
@@ -52,7 +53,7 @@ _Scope: scotus; includes the frozen bulk import; counts are stored rows, each co
 | 2010s | 97492 | 24091 | 73401 | denied 75.6%, granted 21.8%, dismissed 1.5%, gvr 1.0%, withdrawn 0.0% (n=24091) |
 | 1980s | 62149 | 1 | 62148 | other 100.0% (n=1) |
 | 1970s | 36385 | 3 | 36382 | other 100.0% (n=3) |
-| 2020s | 35846 | 34397 | 1449 | denied 79.3%, granted 17.8%, dismissed 1.7%, gvr 1.1%, withdrawn 0.1% (n=34397) |
+| 2020s | 35878 | 34410 | 1468 | denied 79.3%, granted 17.8%, dismissed 1.7%, gvr 1.1%, withdrawn 0.1% (n=34410) |
 | 1960s | 107 | 0 | 107 | — |
 | 1910s | 20 | 0 | 20 | — |
 | 1930s | 10 | 0 | 10 | — |
@@ -69,7 +70,7 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 | disposition | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
 | denied | 43039 | 43039 | 0 | denied 100.0% (n=43039) |
-| (open) | 1435 | 0 | 1435 | — |
+| (open) | 1460 | 0 | 1460 | — |
 | dismissed | 924 | 924 | 0 | dismissed 100.0% (n=924) |
 | granted | 642 | 642 | 0 | granted 100.0% (n=642) |
 | gvr | 642 | 642 | 0 | gvr 100.0% (n=642) |
@@ -79,42 +80,42 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | originating_court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| (none) | 12741 | 12236 | 505 | denied 96.5%, dismissed 2.2%, gvr 0.8%, granted 0.6% (n=12236) |
-| ca9 | 5819 | 5671 | 148 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.1% (n=5671) |
-| ca5 | 5545 | 5394 | 151 | denied 94.6%, gvr 2.3%, dismissed 1.6%, granted 1.6% (n=5394) |
-| ca11 | 3851 | 3769 | 82 | denied 94.7%, gvr 2.3%, dismissed 1.9%, granted 1.2% (n=3769) |
-| ca4 | 3371 | 3287 | 84 | denied 94.9%, dismissed 2.3%, gvr 1.5%, granted 1.3% (n=3287) |
-| ca6 | 3102 | 3031 | 71 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% (n=3031) |
-| ca2 | 2282 | 2208 | 74 | denied 92.9%, granted 2.5%, dismissed 2.4%, gvr 2.2% (n=2208) |
-| ca8 | 2236 | 2182 | 54 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% (n=2182) |
-| ca3 | 1962 | 1906 | 56 | denied 94.8%, dismissed 2.7%, granted 1.5%, gvr 1.0% (n=1906) |
+| (none) | 12736 | 12236 | 500 | denied 96.5%, dismissed 2.2%, gvr 0.8%, granted 0.6% (n=12236) |
+| ca9 | 5822 | 5671 | 151 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.1% (n=5671) |
+| ca5 | 5548 | 5394 | 154 | denied 94.6%, gvr 2.3%, dismissed 1.6%, granted 1.6% (n=5394) |
+| ca11 | 3852 | 3769 | 83 | denied 94.7%, gvr 2.3%, dismissed 1.9%, granted 1.2% (n=3769) |
+| ca4 | 3373 | 3287 | 86 | denied 94.9%, dismissed 2.3%, gvr 1.5%, granted 1.3% (n=3287) |
+| ca6 | 3105 | 3031 | 74 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% (n=3031) |
+| ca2 | 2284 | 2208 | 76 | denied 92.9%, granted 2.5%, dismissed 2.4%, gvr 2.2% (n=2208) |
+| ca8 | 2239 | 2182 | 57 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% (n=2182) |
+| ca3 | 1963 | 1906 | 57 | denied 94.8%, dismissed 2.7%, granted 1.5%, gvr 1.0% (n=1906) |
 | ca7 | 1677 | 1623 | 54 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% (n=1623) |
-| ca10 | 1528 | 1492 | 36 | denied 94.3%, dismissed 2.1%, granted 1.9%, gvr 1.7% (n=1492) |
+| ca10 | 1529 | 1492 | 37 | denied 94.3%, dismissed 2.1%, granted 1.9%, gvr 1.7% (n=1492) |
 | cafc | 923 | 888 | 35 | denied 92.3%, dismissed 3.0%, granted 3.0%, gvr 1.6% (n=888) |
-| ca1 | 910 | 889 | 21 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% (n=889) |
+| ca1 | 912 | 889 | 23 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% (n=889) |
 | cadc | 711 | 671 | 40 | denied 89.0%, granted 6.0%, dismissed 3.0%, gvr 2.1% (n=671) |
-| fladistctapp4 | 4 | 0 | 4 | — |
+| fladistctapp4 | 5 | 0 | 5 | — |
+| va | 4 | 0 | 4 | — |
 | nebctapp | 3 | 0 | 3 | — |
-| va | 3 | 0 | 3 | — |
+| washctapp | 2 | 0 | 2 | — |
 | alacivapp | 1 | 0 | 1 | — |
+| alnd | 1 | 0 | 1 | — |
+| cal | 1 | 0 | 1 | — |
 | coloctapp | 1 | 0 | 1 | — |
 | del | 1 | 0 | 1 | — |
 | fla | 1 | 0 | 1 | — |
-| fladistctapp2 | 1 | 0 | 1 | — |
-| fladistctapp5 | 1 | 0 | 1 | — |
-| me | 1 | 0 | 1 | — |
-| michctapp | 1 | 0 | 1 | — |
-| _… 6 more bucket(s) in the JSON_ | | | | |
+| fladistctapp1 | 1 | 0 | 1 | — |
+| _… 12 more bucket(s) in the JSON_ | | | | |
 
 ## Cert petitions by relist count
 _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once. Relists are read off the stored distribution count, which holds the `dist-v2` reading; a parse change moves which entries count as a relist, not the tier labels, so the parse travels with the numbers. The count is an upper bound on true relists under either reading — a reschedule before first consideration also adds a distribution entry._
 
 | relist_bucket | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| 0 | 38604 | 37300 | 1304 | denied 96.9%, dismissed 2.3%, gvr 0.4%, granted 0.4% (n=37300) |
-| 1 | 6430 | 6350 | 80 | denied 91.9%, gvr 3.9%, granted 3.5%, dismissed 0.6% (n=6350) |
+| 0 | 38673 | 37336 | 1337 | denied 96.9%, dismissed 2.3%, gvr 0.4%, granted 0.4% (n=37336) |
+| 1 | 6392 | 6320 | 72 | denied 91.9%, gvr 4.0%, granted 3.5%, dismissed 0.6% (n=6320) |
 | 3+ | 837 | 822 | 15 | denied 68.9%, granted 16.3%, gvr 13.9%, dismissed 1.0% (n=822) |
-| 2 | 797 | 775 | 22 | denied 65.4%, granted 18.8%, gvr 14.7%, dismissed 1.0% (n=775) |
+| 2 | 791 | 769 | 22 | denied 65.1%, granted 19.0%, gvr 14.8%, dismissed 1.0% (n=769) |
 | (unknown) | 14 | 0 | 14 | — |
 
 ## Cert petitions by CVSG status
@@ -122,7 +123,7 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | cvsg | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| none | 46482 | 45081 | 1401 | denied 95.2%, dismissed 2.0%, gvr 1.4%, granted 1.3% (n=45081) |
+| none | 46507 | 45081 | 1426 | denied 95.2%, dismissed 2.0%, gvr 1.4%, granted 1.3% (n=45081) |
 | cvsg | 186 | 166 | 20 | denied 62.0%, granted 29.5%, gvr 6.0%, dismissed 2.4% (n=166) |
 | (unknown) | 14 | 0 | 14 | — |
 
@@ -131,80 +132,80 @@ _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts
 
 | capital_case | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| unmarked | 45067 | 43665 | 1402 | denied 95.1%, dismissed 2.1%, gvr 1.4%, granted 1.4% (n=43665) |
-| capital | 1615 | 1582 | 33 | denied 96.5%, granted 1.5%, gvr 1.1%, dismissed 0.9% (n=1582) |
+| unmarked | 45091 | 43665 | 1426 | denied 95.1%, dismissed 2.1%, gvr 1.4%, granted 1.4% (n=43665) |
+| capital | 1616 | 1582 | 34 | denied 96.5%, granted 1.5%, gvr 1.1%, dismissed 0.9% (n=1582) |
 
 ## Petitions by originating court (incl. state courts)
 _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once._
 
 | originating_court | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| ca9 | 5819 | 5671 | 148 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.1% (n=5671) |
-| ca5 | 5545 | 5394 | 151 | denied 94.6%, gvr 2.3%, dismissed 1.6%, granted 1.6% (n=5394) |
-| ca11 | 3851 | 3769 | 82 | denied 94.7%, gvr 2.3%, dismissed 1.9%, granted 1.2% (n=3769) |
-| ca4 | 3371 | 3287 | 84 | denied 94.9%, dismissed 2.3%, gvr 1.5%, granted 1.3% (n=3287) |
-| ca6 | 3102 | 3031 | 71 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% (n=3031) |
-| ca2 | 2282 | 2208 | 74 | denied 92.9%, granted 2.5%, dismissed 2.4%, gvr 2.2% (n=2208) |
-| ca8 | 2236 | 2182 | 54 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% (n=2182) |
-| ca3 | 1962 | 1906 | 56 | denied 94.8%, dismissed 2.7%, granted 1.5%, gvr 1.0% (n=1906) |
+| ca9 | 5822 | 5671 | 151 | denied 94.9%, granted 2.1%, dismissed 1.9%, gvr 1.1% (n=5671) |
+| ca5 | 5548 | 5394 | 154 | denied 94.6%, gvr 2.3%, dismissed 1.6%, granted 1.6% (n=5394) |
+| ca11 | 3852 | 3769 | 83 | denied 94.7%, gvr 2.3%, dismissed 1.9%, granted 1.2% (n=3769) |
+| ca4 | 3373 | 3287 | 86 | denied 94.9%, dismissed 2.3%, gvr 1.5%, granted 1.3% (n=3287) |
+| ca6 | 3105 | 3031 | 74 | denied 95.8%, dismissed 1.5%, gvr 1.4%, granted 1.3% (n=3031) |
+| ca2 | 2284 | 2208 | 76 | denied 92.9%, granted 2.5%, dismissed 2.4%, gvr 2.2% (n=2208) |
+| ca8 | 2239 | 2182 | 57 | denied 95.4%, dismissed 2.0%, gvr 1.6%, granted 1.0% (n=2182) |
+| ca3 | 1963 | 1906 | 57 | denied 94.8%, dismissed 2.7%, granted 1.5%, gvr 1.0% (n=1906) |
 | ca7 | 1677 | 1623 | 54 | denied 95.1%, dismissed 2.4%, gvr 1.4%, granted 1.1% (n=1623) |
-| (none) | 1638 | 1407 | 231 | denied 99.2%, dismissed 0.8% (n=1407) |
-| ca10 | 1528 | 1492 | 36 | denied 94.3%, dismissed 2.1%, granted 1.9%, gvr 1.7% (n=1492) |
+| (none) | 1640 | 1407 | 233 | denied 99.2%, dismissed 0.8% (n=1407) |
+| ca10 | 1529 | 1492 | 37 | denied 94.3%, dismissed 2.1%, granted 1.9%, gvr 1.7% (n=1492) |
 | cafc | 923 | 888 | 35 | denied 92.3%, dismissed 3.0%, granted 3.0%, gvr 1.6% (n=888) |
-| ca1 | 910 | 889 | 21 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% (n=889) |
+| ca1 | 912 | 889 | 23 | denied 95.3%, granted 2.6%, dismissed 1.6%, gvr 0.6% (n=889) |
 | cadc | 711 | 671 | 40 | denied 89.0%, granted 6.0%, dismissed 3.0%, gvr 2.1% (n=671) |
 | Supreme Court of Florida | 621 | 613 | 8 | denied 97.6%, dismissed 2.3%, gvr 0.2% (n=613) |
 | Court of Criminal Appeals of Texas | 389 | 387 | 2 | denied 96.9%, dismissed 1.3%, gvr 1.3%, granted 0.5% (n=387) |
 | Court of Appeal of California, Second Appellate District | 320 | 311 | 9 | denied 93.6%, dismissed 3.9%, gvr 2.3%, granted 0.3% (n=311) |
-| Supreme Court of Virginia | 305 | 299 | 6 | denied 98.3%, dismissed 1.0%, gvr 0.7% (n=299) |
-| Supreme Court of California | 298 | 295 | 3 | denied 96.3%, dismissed 3.7% (n=295) |
+| Supreme Court of Virginia | 304 | 299 | 5 | denied 98.3%, dismissed 1.0%, gvr 0.7% (n=299) |
+| Supreme Court of California | 297 | 295 | 2 | denied 96.3%, dismissed 3.7% (n=295) |
 | Court of Criminal Appeals of Oklahoma | 246 | 244 | 2 | denied 88.9%, gvr 7.4%, dismissed 2.5%, granted 1.2% (n=244) |
-| District Court of Appeal of Florida, Fourth District | 226 | 195 | 31 | denied 95.9%, dismissed 3.6%, granted 0.5% (n=195) |
+| District Court of Appeal of Florida, Fourth District | 225 | 195 | 30 | denied 95.9%, dismissed 3.6%, granted 0.5% (n=195) |
 | Appellate Court of Illinois, First District | 222 | 219 | 3 | denied 99.1%, dismissed 0.9% (n=219) |
 | Court of Appeals of Michigan | 218 | 215 | 3 | denied 98.6%, dismissed 1.4% (n=215) |
 | District of Columbia Court of Appeals | 184 | 183 | 1 | denied 96.7%, dismissed 2.2%, granted 0.5%, gvr 0.5% (n=183) |
-| District Court of Appeal of Florida, First District | 155 | 149 | 6 | denied 96.6%, dismissed 3.4% (n=149) |
-| _… 348 more bucket(s) in the JSON_ | | | | |
+| District Court of Appeal of Florida, First District | 154 | 149 | 5 | denied 96.6%, dismissed 3.4% (n=149) |
+| _… 354 more bucket(s) in the JSON_ | | | | |
 
 ## Cert petitions by fee class (paid vs IFP)
 _Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once._
 
 | fee_class | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| ifp | 32369 | 31407 | 962 | denied 96.4%, dismissed 2.4%, gvr 1.0%, granted 0.1% (n=31407) |
-| paid | 14301 | 13840 | 461 | denied 92.1%, granted 4.3%, gvr 2.3%, dismissed 1.3% (n=13840) |
+| ifp | 32384 | 31407 | 977 | denied 96.4%, dismissed 2.4%, gvr 1.0%, granted 0.1% (n=31407) |
+| paid | 14311 | 13840 | 471 | denied 92.1%, granted 4.3%, gvr 2.3%, dismissed 1.3% (n=13840) |
 | (none) | 12 | 0 | 12 | — |
 
 ## Cert petitions by question-presented topic (`qp-topic-v0`)
-_Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once. QP-bearing rows only — 12743 of 46682 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket — QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 33939 unlabeled row(s) span two gaps at once — rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up — and batch 15's extract sized the second: it counted 15995 QP-bearing row(s) in the frame it cut from, of which the artifact held 12747 labeled (79.7%). Both counts are batch 15's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 12390 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 15's extract counted. Both count once here, so the reference block — grant-enriched by design and carrying no sampling weights — is over-represented by at least about 1.3x — row for row, how much likelier a reference row was to be included than a drawn one when batch 15 landed: 353 carried in with certainty against 12394 drawn from the 15642 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach — and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published._
+_Scope: scotus, modern discretionary-cert dockets, live/historical slice; counts are stored rows, each counted once. QP-bearing rows only — 13592 of 46707 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket — QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 33115 unlabeled row(s) span two gaps at once — rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up — and batch 16's extract sized the second: it counted 16008 QP-bearing row(s) in the frame it cut from, of which the artifact held 13596 labeled (84.9%). Both counts are batch 16's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 13239 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 16's extract counted. Both count once here, so the reference block — grant-enriched by design and carrying no sampling weights — is over-represented by at least about 1.2x — row for row, how much likelier a reference row was to be included than a drawn one when batch 16 landed: 353 carried in with certainty against 13243 drawn from the 15655 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach — and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published._
 
 | qp_topic | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
-| criminal-law | 4172 | 4158 | 14 | denied 95.7%, gvr 2.7%, granted 1.1%, dismissed 0.6% (n=4158) |
-| civil-procedure | 2079 | 2058 | 21 | denied 94.3%, dismissed 2.5%, granted 2.3%, gvr 0.9% (n=2058) |
-| constitutional-rights | 1404 | 1391 | 13 | denied 94.2%, dismissed 2.6%, granted 2.1%, gvr 1.2% (n=1391) |
-| habeas-and-postconviction | 1222 | 1219 | 3 | denied 95.7%, dismissed 2.2%, granted 1.3%, gvr 0.8% (n=1219) |
-| employment-and-antidiscrimination | 603 | 594 | 9 | denied 92.8%, granted 3.5%, dismissed 3.0%, gvr 0.7% (n=594) |
-| business-and-financial-regulation | 582 | 565 | 17 | denied 85.8%, granted 6.4%, dismissed 4.2%, gvr 3.5% (n=565) |
-| firearms | 535 | 531 | 4 | denied 91.7%, gvr 6.2%, granted 1.9%, dismissed 0.2% (n=531) |
-| first-amendment | 498 | 484 | 14 | denied 92.4%, granted 5.2%, gvr 1.7%, dismissed 0.8% (n=484) |
-| unclassifiable | 433 | 430 | 3 | denied 91.9%, dismissed 7.9%, granted 0.2% (n=430) |
-| administrative-law-and-benefit-programs | 400 | 389 | 11 | denied 81.7%, granted 12.3%, gvr 4.9%, dismissed 1.0% (n=389) |
+| criminal-law | 4637 | 4617 | 20 | denied 96.1%, gvr 2.4%, granted 1.0%, dismissed 0.5% (n=4617) |
+| civil-procedure | 2168 | 2145 | 23 | denied 94.5%, dismissed 2.4%, granted 2.2%, gvr 0.9% (n=2145) |
+| constitutional-rights | 1444 | 1431 | 13 | denied 94.3%, dismissed 2.6%, granted 2.0%, gvr 1.1% (n=1431) |
+| habeas-and-postconviction | 1362 | 1359 | 3 | denied 96.1%, dismissed 2.0%, granted 1.2%, gvr 0.7% (n=1359) |
+| employment-and-antidiscrimination | 617 | 607 | 10 | denied 92.9%, granted 3.5%, dismissed 3.0%, gvr 0.7% (n=607) |
+| business-and-financial-regulation | 593 | 574 | 19 | denied 86.1%, granted 6.3%, dismissed 4.2%, gvr 3.5% (n=574) |
+| firearms | 570 | 565 | 5 | denied 92.2%, gvr 5.8%, granted 1.8%, dismissed 0.2% (n=565) |
+| first-amendment | 507 | 491 | 16 | denied 92.3%, granted 5.3%, gvr 1.6%, dismissed 0.8% (n=491) |
+| unclassifiable | 460 | 457 | 3 | denied 92.3%, dismissed 7.4%, granted 0.2% (n=457) |
+| administrative-law-and-benefit-programs | 410 | 395 | 15 | denied 81.8%, granted 12.2%, gvr 5.1%, dismissed 1.0% (n=395) |
 | sovereignty-and-foreign-relations | 252 | 247 | 5 | denied 82.6%, granted 10.5%, gvr 6.1%, dismissed 0.8% (n=247) |
-| intellectual-property | 214 | 211 | 3 | denied 94.3%, granted 4.7%, gvr 0.9% (n=211) |
-| tax | 109 | 109 | 0 | denied 95.4%, granted 4.6% (n=109) |
-| election-law | 93 | 86 | 7 | denied 82.6%, granted 7.0%, dismissed 5.8%, gvr 4.7% (n=86) |
-| environment-energy-and-property | 93 | 90 | 3 | denied 84.4%, granted 10.0%, gvr 5.6% (n=90) |
-| immigration | 54 | 51 | 3 | denied 56.9%, granted 35.3%, gvr 5.9%, dismissed 2.0% (n=51) |
+| intellectual-property | 215 | 212 | 3 | denied 94.3%, granted 4.7%, gvr 0.9% (n=212) |
+| tax | 110 | 110 | 0 | denied 95.5%, granted 4.5% (n=110) |
+| election-law | 96 | 88 | 8 | denied 81.8%, granted 8.0%, dismissed 5.7%, gvr 4.5% (n=88) |
+| environment-energy-and-property | 94 | 91 | 3 | denied 83.5%, granted 11.0%, gvr 5.5% (n=91) |
+| immigration | 57 | 54 | 3 | denied 59.3%, granted 33.3%, gvr 5.6%, dismissed 1.9% (n=54) |
 
-_Accrued over 15 labeling batches, whose labelers may differ. The most recent was labeled by claude-code/claude-opus-5-5, whose primaries matched the `qp-topic-v0` reference rater on 325 of 351 reference case(s) (92.6%), against the 23.1% a constant labeler scores on the same entries — **agreement, not accuracy**: the reference raters were agent sessions too, so rater error and labeler error cannot be separated, and the reference frame is grant-enriched, so the figure certifies the grant stream only. That rate certifies the batch that produced it, not every row in the table above; the per-batch figures are in the labels artifact. 2 reference entr(ies) went uncovered. 12743 of 12747 labeled case(s) joined a row in this section's population; a gap is expected across batches, which span corpus vintages, and a large one reads as labels produced against another vintage rather than as thin coverage._
+_Accrued over 16 labeling batches, whose labelers may differ. The most recent was labeled by claude-code/claude-opus-5-5, whose primaries matched the `qp-topic-v0` reference rater on 316 of 351 reference case(s) (90.0%), against the 23.1% a constant labeler scores on the same entries — **agreement, not accuracy**: the reference raters were agent sessions too, so rater error and labeler error cannot be separated, and the reference frame is grant-enriched, so the figure certifies the grant stream only. That rate certifies the batch that produced it, not every row in the table above; the per-batch figures are in the labels artifact. 2 reference entr(ies) went uncovered. 13592 of 13596 labeled case(s) joined a row in this section's population; a gap is expected across batches, which span corpus vintages, and a large one reads as labels produced against another vintage rather than as thin coverage._
 
 _Per-label agreement is **unmeasured in v0** for `election-law`, `environment-energy-and-property`, `immigration`, `intellectual-property`, `tax` — fewer reference examples than the support floor, where one entry moves the ratio by tens of points. The figure above certifies none of those rows._
 
-_Rows on hand behind each bucket, reference-sourced in brackets: `criminal-law` 4172 [81], `civil-procedure` 2079 [55], `constitutional-rights` 1404 [36], `habeas-and-postconviction` 1222 [14], `employment-and-antidiscrimination` 603 [18], `business-and-financial-regulation` 582 [21], `firearms` 535 [35], `first-amendment` 498 [13], `unclassifiable` 433 [14], `administrative-law-and-benefit-programs` 400 [29], `sovereignty-and-foreign-relations` 252 [13], `intellectual-property` 214 [5], `tax` 109 [3], `election-law` 93 [5], `environment-energy-and-property` 93 [6], `immigration` 54 [5]. A bucket's `n=` above counts only its resolved rows; the reference share is not uniform across buckets, and the block holds every QP-bearing grant it could reach, so it inflates the grant-heavy topics most._
+_Rows on hand behind each bucket, reference-sourced in brackets: `criminal-law` 4637 [81], `civil-procedure` 2168 [55], `constitutional-rights` 1444 [36], `habeas-and-postconviction` 1362 [14], `employment-and-antidiscrimination` 617 [18], `business-and-financial-regulation` 593 [21], `firearms` 570 [35], `first-amendment` 507 [13], `unclassifiable` 460 [14], `administrative-law-and-benefit-programs` 410 [29], `sovereignty-and-foreign-relations` 252 [13], `intellectual-property` 215 [5], `tax` 110 [3], `election-law` 96 [5], `environment-energy-and-property` 94 [6], `immigration` 57 [5]. A bucket's `n=` above counts only its resolved rows; the reference share is not uniform across buckets, and the block holds every QP-bearing grant it could reach, so it inflates the grant-heavy topics most._
 
 ## Emergency applications by topic (`qp-topic-v1`)
-_Scope: scotus, live/historical slice; counts are stored rows, each counted once. Labeled applications only — 2248 of 2256 in-frame live-slice applications labeled, 2204 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 7's extract counted 2248 application(s) in the frame it cut from, of which the artifact held 2248 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2007 drawn from the 2007 outside it by no factor — the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2007 were drawn._
+_Scope: scotus, live/historical slice; counts are stored rows, each counted once. Labeled applications only — 2248 of 2257 in-frame live-slice applications labeled, 2204 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 7's extract counted 2248 application(s) in the frame it cut from, of which the artifact held 2248 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2007 drawn from the 2007 outside it by no factor — the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2007 were drawn._
 
 | qp_topic | cases | resolved | open | base rate (resolved) |
 | --- | --: | --: | --: | --- |
@@ -234,41 +235,41 @@ _Rows on hand behind each bucket, reference-sourced in brackets: `unclassifiable
 ## Topic mix by stage
 _The share of each stage's **labeled** cases under each primary topic, read off the topic cuts above: cert is every labeled cert-form petition, merits the labeled petitions granted plenary review, interim every labeled emergency application. Each column is a share of its own stage, never of the docket, and carries the scope string under the table. The columns are **not stages of one funnel**: cert is a share of a grant-enriched set, merits a share of the labeled grants, and interim another frame read from other inputs, so a difference between columns is not a grant propensity — the petition topic section's base-rate column is where that is read._
 
-| topic | cert (n=12743) | merits (n=351) | interim (n=2248) | interim, subject-bearing only |
+| topic | cert (n=13592) | merits (n=355) | interim (n=2248) | interim, subject-bearing only |
 | --- | --: | --: | --: | --: |
-| criminal-law | 32.7% (4172) | 12.5% (44) | 8.5% (191) | 15.1% |
-| civil-procedure | 16.3% (2079) | 13.4% (47) | 6.0% (134) | 10.6% |
-| constitutional-rights | 11.0% (1404) | 8.3% (29) | 0.6% (13) | 1.0% |
-| habeas-and-postconviction | 9.6% (1222) | 4.6% (16) | 24.8% (557) | 43.9% |
-| employment-and-antidiscrimination | 4.7% (603) | 6.0% (21) | 1.5% (33) | 2.6% |
-| business-and-financial-regulation | 4.6% (582) | 10.3% (36) | 1.0% (23) | 1.8% |
-| firearms | 4.2% (535) | 2.8% (10) | 0.3% (6) | 0.5% |
-| first-amendment | 3.9% (498) | 7.1% (25) | 1.5% (34) | 2.7% |
-| unclassifiable | 3.4% (433) | 0.3% (1) | 43.6% (980) | — |
-| administrative-law-and-benefit-programs | 3.1% (400) | 13.7% (48) | 1.8% (40) | 3.2% |
-| sovereignty-and-foreign-relations | 2.0% (252) | 7.4% (26) | 0.6% (13) | 1.0% |
-| intellectual-property | 1.7% (214) | 2.8% (10) | 0.2% (4) | 0.3% |
-| tax | 0.9% (109) | 1.4% (5) | 0.1% (3) | 0.2% |
-| election-law | 0.7% (93) | 1.7% (6) | 4.0% (91) | 7.2% |
-| environment-energy-and-property | 0.7% (93) | 2.6% (9) | 1.6% (35) | 2.8% |
-| immigration | 0.4% (54) | 5.1% (18) | 4.0% (91) | 7.2% |
+| criminal-law | 34.1% (4637) | 12.4% (44) | 8.5% (191) | 15.1% |
+| civil-procedure | 16.0% (2168) | 13.5% (48) | 6.0% (134) | 10.6% |
+| constitutional-rights | 10.6% (1444) | 8.2% (29) | 0.6% (13) | 1.0% |
+| habeas-and-postconviction | 10.0% (1362) | 4.5% (16) | 24.8% (557) | 43.9% |
+| employment-and-antidiscrimination | 4.5% (617) | 5.9% (21) | 1.5% (33) | 2.6% |
+| business-and-financial-regulation | 4.4% (593) | 10.1% (36) | 1.0% (23) | 1.8% |
+| firearms | 4.2% (570) | 2.8% (10) | 0.3% (6) | 0.5% |
+| first-amendment | 3.7% (507) | 7.3% (26) | 1.5% (34) | 2.7% |
+| unclassifiable | 3.4% (460) | 0.3% (1) | 43.6% (980) | — |
+| administrative-law-and-benefit-programs | 3.0% (410) | 13.5% (48) | 1.8% (40) | 3.2% |
+| sovereignty-and-foreign-relations | 1.9% (252) | 7.3% (26) | 0.6% (13) | 1.0% |
+| intellectual-property | 1.6% (215) | 2.8% (10) | 0.2% (4) | 0.3% |
+| tax | 0.8% (110) | 1.4% (5) | 0.1% (3) | 0.2% |
+| election-law | 0.7% (96) | 2.0% (7) | 4.0% (91) | 7.2% |
+| environment-energy-and-property | 0.7% (94) | 2.8% (10) | 1.6% (35) | 2.8% |
+| immigration | 0.4% (57) | 5.1% (18) | 4.0% (91) | 7.2% |
 
 _Rows on hand in parentheses; each header's count is the stage's count as its section publishes it, a count of rows with each row counted once._
 
 _The subject-bearing column divides the interim counts by the applications outside `unclassifiable`. It sits beside the full share, never in place of it: whether a row names a subject at all depends on whether the labeler read a stored application or only the docket, so this column is no closer to what the applications are about than the full one._
 
-_cert: QP-bearing rows only — 12743 of 46682 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket — QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 33939 unlabeled row(s) span two gaps at once — rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up — and batch 15's extract sized the second: it counted 15995 QP-bearing row(s) in the frame it cut from, of which the artifact held 12747 labeled (79.7%). Both counts are batch 15's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 12390 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 15's extract counted. Both count once here, so the reference block — grant-enriched by design and carrying no sampling weights — is over-represented by at least about 1.3x — row for row, how much likelier a reference row was to be included than a drawn one when batch 15 landed: 353 carried in with certainty against 12394 drawn from the 15642 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach — and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published._
+_cert: QP-bearing rows only — 13592 of 46707 in-scope ingested rows labeled; grant-enriched; primaries only; not docket-representative. Those two counts are raw rows, and so are the bucket counts, each row counted once; no weighting recovers the docket — QP presence is itself outcome- and stream-correlated, so this stays a share of QP-bearing rows. Coverage is uneven across Terms and zero on the earliest of them, so the mix is not the whole slice's; the base-rate column is over a grant-enriched population and is not comparable to the sections above. The 33115 unlabeled row(s) span two gaps at once — rows carrying no stored questions-presented text, which no labeling batch can reach, and QP-bearing rows whose batch has not come up — and batch 16's extract sized the second: it counted 16008 QP-bearing row(s) in the frame it cut from, of which the artifact held 13596 labeled (84.9%). Both counts are batch 16's, taken at its own corpus vintage rather than this pack's: the frame grows with every pull while the labeled count moves only when a batch lands, so read that share as a ceiling on the share of the frame as it now stands, not as a reading of this blob. Labeling accrues in batches, so the labeled rows are two populations on different terms: 353 hand reference-set members, carried in every batch and so included with certainty, and 13239 drawn over this blob by a Term x fee-class-stratified, seeded-hash order from the QP-bearing frame batch 16's extract counted. Both count once here, so the reference block — grant-enriched by design and carrying no sampling weights — is over-represented by at least about 1.2x — row for row, how much likelier a reference row was to be included than a drawn one when batch 16 landed: 353 carried in with certainty against 13243 drawn from the 15655 QP-bearing row(s) outside the block that batch's extract counted. Measured against that frame rather than bounded over rows no batch could reach — and a floor rather than a ceiling at this pack's vintage, since the frame grows with every pull while the drawn count waits for the next batch. It closes to 1.0x as the frame is labeled, which a bound over unreachable rows never does, and this mix is not the frame's until every QP-bearing row is labeled. A naive share partly counts coordinated filing campaigns rather than subjects; no de-duplicated companion is published._
 
-_merits: Granted QP-bearing petitions only — 351 labeled grant(s) of the 642 plenary grant(s) in the cert scope; primaries only; not docket-representative. Plenary review here is the `granted` disposition, which takes in probable jurisdiction noted on a direct appeal and leaves out GVRs recorded as such (a few older merits GVRs still carry `granted`). The petition frame is still being labeled, so the missing grants are both those with no stored questions-presented text and those whose batch has not come up; reference-set grants are in every batch, so they are over-represented until it clears. Questions-presented coverage is zero before Term 2023 and uneven after, so this mix is weighted toward the Terms with stored texts and is not the merits docket's._
+_merits: Granted QP-bearing petitions only — 355 labeled grant(s) of the 642 plenary grant(s) in the cert scope; primaries only; not docket-representative. Plenary review here is the `granted` disposition, which takes in probable jurisdiction noted on a direct appeal and leaves out GVRs recorded as such (a few older merits GVRs still carry `granted`). The petition frame is still being labeled, so the missing grants are both those with no stored questions-presented text and those whose batch has not come up; reference-set grants are in every batch, so they are over-represented until it clears. Questions-presented coverage is zero before Term 2023 and uneven after, so this mix is weighted toward the Terms with stored texts and is not the merits docket's._
 
-_interim: Labeled applications only — 2248 of 2256 in-frame live-slice applications labeled, 2204 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 7's extract counted 2248 application(s) in the frame it cut from, of which the artifact held 2248 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2007 drawn from the 2007 outside it by no factor — the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2007 were drawn._
+_interim: Labeled applications only — 2248 of 2257 in-frame live-slice applications labeled, 2204 of the labeled read from the docket alone; primaries only; not docket-representative. Those counts are raw rows (the second includes the few duplicate rows the labeling frame folds into one per docket number); the bucket counts are rows too, each counted once. The frame is the live slice's non-extension application dockets, substantive asks and asks whose kind was never read alike, read from different inputs than the petition cut, so the two are never pooled. A docket-only row whose caption and entries name no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets are as much as what the applications are about. Batch 7's extract counted 2248 application(s) in the frame it cut from, of which the artifact held 2248 labeled (100.0%); read that share as a ceiling on the share of the frame as it now stands, since the frame grows with every pull. The reference block rides in every batch, so its 241 row(s) are over-represented against the 2007 drawn from the 2007 outside it by no factor — the frame was fully labeled when that batch landed, and this mix is not the frame's until every application is labeled. Of the labeled rows here, 241 are reference-block members and 2007 were drawn._
 
 ## SCOTUS cert petitions by Term
 _Live/historical slice. `filings` is the count of docketed serials across the paid and IFP streams, read from the discovery cursors — exact for docketed numbers, a slight upper bound on real petitions since withheld serials still count. **The two columns are not nested**: `ingested` counts rows on hand, and a row can sit outside the serial census — a petition whose docket number carries no serial the stream parser can read (a consolidated, prefixed, or dash-variant spelling), ingested under its Term but belonging to no stream's census — so `ingested` can exceed `filings`. `ingested` and `grants observed` are counts of rows on hand; the grant rate is over the resolved rows among them, each counted once, and its `n` is that resolved count. The `n` beside the pace to grant is a different count: the granted petitions carrying both dates. Dividing `grants observed` by `ingested` does **not** reproduce the rate, because `ingested` includes rows not yet resolved. The rate pools the paid and IFP streams, whose own grant rates differ several-fold, so a Term-over-Term move can be a shift in that mix rather than in the Court's appetite. A Term reads `complete` only once every probed stream was walked to its observed end; until then its figures describe the walked prefix, and for a Term still in progress that end moves as the Court dockets more petitions, so `complete` there means current, not final. Every Term the walk has touched is listed, most recent first._
 
 | Term | filings | ingested (rows) | grant rate | grants observed (rows) | median days to grant | census |
 | --- | --: | --: | --- | --: | --- | --- |
-| 2026 | 1929 | 1929 | 1.2% (n=970) | 12 | 71 (n=12) | complete |
+| 2026 | 1954 | 1954 | 1.2% (n=970) | 12 | 71 (n=12) | complete |
 | 2025 | 4134 | 4134 | 2.8% (n=4021) | 111 | 154 (n=111) | complete |
 | 2024 | 3858 | 3859 | 3.2% (n=3809) | 120 | 137 (n=119) | complete |
 | 2023 | 4223 | 4223 | 3.3% (n=4166) | 139 | 152 (n=139) | complete |
