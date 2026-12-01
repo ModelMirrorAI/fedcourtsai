@@ -182,6 +182,7 @@ def test_a_reading_stores_the_pinned_hit_the_serving_hole_and_the_outside_number
         "checked": 1,
         "outside_ahead": 1,
         "lookahead_hits": 1,
+        "lookahead_crossed": 0,
         "holes_serving": 1,
         "holes_onboarded": 0,
         "deferred": 0,
@@ -343,6 +344,107 @@ def test_a_serving_hole_is_onboarded_and_stops_being_reported(
     assert calls == []
     with corpus.connect(db) as conn:
         assert corpus.live_frontier_checks(conn, 26)["paid"].holes_serving == (3,)
+
+
+def _onboarder(db: Path, refused: set[str]) -> tuple[Any, list[str]]:
+    """An onboarding step that stores a row per docket, refusing the named ones."""
+    calls: list[str] = []
+
+    def onboard(stream: str, serial: int, payload: dict[str, object]) -> None:
+        number = str(payload["CaseNumber"])
+        calls.append(number)
+        if number in refused:
+            raise ValueError("a record the ingest refuses")
+        with corpus.connect(db) as conn:
+            corpus.upsert_rows(
+                conn,
+                [
+                    corpus.CorpusRow(
+                        case_id=f"scotus/{stream}-{serial}",
+                        court="scotus",
+                        docket_number=number,
+                        date_filed=TODAY,
+                    )
+                ],
+            )
+
+    return onboard, calls
+
+
+def test_a_served_number_past_an_unserved_run_is_onboarded_and_the_cursor_crosses_the_run(
+    tmp_path: Path, no_lists: df.OutsideFrontier
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    numbers = [f"26A{serial}" for serial in range(1, 5)]
+    _seed(db, dict.fromkeys(numbers, "2026-11-10"), {"application": 4})
+    config = CONFIG.model_copy(update={"lookahead": 8})
+    onboard, calls = _onboarder(db, set())
+    # 26A5 is ordinary intake; 26A6..26A9 are unserved; 26A10 and 26A11 serve past them.
+    with _client({"26A5", "26A10", "26A11"}) as client:
+        ledger = df.run_frontier_check(
+            client, db, 26, config, frontier_misses=2, today=TODAY, onboard=onboard
+        )
+    assert calls == ["26A5", "26A10", "26A11"]
+    assert ledger["lookahead_crossed"] == 3
+    assert ledger["lookahead_hits"] == 0
+    with corpus.connect(db) as conn:
+        stored = corpus.live_frontier_checks(conn, 26)["application"]
+        assert corpus.get_live_cursor(conn, 26, "application") == 11
+        # The frontier stamp is the walk's to move: it still reads the old end.
+        assert corpus.get_live_frontier(conn, 26, "application") == 4
+    assert stored.cursor_serial == 11
+    assert stored.lookahead_hits == ()
+    assert stored.problems == ()
+    # The crossed run is not re-probed the day it was read unserved.
+    assert stored.holes_reprobed == 0
+    row = _stream(_read(db), "application")
+    assert row.alarms == []
+    assert (row.cursor, row.holes) == (11, 4)
+
+    # The next reading re-probes the run as holes, and onboards one posted since.
+    onboard, calls = _onboarder(db, set())
+    with _client({"26A7"}) as client:
+        df.run_frontier_check(
+            client, db, 26, config, frontier_misses=2, today=date(2026, 11, 12), onboard=onboard
+        )
+    assert calls == ["26A7"]
+    assert _stream(_read(db, today=date(2026, 11, 12)), "application").holes == 3
+
+
+def test_a_crossing_stops_at_a_number_that_will_not_onboard_and_switched_off_only_reports(
+    tmp_path: Path, no_lists: df.OutsideFrontier
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _seed(db, {"26A1": "2026-11-10"}, {"application": 1})
+    served = {"26A4", "26A5", "26A6"}
+
+    # Switched off, and with no onboarding step, the served numbers are only reported.
+    off = CONFIG.model_copy(update={"cross_unserved_runs": False})
+    onboard, calls = _onboarder(db, set())
+    with _client(served) as client:
+        df.run_frontier_check(client, db, 26, off, frontier_misses=2, today=TODAY, onboard=onboard)
+    with _client(served) as client:
+        df.run_frontier_check(client, db, 26, CONFIG, frontier_misses=2, today=date(2026, 11, 12))
+    assert calls == []
+    with corpus.connect(db) as conn:
+        assert corpus.get_live_cursor(conn, 26, "application") == 1
+        assert corpus.live_frontier_checks(conn, 26)["application"].lookahead_hits == (4, 5, 6)
+
+    # 26A5 will not onboard: the cursor stops on 26A4, and 26A5 and 26A6 stay hits.
+    onboard, calls = _onboarder(db, {"26A5"})
+    with _client(served) as client:
+        ledger = df.run_frontier_check(
+            client, db, 26, CONFIG, frontier_misses=2, today=date(2026, 11, 13), onboard=onboard
+        )
+    assert calls == ["26A4", "26A5"]
+    assert (ledger["lookahead_crossed"], ledger["lookahead_hits"]) == (1, 2)
+    with corpus.connect(db) as conn:
+        stored = corpus.live_frontier_checks(conn, 26)["application"]
+        assert corpus.get_live_cursor(conn, 26, "application") == 4
+    assert stored.lookahead_hits == (5, 6)
+    assert stored.problems == ("onboarding 26A5 failed: ValueError",)
+    row = _stream(_read(db, today=date(2026, 11, 13)), "application")
+    assert row.alarms == ["26A5, 26A6 served past an unserved run the sequential probe stops at"]
 
 
 def test_a_known_serving_hole_outside_the_sample_is_re_probed_only_to_onboard_it(

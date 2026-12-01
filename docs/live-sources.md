@@ -116,7 +116,7 @@ applications):
   reads as a quiet day.
 - **Holes.** Serials at or below the cursor with no corpus row: numbers the
   walk stepped over inside the `frontier_misses` tolerance and never returned
-  to. The Court posts some dockets after the cursor has passed their numbers,
+  to, and the numbers of an unserved run the look-ahead crossed. The Court posts some dockets after the cursor has passed their numbers,
   so a rotating sample of `hole_reprobes_per_stream` is re-probed, and one that
   now serves is onboarded on the spot through the walk's own onboarding step
   (`onboard_serving_holes`): identity reconciled, snapshot stored, events
@@ -131,7 +131,14 @@ applications):
 - **Look-ahead.** `lookahead` serials past the cursor are probed. A served
   number before the walk's own stopping point is ordinary new intake the next
   cycle onboards; one past a run of `frontier_misses` unserved numbers is a
-  docket the walk cannot reach.
+  docket the walk cannot reach while the run stands, and the Court does post
+  numbers out of order. The check crosses the run (`cross_unserved_runs`): it
+  onboards the look-ahead's served numbers in order through the walk's own
+  onboarding step and sets the cursor on each, so the next cycle's walk resumes
+  beyond the run, and the unserved numbers in it become holes the re-probe
+  returns to from the next reading. It stops at a number that will not onboard,
+  which stays a look-ahead hit and is tried again at the next reading; with the
+  crossing switched off every such number is a hit.
 
 The probes run inside the live cycle, after its own work and inside what is
 left of its soft budget (the client's request deadline is that remainder,
@@ -148,7 +155,7 @@ report renders one line per stream.
 | --- | --- | --- |
 | Outside number above the cursor | a list read names a number the cursor has not reached | the cursor passes it |
 | Stalled stream | `stall_business_days` quiet business days have passed since the newest held docket was filed (`ifp_stall_business_days` for IFP, `recess_stall_business_days` for every stream July through September) | a newer docket is onboarded |
-| Look-ahead hit | a served number sits past an unserved run the walk stops at | the cursor passes it (a raised `frontier_misses` lets the walk cross the run) |
+| Look-ahead hit | a served number sits past an unserved run the walk stops at, and the check did not cross the run: its onboarding failed, or the crossing is switched off | the cursor passes it (the next reading's crossing, or a raised `frontier_misses`) |
 | Holes now serving | more than `hole_alarm_over` skipped numbers of one stream serve and were not onboarded | a row holds them |
 | Stale reading | the stored reading is more than `stale_check_days` old | the probes run again |
 
@@ -159,9 +166,11 @@ snapshot itself is fresh.
 
 An alarm opens the latched **Discovery frontier behind** issue under
 `pipeline-health` ([pipeline.md](pipeline.md), *run-ops*), refreshed each ops
-run and closed when every stream is clean. The check moves no cursor, and the
-one docket it adds is a skipped number it finds serving; a number past the
-cursor stays missing until discovery reaches it or a maintainer acts. It is
+run and closed when every stream is clean. The check adds a docket in two
+cases only, a skipped number it finds serving and a served number inside the
+look-ahead past an unserved run, and moves a cursor only in the second; a
+number past the look-ahead stays missing until discovery reaches it or a
+maintainer acts. It is
 monitoring, not a scored figure; none of its counts enters a board or a base
 rate. The historical
 walker's cursors are outside it.

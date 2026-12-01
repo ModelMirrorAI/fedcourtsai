@@ -9206,8 +9206,9 @@ def _run_frontier_check(
     """The live poll's once-a-day discovery frontier reading, which only ever warns.
 
     It runs after the cycle's own work and a failure costs one cycle's reading,
-    never the poll's facts or queues. A skipped number it finds serving is
-    onboarded through the walk's own step, with the cycle's gate. It queues
+    never the poll's facts or queues. A skipped number it finds serving, and a
+    served number past an unserved run the walk stops at, is onboarded through
+    the walk's own step, with the cycle's gate. It queues
     nothing itself: the row joins the poll rotation, and an already-distributed
     petition reaches predict through the selection sweep. The client's request
     deadline is what is left of the cycle's soft budget, capped at the reading's

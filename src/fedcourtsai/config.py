@@ -490,7 +490,8 @@ class FrontierCheckConfig(BaseModel):
     of the current Term's numbering streams reached the Court's real frontier:
     it reads the Court's newest published lists, probes a fixed run of serials
     past the cursor, and re-probes serials the cursor skipped
-    (`pipeline.discovery_frontier`), onboarding one that now serves. Every
+    (`pipeline.discovery_frontier`), onboarding one that now serves and moving
+    the cursor past an unserved run a served number lies beyond. Every
     request is a supremecourt.gov read at the live client's own pacing. Off by
     default, so a config that does not name the section spends nothing.
     """
@@ -500,7 +501,7 @@ class FrontierCheckConfig(BaseModel):
     enabled: bool = False
     # Serials probed past each stream's cursor. Sequential discovery stops at
     # `frontier_misses` consecutive unserved numbers, so a served number past
-    # that run is one it can never reach. 0 skips the probe.
+    # that run is one it cannot reach while the run stands. 0 skips the probe.
     lookahead: int = Field(default=10, ge=0, le=50)
     # Skipped serials (below the cursor, no corpus row) re-probed per stream per
     # reading, rotating through the stream's holes by day. 0 skips the re-probe.
@@ -509,6 +510,12 @@ class FrontierCheckConfig(BaseModel):
     # lane's own onboarding step, so a docket posted after the cursor passed its
     # number still enters the corpus. Off, the reading only reports it.
     onboard_serving_holes: bool = True
+    # Cross an unserved run the look-ahead finds a served number past: onboard
+    # the look-ahead's served numbers in order through the same step and move
+    # the cursor onto the last, so the walk resumes beyond the run and the
+    # unserved numbers in it become skipped serials the re-probe returns to.
+    # Off, the reading only reports the served number.
+    cross_unserved_runs: bool = True
     # The Court's newest order lists and miscellaneous orders read for the
     # docket numbers they name. 0 reads no list, the Granted & Noted list
     # included.

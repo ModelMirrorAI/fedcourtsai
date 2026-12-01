@@ -207,13 +207,18 @@ live:
   # newest `outside_documents` order documents, and per stream `lookahead`
   # serials past the cursor plus `hole_reprobes_per_stream` skipped serials,
   # about 70 requests a day, plus the re-probes and document fetches of a
-  # skipped serial it onboards. It moves no cursor.
+  # skipped serial it onboards. It moves a cursor only across an unserved run
+  # the look-ahead finds a served number past.
   frontier_check:
     enabled: true
     lookahead: 10
     hole_reprobes_per_stream: 10
     # A skipped serial the re-probe finds serving is onboarded on the spot.
     onboard_serving_holes: true
+    # A served number the look-ahead finds past an unserved run is onboarded
+    # and the cursor moved onto it, so the walk does not stop at the run every
+    # cycle; the run's numbers become skipped serials re-probed as above.
+    cross_unserved_runs: true
     outside_documents: 5
     # Alarm thresholds, read by the readiness snapshot the ops report latches
     # on: more than this many skipped serials now serving; a stream whose
