@@ -1415,9 +1415,9 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         "# Merits forecast audit",
         "",
         f"{audit.cells} forward merits forecasts on {audit.events} events of {audit.cases} "
-        f"cases: one run of each predictor on each event ({audit.superseded_runs} "
-        f"other runs set aside, {audit.replay_predictions} replay forecasts and "
-        f"{audit.unreadable} unreadable files left out). "
+        + f"cases: one run of each predictor on each event ({audit.superseded_runs} "
+        + f"other runs set aside, {audit.replay_predictions} replay forecasts and "
+        + f"{audit.unreadable} unreadable files left out). "
         + (
             "Only the forecasts the counting rule counts are read: "
             f"{audit.uncounted_left_out} uncounted ones are left out, while the runs set "
@@ -1436,10 +1436,10 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         + ".",
         "",
         "When each forecast was taken: days from the moment opening to the snapshot the "
-        "forecast was cut at. A forecast cut long after its moment opened read a record "
-        "later than its moment's opening. Placement lag is the days from the instant a "
-        "forecast was placed at to the day it ran: a truncated snapshot is cut at its "
-        "moment by construction, so only its placement lag says how late it ran.",
+        + "forecast was cut at. A forecast cut long after its moment opened read a record "
+        + "later than its moment's opening. Placement lag is the days from the instant a "
+        + "forecast was placed at to the day it ran: a truncated snapshot is cut at its "
+        + "moment by construction, so only its placement lag says how late it ran.",
         "",
         *_table(
             (
@@ -1475,7 +1475,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         "## 1. Level and spread",
         "",
         f"`P(disturbed)` per predictor and moment, against the base rate a grading of the "
-        f"event is stamped with today. Near means within {NEAR_BASE_RATE:.2f} of it.",
+        + f"event is stamped with today. Near means within {NEAR_BASE_RATE:.2f} of it.",
         "",
     ]
     lines += _table(
@@ -1523,11 +1523,11 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         "## 2. Internal coherence",
         "",
         "A probability on the other side of even odds from the cell's own judgment label, a "
-        "`granted` bit that disagrees with the label, a vote block with no majority for the "
-        "judgment it names, a block that does not seat nine, and cert vocabulary in a merits "
-        "block. A bloc coalition is the conservative bloc with the judgment and everyone "
-        "else sitting in dissent; `merits-alignment-baseline` prints the historical share of "
-        "that lineup and of unanimity. Confidence is the larger of P and 1 - P.",
+        + "`granted` bit that disagrees with the label, a vote block with no majority for the "
+        + "judgment it names, a block that does not seat nine, and cert vocabulary in a merits "
+        + "block. A bloc coalition is the conservative bloc with the judgment and everyone "
+        + "else sitting in dissent; `merits-alignment-baseline` prints the historical share of "
+        + "that lineup and of unanimity. Confidence is the larger of P and 1 - P.",
         "",
     ]
     lines += _table(
@@ -1586,8 +1586,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         "## 3. Movement between moments",
         "",
         "Each predictor's later forecast minus its earlier one, over the cases it forecast at "
-        "both moments, read over every pair and then over the pairs whose earlier forecast "
-        "was cut before the later moment opened.",
+        + "both moments, read over every pair and then over the pairs whose earlier forecast "
+        + "was cut before the later moment opened.",
         "",
     ]
     for scope in (ALL_PAIRS, IN_ORDER):
@@ -1622,9 +1622,9 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         )
         lines += [
             "Direction, over the cases every predictor forecast at both moments. Three "
-            "predictors moving independently, each up or down with equal chance, would be "
-            "opposed in three cases of four. The two forecasts of a pair usually ran under "
-            "different process versions, so a move is not what the later record added:",
+            + "predictors moving independently, each up or down with equal chance, would be "
+            + "opposed in three cases of four. The two forecasts of a pair usually ran under "
+            + "different process versions, so a move is not what the later record added:",
             "",
         ]
         lines += _table(
@@ -1654,8 +1654,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
     if audit.repeats:
         lines += [
             "Repeat runs: where a predictor ran more than once on an event, every run's "
-            "forecast: what a second run on the same event returned. Retrieval can differ "
-            "between runs, so a spread is not sampling variation alone.",
+            + "forecast: what a second run on the same event returned. Retrieval can differ "
+            + "between runs, so a spread is not sampling variation alone.",
             "",
         ]
         lines += _table(
@@ -1714,7 +1714,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         "## 5. Tool use",
         "",
         "From each cell's `retrieval_log.json` and `tooling.json`. A result is legible where "
-        "the log carries how the call ended; the error counts are over legible calls only.",
+        + "the log carries how the call ended; the error counts are over legible calls only.",
         "",
     ]
     lines += _table(
@@ -1754,8 +1754,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
     )
     lines += [
         "Self-report against the log. A cell reports `used_corpus_query`; the log shows "
-        "whether any call's query names `fedcourts query` or `fedcourts open-events` (a "
-        "mention, not proof the command ran).",
+        + "whether any call's query names `fedcourts query` or `fedcourts open-events` (a "
+        + "mention, not proof the command ran).",
         "",
     ]
     lines += _table(
