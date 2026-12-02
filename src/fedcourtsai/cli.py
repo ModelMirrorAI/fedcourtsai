@@ -100,7 +100,12 @@ from . import (
     write_confinement,
 )
 from .agent_feedback import issue_bodies, open_issue_once, post_agent_feedback, post_once
-from .agent_flags import CellCoordinates, coordinates_from_path, normalise_flags
+from .agent_flags import (
+    CellCoordinates,
+    coordinates_from_path,
+    load_flag_themes,
+    normalise_flags,
+)
 from .agent_tooling import normalise_tooling
 from .ai_cases_update import ai_cases_subject, build_ai_cases_update, render_ai_cases_update
 from .ai_watchlist import AI_WATCHLIST_FILENAME, AiWatchlist, load_ai_watchlist, tagged_case_ids
@@ -291,6 +296,10 @@ from .matrix import (
 from .merits_event_migration import (
     backfill_event_moments,
     backfill_merits_events,
+)
+from .merits_forecast_audit import (
+    build_merits_forecast_audit,
+    render_merits_forecast_audit_markdown,
 )
 from .miss_review import build_miss_review, miss_review_summary
 from .ops import (
@@ -11788,6 +11797,67 @@ def miss_review_command(
     destination = out if out is not None else settings.metrics_root / "miss-review.json"
     write_json(destination, review)
     typer.echo(f"miss-review [{scope}]: {miss_review_summary(review)} -> {destination}")
+
+
+@app.command("merits-forecast-audit")
+def merits_forecast_audit_command(
+    out: Annotated[
+        Path | None,
+        typer.Option(help="Write the audit as JSON here (default: no JSON file)."),
+    ] = None,
+    markdown_out: Annotated[
+        Path | None, typer.Option(help="Write the Markdown report here as well as to stdout.")
+    ] = None,
+    top: Annotated[
+        int,
+        typer.Option(min=1, help="Rows in the largest-moves list and the disagreement watch list."),
+    ] = 15,
+    counted_only: Annotated[
+        bool,
+        typer.Option(
+            "--counted-only",
+            help="Read only the forecasts the counting rule counts (default: every forward one).",
+        ),
+    ] = False,
+) -> None:
+    """Audit the forward merits forecasts on the ledger, with no outcome read.
+
+    Deterministic and offline: reads the merits cells under ``data/``, the
+    committed ``metrics/statpack.json``, the packaged flag themes and the
+    salience config's ``base_rate_lookback_terms``. Over one
+    forward run of each predictor on each merits event (the one the ledger's
+    latest-resolution rule picks), every process version by default and only
+    the counted forecasts with ``--counted-only``, it reports how long after
+    each moment opened its forecasts were cut, and per predictor and moment where
+    ``P(disturbed)`` sits against the event's base rate, the cells whose own
+    fields disagree (probability against judgment label, a vote block with no
+    majority), the predicted lineups, how far each predictor moved between
+    moments and whether they moved together, the events the predictors are
+    furthest apart on, what each engine's retrieval logs show it called and
+    named, and every flag the cells wrote. Counts and identifiers over a
+    small population that shares cases: a diagnostic, never a score.
+    """
+    settings = get_settings()
+    audit = build_merits_forecast_audit(
+        settings.data_root,
+        _statpack_for(settings),
+        themes=load_flag_themes(),
+        lookback_terms=load_salience_config(settings.config_root).base_rate_lookback_terms,
+        top=top,
+        counted_only=counted_only,
+    )
+    markdown = render_merits_forecast_audit_markdown(audit)
+    if out is not None:
+        write_text(out, json.dumps(audit.as_json(), indent=2, sort_keys=True) + "\n")
+    if markdown_out is not None:
+        write_text(markdown_out, markdown)
+    typer.echo(markdown)
+    typer.echo(
+        f"merits-forecast-audit: {audit.cells} cell(s) on {audit.events} event(s), "
+        f"{len(audit.incoherent_cells)} with an internal inconsistency, "
+        f"{len(audit.flags)} flag(s)",
+        err=True,
+    )
 
 
 @app.command("forecast-document-grades")
