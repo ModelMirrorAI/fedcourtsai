@@ -3882,10 +3882,10 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
 
     The proxy announces itself in the file `codex-user-setup` creates and is
     started with the CLI that action installs, so the sign-in follows a setup
-    step and reads its prefix; it runs under the engine step's own condition,
-    so no other leg mints an OpenAI token; and the engine step passes the key
-    only on the sign-in's `started` output, so an environment that holds the
-    federation variables never sends one.
+    step and reads its prefix; it runs under the setup step's condition, which
+    the engine step's includes, so no other leg mints an OpenAI token; and the
+    engine step passes the key only on the sign-in's `started` output, so an
+    environment that holds the federation variables never sends one.
     """
     seen = 0
     for name in ("run-predict.yml", "run-evaluate.yml", "integration-test.yml"):

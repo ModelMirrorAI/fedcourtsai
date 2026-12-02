@@ -1478,7 +1478,9 @@ legs' federated sign-in — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
-and the repro leg holds the OpenAI key, each confined to its own job — and it
+and the repro leg holds the OpenAI key, or the federated Codex sign-in where
+its environment holds the OpenAI federation variables, each confined to its
+own job — and it
 spends the repro's evaluate cell and the labeler's cents on top;
 `all-offline` reads no engine key. The keys live on
 the `prod`
@@ -1531,7 +1533,7 @@ the mid-job account mutation that wedges the runner cannot occur. That account
 holds no sudo and no supplementary groups, cannot read the runner user's
 process environment, and cannot write any runner-owned path; a sudoers
 `env_keep` pass carries only the non-secret corpus and `uv` variables across
-the `sudo -u` hop, and the model key stays behind the action's localhost proxy.
+the `sudo -u` hop, and the model credential stays behind the localhost proxy.
 Host-dependent all the same (a provisioned account with a writable home and the
 CODEX_HOME the action derives from it, the userns sysctl, passwordless sudo to
 stand the account up), which is exactly the class only an executed leg can
@@ -1724,13 +1726,13 @@ exchanged token never outlives the GitHub token behind it, which is minutes,
 so the proxy's own renewal is what carries a cell that runs for most of an
 hour. The action finds the proxy already announced in its server-info file,
 starts none of its own, and is passed a placeholder where the key would go.
-A proxy that cannot sign in fails the job before the engine step, so a broken
-mapping costs no model spend and never falls back to the key.
+A proxy that does not start fails the job before the engine step, and a
+federated step never falls back to the key.
 
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
 are the same, and usage meters to the project of the mapped service account,
-which is the project of the key it replaces.
+which is the project that environment's key belongs to.
 
 **Console setup** (an organization owner, OpenAI Platform → *Organization
 settings → Security → Workload Identity Provider*):
@@ -1740,8 +1742,10 @@ settings → Security → Workload Identity Provider*):
    discovery, and the audience `https://api.openai.com/v1`. The audience is
    what keeps a token minted for this exchange from being one an AWS role
    accepts, and the reverse.
-2. A **service account mapping** per environment on that provider, each to a
-   service account of its own in the project that environment's key belongs
+2. A **service account mapping** for `prod` and one for `staging` on that
+   provider, and for no other environment (`corpus-check`,
+   `corpus-check-auto` and the `claude-` environments must match no mapping),
+   each to a service account of its own in the project that environment's key belongs
    to (the provider admits one mapping for each service account). Every row
    of a mapping must match:
    - `sub` exactly `repo:ModelMirrorAI/fedcourtsai:environment:<env>`;
@@ -1756,7 +1760,8 @@ settings → Security → Workload Identity Provider*):
    a mapping cannot grant more than its service account has.
 
 The mapping's subject is the environment, and each environment admits only
-its own branches, so a PR-branch job matches neither mapping. The repository
+its own branches (`staging` also the promotion train's `promote/*`
+candidates), so a PR-branch job matches neither mapping. The repository
 keeps GitHub's default OIDC subject format, which is what the `sub` row and
 the AWS roles' trust both read.
 
@@ -1765,11 +1770,18 @@ step, and the proxy holds no credential that outlives the job. What the proxy
 holds instead is the job's OIDC request credential, on stdin and out of its
 environment, as codex-action passes a key: it runs as the runner user, and
 the agent runs as the separate `codexcell` account, which can call the
-proxy's port (model spend, as before) and cannot read its memory. The job's
+proxy's port (model spend, as on a keyed leg) and cannot read its memory. The job's
 OIDC request pair, the residual SECURITY.md states for every cell job, also
 reaches this mapping: any job that binds the environment and holds
-`id-token: write` can mint a token for the mapped service account, which is
-OpenAI API spend on its project.
+`id-token: write` (the plan jobs, the Claude and Gemini cells and every
+`integration-test` scenario leg among them, whatever its engine) can mint a
+token for the mapped service account, which is OpenAI API spend on its
+project behind the project's spend limit, and whatever else the mapping's
+permissions leave that service account. The workflow row and narrowed
+permissions of the setup above are what shrink that; without them the bound
+is the environment and the spend limit. The proxy's command line names the
+provider, the service account and the audience, which any account on the
+runner can read: they are identifiers, and no credential is on it.
 
 **What still holds the key.** The Codex cells the repository drives through
 the bare CLI (the back-test's replays and the engine-smoke cascade) sign in

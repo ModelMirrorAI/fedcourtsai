@@ -1577,7 +1577,7 @@ jobs:
           # `.codex/config.toml` stay runner-owned and non-writable by codexcell,
           # because the post-agent `fedcourts` steps run as the runner user and
           # would otherwise execute agent-planted code. No secret reaches
-          # codexcell: the model key stays behind the action's localhost proxy.
+          # codexcell: the model credential stays behind the localhost proxy.
           safety-strategy: unprivileged-user
           codex-user: codexcell
           # The cell's filesystem and network policy is one permission profile,

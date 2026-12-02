@@ -24,8 +24,8 @@ description: >-
   none of them set the action does nothing and reports `started=false`, and
   the caller passes the key; with some but not all it fails, since a half-set
   environment is a mistake rather than a choice. With all three it starts the
-  proxy or fails the job: there is no fall back to a key from a failed
-  exchange, so a broken mapping is seen at once and before any model spend.
+  proxy or fails the job: a proxy that does not start is never replaced by
+  the key.
 
   The job needs `id-token: write`. The request credential GitHub gives the job
   for minting OIDC tokens goes to the proxy on stdin and is taken out of its
@@ -100,11 +100,14 @@ runs:
         fi
         dir="$RUNNER_TEMP/codex-federation"
         rm -rf "$dir"
-        mkdir -p -m 700 "$dir/home"
+        umask 077
+        mkdir -p "$dir/home"
         # The subshell replaces itself with the proxy, so no shell keeps the
         # request credential for the proxy's lifetime; `env -u` keeps a second
         # copy out of the proxy's environment. The proxy reads no config: its
-        # CODEX_HOME is an empty directory of its own.
+        # CODEX_HOME is an empty directory of its own. No `--http-shutdown`:
+        # nothing asks the proxy to stop before the job ends, and the endpoint
+        # would only be a way for the agent to end its own sign-in.
         (
           exec env -u ACTIONS_ID_TOKEN_REQUEST_TOKEN CODEX_HOME="$dir/home" \
             nohup "${found[0]}" responses-api-proxy \
@@ -113,7 +116,6 @@ runs:
             --identity-provider-id "$provider" \
             --service-account-id "$account" \
             --github-oidc-request-url "$ACTIONS_ID_TOKEN_REQUEST_URL" \
-            --http-shutdown \
             --server-info "$server_info" \
             <<< "$ACTIONS_ID_TOKEN_REQUEST_TOKEN"
         ) > "$dir/proxy.log" 2>&1 &
@@ -125,12 +127,12 @@ runs:
           sleep 1
         done
         if [ ! -s "$server_info" ] || ! kill -0 "$pid" 2>/dev/null; then
-          # The proxy's own account of why, without the frames of its
-          # backtrace. It names the failure (the token request, the exchange,
-          # the mapping) and carries no credential.
-          grep -v -E '^\s*([0-9]+: |Stack backtrace|WARNING)' "$dir/proxy.log" | head -n 20 || true
+          # The proxy's own account of why, up to its backtrace (a numbered
+          # cause chain above it is kept), and cut short so a long upstream
+          # error body is not printed whole.
+          sed '/^Stack backtrace:/,$d' "$dir/proxy.log" | grep -v '^WARNING' | head -n 20 | cut -c1-300 || true
           kill "$pid" 2>/dev/null || true
-          echo "::error::the Responses API proxy did not start under workload identity; the codex step would have no sign-in, so the job stops before any model spend"
+          echo "::error::the Responses API proxy did not start under workload identity; the codex step would have no sign-in, so the job stops here"
           exit 1
         fi
         sudo chown root "$server_info"
