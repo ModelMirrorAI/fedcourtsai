@@ -268,15 +268,22 @@ of every tier above, the staleness bound's overdue tier included: up to
 `live.max_cases_per_run`, never-polled then stalest first. The rotation
 fills the slots left with the rows behind them. Only the numbers and each document's listed day are taken: the
 disposition is recorded from the docket the poll reads, as on any other poll.
-A named row is owed while its rotation would poll it at all (a decided docket
-named in a rehearing denial is not) and its `last_live_polled` is not after
-the document's day. The stamp is a date, so a poll on the order's own day
-cannot say whether it ran before the order was entered; the row stays owed
-through that day and the next day's first poll clears it. The stamp is a UTC
-day and a document's day is the Court's own, so an order entered in the
-Eastern evening, after a poll already stamped the next UTC day, is not owed
-and keeps its ordinary place. The days of
-lookback past the first cover cycles that failed. A cycle reads at most twelve
+A named row is owed only while its rotation would poll it at all (a decided
+docket named in a rehearing denial is not). A named petition is owed while its
+`last_live_polled` is not after the document's day. The stamp is a date, so a
+poll on the order's own day cannot say whether it ran before the order was
+entered; the row stays owed through that day and the next day's first poll
+clears it. The stamp is a UTC day and a document's day is the Court's own, so
+an order entered in the Eastern evening, after a poll already stamped the next
+UTC day, is not owed and keeps its ordinary place. A named application is owed
+for as long as it is unresolved, whatever its stamp: an order that names an
+application almost always disposes of it, and the Court can post the order's
+entry to the application's docket most of a day after the order issues, so a
+poll dated after the order can still read the docket as it stood before. The
+open row says what the stamp cannot, and the application leads each cycle
+until a poll records its disposition or its order leaves the window. For a
+petition the days of lookback past the first cover cycles that failed. A cycle
+reads at most twelve
 documents, newest first, and a document it cannot read is counted unread and
 skipped. A row past the per-cycle
 share keeps its ordinary place and is owed again the next cycle. The pass is

@@ -188,7 +188,7 @@ def test_an_expired_deadline_reads_no_document_and_counts_them_unread(
 # --- which rows are owed ----------------------------------------------------------
 
 
-def test_a_named_row_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) -> None:
+def test_a_named_petition_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) -> None:
     db = corpus.corpus_db_path(tmp_path / "corpus")
     with corpus.connect(db) as conn:
         _seed(
@@ -246,6 +246,38 @@ def test_a_named_row_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) 
     # Never-polled first, then stalest.
     assert [row.docket_number for row in petitions] == ["26-6013", "26-6051", "26-6187"]
     assert [row.docket_number for row in applications] == ["26A716"]
+
+
+def test_a_named_application_is_owed_until_it_is_resolved(tmp_path: Path) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                # Polled the day after its order and still open: that poll read a
+                # docket the Court had not yet posted the order to.
+                _row(9526000753, "26A753", last_live_polled=TODAY),
+                _row(9526000716, "26A716", last_live_polled=ORDER_DAY),
+                # Resolved by the poll that read its order.
+                _row(
+                    9526000762,
+                    "26A762",
+                    disposition=Disposition.denied,
+                    date_decided=ORDER_DAY,
+                    last_live_polled=TODAY,
+                ),
+                # A petition polled the day after is read, open or not.
+                _row(9026006154, "26-6154", last_live_polled=TODAY),
+            ],
+        )
+        petitions, applications = corpus.order_named_rows(
+            conn,
+            {number: ORDER_DAY for number in ("26A753", "26A716", "26A762", "26-6154")},
+        )
+
+    assert petitions == []
+    # Stalest first.
+    assert [row.docket_number for row in applications] == ["26A716", "26A753"]
 
 
 def test_no_named_docket_is_no_read(tmp_path: Path) -> None:
@@ -335,6 +367,61 @@ def test_the_cycle_polls_a_named_docket_ahead_of_its_rotation(
         denied = corpus.get_row(conn, "scotus/9026006187")
     assert denied is not None and denied.disposition == Disposition.denied
     assert denied.date_decided == ORDER_DAY
+
+
+def test_the_cycle_polls_a_named_application_again_once_its_order_is_posted(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                # The rotation's head: stale, and not named.
+                _row(9526000001, "26A1", last_live_polled=date(2026, 11, 14)),
+                # Named, and polled today already, before the Court posted the order.
+                _row(9526000716, "26A716", last_live_polled=TODAY),
+            ],
+        )
+    posted = [
+        {
+            "Date": "Nov 17 2026",
+            "Text": "Application (26A716) for a stay, submitted to Justice Alito.",
+        },
+        {
+            "Date": "Nov 19 2026",
+            "Text": "Application (26A716) presented to Justice Alito and by him referred "
+            + "to the Court is denied.",
+        },
+    ]
+    config = LiveConfig(
+        max_cases_per_run=1,
+        max_applications_per_run=1,
+        max_new_cases_per_run=0,
+        order_named_per_run=5,
+        order_named_lookback_days=1,
+    )
+    client, requested = _site(
+        monkeypatch,
+        dockets={
+            "26A1": _payload("26A1"),
+            "26A716": _payload("26A716", posted) | {"sJsonCaseType": "Application"},
+        },
+    )
+    with client:
+        queues, _discovery = live_poll_all(
+            client, db, tmp_path / "data", term=26, config=config, today=TODAY
+        )
+
+    assert queues.order_named["applications"] == 1
+    # The cap's one slot went to the named application, read once.
+    assert sum(path.endswith("/26A716.json") for path in requested) == 1
+    assert _polled(db, "scotus/9526000001") == [date(2026, 11, 14)]
+    with corpus.connect(db) as conn:
+        denied = corpus.get_row(conn, "scotus/9526000716")
+        assert denied is not None and denied.disposition == Disposition.denied
+        # Resolved, so the next cycle owes it nothing.
+        assert corpus.order_named_rows(conn, {"26A716": ORDER_DAY}) == ([], [])
 
 
 def test_the_cycle_keeps_the_named_rows_inside_their_own_cap(
