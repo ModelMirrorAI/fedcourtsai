@@ -700,8 +700,9 @@ runbook, [docs/security.md](docs/security.md).
   workflow's write token reaches the branch only through a PR that satisfies
   the same checks). On the paths `.github/CODEOWNERS` names — the permission
   surface, this security posture and its authorization check, the promotion
-  gate and lane machinery, and the agent configs — it also requires a code
-  owner's review. That review binds every identity but the admin role.
+  gate and lane machinery, the agent configs, the unattended-spend authority,
+  and the development sessions' instructions and setup (`AGENTS.md`,
+  `CLAUDE.md`, `.claude/`) — it also requires a code owner's review. That review binds every identity but the admin role.
   Interactive agent sessions act as a separate machine account,
   `modelmirror-agent`, which holds write through the `agents` team and no
   bypass on any ruleset, so both review rules bind them; a session that holds

@@ -162,7 +162,7 @@ before the first command rather than mid-task:
   committed data once promoted, or that rewrites a contract other lanes read.
   Either way, say in the PR description which you chose and, when you leave
   it, why.
-  **Five kinds of change still wait for the maintainer even into `staging`**,
+  **Six kinds of change still wait for the maintainer even into `staging`**,
   because a green gate is weakest evidence exactly where they are strongest
   risk: anything under `.github/workflows/`, `.github/actions/` or
   `engines/` (the permission surface, and the engine CLIs every agent
@@ -213,7 +213,20 @@ before the first command rather than mid-task:
   entry), and `tests/test_set_aside.py`. So is the coverage alarm's
   acknowledged list, `config/coverage-acknowledged.yaml`: an entry takes a
   missed forecast out of the alarm, so it records the maintainer's reading of
-  that miss, never a session's. Open those, get them
+  that miss, never a session's. The sixth kind is the session setup:
+  this file, which holds the merge rule and the conventions the reviewers check
+  against;
+  `CLAUDE.md`, which loads it; and everything under `.claude/` (the reviewer
+  subagents, which are the only review a self-merged change gets, and any
+  skill, hook or setting, which instructs a write-capable session or runs
+  commands in it), each at any depth of the tree, with the other names an
+  engine reads as instructions or configuration (`GEMINI.md`, `.mcp.json`,
+  `.codex/` and the rest `.github/CODEOWNERS` lists), the test that keeps
+  them out of the checkout, `tests/test_cell_instructions.py`, and
+  `.devcontainer/`, whose scripts run in a development checkout. A session that could edit its own rules or its reviewer's
+  checklist in the PR that reviewer reads would be reviewing itself. So a PR
+  that keeps this file in step with a code change waits for the maintainer
+  too, whatever else it touches. Open those, get them
   green, and report them ready.
   The `staging` ruleset encodes this through `.github/CODEOWNERS` for every
   identity that does not hold the admin role — the agent account, Dependabot's
@@ -391,10 +404,10 @@ staging  ──●──●────●────●────●──�
 
 Every merge is a merge commit: syncs, promotions, your own feature PRs and
 the data-run PRs alike. Data commits bypass `staging` entirely. The
-diagram is not a licence to self-merge everything: the five change classes named
+diagram is not a licence to self-merge everything: the six change classes named
 in the golden rules — the permission surface, the security posture, the
-promotion gate, the agent configs, the unattended-spend authority — wait for
-the maintainer even into `staging`.
+promotion gate, the agent configs, the unattended-spend authority, the session
+setup — wait for the maintainer even into `staging`.
 
 Most interactive tasks sit inside a repeating cycle: a sweep of new issues
 and agent feedback, a ranked list the maintainer picks from, one session per
@@ -493,7 +506,7 @@ against its checklist file. Two things hold no matter what you skip locally:
 descriptions* must regenerate and commit `schemas/` (CI fails on drift) — and
 **keep the docs in step**: if your change makes any documentation stale
 (`README.md`, `AGENTS.md`, `docs/`, the prompts, docstrings), update it in the
-same PR.
+same PR; an edit to `AGENTS.md` makes that PR wait for the maintainer.
 
 ## Conventions
 

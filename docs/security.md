@@ -1313,7 +1313,9 @@ identity without the admin role: it requires a code owner's review, and
 `.github/CODEOWNERS` names the maintainer as owner of those directories, of
 this document and `SECURITY.md`, of the promotion gate and lane machinery, of
 the authorization check (`src/fedcourtsai/authz.py` and its tests), of the
-agent configs, and of the CODEOWNERS file itself. The admin role is the
+agent configs, of the unattended-spend authority, of the development
+sessions' instructions and setup (`AGENTS.md`, `CLAUDE.md` and `.claude/`, at
+any depth, the other agent context names, and `.devcontainer/`), and of the CODEOWNERS file itself. The admin role is the
 exception, used by the maintainer's own PR to an owned path, since GitHub
 does not let an author approve their own PR. Interactive agent sessions act
 as the agent account, `modelmirror-agent`, which holds write through the
