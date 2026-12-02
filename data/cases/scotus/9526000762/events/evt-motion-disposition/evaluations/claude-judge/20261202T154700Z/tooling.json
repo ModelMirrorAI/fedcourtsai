@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "git log (outcome.json only)"
+  ],
+  "helpful": [
+    "statpack-at confirmed all three candidates read the same build and settled a disputed unparsed count",
+    "outcome.json interim_signals made the forecast documents' procedural claims directly checkable"
+  ],
+  "gaps": [
+    "The time of day of the disposing order is not in the record, so 'before 6 p.m.' claims cannot be checked",
+    "No recorded time for when outcome.json first existed in a candidate's tree; I had to date it from git"
+  ],
+  "notes": "Unexplained one-line order: every forecast claim about the Court's ground is unresolved by construction."
+}

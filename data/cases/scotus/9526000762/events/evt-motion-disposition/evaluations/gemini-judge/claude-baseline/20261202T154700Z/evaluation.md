@@ -1,0 +1,26 @@
+# Evaluation of `claude-baseline` — `scotus/9526000762` / `evt-motion-disposition`
+
+## Stage & Quantitative Scoring
+
+- **Stage & Resolution**: This is an **interim**-stage arrival cell (`26A762`, *Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections*). `outcome.json` records the finer interim reading (`interim_reading: "denied"`, `interim_granted: 0`, `actual_disposition: "denied"`, `resolved_at: "2026-12-01"`), with `interim_signals` showing `referred_to_court: true`, `response_requested: false`, and `amicus_briefs: 0`, and `votes: []`.
+- **Accuracy & Brier Score**: `claude-baseline` predicted `"denied"` (`granted: 0`, `probability: 0.02`), yielding `correct = 1` on the binary interim axis and `brier_score = (0.02 - 0)^2 = 0.0004`.
+- **Baseline & Skill Ownership**: Because this cell is on the **interim** stage, `segment_base_rate`, `brier_skill_score`, and `claim_scores` belong to the harness (`stamp-cell --role evaluator`) rather than the evaluator, and `base_rate_basis` is `null`. Verified via `fedcourts statpack-at`, `claude-baseline` anchored against statpack build `81baa3c7cb093f88431da08b341dd98cb21298a7` (`sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e`), and the committed statpack's interim pool clears the 50-resolved floor across strictly-prior Terms (`OT2016–OT2025`), so the stamped segment base rate is harness-supported.
+
+## Reasoning Quality (`reasoning.md`: `0.77`)
+
+`claude-baseline` produced a clear, candid, and well-calibrated `reasoning.md`, though with noticeably shallower record engagement than `codex-baseline` and `gemini-baseline`:
+
+- **Strengths**: Accurately quotes its placement statpack build (`81baa3c7cb09`) on the `OT2016–OT2025` `finer_*` pool (`156 / 1,337 = 11.7%`) and the `private` × `capital` applicant-class cut (`10 / 288 = 3.5%`), correctly identifies the caption class, and explains its downward adjustment to `0.02` using the warrant-day posture, the 13-year gap before the Rule 60(b)(6) filing and the alternative timeliness holding below, unanimous stay denials below under *Bucklew*/*Gomez*/*Hill*, and the offsetting *Christeson*-style dual-representation hook. Its `"Where to discount me"` paragraph is commendably candid about what it did and did not read.
+- **Limitations**: Explicitly skipped reading the lower-court orders in the appendix of `application.txt` — even though Appendix A (the Eleventh Circuit's Nov. 30 order), Appendix B (Judge Dimitrouleas's complete 26-page Nov. 29 Rule 60(b) order), and Appendix D (the April 2013 substitution order) were staged intact prior to the character-cap cut inside Appendix C. As a result, `claude-baseline` missed two concrete structural bars documented in the record: (1) that the 2009 habeas judgment and 2011 Eleventh Circuit affirmance (`629 F.3d 1219`) rejected all thirteen claims on the merits independently of § 2244(d) timeliness, so vacating the timeliness holding would leave the merits judgment standing, and (2) why 28 U.S.C. § 2251(a)(3)'s pre-petition stay text could not bypass *Nken*/*Barefoot* after a litigated first habeas petition. It also relied on general memory rather than corpus or MCP verification for Florida's recent stay history and cited precedent.
+
+## Forecast Document Quality (`predicted_reasoning.md`: `0.85`)
+
+Graded strictly against the staged record (`outcome.json` and `record/snapshots/2026-12-02.json`), `claude-baseline`'s bulleted forecast document held up well across its testable commitments:
+
+- **Borne-Out Central Commitments**: Correctly committed to full denial of the stay, referral by Justice Thomas to the full Court with the standard presentation-and-referral order formula, zero response requests and zero amicus filings, and a short unsigned December 1, 2026 order (with a minor hedge allowing `"at latest within a day"`) containing no reasoning and most likely no noted dissent (`votes: []`).
+- **Unresolved Conditional Content**: Its final bullet forecasting the Rule 60(b)(6) ground if relief were granted is conditional on an unrealized grant and therefore marked `unresolved`. The grade (`0.85`) sits slightly below `gemini-baseline` (`0.90`) and `codex-baseline` (`0.88`) only because of the mild next-day timing hedge and its partly probability-echoing bullet format.
+
+## Big-Case Read (`0.08`) & Leakage Check (`not_applicable`)
+
+- **Case-Level Salience (`0.08`)**: Same case-level read across all candidates: an execution-day single-prisoner Rule 60(b)(6) / § 2251(a)(3) stay application with zero amici, no Court-ordered response, and a one-sentence summary denial without separate writings or doctrinal reach (`claude-baseline`'s own `big_case_score` of `0.15` was the closest of the three candidates to this read).
+- **Leakage (`forward` / `not_applicable`)**: `claude-baseline` completed at `2026-12-01T21:12:23Z` (`run_id: 20261201T210641Z`), nearly two hours before the scheduled 6:00 p.m. EST (`23:00Z`) execution and prior to referral or disposition. `retrieval_log.json` (`16` calls, `result_capture_coverage: 1.0`, full capture) confirms only local reads and two `fedcourts query` invocations (one CLI usage error on `--era modern` and one returning 5 prior denied cases before Dec 1), with zero MCP or web calls (`retrieved_outcome_material: false`, `leakage_suspected: false`).

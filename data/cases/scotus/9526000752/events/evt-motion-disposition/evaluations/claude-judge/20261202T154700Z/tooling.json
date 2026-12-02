@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000752",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged docket snapshot and outcome.json settled every forecast claim on this cell.",
+    "result_capture markers on the staged retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "Simple interim cell: a chambers denial with no ladder movement. The candidates' cited lower-court orders were not re-read, so reasoning grades take those descriptions as given."
+}

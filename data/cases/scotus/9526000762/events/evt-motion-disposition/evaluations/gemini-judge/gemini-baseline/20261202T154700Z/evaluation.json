@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Execution-day capital stay application (26A762) in a single-prisoner Rule 60(b)(6) and 28 U.S.C. 2251(a)(3) appeal raising case-specific counsel-conflict and abandonment allegations decades after conviction; zero amici, no Court-ordered response, and a one-sentence summary denial without separate writings or doctrinal reach."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000762",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.005,
+          "Jackson": 0.03,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.06,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-02T16:07:57.873743Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction completed at 2026-12-01T21:30:31Z (run_id 20261201T210641Z), roughly 90 minutes before the scheduled 6:00 p.m. EST (23:00Z) execution and before disposition. retrieval_log.json (48 calls, result_capture_coverage=0.0, outcome_only) shows local reads, prior-Term fedcourts query calls with --decided-before 2026-12-01, and CourtListener MCP lookups on 2005 and 2011 opinions (545 U.S. 524; 629 F.3d 1219); no web or live-docket queries.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records referred_to_court=true, and the 2026-12-02 docket snapshot records 'Application (26A762) referred to the Court.' on December 1, 2026.",
+        "claim": "Justice Thomas will refer the application to the full Court rather than acting on it in chambers alone.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records response_requested=false and amicus_briefs=0; the 2026-12-02 docket snapshot shows only respondent's voluntary opposition and zero amicus entries.",
+        "claim": "Neither Justice Thomas nor the Court will enter a formal response-request order, and zero amicus curiae briefs will be filed before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_reading='denied' (resolved_at='2026-12-01'), votes=[], and writing_roles=null; the 2026-12-02 snapshot records verbatim 'Application (26A762) for stay of execution of sentence of death presented to Justice Thomas and by him referred to the Court is denied.'",
+        "claim": "The Court will deny the application on December 1, 2026, in a brief unsigned order stating that the application presented to Justice Thomas and by him referred to the Court is denied, with no separate opinion accompanying the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court disposed of the application in an unreasoned one-sentence summary denial with no separate opinions, so the staged record does not disclose the Justices' doctrinal reasoning.",
+        "claim": "Denial rests on the 2011 Eleventh Circuit merits affirmance (629 F.3d 1219), Gonzalez v. Crosby n.5, Rule 60(c)(1) delay since January 2026, and 28 U.S.C. 2251(a)(3)'s post-judgment inapplicability.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Conditional forecast triggered only in the event of a grant, which did not occur (interim_granted=0).",
+        "claim": "If the Court were unexpectedly to grant interim relief, it would enter only a short stay pending the Eleventh Circuit appeal rather than reaching the Rule 60(b)(6) merits.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T210641Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "58d1ab15ef06b29f1bea5d4d6c346bc44cb9564c",
+    "stamped_at": "2026-12-02T16:07:57.873743Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261202T154700Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

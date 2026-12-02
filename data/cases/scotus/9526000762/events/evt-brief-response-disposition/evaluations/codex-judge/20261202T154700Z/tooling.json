@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Local file reads",
+    "Committed interim statpack",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The docket entry gives the referral and the public order text. The capture markers distinguish logged results from calls for which only completion status is available."
+  ]
+}

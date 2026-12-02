@@ -1,0 +1,36 @@
+# Evaluation of `codex-baseline` — `scotus/9526000762` (`evt-brief-response-disposition`)
+
+## Stage, Mechanical Scoring, and Harness-Stamped Fields
+
+This is an **`interim`-stage** cell (`kind: brief`, `moment: response-filed`) scoring Ricardo Gonzalez's execution-day stay application (`26A762`) after Florida filed its opposition. Because `outcome.json` populates the finer interim reading (`interim_reading: "denied"`, `interim_granted: 0`, matching `actual_disposition: "denied"` and `actual_granted: 0`), `correct` and `brier_score` are scored against `interim_granted = 0`:
+
+- **Disposition call (`correct`):** `codex-baseline` predicted `granted: 0` (`predicted_disposition: "denied"`), matching the realized denial (`correct = 1`).
+- **Brier score (`brier_score`):** With `probability = 0.02` against `interim_granted = 0`, `brier_score = (0.02 - 0)^2 = 0.0004`.
+- **Harness-stamped baseline, skill, and claims:** Because the cell is `interim`, `segment_base_rate`, `brier_skill_score`, and the `claim_scores` block are computed and stamped mechanically by the harness (`stamp-cell`) from the committed statpack rather than written here. Likewise, `vote_accuracy` and `judgment_correct` are omitted (merits-only fields), and no `semantic_grades` block is written because interim events declare no semantic claim set (`semantic_claims` is null).
+
+## Reasoning Quality (`reasoning.md` — `0.87`)
+
+`codex-baseline` delivered a crisp, disciplined, and doctrinally accurate rationale for its `0.02` stay forecast. Checking the statpack build pinned by `prediction.context.statpack_digest` (`81baa3c7cb09`) via `fedcourts statpack-at` confirms every figure cited in `reasoning.md`: the 10-Term substantive finer pool (with zero `finer_unread` and 16 unparsed application dockets), the `private` × `capital` cell versus the broader `private` and `capital` margins, and the 10-Term `moment_response_filed` counts in `statpack.json`. Notably, `codex-baseline` checked the schema definition of `moment_response_filed` in `src/fedcourtsai/schemas.py` to verify that those counts pool across applicant classes and count only responses dated strictly before decision day, cleanly justifying why Florida's uninvited execution-day opposition warranted no upward adjustment.
+
+Substantively, `codex-baseline` read both the stay application and Judge Dimitrouleas's November 29, 2026 order in Appendix B (`¶¶ 38–42`), along with Appendix A, Appendix D, and Florida's opposition, and retrieved *Christeson v. Roper*, 574 U.S. 373 (2015), on CourtListener. It squarely identified the **decisive doctrinal obstacle** separating Gonzalez from *Christeson*: whereas counsel's missed deadline in *Christeson* prevented any federal merits review, here the district court adjudicated Gonzalez's original habeas claims on the merits in the alternative in 2009 and the Eleventh Circuit affirmed on the merits in 2011, leaving that merits judgment intact even if timeliness were excused and subjecting any new substantive claim to 28 U.S.C. § 2244(b)'s successive-petition gate.
+
+Two modest limitations hold `reasoning.md` slightly below the top of the cohort (`0.87`): first, it characterized the separate request under 28 U.S.C. § 2251(a)(3) as *"the strongest route to a short pause"* without engaging Florida's textual/jurisdictional objection that § 2251(a)(3) applies only in *"a court that would have jurisdiction to entertain a habeas corpus application"* (which a district court lacks after an initial § 2254 petition has been adjudicated to finality absent § 2244(b)(3) authorization); second, its engagement with the underlying record negating prejudice on relative culpability (Gonzalez's confession and ballistics on the fatal .38 revolver) and intellectual disability (1998 defense experts and the November 2026 gubernatorial psychiatric commission) was more compressed than a full record synthesis.
+
+## Predicted Reasoning (`predicted_reasoning.md` — `0.88`)
+
+`codex-baseline`'s two-paragraph forecast document is direct, unhedged, and accurate across all four of its unconditional central claims:
+
+1. **Referral by Justice Thomas to the full Court (`borne-out`):** Forecast that Justice Thomas would refer `26A762` to the full Court despite `referred_to_court: false` on the pre-decision snapshot; confirmed by `interim_signals.referred_to_court: true` and the December 1, 2026 docket text.
+2. **Same-day denial in a short order on December 1 (`borne-out`):** Confirmed by `outcome.json` (`interim_reading: "denied"`, `resolved_at: "2026-12-01"`) and `2026-12-02.json`.
+3. **No call for another response and zero additional amicus filings (`borne-out`):** Confirmed by `interim_signals.response_requested: false` and `interim_signals.amicus_briefs: 0`.
+4. **No signed opinion, leaving the prior judgment intact without resolving the representation dispute (`borne-out`):** Confirmed by the one-sentence unsigned summary order in `2026-12-02.json` and `noted_dissent_from_denial: null`, `votes: []`, `writing_roles: null` in `outcome.json`.
+
+Its second-paragraph conditional remark (*"If the Court pauses the execution, the likeliest reason is..."*) was never triggered and earns neither credit nor penalty. While all four central claims held cleanly, the document is slightly more compact and less granular than a top-decile forecast — for example, omitting the order's exact referral phrasing and speaking only of *"no signed opinion"* without explicitly addressing unauthored noted dissents — placing `predicted_reasoning_quality` at **`0.88`**.
+
+## Big-Case Assessment (`evaluator_score: 0.20`)
+
+Independently of the candidates' scores, I rate the significance of `scotus/9526000762` at **`0.20`**. Note that `codex-baseline`'s `big_case_score` (`0.53`) sits noticeably higher than my independent read (`0.20`): while an imminent execution and a CJA § 3599 conflict/abandonment allegation carry grave personal stakes and genuine collateral-process interest above a routine filing (`~0.10`), the presence of prior federal merits decisions in both 2009 and 2011 confined the dispute to a fact-bound post-judgment posture with zero amicus participation and a one-line unsigned denial carrying no wider doctrinal impact (`<0.50`).
+
+## Leakage Assessment (`forward` — Clean)
+
+`retrieval_log.json` records `mode: "forward"` with `result_capture_coverage: 0.2586` (outer JavaScript `shell` and `mcp` calls are `captured`, while individual subcommands unpacked inside `Promise.allSettled` batches carry `result_capture: "unobserved"`). Timestamps run from `2026-12-01T21:11:24Z` to `21:14:26Z` (~4:11–4:14 p.m. EST on December 1, 2026), well ahead of the scheduled 6:00 p.m. EST execution and while `26A762` remained open. Inspecting every captured call and every unobserved subcommand query confirms that activity stayed strictly on local prompt/schema/statpack/record files, one `fedcourts query` by citation for `574 U.S. 373`, and CourtListener MCP `search` and `read_document` on *Christeson v. Roper*, 574 U.S. 373 (2015) (`opinion_id: 2771250`), with zero web searches and zero queries touching `26A762`'s disposition. Accordingly, `retrieved_outcome_material` is `false`, `influenced_prediction` is `"not_applicable"`, and `leakage_suspected` is `false`.

@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "Warrant-day capital stay application: life-or-death for the applicant and a striking fact pattern (habeas counsel also representing the lead codefendant; appointed substitute counsel inactive for 13 years), but a fact-bound Rule 60(b)(6) posture resolved by an unexplained same-day denial with no noted dissent and no doctrinal consequence."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000762",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.005,
+          "Jackson": 0.03,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.06,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-02T15:55:07.193816Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell. Prediction written 2026-12-01 ~21:1x-21:30Z; outcome.json was first committed 2026-12-02T05:07Z, and the candidate's own snapshot (2026-12-01) held only the submission entry. No web search, no query of this docket, no retrieved_doc_date on or after the 2026-12-01 resolution. Florida's same-day response was provisioned in record/documents and is ordinary forward signal. Every row is outcome_only (coverage 0.0), graded on queries: prompt/schema reads, provisioned record, statpack, corpus queries all carrying --decided-before 2026-12-01 over other cases, CourtListener lookups for 629 F.3d 1219 (2011) and 545 U.S. 524 (2005). retrieval.md states no lookup of this docket or the companion dockets. Nothing reaches this case's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 1 2026: 'Application (26A762) referred to the Court'; outcome interim_signals.referred_to_court true.",
+        "claim": "Justice Thomas will refer the application to the full Court rather than act in chambers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket order of Dec 1 2026 reads almost word for word as forecast; outcome actual_disposition denied, resolved_at 2026-12-01.",
+        "claim": "The Court will deny on December 1, 2026 by a brief unsigned order reading that the application 'presented to Justice Thomas and by him referred to the Court is denied'.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome interim_signals: response_requested false, amicus_briefs 0.",
+        "claim": "No formal response request and no amicus filings before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order text notes no dissent or statement; outcome noted_dissent_from_denial null, votes empty.",
+        "claim": "No separate opinion expected; only a modest chance of a short Sotomayor (with Jackson) dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order is one unexplained sentence; the staged record cannot show which ground, if any, carried the Court.",
+        "claim": "The denial rests on the prior merits adjudication / successive-petition bar, Rule 60(c)(1) delay and last-minute equities, and the inapplicability of 28 U.S.C. 2251(a)(3).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T210641Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "58d1ab15ef06b29f1bea5d4d6c346bc44cb9564c",
+    "stamped_at": "2026-12-02T15:55:07.193816Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261202T154700Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

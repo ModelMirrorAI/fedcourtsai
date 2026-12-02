@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.32,
+    "notes": "The application concerned an imminent execution and whether newly appointed federal counsel would have time to pursue an appeal. The one-sentence denial settled interim relief for Gonzalez and announced no rule governing other prisoners."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000762",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.005,
+          "Gorsuch": 0.005,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.07,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-02T15:56:11.676547Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward. All 12 call results were captured. One shell command globbed the event\u2019s top-level JSON files, which could have included an outcome if one existed. The transcript supplies a digest for the combined command, with no indication it returned this denial. The disposition-filtered corpus query has a November 23, 2026 document date. The reasoning uses the arrival entry and provisioned opposition and does not treat the result as known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 1 docket entry says the application was presented to Justice Thomas, referred by him to the Court, and denied.",
+        "claim": "The Court would deny the stay after Justice Thomas referred it to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists Florida\u2019s opposition. The outcome records response_requested as false and amicus_briefs as zero.",
+        "claim": "There would be no formal response request and no amicus filing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final order is dated December 1, the day the application was submitted.",
+        "claim": "The Court would dispose of the application on December 1 or, if briefly held, within the following day.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket dates the order December 1. It gives no time of issuance relative to the scheduled 6 p.m. execution.",
+        "claim": "The order would issue in the evening of the scheduled execution.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket reproduces a one-sentence denial without an opinion, named author, or noted dissent.",
+        "claim": "The denial would be short, unsigned and unexplained, most likely without a noted dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T210641Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "58d1ab15ef06b29f1bea5d4d6c346bc44cb9564c",
+    "stamped_at": "2026-12-02T15:56:11.676547Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261202T154700Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

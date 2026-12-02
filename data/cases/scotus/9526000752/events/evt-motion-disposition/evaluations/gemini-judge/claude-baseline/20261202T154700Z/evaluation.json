@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se interlocutory stay application in an unserved civil suit dismissed at screening with a $500 sanction and filing restriction, challenging a Seventh Circuit order denying appellate IFP status and motions-stage counsel recruitment; summarily denied in chambers by Justice Barrett without response, referral, amicus participation, or opinion, with no doctrinal, institutional, or public stakes beyond the applicant."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000752",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.002,
+          "Gorsuch": 0.001,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-02T15:59:01.925451Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": null,
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', interim_reading = 'denied', and interim_granted = 0; record/snapshots/2026-12-02.json records 'Application (26A752) denied by Justice Barrett.' on November 30, 2026 with no opinion.",
+        "claim": "Justice Barrett will deny the application herself without opinion, refusing all requested stay and counsel relief with no partial grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested = false, and record/snapshots/2026-12-02.json shows no call for a response.",
+        "claim": "No response will be requested from the respondents.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court = false, and record/snapshots/2026-12-02.json shows solo chambers denial by Justice Barrett with no referral.",
+        "claim": "The application will not be referred to the full Court in the first instance.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs = 0, writing_roles = null, and votes = [], and record/snapshots/2026-12-02.json shows zero amicus filings and no separate statement.",
+        "claim": "No amicus brief will be filed and no Justice will write.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json (resolved_at = '2026-11-30') and record/snapshots/2026-12-02.json show denial 13 days after the November 17 submission, squarely within the one-to-three-week window (one day before December 1).",
+        "claim": "Denial by the Circuit Justice will occur within about one to three weeks of submission, most likely by early-to-mid December 2026.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "58d1ab15ef06b29f1bea5d4d6c346bc44cb9564c",
+    "stamped_at": "2026-12-02T15:59:01.925451Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261202T154700Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
