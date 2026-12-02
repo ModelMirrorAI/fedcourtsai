@@ -1,0 +1,28 @@
+{
+  "case_id": "scotus/9526000771",
+  "run_id": "20261202T031011Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "metrics/statpack.md and metrics/statpack.json provided exact OT2016-OT2025 finer_granted/finer_resolved interim base rates (156/1337 = 11.7%) and caption-v2 applicant-class cuts (private unmarked 63/906 = 7.0%).",
+    "fedcourts query surfaced 17 recent granted and 5 recent denied SCOTUS substantive applications, confirming that 100% of recent substantive grants were referred to the full Court.",
+    "CourtListener RECAP docket-entries endpoint for E.D. Pa. No. 5:24-cv-01242 surfaced Judge Schmehl's Sept. 10, 2025 dismissal opinion quoting the ALJ's termination findings and on-point Third Circuit precedent."
+  ],
+  "gaps": [
+    "fedcourts query has no direct --application-kind filter (e.g., --application-kind substantive), requiring client-side filtering of returned SCOTUS rows to isolate substantive interim applications from cert petitions or extension requests.",
+    "185 scanned appendix pages in application.txt lacked an OCR text layer, though the full application brief, Third Circuit stay order, and published Federal Register DEA revocation decision were all intact."
+  ],
+  "notes": "All provisioned files were clean and readable, and retrieval stayed well within budget."
+}

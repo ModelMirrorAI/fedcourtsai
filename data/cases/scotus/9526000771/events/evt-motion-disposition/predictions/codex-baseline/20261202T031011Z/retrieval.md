@@ -1,0 +1,4 @@
+- Consulted the interim-application tables in `metrics/statpack.md` and pooled the 2016–2025 per-Term finer counts in `metrics/statpack.json`.
+- `uv run fedcourts query --help` displayed the supported filters. This help call produced no transfer line.
+- `uv run fedcourts query --court scotus --citation '558 U.S. 183' --limit 1` returned no row for *Hollingsworth v. Perry*. The service reported sparse reporter-citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 23A349 --limit 1` returned the *Ohio v. EPA* application cited by Rifai, a grant on referral after a response request. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
