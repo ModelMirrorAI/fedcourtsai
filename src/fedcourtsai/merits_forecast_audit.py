@@ -1474,7 +1474,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         ),
         "## 1. Level and spread",
         "",
-        f"`P(disturbed)` per predictor and moment, against the base rate a grading of the "
+        "`P(disturbed)` per predictor and moment, against the base rate a grading of the "
         + f"event is stamped with today. Near means within {NEAR_BASE_RATE:.2f} of it.",
         "",
     ]
