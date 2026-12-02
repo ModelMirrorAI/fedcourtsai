@@ -34746,9 +34746,9 @@
         }
       ],
       "docket_id": 73539054,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1422",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1422.html",
       "events": [
         {
           "actual_disposition": null,
@@ -35724,124 +35724,6 @@
       "score_min": 0.4,
       "score_range": 0.08,
       "short_caption": "Maxwell v. Dinis",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Gonzalez",
-      "caption": "Ricardo Gonzalez v. Florida, et al.",
-      "caption_event_id": "evt-motion-disposition",
-      "case_id": "scotus/9526000753",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A warrant-stage capital stay application: life-or-death for the applicant and tied to pending petitions on non-unanimous death recommendations, but one of many such Florida applications with little doctrinal reach of its own.",
-          "big_case_score": 0.3,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261130T142001Z"
-        },
-        {
-          "big_case_rationale": "Gonzalez\u2019s life is at stake, and a ruling on Florida\u2019s deadline for intellectual-disability claims or its 8\u20134 death recommendations could reach other prisoners.",
-          "big_case_score": 0.68,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261130T142001Z"
-        },
-        {
-          "big_case_rationale": "Staying a Florida execution on a 25-year-final 8-4 jury death sentence would signal potential collateral reach for pending nonunanimous-jury review, though bounded to legacy capital sentences rather than nationwide policy.",
-          "big_case_score": 0.35,
-          "event_id": "evt-motion-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261130T142001Z"
-        }
-      ],
-      "docket_id": 9526000753,
-      "docket_number": "26A753",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a753.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-motion-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A warrant-stage capital stay application: life-or-death for the applicant and tied to pending petitions on non-unanimous death recommendations, but one of many such Florida applications with little doctrinal reach of its own.",
-              "big_case_score": 0.3,
-              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.03,
-              "run_id": "20261130T142001Z"
-            },
-            {
-              "big_case_rationale": "Gonzalez\u2019s life is at stake, and a ruling on Florida\u2019s deadline for intellectual-disability claims or its 8\u20134 death recommendations could reach other prisoners.",
-              "big_case_score": 0.68,
-              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.03,
-              "run_id": "20261130T142001Z"
-            },
-            {
-              "big_case_rationale": "Staying a Florida execution on a 25-year-final 8-4 jury death sentence would signal potential collateral reach for pending nonunanimous-jury review, though bounded to legacy capital sentences rather than nationwide policy.",
-              "big_case_score": 0.35,
-              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.015,
-              "run_id": "20261130T142001Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Ricardo Gonzalez v. Florida, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.4433,
-      "moment": "evt-motion-disposition",
-      "moment_opened_at": "2026-11-29",
-      "n": 3,
-      "other_party": "Florida",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "Gonzalez gets the relief requested for now, while the case continues in the lower courts.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Gonzalez does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.68,
-      "score_min": 0.3,
-      "score_range": 0.38,
-      "short_caption": "Gonzalez v. Florida",
       "status": "pending"
     },
     {
@@ -38147,9 +38029,9 @@
         }
       ],
       "docket_id": 73522552,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1411",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1411.html",
       "events": [
         {
           "actual_disposition": "denied",
@@ -40351,6 +40233,174 @@
       "score_min": 0.3,
       "score_range": 0.16,
       "short_caption": "City of Daytona Beach v. Scott",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Gonzalez",
+      "caption": "Ricardo Gonzalez v. Florida, et al.",
+      "caption_event_id": "evt-brief-response-disposition",
+      "case_id": "scotus/9526000753",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "End-stage capital stay application; the stakes are a life, but the legal questions are a non-retroactive nonunanimity claim and procedurally barred claims. Modest wider significance only through the pending Jackson/Hunt nonunanimous-death petitions.",
+          "big_case_score": 0.3,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261201T054842Z"
+        },
+        {
+          "big_case_rationale": "The immediate order determines whether Gonzalez can obtain review before execution. A ruling on Florida\u2019s filing deadline could also affect other prisoners whose childhood IQ scores exceeded its former cutoff.",
+          "big_case_score": 0.59,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261201T054842Z"
+        },
+        {
+          "big_case_rationale": "Successive Florida capital execution stay application raising recurring Eighth and Sixth Amendment questions (8-4 jury recommendation, pre-2004 Atkins bar, and Rule 3.852 lethal-injection records access), but heavily constrained from national doctrinal reach by a 2001 finality date and state procedural bars.",
+          "big_case_score": 0.28,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261201T054842Z"
+        }
+      ],
+      "docket_id": 9526000753,
+      "docket_number": "26A753",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a753.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "End-stage capital stay application; the stakes are a life, but the legal questions are a non-retroactive nonunanimity claim and procedurally barred claims. Modest wider significance only through the pending Jackson/Hunt nonunanimous-death petitions.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/claude-baseline/20261201T054842Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/claude-baseline/20261201T054842Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.04,
+              "run_id": "20261201T054842Z"
+            },
+            {
+              "big_case_rationale": "The immediate order determines whether Gonzalez can obtain review before execution. A ruling on Florida\u2019s filing deadline could also affect other prisoners whose childhood IQ scores exceeded its former cutoff.",
+              "big_case_score": 0.59,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/codex-baseline/20261201T054842Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/codex-baseline/20261201T054842Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.025,
+              "run_id": "20261201T054842Z"
+            },
+            {
+              "big_case_rationale": "Successive Florida capital execution stay application raising recurring Eighth and Sixth Amendment questions (8-4 jury recommendation, pre-2004 Atkins bar, and Rule 3.852 lethal-injection records access), but heavily constrained from national doctrinal reach by a 2001 finality date and state procedural bars.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/gemini-baseline/20261201T054842Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-brief-response-disposition/predictions/gemini-baseline/20261201T054842Z",
+              "confidence": 0.9,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.03,
+              "run_id": "20261201T054842Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ricardo Gonzalez v. Florida, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A warrant-stage capital stay application: life-or-death for the applicant and tied to pending petitions on non-unanimous death recommendations, but one of many such Florida applications with little doctrinal reach of its own.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/claude-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.03,
+              "run_id": "20261130T142001Z"
+            },
+            {
+              "big_case_rationale": "Gonzalez\u2019s life is at stake, and a ruling on Florida\u2019s deadline for intellectual-disability claims or its 8\u20134 death recommendations could reach other prisoners.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/codex-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261130T142001Z"
+            },
+            {
+              "big_case_rationale": "Staying a Florida execution on a 25-year-final 8-4 jury death sentence would signal potential collateral reach for pending nonunanimous-jury review, though bounded to legacy capital sentences rather than nationwide policy.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000753/events/evt-motion-disposition/predictions/gemini-baseline/20261130T142001Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261130T142001Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ricardo Gonzalez v. Florida, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.39,
+      "moment": "evt-brief-response-disposition",
+      "moment_opened_at": "2026-11-30",
+      "n": 3,
+      "other_party": "Florida",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Gonzalez gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gonzalez does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.59,
+      "score_min": 0.28,
+      "score_range": 0.31,
+      "short_caption": "Gonzalez v. Florida",
       "status": "pending"
     },
     {
@@ -53312,9 +53362,9 @@
         }
       ],
       "docket_id": 73369987,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1296",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1296.html",
       "events": [
         {
           "actual_disposition": "denied",
@@ -64740,9 +64790,9 @@
         }
       ],
       "docket_id": 73500218,
-      "docket_number": null,
-      "docket_number_source": null,
-      "docket_url": null,
+      "docket_number": "25-1315",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1315.html",
       "events": [
         {
           "actual_disposition": "denied",

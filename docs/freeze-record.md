@@ -23571,8 +23571,8 @@ freeze commit is recorded here.
   `distributed_after_call` are fill-in latched and are not re-derived: on
   the 52 rows the stored history keeps the step `dist-v3` no longer counts.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-01-2` (merge
+  commit `cec3855ffec2557e5182d9e6b34ad50f3127703c`, merged `2026-12-01T21:59:49Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run python -c "from fedcourtsai.pipeline.salience import
@@ -23691,8 +23691,8 @@ freeze commit is recorded here.
   the column's re-derivation and the activation's promotion is a row this
   reason owes, appended with its own dated entry.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-01-2` (merge
+  commit `cec3855ffec2557e5182d9e6b34ad50f3127703c`, merged `2026-12-01T21:59:49Z`).
 
   The runnable effect check once it is live: `uv run python -c "from
   fedcourtsai.set_aside import SET_ASIDE_EVENTS as S; print([S[(c,

@@ -1,0 +1,23 @@
+{
+  "available": [
+    {
+      "case": "Amazon.com Services v. Perplexity AI",
+      "category": "computer-access",
+      "court": "cand",
+      "date_filed": "2026-11-30",
+      "docket_id": 71874820,
+      "docket_number": "3:25-cv-09514",
+      "documents": 1,
+      "entry_id": 487332136,
+      "entry_number": 142,
+      "kind": "ruling",
+      "motion": "dismiss",
+      "url": "https://www.courtlistener.com/docket/71874820/142/amazoncom-services-llc-v-perplexity-ai-inc/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-02",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

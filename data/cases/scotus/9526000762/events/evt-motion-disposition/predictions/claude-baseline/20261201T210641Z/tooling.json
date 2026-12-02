@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261201T210641Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md"],
+  "helpful": ["Applicant-class x capital table in the statpack interim section", "Provisioned application and response text"],
+  "gaps": ["A cut of capital stay applications by originating State and warrant-day timing", "fedcourts query filter on capital_case / application_kind"],
+  "notes": "The corpus query has no way to select resolved capital stay applications directly, so it served as shape only."
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261201T210641Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener search",
+    "CourtListener read_document",
+    "metrics/statpack.md",
+    "metrics/statpack.json"
+  ],
+  "helpful": [
+    "The private-applicant capital-case counts identify the closest published comparison.",
+    "The district court orders in the application appendix distinguish the denial of a stay from the underlying habeas judgment."
+  ],
+  "gaps": [
+    "The corpus citation lookup returned no match for Christeson. CourtListener supplied the opinion."
+  ]
+}
