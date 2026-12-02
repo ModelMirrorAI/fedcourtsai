@@ -3866,6 +3866,64 @@ def test_the_claude_cells_sign_in_by_federation() -> None:
         assert "ANTHROPIC_API_KEY" not in (step.get("env") or {}), name
 
 
+# The federated sign-in of a codex-action step: the `codex-federation` action
+# starts the Responses API proxy under the bound environment's three OpenAI
+# federation variables, and the step is handed the key only where that action
+# reports it started nothing.
+CODEX_FEDERATION_ENV = {
+    "OPENAI_IDENTITY_PROVIDER_ID": "${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}",
+    "OPENAI_SERVICE_ACCOUNT_ID": "${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}",
+    "OPENAI_WIF_AUDIENCE": "${{ vars.OPENAI_WIF_AUDIENCE }}",
+}
+
+
+def test_every_codex_action_step_signs_in_through_the_federation_action() -> None:
+    """Each codex-action step is preceded by its own federated sign-in.
+
+    The proxy announces itself in the file `codex-user-setup` creates and is
+    started with the CLI that action installs, so the sign-in follows a setup
+    step and reads its prefix; it runs under the engine step's own condition,
+    so no other leg mints an OpenAI token; and the engine step passes the key
+    only on the sign-in's `started` output, so an environment that holds the
+    federation variables never sends one.
+    """
+    seen = 0
+    for name in ("run-predict.yml", "run-evaluate.yml", "integration-test.yml"):
+        for job_name, job in _load(name)["jobs"].items():
+            steps = job.get("steps") or []
+            for index, step in enumerate(steps):
+                if not str(step.get("uses") or "").startswith("openai/codex-action@"):
+                    continue
+                seen += 1
+                where = f"{name}:{job_name}:{step.get('id')}"
+                assert job["permissions"].get("id-token") == "write", where
+                key = str(step["with"]["openai-api-key"])
+                signed_in = [
+                    (at, earlier)
+                    for at, earlier in enumerate(steps[:index])
+                    if earlier.get("uses") == "./.github/actions/codex-federation"
+                    and key
+                    == (
+                        f"${{{{ steps.{earlier.get('id')}.outputs.started == 'true' "
+                        "&& 'workload-identity' || secrets.OPENAI_API_KEY }}"
+                    )
+                ]
+                assert len(signed_in) == 1, f"{where}: the key is not gated on a federated sign-in"
+                ((at, sign_in),) = signed_in
+                assert sign_in.get("env") == CODEX_FEDERATION_ENV, where
+                assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), where
+                setup = steps[at - 1]
+                assert setup.get("uses") == "./.github/actions/codex-user-setup", where
+                assert sign_in.get("if") == setup.get("if"), where
+                assert str(sign_in["if"]).strip("${} ") in str(step["if"]), where
+                assert sign_in["with"] == {
+                    "codex-user": step["with"]["codex-user"],
+                    "cli-prefix": f"${{{{ steps.{setup.get('id')}.outputs.cli-prefix }}}}",
+                }, where
+                assert "OPENAI_API_KEY" not in (step.get("env") or {}), where
+    assert seen == 4, f"expected four codex-action steps, found {seen}"
+
+
 RUNNER_FEDERATION_ENV = {
     "ANTHROPIC_FEDERATION_RULE_ID": (
         "${{ steps.claude-federation.outputs.token-file != '' "

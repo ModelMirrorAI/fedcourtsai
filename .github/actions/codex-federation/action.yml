@@ -1,0 +1,139 @@
+name: Codex federated sign-in for a codex-action step
+description: >-
+  Start the Responses API proxy codex-action would start, signed in by
+  workload identity federation rather than by a key, so the codex step that
+  follows holds no OpenAI credential at all. The proxy is the pinned codex
+  CLI's own (`codex responses-api-proxy --github-oidc`): it asks GitHub for the
+  job's OIDC token under the audience the OpenAI workload identity provider
+  names, exchanges it for a short-lived access token for the mapped service
+  account, and repeats the exchange itself whenever that token is due. An
+  exchanged token never outlives the GitHub token it came from, which is
+  minutes, so a cell that runs for most of an hour needs the renewal and a
+  token minted once by a step would not do.
+
+  How codex-action comes to use it: the action writes its proxy's port to a
+  server-info file under the codex account's CODEX_HOME, and skips starting a
+  proxy when that file is already filled. This action fills it, and locks it
+  root-owned and read-only as the action does after its own start. The caller
+  then hands the action a placeholder for `openai-api-key`, which only switches
+  on the steps that point codex at the proxy and reaches no process that
+  speaks to OpenAI.
+
+  The switch is the bound environment's three federation variables, passed in
+  this step's env: the provider, the service account and the audience. With
+  none of them set the action does nothing and reports `started=false`, and
+  the caller passes the key; with some but not all it fails, since a half-set
+  environment is a mistake rather than a choice. With all three it starts the
+  proxy or fails the job: there is no fall back to a key from a failed
+  exchange, so a broken mapping is seen at once and before any model spend.
+
+  The job needs `id-token: write`. The request credential GitHub gives the job
+  for minting OIDC tokens goes to the proxy on stdin and is taken out of its
+  environment, as codex-action does with a key. The proxy runs as the runner
+  user, and the codex account is a separate one that cannot read its memory.
+  Run it after `codex-user-setup`, which creates the account, the empty
+  server-info file and the pinned CLI this starts.
+
+inputs:
+  codex-user:
+    description: The UNIX account codex runs as (the codex step's `codex-user`).
+    required: true
+  cli-prefix:
+    description: >-
+      The npm prefix `codex-user-setup` installed the pinned codex CLI into
+      (its `cli-prefix` output).
+    required: true
+
+outputs:
+  started:
+    description: >-
+      "true" when the federated proxy is up and codex-action will use it;
+      "false" when the environment holds no federation variables.
+    value: ${{ steps.start.outputs.started }}
+
+runs:
+  using: composite
+  steps:
+    - name: Start the Responses API proxy under workload identity
+      id: start
+      shell: bash
+      env:
+        CODEX_USER: ${{ inputs.codex-user }}
+        CLI_PREFIX: ${{ inputs.cli-prefix }}
+      run: |
+        set -euo pipefail
+        provider="${OPENAI_IDENTITY_PROVIDER_ID:-}"
+        account="${OPENAI_SERVICE_ACCOUNT_ID:-}"
+        audience="${OPENAI_WIF_AUDIENCE:-}"
+        if [ -z "$provider" ] && [ -z "$account" ] && [ -z "$audience" ]; then
+          echo "started=false" >> "$GITHUB_OUTPUT"
+          echo "Codex federation is not configured for this environment; the codex step signs in with the key"
+          exit 0
+        fi
+        if [ -z "$provider" ] || [ -z "$account" ] || [ -z "$audience" ]; then
+          echo "::error::Codex federation needs the provider, the service account and the audience together; the bound environment holds only some of them"
+          exit 1
+        fi
+        if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+          echo "::error::Codex federation needs a GitHub OIDC token, and this job cannot request one: grant it id-token: write"
+          exit 1
+        fi
+        # The native binary, as in codex-user-setup's sandbox boot: the `node`
+        # launcher beside it only finds and starts this file.
+        if [ -z "$CLI_PREFIX" ]; then
+          echo "::error::Codex federation needs the pinned codex CLI codex-user-setup installs; its cli-prefix is empty"
+          exit 1
+        fi
+        mapfile -t found < <(find "$CLI_PREFIX/node_modules/@openai" -type f -path '*/vendor/*/bin/codex')
+        if [ "${#found[@]}" -ne 1 ]; then
+          echo "::error::expected one native codex binary under $CLI_PREFIX, found ${#found[@]}"
+          exit 1
+        fi
+        # codex-action derives this path from the account's home and the run
+        # id; codex-user-setup pre-creates it empty. A filled file here means
+        # a proxy this job did not start, which is not one to sign a cell in
+        # through.
+        server_info="/home/$CODEX_USER/.codex/${GITHUB_RUN_ID}.json"
+        if [ ! -f "$server_info" ] || [ -s "$server_info" ]; then
+          echo "::error::expected the empty server-info file codex-user-setup creates at $server_info"
+          exit 1
+        fi
+        dir="$RUNNER_TEMP/codex-federation"
+        rm -rf "$dir"
+        mkdir -p -m 700 "$dir/home"
+        # The subshell replaces itself with the proxy, so no shell keeps the
+        # request credential for the proxy's lifetime; `env -u` keeps a second
+        # copy out of the proxy's environment. The proxy reads no config: its
+        # CODEX_HOME is an empty directory of its own.
+        (
+          exec env -u ACTIONS_ID_TOKEN_REQUEST_TOKEN CODEX_HOME="$dir/home" \
+            nohup "${found[0]}" responses-api-proxy \
+            --github-oidc \
+            --oidc-audience "$audience" \
+            --identity-provider-id "$provider" \
+            --service-account-id "$account" \
+            --github-oidc-request-url "$ACTIONS_ID_TOKEN_REQUEST_URL" \
+            --http-shutdown \
+            --server-info "$server_info" \
+            <<< "$ACTIONS_ID_TOKEN_REQUEST_TOKEN"
+        ) > "$dir/proxy.log" 2>&1 &
+        pid=$!
+        for _ in $(seq 1 60); do
+          if [ -s "$server_info" ] || ! kill -0 "$pid" 2>/dev/null; then
+            break
+          fi
+          sleep 1
+        done
+        if [ ! -s "$server_info" ] || ! kill -0 "$pid" 2>/dev/null; then
+          # The proxy's own account of why, without the frames of its
+          # backtrace. It names the failure (the token request, the exchange,
+          # the mapping) and carries no credential.
+          grep -v -E '^\s*([0-9]+: |Stack backtrace|WARNING)' "$dir/proxy.log" | head -n 20 || true
+          kill "$pid" 2>/dev/null || true
+          echo "::error::the Responses API proxy did not start under workload identity; the codex step would have no sign-in, so the job stops before any model spend"
+          exit 1
+        fi
+        sudo chown root "$server_info"
+        sudo chmod 444 "$server_info"
+        echo "started=true" >> "$GITHUB_OUTPUT"
+        echo "Codex federation configured: Responses API proxy signed in by workload identity"

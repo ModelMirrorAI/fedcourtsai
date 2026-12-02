@@ -1683,6 +1683,7 @@ jobs:
       # over the evaluator output subtree (handed back to the runner by the
       # teardown step below).
       - name: Provision the unprivileged codex user
+        id: repro-codex-user
         if: ${{ matrix.scenario == 'codex-application-repro' }}
         uses: ./.github/actions/codex-user-setup
         with:
@@ -1691,6 +1692,21 @@ jobs:
           grant-workspace-read: "true"
           require-rules: "true"
           codex-output-dir: data/cases/${{ steps.repro.outputs.court }}/${{ steps.repro.outputs.docket }}/events/${{ steps.repro.outputs.event }}/evaluations/${{ steps.repro.outputs.evaluator }}
+
+      # The cells' federated sign-in, where the bound environment holds the
+      # OpenAI federation variables (the predict cell's step carries the
+      # rationale in full).
+      - name: Sign Codex in by workload identity
+        id: repro-codex-federation
+        if: ${{ matrix.scenario == 'codex-application-repro' }}
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          codex-user: codexcell
+          cli-prefix: ${{ steps.repro-codex-user.outputs.cli-prefix }}
 
       - name: Evaluate the pinned application-lane record with Codex
         id: repro_codex
@@ -1722,7 +1738,12 @@ jobs:
           # reads; that step keeps `CODEX_HOME` there.
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # A placeholder under federation: the proxy the `codex-federation`
+          # step started is already signed in, the action finds it and starts
+          # none of its own, and this value only switches on the steps that
+          # point codex at that proxy. The key is passed only where the bound
+          # environment holds no federation variables.
+          openai-api-key: ${{ steps.repro-codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
           prompt: |
             Read ${{ steps.repro.outputs.prompt }}, then score every predictor's
             prediction for this cell against its outcome.json:
@@ -2144,6 +2165,7 @@ jobs:
       # working directory is the repo root) and copy the config in. No output
       # subtree: the probe writes none.
       - name: Provision the unprivileged codex user
+        id: codex-user
         if: ${{ matrix.scenario == 'engine-actions-smoke' && matrix.engine == 'codex' }}
         uses: ./.github/actions/codex-user-setup
         with:
@@ -2151,6 +2173,21 @@ jobs:
           codex-config: .codex/config.toml
           grant-workspace-read: "true"
           require-rules: "true"
+
+      # The cells' federated sign-in, where the bound environment holds the
+      # OpenAI federation variables (the predict cell's step carries the
+      # rationale in full).
+      - name: Sign Codex in by workload identity
+        id: codex-federation
+        if: ${{ matrix.scenario == 'engine-actions-smoke' && matrix.engine == 'codex' }}
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          codex-user: codexcell
+          cli-prefix: ${{ steps.codex-user.outputs.cli-prefix }}
 
       # The cells' engine-deadline bracket, around whichever invocation this
       # leg runs: the same watchdog script, armed the same way from the job's
@@ -2283,7 +2320,12 @@ jobs:
         # below reads.
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # A placeholder under federation: the proxy the `codex-federation`
+          # step started is already signed in, the action finds it and starts
+          # none of its own, and this value only switches on the steps that
+          # point codex at that proxy. The key is passed only where the bound
+          # environment holds no federation variables.
+          openai-api-key: ${{ steps.codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
           # DEVIATION, as on the claude leg above: a boot probe, not a cell.
           prompt: |
             Reply with the single word: ok

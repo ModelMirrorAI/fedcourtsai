@@ -79,6 +79,14 @@ inputs:
     required: false
     default: FEDCOURTS_CORPUS_BACKEND FEDCOURTS_CORPUS_SERVICE_URL UV_CACHE_DIR UV_NO_SYNC COURT_ID DOCKET_ID EVENT_ID PREDICTOR_ID EVALUATOR_ID RUN_ID MODEL_ID DECIDED_BEFORE
 
+outputs:
+  cli-prefix:
+    description: >-
+      The npm prefix holding the pinned codex CLI the pre-turn checks install,
+      for the `codex-federation` action, which starts the same binary's
+      Responses API proxy. Empty on a leg that skips those checks.
+    value: ${{ steps.pinned-cli.outputs.prefix }}
+
 runs:
   using: composite
   steps:

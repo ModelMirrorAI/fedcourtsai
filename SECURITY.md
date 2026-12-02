@@ -29,8 +29,12 @@ runbook, [docs/security.md](docs/security.md).
 - **Least-privilege permissions.** Every workflow sets top-level `permissions: {}`
   and grants only what each job needs.
 - **No static key in the runner's process env where untrusted code runs.** The
-  Codex engine action keeps its model API key behind a localhost proxy so the
-  CLI never holds it; the Claude engine action would hand a key to the CLI's
+  Codex engine action keeps its model credential behind a localhost proxy so
+  the CLI never holds it, and where the bound environment holds the OpenAI
+  federation variables that credential is not a key at all: the proxy signs in
+  by workload identity federation, from the job's OIDC token, and the step is
+  handed no key (*Codex cells sign in by workload identity federation* in
+  [docs/security.md](docs/security.md)); the Claude engine action would hand a key to the CLI's
   environment, so no workflow gives it one: the Claude cells, and
   the engine-actions-smoke leg that invokes them, sign in by workload identity
   federation, and the step and the CLI are handed only a token, exchanged from
@@ -231,7 +235,10 @@ runbook, [docs/security.md](docs/security.md).
   corpus writer jobs bind, and nothing else — an IAM statement the promotion
   gate cannot read, which the maintainer keeps (*`corpus-write` holds the
   production read-write role* in [docs/security.md](docs/security.md)).
-  Beyond AWS it is the Anthropic federation rule of the job's environment,
+  Beyond AWS it is also the OpenAI service account mapping of the job's
+  environment, where one is configured, which yields a short-lived token for
+  that environment's service account: OpenAI API spend on its project. And it
+  is the Anthropic federation rule of the job's environment,
   which admits only the workflows that run a Claude cell or its smoke (and,
   for the Claude-only environments, the labeler and the summaries) and
   yields a short-lived token on the workspace those cells spend, to any job of
