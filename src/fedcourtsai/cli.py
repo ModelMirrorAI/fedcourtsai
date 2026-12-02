@@ -11823,7 +11823,8 @@ def merits_forecast_audit_command(
     """Audit the forward merits forecasts on the ledger, with no outcome read.
 
     Deterministic and offline: reads the merits cells under ``data/``, the
-    committed ``metrics/statpack.json`` and the packaged flag themes. Over one
+    committed ``metrics/statpack.json``, the packaged flag themes and the
+    salience config's ``base_rate_lookback_terms``. Over one
     forward run of each predictor on each merits event (the one the ledger's
     latest-resolution rule picks), every process version by default and only
     the counted forecasts with ``--counted-only``, it reports how long after
@@ -11832,8 +11833,8 @@ def merits_forecast_audit_command(
     fields disagree (probability against judgment label, a vote block with no
     majority), the predicted lineups, how far each predictor moved between
     moments and whether they moved together, the events the predictors are
-    furthest apart on, what each engine's retrieval logs show it called, named
-    and fetched, and every flag the cells wrote. Counts and identifiers over a
+    furthest apart on, what each engine's retrieval logs show it called and
+    named, and every flag the cells wrote. Counts and identifiers over a
     small population that shares cases: a diagnostic, never a score.
     """
     settings = get_settings()

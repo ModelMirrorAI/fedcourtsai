@@ -1,7 +1,8 @@
 """What the committed merits forecasts say before any of them is graded.
 
-Read-only and offline: it reads the merits cells under ``data/`` and the
-committed statpack, and nothing else. A merits forecast waits months for its
+Read-only and offline: it reads the merits events and their cells under
+``data/`` and the committed statpack; the caller supplies the flag themes and
+the base rate's lookback. A merits forecast waits months for its
 judgment, so the properties that can be read off the forecasts alone are read
 here: where each predictor's ``P(disturbed)`` sits against the base rate its
 event is scored against, whether a cell's own fields agree with each other,
@@ -29,13 +30,22 @@ Reading rules, since nothing here is a score:
   section is part of ``metrics/statpack.md``, so a cell that read the whole
   file saw it without naming it; the section's row counts only the calls that
   name it or its ``justice_votes`` key.
-- A URL is counted where a call that could have fetched it names it. Whether
-  anything came back is the call's ``result_status``.
+- A URL is counted where any call other than a file write names it, whether
+  or not that call could fetch it. Whether anything came back is the call's
+  ``result_status``. A ``fedcourts`` command is counted the same way, where a
+  query names it: a mention, not proof that the command ran. One engine's
+  fetch tool logs its prompt and a search logs its phrase, so most web calls
+  name no address; the engine table counts those beside the web calls, and
+  the outside-documents table is a floor that differs by engine and cannot
+  compare engines. A hosted search's ``unobserved`` status says the harness
+  captured no result for it, not that the search failed.
 - A forecast is filed under the moment its event names, whenever its snapshot
   was cut. Where a cell was run long after its moment opened on a snapshot not
   cut back to it, the forecast read a later record, so the timing table says
   how late each moment's forecasts were cut and the movement block is read a
-  second time over the pairs whose earlier forecast predates the later moment.
+  second time over the pairs whose earlier forecast was cut and run before
+  the later moment opened. A truncated snapshot is cut at its moment by
+  construction, so the table carries each forecast's placement lag as well.
 - The vote vocabulary is relative to the judgment the cell names, so a vote
   block cannot name the other judgment. What it can do is fail to hold a
   majority for its own, and that is the vote-block check made here; the
@@ -61,11 +71,11 @@ import yaml
 from pydantic import ValidationError
 
 from .agent_flags import FlagTheme, theme_of
+from .integrity import cell_clock, context_lag_days
 from .paths import EventPaths
 from .pipeline import moments
 from .pipeline.alignment_baseline import CONSERVATIVE_BLOC, OTHER_BLOC
 from .pipeline.base_rates import merits_base_rate
-from .process_version import counted_on_event
 from .schemas import (
     SEATS,
     AgentFlags,
@@ -73,7 +83,6 @@ from .schemas import (
     Judgment,
     PredictableEvent,
     Prediction,
-    ProcessVersion,
     RetrievalCall,
     RetrievalLog,
     Stage,
@@ -83,7 +92,7 @@ from .schemas import (
     self_provisioned_fetches,
 )
 from .serialize import read_model
-from .store import latest_resolvable
+from .store import latest_resolvable, prediction_counts
 from .supremecourt import october_term_year
 from .tool_usage import is_web_tool
 
@@ -179,6 +188,8 @@ class AuditCell:
     opened_at: date | None
     snapshot_date: date | None
     snapshot_provenance: str | None
+    ran_on: date
+    placement_lag_days: int | None
     counted: bool
     cell_dir: Path = field(compare=False, repr=False)
 
@@ -230,6 +241,8 @@ class TimingRow:
     events: int
     median_lag_days: float | None
     longest_lag_days: int | None
+    median_placement_lag_days: float | None
+    longest_placement_lag_days: int | None
 
 
 @dataclass(frozen=True)
@@ -385,6 +398,7 @@ class EngineCallsRow:
     other_errors: int
     cells_with_web_call: int
     web_calls: int
+    web_calls_without_address: int
     cells_self_provisioned: int
     self_provisioned_fetches: int
     tooling_reports: int
@@ -455,6 +469,7 @@ class MeritsForecastAudit:
     superseded_runs: int
     repeats: list[RepeatRef]
     replay_predictions: int
+    uncounted_left_out: int
     unreadable: int
     process_labels: dict[str, dict[str, int]]
     timing: list[TimingRow]
@@ -527,15 +542,6 @@ def _vote_counts(prediction: Prediction) -> tuple[int, int, int, int, int]:
     )
 
 
-def _counted(prediction: Prediction, runs: Sequence[Prediction]) -> bool:
-    """Whether the counting rule counts ``prediction`` among its predictor's runs."""
-
-    def stamps() -> list[ProcessVersion | None]:
-        return [run.process_version for run in runs]
-
-    return counted_on_event(prediction.process_version, stamps)
-
-
 def _bloc_coalition(prediction: Prediction) -> bool:
     """Whether the block is the conservative bloc against everyone else sitting.
 
@@ -599,7 +605,7 @@ def read_cells(
         events: dict[Path, PredictableEvent | None] = {}
         for (event_dir, predictor_id), held in sorted(runs.items()):
             prediction = latest_resolvable(held)
-            counted = _counted(prediction, held)
+            counted = prediction_counts(event_dir, predictor_id, prediction)
             read.superseded += len(held) - 1
             if len(held) > 1:
                 read.repeats.append(
@@ -660,6 +666,8 @@ def read_cells(
                     snapshot_provenance=(
                         context.snapshot_provenance if context is not None else None
                     ),
+                    ran_on=cell_clock(prediction).date(),
+                    placement_lag_days=context_lag_days(prediction),
                     counted=counted,
                     cell_dir=cell_dir,
                 )
@@ -700,6 +708,7 @@ def timing(cells: Sequence[AuditCell]) -> list[TimingRow]:
         grouped.items(), key=lambda item: (order[item[0][0]], item[0][1])
     ):
         lags = [lag for cell in group if (lag := cell.lag_days) is not None]
+        placed = [lag for cell in group if (lag := cell.placement_lag_days) is not None]
         rows.append(
             TimingRow(
                 moment=moment,
@@ -709,6 +718,8 @@ def timing(cells: Sequence[AuditCell]) -> list[TimingRow]:
                 events=len({(cell.case_id, cell.event_id) for cell in group}),
                 median_lag_days=statistics.median(lags) if lags else None,
                 longest_lag_days=max(lags) if lags else None,
+                median_placement_lag_days=statistics.median(placed) if placed else None,
+                longest_placement_lag_days=max(placed) if placed else None,
             )
         )
     return rows
@@ -841,19 +852,32 @@ def _transitions(
 
 
 #: The two readings of a move between moments. The second keeps only the pairs
-#: whose earlier forecast was cut before the later moment opened, so the move
-#: measures what the later moment's evidence added.
+#: whose earlier forecast was both cut and run before the later moment opened: a
+#: forward cell retrieves freely, so one run after the later moment opened could
+#: read that moment's record whatever its snapshot held. A pair missing a date
+#: is left out of the second reading. Neither reading isolates what the later
+#: moment's evidence added: the two forecasts of a pair usually ran under
+#: different process versions, so a move confounds the process with the record.
 ALL_PAIRS = "all pairs"
-IN_ORDER = "earlier forecast cut before the later moment opened"
+IN_ORDER = "earlier forecast cut and run before the later moment opened"
 
 type _Pair = tuple[AuditCell, AuditCell]
 
 
 def _earlier_saw_later(before: AuditCell, after: AuditCell) -> bool:
-    """Whether the earlier moment's snapshot was cut on or after the later one opened."""
+    """Whether the earlier forecast was cut or run on or after the later moment opened."""
+    if after.opened_at is None:
+        return False
+    if before.ran_on >= after.opened_at:
+        return True
+    return before.snapshot_date is not None and before.snapshot_date >= after.opened_at
+
+
+def _in_order(before: AuditCell, after: AuditCell) -> bool:
+    """Whether the earlier forecast is known to predate the later moment's opening."""
     if before.snapshot_date is None or after.opened_at is None:
         return False
-    return before.snapshot_date >= after.opened_at
+    return before.snapshot_date < after.opened_at and before.ran_on < after.opened_at
 
 
 def _movement_rows(
@@ -932,15 +956,15 @@ def movement(
     """How far each predictor moved between moments, and whether they agreed.
 
     Read twice: over every pair, and over the pairs whose earlier forecast was
-    cut before the later moment opened. A forecast taken late for its moment
-    has already seen the later moment's evidence, so its move measures the
-    predictor's run-to-run variation more than what the evidence added.
+    cut and run before the later moment opened. A forecast taken late for its
+    moment could already read the later moment's record, so its move says
+    little about what that record added.
     """
     pairs = _transitions(cells)
     order = [str(spec.moment) for spec in _merits_moments()]
     names = [f"{a} to {b}" for i, a in enumerate(order) for b in order[i + 1 :]]
     predictors = sorted({cell.predictor_id for cell in cells})
-    in_order = {key: pair for key, pair in pairs.items() if not _earlier_saw_later(*pair)}
+    in_order = {key: pair for key, pair in pairs.items() if _in_order(*pair)}
     rows: list[MovementRow] = []
     directions: list[DirectionRow] = []
     for scope, held in ((ALL_PAIRS, pairs), (IN_ORDER, in_order)):
@@ -1109,6 +1133,9 @@ def _absorb_log(tally: _EngineTally, log: RetrievalLog) -> tuple[set[str], bool]
             counts["other_legible"] += legible
             counts["other_errors"] += call.result_status == "error"
         web += is_web_tool(call.tool)
+        counts["web_calls_without_address"] += is_web_tool(call.tool) and (
+            call.query is None or _URL.search(call.query) is None
+        )
         query = _opened(call)
         if query is None:
             continue
@@ -1318,6 +1345,7 @@ def build_merits_forecast_audit(
             read.repeats, key=lambda ref: (-ref.spread, ref.case_id, ref.event_id, ref.predictor_id)
         ),
         replay_predictions=read.replay,
+        uncounted_left_out=read.uncounted,
         unreadable=read.unreadable,
         process_labels={
             predictor: dict(sorted(counts.items(), key=lambda item: _process_order(item[0])))
@@ -1391,7 +1419,9 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         f"other runs set aside, {audit.replay_predictions} replay forecasts and "
         f"{audit.unreadable} unreadable files left out). "
         + (
-            "Only the forecasts the counting rule counts are read. "
+            "Only the forecasts the counting rule counts are read: "
+            f"{audit.uncounted_left_out} uncounted ones are left out, while the runs set "
+            "aside and the repeat-runs table are over every forward run. "
             if audit.counted_only
             else f"{audit.counted_cells} of them are counted by the counting rule, the ones a "
             "board will score; `--counted-only` reads those alone. "
@@ -1406,8 +1436,10 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         + ".",
         "",
         "When each forecast was taken: days from the moment opening to the snapshot the "
-        "forecast was cut at. A forecast cut long after its moment opened read a later "
-        "record than the moment names.",
+        "forecast was cut at. A forecast cut long after its moment opened read a record "
+        "later than its moment's opening. Placement lag is the days from the instant a "
+        "forecast was placed at to the day it ran: a truncated snapshot is cut at its "
+        "moment by construction, so only its placement lag says how late it ran.",
         "",
         *_table(
             (
@@ -1418,6 +1450,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                 "events",
                 "median lag, days",
                 "longest lag, days",
+                "median placement lag, days",
+                "longest placement lag, days",
             ),
             (
                 (
@@ -1428,6 +1462,12 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                     row.events,
                     "n/a" if row.median_lag_days is None else f"{row.median_lag_days:g}",
                     "n/a" if row.longest_lag_days is None else row.longest_lag_days,
+                    "n/a"
+                    if row.median_placement_lag_days is None
+                    else f"{row.median_placement_lag_days:g}",
+                    "n/a"
+                    if row.longest_placement_lag_days is None
+                    else row.longest_placement_lag_days,
                 )
                 for row in audit.timing
             ),
@@ -1580,7 +1620,13 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                 if row.scope == scope
             ),
         )
-        lines += ["Direction, over the cases every predictor forecast at both moments:", ""]
+        lines += [
+            "Direction, over the cases every predictor forecast at both moments. Three "
+            "predictors moving independently, each up or down with equal chance, would be "
+            "opposed in three cases of four. The two forecasts of a pair usually ran under "
+            "different process versions, so a move is not what the later record added:",
+            "",
+        ]
         lines += _table(
             ("transition", "cases", "all up", "all down", "opposed", "some unmoved"),
             (
@@ -1608,8 +1654,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
     if audit.repeats:
         lines += [
             "Repeat runs: where a predictor ran more than once on an event, every run's "
-            "forecast. The spread between them is the run-to-run variation a move between "
-            "moments is read against.",
+            "forecast: what a second run on the same event returned. Retrieval can differ "
+            "between runs, so a spread is not sampling variation alone.",
             "",
         ]
         lines += _table(
@@ -1683,6 +1729,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
             "other errors",
             "cells with a web call",
             "web calls",
+            "web calls naming no address",
             "cells fetching a filing",
             "filing fetches",
         ),
@@ -1698,6 +1745,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                 _share(row.other_errors, row.other_legible),
                 row.cells_with_web_call,
                 row.web_calls,
+                row.web_calls_without_address,
                 row.cells_self_provisioned,
                 row.self_provisioned_fetches,
             )
@@ -1706,7 +1754,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
     )
     lines += [
         "Self-report against the log. A cell reports `used_corpus_query`; the log shows "
-        "whether a `fedcourts query` or `open-events` call was made.",
+        "whether any call's query names `fedcourts query` or `fedcourts open-events` (a "
+        "mention, not proof the command ran).",
         "",
     ]
     lines += _table(
@@ -1734,7 +1783,7 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
             for row in audit.engines
         ),
     )
-    lines += ["`fedcourts` commands named in a call:", ""]
+    lines += ["Words following `fedcourts` in a call's query (not all are subcommands):", ""]
     lines += _table(
         ("engine", "command", "calls", "cells"),
         ((row.engine, row.tool, row.calls, row.cells) for row in audit.commands),
@@ -1754,7 +1803,12 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
             ("group", "cells", *names),
             ((row.group, row.cells, *(row.named[name] for name in names)) for row in rows),
         )
-    lines += ["Outside documents named in a call that could fetch them, distinct per cell:", ""]
+    lines += [
+        "Outside documents named in a call (file writes excepted), distinct per cell. An "
+        + "engine whose web tool logs a prompt or a search phrase has no address to count: "
+        + "read this beside the web calls naming no address, above.",
+        "",
+    ]
     lines += _table(
         ("engine", "kind", "URLs", "cells"),
         ((row.engine, row.kind, row.urls, row.cells) for row in audit.urls),

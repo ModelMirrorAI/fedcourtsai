@@ -43,10 +43,11 @@ from fedcourtsai.schemas import (
     VoteValue,
 )
 from fedcourtsai.serialize import write_json, write_text
+from tests.conftest import frozen_stamp
 
 GRANT = "evt-order-judgment"
 BRIEFED = "evt-brief-judgment"
-RUN = "20260601T000000Z"
+RUN = "20251105T000000Z"
 ENGINES = {
     "alpha": Engine.claude_code,
     "beta": Engine.codex,
@@ -140,6 +141,7 @@ def _predict(
             predicted_disposition=Disposition.other,
             judgment=judgment,
             votes=_votes(*votes),
+            process_version=stamp.get("process_version"),
             context=PredictionContext(mode=mode, snapshot_date=snapshot, signals_observable=True),
         ),
     )
@@ -165,7 +167,7 @@ def _ledger(data_root: Path) -> None:
     """Two cases at grant, the first also at briefed, three predictors each."""
     for docket in (1, 2):
         _open(data_root, docket, GRANT, date(2025, 11, 3))
-    _open(data_root, 1, BRIEFED, date(2026, 2, 2))
+    _open(data_root, 1, BRIEFED, date(2026, 10, 6))
     _predict(data_root, 1, "alpha", 0.72)
     _predict(data_root, 1, "beta", 0.80)
     _predict(data_root, 1, "gamma", 0.30, judgment=Judgment.affirmed, votes=(9, 0))
@@ -194,8 +196,8 @@ def test_the_level_is_read_against_the_grant_terms_base_rate(tmp_path: Path) -> 
     assert (alpha.near_base_rate, alpha.above_base_rate, alpha.below_base_rate) == (1, 1, 0)
     gamma = next(r for r in audit.levels if (r.predictor_id, r.moment) == ("gamma", "grant"))
     assert (gamma.below_even, gamma.below_base_rate) == (1, 1)
-    # The briefed moment opened in the same Term here, but it is the grant's
-    # opening day that keys the pool either way.
+    # The briefed moment opened in the next Term, whose pool would hold OT2025
+    # too: it is the grant's opening day that keys the pool.
     briefed = next(r for r in audit.levels if (r.predictor_id, r.moment) == ("alpha", "briefed"))
     assert briefed.mean_base_rate == pytest.approx(0.7)
 
@@ -258,7 +260,7 @@ def test_predicted_unanimity_is_counted_with_its_confidence(tmp_path: Path) -> N
 
 def test_only_the_latest_forward_run_is_audited(tmp_path: Path) -> None:
     _open(tmp_path, 1, GRANT, date(2025, 11, 3))
-    _predict(tmp_path, 1, "alpha", 0.10, run_id="20260501T000000Z")
+    _predict(tmp_path, 1, "alpha", 0.10, run_id="20251104T000000Z")
     _predict(tmp_path, 1, "alpha", 0.75)
     _predict(tmp_path, 1, "beta", 0.75, mode="replay")
 
@@ -270,6 +272,21 @@ def test_only_the_latest_forward_run_is_audited(tmp_path: Path) -> None:
     assert repeat.spread == pytest.approx(0.65)
     assert list(repeat.runs.values()) == [(None, 0.10), (None, 0.75)]
     assert "Repeat runs" in render_merits_forecast_audit_markdown(audit)
+
+
+def test_a_forecast_in_a_counting_window_is_counted(tmp_path: Path) -> None:
+    _open(tmp_path, 1, GRANT, date(2025, 11, 3))
+    stamp = frozen_stamp()
+    run_id = stamp.stamped_at.strftime("%Y%m%dT%H%M%SZ")
+    _predict(tmp_path, 1, "alpha", 0.75, process_version=stamp, run_id=run_id)
+    _predict(tmp_path, 1, "beta", 0.75)
+
+    audit = _audit(tmp_path)
+    counted = _audit(tmp_path, counted_only=True)
+
+    assert (audit.cells, audit.counted_cells) == (2, 1)
+    assert [cell.predictor_id for cell in counted.levels] == ["alpha"]
+    assert (counted.cells, counted.uncounted_left_out) == (1, 1)
 
 
 def test_an_unstamped_forecast_is_not_counted(tmp_path: Path) -> None:
@@ -324,23 +341,36 @@ def test_a_late_cut_earlier_forecast_is_left_out_of_the_in_order_reading(tmp_pat
     # alpha's grant forecast was cut after the briefed moment opened; beta's was not.
     _predict(tmp_path, 1, "alpha", 0.70, snapshot=date(2026, 3, 1))
     _predict(tmp_path, 1, "beta", 0.70)
-    for predictor in ("alpha", "beta"):
-        _predict(tmp_path, 1, predictor, 0.80, event_id=BRIEFED, snapshot=date(2026, 2, 3))
+    # gamma's was cut at the grant but ran after the briefed moment opened.
+    _predict(tmp_path, 1, "gamma", 0.70, run_id="20260210T000000Z")
+    for predictor in ("alpha", "beta", "gamma"):
+        _predict(
+            tmp_path,
+            1,
+            predictor,
+            0.80,
+            event_id=BRIEFED,
+            snapshot=date(2026, 2, 3),
+            run_id="20260301T000000Z",
+        )
 
     audit = _audit(tmp_path)
 
     assert [(row.scope, row.predictor_id) for row in audit.movement] == [
         (ALL_PAIRS, "alpha"),
         (ALL_PAIRS, "beta"),
+        (ALL_PAIRS, "gamma"),
         (IN_ORDER, "beta"),
     ]
     assert [(row.scope, row.cases) for row in audit.directions] == [(ALL_PAIRS, 1)]
     assert {ref.predictor_id: ref.earlier_saw_later for ref in audit.largest_moves} == {
         "alpha": True,
         "beta": False,
+        "gamma": True,
     }
     grant = next(row for row in audit.timing if row.moment == "grant")
-    assert (grant.cells, grant.median_lag_days, grant.longest_lag_days) == (2, 59.5, 118)
+    assert (grant.cells, grant.median_lag_days, grant.longest_lag_days) == (3, 1, 118)
+    assert grant.longest_placement_lag_days == 98
 
 
 def test_the_watch_list_leads_with_the_widest_spread(tmp_path: Path) -> None:
@@ -384,6 +414,8 @@ def test_tool_use_is_read_from_the_log(tmp_path: Path) -> None:
             # A file the cell wrote names an input it never opened, and a query
             # cut inside a subcommand names no command.
             RetrievalCall(tool="Write", query="record/argument-features.json was absent"),
+            # A fetch tool that logs its prompt names no address.
+            RetrievalCall(tool="WebFetch", query="What did the court below hold?"),
             RetrievalCall(tool="Bash", query="uv run fedcourts que"),
         ],
     )
@@ -408,10 +440,11 @@ def test_tool_use_is_read_from_the_log(tmp_path: Path) -> None:
     audit = _audit(tmp_path)
 
     claude = next(row for row in audit.engines if row.engine == "claude-code")
-    assert (claude.cells, claude.logs, claude.calls, claude.mcp_calls) == (1, 1, 7, 1)
+    assert (claude.cells, claude.logs, claude.calls, claude.mcp_calls) == (1, 1, 8, 1)
     assert (claude.mcp_throttled, claude.mcp_legible, claude.cells_with_mcp_error) == (1, 1, 1)
     assert (claude.other_errors, claude.other_legible) == (1, 1)
     assert (claude.cells_with_web_call, claude.cells_self_provisioned) == (1, 1)
+    assert (claude.web_calls, claude.web_calls_without_address) == (2, 1)
     assert (claude.logged_priors_command, claude.logged_without_reported) == (1, 1)
     assert [(row.tool, row.calls) for row in audit.commands] == [("query", 1)]
     named = next(row for row in audit.inputs_by_cell if row.group == "alpha grant").named
