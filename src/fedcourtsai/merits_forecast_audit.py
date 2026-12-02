@@ -1069,11 +1069,19 @@ def _tool_of(call: RetrievalCall, offered: Sequence[str]) -> tuple[str, str]:
 def url_kind(host: str, path: str) -> str:
     """The kind of outside document a URL names."""
     host = host.lower().removeprefix("www.")
-    if host.endswith("supremecourt.gov"):
+    if _on_site(host, "supremecourt.gov"):
         path = unquote(path).lower()
         kind = next((kind for marker, kind in _COURT_PATHS if marker in path), "other")
         return f"supremecourt.gov {kind}"
-    return next((kind for hosts, kind in _HOST_KINDS if host.endswith(hosts)), "other site")
+    return next(
+        (kind for hosts, kind in _HOST_KINDS if any(_on_site(host, site) for site in hosts)),
+        "other site",
+    )
+
+
+def _on_site(host: str, site: str) -> bool:
+    """Whether ``host`` is ``site`` or one of its subdomains, never a lookalike."""
+    return host == site or host.endswith("." + site)
 
 
 def _read_optional[T: (RetrievalLog, AgentFlags, AgentToolingFeedback)](

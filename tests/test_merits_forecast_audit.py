@@ -475,6 +475,7 @@ def test_tool_use_is_read_from_the_log(tmp_path: Path) -> None:
         ("uscode.house.gov", "/view.xhtml", "statute or regulation text"),
         ("supreme.justia.com", "/cases/federal/us/574/418/", "case-law mirror"),
         ("example.org", "", "other site"),
+        ("notsupremecourt.gov", "/opinions/x.pdf", "other site"),
     ],
 )
 def test_a_url_is_classed_by_the_document_it_names(host: str, path: str, kind: str) -> None:
