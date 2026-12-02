@@ -219,7 +219,11 @@ before the first command rather than mid-task:
   `CLAUDE.md`, which loads it; and everything under `.claude/` (the reviewer
   subagents, which are the only review a self-merged change gets, and any
   skill, hook or setting, which instructs a write-capable session or runs
-  commands in it), each at any depth of the tree. A session that could edit its own rules or its reviewer's
+  commands in it), each at any depth of the tree, with the other names an
+  engine reads as instructions or configuration (`GEMINI.md`, `.mcp.json`,
+  `.codex/` and the rest `.github/CODEOWNERS` lists), the test that keeps
+  them out of the checkout, `tests/test_cell_instructions.py`, and
+  `.devcontainer/`, whose scripts run in a development checkout. A session that could edit its own rules or its reviewer's
   checklist in the PR that reviewer reads would be reviewing itself. So a PR
   that keeps this file in step with a code change waits for the maintainer
   too, whatever else it touches. Open those, get them

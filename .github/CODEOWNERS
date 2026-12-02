@@ -139,6 +139,34 @@
 AGENTS.md @modelmirror
 CLAUDE.md @modelmirror
 .claude/ @modelmirror
+# The other names an engine or editor reads as instructions or configuration,
+# so that adding one waits for the owner as an edit to the files above does.
+# The checkout tracks none of them, and `tests/test_cell_instructions.py`
+# fails the gate when one appears, so that test is owned with them.
+CLAUDE.local.md @modelmirror
+AGENTS.override.md @modelmirror
+AGENT.md @modelmirror
+CODEX.md @modelmirror
+GEMINI.md @modelmirror
+MEMORY.md @modelmirror
+.mcp.json @modelmirror
+.cursorrules @modelmirror
+.clinerules @modelmirror
+.windsurfrules @modelmirror
+copilot-instructions.md @modelmirror
+.codex/ @modelmirror
+.gemini/ @modelmirror
+.agents/ @modelmirror
+.cursor/ @modelmirror
+.windsurf/ @modelmirror
+.roo/ @modelmirror
+.kiro/ @modelmirror
+.continue/ @modelmirror
+.junie/ @modelmirror
+/tests/test_cell_instructions.py @modelmirror
+# The dev container: its scripts run commands in a development checkout and
+# set up its corpus access.
+/.devcontainer/ @modelmirror
 
 # This file, so ownership cannot be narrowed without the owner.
 /.github/CODEOWNERS @modelmirror
