@@ -129,12 +129,16 @@
 /tests/test_workflow_dispatch_chain.py @modelmirror
 /tests/test_workflow_agent_bot.py @modelmirror
 
-# The session setup: the reviewer subagents, which are the only review a
-# self-merged `staging` change gets, any skill, hook or setting beside them,
-# which instructs a write-capable session or runs commands in it, and the file
-# that loads the instructions a session reads.
-/.claude/ @modelmirror
-/CLAUDE.md @modelmirror
+# The session setup: the instructions a development session reads, which hold
+# the merge rule itself, and the file that loads them; the reviewer subagents,
+# which are the only review a self-merged `staging` change gets; and any
+# skill, hook or setting beside them, which instructs a write-capable session
+# or runs commands in it. These three patterns carry no leading slash, so
+# they match at any depth: a session also loads an instruction file that sits
+# beside the code it is reading.
+AGENTS.md @modelmirror
+CLAUDE.md @modelmirror
+.claude/ @modelmirror
 
 # This file, so ownership cannot be narrowed without the owner.
 /.github/CODEOWNERS @modelmirror

@@ -214,13 +214,15 @@ before the first command rather than mid-task:
   acknowledged list, `config/coverage-acknowledged.yaml`: an entry takes a
   missed forecast out of the alarm, so it records the maintainer's reading of
   that miss, never a session's. The sixth kind is the session setup:
-  everything under `.claude/` (the reviewer subagents, which are the only
-  review a self-merged change gets, and any skill, hook or setting, which
-  instructs a write-capable session or runs commands in it) and `CLAUDE.md`,
-  which loads these instructions. A session that could edit its reviewer's
-  checklist in the PR that reviewer reads would be reviewing itself. This
-  file is not an owned path: it changes with the code it describes, and each
-  change to it is read again in the promotion batch. Open those, get them
+  this file, which holds the merge rule and the conventions the reviewers check
+  against;
+  `CLAUDE.md`, which loads it; and everything under `.claude/` (the reviewer
+  subagents, which are the only review a self-merged change gets, and any
+  skill, hook or setting, which instructs a write-capable session or runs
+  commands in it), each at any depth of the tree. A session that could edit its own rules or its reviewer's
+  checklist in the PR that reviewer reads would be reviewing itself. So a PR
+  that keeps this file in step with a code change waits for the maintainer
+  too, whatever else it touches. Open those, get them
   green, and report them ready.
   The `staging` ruleset encodes this through `.github/CODEOWNERS` for every
   identity that does not hold the admin role — the agent account, Dependabot's
@@ -500,7 +502,7 @@ against its checklist file. Two things hold no matter what you skip locally:
 descriptions* must regenerate and commit `schemas/` (CI fails on drift) — and
 **keep the docs in step**: if your change makes any documentation stale
 (`README.md`, `AGENTS.md`, `docs/`, the prompts, docstrings), update it in the
-same PR.
+same PR; an edit to `AGENTS.md` makes that PR wait for the maintainer.
 
 ## Conventions
 
