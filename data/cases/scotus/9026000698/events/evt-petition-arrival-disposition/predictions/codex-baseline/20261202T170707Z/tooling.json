@@ -1,0 +1,11 @@
+{
+  "case_id": "scotus/9026000698",
+  "run_id": "20261202T170707Z",
+  "actor_id": "codex-baseline",
+  "role": "predictor",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener MCP opinion search and document reader"],
+  "helpful": ["The appendix preserved the appellate court’s distinction between the two notice arguments.", "The machine-readable statpack allowed a check of the frozen sal-v10 class rate."],
+  "gaps": ["The corpus citation filter returned no row for Mullane."]
+}

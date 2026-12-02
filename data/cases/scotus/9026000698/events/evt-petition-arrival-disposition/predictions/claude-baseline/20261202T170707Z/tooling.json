@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000698",
+  "run_id": "20261202T170707Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned petition/QP/appendix text"],
+  "helpful": ["frozen cert_anchor and cert_amicus_line in context.json", "statpack originating-court cut", "provisioned petition text"],
+  "gaps": ["no free-text or subject filter in fedcourts query, so priors on due-process notice petitions from state courts could not be pulled", "no base rate conditioned on state intermediate appellate court origin at arrival"],
+  "notes": "Structured-filter query returned only generic recent grants; the statpack and the petition carried the forecast."
+}

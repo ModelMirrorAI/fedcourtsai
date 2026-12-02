@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000698",
+  "run_id": "20261202T170707Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "record/context.json stamps salience_version 'sal-v10', whereas the rendered table heading in metrics/statpack.md is 'Segment base rate by salience band (sal-v9)' (sal-v10 appears in metrics/statpack.json alt_segments). Per the predict prompt, we anchored on the private caption-class floor (baseline [reached] pooled over OT2017-OT2025 = 656/12,668 = 0.051784), which coincides identically with context.json's frozen cert_anchor.rate (0.05178402273444901)."
+    }
+  ]
+}
