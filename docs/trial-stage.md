@@ -188,8 +188,8 @@ opening and the ruling changes nothing about the event.
 
 ## How each moment resolves
 
-**Nothing is voided**, the same rule the D.C. Circuit slice's design carries
-([milestones.md](milestones.md)). A motion
+**Nothing is voided**, the same rule the appeal stage carries
+([appeal-stage.md](appeal-stage.md)). A motion
 withdrawn, mooted by an amended complaint, or overtaken by settlement resolves
 as such, and the forecast prices that in. A forecaster who thinks a motion will
 be mooted puts weight on that outcome.
