@@ -588,9 +588,11 @@ class LiveConfig(BaseModel):
     # cycle fetches the Court's order listings and those days' PDFs to learn
     # the names. 0 disables the pass and the fetches with it.
     order_named_per_run: int = Field(default=0, ge=0)
-    # Days of order documents the pass reads, today's included. A row is owed
-    # until a poll dated after its order, which the next day's first cycle
-    # makes, so the days past the first only cover cycles that failed.
+    # Days of order documents the pass reads, today's included. A petition is
+    # owed until a poll dated after its order, which the next day's first cycle
+    # makes, so for it the days past the first only cover cycles that failed.
+    # An application is owed while it is unresolved, so the window is also how
+    # long the pass waits for the Court to post the order to its docket.
     order_named_lookback_days: int = Field(default=3, ge=0, le=14)
     # New petitions onboarded from the Term's numbering frontier per cycle.
     max_new_cases_per_run: int = Field(default=25, ge=0)

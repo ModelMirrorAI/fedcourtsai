@@ -188,7 +188,7 @@ def test_an_expired_deadline_reads_no_document_and_counts_them_unread(
 # --- which rows are owed ----------------------------------------------------------
 
 
-def test_a_named_row_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) -> None:
+def test_a_named_petition_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) -> None:
     db = corpus.corpus_db_path(tmp_path / "corpus")
     with corpus.connect(db) as conn:
         _seed(
@@ -246,6 +246,38 @@ def test_a_named_row_is_owed_until_a_poll_dated_after_its_order(tmp_path: Path) 
     # Never-polled first, then stalest.
     assert [row.docket_number for row in petitions] == ["26-6013", "26-6051", "26-6187"]
     assert [row.docket_number for row in applications] == ["26A716"]
+
+
+def test_a_named_application_is_owed_until_it_is_resolved(tmp_path: Path) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                # Polled the day after its order and still open: that poll read a
+                # docket the Court had not yet posted the order to.
+                _row(9526000753, "26A753", last_live_polled=TODAY),
+                _row(9526000716, "26A716", last_live_polled=ORDER_DAY),
+                # Resolved by the poll that read its order.
+                _row(
+                    9526000762,
+                    "26A762",
+                    disposition=Disposition.denied,
+                    date_decided=ORDER_DAY,
+                    last_live_polled=TODAY,
+                ),
+                # A petition polled the day after is read, open or not.
+                _row(9026006154, "26-6154", last_live_polled=TODAY),
+            ],
+        )
+        petitions, applications = corpus.order_named_rows(
+            conn,
+            {number: ORDER_DAY for number in ("26A753", "26A716", "26A762", "26-6154")},
+        )
+
+    assert petitions == []
+    # Stalest first.
+    assert [row.docket_number for row in applications] == ["26A716", "26A753"]
 
 
 def test_no_named_docket_is_no_read(tmp_path: Path) -> None:

@@ -167,8 +167,11 @@ live:
   # fetches of the Court's order listings and documents.
   order_named_per_run: 50
   # Days of order documents the pass reads each cycle, today's included. A
-  # named row is owed until a poll dated after its order, which the next day's
-  # first cycle makes, so the days past the first cover cycles that failed.
+  # named petition is owed until a poll dated after its order, which the next
+  # day's first cycle makes, so for it the days past the first cover cycles
+  # that failed. A named application is owed while it is unresolved, so the
+  # window is also how long the pass waits for the Court to post an order's
+  # entry to the application's docket.
   order_named_lookback_days: 3
   # New petitions onboarded from the Term's numbering frontier per cycle
   # (sequential probing: paid from <term>-1, IFP from <term>-5001). Sized to
