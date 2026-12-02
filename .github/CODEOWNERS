@@ -1,5 +1,5 @@
 # The change classes that wait for the maintainer even into `staging`
-# (AGENTS.md, "Five kinds of change still wait for the maintainer"). The
+# (AGENTS.md, "Six kinds of change still wait for the maintainer"). The
 # `staging` ruleset requires a code owner's review, so a PR touching any path
 # below cannot merge on green checks alone — for any identity without the
 # admin role, which includes the agent account interactive sessions act as; a
@@ -128,6 +128,13 @@
 /tests/test_dispatch_chain.py @modelmirror
 /tests/test_workflow_dispatch_chain.py @modelmirror
 /tests/test_workflow_agent_bot.py @modelmirror
+
+# The session setup: the reviewer subagents, which are the only review a
+# self-merged `staging` change gets, any skill, hook or setting beside them,
+# which instructs a write-capable session or runs commands in it, and the file
+# that loads the instructions a session reads.
+/.claude/ @modelmirror
+/CLAUDE.md @modelmirror
 
 # This file, so ownership cannot be narrowed without the owner.
 /.github/CODEOWNERS @modelmirror
