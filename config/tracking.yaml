@@ -154,9 +154,9 @@ live:
   # their order list is read.
   order_list_lag_days: 7
   # Rows per cycle polled ahead of both rotations because an order document of
-  # the last order_named_lookback_days days names them and no poll has read
-  # them since: a petition denied in a miscellaneous order beside its
-  # application, a granted case named among the orders in pending cases, an
+  # the last order_named_lookback_days days names them and still owes them a
+  # poll: a petition denied in a miscellaneous order beside its application,
+  # a granted case named among the orders in pending cases, an
   # application ruled on in an order list. None of those is distributed for a
   # conference, so each would otherwise wait for its staleness turn. They lead
   # the overdue tier too. Applications take the share first, inside

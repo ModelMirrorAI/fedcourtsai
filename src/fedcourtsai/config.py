@@ -582,8 +582,8 @@ class LiveConfig(BaseModel):
     # 3 would demote long-conference rows before their order list is read.
     order_list_lag_days: int = Field(default=7, ge=0)
     # Rows per cycle polled ahead of both rotations because an order document
-    # of the last `order_named_lookback_days` days names them and no poll has
-    # read them since (`live._order_named_pass`): petitions inside
+    # of the last `order_named_lookback_days` days names them and still owes
+    # them a poll (`live._order_named_pass`): petitions inside
     # `max_cases_per_run`, applications inside `max_applications_per_run`. The
     # cycle fetches the Court's order listings and those days' PDFs to learn
     # the names. 0 disables the pass and the fetches with it.

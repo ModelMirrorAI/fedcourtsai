@@ -281,8 +281,9 @@ application almost always disposes of it, and the Court can post the order's
 entry to the application's docket most of a day after the order issues, so a
 poll dated after the order can still read the docket as it stood before. The
 open row says what the stamp cannot, and the application leads each cycle
-until a poll records its disposition or its order leaves the window. For a petition the days of
-lookback past the first cover cycles that failed. A cycle reads at most twelve
+until a poll records its disposition or its order leaves the window. For a
+petition the days of lookback past the first cover cycles that failed. A cycle
+reads at most twelve
 documents, newest first, and a document it cannot read is counted unread and
 skipped. A row past the per-cycle
 share keeps its ordinary place and is owed again the next cycle. The pass is

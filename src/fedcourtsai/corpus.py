@@ -6134,7 +6134,7 @@ def application_rotation(
 def order_named_rows(
     conn: sqlite3.Connection, named: Mapping[str, date], *, term_floor_year: int = 2017
 ) -> tuple[list[CorpusRow], list[CorpusRow]]:
-    """The live petitions and unresolved applications an order names and no poll has read yet.
+    """The live petitions and unresolved applications an order names and still owes a poll.
 
     ``named`` maps a docket number to the latest day an order document names it
     (:func:`fedcourtsai.pipeline.order_named.read_order_named`). A row is owed
