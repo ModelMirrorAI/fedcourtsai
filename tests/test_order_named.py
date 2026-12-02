@@ -369,6 +369,61 @@ def test_the_cycle_polls_a_named_docket_ahead_of_its_rotation(
     assert denied.date_decided == ORDER_DAY
 
 
+def test_the_cycle_polls_a_named_application_again_once_its_order_is_posted(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                # The rotation's head: stale, and not named.
+                _row(9526000001, "26A1", last_live_polled=date(2026, 11, 14)),
+                # Named, and polled today already, before the Court posted the order.
+                _row(9526000716, "26A716", last_live_polled=TODAY),
+            ],
+        )
+    posted = [
+        {
+            "Date": "Nov 17 2026",
+            "Text": "Application (26A716) for a stay, submitted to Justice Alito.",
+        },
+        {
+            "Date": "Nov 19 2026",
+            "Text": "Application (26A716) presented to Justice Alito and by him referred "
+            + "to the Court is denied.",
+        },
+    ]
+    config = LiveConfig(
+        max_cases_per_run=1,
+        max_applications_per_run=1,
+        max_new_cases_per_run=0,
+        order_named_per_run=5,
+        order_named_lookback_days=1,
+    )
+    client, requested = _site(
+        monkeypatch,
+        dockets={
+            "26A1": _payload("26A1"),
+            "26A716": _payload("26A716", posted) | {"sJsonCaseType": "Application"},
+        },
+    )
+    with client:
+        queues, _discovery = live_poll_all(
+            client, db, tmp_path / "data", term=26, config=config, today=TODAY
+        )
+
+    assert queues.order_named["applications"] == 1
+    # The cap's one slot went to the named application, read once.
+    assert sum(path.endswith("/26A716.json") for path in requested) == 1
+    assert _polled(db, "scotus/9526000001") == [date(2026, 11, 14)]
+    with corpus.connect(db) as conn:
+        denied = corpus.get_row(conn, "scotus/9526000716")
+        assert denied is not None and denied.disposition == Disposition.denied
+        # Resolved, so the next cycle owes it nothing.
+        assert corpus.order_named_rows(conn, {"26A716": ORDER_DAY}) == ([], [])
+
+
 def test_the_cycle_keeps_the_named_rows_inside_their_own_cap(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

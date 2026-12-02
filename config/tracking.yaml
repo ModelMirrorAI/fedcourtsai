@@ -191,6 +191,10 @@ live:
   # under the twelve-cycle cadence (~120 re-polls a day, ten seconds a cycle):
   # an emergency application can be acted on within days, so re-reading the
   # short unresolved list every two hours is where the faster cadence pays.
+  # The applications recent orders name come out of this cap first, and one
+  # that stays unresolved holds its slot each cycle while its order is inside
+  # order_named_lookback_days, so ten of them leave the rotation no slot for
+  # that window.
   max_applications_per_run: 10
   # Oldest October Term the refresh rotation reaches — the reachability probe's
   # floor (docs/live-sources.md): full JSON coverage OT2017+.
