@@ -1167,6 +1167,7 @@ jobs:
       # runner. Same refusal gate as
       # the codex engine step, and codex-only.
       - name: Provision the unprivileged codex user
+        id: codex-user
         if: matrix.engine == 'codex' && steps.provision.outputs.refused != 'true' && steps.record.outputs.refused != 'true'
         uses: ./.github/actions/codex-user-setup
         with:
@@ -1175,6 +1176,27 @@ jobs:
           grant-workspace-read: "true"
           require-rules: "true"
           codex-output-dir: data/cases/${{ matrix.court }}/${{ matrix.docket }}/events/${{ matrix.event_id }}/predictions/${{ matrix.predictor_id }}/${{ matrix.run_id }}
+
+      # Where the bound environment holds the OpenAI federation variables, the
+      # codex step signs in by workload identity federation: this starts the
+      # Responses API proxy codex-action would start, signed in from the job's
+      # GitHub OIDC token under the environment's service account mapping, and
+      # the codex step is handed a placeholder rather than the key. With no
+      # variables it does nothing and the step takes the key (*Codex cells
+      # sign in by workload identity federation* in docs/security.md). After
+      # the account's setup, which creates the file the proxy announces itself
+      # in, and ahead of the watchdog bracket, like that setup.
+      - name: Sign Codex in by workload identity
+        id: codex-federation
+        if: matrix.engine == 'codex' && steps.provision.outputs.refused != 'true' && steps.record.outputs.refused != 'true'
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          codex-user: codexcell
+          cli-prefix: ${{ steps.codex-user.outputs.cli-prefix }}
 
       # The bracket around every engine step below, and the reason the cell
       # survives a step that will not conclude. Two failures live here, and the
@@ -1505,7 +1527,12 @@ jobs:
           # (`fedcourtsai-dispatch[bot]`, a chained round) past codex-action's
           # write-access check, which a bot installation fails.
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          # A placeholder under federation: the proxy the `codex-federation`
+          # step started is already signed in, the action finds it and starts
+          # none of its own, and this value only switches on the steps that
+          # point codex at that proxy. The key is passed only where the bound
+          # environment holds no federation variables.
+          openai-api-key: ${{ steps.codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
           # The same kickoff prompt as the Claude and Gemini steps (identifiers
           # inline — the engines' methodology stays comparable, and the contract
           # never depends on env passthrough); the agent reads the template
@@ -1550,7 +1577,7 @@ jobs:
           # `.codex/config.toml` stay runner-owned and non-writable by codexcell,
           # because the post-agent `fedcourts` steps run as the runner user and
           # would otherwise execute agent-planted code. No secret reaches
-          # codexcell: the model key stays behind the action's localhost proxy.
+          # codexcell: the model credential stays behind the localhost proxy.
           safety-strategy: unprivileged-user
           codex-user: codexcell
           # The cell's filesystem and network policy is one permission profile,

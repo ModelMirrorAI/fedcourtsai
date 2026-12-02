@@ -881,7 +881,10 @@ read-write role* below) — the dev and data Apps'
 credentials (the engine keys have per-environment twins on `staging`,
 recorded where those holders are described, and `staging` also still holds the
 unused `fedcourtsai-staging` App pair until an admin deletes it), the
-Codex/OpenAI key, the Gemini API key, the four Anthropic federation
+Codex/OpenAI key, the three OpenAI federation variables where the environment
+federates its Codex cells (provider, service account and audience: *Codex
+cells sign in by workload identity federation* below), the Gemini API key,
+the four Anthropic federation
 variables (rule, organization, service account and workspace, on `staging`
 too: *Claude cells sign in by workload identity federation* below),
 the CourtListener API token (used by pull's ingestion; by the opinion
@@ -1449,7 +1452,9 @@ variables — hold one engine's credential: the Codex or Gemini API key, chosen
 by expression ternary (or, on the engine-actions-smoke legs and each
 repro-family leg, by the step conditions the legs are partitioned on) so the
 other engine's key never enters the job, or, on a Claude leg, the federated
-sign-in and no secret. One further job signs in to Claude outside that
+sign-in and no secret. A codex-action leg in an environment that holds the
+OpenAI federation variables signs in the same way and is passed no key
+(*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
 partition: the `qp-labeler-smoke` job, federated under its own resolved
 Claude-only environment, and it is the one agent leg here that runs
 outside the runner-seam scrub — on the labeling lane's own terms, which are
@@ -1473,7 +1478,9 @@ legs' federated sign-in — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
-and the repro leg holds the OpenAI key, each confined to its own job — and it
+and the repro leg holds the OpenAI key, or the federated Codex sign-in where
+its environment holds the OpenAI federation variables, each confined to its
+own job — and it
 spends the repro's evaluate cell and the labeler's cents on top;
 `all-offline` reads no engine key. The keys live on
 the `prod`
@@ -1526,7 +1533,7 @@ the mid-job account mutation that wedges the runner cannot occur. That account
 holds no sudo and no supplementary groups, cannot read the runner user's
 process environment, and cannot write any runner-owned path; a sudoers
 `env_keep` pass carries only the non-secret corpus and `uv` variables across
-the `sudo -u` hop, and the model key stays behind the action's localhost proxy.
+the `sudo -u` hop, and the model credential stays behind the localhost proxy.
 Host-dependent all the same (a provisioned account with a writable home and the
 CODEX_HOME the action derives from it, the userns sysctl, passwordless sudo to
 stand the account up), which is exactly the class only an executed leg can
@@ -1694,6 +1701,94 @@ as its audience, which that role does not accept. The residual, stated: the
 back-test runs the Codex and Gemini lanes in the same job, as the same user,
 so a cell of another engine that looks for the token file or the cache can
 read them; what it carries away expires within minutes.
+
+### Codex cells sign in by workload identity federation
+
+The codex-action steps (`run-predict`'s and `run-evaluate`'s Codex cells, and
+`integration-test`'s engine-actions-smoke Codex leg and application-repro leg,
+which invoke the action the way the cells do) sign in to the OpenAI API by
+workload identity federation wherever the bound environment holds the three
+OpenAI federation **variables**: the workload identity provider, the service
+account and the audience. They are identifiers, not credentials, set on an
+environment and never at repository or organization level. An environment
+that holds none of them leaves its Codex steps on the OpenAI key, so setting
+the variables is the switch and deleting them is the rollback; one that holds
+only some fails the step.
+
+codex-action never hands the CLI a credential: it starts a localhost proxy
+that adds the credential to each Responses API request. Under federation the
+`codex-federation` composite starts that proxy first, from the pinned Codex
+CLI (`codex responses-api-proxy --github-oidc`), and the proxy does the
+sign-in: it requests the job's GitHub OIDC token under the provider's
+audience, exchanges it at OpenAI's token endpoint for an access token for the
+mapped service account, and exchanges again whenever that token is due. An
+exchanged token never outlives the GitHub token behind it, which is minutes,
+so the proxy's own renewal is what carries a cell that runs for most of an
+hour. The action finds the proxy already announced in its server-info file,
+starts none of its own, and is passed a placeholder where the key would go.
+A proxy that does not start fails the job before the engine step, and a
+federated step never falls back to the key.
+
+Federation changes how the proxy obtains its credential and nothing in the
+request: the endpoint, model, prompt, config, engine pin and process digest
+are the same, and usage meters to the project of the mapped service account,
+which is the project that environment's key belongs to.
+
+**Console setup** (an organization owner, OpenAI Platform → *Organization
+settings → Security → Workload Identity Provider*):
+
+1. One **provider** for GitHub Actions: issuer
+   `https://token.actions.githubusercontent.com`, verification by OIDC
+   discovery, and the audience `https://api.openai.com/v1`. The audience is
+   what keeps a token minted for this exchange from being one an AWS role
+   accepts, and the reverse.
+2. A **service account mapping** for `prod` and one for `staging` on that
+   provider, and for no other environment (`corpus-check`,
+   `corpus-check-auto` and the `claude-` environments must match no mapping),
+   each to a service account of its own in the project that environment's key belongs
+   to (the provider admits one mapping for each service account). Every row
+   of a mapping must match:
+   - `sub` exactly `repo:ModelMirrorAI/fedcourtsai:environment:<env>`;
+   - `repository_id` equal to `1279067239`, so a renamed or recreated
+     repository does not inherit the mapping;
+   - `environment` equal to `<env>`.
+   A mapping row matches a value exactly or by one trailing wildcard, so it
+   cannot name several workflow files; to admit only the workflows that run a
+   Codex step, give the provider an attribute transformation that is true for
+   them and match it as one more row.
+3. Leave the mapping's permissions unset, or narrow them to model requests;
+   a mapping cannot grant more than its service account has.
+
+The mapping's subject is the environment, and each environment admits only
+its own branches (`staging` also the promotion train's `promote/*`
+candidates), so a PR-branch job matches neither mapping. The repository
+keeps GitHub's default OIDC subject format, which is what the `sub` row and
+the AWS roles' trust both read.
+
+**What it changes, and what it does not.** No OpenAI key reaches a federated
+step, and the proxy holds no credential that outlives the job. What the proxy
+holds instead is the job's OIDC request credential, on stdin and out of its
+environment, as codex-action passes a key: it runs as the runner user, and
+the agent runs as the separate `codexcell` account, which can call the
+proxy's port (model spend, as on a keyed leg) and cannot read its memory. The job's
+OIDC request pair, the residual SECURITY.md states for every cell job, also
+reaches this mapping: any job that binds the environment and holds
+`id-token: write` (the plan jobs, the Claude and Gemini cells and every
+`integration-test` scenario leg among them, whatever its engine) can mint a
+token for the mapped service account, which is OpenAI API spend on its
+project behind the project's spend limit, and whatever else the mapping's
+permissions leave that service account. The workflow row and narrowed
+permissions of the setup above are what shrink that; without them the bound
+is the environment and the spend limit. The proxy's command line names the
+provider, the service account and the audience, which any account on the
+runner can read: they are identifiers, and no credential is on it.
+
+**What still holds the key.** The Codex cells the repository drives through
+the bare CLI (the back-test's replays and the engine-smoke cascade) sign in
+with `codex login --with-api-key`, which stores a credential that does not
+renew, so they keep the OpenAI key as a scoped step env. The key stays on
+`prod` and `staging` for them, and for the codex-action steps of an
+environment that holds no federation variables.
 
 ### Run-time installs are refused in a cell
 

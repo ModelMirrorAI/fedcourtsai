@@ -72,12 +72,20 @@ inputs:
       `sudo -u` env_reset via a sudoers drop-in: the corpus backend/URL and uv
       cache/no-sync the spawned `fedcourts`/`uv` need, plus the cell identifiers
       the other engines get in their shell (the prompt inlines these as literals
-      too, so they are belt-and-braces). The model key is never here — it stays
-      behind the action's localhost proxy and never enters codexcell's
+      too, so they are belt-and-braces). The model credential is never here — it
+      stays behind the localhost proxy and never enters codexcell's
       environment; and every name is validated against `[A-Z0-9_]`, so nothing
       credential-shaped could be smuggled in even by a caller override.
     required: false
     default: FEDCOURTS_CORPUS_BACKEND FEDCOURTS_CORPUS_SERVICE_URL UV_CACHE_DIR UV_NO_SYNC COURT_ID DOCKET_ID EVENT_ID PREDICTOR_ID EVALUATOR_ID RUN_ID MODEL_ID DECIDED_BEFORE
+
+outputs:
+  cli-prefix:
+    description: >-
+      The npm prefix holding the pinned codex CLI the pre-turn checks install,
+      for the `codex-federation` action, which starts the same binary's
+      Responses API proxy. Empty on a leg that skips those checks.
+    value: ${{ steps.pinned-cli.outputs.prefix }}
 
 runs:
   using: composite
@@ -118,7 +126,10 @@ runs:
         # file its localhost proxy (running as the runner) writes into this
         # codexcell-owned dir. Mirror it: empty, so the action's non-empty
         # "already running" probe stays false; the action chowns it root/444
-        # once the proxy has written. The 0666 is deliberate and load-bearing —
+        # once the proxy has written. The `codex-federation` action is the file's
+        other writer: where it runs, its own proxy fills the file first, on
+        purpose, so the probe is true and codex-action starts no proxy, and
+        that action does the same chown and chmod. The 0666 is deliberate and load-bearing —
         # the runner-side proxy must write this codexcell-owned dir — so do not
         # "harden" the world-writable bit away; codexcell owns the parent and
         # could replace the file at any mode regardless, and only the proxy's own
@@ -231,7 +242,7 @@ runs:
         # but must never write) — none of which the prompt can inline the way the
         # cell identifiers are. So carry exactly those NON-SECRET names across the
         # hop with an env_keep drop-in. Named names only, never a blanket keep,
-        # and the model key is not among them: it stays behind the action's
+        # and the model credential is not among them: it stays behind the
         # localhost proxy and never enters codexcell's environment or any file it
         # reads.
         # The account name becomes a `/etc/sudoers.d` filename, and sudo SILENTLY
