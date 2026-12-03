@@ -4491,14 +4491,14 @@ only health can move, by up to 2.
 
 **What may be claimed from the tool reach check.** `fedcourts tool-reach`
 counts, per actor over a recent window, the cells that called anything in a
-tool family, beside the same count over the window before. A `silent` family
-is a zero over enough cells to look at, and nothing more: a log records calls,
-so the zero cannot tell a tool that was not offered from one the actor
-declined, and an actor that reached a family rarely before will read silent by
-chance. Cells within a window are not independent, since one round can supply
-most of them. Quote a `silent` as "no cell called it", with the prior count
-beside it, and never as "the tool is broken" until one cell's engine log has
-been read.
+tool family, beside the same count over the window before. A zero over enough
+cells reads `stopped` where the actor's earlier cells reached the family and
+`silent` where they did not, and neither is more than a zero: a log records
+calls, so it cannot tell a tool that is no longer offered from one the actor
+declines. Cells within a window are not independent, since one round can
+supply most of them. Quote a `stopped` as "no cell called it, where earlier
+cells did", with the prior count beside it, and never as "the tool is broken"
+until one cell's engine log has been read.
 
 **What may be claimed from the tool-usage rollup.** `fedcourts tool-usage`
 publishes call counts, per-engine result observability, per-cell cost, and a

@@ -115,8 +115,9 @@ def test_zero_over_enough_cells_is_silent_and_over_few_is_thin(tmp_path: Path) -
     assert codex.verdict("shell") == "ok"
     assert gemini.verdict("web") == "thin"
     assert reach.silent == (("codex-baseline", "web"), ("codex-baseline", "corpus-query"))
+    assert reach.stopped == () and reach.judged
     md = render_tool_reach_markdown(reach)
-    assert "`codex-baseline` reached no `web` tool" in md
+    assert "`codex-baseline` on `web`" in md and "Not an alarm" in md
     assert "0, thin (0)" in md and "0, silent (0)" in md
 
 
@@ -180,11 +181,38 @@ def test_a_reach_that_stopped_shows_in_the_prior_count(tmp_path: Path) -> None:
         )
         _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[_call("exec_command", "ls")])
     (codex,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
-    assert codex.verdict("web") == "silent"
+    assert codex.verdict("web") == "stopped"
     assert codex.prior_family_cells["web"] == codex.prior_cells == TOOL_REACH_MIN_CELLS
-    assert f"0, silent ({TOOL_REACH_MIN_CELLS})" in render_tool_reach_markdown(
-        build_tool_reach(tmp_path, as_of=AS_OF)
-    )
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.stopped == (("codex-baseline", "web"),)
+    md = render_tool_reach_markdown(reach)
+    assert f"0, stopped ({TOOL_REACH_MIN_CELLS})" in md
+    assert "**Stopped:** `codex-baseline` reached no `web` tool" in md
+
+
+def test_a_break_stays_stopped_after_the_prior_window_is_all_zeros(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.codex,
+            calls=[_call("web_search_call")],
+            run_id="20260901T000000Z",
+        )
+        _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[_call("exec_command", "ls")])
+    (codex,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert (codex.prior_cells, codex.history_cells) == (0, TOOL_REACH_MIN_CELLS)
+    assert codex.verdict("web") == "stopped"
+
+
+def test_a_family_rarely_reached_before_is_silent_not_stopped(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        old = [_call("WebSearch")] if i == 0 else [_call("Bash", "ls")]
+        _log(tmp_path, f"old-{i}", engine=Engine.claude_code, calls=old, run_id="20260901T000000Z")
+        _log(tmp_path, f"new-{i}", engine=Engine.claude_code, calls=[_call("Bash", "ls")])
+    (claude,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert claude.history_family_cells["web"] == 1
+    assert claude.verdict("web") == "silent"
 
 
 def test_an_unreadable_log_is_counted_not_dropped_unseen(tmp_path: Path) -> None:
@@ -199,17 +227,29 @@ def test_an_empty_window_renders_and_is_not_silent(tmp_path: Path) -> None:
     assert "No retrieval logs in the window" in render_tool_reach_markdown(reach)
 
 
-def test_check_exits_nonzero_only_on_a_silent_pair(
+def test_check_exits_one_on_a_stopped_pair_and_three_on_no_verdict(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(tmp_path))
+    runner = CliRunner()
+    args = ["tool-reach", "--as-of", AS_OF.isoformat()]
+    # An empty window is no verdict, not a clean one.
+    assert runner.invoke(app, args).exit_code == 0
+    assert runner.invoke(app, [*args, "--check"]).exit_code == 3
     full = [_call("Bash", "uv run fedcourts query"), _call("mcp__cl__search")]
     for i in range(TOOL_REACH_MIN_CELLS):
         _log(tmp_path, f"c-{i}", engine=Engine.codex, calls=full)
-    runner = CliRunner()
-    args = ["tool-reach", "--as-of", AS_OF.isoformat()]
-    report = runner.invoke(app, args)
+    # Silent with no history: reported, not an alarm.
+    report = runner.invoke(app, [*args, "--check"])
     assert report.exit_code == 0 and "0, silent (0)" in report.output
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.codex,
+            calls=[*full, _call("web_search_call")],
+            run_id="20261001T000000Z",
+        )
     assert runner.invoke(app, [*args, "--check"]).exit_code == 1
     _log(tmp_path, "c-0", engine=Engine.codex, calls=[*full, _call("web_search_call")])
     assert runner.invoke(app, [*args, "--check"]).exit_code == 0

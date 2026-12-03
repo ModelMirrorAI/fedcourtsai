@@ -161,6 +161,14 @@ numbering stream, and an alarm on any stream opens or refreshes the latched
 itself when every stream is clean and is left as it is when no verdict was
 published — so the report surfaces run-health, data-health, and
 substance while staying a read-only presenter that never touches the corpus.
+The same job runs the tool reach check (`fedcourts tool-reach --check`, in
+[cli.md](cli.md)) over the committed retrieval logs of predictor cells,
+appends its table to the run summary, and on `main` latches one more issue
+under `pipeline-health`, **Tool reach: an actor stopped reaching a tool**,
+while any actor's cells of the last two weeks called nothing in a tool family
+its earlier cells reached; the first run that finds no such pair closes it,
+and a run with no verdict (too few cells in the window, or a check that did
+not run) leaves it as it is.
 
 ### Schedule delivery
 
