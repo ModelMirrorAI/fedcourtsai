@@ -1748,7 +1748,11 @@ so the proxy's own renewal is what carries a cell that runs for most of an
 hour. The action finds the proxy already announced in its server-info file,
 starts none of its own, and is passed a placeholder where the key would go.
 A proxy that does not start fails the job before the engine step, and a
-federated step never falls back to the key.
+federated step never falls back to the key. The proxy reports a refused
+exchange as a status code alone, so the failed step then mints one more OIDC
+token, prints the claims a provider and a mapping match on (issuer, audience,
+subject, repository, environment and workflow: identifiers, never the token)
+and makes the documented exchange itself to print OpenAI's own error.
 
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
