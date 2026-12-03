@@ -95,6 +95,7 @@ from . import (
     statpack_history,
     summaries,
     term_calendar,
+    tool_reach,
     tool_usage,
     window_records,
     write_confinement,
@@ -12823,6 +12824,66 @@ def tool_usage_command(
         f"{never} offered but never called",
         err=True,
     )
+
+
+@app.command("tool-reach")
+def tool_reach_command(
+    days: Annotated[
+        int,
+        typer.Option(min=1, help="Window length in calendar days, ending on --as-of."),
+    ] = tool_reach.TOOL_REACH_DEFAULT_DAYS,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Last day of the window, YYYY-MM-DD (default: today, UTC)."),
+    ] = None,
+    role: Annotated[
+        UsageRole, typer.Option(help="Which cells to read: predictor or evaluator.")
+    ] = UsageRole.predictor,
+    markdown_out: Annotated[
+        Path | None, typer.Option(help="Write the Markdown table here (e.g. a run summary).")
+    ] = None,
+    check: Annotated[
+        bool,
+        typer.Option("--check", help="Exit 1 when any actor is silent on any tool family."),
+    ] = False,
+) -> None:
+    """Report whether each actor's recent cells still reach each kind of tool.
+
+    Reads the committed ``retrieval_log.json`` files whose run id falls in the
+    window and counts, per actor, the cells that called anything in each tool
+    family: the open web, the manifest (CourtListener) tools, the shell, and
+    ``fedcourts query``, each beside the same count over the window of equal
+    length just before. A family no cell reached across
+    ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``silent``; a zero over
+    fewer cells is ``thin`` and is not evidence. Reads ``data/`` only, so it
+    runs offline.
+
+    A silent family is a prompt to read one cell's engine log, not a diagnosis:
+    the log records calls, so it cannot tell a tool that was not offered from
+    one that was declined or blocked, and a family the actor rarely reached
+    before can read silent by chance, which the prior count shows.
+    """
+    last: date | None = None
+    if as_of is not None:
+        try:
+            last = date.fromisoformat(as_of)
+        except ValueError:
+            typer.echo("tool-reach: --as-of is a date, YYYY-MM-DD.", err=True)
+            raise typer.Exit(2) from None
+    reach = tool_reach.build_tool_reach(get_settings().data_root, as_of=last, days=days, role=role)
+    markdown = tool_reach.render_tool_reach_markdown(reach)
+    if markdown_out is not None:
+        write_text(markdown_out, markdown)
+    typer.echo(markdown)
+    silent = reach.silent
+    typer.echo(
+        f"tool-reach: {sum(e.cells for e in reach.actors)} cell(s), "
+        f"{len(reach.actors)} actor(s), {len(silent)} silent pair(s), "
+        f"{reach.unreadable} unreadable log(s) skipped",
+        err=True,
+    )
+    if check and silent:
+        raise typer.Exit(1)
 
 
 @app.command()
