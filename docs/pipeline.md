@@ -1030,7 +1030,7 @@ train's paid `gate` run at a candidate. Four whole-suite selections answer two q
 | --- | --- | --- |
 | `gate` | the gate's whole required suite — every required scenario, collect riding the run as its own environment-free job, engine-smoke and engine-actions-smoke once per engine each, so three cells' token spend plus three boot probes | yes: a green `integration-test: gate @ staging` at the promoted sha satisfies every required scenario |
 | `offline-gate` | `gate` with all six token-spending engine legs dropped: token-free end to end | only under the engine-smoke skip (*The engine-smoke skip* under *Promotion: staging → main* below) |
-| `all` | every scenario the workflow offers: `gate`'s legs plus the dispatch-only `codex-application-repro` and `qp-labeler-smoke` — `gate`'s spend plus an evaluate cell and the labeler's cents, and the repro leg runs a whole evaluate cell under the cells' engine deadline | never |
+| `all` | every scenario the workflow offers: `gate`'s legs plus the dispatch-only `codex-application-repro`, `engine-tool-smoke` (three legs, which refuse outside `prod`) and `qp-labeler-smoke` — `gate`'s spend plus an evaluate cell, three short tool turns where they run, and the labeler's cents, and the repro leg runs a whole evaluate cell under the cells' engine deadline | never |
 | `all-offline` | every token-free scenario (today the same set as `offline-gate`) | never |
 
 The gate reads only its two titles. `all` contains `gate` and `all-offline`
@@ -1057,6 +1057,25 @@ binds `prod`, and titles itself so that it satisfies no freshness match — a
 canary must never stand in for evidence a promotion has not paid for. GitHub
 cron is best-effort, so a missed day is expected and tolerable; the gate, not
 the canary, is the thing that blocks.
+
+The **tool probe** is `engine-tool-smoke`, dispatched per engine and never
+part of `gate`. It drives the same invocation blocks as the boot probe with a
+prompt that asks for one call of each kind of tool a cell is offered (the
+engine's own web search, a CourtListener search, a shell command running
+`fedcourts query`), then reads the retrieval log the cells' capture writes
+from the engine's log and fails naming any tool family with no call
+(`fedcourts tool-probe-check`). It is the direct form of the question the
+daily tool-reach alarm answers by inference over weeks of cells: a cell that
+lost a tool still forecasts, validates and scores, so nothing else notices.
+Red is its finding, as on a repro leg, which is why it stays out of the gate
+suite. Its agent reads search results, so its legs refuse any environment but
+`prod` (the tool-probe paragraph under *The `prod` environment* in
+`docs/security.md`): dispatch
+it from `main`, once per engine.
+
+```bash
+gh workflow run integration-test.yml --ref main -f scenario=engine-tool-smoke -f engine=<engine>
+```
 
 **How a red canary reaches anyone.** Through GitHub's own scheduled-workflow
 failure notification and the workflow's run history — nothing else. It opens no

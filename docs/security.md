@@ -1396,6 +1396,22 @@ far from this agent as it does from a production one. The line to hold is that
 a repro leg may present a real record and nothing else may: a leg that wanted a
 real record *and* a probe's exemption from the cell posture would be neither.
 
+The **tool probe** (`engine-tool-smoke`) is bounded a third way, by where it
+runs. It shares the boot probe's invocation blocks and so its inherited
+environment, and it reads what a web search and a CourtListener search return,
+which is text nobody here wrote: the fixed-input invariant cannot hold for it.
+The claude and gemini blocks give the agent no separation from the job's
+environment (the codex block runs a separate account), so no step-level strip
+would be a boundary. The leg therefore refuses, as the job's first step and
+before any engine is installed or any key read, every environment but `prod`,
+on the expression the job itself binds. Under `prod` its shape is a production
+cell's exactly: an agent with the cells' tools reading retrieved text, one OIDC
+exchange from the read-only role and from nothing else. Under `staging` it does
+not run, so the write-capable role is never in reach of an agent reading
+retrieved text. What that costs is stated rather than hidden: the tool probe
+cannot run against a promotion candidate, only against `main` once the
+candidate has landed.
+
 What corrupting it *costs* is a coupling worth stating rather than
 discovering. With the `staging` environment pointed at the seeded pair (the
 runbook's step 5, done), **the coupling is

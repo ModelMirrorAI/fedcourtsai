@@ -190,7 +190,7 @@ this one.
 
 Several lanes spend real tokens and commit nothing to `data/`: the integration
 suite's engine legs (`engine-smoke`, `engine-actions-smoke` and its daily boot
-canary, `codex-application-repro`, `qp-labeler-smoke`), and so the promotion
+canary, `engine-tool-smoke`, `codex-application-repro`, `qp-labeler-smoke`), and so the promotion
 gate's `gate` runs; the staging rehearsals of the topic labeler and the case
 summaries, whose publication is fenced to `main`; the cert and merits replays
 (`run-backtest` on a real engine, its gemini cells excepted: they write no

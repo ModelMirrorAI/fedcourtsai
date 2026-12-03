@@ -458,6 +458,18 @@ has nothing to screen on this leg — what it certifies is the structural half
 no GitHub token reaches either command, so claude's job-token deviation below
 does not bear on it.
 
+`engine-tool-smoke` asks the question that parse cannot: whether the engine
+can still **reach** each kind of tool through the cells' invocation. It runs
+the same blocks and the same capture tail on a prompt that asks for one web
+search, one CourtListener search and one shell command running `fedcourts
+query`, then fails naming any tool family the captured retrieval log holds no
+call in (`tool-probe-check`). The verdict is the harness's reading of the
+engine log, never the model's account of what it called. It is dispatch-only
+and outside the gate suite, because red is its finding; and because its agent
+reads search results, its legs refuse any environment but `prod` (the
+tool-probe paragraph under *The `prod` environment* in
+[security.md](security.md)), so it is dispatched from `main`.
+
 One boot probe per engine, per leg — one a
 day per engine on the canary, on the order of fifteen cents an engine, so a couple
 of hundred dollars a year at three engines and linear in engine count. The

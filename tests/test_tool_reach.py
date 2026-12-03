@@ -16,12 +16,13 @@ from typer.testing import CliRunner
 
 from fedcourtsai.cli import app
 from fedcourtsai.schemas import Engine, RetrievalCall, RetrievalLog, UsageRole
-from fedcourtsai.serialize import write_json
+from fedcourtsai.serialize import read_model, write_json
 from fedcourtsai.tool_reach import (
     FAMILIES,
     TOOL_REACH_MIN_CELLS,
     build_tool_reach,
     call_families,
+    families_missing,
     fetched_by_shell,
     render_tool_reach_markdown,
 )
@@ -254,3 +255,44 @@ def test_check_exits_one_on_a_stopped_pair_and_three_on_no_verdict(
     _log(tmp_path, "c-0", engine=Engine.codex, calls=[*full, _call("web_search_call")])
     assert runner.invoke(app, [*args, "--check"]).exit_code == 0
     assert runner.invoke(app, ["tool-reach", "--as-of", "yesterday"]).exit_code == 2
+
+
+def test_a_code_mode_programs_search_call_counts_as_web() -> None:
+    # A code-mode model's open-web tool is called from inside the wrapper and
+    # the capture lifts no row for it, so the program text is the only trace.
+    assert "web" in call_families(_call("exec", "const r = await tools.web__run({q:`x`})"))
+    assert call_families(_call("web__run")) == {"web"}
+    # Naming the tool is not calling it.
+    assert "web" not in call_families(_call("exec", "// web__run is not offered"))
+
+
+def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> None:
+    full = [
+        _call("WebSearch"),
+        _call("mcp__courtlistener__search"),
+        _call("Bash", "uv run fedcourts query --help"),
+    ]
+    _log(tmp_path, "full", engine=Engine.claude_code, calls=full)
+    _log(tmp_path, "blind", engine=Engine.codex, calls=full[1:])
+    _log(tmp_path, "none", engine=Engine.gemini, calls=[])
+    runner = CliRunner()
+
+    def check(name: str) -> tuple[int, str]:
+        result = runner.invoke(
+            app, ["tool-probe-check", "--log", str(tmp_path / name / "retrieval_log.json")]
+        )
+        return result.exit_code, result.output
+
+    code, output = check("full")
+    assert code == 0 and "no call" not in output
+    code, output = check("blind")
+    assert code == 1 and "- `web`: no call" in output and "- `shell`: called" in output
+    code, output = check("none")
+    assert code == 1 and output.count("no call") == len(FAMILIES)
+    # A missing or malformed log is no verdict, and says so with its own code.
+    assert check("absent")[0] == 2
+    (tmp_path / "bad").mkdir()
+    (tmp_path / "bad" / "retrieval_log.json").write_text("{}")
+    assert check("bad")[0] == 2
+    blind = read_model(tmp_path / "blind" / "retrieval_log.json", RetrievalLog)
+    assert families_missing(blind) == ("web",)
