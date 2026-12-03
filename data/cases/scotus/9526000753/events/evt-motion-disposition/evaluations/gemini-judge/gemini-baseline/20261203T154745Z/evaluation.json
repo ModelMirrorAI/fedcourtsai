@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "Emergency warrant-stage capital stay application from a single prisoner whose conviction and 8-4 jury death recommendation became final in 2001. While execution carries ultimate stakes for the applicant and a stay/hold could have signaled collateral reach for pending Florida non-unanimous-jury petitions, severe state procedural and non-retroactivity bars made this a routine successive warrant denial, resolved in a two-sentence summary order with zero amici and no separate writings."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.92,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.002,
+          "Gorsuch": 0.005,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T16:09:42.582876Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run (20261130T142001Z) completed at 2026-11-30T14:53:53Z, over a day before the December 1, 2026 referral and denial order (and before Florida's November 30 afternoon opposition). retrieval_log.json (69 calls, result_capture_coverage: 0.0, all outcome_only) shows local file reads/searches (none touching data/qp-topics/), fedcourts corpus queries on companion/prior dockets, and CourtListener MCP lookups on prior SCOTUS capital opinions and the S.D. Fla. habeas docket (1:08-cv-22909) cited in application.txt.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot 2026-12-03.json and outcome.json record referral to the Court and a joint December 1, 2026 order denying both stay application 26A753 and certiorari petition 26-6246.",
+        "claim": "Justice Thomas will refer 26A753 to the full Court, which will deny the stay of execution alongside denial of the linked certiorari petition (26-6246) on Tuesday, December 1, 2026, ahead of the 6:00 p.m. EST execution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-03.json and outcome.json show Florida's response filed November 30, 2026 with response_requested: false, Gonzalez's reply filed December 1, 2026, and amicus_briefs: 0.",
+        "claim": "Florida will file an opposition brief on Monday, November 30 without a formal Clerk response_requested entry, Gonzalez will file a short reply, and zero amicus briefs will be filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-03.json records an unsigned two-sentence summary denial order, and outcome.json records noted_dissent_from_denial: null and writing_roles: null.",
+        "claim": "The disposition will take the form of an unsigned two-sentence summary denial order with no noted dissents and no separate writings.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1, 2026 order in 2026-12-03.json states no reasons, leaving the Court's internal grounds on Questions 1 and 2 unstated (note also that the document cites a non-existent 1998 WAIS-R 78 score and neuropsychologist testimony on Question 2).",
+        "claim": "Summary denial on Questions 1 and 2 rests on collateral non-retroactivity under Edwards v. Vannoy and State v. Poole separating 26A753 from Jackson, Hunt, and Kian, plus Rule 3.851(d) untimeliness and Phillips non-retroactivity on the intellectual-disability claim.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Contradicted by the staged record (application.txt, application-response.txt, application-reply.txt): Question 3 actually challenged Florida's post-warrant public-records regime and lethal-injection protocol as applied to drug allergies, with no Brady or detective-misconduct claim before the Court.",
+        "claim": "Question 3 fails on timeliness and immateriality of 1990s detective-misconduct, coerced-confession, and Brady materials given evidence that Gonzalez procured the firearms and stole the getaway van.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261130T142001Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T16:09:42.582876Z"
+  },
+  "reasoning_quality": 0.42,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

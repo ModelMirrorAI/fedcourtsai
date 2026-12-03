@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.18,
+    "notes": "Emergency capital stay application filed two days before a scheduled Florida execution, linked to three recurring Florida capital-procedure themes (8-4 penalty-phase recommendations alongside pending Jackson/Hunt and Kian, Florida's 2004 Rule 3.203 Atkins filing deadline flagged in Bowles, and Rule 3.852 execution-records access flagged in Trotter). While the individual stakes were life-or-death, the case arose on successive post-warrant collateral review of a sentence final since August 2001, rested on independent state untimeliness and procedural bars, and closed in a routine two-sentence unsigned denial of the stay and certiorari with no noted dissents or separate writings and no doctrinal or institutional reach beyond the applicant."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.9540914437458908,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.012989019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.035,
+          "Kagan": 0.009,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.17,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012989019934335403,
+    "total": 0.012989019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T16:13:47.912649Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction completed at 2026-12-01T05:56:46Z (tool calls 05:53:39Z-05:56:27Z), hours before Gonzalez's morning reply filing and the Court's afternoon referral and denial order on December 1, 2026. Retrieval was limited to provisioned inputs, statpack files, and three historical corpus queries (572 U.S. 701, 25A926 Trotter, 22A941 Glossip).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records interim_signals {referred_to_court: true, response_requested: false, amicus_briefs: 0}, and the December 1, 2026 docket entries confirm referral to the Court with no response order and no amicus filings.",
+        "claim": "Justice Thomas will refer the application to the full Court, with no further response order and no amicus filing before the Court acts.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and interim_reading 'denied' on 2026-12-01, and the December 1 order denied both the stay application (26A753) and the petition for certiorari without granting any temporary hold.",
+        "claim": "The Court will issue a short order on December 1 before the scheduled 6 p.m. execution denying both a stay pending review of Gonzalez's petition and his alternative request to await the pending jury cases.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1, 2026 disposing order is a two-sentence bare unsigned denial giving no reasons, so the staged record is silent on the Justices' internal grounds.",
+        "claim": "Florida's filing deadlines and the age of the judgment will keep a majority from finding a sufficient prospect of reversal.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records writing_roles: null and noted_dissent_from_denial: null, and the staged snapshot shows no separate writings accompanying the December 1 order.",
+        "claim": "No separate writing will accompany the denial order (with Justice Sotomayor likeliest to write if any Justice does).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T054842Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T16:13:47.912649Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

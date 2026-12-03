@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "The stay determined whether review could take place before a scheduled execution. The deadline for intellectual-disability claims and jury unanimity matter to other Florida prisoners. The successive collateral proceeding and the two-sentence denial gave the order little precedential reach."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.9540914437458908,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.012989019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.035,
+          "Kagan": 0.009,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.17,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012989019934335403,
+    "total": 0.012989019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T15:54:24.334213Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward. The docket-specific corpus queries concern Trotter (25A926) and Glossip (22A941). The only extracted document date is February 24, 2026. The rationale places Gonzalez at the opposition stage. Capture is partial, and neither the queries nor the prose indicate access to his disposing order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 1 referral entry and the disposing order both record that referral.",
+        "claim": "Justice Thomas will refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1 intervening filing was an applicant reply. The outcome records zero amicus briefs and no response request.",
+        "claim": "The Court will act without a further response request or an amicus filing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The two-sentence December 1 order denied the application and certiorari together, leaving no hold in place. The entry gives the date only.",
+        "claim": "A short December 1 order will deny a stay, including the alternative request to await the other jury cases.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order gives no reasons. The parties discussed both obstacles in their filings.",
+        "claim": "Florida\u2019s deadlines and the age of the judgment will keep a majority from finding a sufficient prospect of reversal.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The final entry contains the bare order, with no separate statement or opinion identified.",
+        "claim": "The denial will draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T054842Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T15:54:24.334213Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

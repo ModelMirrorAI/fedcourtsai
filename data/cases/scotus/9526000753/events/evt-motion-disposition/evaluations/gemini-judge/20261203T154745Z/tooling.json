@@ -1,0 +1,24 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000753",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at confirmed exact statpack parity (b64a740008f6) before auditing gemini-baseline's misquoted applicant-class margins",
+    "Full text extraction of record/documents/application.txt (stay application + 28-page Florida Supreme Court opinion) caught fabricated record citations and a misidentified Question Presented 3",
+    "fedcourts query quickly verified all companion and comparator SCOTUS dockets"
+  ],
+  "notes": "All provisioned filings, outcome signals, and blinded candidate bundles were complete and legible.",
+  "role": "evaluator",
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "fedcourts query"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

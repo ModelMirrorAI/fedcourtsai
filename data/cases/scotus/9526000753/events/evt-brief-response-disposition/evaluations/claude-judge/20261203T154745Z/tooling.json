@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261203T154745Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md",
+    "record/documents",
+    "record/snapshots",
+    "retrieval_log.json"
+  ],
+  "helpful": [
+    "statpack-at made it quick to confirm or refute each candidate's quoted base-rate counts against the build it actually read",
+    "the staged reply text let a forecast about the reply's content be checked"
+  ],
+  "gaps": [
+    "A candidate that cites a document it retrieved itself (here a state supreme court opinion) cannot be checked from the staged record; a staged copy or digest of retrieved documents would help"
+  ],
+  "notes": "Interim cell, three candidates, all forward. No flags raised."
+}

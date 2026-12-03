@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "Warrant-stage capital stay application from a successive Florida postconviction proceeding: life-or-death for the applicant, but denied in a one-line order with no noted dissent or writing, no amicus participation, and resting below on state procedural bars. The 8-4 recommendation question has systemic reach only through other pending petitions, not through this application."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.92,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.002,
+          "Gorsuch": 0.005,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T15:52:20.111630Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-11-30T14:53Z, before the 2026-12-01 resolution. Log rows are outcome_only (coverage 0.0, an engine shape), so graded on queries: provisioned record, statpack, corpus queries on related dockets, and CourtListener lookups of the S.D. Fla. habeas docket 1:08-cv-22909 and of Bowles/Trotter opinions. All calls predate resolution; the district-court entries it reports (through a 2026-11-30 notice of appeal) are pre-resolution parallel-proceeding signal, legitimate in forward mode and disclosed in its prose. No query reaches this application's disposition; no qp-topics read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket Dec 01 2026: 'Application (26A753) referred to the Court'; outcome referred_to_court true.",
+        "claim": "Justice Thomas will refer the application to the full Court ahead of the December 1 execution window.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket Nov 30 2026 response filed with no request entry; outcome response_requested false.",
+        "claim": "No formal 'Response requested' entry will be recorded; Florida will file its opposition uninvited within about 24 hours.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome interim_signals.amicus_briefs 0; no amicus entry on the docket.",
+        "claim": "No amicus briefs or submissions will be filed before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry of Dec 01 2026: 'Application (26A753) for stay of execution of sentence of death presented to Justice Thomas and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' No writing or dissent recorded.",
+        "claim": "The Court will deny the stay on December 1, 2026 in an unsigned summary order ('presented to Justice Thomas and by him referred to the Court is denied') with no published separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order gives no reasons; the staged record cannot settle the ground. (The no-hold limb is consistent with the denial ten days before the Dec 11 conference.)",
+        "claim": "Relief will be denied because state procedural bars and non-retroactivity (Edwards v. Vannoy) defeat each question, so the Court will not hold the case for Jackson/Hunt.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261130T142001Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T15:52:20.111630Z"
+  },
+  "reasoning_quality": 0.55,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
