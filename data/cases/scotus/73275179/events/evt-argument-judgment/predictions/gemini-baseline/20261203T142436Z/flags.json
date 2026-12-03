@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/73275179",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "record/documents/argument-transcript.txt (188 PDF pages including index) hit the 150,000-byte staging truncation cap near transcript page 158 of 162, omitting the closing lines of Respondent's argument and Petitioner's rebuttal (pages 160-162) and leaving coverage.closing_line=false in argument-features.json. In addition, the November 2026 suggestion-of-mootness filings on No. 25-238 and the Connecticut Respondent's merits brief in consolidated No. 25-566 were not staged under record/documents/."
+    },
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "While attempting to inspect official supremecourt.gov mootness filings via google_web_search restricted with site:supremecourt.gov ('site:supremecourt.gov \"25-238\" \"mootness\"'), the search tool's grounded summary drew on secondary commentary (citing gunplace.com and scotusblog.com) and stated in passing that 'Reports indicate the bench was skeptical of the County's eleventh-hour mootness push' (alongside an inaccurate claim of mootness questioning at argument contradicted by the verbatim 158-page transcript, and no numerical odds or vote-count prediction). Web searching was immediately halted and that secondary characterization was completely set aside in favor of the primary record."
+    }
+  ]
+}

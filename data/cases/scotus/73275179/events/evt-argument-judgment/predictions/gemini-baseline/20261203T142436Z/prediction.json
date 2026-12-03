@@ -1,0 +1,157 @@
+{
+  "big_case_rationale": "Landmark Second Amendment challenge to state and county categorical bans on AR-15-platform and similar semiautomatic rifles, consolidated with Grant v. Higgins with Solicitor General participation and direct national impact across roughly a dozen state and major local regimes.",
+  "big_case_score": 0.94,
+  "case_id": "scotus/73275179",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.07,
+        "Barrett": 0.16,
+        "Gorsuch": 0.08,
+        "Jackson": 0.02,
+        "Kagan": 0.03,
+        "Kavanaugh": 0.27,
+        "Roberts": 0.25,
+        "Sotomayor": 0.02,
+        "Thomas": 0.06,
+        "per-curiam": 0.04
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.32,
+        "Barrett": 0.36,
+        "Gorsuch": 0.38,
+        "Jackson": 0.42,
+        "Kagan": 0.32,
+        "Kavanaugh": 0.3,
+        "Roberts": 0.06,
+        "Sotomayor": 0.4,
+        "Thomas": 0.42
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.89
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-03",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 22,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 2,
+      "fields": 12,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-03",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": [
+      "25-566"
+    ]
+  },
+  "created_at": "2026-12-03T15:13:41.793454Z",
+  "engine": "gemini",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-03.json",
+  "judgment": "reversed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.89,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32",
+    "label": "proc-v24",
+    "pipeline_sha": "5ae39cd0e31f57aa1f2a5c2b43e36f641d33a51e",
+    "stamped_at": "2026-12-03T15:13:41.793454Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261203T142436Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Applying District of Columbia v. Heller, New York State Rifle & Pistol Ass'n v. Bruen, and Wolford v. Lopez, the majority holds that semiautomatic rifles in common use by law-abiding citizens for lawful purposes including self-defense\u2014exemplified by the AR-15\u2014are protected 'Arms' under the Second Amendment's plain text (rejecting the Seventh Circuit's 'military-grade' textual exclusion in Bevis) and that our Nation's historical tradition of regulating 'dangerous and unusual' weapons or the manner of carrying arms cannot justify a categorical prohibition on possessing arms that are in common lawful use today."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a categorical rule invalidating flat state and local prohibitions on keeping/possessing AR-15-platform and functionally equivalent common semiautomatic rifles by law-abiding citizens (reaching the merits in No. 25-238 past Cook County's mootness objection based on remaining petitioners' live semiautomatic-rifle and nominal-damages claims), while expressly confining its holding to categorical bans on common semiautomatic rifles and reserving prohibitions on fully automatic machine guns (such as M-16s), restrictions on large-capacity detachable magazines, sensitive-place bans (such as schools), and non-prohibitory licensing or manner-of-carry regulations."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

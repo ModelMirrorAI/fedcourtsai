@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9526000785",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "fedcourts validate"],
+  "helpful": ["applicant-class table (capital x private cell)", "provisioned application text"],
+  "gaps": ["the application's appendix (the Tenth Circuit order) was not staged", "no query filter for capital stay applications or application kind"],
+  "notes": "Recency-ranked priors returned mostly extension applications; a capital/substantive filter would make them useful for interim cells."
+}

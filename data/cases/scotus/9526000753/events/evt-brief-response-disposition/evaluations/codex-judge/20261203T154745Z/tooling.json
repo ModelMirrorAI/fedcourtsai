@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "role": "evaluator",
+  "case_id": "scotus/9526000753",
+  "run_id": "20261203T154745Z",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Blinded candidate records and retrieval logs",
+    "Staged docket and filings",
+    "Interim statpack",
+    "fedcourts statpack-at",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The staged reply made the predicted arguments independently checkable.",
+    "The prediction-time statpack exposed two misquoted subgroup counts."
+  ]
+}

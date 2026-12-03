@@ -1,0 +1,26 @@
+{
+  "case_id": "scotus/73275179",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener mcp (search, get_endpoint_item, call_endpoint, read_document, search_document)",
+    "google_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned merits briefs, US amicus brief, argument-transcript.txt, and deterministic argument-features.json provided rich primary evidence for the argued moment.",
+    "fedcourts query by --docket-number verified how post-argument Munsingwear vacaturs (22-429 Acheson Hotels and 18-280 NYSRPA I) resolve onto merits_judgment: vacated.",
+    "CourtListener MCP read_document retrieved Wolford v. Lopez (June 2026) and the N.D. Ill. underlying complaint/standing filings."
+  ],
+  "gaps": [
+    "argument-transcript.txt hit the 150 KB cap at page 158 of 162, truncating the end of Respondent's argument and Petitioner's rebuttal (and leaving closing_line: false in argument-features.json).",
+    "Post-grant mootness filings (Suggestion of Mootness, Response, Reply) and the consolidated companion respondent brief in No. 25-566 were not staged in record/documents/."
+  ],
+  "notes": "Raising the text-staging byte cap slightly for multi-advocate consolidated SCOTUS oral argument transcripts (e.g., to 200 KB or stripping the trailing PDF word index before applying the 150 KB cap) would preserve rebuttal segments cleanly."
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "scotus/9026000473",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener search",
+    "courtlistener read_document",
+    "courtlistener get_endpoint_item",
+    "courtlistener get_endpoint_schema",
+    "courtlistener call_endpoint"
+  ],
+  "helpful": [
+    "Full-text provisioned cert filings (petition.txt, brief-in-opposition.txt, cert-reply.txt, decision-below.txt) surfaced the Solicitor General's explicit confession of error on Atlas Roofing and request to hold for Sun Valley Orchards.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json provided exact pre-pooled baselines.",
+    "CourtListener audio endpoint speech-to-text transcript for Department of Labor v. Sun Valley Orchards, LLC (No. 25-966, argued Nov. 10, 2026) directly informed the post-hold GVR vs. denial branch weights.",
+    "fedcourts query on 2020s GVR priors verified how held-and-GVR'd petitions accrue a second distribution_count entry upon post-merits redistribution."
+  ],
+  "gaps": [
+    "A --party or --counsel-of-record filter on fedcourts query would allow finding related SCOTUS petitions by litigant or repeat Supreme Court counsel without knowing docket numbers.",
+    "metrics/statpack.md still labels its band table sal-v9 while context.json stamps sal-v10."
+  ],
+  "notes": "All provisioned filings had clean, complete text layers and CourtListener MCP responded quickly across search, opinion chunks, and oral argument STT transcript."
+}

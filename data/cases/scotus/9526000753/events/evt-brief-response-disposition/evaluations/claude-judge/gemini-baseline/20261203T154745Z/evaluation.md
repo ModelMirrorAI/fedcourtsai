@@ -1,0 +1,20 @@
+# Evaluation — gemini-baseline, scotus/9526000753, evt-brief-response-disposition
+
+**Outcome.** The stay application was referred to the Court and denied on 2026-12-01, with certiorari denied in the same entry. `interim_reading` is `denied`, `interim_granted` 0.
+
+**Scores.** This is an interim cell. Predicted `denied` at probability 0.03: `correct` = 1, `brier_score` = 0.03² = 0.0009, both on the finer interim reading the outcome records. `vote_accuracy` is omitted (not a merits cell). The segment baseline, the skill score and `claim_scores` are the harness's and are left unset; the committed pack's interim section carries prior-Term counts, so I expect no refusal at the stamp, but the stamped record is the answer. No semantic set is declared on an interim cell.
+
+**Reasoning quality: 0.80.** This is the most thorough rationale of the three, with a few accuracy problems.
+
+- Strengths. It anchors on the private-capital cell and adds a per-Term recency cut for the current bench; I rebuilt the statpack the prediction recorded (`b64a740008f6`) and the per-Term private-capital counts it quotes for OT2022–OT2025 match. It explains correctly why an unrequested state response in warrant litigation is not a signal of Court interest. Its treatment of the unanimity question is the strongest of the three: it adds *Edwards v. Vannoy* to *Summerlin* to show that even a favourable ruling in the pending Florida cases would not reach a 2001 judgment on collateral review. It checked the parallel federal habeas docket and reasoned correctly about how a lower-court stay would be scored (moot, not granted). The order-writers distribution is grounded in a count of recent capital-stay writings.
+- Errors. Two subgroup figures are misquoted against that same build: it gives state-capital as 14/19 and federal-capital as 5/9, where the build shows 13/20 and 7/8 (both below the pack's floor). These are side comparisons and did not move the estimate.
+- Unverifiable detail. Several record facts are cited to the petition appendix or the response but do not appear in the staged application or response text: the 1992 malingering findings, the quoted 1998 defence-expert testimony, the etomidate cross-reactivity point, and the missing alternative-method pleading. They may come from the Florida Supreme Court opinion the candidate retrieved, which I cannot see, so I count them as unverified rather than wrong. The description of Gonzalez's role in the offence also differs from the State's response, which relies on a finding that he actually killed the officer.
+- The document is long, and a good deal of it restates the claims block.
+
+## Predicted reasoning
+
+**Grade: 0.85.** Central claims: the modal order (an unsigned bare denial in the standard referral form, with a companion denial of certiorari in No. 26-6246); referral on December 1 with no response request and no amicus; a December 1 reply from the applicant stressing the December 11 conference; and no separate writing. All are borne out. The predicted order wording matches the docket entry's stay sentence, the certiorari denial came in the same entry, and the reply was filed that morning and does press the December 11 conference (the medical-records emphasis it also predicted is not evident in the staged reply). The reply and the paired certiorari denial are specifics a reader could have got wrong. The fifth claim, that at least six Justices would rest on three named grounds, is unresolved: the order is unreasoned and records no votes. The grant branch and the separate-writing path were conditional and never triggered.
+
+## Leakage
+
+Forward cell, graded `not_applicable`. The prediction was written at 06:12Z on December 1, before the reply (filed later that morning) and the order. Every call in the log is `outcome_only`, so I graded on queries. One web fetch at about 06:00Z was of this application's own live docket page. `retrieval.md` discloses it and reports the page as undecided and matching the snapshot, and the reasoning does not know of the reply or presuppose the result. That is ordinary forward retrieval on a case still open at the time.

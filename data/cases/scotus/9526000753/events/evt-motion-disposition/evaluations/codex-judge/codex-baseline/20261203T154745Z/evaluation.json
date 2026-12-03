@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "Gonzalez sought time for review before a scheduled execution. Florida\u2019s treatment of nonunanimous death recommendations and its deadline for intellectual-disability claims could affect other prisoners. The Court\u2019s two-sentence order resolved his stay and petition without announcing a rule."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.985,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.004,
+          "Gorsuch": 0.006,
+          "Jackson": 0.045,
+          "Kagan": 0.012,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.17,
+          "Thomas": 0.007
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T15:53:43.532326Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 30 forward log names the arrival record, Trotter, Glossip and the pending jury cases. Thirteen of 50 calls had captured results. The legible retrieved dates correspond to Trotter and Glossip. The other 37 calls are unobserved and were assessed from their queries. Neither the queries nor the reasoning shows the December 1 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Both the December 1 referral entry and the disposing order identify the referral.",
+        "claim": "Justice Thomas will refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1 entry denies both the stay and certiorari in two sentences. The docket establishes the date but gives no time of day.",
+        "claim": "The Court will deny the stay in a short order by the execution date, likely alongside action on the linked petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records response_requested as false and zero amici. Florida nevertheless filed a response on November 30.",
+        "claim": "The Court will proceed without a formal response request or additional amicus briefs.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The state opinion discusses timeliness and prior challenges. The Supreme Court gives no grounds for its ruling.",
+        "claim": "Florida\u2019s procedural rulings and the limited bearing of the pending jury cases on a final sentence will explain the denial.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The complete disposition entry consists of the two denials and identifies no separate writing or author.",
+        "claim": "The order will draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261130T142001Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T15:53:43.532326Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

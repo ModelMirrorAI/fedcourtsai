@@ -1,12 +1,12 @@
 {
-  "cases": 447,
+  "cases": 448,
   "cases_at_court_next_conference": 45,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-04",
   "coverage": [
     {
-      "cases": 408,
+      "cases": 409,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1338,
+  "current_reads": 1341,
   "declared_no_view": 29,
   "frozen_process": {
     "digests": [
@@ -393,7 +393,7 @@
       }
     ]
   },
-  "median_adjacent_gap": 0.0001,
+  "median_adjacent_gap": 0.0,
   "median_score_range": 0.2,
   "missing_reads": 9,
   "predictors": [
@@ -534,12 +534,7 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-02",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.97,
       "score_min": 0.94,
@@ -930,12 +925,7 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-02",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.95,
       "score_min": 0.93,
@@ -34300,12 +34290,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-02",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.6,
       "score_min": 0.35,
@@ -40272,7 +40257,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a753.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-brief-response-disposition",
           "reads": [
             {
@@ -40318,11 +40303,11 @@
               "run_id": "20261201T054842Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-01",
           "title": "Ricardo Gonzalez v. Florida, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -40368,7 +40353,7 @@
               "run_id": "20261130T142001Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-01",
           "title": "Ricardo Gonzalez v. Florida, et al."
         }
       ],
@@ -40396,7 +40381,7 @@
       "score_min": 0.28,
       "score_range": 0.31,
       "short_caption": "Gonzalez v. Florida",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -44017,12 +44002,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-02",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.4,
       "score_min": 0.3,
@@ -47596,12 +47576,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-02",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.4,
       "score_min": 0.2,
@@ -47895,7 +47870,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a762.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-brief-response-disposition",
           "reads": [
             {
@@ -47941,11 +47916,11 @@
               "run_id": "20261201T210641Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-01",
           "title": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections"
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -47991,7 +47966,7 @@
               "run_id": "20261201T210641Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-01",
           "title": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections"
         }
       ],
@@ -48019,7 +47994,7 @@
       "score_min": 0.15,
       "score_range": 0.38,
       "short_caption": "Gonzalez v. Comerford",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -49713,6 +49688,129 @@
       "score_range": 0.3,
       "short_caption": "Jabateh v. United States",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Hiller",
+      "caption": "Tove Hiller v. Marin Municipal Water District",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000698",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Due-process notice question about California's in rem validation procedure for local water rates; matters to California ratepayer litigation and local agencies but is a state-specific, fact-bound application of Mullane with little national reach.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261202T180954Z"
+        },
+        {
+          "big_case_rationale": "A ruling could change how California public agencies notify known objectors before a court validates utility rates, with implications for similar proceedings elsewhere.",
+          "big_case_score": 0.39,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261202T180954Z"
+        },
+        {
+          "big_case_rationale": "If decided, a ruling requiring personal notice to pre-suit objectors in municipal in rem validation actions would reshape public-finance and utility-rate validation procedures across multiple states, though outside national constitutional headlines.",
+          "big_case_score": 0.28,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261202T180954Z"
+        }
+      ],
+      "docket_id": 9026000698,
+      "docket_number": "26-698",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-698.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Due-process notice question about California's in rem validation procedure for local water rates; matters to California ratepayer litigation and local agencies but is a state-specific, fact-bound application of Mullane with little national reach.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261202T180954Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261202T180954Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.012,
+              "run_id": "20261202T180954Z"
+            },
+            {
+              "big_case_rationale": "A ruling could change how California public agencies notify known objectors before a court validates utility rates, with implications for similar proceedings elsewhere.",
+              "big_case_score": 0.39,
+              "cell_path": "data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261202T180954Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261202T180954Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261202T180954Z"
+            },
+            {
+              "big_case_rationale": "If decided, a ruling requiring personal notice to pre-suit objectors in municipal in rem validation actions would reshape public-finance and utility-rate validation procedures across multiple states, though outside national constitutional headlines.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261202T180954Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000698/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261202T180954Z",
+              "confidence": 0.88,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.018,
+              "run_id": "20261202T180954Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Tove Hiller v. Marin Municipal Water District"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.2633,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-02",
+      "n": 3,
+      "other_party": "Marin Municipal Water District",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Hiller's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Hiller's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.39,
+      "score_min": 0.12,
+      "score_range": 0.27,
+      "short_caption": "Hiller v. Marin Municipal Water District",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -54608,8 +54706,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.42,
       "score_min": 0.0,
       "score_range": 0.42,
@@ -65723,5 +65829,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1300
+  "scored_reads": 1303
 }

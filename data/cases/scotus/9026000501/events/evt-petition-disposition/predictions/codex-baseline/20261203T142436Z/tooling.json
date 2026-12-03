@@ -1,0 +1,15 @@
+{
+  "case_id": "scotus/9026000501",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack"
+  ],
+  "helpful": [
+    "The staged opinion identifies which grounds actually supported the judgment. The JSON statpack permits a version-matched check of the frozen anchor."
+  ]
+}

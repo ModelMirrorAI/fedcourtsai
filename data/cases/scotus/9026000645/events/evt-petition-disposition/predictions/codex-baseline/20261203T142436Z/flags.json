@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000645",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The Markdown statpack renders sal-v9, while this cell was placed under sal-v10. The sal-v10 alternate segments in statpack.json reproduce the frozen private baseline of 656 grants among 12,668 reached petitions. The label mismatch has no numerical effect on this cell's anchor."
+    }
+  ]
+}

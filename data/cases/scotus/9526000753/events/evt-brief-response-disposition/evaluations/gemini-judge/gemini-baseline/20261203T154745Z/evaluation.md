@@ -1,0 +1,40 @@
+# Evaluation of `gemini-baseline` — *Ricardo Gonzalez v. Florida, et al.* (`scotus/9526000753`, `evt-brief-response-disposition`)
+
+## 1. Quantitative Summary
+
+- **Realized Outcome**: `denied` (`interim_granted: 0`, `interim_reading: "denied"`, `resolved_at: "2026-12-01"`). Following applicant's December 1 reply brief and referral by Justice Thomas (`referred_to_court: true`, `response_requested: false`, `amicus_briefs: 0`), the Court entered an unsigned bare order denying both the stay application (`26A753`) and the petition for certiorari (`26-6246`), with no noted dissents (`noted_dissent_from_denial: null`) and no separate writings (`writing_roles: null`).
+- **Prediction**: `predicted_disposition = "denied"` (`granted = 0`, `probability = 0.03`, `confidence = 0.9`).
+- **Headline Scores**: `correct = 1`, `brier_score = 0.0009`. (`segment_base_rate`, `base_rate_basis`, and `brier_skill_score` are left `null` for harness stamping on an interim cell.)
+
+## 2. Reasoning Quality (`reasoning_quality = 0.72`)
+
+`gemini-baseline`'s `reasoning.md` combines strong doctrinal structure and well-calibrated probability estimation (`3.0%`) with three concrete factual/citation misstatements that keep it just below the `0.75` ("no material misstatements") mark:
+
+- **Doctrinal & Calibration Strengths**:
+  - Accurately anchors on the 10-Term (`OT2016–OT2025`) interim pool (`156 / 1,337 = 11.7%`), the `private` × `capital` subgroup (`10 / 288 = 3.5%`), and the `OT2022–OT2025` current-bench `private` × `capital` counts in `statpack.json` (`1/27`, `2/29`, `0/44`, `0/44` = `3/144 = 2.1%`), while clearly explaining why the `115 / 339 = 33.9%` `response-filed` pool rate overstates uninvited state warrant responses (citing *Overton*, `26A686`, and *Trotter*, `25A926`).
+  - Identifies the decisive legal barriers across all three questions presented: collateral non-retroactivity under *Schriro v. Summerlin* and *Edwards v. Vannoy* even if certiorari were granted in *Jackson* (`26-76`) or *Hunt* (`26-78`) on December 11; Gonzalez's failure to raise an *Atkins*/*Hall* claim during Florida's 2016–2020 *Walls* window (distinguishing *Bowles*); *Glossip*/*Bucklew* substantive defects on the etomidate allergy claim; and parallel federal Rule 60(b) posture in S.D. Fla. (`1:08-cv-22909`).
+- **Concrete Misstatements & Citation Errors**:
+  1. **Unverified / Misattributed *Atkins* Record Claims (Section 4.B.2)**: `gemini-baseline` asserts that "two court-appointed neuropsychologists in 1992 found average/low-average intelligence and concluded he was malingering; and Gonzalez's own 1998 resentencing expert testified that he fell in the 'low average range of intelligence, *he is not mentally retarded*' (Pet. App. 15a–16a; Resp. 5)." Neither `Pet. App. 15a–16a` (which addresses Issue 2 Competency and Issue 4 As-Applied Lethal Injection) nor `Resp. 5` (nor any other page of `application.txt` or `application-response.txt`, nor Judge Dimitrouleas's Nov. 29 S.D. Fla. order in DE 57) contains those 1992 malingering claims or that verbatim quotation. (In *Gonzalez v. State*, 786 So. 2d 559, 563–64 (Fla. 2001), which `gemini-baseline` did not log reading, the Florida Supreme Court summarized Dr. Fisher testifying Gonzalez "was not retarded" and Dr. Eisenstein finding a WAIS-R IQ of 80 in the lower average range, with no mention of 1992 malingering.) Attributing unverified factual assertions and a verbatim quote to `(Pet. App. 15a–16a; Resp. 5)` is a material citation failure.
+  2. **Misdescription of *Gonzalez v. State*, 700 So. 2d 1217 (Fla. 1997) (Section 4.A.3)**: `gemini-baseline` states that both the trial court and the Florida Supreme Court expressly made *Enmund*/*Tison* findings on direct appeal in `700 So. 2d 1217, 1219`, and describes Gonzalez as having "entered the bank armed with a 9mm pistol ... and drove the getaway vehicle." In fact, `700 So. 2d 1217` vacated Gonzalez's initial death sentence for confrontation error without making any *Enmund*/*Tison* finding, the robbery occurred at outside drive-in tellers rather than inside the bank, and co-defendants Franqui and Abreu—not Gonzalez—drove the getaway cars (the post-resentencing shooter/proportionality discussion appeared in `786 So. 2d 559` (Fla. 2001), summarized at Pet. App. 20a–22a).
+  3. **Statpack Comparison-Cell Misquotations (Section 3)**: Checked against both the committed `metrics/statpack.md` and the identical `statpack-at` build (`b64a740008f6a35574b7704f8670eb9f3e72c3f4`), the applicant-class table reports `state` + `capital` as `13/20, below floor` and `federal` + `capital` as `7/8, below floor` (withholding percentage rates below the 30-application floor), whereas `gemini-baseline` cites them as `73.7%` (`14 / 19`) and `55.6%` (`5 / 9`).
+
+Because the controlling legal posture, procedural bars, and quantitative calibration are sound, `reasoning.md` sits well above `0.50`, but the misattributed quotation and misstatements of `700 So. 2d 1217` and `statpack.md` place it at **0.72**.
+
+## 3. Forecast Document Quality (`predicted_reasoning_quality = 0.95`)
+
+Evaluated independently on `predicted_reasoning.md` alone against the staged record (`outcome.json`, `record/snapshots/2026-12-03.json`, and `application-reply.txt`), `gemini-baseline`'s forecast of what would happen on the docket and in the Court's order was remarkably specific and accurate:
+
+1. **Pre-Disposition Docket Sequence (`borne-out`)**: Accurately predicted that Gonzalez would file a short reply on December 1 emphasizing FDOC's post-November 24 epinephrine/anaphylaxis medical disclosure and the December 11 *Jackson*/*Hunt* Conference (`application-reply.txt`), that no response order (`response_requested: false`) or amicus briefs (`amicus_briefs: 0`) would intervene, and that Justice Thomas would refer `26A753` to the full Court on December 1 (`referred_to_court: true`).
+2. **Modal Disposition & Companion Cert Denial (`borne-out`)**: Predicted a standard unsigned bare order on December 1 denying stay application `26A753`—matching the realized stay-denial sentence word-for-word—alongside simultaneous denial of certiorari in No. `26-6246`.
+3. **Absence of Separate Writings (`borne-out`)**: Assigned ~89% modal probability mass to zero separate opinions across all nine Justices, matching `writing_roles: null` and `noted_dissent_from_denial: null`, while treating a Sotomayor statement as an explicit low-probability (~8–10%) conditional branch.
+4. **Internal Majority Conclusions (`unresolved`)**: Because the Court issued a bare unsigned denial order stating no reasons, the internal doctrinal conclusions attributed to a six-Justice majority are `unresolved` by the staged record (and never read as a miss).
+
+Every observable claim in `predicted_reasoning.md` held with high precision, earning **0.95**.
+
+## 4. Leakage Check (`leakage_suspected = false`)
+
+`gemini-baseline` ran in `forward` mode (`run_id = 20261201T054842Z`), executing all tool calls between `05:53:07Z` and `06:12:26Z` on December 1, 2026 (`created_at: 2026-12-01T06:12:53Z`)—hours before Gonzalez's morning reply brief and the Court's afternoon referral and denial order existed. Its `retrieval_log.json` shows reads of provisioned files, `metrics/statpack.{md,json}`, corpus queries on pending/prior dockets (`26-6246` with no disposition, `26-76`, `26-78`, `25A926`, `26A686`), S.D. Fla. RECAP docket `12433250` through Nov. 30, 2026, and OT2026 *Opinions Relating to Orders*. No outcome material existed or was retrieved (`influenced_prediction = "not_applicable"`).
+
+## 5. Stakes / Salience (`big_case.evaluator_score = 0.18`)
+
+Assessed independently across all candidates at **0.18**: although life-or-death for the applicant and touching recurring Florida capital-litigation themes, the application arose on successive post-warrant review of a sentence final since 2001, faced dispositive state procedural bars, and closed in a routine bare denial with no noted dissents or broader doctrinal impact (`gemini-baseline`'s `big_case_score = 0.28` is reasonably close to this low-salience read).

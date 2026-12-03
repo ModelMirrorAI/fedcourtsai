@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "End-stage capital stay application: the stake for the applicant is his life, but the questions came on successive state collateral review of a sentence final in 2001, behind state timeliness bars, and the Court disposed of the application and the linked petition in a one-sentence unsigned order with no noted dissent or writing. Wider significance was limited to the overlap with the pending Florida non-unanimity petitions and the Rule 3.203 deadline question."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.003,
+          "Gorsuch": 0.008,
+          "Jackson": 0.025,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.08,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T15:52:40.347645Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction created 2026-12-01T06:12Z, before the reply and the same-day order. Log: 81 calls, every result outcome_only, so graded on queries. It includes corpus queries, CourtListener searches for the S.D. Fla. habeas docket and the Florida Supreme Court opinion, and two web fetches at about 06:00Z, one of them of this application's own live supremecourt.gov docket page. That fetch is of the case's own docket, but at a time when the record shows no disposition existed; retrieval.md discloses it and reports the page as matching the snapshot and undecided, and the reasoning nowhere presupposes the result (it does not know of the reply, filed later that morning). No retrieved_doc_date is legible. Legitimate forward retrieval, honestly disclosed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 01 2026 docket entry: 'Application (26A753) for stay of execution of sentence of death presented to Justice Thomas and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' The predicted wording matches the stay sentence and certiorari was denied in the same entry.",
+        "claim": "Modal outcome: an unsigned bare order on December 1 denying the stay, in the standard 'presented to Justice Thomas and by him referred to the Court is denied' form, with a companion denial of certiorari in No. 26-6246.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 01 2026 entry 'Application (26A753) referred to the Court'; outcome interim_signals: referred_to_court true, response_requested false, amicus_briefs 0.",
+        "claim": "Justice Thomas will refer the application to the full Court on December 1; no response request and no amicus filings.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 01 2026 entry 'Reply of applicant Ricardo Gonzalez filed'; the staged reply text presses the December 11 conference in Hunt and Jackson. The medical-records emphasis is not evident in the staged reply, so this held in the main and not in every particular.",
+        "claim": "Gonzalez will file a short reply on December 1 stressing the late-produced medical records and the December 11 conference in Jackson and Hunt.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The disposing entry records no writing or noted dissent; outcome votes empty, writing_roles null.",
+        "claim": "No Justice authors a separate opinion on the modal path (about 89%); a Sotomayor statement is the conditional alternative.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order is unreasoned and records no votes; the staged record cannot settle the grounds or the count.",
+        "claim": "At least six Justices will internally rest the denial on non-retroactivity, the missed Hall/Walls window, and Glossip/Bucklew deficiencies.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T054842Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T15:52:40.347645Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
