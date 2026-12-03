@@ -567,6 +567,23 @@ def test_only_the_code_scanning_result_check_may_be_late(tmp_path: Path) -> None
             _run_of("Dependency review", "in_progress", None, app="github-advanced-security"),
         ),
         "a required check not yet reported": _checks(_run_of("gate"), _scanning_result()),
+        # Grouped by app and name, so the finished result check does not stand
+        # in for the Actions job of the same name.
+        "an Actions job behind a finished result check of its name": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("CodeQL", "in_progress", None, id_=2),
+            _scanning_result("completed", "success"),
+        ),
+        "a rerun of a result check that failed": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("CodeQL", "completed", "failure", id_=5, app="github-advanced-security"),
+            _scanning_result(),
+        ),
+        "a cancelled result check": _checks(
+            _run_of("gate"), _run_of("paths"), _scanning_result("completed", "cancelled")
+        ),
     }
     for i, (case, checks) in enumerate(held.items()):
         proc, calls, _ = _run(
@@ -578,6 +595,27 @@ def test_only_the_code_scanning_result_check_may_be_late(tmp_path: Path) -> None
         assert proc.returncode == 0, (case, proc.stderr)
         assert not _merges(calls), case
         assert "checks still running" in proc.stderr, case
+
+
+def test_a_refusal_past_the_late_check_says_what_was_not_heard(tmp_path: Path) -> None:
+    proc, calls, _ = _run(
+        tmp_path,
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [REFUSED]},
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "0"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert len(_merges(calls)) == 2
+    assert "every check concluded but the code scanning result check" in proc.stderr
+
+
+def test_a_malformed_grace_is_refused_before_any_call(tmp_path: Path) -> None:
+    proc, calls, _ = _run(
+        tmp_path,
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [MERGED]},
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "soon"},
+    )
+    assert proc.returncode == 2
+    assert not calls
 
 
 def test_a_superseded_cancelled_run_is_not_a_failure(tmp_path: Path) -> None:
