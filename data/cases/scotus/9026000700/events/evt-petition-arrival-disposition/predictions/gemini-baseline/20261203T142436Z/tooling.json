@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000700",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "web_fetch",
+    "google_web_search"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number (immediately surfaced the Oct. 1, 2026 cert grant in lead companion No. 26-104 and held companions)",
+    "provisioned decision-below.txt and lower-court-docket.txt despite Rule 34.6 paper_only_filings",
+    "frozen cert_anchor and cert_amicus_line in record/context.json"
+  ],
+  "gaps": [
+    "fedcourts query lacks a case-name substring or counsel/party filter, requiring docket-number lookups once companion numbers are identified",
+    "decision-below.txt was truncated at 153 KB near the end of the dissent, and CourtListener opinion 11429049 had no extracted plain/html text via read_document"
+  ],
+  "notes": "Having companion docket numbers in footnote 1 and page 9 of decision-below.txt paired cleanly with fedcourts query --docket-number."
+}

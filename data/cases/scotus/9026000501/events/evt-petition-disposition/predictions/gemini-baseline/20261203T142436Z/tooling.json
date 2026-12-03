@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000501",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "Provisioned full-text filings (petition, BIO, reply, published CA6 opinion) and lower-court docket summary",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json alongside same-question.json",
+    "CourtListener MCP search_document for verifying whether Romero (10th Cir.) actually split with Diaz (2d Cir.) on Heien"
+  ],
+  "gaps": [
+    "metrics/statpack.md renders sal-v9 on the primary segment table while new placements carry sal-v10 from alt_segments in statpack.json",
+    "fedcourts query --judge matches lower-court rows rather than originating-panel metadata on SCOTUS cert rows"
+  ],
+  "notes": "All provisioned documents had complete, non-empty text; CourtListener MCP search_document quickly resolved the central circuit-split claim without needing full opinion downloads."
+}

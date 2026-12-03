@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000645",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_read_document",
+    "google_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "record/context.json pre-pooled cert_anchor (sal-v10) and cert_amicus_line",
+    "fedcourts query --docket-number (pulled No. 24-1180 Thomas v. Humboldt County and open companion No. 26-647 Swan Energy)",
+    "CourtListener MCP search_document/read_document on 2021 COA 117 to verify Seventh Amendment omission after appendix.txt cap truncation"
+  ],
+  "gaps": [
+    "appendix.txt hit the 150k-char cap at page 97 of 496, cutting off the 2023 Colorado Supreme Court opinion (529 P.3d 599) and the 2016 trial-court order striking jury demand (App. 486a)",
+    "fedcourts query has no counsel/attorney filter and same-question.json did not yet index undistributed companion petition No. 26-647",
+    "metrics/statpack.md salience-band table heading renders sal-v9 while context.json froze sal-v10"
+  ],
+  "notes": "Combining corpus docket lookups (No. 24-1180 and open companion No. 26-647) with lower-court opinion inspection proved critical to uncovering Petitioners' appellate forfeiture of Seventh Amendment incorporation in 2021 COA 117 and 2023 CO 23."
+}

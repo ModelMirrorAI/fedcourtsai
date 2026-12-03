@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000500",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The Markdown statpack displays sal-v9, while the cell context uses sal-v10. Across OT2017–OT2025 the JSON rows for both versions reproduce the same private-petitioner floor of 656 grants among 12,668 resolved petitions. The frozen anchor was usable."
+    }
+  ]
+}
