@@ -714,7 +714,7 @@
     },
     {
       "conference": "2026-12-11",
-      "petitions": 123
+      "petitions": 126
     },
     {
       "conference": "2027-01-08",
@@ -761,8 +761,8 @@
       {
         "alarms": [],
         "checked_on": "2026-12-03",
-        "cursor": 784,
-        "frontier": 784,
+        "cursor": 785,
+        "frontier": 785,
         "holes": 2,
         "holes_reprobed": 2,
         "holes_serving": [],
@@ -784,5 +784,5 @@
   "next_conference_petitions": 303,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 964
+  "watchlist": 967
 }
