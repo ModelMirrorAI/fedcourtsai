@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Staged blinded candidates with retrieval logs",
+    "Committed statpack applicant-class table for checking base-rate figures",
+    "Snapshot order text and outcome interim_signals"
+  ],
+  "gaps": [],
+  "notes": "Simple forward interim cell; all three candidates called the denial. The companion application's disposition is not in this docket's record, so one forecast claim stayed unresolved."
+}
