@@ -900,8 +900,8 @@ assume no role and mint no App token; by its decision-below job,
 step-scoped to its dry-run step, in a job that holds the read-only role for
 its corpus pull and mints no App token; by the MCP
 sidecar composite's launch step — the cells', `integration-test`'s
-engine-smoke **codex** leg, its engine-actions-smoke legs and each
-repro-family leg, all of which wire the same sidecar to exercise it —
+engine-smoke **codex** leg, its engine-actions-smoke and engine-tool-smoke
+legs and each repro-family leg, all of which wire the same sidecar to exercise it —
 whose background `mcp-serve` process serves agent
 retrieval over localhost, the cells having no REST fallback, so no agent step
 carries the token and no client config file does either; unset degrades the
@@ -1396,6 +1396,25 @@ far from this agent as it does from a production one. The line to hold is that
 a repro leg may present a real record and nothing else may: a leg that wanted a
 real record *and* a probe's exemption from the cell posture would be neither.
 
+The **tool probe** (`engine-tool-smoke`) is bounded a third way, by where it
+runs. It shares the boot probe's invocation blocks and so its inherited
+environment, and it reads what a web search and a CourtListener search return,
+which is text nobody here wrote: the fixed-input invariant cannot hold for it.
+The claude and gemini blocks give the agent no separation from the job's
+environment (the codex block runs a separate account), so no step-level strip
+would be a boundary. The leg therefore refuses, as the job's first step and
+before any engine is installed or any key read, every environment but `prod`,
+on the expression the job itself binds. Under `prod` its shape is a production
+cell's: an agent with the cells' tools reading retrieved text, one OIDC
+exchange from the read-only role and from the model providers' federated
+sign-ins, as a cell's agent is, behind the cells' own pre-agent `AWS_*`
+tripwire. What it adds to a cell's reach is the off-ledger spend record its
+job writes afterwards, bounded as every such record is. Under `staging` it does
+not run, so the write-capable role is never in reach of an agent reading
+retrieved text. What that costs is stated rather than hidden: the tool probe
+cannot run against a promotion candidate, only against `main` once the
+candidate has landed.
+
 What corrupting it *costs* is a coupling worth stating rather than
 discovering. With the `staging` environment pointed at the seeded pair (the
 runbook's step 5, done), **the coupling is
@@ -1514,7 +1533,7 @@ localhost URL and no token. (For codex that generated file is the whole
 `$CODEX_HOME/config.toml`, so it carries the cell's permission profile —
 workspace filesystem plus network for spawned commands — beside the sidecar
 URL; codex reads no other trusted configuration layer, and the file still holds
-no credential.) Every engine-actions-smoke leg reads that same one,
+no credential.) Every engine-actions-smoke and engine-tool-smoke leg reads that same one,
 for the same reason and by the same route: each drives the cell's invocation
 block, which names the client config the composite's sidecar serves — and so
 does each repro-family leg, which drives that same block against a real
@@ -1579,8 +1598,8 @@ back-test replay cell.
 ### Claude cells sign in by workload identity federation
 
 The Claude cells (`run-predict`'s and `run-evaluate`'s claude-code-action
-step), `integration-test`'s engine-actions-smoke Claude leg, which invokes
-the cells' action the way they do, and the Claude cells the repository drives
+step), `integration-test`'s engine-actions-smoke and engine-tool-smoke Claude
+legs, which invoke the cells' action the way they do, and the Claude cells the repository drives
 through the bare CLI (the back-test's replays and the engine-smoke cascade,
 below) sign in to the Claude API by Anthropic
 workload identity federation, and by nothing else: no workflow names an
@@ -1707,7 +1726,7 @@ read them; what it carries away expires within minutes.
 ### Codex cells sign in by workload identity federation
 
 The codex-action steps (`run-predict`'s and `run-evaluate`'s Codex cells, and
-`integration-test`'s engine-actions-smoke Codex leg and application-repro leg,
+`integration-test`'s engine-actions-smoke and engine-tool-smoke Codex legs and application-repro leg,
 which invoke the action the way the cells do) sign in to the OpenAI API by
 workload identity federation wherever the bound environment holds the three
 OpenAI federation **variables**: the workload identity provider, the service

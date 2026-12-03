@@ -1486,6 +1486,17 @@ def _migrate_cases(conn: sqlite3.Connection) -> None:
         "ON cases(court, case_id, docket_number, vided_amicus) "
         "WHERE vided_amicus IS NOT NULL"
     )
+    # The merits-judgment filter (`PriorQuery.merits_judgment`) reads only the
+    # rows carrying a parsed merits judgment, a few hundred among the SCOTUS
+    # scope's hundreds of thousands, so a partial index holding exactly those
+    # rows, newest judgment first, makes the filter a short ordered walk; on
+    # the ranged backend, a few pages rather than every row in scope. Created
+    # here for the same reason as the indexes above.
+    conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_cases_merits_judged "
+        "ON cases(court, merits_decided DESC, case_id) "
+        "WHERE merits_judgment IS NOT NULL"
+    )
 
 
 def _migrate_live_cursors(conn: sqlite3.Connection) -> None:
@@ -4444,6 +4455,20 @@ def stamp_predict_queued(conn: sqlite3.Connection, case_ids: Iterable[str], day:
 DEFAULT_PRIOR_LIMIT = 20
 
 
+#: The ``merits_judgment`` filter value that admits every judged row, whatever
+#: its judgment.
+MERITS_JUDGMENT_ANY = "any"
+
+#: The shortest caption text a ``case_name`` filter matches on. Below it the
+#: text is a fragment of most captions ("v.", "of") and narrows nothing.
+CASE_NAME_MIN_CHARS = 3
+
+
+def merits_judgment_tokens() -> tuple[str, ...]:
+    """The values a ``merits_judgment`` filter accepts, ``any`` first."""
+    return (MERITS_JUDGMENT_ANY, *(judgment.value for judgment in Judgment))
+
+
 class PriorQuery(BaseModel):
     """Structured filter for retrieving a handful of relevant priors.
 
@@ -4491,6 +4516,29 @@ class PriorQuery(BaseModel):
     )
     disposition: Disposition | None = Field(
         default=None, description="Restrict to one realized outcome label."
+    )
+    merits_judgment: str | None = Field(
+        default=None,
+        description="Restrict to rows carrying a parsed merits judgment: one "
+        "`Judgment` value (`reversed`, `vacated`, `affirmed`, …) for that "
+        "judgment alone, or `any` for every judged row. The filter reads what "
+        "the caller is handed: under a replay clock a judgment that does not "
+        "provably precede the clock is withheld from the row "
+        "(`_mask_post_clock_merits`), and a row whose judgment is withheld does "
+        "not match, so the filter never admits a row by a judgment its caller "
+        "may not see. Matching rows rank by `merits_decided`, newest first, "
+        "rather than by the petition-stage date. The judged rows include the "
+        "summary dispositions (a GVR carries `vacated`), which `disposition` "
+        "tells apart: `granted` leaves the GVRs out.",
+    )
+    case_name: str | None = Field(
+        default=None,
+        min_length=CASE_NAME_MIN_CHARS,
+        max_length=120,
+        description="Keep the rows whose caption contains this text, compared "
+        "case-insensitively: a known-case lookup by a party's name (`Macquarie`). "
+        "Requires `merits_judgment`, which bounds the read to the judged rows; "
+        "a caption match over a whole court scope would visit every row in it.",
     )
     era: str | None = Field(
         default=None,
@@ -4572,6 +4620,37 @@ class PriorQuery(BaseModel):
         if normal is None:
             raise ValueError(f"docket_number {value!r} names no docket number")
         return normal
+
+    @field_validator("merits_judgment")
+    @classmethod
+    def _known_merits_judgment(cls, value: str | None) -> str | None:
+        """Refuse a judgment outside the vocabulary rather than match nothing."""
+        if value is None or value == MERITS_JUDGMENT_ANY:
+            return value
+        return Judgment(value).value
+
+    @field_validator("case_name")
+    @classmethod
+    def _stripped_case_name(cls, value: str | None) -> str | None:
+        """Hold the caption text trimmed, refusing one too short to narrow anything."""
+        if value is None:
+            return None
+        text = " ".join(value.split())
+        if len(text) < CASE_NAME_MIN_CHARS:
+            raise ValueError(
+                f"case_name needs at least {CASE_NAME_MIN_CHARS} characters to match on"
+            )
+        return text
+
+    @model_validator(mode="after")
+    def _case_name_needs_merits_judgment(self) -> PriorQuery:
+        """Refuse a caption match with no judged-row bound: it would walk the scope."""
+        if self.case_name is not None and self.merits_judgment is None:
+            raise ValueError(
+                "a case_name match needs merits_judgment (e.g. merits_judgment='any'): "
+                "it is served over the judged rows only"
+            )
+        return self
 
     @model_validator(mode="after")
     def _docket_number_needs_court(self) -> PriorQuery:
@@ -5223,15 +5302,71 @@ def _term_bar_refuses_number(query: PriorQuery) -> bool:
     return term is not None and term >= query.decided_before
 
 
+def merits_recency_key(row: CorpusRow) -> tuple[int, int]:
+    """Sort key putting the newest merits judgment first, undated ones last.
+
+    The :func:`recency_key` shape on ``merits_decided``: a judged prior ranks
+    by when the Court decided it, not by the grant a Term or two earlier.
+    """
+    if row.merits_decided is not None:
+        return (0, -row.merits_decided.toordinal())
+    return (1, 0)
+
+
+def _matches_merits_filters(row: CorpusRow, query: PriorQuery) -> bool:
+    """Whether one masked row passes the query's merits-judgment and caption filters.
+
+    Read off the row the caller is handed, after the replay mask: a judgment
+    the clock withheld is ``None`` here and matches nothing, so a clocked
+    filter cannot admit a row by a judgment that postdates the clock. The
+    caption is compared case-insensitively as a substring.
+    """
+    if query.merits_judgment is not None:
+        if row.merits_judgment is None:
+            return False
+        if query.merits_judgment not in (MERITS_JUDGMENT_ANY, row.merits_judgment):
+            return False
+    if query.case_name is not None:
+        return query.case_name.casefold() in row.case_name.casefold()
+    return True
+
+
+#: The partial index over the rows carrying a parsed merits judgment, newest
+#: judgment first. The merits-judgment filter scans it instead of the scope,
+#: and the miss note counts from it; both first confirm it exists, since a
+#: blob written before it carries none.
+MERITS_JUDGED_INDEX = "idx_cases_merits_judged"
+
+
+def _merits_scan(conn: ReadConnection, query: PriorQuery, clauses: list[str]) -> tuple[str, str]:
+    """The ``FROM`` source and ``WHERE`` a merits-judgment filter scans.
+
+    Every row the filter can match carries a judgment, so the partial index
+    over the judged rows holds all of them: a few hundred entries against the
+    scope's every row. Pinned for the reason :func:`_overlap_scan` pins: the
+    table statistics say nothing about how few rows are judged. A blob with no
+    such index is scanned as an overlap query's scope is.
+    """
+    where = f" WHERE {' AND '.join(clauses)}"
+    if _has_index(conn, MERITS_JUDGED_INDEX):
+        return f"cases INDEXED BY {MERITS_JUDGED_INDEX}", where
+    if query.court is not None:
+        return "cases INDEXED BY idx_cases_court", where
+    return "cases", where
+
+
 def _rank_scored(records: Iterable[Any], query: PriorQuery, limit: int) -> list[CorpusRow]:
     """The scored ranking over a candidate stream: relevance, then recency, then case id.
 
     Screens each record through the derived filters, masks it for the replay
-    clock, requires the overlap filters where given, and keeps the best
-    ``limit``.
+    clock, requires the overlap filters and the merits filters where given, and
+    keeps the best ``limit``. Under a ``merits_judgment`` filter recency is the
+    judgment's date (:func:`merits_recency_key`), read off the masked row: a
+    row that got this far carries a judgment the clock passed.
     """
     want_judges = set(query.judges)
     want_citations = set(query.citations)
+    judged = query.merits_judgment is not None
     scored: list[tuple[int, tuple[int, int], str, CorpusRow]] = []
     for record in records:
         stored = _from_record(record)
@@ -5248,10 +5383,43 @@ def _rank_scored(records: Iterable[Any], query: PriorQuery, limit: int) -> list[
             continue
         if want_citations and not citation_overlap:
             continue
+        if not _matches_merits_filters(row, query):
+            continue
         score = len(judge_overlap) + len(citation_overlap)
-        scored.append((-score, recency_key(stored), row.case_id, row))
+        recency = merits_recency_key(row) if judged else recency_key(stored)
+        scored.append((-score, recency, row.case_id, row))
     scored.sort(key=lambda item: (item[0], item[1], item[2]))
     return [row for *_, row in scored[:limit]]
+
+
+def _exact_clauses(query: PriorQuery) -> tuple[list[str], list[object]]:
+    """The SQL clauses, and their parameters, for the query's exact-match filters."""
+    clauses: list[str] = []
+    params: list[object] = []
+    if query.court is not None:
+        clauses.append("court = ?")
+        params.append(query.court)
+    if query.topic is not None:
+        clauses.append("topic = ?")
+        params.append(query.topic)
+    if query.disposition is not None:
+        clauses.append("disposition = ?")
+        params.append(Disposition(query.disposition).value)
+    if query.resolved_only:
+        # Match the rotation's closed-case reading: a decision date closes a
+        # case even when no disposition label was ever machine-derived —
+        # otherwise decided-but-unlabeled rows are invisibly excluded from
+        # precedent retrieval.
+        clauses.append("(disposition IS NOT NULL OR date_decided IS NOT NULL)")
+    if query.merits_judgment is not None:
+        # Row-identical narrowing: the Python filter reads the masked row and
+        # can only drop more. The judgment value rides the SQL too, so a
+        # one-judgment filter reads that judgment's rows alone.
+        clauses.append("merits_judgment IS NOT NULL")
+        if query.merits_judgment != MERITS_JUDGMENT_ANY:
+            clauses.append("merits_judgment = ?")
+            params.append(query.merits_judgment)
+    return clauses, params
 
 
 def retrieve_priors(
@@ -5277,6 +5445,10 @@ def retrieve_priors(
     cannot overlap a non-empty want-set, so that index holds every row the
     filter can match and the scan is bounded to it rather than to the scope.
 
+    A ``merits_judgment`` filter is bounded the same way, by the partial index
+    over the judged rows, and ranks by the judgment's date; ``case_name`` then
+    narrows those rows by caption.
+
     A ``docket_number`` lookup resolves its rows first
     (:func:`docket_number_rowids`) and narrows them by primary key, then ranks
     them on the scored path, under the same screens and replay mask.
@@ -5289,23 +5461,7 @@ def retrieve_priors(
     """
     if limit <= 0:
         return []
-    clauses: list[str] = []
-    params: list[object] = []
-    if query.court is not None:
-        clauses.append("court = ?")
-        params.append(query.court)
-    if query.topic is not None:
-        clauses.append("topic = ?")
-        params.append(query.topic)
-    if query.disposition is not None:
-        clauses.append("disposition = ?")
-        params.append(Disposition(query.disposition).value)
-    if query.resolved_only:
-        # Match the rotation's closed-case reading: a decision date closes a
-        # case even when no disposition label was ever machine-derived —
-        # otherwise decided-but-unlabeled rows are invisibly excluded from
-        # precedent retrieval.
-        clauses.append("(disposition IS NOT NULL OR date_decided IS NOT NULL)")
+    clauses, params = _exact_clauses(query)
     where = f" WHERE {' AND '.join(clauses)}" if clauses else ""
 
     if query.docket_number is not None:
@@ -5331,9 +5487,18 @@ def retrieve_priors(
         # that shape keeps the Python ranking, which scans exactly as it always
         # did.
         sortable = not _screens_in_python(query) or query.court is not None
-        if not query.judges and not query.citations and sortable:
+        judged = query.merits_judgment is not None
+        if not query.judges and not query.citations and not judged and sortable:
             return _retrieve_priors_ranked(conn, query, where, params, limit)
-        source, where = _overlap_scan(conn, query, clauses, want_citations=bool(query.citations))
+        if judged and not query.citations:
+            # The judged rows are a few hundred, and their own ranking (newest
+            # judgment first) is not the recency index's, so they take the
+            # scored path off their partial index.
+            source, where = _merits_scan(conn, query, clauses)
+        else:
+            source, where = _overlap_scan(
+                conn, query, clauses, want_citations=bool(query.citations)
+            )
 
     return _rank_scored(conn.execute(f"SELECT * FROM {source}{where}", params), query, limit)
 
@@ -5464,6 +5629,58 @@ def docket_number_miss_note(query: PriorQuery) -> str:
     )
 
 
+def merits_judged_rows(conn: ReadConnection, court: str | None) -> tuple[int, date | None] | None:
+    """How many rows in the court scope carry a merits judgment, and the earliest.
+
+    Index-served off :data:`MERITS_JUDGED_INDEX`, as :func:`citation_rows` is
+    off its own; ``None`` where the blob predates the index, since counting
+    without it is the scope walk the count exists to avoid.
+    """
+    if not _has_index(conn, MERITS_JUDGED_INDEX):
+        return None
+    where = " WHERE court = ? AND" if court is not None else " WHERE"
+    params: list[object] = [court] if court is not None else []
+    row = conn.execute(
+        f"SELECT count(*) AS n, min(merits_decided) AS earliest "
+        f"FROM cases INDEXED BY {MERITS_JUDGED_INDEX}{where} merits_judgment IS NOT NULL",
+        params,
+    ).fetchone()
+    earliest = row["earliest"]
+    return int(row["n"]), date.fromisoformat(str(earliest)[:10]) if earliest else None
+
+
+def merits_filter_miss_note(conn: ReadConnection, query: PriorQuery) -> str:
+    """The word said when a merits-judgment filter comes back empty.
+
+    The judged rows are the decisions the live channel and the back-fill
+    walked, which start at a known Term, so an empty result for a named older
+    precedent means the corpus does not reach that far rather than that no
+    such decision exists. An unclocked note says how many judged rows the
+    scope holds and from when. A clocked one says only that the clock
+    withholds later judgments: the count would be of rows the caller may not
+    see.
+    """
+    scope = query.court if query.court is not None else "any court"
+    head = f"merits-judgment filter: no judged row matched in scope ({scope})"
+    if query.decided_before is not None or query.decided_before_day is not None:
+        return (
+            f"{head} — the other filters screened every judged row, or the replay "
+            "clock withholds its judgment (a judgment that does not provably "
+            "precede the clock is never matched)"
+        )
+    population = merits_judged_rows(conn, query.court)
+    if population is None:
+        return f"{head} — the other filters screened every row carrying a merits judgment"
+    rows, earliest = population
+    since = f", the earliest decided {earliest.isoformat()}" if earliest is not None else ""
+    return (
+        f"{head} — {rows} row(s) in scope carry a merits judgment{since}; a decision "
+        "before that is not held as a judged row, so an empty result for an older "
+        "precedent means the corpus does not reach it, not that it does not exist. "
+        "The CourtListener MCP server finds a decided case by case name and court"
+    )
+
+
 def sparse_filter_coverage(
     conn: ReadConnection, query: PriorQuery, *, skip_citations: bool = False
 ) -> list[str]:
@@ -5479,7 +5696,8 @@ def sparse_filter_coverage(
     sparse filter is in use. Callers surface the notes only on empty results,
     so the two count queries are paid on the already-wasted path. A
     docket-number lookup that came back empty gets
-    :func:`docket_number_miss_note`, which counts nothing.
+    :func:`docket_number_miss_note`, which counts nothing, and an empty
+    merits-judgment filter :func:`merits_filter_miss_note`.
 
     ``skip_citations`` is for the caller that already said it: the citation
     sentinel (:func:`sparse_citation_notice`) reads the same population before
@@ -5511,6 +5729,8 @@ def sparse_filter_coverage(
         )
     if query.docket_number is not None:
         notes.append(docket_number_miss_note(query))
+    if query.merits_judgment is not None:
+        notes.append(merits_filter_miss_note(conn, query))
     if query.topic is not None:
         populated, total = _scope_coverage(conn, "topic IS NOT NULL", where, params)
         notes.append(

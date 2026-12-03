@@ -288,11 +288,30 @@ jobs:
             done
             return 1
           }
-          # Bounded candidate set: one page of recent completed runs, narrowed to
-          # a 48-hour window — the window is the real bound, and the page is sized
-          # so a day's predict cycles cannot push a stranded run out of view
-          # before the re-queue it must catch. CUTOFF travels as jq's environment
-          # rather than being interpolated into the query program. The window's
+          # Bounded candidate set: one page of this workflow's recent runs,
+          # narrowed to a 48-hour window — the window is the real bound, and
+          # the page is sized so a day's predict cycles cannot push a stranded
+          # run out of view before the re-queue it must catch. CUTOFF travels
+          # as jq's environment rather than being interpolated into the query
+          # program.
+          #
+          # The listing carries NO status filter, and the reason is the round
+          # this guard most needs to see. The serializing group starts a queued
+          # round seconds after the round ahead of it ends, and a listing
+          # narrowed to completed runs does not hold a run that completed that
+          # recently — so a filter would hide exactly the predecessor whose
+          # open collect PR this plan must wait on. An unfiltered listing has held
+          # that run since it was created, whatever its row says about status,
+          # and nothing below trusts the row for more: `collect`'s conclusion
+          # is read from the run's own jobs. This run is left out by id, since
+          # it is the one run that is legitimately unfinished here; any other
+          # unfinished run is queued behind this one, and is judged like every
+          # other candidate: a first attempt has no cell artifact and adds
+          # nothing, and a queued re-run is read by its `collect` and its PR.
+          # A run the row does not show as completed has
+          # no settled end, so its window closes at the listing's own clock
+          # rather than at a possibly stale update time — wide, never narrow,
+          # which is the direction the run-to-PR join tolerates. The window's
           # lower bound is the EARLIER of creation and start: `run_started_at`
           # resets on a re-run, and rerunning `collect` is this guard's own
           # remedy, so taking it alone would move the window past the run id its
@@ -388,11 +407,14 @@ jobs:
               echo "::warning::stranded-run guard could not record which merged collect PRs this checkout holds; each reads as landed"
             fi
           fi
-          api candidate-runs.tsv "repos/${REPO}/actions/workflows/run-predict.yml/runs?status=completed&per_page=50" \
-            --jq '.workflow_runs[] | select(.created_at > env.CUTOFF) | [.id, ([.created_at, (.run_started_at // .created_at)] | min), .updated_at] | @tsv' \
+          LISTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
+            || degraded "could not read the clock for the run listing"
+          export LISTED_AT
+          api candidate-runs.tsv "repos/${REPO}/actions/workflows/run-predict.yml/runs?per_page=50" \
+            --jq '.workflow_runs[] | select(.created_at > env.CUTOFF) | select((.id | tostring) != (env.GITHUB_RUN_ID // "")) | [.id, ([.created_at, (.run_started_at // .created_at)] | min), (if .status == "completed" then .updated_at else env.LISTED_AT end), (.status // "")] | @tsv' \
             || degraded "could not list this workflow's recent runs"
           : > census.ndjson
-          while IFS=$'\t' read -r run started updated; do
+          while IFS=$'\t' read -r run started updated _status; do
             [ -n "$run" ] || continue
             # Did any `collect` job on that run conclude success? `filter=latest`
             # is the default made explicit, and it is what makes the guard
@@ -425,6 +447,28 @@ jobs:
             || degraded "could not assemble the census"
           echo "candidate cell artifact(s): $(jq 'length' stranded-artifacts.json)"
           echo "collect PR(s) in view: $(jq 'length' collect-prs.json 2>/dev/null || echo 'arm off')"
+          echo "candidate run(s) listed: $(wc -l < candidate-runs.tsv), of which not shown as completed: $(awk -F'\t' '$4 != "completed"' candidate-runs.tsv | wc -l)"
+
+      # What the guard saw, kept beside the run: the withholds are printed, but
+      # a cell the guard did NOT withhold leaves no trace of why, and the three
+      # files that would say are gone with the runner. Run and PR metadata
+      # only — run ids, windows and statuses, artifact names, and PR numbers,
+      # head refs and states — all public, with the PR bodies never fetched. Named outside the `predict-` prefix the census
+      # and `collect` key on. Never the reason a round does not start.
+      - name: Keep the census for diagnosis
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          # One per attempt, so a re-run keeps the first attempt's census.
+          name: plan-census-${{ github.run_attempt }}
+          path: |
+            stranded-artifacts.json
+            collect-prs.json
+            candidate-runs.tsv
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
       - name: Build predictor x case x event matrix
         id: plan
@@ -1407,10 +1451,16 @@ jobs:
           # `fedcourts cell-policy --engine claude-code`, held equal to it by
           # tests/test_cell_policy.py, and a deny rule holds under
           # bypassPermissions.
+          # ENABLE_TOOL_SEARCH=false puts every tool's definition in the
+          # request itself. Left to its default the CLI lists the MCP and web
+          # tools by name only and makes the model load one through a search tool
+          # before it can call it, a step the codex and gemini cells do not
+          # have: they are handed the CourtListener tools directly.
           settings: |
             {
               "env": {
-                "ENABLE_PROMPT_CACHING_1H": "1"
+                "ENABLE_PROMPT_CACHING_1H": "1",
+                "ENABLE_TOOL_SEARCH": "false"
               },
               "permissions": {
                 "deny": [
@@ -1508,12 +1558,18 @@ jobs:
           FEDCOURTS_CORPUS_BACKEND: service
           # No CourtListener token on the agent step (see the Claude step): MCP is
           # the only live-CL path and there is no REST fallback.
-          # `uv` runs as codexcell: pin its cache into that account's home (the
-          # runner owns `~/.cache`), and never sync — the runner built `.venv`
-          # with `uv sync --locked` at setup and owns it, so codexcell reads it
-          # but must not write it. Both carried across the hop by the same
-          # env_keep pass.
-          UV_CACHE_DIR: /home/codexcell/.cache/uv
+          # `uv` runs as codexcell inside the cell's sandbox, whose only
+          # writable roots are the checkout, `/tmp` and `$TMPDIR`: the account's
+          # home is read-only there, so a cache under it stops every `uv run`
+          # until the cell points the cache elsewhere by hand. Pin it under
+          # `/tmp`, in a directory only this step's commands use (the runner
+          # user's own `uv` keeps its default cache, so nothing the cell writes
+          # here is read by a later step). The name carries no engine or
+          # account, since the path shows up in the cell's logged commands. And
+          # never sync — the runner built `.venv` with `uv sync --locked` at
+          # setup and owns it, so codexcell reads it but must not write it. Both
+          # carried across the hop by the same env_keep pass.
+          UV_CACHE_DIR: /tmp/fedcourts-uv-cache
           UV_NO_SYNC: "1"
           # No `CODEX_HOME`: the `sudo -u` hop cannot carry it, so the action
           # derives codexcell's own `~/.codex` for the config and the session
@@ -2311,7 +2367,7 @@ jobs:
     # recovery). If 50 proves short, the durable fixes are re-minting the
     # token between download and aggregation, or scoping the per-kind
     # validate to the run's changed paths — not a bigger number.
-    timeout-minutes: 120
+    timeout-minutes: 135
     environment: prod
     permissions:
       contents: write # commit the run's predictions to a branch
@@ -2530,9 +2586,10 @@ jobs:
 
       - name: Merge the run PR once its checks pass
         if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.collect.outputs.merge-targets != '' }}
-        # The script waits up to 20 minutes; the required checks on a run PR
-        # take a few.
-        timeout-minutes: 25
+        # The script waits up to 35 minutes: the required checks on a run PR
+        # take a few, but a run PR left open holds its cells out of the rounds
+        # that follow, so a slow day's checks are waited out.
+        timeout-minutes: 40
         shell: bash
         env:
           GH_TOKEN: ${{ steps.merge-token.outputs.token }}
@@ -2548,7 +2605,7 @@ jobs:
           git show "${GITHUB_SHA}:scripts/merge-when-green.sh" > "$script"
           while read -r pr sha; do
             [ -n "${pr:-}" ] || continue
-            bash "$script" "$pr" "$sha" < /dev/null
+            MERGE_WAIT_SECONDS=2100 bash "$script" "$pr" "$sha" < /dev/null
           done <<<"$MERGE_TARGETS"
 
   # The drain chain. A round that a cap stopped short of the backlog

@@ -95,6 +95,7 @@ from . import (
     statpack_history,
     summaries,
     term_calendar,
+    tool_reach,
     tool_usage,
     window_records,
     write_confinement,
@@ -12825,6 +12826,106 @@ def tool_usage_command(
     )
 
 
+@app.command("tool-reach")
+def tool_reach_command(
+    days: Annotated[
+        int,
+        typer.Option(min=1, help="Window length in calendar days, ending on --as-of."),
+    ] = tool_reach.TOOL_REACH_DEFAULT_DAYS,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Last day of the window, YYYY-MM-DD (default: today, UTC)."),
+    ] = None,
+    role: Annotated[
+        UsageRole, typer.Option(help="Which cells to read: predictor or evaluator.")
+    ] = UsageRole.predictor,
+    markdown_out: Annotated[
+        Path | None, typer.Option(help="Write the Markdown table here (e.g. a run summary).")
+    ] = None,
+    check: Annotated[
+        bool,
+        typer.Option(
+            "--check",
+            help="Exit 1 when any actor stopped reaching a tool family; "
+            "exit 3 when no actor has cells enough to judge.",
+        ),
+    ] = False,
+) -> None:
+    """Report whether each actor's recent cells still reach each kind of tool.
+
+    Reads the committed ``retrieval_log.json`` files whose run id falls in the
+    window and counts, per actor, the cells that called anything in each tool
+    family: the open web, the manifest (CourtListener) tools, the shell, and
+    ``fedcourts query``, each beside the same count over the window of equal
+    length just before. A family no cell reached across
+    ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``stopped`` where the
+    actor's earlier cells reached it in at least
+    ``tool_reach.TOOL_REACH_HISTORY_RATE`` of them, and ``silent`` where they
+    did not; a zero over fewer cells is ``thin`` and is not evidence. Only
+    ``stopped`` is an alarm. Reads ``data/`` only, so it runs offline.
+
+    A stopped family is a prompt to read one cell's engine log, not a
+    diagnosis: the log records calls, so it cannot tell a tool that is no
+    longer offered from one that is declined or blocked.
+    """
+    last: date | None = None
+    if as_of is not None:
+        try:
+            last = date.fromisoformat(as_of)
+        except ValueError:
+            typer.echo("tool-reach: --as-of is a date, YYYY-MM-DD.", err=True)
+            raise typer.Exit(2) from None
+    reach = tool_reach.build_tool_reach(get_settings().data_root, as_of=last, days=days, role=role)
+    markdown = tool_reach.render_tool_reach_markdown(reach)
+    if markdown_out is not None:
+        write_text(markdown_out, markdown)
+    typer.echo(markdown)
+    typer.echo(
+        f"tool-reach: {sum(e.cells for e in reach.actors)} cell(s), "
+        f"{len(reach.actors)} actor(s), {len(reach.stopped)} stopped pair(s), "
+        f"{len(reach.silent)} silent pair(s), "
+        f"{reach.unreadable} unreadable log(s) skipped",
+        err=True,
+    )
+    if check and reach.stopped:
+        raise typer.Exit(1)
+    if check and not reach.judged:
+        # No verdict rather than a clean one: a caller that closes an alarm on
+        # exit 0 must not close it because the window held too few cells.
+        raise typer.Exit(3)
+
+
+@app.command("tool-probe-check")
+def tool_probe_check_command(
+    log: Annotated[
+        Path,
+        typer.Option("--log", help="The retrieval_log.json a tool probe's capture wrote."),
+    ],
+) -> None:
+    """Check that one cell's retrieval log holds a call in every tool family.
+
+    The assertion of a tool probe: an invocation asked to call each kind of
+    tool once (the open web, the manifest tools, the shell, ``fedcourts
+    query``) must leave a call in each family of ``tool_reach.FAMILIES``.
+    Prints one line per family and exits 1 naming the families with none.
+    Reads the one file and nothing else.
+    """
+    try:
+        parsed = read_model(log, RetrievalLog)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"tool-probe-check: cannot read {log}: {type(exc).__name__}", err=True)
+        raise typer.Exit(2) from None
+    missing = tool_reach.families_missing(parsed)
+    for family in tool_reach.FAMILIES:
+        typer.echo(f"- `{family}`: {'no call' if family in missing else 'called'}")
+    if missing:
+        typer.echo(
+            f"tool-probe-check: {parsed.engine.value} made no call in: {', '.join(missing)}",
+            err=True,
+        )
+        raise typer.Exit(1)
+
+
 @app.command()
 def backtest(
     out: Annotated[
@@ -22997,6 +23098,26 @@ def _echo_docket_number_clock(normal: str | None, term: int | None, raw_arg: str
     )
 
 
+def _echo_merits_filter_clock(
+    merits: str | None, normal: str | None, term: int | None, raw_arg: str
+) -> None:
+    """Say that a merits-judgment filter took its Term bar from the environment.
+
+    The filter reads ``DECIDED_BEFORE`` for itself where the flag is left off,
+    as a docket-number lookup does and for the same reason: a judged row is an
+    outcome, a replay cell knows its own caption, and a caption match that
+    forgot the flag would otherwise hand the cell its own judgment. Silent
+    where the docket-number note already said it.
+    """
+    if merits is None or normal is not None or term is None or raw_arg.strip():
+        return
+    typer.echo(
+        f"note: merits-judgment filter bounded by replay Term {term} (from "
+        f"{DECIDED_BEFORE_VAR}) — a judgment that does not precede it is not matched",
+        err=True,
+    )
+
+
 def _query_interface_help() -> str:
     """:data:`_QUERY_INTERFACE_HELP` with the current filter vocabularies in it."""
 
@@ -23047,9 +23168,56 @@ class _TeachingQueryCommand(TyperCommand):
         try:
             return super().parse_args(ctx, args)
         except UsageError as exc:
+            # A near-miss suggestion is drawn from every option the command
+            # accepts, hidden ones included, so a flag left out of `--help`
+            # would be named here to exactly the caller it is hidden from.
+            possibilities = getattr(exc, "possibilities", None)
+            if possibilities:
+                hidden = {
+                    opt
+                    for param in self.params
+                    if getattr(param, "hidden", False)
+                    for opt in (*param.opts, *param.secondary_opts)
+                }
+                exc.possibilities = [name for name in possibilities if name not in hidden]  # type: ignore[attr-defined]
             raise UsageError(
                 f"{exc.format_message()}\n\n{_query_interface_help()}", ctx=exc.ctx
             ) from exc
+
+
+def _merits_filters_or_exit(merits_judgment: str, case_name: str) -> tuple[str | None, str | None]:
+    """The two merits filters as the query takes them, or a usage exit.
+
+    ``--merits-judgment`` and ``--case-name`` are accepted and not offered:
+    they are hidden from ``--help``, absent from the interface text a usage
+    error prints, and unnamed in the command's docstring (which is its help).
+    A filter a cell is told about changes what a registered process retrieves,
+    so these are offered when a prompt names them, under that prompt's own
+    registration. Hence a bad value is refused with the filter's own
+    vocabulary rather than with the interface text, which would explain
+    nothing about a flag it does not list.
+    """
+    if merits_judgment and merits_judgment not in corpus.merits_judgment_tokens():
+        choices = ", ".join(corpus.merits_judgment_tokens())
+        typer.echo(
+            f"Unknown merits judgment '{merits_judgment}'; choose one of: {choices}", err=True
+        )
+        raise typer.Exit(code=2)
+    name = " ".join(case_name.split())
+    if case_name and len(name) < corpus.CASE_NAME_MIN_CHARS:
+        typer.echo(
+            f"--case-name needs at least {corpus.CASE_NAME_MIN_CHARS} characters to match on",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    if name and not merits_judgment:
+        typer.echo(
+            "--case-name is served over the rows carrying a merits judgment only; "
+            "add --merits-judgment any",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    return merits_judgment or None, name or None
 
 
 @app.command(cls=_TeachingQueryCommand)
@@ -23083,6 +23251,26 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     ] = None,
     disposition: Annotated[
         str, typer.Option(help="Restrict to one realized outcome label, e.g. granted.")
+    ] = "",
+    merits_judgment: Annotated[
+        str,
+        typer.Option(
+            hidden=True,
+            help="Restrict to rows carrying a merits judgment: one judgment "
+            "label (reversed, vacated, affirmed, ...) or 'any'. Ranks by the "
+            "judgment's date, newest first. Add --disposition granted to leave "
+            "the summary GVRs out. Under the replay clock a judgment that does "
+            "not provably precede the clock is withheld and does not match.",
+        ),
+    ] = "",
+    case_name: Annotated[
+        str,
+        typer.Option(
+            hidden=True,
+            help="Keep the judged rows whose caption contains this text, "
+            "case-insensitively — a known-case lookup by a party's name. "
+            "Needs --merits-judgment (use 'any').",
+        ),
     ] = "",
     era: Annotated[
         str,
@@ -23165,6 +23353,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
         typer.echo(f"Unknown disposition '{disposition}'; choose one of: {choices}", err=True)
         typer.echo(_query_interface_help(), err=True)
         raise typer.Exit(code=2) from exc
+    merits, name = _merits_filters_or_exit(merits_judgment, case_name)
     # An era is refused rather than silently returning nothing: a guess at a
     # court-name era ("Roberts Court") would otherwise filter every row away
     # and read back as a corpus that holds no priors.
@@ -23183,7 +23372,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     try:
         clock = (
             _docket_number_clock(decided_before)
-            if docket_number
+            if docket_number or merits
             else parse_decided_before(decided_before)
         )
         cutoff_day, cutoff_source = _replay_cutoff_day(clock)
@@ -23207,6 +23396,8 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
         judges=judge or [],
         citations=citation or [],
         disposition=disp,
+        merits_judgment=merits,
+        case_name=name,
         era=era or None,
         # The Term half only from the year spelling: a date's `term` is
         # informational (ReplayClock) and passing it would put a field the
@@ -23221,6 +23412,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     )
     _echo_replay_cutoff(cutoff_day, cutoff_source)
     _echo_docket_number_clock(normal_number, q.decided_before, decided_before)
+    _echo_merits_filter_clock(merits, normal_number, q.decided_before, decided_before)
     if backend == "service":
         try:
             response = corpus_service.client_query(

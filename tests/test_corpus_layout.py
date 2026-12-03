@@ -328,3 +328,37 @@ def test_latest_snapshot_is_index_served(tmp_path: Path) -> None:
         assert corpus.latest_snapshot(conn, "ca9/1") is not None
         plans = _select_plans(conn, lambda: corpus.latest_snapshot(conn, "ca9/1"))
     _assert_index_served(plans)
+
+
+def test_a_merits_judgment_filter_scans_the_partial_index_not_the_scope(tmp_path: Path) -> None:
+    """The judged rows are a few hundred in a scope of hundreds of thousands.
+
+    So the filter, and the count its miss note reads, belong on the partial
+    index holding exactly those rows: over ranged reads, a page against the
+    table.
+    """
+    db = tmp_path / "corpus.db"
+    _populated(db)
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                _row(
+                    "scotus/1",
+                    court="scotus",
+                    merits_judgment="reversed",
+                    merits_decided=date(2025, 6, 20),
+                )
+            ],
+        )
+        for query in (
+            corpus.PriorQuery(court="scotus", merits_judgment="any"),
+            corpus.PriorQuery(merits_judgment="reversed", case_name="Roe"),
+        ):
+            plans = _select_plans(conn, partial(corpus.retrieve_priors, conn, query))
+            _assert_index_served(plans)
+            assert any(corpus.MERITS_JUDGED_INDEX in detail for _, detail in plans), plans
+        for court in ("scotus", None):
+            plans = _select_plans(conn, partial(corpus.merits_judged_rows, conn, court))
+            _assert_index_served(plans)
+            assert any(corpus.MERITS_JUDGED_INDEX in detail for _, detail in plans), plans

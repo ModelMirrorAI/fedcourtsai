@@ -477,6 +477,11 @@ class CensusRun:
     would begin *after* the first attempt's `plan` job minted the run id — and
     the recovered run would read as having pushed no branch at all.
 
+    ``updated_at`` is the run's last update where the listing shows the run as
+    completed, and the time of the listing otherwise: a run that ended seconds
+    before the census can still read as unfinished there, and its window must
+    not close before its own stamp.
+
     Either bound may be ``None`` when the census could not supply it, which
     disarms the join for that run — fail open, the direction every degraded
     reading in this guard takes.

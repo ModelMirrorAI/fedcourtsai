@@ -64,23 +64,23 @@ jobs:
   ops:
     runs-on: ubuntu-26.04
     # Setup + report is a couple of minutes; the cap is sized for the degraded
-    # API this job's retries exist to survive. Fifteen retryable shell calls
-    # across its five retried steps, each worth up to 105s when every attempt
+    # API this job's retries exist to survive. Nineteen retryable shell calls
+    # across its six retried steps, each worth up to 105s when every attempt
     # times out (3 × `timeout 30` plus 5s + 10s of backoff), and the run
-    # listing up to 285s on its 90s bound: ~29 min of retry
+    # listing up to 285s on its 90s bound: ~36 min of retry
     # alone. The off-ledger spend sweep makes a retried call per page and per
     # artifact, so it carries its own 10 min cap and gives up quietly rather
     # than eat the escalation's share, and the scheduled-run listing its own
-    # 6 min cap the same way: ~45 min in all. Under a 15 min cap the
+    # 6 min cap the same way: ~52 min in all. Under a 15 min cap the
     # job would be killed mid-recovery, after the ops-metrics snapshot but
-    # before the three escalations. This job
+    # before the four escalations. This job
     # holds no corpus lock, so a wider cap costs only runner minutes on a day
     # the API is already broken.
-    timeout-minutes: 52
+    timeout-minutes: 60
     permissions:
       contents: write # read the ledger + push the snapshot to the ops-metrics branch
       actions: read # read the workflow run history for the health section
-      issues: write # the data-validation and discovery frontier escalations
+      issues: write # the data-validation, watchlist, discovery frontier and tool reach escalations
     steps:
       # Persist the built-in token so git can fetch/push the ops-metrics branch.
       # This job uploads no artifacts, so credential leakage is not a concern.
@@ -520,6 +520,77 @@ jobs:
           elif [ -n "$num" ]; then
             gh_retry gh issue comment "$num" --repo "$REPO" \
               --body "✅ No discovery frontier alarm stands as of the latest ops run — closing."
+            gh_retry gh issue close "$num" --repo "$REPO" --reason completed
+          fi
+
+      - name: Escalate an actor that stopped reaching a tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC1091  # resolved on the runner; actionlint lints this block out of tree
+          source "${GITHUB_WORKSPACE}/scripts/gh_retry.sh"
+          # The tool reach check (fedcourts tool-reach) reads the committed
+          # retrieval logs of predictor cells and names any actor whose cells
+          # of the last two weeks called nothing in a tool family its earlier
+          # cells reached: the open web, the manifest tools, the shell, the
+          # corpus query. Nothing else reports that: a cell that lost a tool
+          # still forecasts, validates and scores. This step latches the check
+          # the way the escalations above latch theirs: open OR refresh ONE
+          # long-lived issue while a stopped pair stands, close it when none
+          # does. It reads `data/` only, so it spends nothing and touches no
+          # corpus.
+          #
+          # Exit 1 is the check's own "a pair stopped" and exit 0 its "none
+          # did". Anything else is no verdict (exit 3 is the window holding
+          # too few cells to judge, any other the check not having run), so
+          # the step leaves an open issue as it is rather than closing it on
+          # missing evidence.
+          status=0
+          uv run fedcourts tool-reach --markdown-out tool-reach.md --check > /dev/null || status=$?
+          if [ -s tool-reach.md ]; then
+            cat tool-reach.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$status" -gt 1 ] || [ ! -s tool-reach.md ]; then
+            echo "::warning::the tool reach check gave no verdict (exit ${status}); nothing latched"
+            exit 0
+          fi
+          # Only `main` carries the cells production ran. A run from another
+          # ref reads that ref's older `data/`, and its verdict must neither
+          # open the alarm nor close it.
+          if [ "$REF_NAME" != "main" ]; then
+            echo "Not on main; the tool reach verdict is reported above and not latched."
+            exit 0
+          fi
+          {
+            cat tool-reach.md
+            printf '\n%s\n' "This issue is refreshed by each daily ops run while a pair is stopped and closed by the first run that finds none. A stopped pair is a prompt to read one cell's engine log, not a diagnosis; see \`fedcourts tool-reach\` in docs/cli.md."
+          } > tool-reach-issue.md
+          # `pipeline-health` is shared with the frontier alarm above and with
+          # run-seed's guard, and created with the same color and description
+          # so no `--force` rewrites another's.
+          gh_retry gh label create pipeline-health --repo "$REPO" --force \
+            --color b60205 --description "Long-lived corpus-writer failure"
+          # This alarm's own title AND the workflow bot as author, since the
+          # label is shared. The listing is captured first so a failed read
+          # fails the step instead of reading as "none open".
+          listing=$(gh_retry gh api "repos/${REPO}/issues?labels=pipeline-health&state=open&per_page=100")
+          num=$(jq -r '[.[] | select(.title == "Tool reach: an actor stopped reaching a tool"
+                          and .user.login == "github-actions[bot]"
+                          and (has("pull_request") | not))][0].number // empty' <<<"$listing")
+          if [ "$status" -eq 1 ]; then
+            if [ -z "$num" ]; then
+              gh_retry gh issue create --repo "$REPO" --title "Tool reach: an actor stopped reaching a tool" \
+                --label pipeline-health --body-file tool-reach-issue.md
+            else
+              # Refresh the single open issue in place with the standing pairs.
+              gh_retry gh issue edit "$num" --repo "$REPO" --body-file tool-reach-issue.md
+            fi
+          elif [ -n "$num" ]; then
+            gh_retry gh issue comment "$num" --repo "$REPO" \
+              --body "✅ No actor has stopped reaching a tool family as of the latest ops run — closing."
             gh_retry gh issue close "$num" --repo "$REPO" --reason completed
           fi
 

@@ -843,3 +843,105 @@ def test_docket_number_rowids_reads_the_live_index_before_the_scope(
         }
     assert len(live) == 1
     assert cases == {"scotus/200", "scotus/305"}
+
+
+# --- the merits-judgment and case-name filters --------------------------------
+
+
+def test_query_merits_filters_find_a_judged_case_by_name(
+    fixture_corpus: FixtureCorpus, _no_replay_env: None
+) -> None:
+    fixture.add_merits_fixture(fixture_corpus.db_path)
+    args = ["query", "--court", "scotus", "--merits-judgment", "any"]
+    judged = runner.invoke(app, args)
+    assert judged.exit_code == 0, judged.output
+    assert [r["case_id"] for r in _rows(judged.stdout)] == ["scotus/308"]
+    named = runner.invoke(app, [*args, "--case-name", "cascade timber"])
+    assert [r["merits_judgment"] for r in _rows(named.stdout)] == ["reversed"]
+    # A miss explains itself on stderr, never on stdout.
+    missed = runner.invoke(app, [*args, "--case-name", "Omnicare"])
+    assert missed.exit_code == 0 and _rows(missed.stdout) == []
+    assert "note: merits-judgment filter" in missed.stderr
+    # Under a clock that does not pass the judgment, the row does not match.
+    clocked = runner.invoke(app, [*args, "--decided-before", "2025"])
+    assert clocked.exit_code == 0 and _rows(clocked.stdout) == []
+
+
+def test_query_merits_filters_are_refused_with_their_own_vocabulary(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    unknown = runner.invoke(app, ["query", "--merits-judgment", "remanded"])
+    assert unknown.exit_code == 2
+    assert "choose one of: any, " in unknown.stderr
+    unbounded = runner.invoke(app, ["query", "--case-name", "Cascade"])
+    assert unbounded.exit_code == 2 and "--merits-judgment any" in unbounded.stderr
+    short = runner.invoke(app, ["query", "--merits-judgment", "any", "--case-name", "v."])
+    assert short.exit_code == 2
+
+
+def test_query_does_not_offer_the_merits_filters(fixture_corpus: FixtureCorpus) -> None:
+    """They are accepted and unlisted until a registered prompt names them.
+
+    A filter a cell is told about changes what a registered process retrieves,
+    so neither `--help` nor the interface text a usage error prints may name
+    these, and a refusal of one must not print that text either.
+    """
+    surfaces = [
+        runner.invoke(app, ["query", "--help"]).output,
+        runner.invoke(app, ["query", "free text"]).output,
+        runner.invoke(app, ["query", "--era", "Roberts Court"]).output,
+    ]
+    for text in surfaces:
+        assert "merits-judgment" not in text and "case-name" not in text
+    refused = runner.invoke(app, ["query", "--merits-judgment", "remanded"])
+    assert "interface, in full" not in refused.output
+    # A near-miss suggestion draws on every option, so the hidden ones are
+    # taken out of it; a listed neighbour is still suggested.
+    for guess in ("--judgment", "--case", "--merits"):
+        near = runner.invoke(app, ["query", guess, "any"])
+        assert near.exit_code == 2
+        assert "merits-judgment" not in near.output and "case-name" not in near.output
+    assert "--judge" in runner.invoke(app, ["query", "--judgment", "any"]).output
+
+
+def test_a_merits_filter_reads_the_cell_term_from_the_environment(
+    fixture_corpus: FixtureCorpus, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A replay cell that leaves `--decided-before` off is still bounded.
+
+    The cell knows its own caption, so an unclocked caption match would hand
+    it its own judgment; the filter reads the cell's Term for itself, as a
+    docket-number lookup does.
+    """
+    fixture.add_merits_fixture(fixture_corpus.db_path)
+    monkeypatch.delenv("REPLAY_CUTOFF", raising=False)
+    monkeypatch.setenv("DECIDED_BEFORE", "2025")
+    args = ["query", "--court", "scotus", "--merits-judgment", "any", "--case-name", "Cascade"]
+    bounded = runner.invoke(app, args)
+    assert bounded.exit_code == 0, bounded.output
+    assert _rows(bounded.stdout) == []
+    assert "bounded by replay Term 2025" in bounded.stderr
+    monkeypatch.setenv("DECIDED_BEFORE", "2026")
+    later = runner.invoke(app, args)
+    assert [r["case_id"] for r in _rows(later.stdout)] == ["scotus/308"]
+
+
+def test_query_merits_filters_ride_the_service_backend(
+    fixture_corpus: FixtureCorpus, monkeypatch: pytest.MonkeyPatch, _no_replay_env: None
+) -> None:
+    fixture.add_merits_fixture(fixture_corpus.db_path)
+    server, url = _serve(fixture_corpus.db_path)
+    monkeypatch.setenv("FEDCOURTS_CORPUS_SERVICE_URL", url)
+    try:
+        for extra in (["--case-name", "Cascade"], ["--case-name", "Omnicare"]):
+            args = ["query", "--court", "scotus", "--merits-judgment", "reversed", *extra]
+            local = runner.invoke(app, args)
+            served = runner.invoke(app, [*args, "--corpus-backend", "service"])
+            assert served.exit_code == 0, served.output
+            assert served.stdout == local.stdout
+            assert ("note: merits-judgment filter" in served.stderr) == (
+                "note: merits-judgment filter" in local.stderr
+            )
+    finally:
+        server.shutdown()
+        server.server_close()

@@ -48,7 +48,7 @@ token or role, so privilege and outside reachability stay disjoint — see
 | `post-public-update` | weekly schedule (Mon 12:57 UTC), manual dispatch (`week`; re-dispatching a missed week is safe, since the post is idempotent per week) | script (no agent); creates up to three Buttondown drafts (the Court update, the forecasts update and the AI-cases update), never sends |
 | `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Tue 09:08 UTC, applications Wed 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
 | `summarize`      | daily schedule (03:43 UTC), manual dispatch (`limit`); every run spends only on the `review` release, or on auto-release within the trailing spend budget (*Auto-release*) | script; one Messages API call per case (two when a rejected response is retried), no tools and no agent |
-| `integration-test` | manual dispatch + daily canary  | script; engine-smoke runs one real agent cell, engine-actions-smoke one boot probe per engine (the canary), each repro-family scenario one real cell against its pinned record, and qp-labeler-smoke one labeling agent over a synthetic extract |
+| `integration-test` | manual dispatch + daily canary  | script; engine-smoke runs one real agent cell, engine-actions-smoke one boot probe per engine (the canary), engine-tool-smoke one tool probe per engine, each repro-family scenario one real cell against its pinned record, and qp-labeler-smoke one labeling agent over a synthetic extract |
 | `corpus-check`   | schedule every 30 minutes (:19, :49), input-less manual dispatch; a check of PR code runs only on the maintainer's `corpus-check` approval, an allowlisted `at: main` query unapproved under `corpus-check-auto` | script — the PR's own declared command, or `main`'s code for an `at: main` query (no agent) |
 | `staging-corpus-refresh` | manual dispatch (dry-run by default) | script (no agent)    |
 | `promote`        | manual dispatch                     | script (no agent)    |
@@ -161,6 +161,14 @@ numbering stream, and an alarm on any stream opens or refreshes the latched
 itself when every stream is clean and is left as it is when no verdict was
 published — so the report surfaces run-health, data-health, and
 substance while staying a read-only presenter that never touches the corpus.
+The same job runs the tool reach check (`fedcourts tool-reach --check`, in
+[cli.md](cli.md)) over the committed retrieval logs of predictor cells,
+appends its table to the run summary, and on `main` latches one more issue
+under `pipeline-health`, **Tool reach: an actor stopped reaching a tool**,
+while any actor's cells of the last two weeks called nothing in a tool family
+its earlier cells reached; the first run that finds no such pair closes it,
+and a run with no verdict (too few cells in the window, or a check that did
+not run) leaves it as it is.
 
 ### Schedule delivery
 
@@ -1022,7 +1030,7 @@ train's paid `gate` run at a candidate. Four whole-suite selections answer two q
 | --- | --- | --- |
 | `gate` | the gate's whole required suite — every required scenario, collect riding the run as its own environment-free job, engine-smoke and engine-actions-smoke once per engine each, so three cells' token spend plus three boot probes | yes: a green `integration-test: gate @ staging` at the promoted sha satisfies every required scenario |
 | `offline-gate` | `gate` with all six token-spending engine legs dropped: token-free end to end | only under the engine-smoke skip (*The engine-smoke skip* under *Promotion: staging → main* below) |
-| `all` | every scenario the workflow offers: `gate`'s legs plus the dispatch-only `codex-application-repro` and `qp-labeler-smoke` — `gate`'s spend plus an evaluate cell and the labeler's cents, and the repro leg runs a whole evaluate cell under the cells' engine deadline | never |
+| `all` | every scenario the workflow offers: `gate`'s legs plus the dispatch-only `codex-application-repro`, `engine-tool-smoke` (three legs, which refuse outside `prod`) and `qp-labeler-smoke` — `gate`'s spend plus an evaluate cell, three short tool turns where they run, and the labeler's cents, and the repro leg runs a whole evaluate cell under the cells' engine deadline | never |
 | `all-offline` | every token-free scenario (today the same set as `offline-gate`) | never |
 
 The gate reads only its two titles. `all` contains `gate` and `all-offline`
@@ -1049,6 +1057,25 @@ binds `prod`, and titles itself so that it satisfies no freshness match — a
 canary must never stand in for evidence a promotion has not paid for. GitHub
 cron is best-effort, so a missed day is expected and tolerable; the gate, not
 the canary, is the thing that blocks.
+
+The **tool probe** is `engine-tool-smoke`, dispatched per engine and never
+part of `gate`. It drives the same invocation blocks as the boot probe with a
+prompt that asks for one call of each kind of tool a cell is offered (the
+engine's own web search, a CourtListener search, a shell command running
+`fedcourts query`), then reads the retrieval log the cells' capture writes
+from the engine's log and fails naming any tool family with no call
+(`fedcourts tool-probe-check`). It is the direct form of the question the
+daily tool-reach alarm answers by inference over weeks of cells: a cell that
+lost a tool still forecasts, validates and scores, so nothing else notices.
+Red is its finding, as on a repro leg, which is why it stays out of the gate
+suite. Its agent reads search results, so its legs refuse any environment but
+`prod` (the tool-probe paragraph under *The `prod` environment* in
+`docs/security.md`): dispatch
+it from `main`, once per engine.
+
+```bash
+gh workflow run integration-test.yml --ref main -f scenario=engine-tool-smoke -f engine=<engine>
+```
 
 **How a red canary reaches anyone.** Through GitHub's own scheduled-workflow
 failure notification and the workflow's run history — nothing else. It opens no
@@ -3774,7 +3801,7 @@ came. Only an established "no" withholds: a comparison the census could not make
 releases the run with a `::warning::`.
 
 Before building the matrix, `plan` lists the cell artifacts of this workflow's
-completed runs from the last 48 hours, together with each run's `collect`
+other runs from the last 48 hours, together with each run's `collect`
 conclusion and this lane's collect PRs to `main`, and **withholds** any cell
 already sitting in a run that has not landed — naming the run, its PR where
 there is one, and that row's remedy per cell. The match is per predictor × case
@@ -3789,7 +3816,14 @@ A run is joined to its collect PR by the pipeline run id in the PR's head ref
 by the run's own `plan` job, so it necessarily falls inside the run's window —
 which opens at the run's *creation*, not at the latest attempt's start, because
 a re-run resets the start and rerunning `collect` is this guard's own remedy.
-Nothing else the runs or artifacts API returns carries that stamp. A head counts
+Nothing else the runs or artifacts API returns carries that stamp. The run
+listing carries no status filter: a listing narrowed to completed runs does not
+hold a run that completed seconds earlier, and the serializing group starts a
+queued round exactly then, so the filter would hide the round ahead of it. Only
+the planning run itself is left out, by id; `collect`'s conclusion comes from
+each run's own jobs, never from the listing's status, and a run the listing
+does not show as completed has its window closed at the time of the listing. A
+head counts
 only from this repository: the pulls listing includes fork PRs, whose head ref
 is the fork's own branch name, and believing one would let an outsider withhold
 a legitimate round.
@@ -3823,6 +3857,13 @@ settles and, where it merged, a round reads a commit holding the merge, and ages
 an explicit act — delete the stranded run's cell artifacts (`gh
 api -X DELETE repos/<owner>/<repo>/actions/artifacts/<artifact_id>`), then
 dispatch a round.
+
+The three files the guard decided from — the run listing, the cell-artifact
+census and the collect-PR listing — are kept for seven days as the run's
+`plan-census-<attempt>` artifact, so a cell the guard did not withhold can be explained
+afterwards. They hold run and PR metadata only — run ids, windows and
+statuses, artifact names, and PR numbers, head refs and states — and no PR
+body.
 
 If the matrix comes back **empty**, the `predict`/`evaluate` and `collect` jobs
 are skipped and the run ends cleanly, having spent nothing. That is the ordinary
@@ -4018,7 +4059,12 @@ uploads it (plus a status file) as an artifact rather than opening a PR, and a
 final **`collect`** job unions the run's artifacts into **one PR** — merged by
 the job itself once `gate` + `paths` are green (`scripts/merge-when-green.sh`,
 pinned to the commit it pushed; armed auto-merge alone would wait for an
-approval, since it exercises no bypass) — with
+approval, since it exercises no bypass; the merge hears every check on the
+head and waits up to 35 minutes for them, except that code scanning's own
+`CodeQL` result check, which the platform can leave in progress long after the
+analysis job has passed, is waited on for five minutes once nothing else is
+running and then merged past, because a run PR left open holds its cells out
+of the rounds that follow) — with
 any salvageable partial output split into a single companion **draft** PR. So a
 fan-out of dozens of cells yields one (or two) PRs for the run, not one per cell.
 The append-only `data/` path jail (`fedcourts assert-paths`) is enforced in

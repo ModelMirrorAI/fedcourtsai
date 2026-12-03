@@ -1343,12 +1343,13 @@ jobs:
           # names reach the `fedcourts` commands codex spawns only through the
           # env_keep drop-in the setup action installs — named there, kept here.
           FEDCOURTS_CORPUS_BACKEND: service
-          # `uv` runs as codexcell: pin its cache into that account's home and
+          # `uv` runs as codexcell: pin its cache under `/tmp`, a writable root
+          # of the cell's sandbox (the account's home is read-only there), and
           # never sync — the runner built `.venv` with `uv sync --locked` and
           # owns it, so codexcell reads it but must not write it. Both carried
           # across the hop by the same env_keep pass. The predict cell's codex
           # step carries the full rationale.
-          UV_CACHE_DIR: /home/codexcell/.cache/uv
+          UV_CACHE_DIR: /tmp/fedcourts-uv-cache
           UV_NO_SYNC: "1"
           # No `CODEX_HOME`: the `sudo -u` hop cannot carry it, so the action
           # derives codexcell's own `~/.codex` for the config and rollout. The
@@ -2204,7 +2205,7 @@ jobs:
     # recovery). If 50 proves short, the durable fixes are re-minting the
     # token between download and aggregation, or scoping the per-kind
     # validate to the run's changed paths — not a bigger number.
-    timeout-minutes: 120
+    timeout-minutes: 135
     environment: prod
     permissions:
       contents: write # commit the run's evaluations to a branch
@@ -2423,9 +2424,10 @@ jobs:
 
       - name: Merge the run PR once its checks pass
         if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.collect.outputs.merge-targets != '' }}
-        # The script waits up to 20 minutes; the required checks on a run PR
-        # take a few.
-        timeout-minutes: 25
+        # The script waits up to 35 minutes: the required checks on a run PR
+        # take a few, but a run PR left open holds its cells out of the rounds
+        # that follow, so a slow day's checks are waited out.
+        timeout-minutes: 40
         shell: bash
         env:
           GH_TOKEN: ${{ steps.merge-token.outputs.token }}
@@ -2441,7 +2443,7 @@ jobs:
           git show "${GITHUB_SHA}:scripts/merge-when-green.sh" > "$script"
           while read -r pr sha; do
             [ -n "${pr:-}" ] || continue
-            bash "$script" "$pr" "$sha" < /dev/null
+            MERGE_WAIT_SECONDS=2100 bash "$script" "$pr" "$sha" < /dev/null
           done <<<"$MERGE_TARGETS"
 
   # The run gate's verdict on the run as a whole. A refused partial re-run

@@ -4489,6 +4489,17 @@ only health can move, by up to 2.
 | `biden-46` government-filed education: lost all 3 decided; firearms (the ghost-gun rule): won both | education 3 rows, 0 of 3; firearms 2 rows, 2 of 2 | Agree on the decided pairs |
 | `biden-46` government-filed: 5 education, 5 health (all 4 decided won), 4 immigration (2 of 4 won); challenger-filed: 25 health and 23 environment and energy of 63 | 2023-07-10 to 2025-01-19 only: government 3 education, 0 health, 2 immigration (1 of 2 won); challenger 2 health and 20 environment and energy of 27 | Coverage: the vaccination-requirement, FDA and student-loan applications predate OT2023 |
 
+**What may be claimed from the tool reach check.** `fedcourts tool-reach`
+counts, per actor over a recent window, the cells that called anything in a
+tool family, beside the same count over the window before. A zero over enough
+cells reads `stopped` where the actor's earlier cells reached the family and
+`silent` where they did not, and neither is more than a zero: a log records
+calls, so it cannot tell a tool that is no longer offered from one the actor
+declines. Cells within a window are not independent, since one round can
+supply most of them. Quote a `stopped` as "no cell called it, where earlier
+cells did", with the prior count beside it, and never as "the tool is broken"
+until one cell's engine log has been read.
+
 **What may be claimed from the tool-usage rollup.** `fedcourts tool-usage`
 publishes call counts, per-engine result observability, per-cell cost, and a
 call-volume-against-Brier table. The counts are facts about the pipeline and
