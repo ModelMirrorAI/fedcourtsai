@@ -127,9 +127,9 @@ runs:
         # codexcell-owned dir. Mirror it: empty, so the action's non-empty
         # "already running" probe stays false; the action chowns it root/444
         # once the proxy has written. The `codex-federation` action is the file's
-        other writer: where it runs, its own proxy fills the file first, on
-        purpose, so the probe is true and codex-action starts no proxy, and
-        that action does the same chown and chmod. The 0666 is deliberate and load-bearing —
+        # other writer: where it runs, its own proxy fills the file first, on
+        # purpose, so the probe is true and codex-action starts no proxy, and
+        # that action does the same chown and chmod. The 0666 is deliberate and load-bearing —
         # the runner-side proxy must write this codexcell-owned dir — so do not
         # "harden" the world-writable bit away; codexcell owns the parent and
         # could replace the file at any mode regardless, and only the proxy's own
