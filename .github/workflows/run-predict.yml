@@ -2311,7 +2311,7 @@ jobs:
     # recovery). If 50 proves short, the durable fixes are re-minting the
     # token between download and aggregation, or scoping the per-kind
     # validate to the run's changed paths — not a bigger number.
-    timeout-minutes: 120
+    timeout-minutes: 135
     environment: prod
     permissions:
       contents: write # commit the run's predictions to a branch
@@ -2530,9 +2530,10 @@ jobs:
 
       - name: Merge the run PR once its checks pass
         if: ${{ !cancelled() && steps.collect.outcome == 'success' && steps.collect.outputs.merge-targets != '' }}
-        # The script waits up to 20 minutes; the required checks on a run PR
-        # take a few.
-        timeout-minutes: 25
+        # The script waits up to 35 minutes: the required checks on a run PR
+        # take a few, but a run PR left open holds its cells out of the rounds
+        # that follow, so a slow day's checks are waited out.
+        timeout-minutes: 40
         shell: bash
         env:
           GH_TOKEN: ${{ steps.merge-token.outputs.token }}
@@ -2548,7 +2549,7 @@ jobs:
           git show "${GITHUB_SHA}:scripts/merge-when-green.sh" > "$script"
           while read -r pr sha; do
             [ -n "${pr:-}" ] || continue
-            bash "$script" "$pr" "$sha" < /dev/null
+            MERGE_WAIT_SECONDS=2100 bash "$script" "$pr" "$sha" < /dev/null
           done <<<"$MERGE_TARGETS"
 
   # The drain chain. A round that a cap stopped short of the backlog

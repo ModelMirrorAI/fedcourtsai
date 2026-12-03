@@ -11,7 +11,9 @@
 # (owner/name). Optional: `MERGE_REQUIRED_CHECKS` (space-separated check names
 # that must have reported before a refusal counts as settled; default
 # `gate paths`), `MERGE_METHOD` (default `merge`), `MERGE_WAIT_SECONDS`
-# (default 1200), `MERGE_POLL_SECONDS` (default 30), `MERGE_SYNC` (`true`
+# (default 1200), `MERGE_POLL_SECONDS` (default 30),
+# `MERGE_LATE_CHECK_GRACE_SECONDS` (default 300; how long the code scanning
+# result check is waited on once nothing else is running), `MERGE_SYNC` (`true`
 # admits the main → staging sync; any other value refuses a `staging` base).
 #
 # The merge commit's subject is the PR's title with its number, `<title> (#N)`,
@@ -60,6 +62,20 @@
 #   counts, and a cancelled one is waited on rather than failed: `ci.yml`
 #   cancels a superseded run of the same ref, and the call sites' own force-push
 #   and body edit fire two runs on one head.
+# - **One check may be late, and only that one.** Code scanning posts its own
+#   `CodeQL` check run (app `github-advanced-security`) for the processing of
+#   the results the analysis job uploaded, and the platform can leave it in
+#   progress for hours after that job has passed. A data PR left open that long
+#   holds its cells out of later predict rounds and lets a later evaluate round
+#   grade the same cells again. So once the required checks have concluded,
+#   nothing has failed, and that check is the only one still running — the
+#   analysis job, an Actions check like any other, has therefore passed — the
+#   script waits `MERGE_LATE_CHECK_GRACE_SECONDS` more for it and then asks to
+#   merge without it. The check reports new alerts in the code a pull request
+#   changes, and the required `paths` check holds every PR a data lane hands
+#   this script to artifacts no analysis reads. If it concludes in the grace
+#   it is heard like any other: a failed one stops the merge. A check from any
+#   other app, or an Actions job of the same name, is never late in this sense.
 # - **The sync hears its own checks.** The sync's head is `main`'s tip, and
 #   every workflow that runs at that tip — a dispatched `run-repair`, `run-ops`,
 #   an analytics mode — reports its jobs as check runs on the same commit, so
@@ -118,6 +134,7 @@ esac
 
 method=${MERGE_METHOD:-merge}
 wait_s=${MERGE_WAIT_SECONDS:-1200}
+late_grace_s=${MERGE_LATE_CHECK_GRACE_SECONDS:-300}
 poll_s=${MERGE_POLL_SECONDS:-30}
 read -r -a required <<<"${MERGE_REQUIRED_CHECKS:-gate paths}"
 deadline=$(($(date +%s) + wait_s))
@@ -148,12 +165,16 @@ next_poll() {
 # last, so a `|` inside it stays in the last variable rather than shifting the
 # fields before it.
 PULL_JQ='[.state, (.merged | tostring), .head.sha, .base.ref, (.head.repo.full_name // ""), .head.ref, .title] | join("|")'
-# Newest run per check name, then: how many are still unsettled (queued,
-# running, or cancelled), the failed ones, and the ones that concluded. It reads
-# one array of check runs, slurped from the listing below.
-# shellcheck disable=SC2016 # `$latest` is a jq variable, not a shell one
-CHECKS_JQ='[group_by(.name)[] | max_by(.id)] as $latest
-  | [ ($latest | map(select(.status != "completed" or .conclusion == "cancelled")) | length | tostring),
+# Newest run per app and check name, then: how many are still unsettled
+# (queued, running, or cancelled) apart from the code scanning result check,
+# whether that one is unsettled, the failed ones, and the ones that concluded.
+# It reads one array of check runs, slurped from the listing below.
+# shellcheck disable=SC2016 # `$latest` and `$open` are jq variables, not shell ones
+CHECKS_JQ='def late: (.app.slug // "") == "github-advanced-security" and .name == "CodeQL";
+  [group_by([(.app.slug // ""), .name])[] | max_by(.id)] as $latest
+  | ($latest | map(select(.status != "completed" or .conclusion == "cancelled"))) as $open
+  | [ ($open | map(select(late | not)) | length | tostring),
+      ($open | map(select(late)) | length | tostring),
       ($latest | map(select(.status == "completed"
         and (.conclusion | IN("failure", "timed_out", "action_required", "startup_failure", "stale")))
         | .name) | join(",")),
@@ -207,6 +228,7 @@ listing=$(mktemp)
 trap 'rm -f "$listing"' EXIT
 settled_refusals=0
 last_refusal=""
+late_since=""
 while :; do
   # Each read is bounded and a failed one is retried at the next poll rather
   # than ending the step: a blip here would otherwise strand a green PR. The
@@ -249,7 +271,7 @@ while :; do
     next_poll
     continue
   fi
-  IFS='|' read -r pending failed concluded <<<"$checks"
+  IFS='|' read -r pending late failed concluded <<<"$checks"
   pending=$((pending + runs_pending))
   failed=${failed:+${failed}${runs_failed:+,}}${runs_failed}
   if [ -n "$failed" ]; then
@@ -270,23 +292,41 @@ while :; do
   done
   if [ "$reported" != true ] || [ "$pending" != "0" ]; then
     settled_refusals=0
+    late_since=""
     last_refusal="checks still running"
     next_poll
     continue
   fi
 
+  # Only the code scanning result check is still running. Its grace is counted
+  # from the first poll that saw nothing else left, so a rerun of any other
+  # check starts it over.
+  past_late=""
+  if [ "$late" != "0" ]; then
+    now=$(date +%s)
+    late_since=${late_since:-$now}
+    if [ $((now - late_since)) -lt "$late_grace_s" ]; then
+      settled_refusals=0
+      last_refusal="the code scanning result check is still running"
+      next_poll
+      continue
+    fi
+    past_late=" without the code scanning result check, still running ${late_grace_s}s after every other check concluded"
+  fi
+
   if out=$(timeout 30 gh api -X PUT "repos/${REPO}/pulls/${pr}/merge" \
     -f merge_method="$method" -f sha="$sha" -f commit_title="${title} (#${pr})" \
     --jq '.sha' 2>&1); then
-    echo "Merged PR #${pr} at ${sha} as ${out}."
+    echo "Merged PR #${pr} at ${sha} as ${out}${past_late}."
     if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-      printf 'Merged %s once its checks passed.\n' "$pr_url" >>"$GITHUB_STEP_SUMMARY"
+      printf 'Merged %s once its checks passed%s.\n' "$pr_url" "$past_late" >>"$GITHUB_STEP_SUMMARY"
     fi
     exit 0
   fi
   last_refusal=$(printf '%s' "$out" | tr '\n' ' ' | cut -c1-300)
 
-  # A refusal with every check concluded means the platform wants something no
+  # A refusal with every check it waits on concluded means the platform wants
+  # something no
   # check will supply — an approval the bypass did not cover, a conflict, a
   # moved base. Twice running, so a check that starts between two polls (a
   # rerun, a late suite) resets the count instead of ending the wait.

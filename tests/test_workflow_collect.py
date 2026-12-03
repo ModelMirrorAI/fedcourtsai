@@ -724,6 +724,10 @@ def test_the_run_pr_is_merged_by_the_job_not_left_to_auto_merge() -> None:
         assert merge["env"]["CHECKS_TOKEN"] == "${{ github.token }}"
         assert merge["env"]["MERGE_TARGETS"] == "${{ steps.collect.outputs.merge-targets }}"
         assert MERGE_SCRIPT_FROM_COMMIT in merge["run"]
+        # A run PR left open holds its cells out of later rounds, so its wait
+        # is longer than the script's default and the step's cap clears it.
+        assert 'MERGE_WAIT_SECONDS=2100 bash "$script" "$pr" "$sha" < /dev/null' in merge["run"]
+        assert merge.get("timeout-minutes") == 40
         assert 'scripts/merge-when-green.sh"' not in merge["run"].replace(
             MERGE_SCRIPT_FROM_COMMIT, ""
         ), "the merge script must not be run from the working tree"
