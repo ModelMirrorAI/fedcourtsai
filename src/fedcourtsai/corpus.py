@@ -4533,7 +4533,7 @@ class PriorQuery(BaseModel):
     )
     case_name: str | None = Field(
         default=None,
-        min_length=3,
+        min_length=CASE_NAME_MIN_CHARS,
         max_length=120,
         description="Keep the rows whose caption contains this text, compared "
         "case-insensitively: a known-case lookup by a party's name (`Macquarie`). "

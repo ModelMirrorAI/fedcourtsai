@@ -22997,6 +22997,26 @@ def _echo_docket_number_clock(normal: str | None, term: int | None, raw_arg: str
     )
 
 
+def _echo_merits_filter_clock(
+    merits: str | None, normal: str | None, term: int | None, raw_arg: str
+) -> None:
+    """Say that a merits-judgment filter took its Term bar from the environment.
+
+    The filter reads ``DECIDED_BEFORE`` for itself where the flag is left off,
+    as a docket-number lookup does and for the same reason: a judged row is an
+    outcome, a replay cell knows its own caption, and a caption match that
+    forgot the flag would otherwise hand the cell its own judgment. Silent
+    where the docket-number note already said it.
+    """
+    if merits is None or normal is not None or term is None or raw_arg.strip():
+        return
+    typer.echo(
+        f"note: merits-judgment filter bounded by replay Term {term} (from "
+        f"{DECIDED_BEFORE_VAR}) — a judgment that does not precede it is not matched",
+        err=True,
+    )
+
+
 def _query_interface_help() -> str:
     """:data:`_QUERY_INTERFACE_HELP` with the current filter vocabularies in it."""
 
@@ -23047,6 +23067,18 @@ class _TeachingQueryCommand(TyperCommand):
         try:
             return super().parse_args(ctx, args)
         except UsageError as exc:
+            # A near-miss suggestion is drawn from every option the command
+            # accepts, hidden ones included, so a flag left out of `--help`
+            # would be named here to exactly the caller it is hidden from.
+            possibilities = getattr(exc, "possibilities", None)
+            if possibilities:
+                hidden = {
+                    opt
+                    for param in self.params
+                    if getattr(param, "hidden", False)
+                    for opt in (*param.opts, *param.secondary_opts)
+                }
+                exc.possibilities = [name for name in possibilities if name not in hidden]  # type: ignore[attr-defined]
             raise UsageError(
                 f"{exc.format_message()}\n\n{_query_interface_help()}", ctx=exc.ctx
             ) from exc
@@ -23239,7 +23271,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     try:
         clock = (
             _docket_number_clock(decided_before)
-            if docket_number
+            if docket_number or merits
             else parse_decided_before(decided_before)
         )
         cutoff_day, cutoff_source = _replay_cutoff_day(clock)
@@ -23279,6 +23311,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     )
     _echo_replay_cutoff(cutoff_day, cutoff_source)
     _echo_docket_number_clock(normal_number, q.decided_before, decided_before)
+    _echo_merits_filter_clock(merits, normal_number, q.decided_before, decided_before)
     if backend == "service":
         try:
             response = corpus_service.client_query(

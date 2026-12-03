@@ -895,6 +895,35 @@ def test_query_does_not_offer_the_merits_filters(fixture_corpus: FixtureCorpus) 
         assert "merits-judgment" not in text and "case-name" not in text
     refused = runner.invoke(app, ["query", "--merits-judgment", "remanded"])
     assert "interface, in full" not in refused.output
+    # A near-miss suggestion draws on every option, so the hidden ones are
+    # taken out of it; a listed neighbour is still suggested.
+    for guess in ("--judgment", "--case", "--merits"):
+        near = runner.invoke(app, ["query", guess, "any"])
+        assert near.exit_code == 2
+        assert "merits-judgment" not in near.output and "case-name" not in near.output
+    assert "--judge" in runner.invoke(app, ["query", "--judgment", "any"]).output
+
+
+def test_a_merits_filter_reads_the_cell_term_from_the_environment(
+    fixture_corpus: FixtureCorpus, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A replay cell that leaves `--decided-before` off is still bounded.
+
+    The cell knows its own caption, so an unclocked caption match would hand
+    it its own judgment; the filter reads the cell's Term for itself, as a
+    docket-number lookup does.
+    """
+    fixture.add_merits_fixture(fixture_corpus.db_path)
+    monkeypatch.delenv("REPLAY_CUTOFF", raising=False)
+    monkeypatch.setenv("DECIDED_BEFORE", "2025")
+    args = ["query", "--court", "scotus", "--merits-judgment", "any", "--case-name", "Cascade"]
+    bounded = runner.invoke(app, args)
+    assert bounded.exit_code == 0, bounded.output
+    assert _rows(bounded.stdout) == []
+    assert "bounded by replay Term 2025" in bounded.stderr
+    monkeypatch.setenv("DECIDED_BEFORE", "2026")
+    later = runner.invoke(app, args)
+    assert [r["case_id"] for r in _rows(later.stdout)] == ["scotus/308"]
 
 
 def test_query_merits_filters_ride_the_service_backend(
