@@ -8,7 +8,10 @@ rollup counts every call ever committed, so an engine that stopped reaching a
 tool last week still shows months of calls there. This one looks at a recent
 window only and asks, per actor and per **tool family**, in how many cells the
 actor called anything in the family at all. An actor with enough cells in the
-window and none that reached a family is reported ``silent`` there.
+window and none that reached a family is reported ``stopped`` there if its
+earlier cells reached it (:data:`TOOL_REACH_HISTORY_RATE`), and ``silent`` if
+they did not. ``stopped`` is the alarm; ``silent`` is a zero nothing changed
+behind.
 
 Rows are per actor, not per engine, because one engine's actors forecast
 different things from different records: pooled, a family one actor never
@@ -25,7 +28,7 @@ The families are the reaches a cell is meant to have:
   CLI every cell is offered through its shell. Only a command counts: a cell
   that writes the phrase into a file has not run it.
 
-``silent`` is a prompt to look, never a diagnosis. A log records what a cell
+Either verdict is a prompt to look, never a diagnosis. A log records what a cell
 *called*, so zero cells cannot tell a tool the engine was not offered from one
 it was offered and declined, or one a sandbox turned away before any call was
 logged. Nor is every ``silent`` a break: the floor of
@@ -66,6 +69,19 @@ independent. For a family reached less often than that the floor proves
 nothing, and the prior-window count beside each zero is the evidence to read.
 """
 
+TOOL_REACH_HISTORY_RATE: Final = 0.1
+"""The share of an actor's earlier cells that must have reached a family for a
+silent pair to read ``stopped``.
+
+``silent`` alone covers two different things: a reach the actor had and lost,
+and one it never much used. Only the first is an alarm. An actor whose cells
+before the window reached the family in at least one cell in ten, over
+:data:`TOOL_REACH_MIN_CELLS` cells or more, had the reach; none in thirty cells
+is then about one chance in twenty-four even at that lowest rate. Measured over
+every earlier cell rather than the prior window, so a break stays ``stopped``
+however long it lasts instead of fading once the prior window is all zeros too.
+"""
+
 TOOL_REACH_DEFAULT_DAYS: Final = 14
 
 FAMILIES: Final = ("web", "courtlistener", "shell", "corpus-query")
@@ -102,14 +118,23 @@ class ActorReach:
     web_by_shell: int
     prior_cells: int
     prior_family_cells: dict[str, int]
+    history_cells: int
+    history_family_cells: dict[str, int]
     first_run_id: str | None
     last_run_id: str | None
 
     def verdict(self, family: str) -> str:
-        """``ok``, ``silent`` or ``thin`` for one family, as the module defines."""
+        """``ok``, ``stopped``, ``silent`` or ``thin`` for one family."""
         if self.family_cells.get(family, 0) > 0:
             return "ok"
-        return "silent" if self.cells >= TOOL_REACH_MIN_CELLS else "thin"
+        if self.cells < TOOL_REACH_MIN_CELLS:
+            return "thin"
+        had = (
+            self.history_cells >= TOOL_REACH_MIN_CELLS
+            and self.history_family_cells.get(family, 0)
+            >= TOOL_REACH_HISTORY_RATE * self.history_cells
+        )
+        return "stopped" if had else "silent"
 
 
 @dataclass(frozen=True)
@@ -122,15 +147,28 @@ class ToolReach:
     unreadable: int
     actors: tuple[ActorReach, ...]
 
-    @property
-    def silent(self) -> tuple[tuple[str, str], ...]:
-        """Every (actor, family) pair that reads ``silent``."""
+    def _pairs(self, verdict: str) -> tuple[tuple[str, str], ...]:
         return tuple(
             (e.actor_id, family)
             for e in self.actors
             for family in FAMILIES
-            if e.verdict(family) == "silent"
+            if e.verdict(family) == verdict
         )
+
+    @property
+    def stopped(self) -> tuple[tuple[str, str], ...]:
+        """Every (actor, family) pair that reads ``stopped``: the alarm."""
+        return self._pairs("stopped")
+
+    @property
+    def silent(self) -> tuple[tuple[str, str], ...]:
+        """Every (actor, family) pair that reads ``silent``: a zero with no history."""
+        return self._pairs("silent")
+
+    @property
+    def judged(self) -> bool:
+        """Whether any actor has cells enough for a zero to mean anything."""
+        return any(e.cells >= TOOL_REACH_MIN_CELLS for e in self.actors)
 
 
 def _run_day(run_id: str) -> date | None:
@@ -175,7 +213,8 @@ def build_tool_reach(
 
     The window is the ``days`` calendar days ending on ``as_of`` (UTC, today by
     default), read from each log's run id; the prior window is the ``days``
-    before it. A log whose run id carries no date is outside every window. One
+    before it, and every cell before the window is the actor's history. A log
+    whose run id carries no date is outside all three. One
     that does not parse is counted in ``unreadable`` and otherwise skipped: the
     file is ``validate``'s to report, but a shrunken denominator is said. An
     actor with cells only in the prior window has no row, since nothing recent
@@ -191,6 +230,8 @@ def build_tool_reach(
     reached: defaultdict[str, Counter[str]] = defaultdict(Counter)
     prior_cells: Counter[str] = Counter()
     prior_reached: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    history_cells: Counter[str] = Counter()
+    history_reached: defaultdict[str, Counter[str]] = defaultdict(Counter)
     by_shell: Counter[str] = Counter()
     runs: defaultdict[str, set[str]] = defaultdict(set)
     unreadable = 0
@@ -201,13 +242,16 @@ def build_tool_reach(
             unreadable += 1
             continue
         day = _run_day(log.run_id)
-        if day is None or not prior_since <= day <= last or log.role != role:
+        if day is None or day > last or log.role != role:
             continue
         actor = log.actor_id
         families = _families_of(log.calls)
         if day < since:
-            prior_cells[actor] += 1
-            prior_reached[actor].update(families)
+            history_cells[actor] += 1
+            history_reached[actor].update(families)
+            if day >= prior_since:
+                prior_cells[actor] += 1
+                prior_reached[actor].update(families)
             continue
         engines[actor] = str(log.engine)
         cells[actor] += 1
@@ -230,6 +274,10 @@ def build_tool_reach(
                 web_by_shell=by_shell[actor],
                 prior_cells=prior_cells[actor],
                 prior_family_cells={family: prior_reached[actor][family] for family in FAMILIES},
+                history_cells=history_cells[actor],
+                history_family_cells={
+                    family: history_reached[actor][family] for family in FAMILIES
+                },
                 first_run_id=min(runs[actor]),
                 last_run_id=max(runs[actor]),
             )
@@ -254,25 +302,34 @@ def render_tool_reach_markdown(reach: ToolReach) -> str:
         f"Cells of role `{reach.role.value}` with a run id from {reach.since.isoformat()} "
         f"to {reach.as_of.isoformat()} (UTC), by actor: the number that called "
         "anything in each tool family, and in parentheses the same count over "
-        f"the {days} day(s) before. `silent` marks a family no cell reached "
-        f"across {TOOL_REACH_MIN_CELLS} cells or more; `thin` marks a zero over "
-        "fewer cells than that, which is not evidence.",
+        f"the {days} day(s) before. A family no cell reached across "
+        f"{TOOL_REACH_MIN_CELLS} cells or more is `stopped` where the actor's earlier "
+        "cells reached it and `silent` where they did not; `thin` marks a zero "
+        "over fewer cells than that, which is not evidence.",
         "",
     ]
     if not reach.actors:
         lines.append("No retrieval logs in the window.")
         return "\n".join(lines) + "\n"
-    silent = reach.silent
+    stopped, silent = reach.stopped, reach.silent
+    if stopped:
+        lines.append(
+            "**Stopped:** "
+            + "; ".join(f"`{actor}` reached no `{family}` tool" for actor, family in stopped)
+            + f". Each reached that family in at least {TOOL_REACH_HISTORY_RATE:.0%} of "
+            "its cells before the window. A log records calls, so this cannot tell "
+            "a tool that is no longer offered from one that is declined or "
+            "blocked: read one cell's engine log before concluding."
+        )
     if silent:
         lines.append(
-            "**Silent:** "
-            + "; ".join(f"`{actor}` reached no `{family}` tool" for actor, family in silent)
-            + ". A log records calls, so this cannot tell a tool that was not "
-            "offered from one that was declined or blocked, and a family the "
-            "actor rarely reached before can read silent by chance: compare the "
-            "prior count, then read one cell's engine log before concluding."
+            ("" if not stopped else "\n")
+            + "**Silent, with no history of reaching it:** "
+            + "; ".join(f"`{actor}` on `{family}`" for actor, family in silent)
+            + ". Not an alarm: the actor rarely or never reached the family "
+            "before, so the zero says nothing changed."
         )
-    else:
+    if not stopped and not silent:
         lines.append("No actor is silent on any family.")
     lines += [
         "",

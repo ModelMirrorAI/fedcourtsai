@@ -2078,6 +2078,7 @@ SOURCING_OPS_STEPS = (
     "Escalate a failing data-validation verdict",
     "Escalate a failing AI watchlist check",
     "Escalate a discovery frontier that is behind",
+    "Escalate an actor that stopped reaching a tool",
     "Sweep the off-ledger spend records",
 )
 # `(workflow, job, step name)` for the record-keeping writes that source the
@@ -2667,6 +2668,12 @@ SELF_CLEARING_ALARM_STEPS = (
         "ops",
         "Escalate a discovery frontier that is behind",
         "Discovery frontier behind",
+    ),
+    (
+        "run-ops.yml",
+        "ops",
+        "Escalate an actor that stopped reaching a tool",
+        "Tool reach: an actor stopped reaching a tool",
     ),
 )
 

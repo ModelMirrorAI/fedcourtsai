@@ -12844,7 +12844,11 @@ def tool_reach_command(
     ] = None,
     check: Annotated[
         bool,
-        typer.Option("--check", help="Exit 1 when any actor is silent on any tool family."),
+        typer.Option(
+            "--check",
+            help="Exit 1 when any actor stopped reaching a tool family; "
+            "exit 3 when no actor has cells enough to judge.",
+        ),
     ] = False,
 ) -> None:
     """Report whether each actor's recent cells still reach each kind of tool.
@@ -12854,14 +12858,15 @@ def tool_reach_command(
     family: the open web, the manifest (CourtListener) tools, the shell, and
     ``fedcourts query``, each beside the same count over the window of equal
     length just before. A family no cell reached across
-    ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``silent``; a zero over
-    fewer cells is ``thin`` and is not evidence. Reads ``data/`` only, so it
-    runs offline.
+    ``tool_reach.TOOL_REACH_MIN_CELLS`` cells or more is ``stopped`` where the
+    actor's earlier cells reached it in at least
+    ``tool_reach.TOOL_REACH_HISTORY_RATE`` of them, and ``silent`` where they
+    did not; a zero over fewer cells is ``thin`` and is not evidence. Only
+    ``stopped`` is an alarm. Reads ``data/`` only, so it runs offline.
 
-    A silent family is a prompt to read one cell's engine log, not a diagnosis:
-    the log records calls, so it cannot tell a tool that was not offered from
-    one that was declined or blocked, and a family the actor rarely reached
-    before can read silent by chance, which the prior count shows.
+    A stopped family is a prompt to read one cell's engine log, not a
+    diagnosis: the log records calls, so it cannot tell a tool that is no
+    longer offered from one that is declined or blocked.
     """
     last: date | None = None
     if as_of is not None:
@@ -12875,15 +12880,19 @@ def tool_reach_command(
     if markdown_out is not None:
         write_text(markdown_out, markdown)
     typer.echo(markdown)
-    silent = reach.silent
     typer.echo(
         f"tool-reach: {sum(e.cells for e in reach.actors)} cell(s), "
-        f"{len(reach.actors)} actor(s), {len(silent)} silent pair(s), "
+        f"{len(reach.actors)} actor(s), {len(reach.stopped)} stopped pair(s), "
+        f"{len(reach.silent)} silent pair(s), "
         f"{reach.unreadable} unreadable log(s) skipped",
         err=True,
     )
-    if check and silent:
+    if check and reach.stopped:
         raise typer.Exit(1)
+    if check and not reach.judged:
+        # No verdict rather than a clean one: a caller that closes an alarm on
+        # exit 0 must not close it because the window held too few cells.
+        raise typer.Exit(3)
 
 
 @app.command()
