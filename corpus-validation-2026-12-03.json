@@ -9,15 +9,15 @@
       "problems": []
     },
     {
-      "checked": 2154510,
-      "detail": "2154510 rows vs baseline 2154510",
+      "checked": 2154514,
+      "detail": "2154514 rows vs baseline 2154510",
       "failures": 0,
       "name": "row_count_monotonic",
       "passed": true,
       "problems": []
     },
     {
-      "checked": 4312511,
+      "checked": 4312519,
       "detail": "",
       "failures": 0,
       "name": "required_columns_non_empty",
@@ -25,7 +25,7 @@
       "problems": []
     },
     {
-      "checked": 2154510,
+      "checked": 2154514,
       "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
       "failures": 0,
       "name": "docket_numbers_carry_no_capital_marking",
@@ -33,7 +33,7 @@
       "problems": []
     },
     {
-      "checked": 2154510,
+      "checked": 2154514,
       "detail": "every stored weight is 1 or unset",
       "failures": 0,
       "name": "sample_weights_are_unit",
@@ -57,7 +57,7 @@
       "problems": []
     },
     {
-      "checked": 2154510,
+      "checked": 2154514,
       "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-03); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
       "failures": 75,
       "name": "case_dates_ordered",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "checked": 4309438,
+      "checked": 4309446,
       "detail": "",
       "failures": 0,
       "name": "domain_values_valid",
@@ -94,7 +94,7 @@
       "problems": []
     },
     {
-      "checked": 4312511,
+      "checked": 4312519,
       "detail": "",
       "failures": 0,
       "name": "no_duplicate_cases_or_events",
@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 19603,
+      "checked": 19642,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30170,
+      "checked": 30184,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -126,7 +126,7 @@
       "problems": []
     },
     {
-      "checked": 2688,
+      "checked": 2706,
       "detail": "",
       "failures": 0,
       "name": "evaluation_targets_prediction",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 4746,
+      "checked": 4788,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2168,
+      "checked": 2189,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
@@ -158,7 +158,7 @@
       "problems": []
     },
     {
-      "checked": 231,
+      "checked": 234,
       "detail": "",
       "failures": 0,
       "name": "prediction_semantic_claims_conform",
@@ -174,7 +174,7 @@
       "problems": []
     },
     {
-      "checked": 2688,
+      "checked": 2706,
       "detail": "",
       "failures": 0,
       "name": "predicted_reasoning_grade_only_under_a_prompt_that_asks",
@@ -182,7 +182,7 @@
       "problems": []
     },
     {
-      "checked": 225,
+      "checked": 228,
       "detail": "",
       "failures": 0,
       "name": "merits_predictions_carry_judgment",
@@ -190,7 +190,7 @@
       "problems": []
     },
     {
-      "checked": 2688,
+      "checked": 2706,
       "detail": "",
       "failures": 0,
       "name": "vote_accuracy_only_on_merits_events",
@@ -206,7 +206,7 @@
       "problems": []
     },
     {
-      "checked": 875,
+      "checked": 881,
       "detail": "",
       "failures": 0,
       "name": "evaluation_correct_agrees",
@@ -222,8 +222,8 @@
       "problems": []
     }
   ],
-  "corpus_events": 2154928,
-  "corpus_rows": 2154510,
+  "corpus_events": 2154932,
+  "corpus_rows": 2154514,
   "ok": true,
   "schema_version": "1.0",
   "skipped": false
