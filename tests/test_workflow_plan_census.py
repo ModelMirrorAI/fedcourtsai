@@ -273,8 +273,8 @@ def _runs_listing_program() -> str:
 def test_the_run_listing_is_not_narrowed_to_completed_runs() -> None:
     """The serializing group starts a queued round seconds after the round ahead
     of it ends, and a listing filtered to completed runs does not hold a run
-    that completed that recently. The filter therefore hid the one run this
-    guard most needs: the predecessor whose collect PR is still open. The
+    that completed that recently. A filter would therefore hide the one run
+    this guard most needs: the predecessor whose collect PR is still open. The
     listing carries no status filter, leaves this run out by id, and closes an
     unfinished row's window at the listing's own clock."""
     body = _joined(_step("Census the cell artifacts"))
@@ -369,7 +369,7 @@ def test_a_predecessor_the_listing_still_shows_running_is_withheld(tmp_path: Pat
         json.dumps(
             [
                 {
-                    "number": 3671,
+                    "number": 41,
                     "head_ref": "predict/run-20261202T170707Z",
                     "head_repo": "owner/repo",
                     "is_open": True,
@@ -384,7 +384,7 @@ def test_a_predecessor_the_listing_still_shows_running_is_withheld(tmp_path: Pat
     assert prs.prs[0].minted_at == datetime(2026, 12, 2, 17, 7, 7, tzinfo=UTC)
     stranded = classify_stranded_cells(read_stranded_census(census_file), prs.prs)
     assert [(c.run_db_id, c.reason, c.collect_pr) for c in stranded] == [
-        (200, StrandedReason.UNMERGED_COLLECT_PR, 3671)
+        (200, StrandedReason.UNMERGED_COLLECT_PR, 41)
     ]
 
 

@@ -3833,9 +3833,10 @@ dispatch a round.
 
 The three files the guard decided from — the run listing, the cell-artifact
 census and the collect-PR listing — are kept for seven days as the run's
-`plan-census` artifact, so a cell the guard did not withhold can be explained
-afterwards. They hold run ids, artifact names, and PR numbers, head refs and
-states, and nothing else.
+`plan-census-<attempt>` artifact, so a cell the guard did not withhold can be explained
+afterwards. They hold run and PR metadata only — run ids, windows and
+statuses, artifact names, and PR numbers, head refs and states — and no PR
+body.
 
 If the matrix comes back **empty**, the `predict`/`evaluate` and `collect` jobs
 are skipped and the run ends cleanly, having spent nothing. That is the ordinary

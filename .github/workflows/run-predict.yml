@@ -299,14 +299,16 @@ jobs:
           # this guard most needs to see. The serializing group starts a queued
           # round seconds after the round ahead of it ends, and a listing
           # narrowed to completed runs does not hold a run that completed that
-          # recently — so the filter hid exactly the predecessor whose open
-          # collect PR this plan must wait on. An unfiltered listing has held
+          # recently — so a filter would hide exactly the predecessor whose
+          # open collect PR this plan must wait on. An unfiltered listing has held
           # that run since it was created, whatever its row says about status,
           # and nothing below trusts the row for more: `collect`'s conclusion
           # is read from the run's own jobs. This run is left out by id, since
           # it is the one run that is legitimately unfinished here; any other
-          # unfinished run is queued behind this one and has no cell artifact,
-          # so it adds nothing. A run the row does not show as completed has
+          # unfinished run is queued behind this one, and is judged like every
+          # other candidate: a first attempt has no cell artifact and adds
+          # nothing, and a queued re-run is read by its `collect` and its PR.
+          # A run the row does not show as completed has
           # no settled end, so its window closes at the listing's own clock
           # rather than at a possibly stale update time — wide, never narrow,
           # which is the direction the run-to-PR join tolerates. The window's
@@ -449,16 +451,17 @@ jobs:
 
       # What the guard saw, kept beside the run: the withholds are printed, but
       # a cell the guard did NOT withhold leaves no trace of why, and the three
-      # files that would say are gone with the runner. Run ids, artifact names,
-      # and PR numbers, head refs and states only — public metadata, with the
-      # PR bodies never fetched. Named outside the `predict-` prefix the census
+      # files that would say are gone with the runner. Run and PR metadata
+      # only — run ids, windows and statuses, artifact names, and PR numbers,
+      # head refs and states — all public, with the PR bodies never fetched. Named outside the `predict-` prefix the census
       # and `collect` key on. Never the reason a round does not start.
       - name: Keep the census for diagnosis
         if: ${{ !cancelled() }}
         continue-on-error: true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: plan-census
+          # One per attempt, so a re-run keeps the first attempt's census.
+          name: plan-census-${{ github.run_attempt }}
           path: |
             stranded-artifacts.json
             collect-prs.json
