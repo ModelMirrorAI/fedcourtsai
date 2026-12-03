@@ -114,13 +114,14 @@ runs:
         # `chmod 755` widens the image's default home mode so the runner-side
         # proxy-config writer can traverse in and read the config back to merge
         # it. The dirs are codexcell-owned so codex can create its session
-        # rollout under the derived CODEX_HOME (`~/.codex`) and write its uv
-        # cache (`~/.cache/uv`, pre-created so a default-cache write lands inside
-        # the home rather than failing outside it). No secret lives here — the
-        # config names localhost URLs only.
+        # rollout under the derived CODEX_HOME (`~/.codex`). The uv cache is
+        # not here: the home is read-only inside the cell's sandbox, so the
+        # calling step pins `UV_CACHE_DIR` under `/tmp`, which the sandbox
+        # leaves writable. No secret lives here — the config names localhost
+        # URLs only.
         sudo chmod 755 "$home"
         sudo install -d -o "$CODEX_USER" -g "$CODEX_USER" -m 755 \
-          "$home/.codex" "$home/.cache" "$home/.cache/uv"
+          "$home/.codex" "$home/.cache"
         # Because we pre-create the derived CODEX_HOME, the action takes its
         # already-exists early return and skips creating the empty server-info
         # file its localhost proxy (running as the runner) writes into this

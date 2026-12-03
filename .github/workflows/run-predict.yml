@@ -1508,12 +1508,18 @@ jobs:
           FEDCOURTS_CORPUS_BACKEND: service
           # No CourtListener token on the agent step (see the Claude step): MCP is
           # the only live-CL path and there is no REST fallback.
-          # `uv` runs as codexcell: pin its cache into that account's home (the
-          # runner owns `~/.cache`), and never sync — the runner built `.venv`
-          # with `uv sync --locked` at setup and owns it, so codexcell reads it
-          # but must not write it. Both carried across the hop by the same
-          # env_keep pass.
-          UV_CACHE_DIR: /home/codexcell/.cache/uv
+          # `uv` runs as codexcell inside the cell's sandbox, whose only
+          # writable roots are the checkout, `/tmp` and `$TMPDIR`: the account's
+          # home is read-only there, so a cache under it stops every `uv run`
+          # until the cell points the cache elsewhere by hand. Pin it under
+          # `/tmp`, in a directory only this step's commands use (the runner
+          # user's own `uv` keeps its default cache, so nothing the cell writes
+          # here is read by a later step). The name carries no engine or
+          # account, since the path shows up in the cell's logged commands. And
+          # never sync — the runner built `.venv` with `uv sync --locked` at
+          # setup and owns it, so codexcell reads it but must not write it. Both
+          # carried across the hop by the same env_keep pass.
+          UV_CACHE_DIR: /tmp/fedcourts-uv-cache
           UV_NO_SYNC: "1"
           # No `CODEX_HOME`: the `sudo -u` hop cannot carry it, so the action
           # derives codexcell's own `~/.codex` for the config and the session

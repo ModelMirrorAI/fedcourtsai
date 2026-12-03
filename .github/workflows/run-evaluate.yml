@@ -1343,12 +1343,13 @@ jobs:
           # names reach the `fedcourts` commands codex spawns only through the
           # env_keep drop-in the setup action installs — named there, kept here.
           FEDCOURTS_CORPUS_BACKEND: service
-          # `uv` runs as codexcell: pin its cache into that account's home and
+          # `uv` runs as codexcell: pin its cache under `/tmp`, a writable root
+          # of the cell's sandbox (the account's home is read-only there), and
           # never sync — the runner built `.venv` with `uv sync --locked` and
           # owns it, so codexcell reads it but must not write it. Both carried
           # across the hop by the same env_keep pass. The predict cell's codex
           # step carries the full rationale.
-          UV_CACHE_DIR: /home/codexcell/.cache/uv
+          UV_CACHE_DIR: /tmp/fedcourts-uv-cache
           UV_NO_SYNC: "1"
           # No `CODEX_HOME`: the `sudo -u` hop cannot carry it, so the action
           # derives codexcell's own `~/.codex` for the config and rollout. The

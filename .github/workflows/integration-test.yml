@@ -1730,7 +1730,7 @@ jobs:
           # installs — the cells' mechanism, mirrored so this leg reproduces the
           # true cell invocation.
           FEDCOURTS_CORPUS_BACKEND: service
-          UV_CACHE_DIR: /home/codexcell/.cache/uv
+          UV_CACHE_DIR: /tmp/fedcourts-uv-cache
           UV_NO_SYNC: "1"
           # No `CODEX_HOME`: the `sudo -u` hop cannot carry it, so the action
           # derives codexcell's own `~/.codex`. The teardown step surfaces the

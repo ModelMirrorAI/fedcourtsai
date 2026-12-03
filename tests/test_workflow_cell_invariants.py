@@ -2869,6 +2869,34 @@ def _profile_posture_settings(profile: dict[str, Any]) -> set[str]:
     return settings
 
 
+def test_every_codex_step_keeps_its_uv_cache_where_the_sandbox_can_write() -> None:
+    """A codex step that pins a uv cache pins it under `/tmp`.
+
+    The cell's permission profile extends `:workspace`, whose writable roots
+    are the checkout, `/tmp` and `$TMPDIR`. A cache anywhere else, the cell
+    account's home included, is read-only to every command the cell spawns, and
+    `uv run fedcourts ...` stops until the cell works around it. The path also
+    reaches the cell's logged commands, so it names neither engine nor account.
+    """
+    pinned = 0
+    for name in (*CODEX_ACTION_CELL_WORKFLOWS, CODEX_ACTION_SMOKE_WORKFLOW):
+        for step in _codex_action_steps(name):
+            env = step.get("env") or {}
+            if "UV_CACHE_DIR" not in env:
+                assert name == CODEX_ACTION_SMOKE_WORKFLOW, f"{name}: a cell step pins no uv cache"
+                continue
+            pinned += 1
+            cache = env["UV_CACHE_DIR"]
+            assert cache.startswith("/tmp/"), f"{name}: {cache} is outside the sandbox's roots"
+            assert "codex" not in cache, f"{name}: {cache} names the engine or its account"
+            assert env.get("UV_NO_SYNC") == "1", f"{name}: the cell could sync the runner's venv"
+    assert pinned >= 3, "the cell steps and the repro leg each pin a cache"
+
+    # The setup action no longer builds a cache in the home the sandbox closes.
+    setup = (ACTIONS / "codex-user-setup" / "action.yml").read_text()
+    assert '"$home/.cache/uv"' not in setup
+
+
 def test_the_codex_invocation_surface_agrees_across_cells_smoke_and_runner() -> None:
     """One codex invocation, every surface that makes it: both cell steps and
     every action-path leg of the integration suite share the action pin and its
