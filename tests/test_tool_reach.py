@@ -1,0 +1,216 @@
+"""Tests for the windowed per-engine tool reach check.
+
+The behaviours that make a `silent` worth reading: only the window's cells
+count, a zero over too few cells is `thin` rather than `silent`, each engine's
+spelling of a tool lands in the same family, and a shell fetch of a remote URL
+is counted beside the families without standing in for the web tool.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from pathlib import Path
+
+import pytest
+from typer.testing import CliRunner
+
+from fedcourtsai.cli import app
+from fedcourtsai.schemas import Engine, RetrievalCall, RetrievalLog, UsageRole
+from fedcourtsai.serialize import write_json
+from fedcourtsai.tool_reach import (
+    FAMILIES,
+    TOOL_REACH_MIN_CELLS,
+    build_tool_reach,
+    call_families,
+    fetched_by_shell,
+    render_tool_reach_markdown,
+)
+
+AS_OF = date(2026, 12, 3)
+
+
+def _log(
+    root: Path,
+    name: str,
+    *,
+    engine: Engine,
+    calls: list[RetrievalCall],
+    run_id: str = "20261201T000000Z",
+    actor: str | None = None,
+    role: UsageRole = UsageRole.predictor,
+) -> None:
+    write_json(
+        root / name / "retrieval_log.json",
+        RetrievalLog(
+            case_id="scotus/1",
+            run_id=run_id,
+            role=role,
+            actor_id=actor or f"{engine.value}-baseline",
+            engine=engine,
+            calls=calls,
+        ),
+    )
+
+
+def _call(tool: str, query: str | None = None) -> RetrievalCall:
+    return RetrievalCall(tool=tool, query=query)
+
+
+def test_each_engines_spelling_lands_in_the_same_family() -> None:
+    for tool in ("WebSearch", "WebFetch", "google_web_search", "web_fetch", "web_search_call"):
+        assert call_families(_call(tool)) == {"web"}
+    for tool in ("mcp__courtlistener__search", "mcp_courtlistener_search"):
+        assert call_families(_call(tool)) == {"courtlistener"}
+    for tool in ("Bash", "run_shell_command", "exec_command"):
+        assert call_families(_call(tool, "ls")) == {"shell"}
+    assert call_families(_call("Bash", "uv run fedcourts query --court scotus")) == {
+        "shell",
+        "corpus-query",
+    }
+    assert call_families(_call("Read", "record/snapshot.json")) == set()
+    # Writing the phrase is not running the command.
+    assert call_families(_call("write_file", "could not run fedcourts query")) == set()
+    # A code-mode program's command is legible in its wrapper.
+    assert call_families(_call("exec", "exec_command({cmd:`uv run fedcourts query`})")) == {
+        "corpus-query"
+    }
+    # The code-mode wrapper is not itself a command.
+    assert "shell" not in call_families(_call("exec", "const r = 1"))
+
+
+def test_a_shell_fetch_counts_only_for_a_remote_url() -> None:
+    assert fetched_by_shell(_call("exec_command", "curl -s https://www.supremecourt.gov/x"))
+    assert fetched_by_shell(_call("Bash", "python -c 'import urllib.request; http://a.example'"))
+    assert fetched_by_shell(
+        _call("exec_command", r"{cmd:`set -e\ncurl -fsSL 'https://a.example/x'`}")
+    )
+    assert fetched_by_shell(_call("Bash", "curl http://localhost.example.com/x"))
+    assert not fetched_by_shell(_call("Bash", "curl http://127.0.0.1:8765/query"))
+    assert not fetched_by_shell(_call("Bash", "curl http://localhost:8765/query"))
+    assert not fetched_by_shell(_call("Bash", "cat notes-on-https://a.example"))
+    assert not fetched_by_shell(_call("WebFetch", "curl https://a.example"))
+
+
+def test_zero_over_enough_cells_is_silent_and_over_few_is_thin(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"codex-{i}",
+            engine=Engine.codex,
+            calls=[_call("exec_command", "curl https://a.example"), _call("mcp__cl__search")],
+        )
+    for i in range(TOOL_REACH_MIN_CELLS - 1):
+        _log(tmp_path, f"gemini-{i}", engine=Engine.gemini, calls=[_call("run_shell_command")])
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    codex, gemini = reach.actors
+    assert (codex.actor_id, codex.engine, codex.cells) == (
+        "codex-baseline",
+        "codex",
+        TOOL_REACH_MIN_CELLS,
+    )
+    assert codex.runs == 1
+    assert codex.web_by_shell == TOOL_REACH_MIN_CELLS
+    assert codex.verdict("web") == "silent"
+    assert codex.verdict("courtlistener") == "ok"
+    assert codex.verdict("shell") == "ok"
+    assert gemini.verdict("web") == "thin"
+    assert reach.silent == (("codex-baseline", "web"), ("codex-baseline", "corpus-query"))
+    md = render_tool_reach_markdown(reach)
+    assert "`codex-baseline` reached no `web` tool" in md
+    assert "0, thin (0)" in md and "0, silent (0)" in md
+
+
+def test_one_cell_reaching_a_family_clears_it(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        calls = [_call("Bash", "uv run fedcourts query"), _call("mcp__cl__search")]
+        if i == 0:
+            calls.append(_call("WebSearch"))
+        _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=calls)
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.silent == ()
+    assert reach.actors[0].family_cells == dict.fromkeys(FAMILIES, TOOL_REACH_MIN_CELLS) | {
+        "web": 1
+    }
+    assert "No actor is silent" in render_tool_reach_markdown(reach)
+
+
+def test_only_the_windows_cells_of_the_role_count(tmp_path: Path) -> None:
+    web = [_call("WebSearch")]
+    _log(tmp_path, "in", engine=Engine.claude_code, calls=web, run_id="20261203T235959Z")
+    _log(tmp_path, "edge", engine=Engine.claude_code, calls=web, run_id="20261120T000000Z")
+    _log(tmp_path, "old", engine=Engine.claude_code, calls=web, run_id="20261119T235959Z")
+    _log(tmp_path, "late", engine=Engine.claude_code, calls=web, run_id="20261204T000000Z")
+    _log(tmp_path, "undated", engine=Engine.claude_code, calls=web, run_id="r")
+    _log(tmp_path, "judge", engine=Engine.claude_code, calls=web, role=UsageRole.evaluator)
+    reach = build_tool_reach(tmp_path, as_of=AS_OF, days=14)
+    (engine,) = reach.actors
+    assert (engine.cells, engine.runs) == (2, 2)
+    # The day before the window opens the prior window, which is counted apart.
+    assert (engine.prior_cells, engine.prior_family_cells["web"]) == (1, 1)
+    assert (engine.first_run_id, engine.last_run_id) == ("20261120T000000Z", "20261203T235959Z")
+    assert (reach.since, reach.as_of) == (date(2026, 11, 20), AS_OF)
+    judges = build_tool_reach(tmp_path, as_of=AS_OF, role=UsageRole.evaluator)
+    assert [e.cells for e in judges.actors] == [1]
+
+
+def test_one_engines_actors_are_not_pooled(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(tmp_path, f"b-{i}", engine=Engine.codex, calls=[_call("exec_command", "ls")])
+        _log(
+            tmp_path,
+            f"t-{i}",
+            engine=Engine.codex,
+            actor="codex-trial",
+            calls=[_call("web_search_call")],
+        )
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert [a.actor_id for a in reach.actors] == ["codex-baseline", "codex-trial"]
+    assert ("codex-baseline", "web") in reach.silent
+    assert ("codex-trial", "web") not in reach.silent
+
+
+def test_a_reach_that_stopped_shows_in_the_prior_count(tmp_path: Path) -> None:
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(
+            tmp_path,
+            f"old-{i}",
+            engine=Engine.codex,
+            calls=[_call("web_search_call")],
+            run_id="20261110T000000Z",
+        )
+        _log(tmp_path, f"new-{i}", engine=Engine.codex, calls=[_call("exec_command", "ls")])
+    (codex,) = build_tool_reach(tmp_path, as_of=AS_OF).actors
+    assert codex.verdict("web") == "silent"
+    assert codex.prior_family_cells["web"] == codex.prior_cells == TOOL_REACH_MIN_CELLS
+    assert f"0, silent ({TOOL_REACH_MIN_CELLS})" in render_tool_reach_markdown(
+        build_tool_reach(tmp_path, as_of=AS_OF)
+    )
+
+
+def test_an_unreadable_log_is_counted_not_dropped_unseen(tmp_path: Path) -> None:
+    (tmp_path / "bad").mkdir()
+    (tmp_path / "bad" / "retrieval_log.json").write_text("{", encoding="utf-8")
+    assert build_tool_reach(tmp_path, as_of=AS_OF).unreadable == 1
+
+
+def test_an_empty_window_renders_and_is_not_silent(tmp_path: Path) -> None:
+    reach = build_tool_reach(tmp_path, as_of=AS_OF)
+    assert reach.actors == () and reach.silent == ()
+    assert "No retrieval logs in the window" in render_tool_reach_markdown(reach)
+
+
+def test_check_exits_nonzero_only_on_a_silent_pair(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(tmp_path))
+    full = [_call("Bash", "uv run fedcourts query"), _call("mcp__cl__search")]
+    for i in range(TOOL_REACH_MIN_CELLS):
+        _log(tmp_path, f"c-{i}", engine=Engine.codex, calls=full)
+    runner = CliRunner()
+    args = ["tool-reach", "--as-of", AS_OF.isoformat()]
+    report = runner.invoke(app, args)
+    assert report.exit_code == 0 and "0, silent (0)" in report.output
+    assert runner.invoke(app, [*args, "--check"]).exit_code == 1
+    _log(tmp_path, "c-0", engine=Engine.codex, calls=[*full, _call("web_search_call")])
+    assert runner.invoke(app, [*args, "--check"]).exit_code == 0
+    assert runner.invoke(app, ["tool-reach", "--as-of", "yesterday"]).exit_code == 2
