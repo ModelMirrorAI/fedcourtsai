@@ -19,16 +19,33 @@ degrades open rather than failing the job, and that the run's own summary can
 tell a fully-superseded run from a drained backlog.
 """
 
+import json
+import os
+import re
+import shutil
+import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
+
+from fedcourtsai.matrix import (
+    StrandedReason,
+    classify_stranded_cells,
+    read_collect_prs,
+    read_stranded_census,
+)
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 
 CENSUS_FILE = "stranded-artifacts.json"
 PR_FILE = "collect-prs.json"
 NOTE_FILE = "stranded-note.md"
+RUNS_FILE = "candidate-runs.tsv"
+
+needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="the census shells out to jq")
 
 
 def _load(name: str) -> dict[Any, Any]:
@@ -143,7 +160,7 @@ def test_the_census_is_bounded_and_filters_to_uncollected_cell_artifacts() -> No
     # predict cycles must not push a stranded run out of view before the
     # re-queue it exists to catch.
     assert "48 hours ago" in body
-    assert "per_page=50" in body
+    assert "run-predict.yml/runs?per_page=50" in body
     assert 'select(.name == "collect") | .conclusion' in body
     assert "grep -qx success" in body
     assert 'startswith("predict-")' in body
@@ -242,3 +259,146 @@ def test_a_fully_superseded_run_reports_the_recovery_note_not_a_drained_queue() 
     note_idx = body.index(f"[ -s {NOTE_FILE} ]")
     assert body.index(drained) > note_idx, "the drained line must sit in the else branch"
     assert "stranded-run guard withheld every cell" in body
+
+
+def _runs_listing_program() -> str:
+    """The jq program the census narrows the run listing with, as the workflow
+    spells it."""
+    body = _joined(_step("Census the cell artifacts"))
+    match = re.search(r"run-predict\.yml/runs\?per_page=50\"\s+--jq '([^']+)'", body)
+    assert match is not None, "the run listing and its jq program"
+    return match.group(1)
+
+
+def test_the_run_listing_is_not_narrowed_to_completed_runs() -> None:
+    """The serializing group starts a queued round seconds after the round ahead
+    of it ends, and a listing filtered to completed runs does not hold a run
+    that completed that recently. The filter therefore hid the one run this
+    guard most needs: the predecessor whose collect PR is still open. The
+    listing carries no status filter, leaves this run out by id, and closes an
+    unfinished row's window at the listing's own clock."""
+    body = _joined(_step("Census the cell artifacts"))
+    assert "status=completed" not in body
+    program = _runs_listing_program()
+    assert 'select((.id | tostring) != (env.GITHUB_RUN_ID // ""))' in program
+    assert 'if .status == "completed" then .updated_at else env.LISTED_AT end' in program
+    assert "export LISTED_AT" in body
+
+
+@needs_jq
+def test_a_predecessor_the_listing_still_shows_running_is_withheld(tmp_path: Path) -> None:
+    """The whole thread, executed: the workflow's own jq program over a listing
+    in which the round ahead still reads `in_progress`, then the decision step
+    over the census those rows make. The predecessor's cell is withheld on its
+    open collect PR; this run's own row and a row older than the window are
+    not candidates."""
+    listing = {
+        "workflow_runs": [
+            # This run: unfinished, and the one row left out by id.
+            {
+                "id": 300,
+                "status": "in_progress",
+                "created_at": "2026-12-02T17:37:01Z",
+                "run_started_at": "2026-12-02T17:37:01Z",
+                "updated_at": "2026-12-02T18:08:55Z",
+            },
+            # The round ahead: it ended seconds ago and its row has not caught
+            # up, with an update time from before its plan minted the run id.
+            {
+                "id": 200,
+                "status": "in_progress",
+                "created_at": "2026-12-02T17:05:46Z",
+                "run_started_at": "2026-12-02T17:05:46Z",
+                "updated_at": "2026-12-02T17:06:00Z",
+            },
+            {
+                "id": 100,
+                "status": "completed",
+                "created_at": "2026-12-02T03:08:59Z",
+                "run_started_at": "2026-12-02T03:08:59Z",
+                "updated_at": "2026-12-02T03:54:22Z",
+            },
+            {
+                "id": 50,
+                "status": "completed",
+                "created_at": "2026-11-30T12:00:00Z",
+                "run_started_at": "2026-11-30T12:00:00Z",
+                "updated_at": "2026-11-30T12:30:00Z",
+            },
+        ]
+    }
+    listed_at = "2026-12-02T18:09:24Z"
+    out = subprocess.run(
+        ["jq", "-r", _runs_listing_program()],
+        input=json.dumps(listing),
+        capture_output=True,
+        text=True,
+        check=True,
+        env={
+            **os.environ,
+            "CUTOFF": "2026-11-30T18:09:24Z",
+            "LISTED_AT": listed_at,
+            "GITHUB_RUN_ID": "300",
+        },
+    ).stdout
+    rows = [line.split("\t") for line in out.splitlines()]
+    assert rows == [
+        ["200", "2026-12-02T17:05:46Z", listed_at, "in_progress"],
+        ["100", "2026-12-02T03:08:59Z", "2026-12-02T03:54:22Z", "completed"],
+    ]
+
+    # The census record the step writes for the predecessor's one cell, whose
+    # `collect` the jobs API reports as succeeded, and its open collect PR.
+    artifact = "predict-claude-baseline-scotus-9026000698-evt-petition-arrival-disposition"
+    census_file = tmp_path / CENSUS_FILE
+    census_file.write_text(
+        json.dumps(
+            [
+                {
+                    "run_db_id": int(rows[0][0]),
+                    "artifact_name": artifact,
+                    "collect_succeeded": True,
+                    "run_started_at": rows[0][1],
+                    "run_updated_at": rows[0][2],
+                }
+            ]
+        )
+    )
+    pr_file = tmp_path / PR_FILE
+    pr_file.write_text(
+        json.dumps(
+            [
+                {
+                    "number": 3671,
+                    "head_ref": "predict/run-20261202T170707Z",
+                    "head_repo": "owner/repo",
+                    "is_open": True,
+                    "merged": False,
+                    "compare_status": None,
+                }
+            ]
+        )
+    )
+    prs = read_collect_prs(pr_file, repo="owner/repo")
+    assert prs is not None
+    assert prs.prs[0].minted_at == datetime(2026, 12, 2, 17, 7, 7, tzinfo=UTC)
+    stranded = classify_stranded_cells(read_stranded_census(census_file), prs.prs)
+    assert [(c.run_db_id, c.reason, c.collect_pr) for c in stranded] == [
+        (200, StrandedReason.UNMERGED_COLLECT_PR, 3671)
+    ]
+
+
+def test_the_census_is_kept_beside_the_run() -> None:
+    """A cell the guard did not withhold leaves no trace of why, so the three
+    files it decided from are uploaded: metadata only, under a name neither the
+    census nor `collect` reads as a cell, and never the reason a round fails."""
+    names = [str(s.get("name", "")) for s in _plan_steps()]
+    census_idx = next(i for i, n in enumerate(names) if n.startswith("Census the cell artifacts"))
+    keep = _step("Keep the census for diagnosis")
+    assert names.index(keep["name"]) == census_idx + 1
+    assert keep["continue-on-error"] is True
+    assert keep["if"] == "${{ !cancelled() }}"
+    assert str(keep["uses"]).startswith("actions/upload-artifact@")
+    assert not keep["with"]["name"].startswith("predict-")
+    assert keep["with"]["path"].split() == [CENSUS_FILE, PR_FILE, RUNS_FILE]
+    assert keep["with"]["if-no-files-found"] == "ignore"

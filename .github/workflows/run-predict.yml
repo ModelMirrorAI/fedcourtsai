@@ -288,11 +288,28 @@ jobs:
             done
             return 1
           }
-          # Bounded candidate set: one page of recent completed runs, narrowed to
-          # a 48-hour window — the window is the real bound, and the page is sized
-          # so a day's predict cycles cannot push a stranded run out of view
-          # before the re-queue it must catch. CUTOFF travels as jq's environment
-          # rather than being interpolated into the query program. The window's
+          # Bounded candidate set: one page of this workflow's recent runs,
+          # narrowed to a 48-hour window — the window is the real bound, and
+          # the page is sized so a day's predict cycles cannot push a stranded
+          # run out of view before the re-queue it must catch. CUTOFF travels
+          # as jq's environment rather than being interpolated into the query
+          # program.
+          #
+          # The listing carries NO status filter, and the reason is the round
+          # this guard most needs to see. The serializing group starts a queued
+          # round seconds after the round ahead of it ends, and a listing
+          # narrowed to completed runs does not hold a run that completed that
+          # recently — so the filter hid exactly the predecessor whose open
+          # collect PR this plan must wait on. An unfiltered listing has held
+          # that run since it was created, whatever its row says about status,
+          # and nothing below trusts the row for more: `collect`'s conclusion
+          # is read from the run's own jobs. This run is left out by id, since
+          # it is the one run that is legitimately unfinished here; any other
+          # unfinished run is queued behind this one and has no cell artifact,
+          # so it adds nothing. A run the row does not show as completed has
+          # no settled end, so its window closes at the listing's own clock
+          # rather than at a possibly stale update time — wide, never narrow,
+          # which is the direction the run-to-PR join tolerates. The window's
           # lower bound is the EARLIER of creation and start: `run_started_at`
           # resets on a re-run, and rerunning `collect` is this guard's own
           # remedy, so taking it alone would move the window past the run id its
@@ -388,11 +405,14 @@ jobs:
               echo "::warning::stranded-run guard could not record which merged collect PRs this checkout holds; each reads as landed"
             fi
           fi
-          api candidate-runs.tsv "repos/${REPO}/actions/workflows/run-predict.yml/runs?status=completed&per_page=50" \
-            --jq '.workflow_runs[] | select(.created_at > env.CUTOFF) | [.id, ([.created_at, (.run_started_at // .created_at)] | min), .updated_at] | @tsv' \
+          LISTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
+            || degraded "could not read the clock for the run listing"
+          export LISTED_AT
+          api candidate-runs.tsv "repos/${REPO}/actions/workflows/run-predict.yml/runs?per_page=50" \
+            --jq '.workflow_runs[] | select(.created_at > env.CUTOFF) | select((.id | tostring) != (env.GITHUB_RUN_ID // "")) | [.id, ([.created_at, (.run_started_at // .created_at)] | min), (if .status == "completed" then .updated_at else env.LISTED_AT end), (.status // "")] | @tsv' \
             || degraded "could not list this workflow's recent runs"
           : > census.ndjson
-          while IFS=$'\t' read -r run started updated; do
+          while IFS=$'\t' read -r run started updated _status; do
             [ -n "$run" ] || continue
             # Did any `collect` job on that run conclude success? `filter=latest`
             # is the default made explicit, and it is what makes the guard
@@ -425,6 +445,27 @@ jobs:
             || degraded "could not assemble the census"
           echo "candidate cell artifact(s): $(jq 'length' stranded-artifacts.json)"
           echo "collect PR(s) in view: $(jq 'length' collect-prs.json 2>/dev/null || echo 'arm off')"
+          echo "candidate run(s) listed: $(wc -l < candidate-runs.tsv), of which not shown as completed: $(awk -F'\t' '$4 != "completed"' candidate-runs.tsv | wc -l)"
+
+      # What the guard saw, kept beside the run: the withholds are printed, but
+      # a cell the guard did NOT withhold leaves no trace of why, and the three
+      # files that would say are gone with the runner. Run ids, artifact names,
+      # and PR numbers, head refs and states only — public metadata, with the
+      # PR bodies never fetched. Named outside the `predict-` prefix the census
+      # and `collect` key on. Never the reason a round does not start.
+      - name: Keep the census for diagnosis
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan-census
+          path: |
+            stranded-artifacts.json
+            collect-prs.json
+            candidate-runs.tsv
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 7
 
       - name: Build predictor x case x event matrix
         id: plan
