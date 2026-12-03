@@ -108,7 +108,10 @@ _COMMAND_CARRIERS: Final = _SHELL_TOOLS | {"exec"}
 # standalone `web__run`, called from inside the freeform wrapper like every
 # other tool of that surface. The capture lifts an enumerated set of builtins
 # out of a program's source and this is not among them, so the call is legible
-# only as program text in the wrapper's own row.
+# only as program text in the wrapper's own row, which the capture cuts at its
+# query cap: a call further into a long program leaves no trace here. No
+# committed log carries the spelling yet; it is the name the pinned CLI
+# offers the tool under.
 _CODE_MODE_WEB_TOOL: Final = "web__run"
 _CODE_MODE_WEB_CALL: Final = re.compile(r"\btools\.web__run\s*\(")
 
@@ -213,9 +216,10 @@ def families_missing(log: RetrievalLog) -> tuple[str, ...]:
 
     The reading a tool probe takes of its own single log: a probe asks for one
     call of each kind, so a family with none is a tool the engine did not reach
-    through that invocation.
+    through that invocation. A call the engine logged as an error reached
+    nothing, so it does not count: a probe is judged on tools that answered.
     """
-    reached = _families_of(log.calls)
+    reached = _families_of(call for call in log.calls if call.result_status != "error")
     return tuple(family for family in FAMILIES if family not in reached)
 
 

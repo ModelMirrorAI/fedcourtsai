@@ -294,5 +294,16 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
     (tmp_path / "bad").mkdir()
     (tmp_path / "bad" / "retrieval_log.json").write_text("{}")
     assert check("bad")[0] == 2
+    # A call the engine logged as an error reached nothing.
+    errored = RetrievalLog.model_validate(
+        {
+            **read_model(tmp_path / "full" / "retrieval_log.json", RetrievalLog).model_dump(),
+            "calls": [
+                *(c.model_dump() for c in full[1:]),
+                {"tool": "WebSearch", "result_status": "error"},
+            ],
+        }
+    )
+    assert families_missing(errored) == ("web",)
     blind = read_model(tmp_path / "blind" / "retrieval_log.json", RetrievalLog)
     assert families_missing(blind) == ("web",)

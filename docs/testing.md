@@ -463,7 +463,7 @@ can still **reach** each kind of tool through the cells' invocation. It runs
 the same blocks and the same capture tail on a prompt that asks for one web
 search, one CourtListener search and one shell command running `fedcourts
 query`, then fails naming any tool family the captured retrieval log holds no
-call in (`tool-probe-check`). The verdict is the harness's reading of the
+call in, a call logged as an error not counting (`tool-probe-check`). The verdict is the harness's reading of the
 engine log, never the model's account of what it called. It is dispatch-only
 and outside the gate suite, because red is its finding; and because its agent
 reads search results, its legs refuse any environment but `prod` (the
