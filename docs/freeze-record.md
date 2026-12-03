@@ -23733,8 +23733,10 @@ freeze commit is recorded here.
   2026-11-01, and the cells have run `claude-fable-5-2` since 2026-11-12.
   Every one of those logs lists the server as configured, and a cell that
   loaded a CourtListener tool could call it, so nothing was unreachable. The
-  loading step is the one difference in what the engines are offered, and it
-  is removed. Whether a claude cell then calls CourtListener stays the
+  table is the SCOTUS baseline slice; on the trial prompt, since 2026-11-12,
+  `claude-trial` called CourtListener in 9 of 20 cells, `codex-trial` in 19
+  of 20 and `gemini-trial` in 20 of 20. The loading step is the one
+  difference in what the engines are offered that this entry removes. Whether a claude cell then calls CourtListener stays the
   model's choice.
 
   **The change.** The claude step of `run-predict` sets `ENABLE_TOOL_SEARCH`
