@@ -3774,7 +3774,7 @@ came. Only an established "no" withholds: a comparison the census could not make
 releases the run with a `::warning::`.
 
 Before building the matrix, `plan` lists the cell artifacts of this workflow's
-completed runs from the last 48 hours, together with each run's `collect`
+other runs from the last 48 hours, together with each run's `collect`
 conclusion and this lane's collect PRs to `main`, and **withholds** any cell
 already sitting in a run that has not landed — naming the run, its PR where
 there is one, and that row's remedy per cell. The match is per predictor × case
@@ -3789,7 +3789,14 @@ A run is joined to its collect PR by the pipeline run id in the PR's head ref
 by the run's own `plan` job, so it necessarily falls inside the run's window —
 which opens at the run's *creation*, not at the latest attempt's start, because
 a re-run resets the start and rerunning `collect` is this guard's own remedy.
-Nothing else the runs or artifacts API returns carries that stamp. A head counts
+Nothing else the runs or artifacts API returns carries that stamp. The run
+listing carries no status filter: a listing narrowed to completed runs does not
+hold a run that completed seconds earlier, and the serializing group starts a
+queued round exactly then, so the filter would hide the round ahead of it. Only
+the planning run itself is left out, by id; `collect`'s conclusion comes from
+each run's own jobs, never from the listing's status, and a run the listing
+does not show as completed has its window closed at the time of the listing. A
+head counts
 only from this repository: the pulls listing includes fork PRs, whose head ref
 is the fork's own branch name, and believing one would let an outsider withhold
 a legitimate round.
@@ -3823,6 +3830,13 @@ settles and, where it merged, a round reads a commit holding the merge, and ages
 an explicit act — delete the stranded run's cell artifacts (`gh
 api -X DELETE repos/<owner>/<repo>/actions/artifacts/<artifact_id>`), then
 dispatch a round.
+
+The three files the guard decided from — the run listing, the cell-artifact
+census and the collect-PR listing — are kept for seven days as the run's
+`plan-census-<attempt>` artifact, so a cell the guard did not withhold can be explained
+afterwards. They hold run and PR metadata only — run ids, windows and
+statuses, artifact names, and PR numbers, head refs and states — and no PR
+body.
 
 If the matrix comes back **empty**, the `predict`/`evaluate` and `collect` jobs
 are skipped and the run ends cleanly, having spent nothing. That is the ordinary
