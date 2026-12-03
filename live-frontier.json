@@ -714,7 +714,11 @@
     },
     {
       "conference": "2026-12-11",
-      "petitions": 122
+      "petitions": 123
+    },
+    {
+      "conference": "2027-01-08",
+      "petitions": 2
     }
   ],
   "discovery": {
@@ -722,16 +726,16 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-12-02",
-        "cursor": 700,
-        "frontier": 700,
-        "holes": 1,
-        "holes_reprobed": 0,
+        "checked_on": "2026-12-03",
+        "cursor": 704,
+        "frontier": 704,
+        "holes": 0,
+        "holes_reprobed": 1,
         "holes_serving": [],
         "lookahead_hits": [],
         "newest_filed": "2026-12-02",
-        "outside_serial": 526,
-        "outside_source": "order-list 2026-11-16",
+        "outside_serial": 426,
+        "outside_source": "granted-noted list OT26",
         "problems": [],
         "quiet_business_days": 0,
         "stall_threshold": 3,
@@ -739,16 +743,16 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-02",
-        "cursor": 6278,
-        "frontier": 6278,
+        "checked_on": "2026-12-03",
+        "cursor": 6292,
+        "frontier": 6292,
         "holes": 0,
-        "holes_reprobed": 0,
+        "holes_reprobed": 1,
         "holes_serving": [],
         "lookahead_hits": [],
         "newest_filed": "2026-12-02",
-        "outside_serial": 6187,
-        "outside_source": "miscellaneous-order 2026-11-19",
+        "outside_serial": 6246,
+        "outside_source": "miscellaneous-order 2026-12-01",
         "problems": [],
         "quiet_business_days": 0,
         "stall_threshold": 7,
@@ -756,16 +760,16 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-02",
-        "cursor": 778,
-        "frontier": 778,
+        "checked_on": "2026-12-03",
+        "cursor": 784,
+        "frontier": 784,
         "holes": 2,
-        "holes_reprobed": 4,
+        "holes_reprobed": 2,
         "holes_serving": [],
         "lookahead_hits": [],
         "newest_filed": "2026-12-02",
-        "outside_serial": 716,
-        "outside_source": "miscellaneous-order 2026-11-19",
+        "outside_serial": 776,
+        "outside_source": "miscellaneous-order 2026-12-01",
         "problems": [],
         "quiet_business_days": 0,
         "stall_threshold": 3,
@@ -774,11 +778,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 181,
-  "generated_on": "2026-12-02",
+  "documents_provisioned": 185,
+  "generated_on": "2026-12-03",
   "next_conference": "2026-12-04",
   "next_conference_petitions": 303,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 961
+  "watchlist": 964
 }
