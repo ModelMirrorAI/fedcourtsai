@@ -4090,3 +4090,186 @@ def test_replay_clock_mask_leaves_the_era_of_an_admitted_prior(
         (masked,) = corpus.retrieve_priors(conn, clocked, limit=5)
     assert masked.date_decided == date(1999, 6, 1)
     assert corpus.prior_payload(masked)["era"] == "1990s"
+
+
+# --- the merits-judgment and case-name filters --------------------------------
+
+
+def _judged(
+    number: int,
+    name: str,
+    judgment: str | None,
+    decided: date | None,
+    *,
+    filed: date = date(2022, 3, 1),
+    disposition: Disposition = Disposition.granted,
+) -> corpus.CorpusRow:
+    """One SCOTUS row, judged on the merits where ``judgment`` is given."""
+    return _row(
+        case_id=f"scotus/{number}",
+        court="scotus",
+        docket_number=f"{filed.year % 100 - 1}-{number}",
+        case_name=name,
+        date_filed=filed,
+        date_decided=decided,
+        date_cert_granted=date(filed.year, 10, 1),
+        disposition=disposition,
+        merits_judgment=judgment,
+        merits_decided=decided,
+        citations=[],
+        judges=[],
+    )
+
+
+def _merits_scope(db: Path) -> None:
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                _judged(
+                    1,
+                    "Macquarie Infrastructure Corp. v. Moab Partners",
+                    "vacated",
+                    date(2024, 4, 12),
+                ),
+                _judged(
+                    2, "Carson v. Makin", "reversed", date(2022, 6, 21), filed=date(2021, 2, 4)
+                ),
+                _judged(
+                    3,
+                    "Fulton v. City of Philadelphia",
+                    "reversed",
+                    date(2021, 6, 17),
+                    filed=date(2019, 7, 22),
+                ),
+                _judged(
+                    4,
+                    "Doe v. Carson City",
+                    "vacated",
+                    date(2023, 1, 9),
+                    disposition=Disposition.gvr,
+                ),
+                # Granted and still pending: no judgment, so no filter value admits it.
+                _judged(5, "Pending v. Carson", None, None, filed=date(2025, 1, 6)),
+            ],
+        )
+
+
+def test_a_merits_judgment_filter_returns_the_judged_rows_newest_judgment_first(
+    tmp_path: Path,
+) -> None:
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    with corpus.connect(db) as conn:
+        every = corpus.retrieve_priors(
+            conn, corpus.PriorQuery(court="scotus", merits_judgment="any"), limit=10
+        )
+        reversed_only = corpus.retrieve_priors(
+            conn, corpus.PriorQuery(court="scotus", merits_judgment="reversed"), limit=10
+        )
+        argued = corpus.retrieve_priors(
+            conn,
+            corpus.PriorQuery(
+                court="scotus", merits_judgment="vacated", disposition=Disposition.granted
+            ),
+            limit=10,
+        )
+    # Ranked by the judgment's date, not the grant's: the 2024 judgment leads.
+    assert [row.case_id for row in every] == ["scotus/1", "scotus/4", "scotus/2", "scotus/3"]
+    assert [row.case_id for row in reversed_only] == ["scotus/2", "scotus/3"]
+    # `disposition` tells the summary GVR from the granted case.
+    assert [row.case_id for row in argued] == ["scotus/1"]
+
+
+def test_a_case_name_filter_matches_a_caption_among_the_judged_rows(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    with corpus.connect(db) as conn:
+        found = corpus.retrieve_priors(
+            conn,
+            corpus.PriorQuery(court="scotus", merits_judgment="any", case_name="  carson "),
+            limit=10,
+        )
+    # Case-insensitive, trimmed, and over judged rows only: the pending
+    # "Pending v. Carson" carries the name and no judgment.
+    assert [row.case_id for row in found] == ["scotus/4", "scotus/2"]
+
+
+def test_the_merits_filters_refuse_what_they_cannot_serve() -> None:
+    with pytest.raises(ValidationError):
+        corpus.PriorQuery(court="scotus", merits_judgment="remanded")
+    # A caption match with no judged-row bound would walk the whole scope.
+    with pytest.raises(ValidationError):
+        corpus.PriorQuery(court="scotus", case_name="Carson")
+    with pytest.raises(ValidationError):
+        corpus.PriorQuery(court="scotus", merits_judgment="any", case_name="v.")
+    assert corpus.merits_judgment_tokens()[0] == corpus.MERITS_JUDGMENT_ANY
+    assert set(corpus.merits_judgment_tokens()[1:]) == {j.value for j in Judgment}
+
+
+def test_a_clocked_merits_filter_never_matches_a_judgment_the_clock_withholds(
+    tmp_path: Path,
+) -> None:
+    """The filter reads the masked row, so admission cannot leak a later judgment.
+
+    ``scotus/2`` was docketed in the 2020 Term and decided in June 2022. A
+    clock of 2022 admits the row and withholds its judgment (decided in the
+    clock's own year), so the filter must not return it under any value;
+    ``scotus/3``, decided in 2021, provably precedes the clock and does match.
+    """
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    with corpus.connect(db) as conn:
+        admitted = corpus.retrieve_priors(
+            conn, corpus.PriorQuery(court="scotus", decided_before=2022), limit=10
+        )
+        judged = corpus.retrieve_priors(
+            conn,
+            corpus.PriorQuery(court="scotus", merits_judgment="reversed", decided_before=2022),
+            limit=10,
+        )
+        by_day = corpus.retrieve_priors(
+            conn,
+            corpus.PriorQuery(
+                court="scotus",
+                merits_judgment="any",
+                decided_before=2023,
+                decided_before_day=date(2022, 6, 21),
+            ),
+            limit=10,
+        )
+    assert "scotus/2" in {row.case_id for row in admitted}
+    assert [row.case_id for row in judged] == ["scotus/3"]
+    # The day bar is exclusive: a judgment issued on the cutoff day is withheld.
+    assert [row.case_id for row in by_day] == ["scotus/3"]
+
+
+def test_a_merits_filter_returns_the_same_rows_without_its_index(tmp_path: Path) -> None:
+    """A blob written before the index is scanned instead, to the same answer."""
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    query = corpus.PriorQuery(court="scotus", merits_judgment="any", case_name="carson")
+    with corpus.connect(db) as conn:
+        indexed = corpus.retrieve_priors(conn, query, limit=10)
+        assert corpus.merits_judged_rows(conn, "scotus") == (4, date(2021, 6, 17))
+        assert corpus.merits_judged_rows(conn, None) == (4, date(2021, 6, 17))
+        conn.execute(f"DROP INDEX {corpus.MERITS_JUDGED_INDEX}")
+        scanned = corpus.retrieve_priors(conn, query, limit=10)
+        assert corpus.merits_judged_rows(conn, "scotus") is None
+    assert [row.case_id for row in indexed] == [row.case_id for row in scanned]
+    assert len(indexed) == 2
+
+
+def test_an_empty_merits_filter_says_how_far_back_the_judged_rows_reach(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    miss = corpus.PriorQuery(court="scotus", merits_judgment="any", case_name="Omnicare")
+    clocked = miss.model_copy(update={"decided_before": 2022})
+    with corpus.connect(db) as conn:
+        (note,) = corpus.sparse_filter_coverage(conn, miss)
+        (masked,) = corpus.sparse_filter_coverage(conn, clocked)
+    assert "4 row(s) in scope carry a merits judgment" in note
+    assert "2021-06-17" in note and "CourtListener" in note
+    # Under a clock the note counts nothing: the count would be of rows the
+    # caller may not see.
+    assert "row(s) in scope" not in masked and "replay clock" in masked

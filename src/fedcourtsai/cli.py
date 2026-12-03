@@ -23052,6 +23052,41 @@ class _TeachingQueryCommand(TyperCommand):
             ) from exc
 
 
+def _merits_filters_or_exit(merits_judgment: str, case_name: str) -> tuple[str | None, str | None]:
+    """The two merits filters as the query takes them, or a usage exit.
+
+    ``--merits-judgment`` and ``--case-name`` are accepted and not offered:
+    they are hidden from ``--help``, absent from the interface text a usage
+    error prints, and unnamed in the command's docstring (which is its help).
+    A filter a cell is told about changes what a registered process retrieves,
+    so these are offered when a prompt names them, under that prompt's own
+    registration. Hence a bad value is refused with the filter's own
+    vocabulary rather than with the interface text, which would explain
+    nothing about a flag it does not list.
+    """
+    if merits_judgment and merits_judgment not in corpus.merits_judgment_tokens():
+        choices = ", ".join(corpus.merits_judgment_tokens())
+        typer.echo(
+            f"Unknown merits judgment '{merits_judgment}'; choose one of: {choices}", err=True
+        )
+        raise typer.Exit(code=2)
+    name = " ".join(case_name.split())
+    if case_name and len(name) < corpus.CASE_NAME_MIN_CHARS:
+        typer.echo(
+            f"--case-name needs at least {corpus.CASE_NAME_MIN_CHARS} characters to match on",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    if name and not merits_judgment:
+        typer.echo(
+            "--case-name is served over the rows carrying a merits judgment only; "
+            "add --merits-judgment any",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    return merits_judgment or None, name or None
+
+
 @app.command(cls=_TeachingQueryCommand)
 def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query filters
     *,
@@ -23083,6 +23118,26 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     ] = None,
     disposition: Annotated[
         str, typer.Option(help="Restrict to one realized outcome label, e.g. granted.")
+    ] = "",
+    merits_judgment: Annotated[
+        str,
+        typer.Option(
+            hidden=True,
+            help="Restrict to rows carrying a merits judgment: one judgment "
+            "label (reversed, vacated, affirmed, ...) or 'any'. Ranks by the "
+            "judgment's date, newest first. Add --disposition granted to leave "
+            "the summary GVRs out. Under the replay clock a judgment that does "
+            "not provably precede the clock is withheld and does not match.",
+        ),
+    ] = "",
+    case_name: Annotated[
+        str,
+        typer.Option(
+            hidden=True,
+            help="Keep the judged rows whose caption contains this text, "
+            "case-insensitively — a known-case lookup by a party's name. "
+            "Needs --merits-judgment (use 'any').",
+        ),
     ] = "",
     era: Annotated[
         str,
@@ -23148,10 +23203,10 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     transport change, not a different surface).
 
     Maintained as-is: cells' open-web retrieval moved to the official
-    CourtListener MCP server, so this surface gets no further *retrieval*
-    features — it stays the corpus-priors/base-rates read (the one retrieval a
-    *replay* cell leans on) rather than growing into a bespoke search engine.
-    Defects, and what a filter costs to serve, still get fixed.
+    CourtListener MCP server, so this surface stays the corpus-priors/base-rates
+    read (the one retrieval a *replay* cell leans on) rather than growing into a
+    bespoke search engine. Defects, and what a filter costs to serve, still get
+    fixed.
     """
     settings = get_settings()
     # The two closed vocabularies are judged before the corpus is looked for:
@@ -23165,6 +23220,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
         typer.echo(f"Unknown disposition '{disposition}'; choose one of: {choices}", err=True)
         typer.echo(_query_interface_help(), err=True)
         raise typer.Exit(code=2) from exc
+    merits, name = _merits_filters_or_exit(merits_judgment, case_name)
     # An era is refused rather than silently returning nothing: a guess at a
     # court-name era ("Roberts Court") would otherwise filter every row away
     # and read back as a corpus that holds no priors.
@@ -23207,6 +23263,8 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
         judges=judge or [],
         citations=citation or [],
         disposition=disp,
+        merits_judgment=merits,
+        case_name=name,
         era=era or None,
         # The Term half only from the year spelling: a date's `term` is
         # informational (ReplayClock) and passing it would put a field the
