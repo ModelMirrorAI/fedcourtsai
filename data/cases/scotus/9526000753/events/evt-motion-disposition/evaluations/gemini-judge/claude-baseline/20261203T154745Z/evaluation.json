@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "Emergency warrant-stage capital stay application from a single prisoner whose conviction and 8-4 jury death recommendation became final in 2001. While execution carries ultimate stakes for the applicant and a stay/hold could have signaled collateral reach for pending Florida non-unanimous-jury petitions, severe state procedural and non-retroactivity bars made this a routine successive warrant denial, resolved in a two-sentence summary order with zero amici and no separate writings."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.01,
+          "Jackson": 0.07,
+          "Kagan": 0.02,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.2,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T16:09:42.582876Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run (20261130T142001Z) completed at 2026-11-30T14:26:45Z, more than a day before the December 1, 2026 referral and denial order (and before Florida's November 30 afternoon opposition). retrieval_log.json (11 calls, result_capture_coverage: 1.0) shows only local workspace reads (none under data/qp-topics/) and fedcourts corpus queries on companion/comparator dockets with retrieved_doc_date no later than 2026-11-29.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot 2026-12-03.json and outcome.json record that Justice Thomas referred 26A753 to the Court on December 1, 2026, and the Court denied the stay (and certiorari in 26-6246) that same day.",
+        "claim": "Justice Thomas will refer the stay application (26A753) to the full Court, which will deny a stay of execution ahead of the scheduled December 1, 2026, 6:00 p.m. EST execution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-03.json and outcome.json show referred_to_court: true, response_requested: false, Florida's unsolicited response filed November 30, 2026 (followed by applicant's reply on December 1), and amicus_briefs: 0.",
+        "claim": "Before disposition, the application will be referred to the full Court without a formal Clerk request for a response\u2014with Florida likely filing an unsolicited opposition on the compressed warrant schedule\u2014and without amicus briefs.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-03.json records a two-sentence summary denial order with no reasons, and outcome.json records noted_dissent_from_denial: null and writing_roles: null.",
+        "claim": "The denial will issue as a summary, unreasoned order carrying no separate writing and no noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1, 2026 order in 2026-12-03.json denies the stay and certiorari without stating reasons, so the Court's specific rationale is unstated on the staged record.",
+        "claim": "Relief fails across all three questions because postconviction finality bars under Edwards v. Vannoy and State v. Poole separate Gonzalez from Jackson, Hunt, and Kian, while adequate state procedural bars and alternative merits grounds foreclose the Atkins/Hall and lethal-injection/records claims.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261130T142001Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T16:09:42.582876Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

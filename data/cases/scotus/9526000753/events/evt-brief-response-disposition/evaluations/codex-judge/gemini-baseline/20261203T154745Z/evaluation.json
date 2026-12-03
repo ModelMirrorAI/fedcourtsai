@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "The stay determined whether review could take place before a scheduled execution. The deadline for intellectual-disability claims and jury unanimity matter to other Florida prisoners. The successive collateral proceeding and the two-sentence denial gave the order little precedential reach."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000753",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.003,
+          "Gorsuch": 0.008,
+          "Jackson": 0.025,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.08,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-03T15:54:24.334213Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward. At 05:59 UTC on December 1 the candidate requested the live entries for 26A753 and two earlier cases. The log records call outcomes only. Its retrieval note describes the Gonzalez page as ending with the November 30 opposition. The later docket sequence (reply, referral, denial) and the prospective treatment of the reply support that account. The other reported Gonzalez rulings were lower-court decisions.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.94,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 1 reply opens with the December 11 conference and devotes section 4 to the belated medical records. It discusses those records without detailing the two dated episodes in the forecast.",
+        "claim": "Gonzalez will file a December 1 reply emphasizing the upcoming Jackson and Hunt conference and the late production of medical records.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The complete application docket shows the reply followed by referral and disposition. The outcome records no response request and zero amicus briefs.",
+        "claim": "There will be no additional response request or amicus filing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 1 referral entry precedes the denial, which expressly attributes the referral to Justice Thomas.",
+        "claim": "Justice Thomas will refer the application to the full Court on December 1.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final entry records both denials in two sentences. It lists no separate opinion or noted vote. The docket gives no time for the order.",
+        "claim": "The Court will issue a bare denial of the stay alongside denial of certiorari in No. 26-6246, with no separate opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order states neither a vote count nor any ground for decision.",
+        "claim": "At least six Justices will rely on nonretroactivity, delay in raising intellectual disability and defects in the protocol claim.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T054842Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "775a20216cb6d220224cc6da51a23d4723c39042",
+    "stamped_at": "2026-12-03T15:54:24.334213Z"
+  },
+  "reasoning_quality": 0.67,
+  "run_id": "20261203T154745Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
