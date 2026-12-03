@@ -1636,8 +1636,8 @@
     },
     {
       "name": "claude-direct-tool-definitions",
-      "merge": null,
-      "at": null,
+      "merge": "33975c3ea98e90e2bbb491458913cccff5dc0c85",
+      "at": "2026-12-03T22:35:05Z",
       "predictors": [
         "claude-baseline",
         "claude-trial"
