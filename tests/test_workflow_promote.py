@@ -76,6 +76,9 @@ CANARY_SCENARIO = "${{ github.event_name == 'schedule' && 'canary' || inputs.sce
 # The two scenarios whose legs spend model tokens, and therefore the two whose
 # required-set entries carry an engine.
 ENGINE_SCENARIOS = ("engine-smoke", "engine-actions-smoke")
+# The per-engine scenario the gate never requires: its legs refuse outside
+# `prod`, and a red leg there reports a tool out of an engine's reach.
+TOOL_SMOKE = "engine-tool-smoke"
 
 # The token-spending legs `offline-gate` drops, spelled as required-set entries.
 SMOKE_ENTRIES = [
@@ -272,7 +275,7 @@ def test_deploy_environment_resolution_is_identical_at_every_site() -> None:
         f"${{{{ format('claude-{{0}}', {ENV_RESOLUTION}) }}}}"
     )
     assert f"@ ${{{{ {ENV_RESOLUTION} }}}}" in workflow["run-name"]
-    # No fifth consumer: anywhere else reading the raw input would bypass the
+    # No further consumer: anywhere else reading the raw input would bypass the
     # resolution and see the literal string `auto`. Comment lines are dropped
     # first — the input's own YAML comment discusses the expression, and
     # documenting a hazard is not consuming the value.
@@ -281,7 +284,9 @@ def test_deploy_environment_resolution_is_identical_at_every_site() -> None:
         for line in (WORKFLOWS / "integration-test.yml").read_text().splitlines()
         if not line.lstrip().startswith("#")
     )
-    assert body.count("inputs.deploy-environment") == 8  # 4 sites x 2 reads each
+    # The fifth site is the tool probe's refusal, which reads the scenario
+    # job's own binding (a test of that step holds the two equal).
+    assert body.count("inputs.deploy-environment") == 10  # 5 sites x 2 reads each
 
 
 def _suite_literal() -> list[dict[str, Any]]:
@@ -339,6 +344,7 @@ def test_the_gate_scenario_matrix_is_exactly_the_required_set() -> None:
     # that promises none.
     assert {entry["scenario"] for entry in literal if entry["spends"]} == {
         *ENGINE_SCENARIOS,
+        TOOL_SMOKE,
         "codex-application-repro",
     }
 
@@ -444,7 +450,7 @@ def test_all_runs_every_scenario_and_contains_the_gate_suites(tmp_path: Path) ->
     assert all_legs == _legs(_suite_literal())
     # The token-spending scenarios — and nothing else — are what the offline
     # every-scenario selection leaves out.
-    spenders = {*ENGINE_SCENARIOS, "codex-application-repro", "qp-labeler-smoke"}
+    spenders = {*ENGINE_SCENARIOS, TOOL_SMOKE, "codex-application-repro", "qp-labeler-smoke"}
     assert all_offline == single - spenders
     # The gate suites reach no dispatch-only scenario: a repro inside `gate`
     # would turn an open defect into a blocked promotion.
@@ -463,7 +469,7 @@ def test_all_runs_every_scenario_and_contains_the_gate_suites(tmp_path: Path) ->
             assert "matrix.scenario" in str(step["with"]["name"]), step.get("name")
     # The engine legs ride `all` once per engine, as they ride `gate`.
     full = all_legs
-    for scenario in ENGINE_SCENARIOS:
+    for scenario in (*ENGINE_SCENARIOS, TOOL_SMOKE):
         assert [e["engine"] for e in full if e["scenario"] == scenario] == [
             "claude-code",
             "codex",
@@ -769,6 +775,7 @@ def test_the_case_resolution_is_skipped_where_no_leg_reads_a_case() -> None:
         "qp-topic",
         "qp-labeler-smoke",
         "engine-actions-smoke",
+        "engine-tool-smoke",
         "codex-application-repro",
     ):
         assert f'"{scenario}"' not in RESOLVE_GATE, scenario
@@ -782,6 +789,7 @@ def test_the_case_resolution_is_skipped_where_no_leg_reads_a_case() -> None:
         "qp-labeler-smoke",
         "collect",
         "engine-actions-smoke",
+        "engine-tool-smoke",
         "codex-application-repro",
     }
     # The step itself is unconditional — it is the single producer of the two

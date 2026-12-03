@@ -12895,6 +12895,37 @@ def tool_reach_command(
         raise typer.Exit(3)
 
 
+@app.command("tool-probe-check")
+def tool_probe_check_command(
+    log: Annotated[
+        Path,
+        typer.Option("--log", help="The retrieval_log.json a tool probe's capture wrote."),
+    ],
+) -> None:
+    """Check that one cell's retrieval log holds a call in every tool family.
+
+    The assertion of a tool probe: an invocation asked to call each kind of
+    tool once (the open web, the manifest tools, the shell, ``fedcourts
+    query``) must leave a call in each family of ``tool_reach.FAMILIES``.
+    Prints one line per family and exits 1 naming the families with none.
+    Reads the one file and nothing else.
+    """
+    try:
+        parsed = read_model(log, RetrievalLog)
+    except (OSError, ValueError) as exc:
+        typer.echo(f"tool-probe-check: cannot read {log}: {type(exc).__name__}", err=True)
+        raise typer.Exit(2) from None
+    missing = tool_reach.families_missing(parsed)
+    for family in tool_reach.FAMILIES:
+        typer.echo(f"- `{family}`: {'no call' if family in missing else 'called'}")
+    if missing:
+        typer.echo(
+            f"tool-probe-check: {parsed.engine.value} made no call in: {', '.join(missing)}",
+            err=True,
+        )
+        raise typer.Exit(1)
+
+
 @app.command()
 def backtest(
     out: Annotated[

@@ -11902,6 +11902,7 @@ OffLedgerWorkflow = Literal[
 OffLedgerLane = Literal[
     "engine-smoke",
     "engine-actions-smoke",
+    "engine-tool-smoke",
     "codex-application-repro",
     "qp-labeler-smoke",
     "qp-topic-label",

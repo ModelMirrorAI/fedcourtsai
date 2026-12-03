@@ -3301,7 +3301,7 @@ def test_the_engine_deadline_is_one_value_across_every_cell_surface() -> None:
         )
     scenario = _load("integration-test.yml")["jobs"]["scenario"]
     assert scenario["env"]["ENGINE_DEADLINE_MINUTES"] == (
-        f"${{{{ matrix.scenario == 'engine-actions-smoke' && "
+        f"${{{{ {PROBE_SCENARIO} && "
         f"'{ENGINE_SMOKE_DEADLINE_MINUTES}' || '{ENGINE_DEADLINE_MINUTES}' }}}}"
     )
     expected = {"run-predict.yml": 1, "run-evaluate.yml": 1, "integration-test.yml": 1}
@@ -3330,14 +3330,14 @@ def test_the_boot_probe_runs_inside_the_same_deadline_bracket() -> None:
     assert names[arm_at + 1 : arm_at + 4] == probes, "a non-probe step sits inside the bracket"
     assert names[arm_at + 4] == "Disarm the engine deadline for the boot probe"
     arm, disarm = steps[arm_at], steps[arm_at + 4]
-    assert arm.get("if") == "${{ matrix.scenario == 'engine-actions-smoke' }}"
+    assert arm.get("if") == ACTIONS_SMOKE_IF
     assert ENGINE_DEADLINE_ARITHMETIC in str(arm["run"])
     assert arm["env"]["DEADLINE_MARGIN_S"] == str(ENGINE_DEADLINE_MARGIN_S)
     assert "COMPLETION_EXTENSION_S" not in arm["env"], "a boot probe has no completion to extend"
     assert ENGINE_DEADLINE_MARGIN_S < ENGINE_SMOKE_DEADLINE_MINUTES * 60
     for probe in steps[arm_at + 1 : arm_at + 4]:
         assert probe.get("timeout-minutes") == ENGINE_DEADLINE_STEP_TIMEOUT
-    assert disarm.get("if") == "${{ always() && matrix.scenario == 'engine-actions-smoke' }}"
+    assert disarm.get("if") == f"${{{{ always() && {PROBE_SCENARIO} }}}}"
     assert "engine-watchdog.pid" in str(disarm["run"])
     assert PID_OWNERSHIP_CHECK in str(disarm["run"])
 
@@ -3775,7 +3775,15 @@ def test_the_repro_leg_reports_its_two_halves_separately() -> None:
 # The one condition every engine-actions-smoke step is gated on. A leg whose
 # steps are gated on something subtly different runs nothing and reports
 # green, which is the vacuous pass the scenario exists to replace.
-ACTIONS_SMOKE_IF = "${{ matrix.scenario == 'engine-actions-smoke' }}"
+#
+# Two scenarios share those steps, so the condition names both: the boot probe
+# and the tool probe drive the same invocation blocks with a different prompt.
+# One term, with no `||` of its own, so it composes with an engine clause or a
+# longer disjunction without parentheses a condition reader would have to parse.
+PROBE_SCENARIO = (
+    """contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario)"""
+)
+ACTIONS_SMOKE_IF = f"${{{{ {PROBE_SCENARIO} }}}}"
 ACTIONS_SMOKE_ENGINES = ("claude-code", "codex", "gemini")
 
 
@@ -4101,14 +4109,15 @@ def test_the_action_path_smoke_invokes_each_engine_the_way_the_cells_do() -> Non
         # invocation that failed or timed out must still stand its watchdog
         # down. It invokes nothing, so it cannot make the leg vacuously green.
         if step.get("name") == "Disarm the engine deadline for the boot probe":
-            assert condition == "${{ always() && " + ACTIONS_SMOKE_IF.removeprefix("${{ ")
+            assert condition == f"${{{{ always() && {PROBE_SCENARIO} }}}}"
             continue
-        engine_clause = [
-            f" && matrix.engine == '{engine}' }}}}" for engine in ACTIONS_SMOKE_ENGINES
+        per_engine = [
+            f"${{{{ {PROBE_SCENARIO} && matrix.engine == '{engine}' }}}}"
+            for engine in ACTIONS_SMOKE_ENGINES
         ]
-        assert condition == ACTIONS_SMOKE_IF or any(
-            condition == ACTIONS_SMOKE_IF.removesuffix(" }}") + clause for clause in engine_clause
-        ), f"unexpected engine-actions-smoke condition: {condition!r}"
+        assert condition == ACTIONS_SMOKE_IF or condition in per_engine, (
+            f"unexpected engine-actions-smoke condition: {condition!r}"
+        )
 
     by_id = {step.get("id"): step for step in steps}
 
@@ -4263,6 +4272,68 @@ def test_the_action_path_smoke_probes_the_model_a_cell_would_run() -> None:
         "actions_smoke_codex",
         "actions_smoke_gemini",
     }, f"an invocation does not read the resolved model: {sorted(readers)}"
+
+
+TOOL_SMOKE_IF = "${{ matrix.scenario == 'engine-tool-smoke' }}"
+
+
+def test_the_tool_probe_refuses_any_environment_but_the_read_only_one(tmp_path: Path) -> None:
+    """The tool probe's agent reads search results, so it runs only under `prod`.
+
+    The boot probe may run under `staging` because its input is a fixed word.
+    The tool probe shares its invocation blocks, which hand the agent the
+    job's environment, and reads text nobody here wrote, so the same shape
+    under `staging` would sit one OIDC exchange from a write-capable role.
+    The refusal is the control: the job's first step, on the expression the
+    job binds, failing before an engine is installed or a key is read.
+    """
+    job = _load("integration-test.yml")["jobs"]["scenario"]
+    guard = job["steps"][0]
+    assert guard["name"] == "Refuse the tool probe outside the read-only environment"
+    assert guard["if"] == TOOL_SMOKE_IF
+    assert set(guard["env"]) == {"BOUND_ENVIRONMENT"}
+    assert guard["env"]["BOUND_ENVIRONMENT"] == job["environment"]
+    script = tmp_path / "guard.sh"
+    script.write_text(str(guard["run"]))
+    for bound, refused in (("prod", False), ("staging", True), ("", True), ("feature", True)):
+        result = subprocess.run(
+            ["bash", str(script)],
+            env={"PATH": os.environ["PATH"], "BOUND_ENVIRONMENT": bound},
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert (result.returncode != 0) == refused, (bound, result.stdout)
+
+
+def test_the_tool_probe_is_judged_from_the_captured_log_and_only_on_its_own_legs() -> None:
+    """The verdict reads the harness's retrieval log, after the capture wrote it.
+
+    A boot probe is asked for no tools, so the assertion must not run on its
+    legs (it would fail every gate run), and it must not be tolerant on the
+    tool probe's (a missing tool is the leg's whole finding).
+    """
+    steps = _load("integration-test.yml")["jobs"]["scenario"]["steps"]
+    names = [str(step.get("name")) for step in steps]
+    verdict = steps[names.index("Assert the tool probe reached every kind of tool")]
+    assert names.index(ACTIONS_SMOKE_CAPTURE_STEP) < names.index(verdict["name"])
+    assert verdict["if"] == TOOL_SMOKE_IF
+    assert "continue-on-error" not in verdict
+    run = " ".join(str(verdict["run"]).split())
+    assert "set -euo pipefail" in run
+    assert 'uv run fedcourts tool-probe-check --log "$log"' in run
+    capture = steps[names.index(ACTIONS_SMOKE_CAPTURE_STEP)]
+    assert verdict["env"]["CAPTURE_ROOT"] == capture["env"]["FEDCOURTS_DATA_ROOT"]
+    # The prompt both probes are handed is chosen by the leg's scenario and by
+    # nothing a dispatcher types.
+    choose = steps[names.index("Choose the probe's prompt")]
+    assert set(choose["env"]) == {"SCENARIO"}
+    assert choose["env"]["SCENARIO"] == "${{ matrix.scenario }}"
+    for step_id in ("actions_smoke_claude", "actions_smoke_codex"):
+        (step,) = [s for s in steps if s.get("id") == step_id]
+        assert step["with"]["prompt"] == "${{ steps.probe.outputs.prompt }}"
+    (gemini,) = [s for s in steps if s.get("id") == "actions_smoke_gemini"]
+    assert gemini["env"]["PROMPT"] == "${{ steps.probe.outputs.prompt }}"
 
 
 ACTIONS_SMOKE_CAPTURE_STEP = "Assert the cells' usage and retrieval capture parses the probe's log"

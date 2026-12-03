@@ -21,7 +21,8 @@ a reach that stopped reads differently from one that was always rare.
 
 The families are the reaches a cell is meant to have:
 
-- ``web``: the engine's own open-web tools, by :func:`tool_usage.is_web_tool`.
+- ``web``: the engine's own open-web tools, by :func:`tool_usage.is_web_tool`,
+  and a code-mode program's call to its standalone search tool.
 - ``courtlistener``: any manifest (MCP) tool, by :func:`schemas.normalize_call`.
 - ``shell``: the engine's command tool.
 - ``corpus-query``: a command whose text names ``fedcourts query``, the corpus
@@ -102,6 +103,17 @@ _REMOTE_URL: Final = re.compile(
 # A code-mode program runs its commands from inside the freeform wrapper, and a
 # command the capture did not lift into a row of its own is legible only there.
 _COMMAND_CARRIERS: Final = _SHELL_TOOLS | {"exec"}
+
+# A code-mode codex model has no hosted search item: its open-web tool is the
+# standalone `web__run`, called from inside the freeform wrapper like every
+# other tool of that surface. The capture lifts an enumerated set of builtins
+# out of a program's source and this is not among them, so the call is legible
+# only as program text in the wrapper's own row, which the capture cuts at its
+# query cap: a call further into a long program leaves no trace here. No
+# committed log carries the spelling yet; it is the name the pinned CLI
+# offers the tool under.
+_CODE_MODE_WEB_TOOL: Final = "web__run"
+_CODE_MODE_WEB_CALL: Final = re.compile(r"\btools\.web__run\s*\(")
 
 _RUN_ID_DAY: Final = re.compile(r"^(\d{4})(\d{2})(\d{2})T")
 
@@ -184,7 +196,11 @@ def _run_day(run_id: str) -> date | None:
 def call_families(call: RetrievalCall) -> set[str]:
     """The families one logged call counts toward; empty for file IO and the like."""
     families: set[str] = set()
-    if is_web_tool(call.tool):
+    if (
+        is_web_tool(call.tool)
+        or call.tool == _CODE_MODE_WEB_TOOL
+        or (call.tool == "exec" and call.query and _CODE_MODE_WEB_CALL.search(call.query))
+    ):
         families.add("web")
     if normalize_call(call.tool) is not None:
         families.add("courtlistener")
@@ -193,6 +209,18 @@ def call_families(call: RetrievalCall) -> set[str]:
     if call.tool in _COMMAND_CARRIERS and call.query and _CORPUS_QUERY.search(call.query):
         families.add("corpus-query")
     return families
+
+
+def families_missing(log: RetrievalLog) -> tuple[str, ...]:
+    """The families one cell's log holds no call in, in :data:`FAMILIES` order.
+
+    The reading a tool probe takes of its own single log: a probe asks for one
+    call of each kind, so a family with none is a tool the engine did not reach
+    through that invocation. A call the engine logged as an error reached
+    nothing, so it does not count: a probe is judged on tools that answered.
+    """
+    reached = _families_of(call for call in log.calls if call.result_status != "error")
+    return tuple(family for family in FAMILIES if family not in reached)
 
 
 def fetched_by_shell(call: RetrievalCall) -> bool:
