@@ -23702,3 +23702,85 @@ freeze commit is recorded here.
   '.set_aside.by_reason["pre-docketing-distribution-count"]'
   metrics/leaderboard.json` prints `9` while 26-502 is ungraded, and `18`
   once its three cells are graded by the three judges.
+
+- **Claude forecast cells are handed every tool's definition directly;
+  recorded 2026-12-03.** An environment change with a harness boundary, no
+  reading rule and no scored figure.
+
+  **Why.** The Claude Code CLI, left to its default, sends the model the
+  definitions of a core set of tools and only the *names* of the rest, the
+  CourtListener MCP tools and the web tools among them; the model must load
+  one through the CLI's search tool before it can call it. The codex and
+  gemini cells have no such step: their CLIs send the CourtListener tools'
+  definitions with every request. The committed retrieval logs at
+  `origin/main` `609e34057` show what the three engines then did on the one
+  prompt. Cells calling any CourtListener tool, by run date:
+
+  | Runs | `claude-baseline` | `codex-baseline` | `gemini-baseline` |
+  | --- | --- | --- | --- |
+  | 2026-09-16 to 10-10 | 237 of 252 | 183 of 252 | 86 of 252 |
+  | 2026-10-11 to 10-28 | 23 of 96 | 62 of 95 | 51 of 98 |
+  | 2026-10-29 to 11-11 | 7 of 180 | 163 of 180 | 153 of 181 |
+  | 2026-11-12 to 12-03 | 1 of 96 | 67 of 95 | 96 of 96 |
+
+  (A codex log through 2026-10-16 names an MCP tool barely, as
+  `search` or `read_document`; those calls are counted here, and
+  `schemas.normalize_call`, which `fedcourts tool-reach` reads, does not
+  count them.) The claude row's first step is the `proc-v9` model move (`claude-fable-5-1`
+  to `claude-opus-5-5`, 2026-10-11) and its second the `proc-v14` prompt
+  sentence that the server's Supreme Court docket coverage is thin
+  (2026-10-29); the decision below has been staged in the record since
+  2026-11-01, and the cells have run `claude-fable-5-2` since 2026-11-12.
+  Every one of those logs lists the server as configured, and a cell that
+  loaded a CourtListener tool could call it, so nothing was unreachable. The
+  loading step is the one difference in what the engines are offered, and it
+  is removed. Whether a claude cell then calls CourtListener stays the
+  model's choice.
+
+  **The change.** The claude step of `run-predict` sets `ENABLE_TOOL_SEARCH`
+  to `false` in the settings it hands the CLI, and the integration test's
+  claude invocation smoke, which mirrors that step, sets the same. Measured
+  on the pinned CLI (`2.1.332`) against a local recorder standing in for the
+  API, with a four-tool stand-in MCP server and the cells' flags: the first
+  request carried 14 tool definitions including the search tool and none of
+  the MCP tools before, and 36 definitions with the four MCP tools and no
+  search tool after. The web tools are among those that become direct. No
+  prompt text or other digest input changes, so no digest moves. The
+  evaluate cells are unchanged, and their claude step keeps the loading step:
+  since 2026-11-12 `claude-judge` called CourtListener in 1 of 55 cells,
+  `gemini-judge` in 17 of 55 and `codex-judge` in none of 55, and a change to
+  what a judge is offered is a change to a grading read, which this entry
+  does not make.
+  - **The registry row.** The boundary is `claude-direct-tool-definitions`.
+    It applies to `claude-baseline` and `claude-trial`, with reach `all`, and
+    is not gradual: every claude predict cell run after the carrying merge is
+    handed the definitions. It is registered **pending** in this change's own
+    PR (`fedcourts register-boundary`). Its `merge` and `at` stay null until
+    the promotion merge that carries it to `main` stamps them
+    (`promotion-record`).
+  - **Expected population.** Every claude predict cell after the carrying
+    merge. Each cell's request grows by the definitions it used to load on
+    demand, so its input tokens rise; the size was not measured against the
+    live server's sixteen tools.
+
+  **What it moves.** No scored figure by rule. Once cells sit on both sides
+  of the stamped boundary, `claude-baseline`'s pooled entry and its paired
+  rows gain a `claude-direct-tool-definitions` row in `boundaries`. That row
+  is composition, not a cut, exclusion or rank key on any board. A later
+  dated entry must register one before any figure reads it.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on the first predict run after the carrying merge, no claude cell's
+    `retrieval_log.json` holds a `ToolSearch` call: `jq -r '.calls[].tool'
+    data/cases/*/*/events/*/predictions/claude-*/<run_id>/retrieval_log.json
+    | grep -c ToolSearch` prints `0`;
+  - `uv run fedcourts tool-reach` on `main`, a week of runs later, shows
+    `claude-baseline`'s `courtlistener` count beside its prior window's, which
+    is where a change in the cells' choice would read;
+  - on `main`, `uv run python -c
+    "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('claude-direct-tool-definitions' in {b.name for b in H})"` prints
+    `True` once the promotion record has stamped the row.

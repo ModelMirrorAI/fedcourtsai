@@ -2360,10 +2360,16 @@ jobs:
           # `fedcourts cell-policy --engine claude-code`, held equal to it by
           # tests/test_cell_policy.py, and a deny rule holds under
           # bypassPermissions.
+          # ENABLE_TOOL_SEARCH=false puts every tool's definition in the
+          # request itself. Left to its default the CLI names the MCP and web
+          # tools only and makes the model load one through a search tool
+          # before it can call it, a step the codex and gemini cells do not
+          # have: they are handed the CourtListener tools directly.
           settings: |
             {
               "env": {
-                "ENABLE_PROMPT_CACHING_1H": "1"
+                "ENABLE_PROMPT_CACHING_1H": "1",
+                "ENABLE_TOOL_SEARCH": "false"
               },
               "permissions": {
                 "deny": [
