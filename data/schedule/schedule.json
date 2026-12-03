@@ -1332,7 +1332,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-04",
-      "last_live_polled": "2026-12-02",
+      "last_live_polled": "2026-12-03",
       "next_conference": "2026-12-04",
       "relists": 1,
       "response_due": null,
@@ -1456,7 +1456,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-04",
-      "last_live_polled": "2026-12-02",
+      "last_live_polled": "2026-12-03",
       "next_conference": "2026-12-04",
       "relists": 0,
       "response_due": null,
@@ -1682,7 +1682,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-04",
-      "last_live_polled": "2026-12-02",
+      "last_live_polled": "2026-12-03",
       "next_conference": "2026-12-04",
       "relists": 0,
       "response_due": null,
