@@ -96,9 +96,24 @@ def _pull(
 
 
 def _run_of(
-    name: str, status: str = "completed", conclusion: str | None = "success", id_: int = 1
+    name: str,
+    status: str = "completed",
+    conclusion: str | None = "success",
+    id_: int = 1,
+    app: str = "github-actions",
 ) -> dict[str, Any]:
-    return {"name": name, "status": status, "conclusion": conclusion, "id": id_}
+    return {
+        "name": name,
+        "status": status,
+        "conclusion": conclusion,
+        "id": id_,
+        "app": {"slug": app},
+    }
+
+
+def _scanning_result(status: str = "in_progress", conclusion: str | None = None) -> dict[str, Any]:
+    """The check run code scanning posts for the processing of uploaded results."""
+    return _run_of("CodeQL", status, conclusion, id_=9, app="github-advanced-security")
 
 
 def _checks(*runs: dict[str, Any]) -> dict[str, Any]:
@@ -145,7 +160,7 @@ def _run(
     extra_env: dict[str, str] | None = None,
 ) -> tuple[subprocess.CompletedProcess[str], list[dict[str, Any]], str]:
     fake_dir = tmp_path / "fake"
-    fake_dir.mkdir()
+    fake_dir.mkdir(parents=True)
     gh = fake_dir / "gh"
     gh.write_text(FAKE_GH)
     gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
@@ -465,6 +480,142 @@ def test_a_failed_check_stops_the_merge_required_or_not(tmp_path: Path) -> None:
         assert proc.returncode == 0
         assert _merges(calls) == []
         assert f"failed checks ({failing})" in summary
+
+
+GREEN_BUT_FOR_THE_SCANNING_RESULT = _checks(
+    _run_of("gate"), _run_of("paths"), _run_of("analyze (python)"), _scanning_result()
+)
+
+
+def test_a_late_code_scanning_result_is_waited_on_for_its_grace_then_merged_past(
+    tmp_path: Path,
+) -> None:
+    # The analysis job passed; only the platform's processing of its results is
+    # still running. Inside the grace nothing is asked.
+    proc, calls, _ = _run(
+        tmp_path,
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [MERGED]},
+        wait_s="1",
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "3600"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert not _merges(calls)
+    assert "the code scanning result check is still running" in proc.stderr
+
+    # Past it, the merge is asked for, and the summary says what it went without.
+    proc, calls, summary = _run(
+        tmp_path / "past",
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [MERGED]},
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "0"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert len(_merges(calls)) == 1
+    assert "without the code scanning result check" in summary
+
+
+def test_a_code_scanning_result_that_concludes_in_its_grace_is_heard(tmp_path: Path) -> None:
+    passed = _checks(_run_of("gate"), _run_of("paths"), _scanning_result("completed", "success"))
+    proc, calls, summary = _run(
+        tmp_path,
+        {
+            "pull": [_pull()],
+            "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT, passed],
+            "merge": [MERGED],
+        },
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "3600"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert len(_merges(calls)) == 1
+    assert "without" not in summary
+
+    failed = _checks(_run_of("gate"), _run_of("paths"), _scanning_result("completed", "failure"))
+    proc, calls, _ = _run(
+        tmp_path / "failed",
+        {
+            "pull": [_pull()],
+            "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT, failed],
+            "merge": [MERGED],
+        },
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "3600"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert not _merges(calls)
+    assert "failed checks (CodeQL)" in proc.stderr
+
+
+def test_only_the_code_scanning_result_check_may_be_late(tmp_path: Path) -> None:
+    # The grace starts only once nothing else is running, and neither an
+    # Actions job of the same name nor another app's check is ever late.
+    held = {
+        "analysis still running": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("analyze (python)", "in_progress", None),
+            _scanning_result(),
+        ),
+        "an Actions job named CodeQL": _checks(
+            _run_of("gate"), _run_of("paths"), _run_of("CodeQL", "in_progress", None)
+        ),
+        "another app's check": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("CodeQL", "in_progress", None, app="some-other-app"),
+        ),
+        "another check of the scanning app": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("Dependency review", "in_progress", None, app="github-advanced-security"),
+        ),
+        "a required check not yet reported": _checks(_run_of("gate"), _scanning_result()),
+        # Grouped by app and name, so the finished result check does not stand
+        # in for the Actions job of the same name.
+        "an Actions job behind a finished result check of its name": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("CodeQL", "in_progress", None, id_=2),
+            _scanning_result("completed", "success"),
+        ),
+        "a rerun of a result check that failed": _checks(
+            _run_of("gate"),
+            _run_of("paths"),
+            _run_of("CodeQL", "completed", "failure", id_=5, app="github-advanced-security"),
+            _scanning_result(),
+        ),
+        "a cancelled result check": _checks(
+            _run_of("gate"), _run_of("paths"), _scanning_result("completed", "cancelled")
+        ),
+    }
+    for i, (case, checks) in enumerate(held.items()):
+        proc, calls, _ = _run(
+            tmp_path / str(i),
+            {"pull": [_pull()], "checks": [checks], "merge": [MERGED]},
+            wait_s="1",
+            extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "0"},
+        )
+        assert proc.returncode == 0, (case, proc.stderr)
+        assert not _merges(calls), case
+        assert "checks still running" in proc.stderr, case
+
+
+def test_a_refusal_past_the_late_check_says_what_was_not_heard(tmp_path: Path) -> None:
+    proc, calls, _ = _run(
+        tmp_path,
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [REFUSED]},
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "0"},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert len(_merges(calls)) == 2
+    assert "every check concluded but the code scanning result check" in proc.stderr
+
+
+def test_a_malformed_grace_is_refused_before_any_call(tmp_path: Path) -> None:
+    proc, calls, _ = _run(
+        tmp_path,
+        {"pull": [_pull()], "checks": [GREEN_BUT_FOR_THE_SCANNING_RESULT], "merge": [MERGED]},
+        extra_env={"MERGE_LATE_CHECK_GRACE_SECONDS": "soon"},
+    )
+    assert proc.returncode == 2
+    assert not calls
 
 
 def test_a_superseded_cancelled_run_is_not_a_failure(tmp_path: Path) -> None:

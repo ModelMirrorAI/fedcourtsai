@@ -4032,7 +4032,12 @@ uploads it (plus a status file) as an artifact rather than opening a PR, and a
 final **`collect`** job unions the run's artifacts into **one PR** — merged by
 the job itself once `gate` + `paths` are green (`scripts/merge-when-green.sh`,
 pinned to the commit it pushed; armed auto-merge alone would wait for an
-approval, since it exercises no bypass) — with
+approval, since it exercises no bypass; the merge hears every check on the
+head and waits up to 35 minutes for them, except that code scanning's own
+`CodeQL` result check, which the platform can leave in progress long after the
+analysis job has passed, is waited on for five minutes once nothing else is
+running and then merged past, because a run PR left open holds its cells out
+of the rounds that follow) — with
 any salvageable partial output split into a single companion **draft** PR. So a
 fan-out of dozens of cells yields one (or two) PRs for the run, not one per cell.
 The append-only `data/` path jail (`fedcourts assert-paths`) is enforced in
