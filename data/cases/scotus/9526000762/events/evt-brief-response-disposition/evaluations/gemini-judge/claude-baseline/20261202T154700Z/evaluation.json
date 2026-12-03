@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "Execution-day capital stay application carrying irreversible life-or-death stakes for the applicant and a notable institutional CJA \u00a7 3599 abandonment/conflict narrative, but arising in a fact-bound post-judgment Rule 60(b)(6) posture after prior federal merits review, attracting zero amici and ending in a one-sentence unsigned denial with no noted dissent or wider doctrinal impact."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000762",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.003,
+          "Gorsuch": 0.004,
+          "Jackson": 0.03,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-02T16:10:47.813498Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run at 2026-12-01T21:10\u201321:12Z (~4:10 p.m. EST on execution day, prior to the 6:00 p.m. EST warrant and before the Court's order). All 13 calls in retrieval_log.json have result_capture: 'captured' (coverage 1.0) with retrieved_doc_date: null throughout; external queries were limited to fedcourts query on companion 26A753 (which remained unresolved and unreferred) and one rejected CLI flag check, with zero web searches or CourtListener lookups.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records interim_reading: 'denied' (interim_granted: 0) with resolved_at: '2026-12-01', and the 2026-12-02 docket snapshot shows the denial entered on Dec 01 2026.",
+        "claim": "The Court will deny the stay application on the evening of December 1, 2026, shortly before or around the scheduled 6:00 p.m. execution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court: true, and the Dec 01 2026 entry in 2026-12-02.json reads verbatim: 'Application (26A762) for stay of execution of sentence of death presented to Justice Thomas and by him referred to the Court is denied.'",
+        "claim": "Justice Thomas, as Circuit Justice, will refer the application to the full Court, with the order reciting 'presented to Justice Thomas and by him referred to the Court is denied.'",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested: false and interim_signals.amicus_briefs: 0, matching the 2026-12-02 docket snapshot.",
+        "claim": "No call for a response will issue and no amicus filings will arrive before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 01 2026 docket entry is a single-sentence summary denial with no opinion link, outcome.json records noted_dissent_from_denial: null, votes: [], and writing_roles: null, and no opinion or separate writing is staged.",
+        "claim": "The disposition will be a one-line unsigned denial order with no opinion and no noted dissent or separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record for scotus/9526000762 carries only docket 26A762 and does not record the disposition or timing of companion docket 26A753 / 26-6246.",
+        "claim": "The application will be disposed of together with or right after the companion application from the Florida Supreme Court proceedings (26A753 / 26-6246), which will also be denied.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261201T210641Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "58d1ab15ef06b29f1bea5d4d6c346bc44cb9564c",
+    "stamped_at": "2026-12-02T16:10:47.813498Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261202T154700Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

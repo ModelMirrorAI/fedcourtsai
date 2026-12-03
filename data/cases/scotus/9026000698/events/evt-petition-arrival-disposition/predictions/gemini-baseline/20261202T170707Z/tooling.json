@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000698",
+  "run_id": "20261202T170707Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp:courtlistener"
+  ],
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "helpful": [
+    "Provisioned petition.txt and appendix.txt with complete lower-court opinions and statutory text",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json alongside metrics/statpack.md",
+    "CourtListener MCP opinion search and read_document to test Petitioner's claimed circuit split against actual holdings"
+  ],
+  "gaps": [
+    "metrics/statpack.md renders sal-v9 in its primary salience table while context.json stamps sal-v10 from alt_segments"
+  ],
+  "notes": "CourtListener MCP quickly verified that Petitioner's cited 11th and 6th Circuit cases involved individual property/bankruptcy notice rather than in rem municipal rate validation, and surfaced Utah Supreme Court and Texas intermediate appellate validation-notice decisions."
+}

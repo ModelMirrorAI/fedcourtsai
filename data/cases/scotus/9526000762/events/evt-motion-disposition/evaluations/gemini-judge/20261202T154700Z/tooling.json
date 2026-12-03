@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "fedcourts query",
+    "mcp:courtlistener:get_endpoint_item",
+    "metrics/statpack.md",
+    "metrics/statpack.json"
+  ],
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "record/documents/application.txt and application-response.txt",
+    "mcp:courtlistener:get_endpoint_item",
+    "fedcourts query"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly resolved the exact statpack build (81baa3c7cb09) the candidates read after a subsequent metrics refresh had updated the checked-out statpack."
+}

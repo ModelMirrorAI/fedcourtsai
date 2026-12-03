@@ -1,12 +1,12 @@
 {
-  "cases": 445,
+  "cases": 447,
   "cases_at_court_next_conference": 45,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-04",
   "coverage": [
     {
-      "cases": 406,
+      "cases": 408,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1332,
+  "current_reads": 1338,
   "declared_no_view": 29,
   "frozen_process": {
     "digests": [
@@ -393,7 +393,7 @@
       }
     ]
   },
-  "median_adjacent_gap": 0.0,
+  "median_adjacent_gap": 0.0001,
   "median_score_range": 0.2,
   "missing_reads": 9,
   "predictors": [
@@ -21081,12 +21081,7 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-01",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.66,
       "score_min": 0.55,
@@ -47860,6 +47855,174 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Gonzalez",
+      "caption": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections",
+      "caption_event_id": "evt-brief-response-disposition",
+      "case_id": "scotus/9526000762",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Day-of-execution capital stay application; life-or-death for the applicant and locally newsworthy, but the Rule 60(b)/habeas-counsel-conflict question is fact-bound with little wider doctrinal reach.",
+          "big_case_score": 0.15,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261201T210641Z"
+        },
+        {
+          "big_case_rationale": "The application concerns an imminent execution and the statutory protection of conflict-free capital habeas counsel. Its wider reach depends on facts specific to the two appointments and the earlier merits ruling.",
+          "big_case_score": 0.53,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261201T210641Z"
+        },
+        {
+          "big_case_rationale": "Individual execution-day stay pending a fact-bound Eleventh Circuit Rule 60(b)(6) appeal; life-or-death stakes for the applicant and a recurring 28 U.S.C. \u00a7 2251(a)(3)/\u00a7 3599 abandonment question, but narrow doctrinal reach beyond capital collateral procedure.",
+          "big_case_score": 0.18,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261201T210641Z"
+        }
+      ],
+      "docket_id": 9526000762,
+      "docket_number": "26A762",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a762.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Day-of-execution capital stay application; life-or-death for the applicant and locally newsworthy, but the Rule 60(b)/habeas-counsel-conflict question is fact-bound with little wider doctrinal reach.",
+              "big_case_score": 0.15,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/claude-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/claude-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.015,
+              "run_id": "20261201T210641Z"
+            },
+            {
+              "big_case_rationale": "The application concerns an imminent execution and the statutory protection of conflict-free capital habeas counsel. Its wider reach depends on facts specific to the two appointments and the earlier merits ruling.",
+              "big_case_score": 0.53,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/codex-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/codex-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261201T210641Z"
+            },
+            {
+              "big_case_rationale": "Individual execution-day stay pending a fact-bound Eleventh Circuit Rule 60(b)(6) appeal; life-or-death stakes for the applicant and a recurring 28 U.S.C. \u00a7 2251(a)(3)/\u00a7 3599 abandonment question, but narrow doctrinal reach beyond capital collateral procedure.",
+              "big_case_score": 0.18,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/gemini-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-brief-response-disposition/predictions/gemini-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261201T210641Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Warrant-day capital stay application; life-or-death for the applicant but a fact-bound Rule 60(b) conflict/abandonment claim with little doctrinal reach.",
+              "big_case_score": 0.15,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/claude-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/claude-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261201T210641Z"
+            },
+            {
+              "big_case_rationale": "The order determines whether Gonzalez has time for an appeal before execution. Its wider significance turns on whether the Court addresses conflicts of counsel in federal capital cases.",
+              "big_case_score": 0.53,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/codex-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/codex-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261201T210641Z"
+            },
+            {
+              "big_case_rationale": "Active-warrant Florida execution case raising co-defendant habeas counsel conflict, 13-year CJA abandonment, and 28 U.S.C. 2251(a)(3) stay scope, though confined to fact-bound single-case collateral review.",
+              "big_case_score": 0.22,
+              "cell_path": "data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/gemini-baseline/20261201T210641Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000762/events/evt-motion-disposition/predictions/gemini-baseline/20261201T210641Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261201T210641Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.2867,
+      "moment": "evt-brief-response-disposition",
+      "moment_opened_at": "2026-12-01",
+      "n": 3,
+      "other_party": "Comerford",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Gonzalez gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gonzalez does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.53,
+      "score_min": 0.15,
+      "score_range": 0.38,
+      "short_caption": "Gonzalez v. Comerford",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Cherry Grove Beach Gear",
       "caption": "Cherry Grove Beach Gear, LLC, et al. v. City of North Myrtle Beach, South Carolina",
       "caption_event_id": "evt-petition-disposition",
@@ -53323,6 +53486,124 @@
       "score_min": 0.05,
       "score_range": 0.4,
       "short_caption": "Chaffins v. Sharp",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Muhamad Aly Rifai",
+      "caption": "Muhamad Aly Rifai v. Drug Enforcement Administration",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000771",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "One physician's DEA registration; the hearing-termination/Axon-retaliation theory has some administrative-law interest but the dispute is fact-bound and individual.",
+          "big_case_score": 0.12,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261202T031011Z"
+        },
+        {
+          "big_case_rationale": "The stay would restore one psychiatrist\u2019s prescribing authority. A ruling on when DEA may treat a hearing request as withdrawn could affect other registrants.",
+          "big_case_score": 0.28,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261202T031011Z"
+        },
+        {
+          "big_case_rationale": "Individual physician DEA registration stay pending expedited Third Circuit review; NCLA's statutory CSA hearing-waiver and Axon framing gives it modest administrative-law interest, but no statute, nationwide rule, or circuit split is at stake.",
+          "big_case_score": 0.18,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261202T031011Z"
+        }
+      ],
+      "docket_id": 9526000771,
+      "docket_number": "26A771",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a771.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "One physician's DEA registration; the hearing-termination/Axon-retaliation theory has some administrative-law interest but the dispute is fact-bound and individual.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/claude-baseline/20261202T031011Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/claude-baseline/20261202T031011Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.03,
+              "run_id": "20261202T031011Z"
+            },
+            {
+              "big_case_rationale": "The stay would restore one psychiatrist\u2019s prescribing authority. A ruling on when DEA may treat a hearing request as withdrawn could affect other registrants.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/codex-baseline/20261202T031011Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/codex-baseline/20261202T031011Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.04,
+              "run_id": "20261202T031011Z"
+            },
+            {
+              "big_case_rationale": "Individual physician DEA registration stay pending expedited Third Circuit review; NCLA's statutory CSA hearing-waiver and Axon framing gives it modest administrative-law interest, but no statute, nationwide rule, or circuit split is at stake.",
+              "big_case_score": 0.18,
+              "cell_path": "data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/gemini-baseline/20261202T031011Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000771/events/evt-motion-disposition/predictions/gemini-baseline/20261202T031011Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.02,
+              "run_id": "20261202T031011Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Muhamad Aly Rifai v. Drug Enforcement Administration"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.1933,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-11-25",
+      "n": 3,
+      "other_party": "Drug Enforcement Administration",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Muhamad Aly Rifai gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Muhamad Aly Rifai does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.28,
+      "score_min": 0.12,
+      "score_range": 0.16,
+      "short_caption": "Muhamad Aly Rifai v. Drug Enforcement Administration",
       "status": "pending"
     },
     {
@@ -62700,7 +62981,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a752.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -62746,7 +63027,7 @@
               "run_id": "20261126T141900Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-11-30",
           "title": "William L. Armstrong, III v. Alter Trading Corporation, et al."
         }
       ],
@@ -62774,7 +63055,7 @@
       "score_min": 0.01,
       "score_range": 0.11,
       "short_caption": "Armstrong v. Alter Trading",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -65442,5 +65723,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1294
+  "scored_reads": 1300
 }

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000762",
+  "run_id": "20261202T154700Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "fedcourts validate"
+  ],
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "helpful": [
+    "fedcourts statpack-at resolved the predictors' pinned statpack_digest (81baa3c7cb09) cleanly so every base-rate figure cited in reasoning.md could be verified against the exact build read at prediction time.",
+    "Provisioned application.txt (preserving Appendices A, B, and D), application-response.txt, and snapshot 2026-12-02.json allowed direct verification of lower-court holdings and the Supreme Court's dispositive referral/denial wording without external retrieval."
+  ],
+  "gaps": [
+    "In .github/prompts/evaluate.md, the statpack-at example passes '--prediction <path>', whereas the CLI takes '<prediction>' as a positional argument and exits with usage error 2 when '--prediction' is passed."
+  ],
+  "notes": "Clean forward-mode interim evaluation cell; all three blinded candidates predicted on 2026-12-01 afternoon prior to the scheduled execution and disposition."
+}

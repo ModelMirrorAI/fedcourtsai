@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000698",
+  "run_id": "20261202T180954Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, analyze_citations, call_endpoint, search_document)",
+    "committed statpack (metrics/statpack.md, metrics/statpack.json)"
+  ],
+  "helpful": [
+    "Full untruncated petition.txt and appendix.txt staged in record/documents/ allowed direct comparison between the petition's framing and the California Court of Appeal's actual procedural preclusion holding.",
+    "Pre-frozen cert_anchor and cert_amicus_line in record/context.json provided exact sal-v10 arrival-band and amicus-arm base rates.",
+    "CourtListener search_document and analyze_citations quickly verified that Petitioner's two cited federal appellate cases (Warner and HNRC Dissolution) involved court-registry deposits and bankruptcy real-property interests rather than municipal in rem validation statutes."
+  ],
+  "gaps": [
+    "An --originating-court filter on fedcourts query would allow retrieving historical cert petitions from a specific state appellate court directly without scanning broader era slices."
+  ],
+  "notes": "metrics/statpack.md renders sal-v9 in its segment-by-salience-band table while context.json freezes sal-v10 from metrics/statpack.json alt_segments; context.cert_anchor.rate supplied the exact sal-v10 baseline directly."
+}
