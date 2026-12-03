@@ -1,0 +1,173 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a5a0596f8379533c",
+      "query": "cat .github/prompts/predict.md; ls -la data/cases/scotus/9026000501/record/ data/cases/scotus/9026000501/events/evt-petition-disposition/",
+      "result_capture": "captured",
+      "result_digest": "a88f1726a83f87d1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:08.023Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "14410dcd32f5d189",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/63feda6a-4427-4406-a412-dc4233ec76a7/tool-results/bwko5jdj1.txt\", \"allow_large\": true}",
+      "result_capture": "captured",
+      "result_digest": "033b7514d222eb94",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:09.789Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b3dfd6ce4ade6100",
+      "query": "cd data/cases/scotus/9026000501; cat events/evt-petition-disposition/event.yaml; echo; cat record/context.json; echo; cat record/same-question.json; echo; ls -la record/documents record/snapshots; cat record/documents/documents.json; echo; cat record/snapshots/*.json | head -c 12000; cd -; cat schemas/prediction.schema.json | head -c 6000",
+      "result_capture": "captured",
+      "result_digest": "399941e38cd07080",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:12.644Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "efaa678ac127d443",
+      "query": "grep -n \"^#\" metrics/statpack.md | head -80",
+      "result_capture": "captured",
+      "result_digest": "f951f3e305ba129b",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:13.172Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "48360e006ac047c5",
+      "query": "sed -n 67,77p metrics/statpack.md; sed -n 84,92p metrics/statpack.md; sed -n 110,158p metrics/statpack.md; sed -n 191,226p metrics/statpack.md; cd data/cases/scotus/9026000501/record/documents; cat questions-presented.txt lower-court-docket.txt; head -c 9000 decision-below.txt",
+      "result_capture": "captured",
+      "result_digest": "aa485c9e16c78e61",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:15.799Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "856a9b524662aef9",
+      "query": "sed -n 1,400p decision-below.txt | tail -c 28000 | head -c 16000; echo ======BIO; head -c 7000 brief-in-opposition.txt; echo =====REPLY; head -c 6000 cert-reply.txt",
+      "result_capture": "captured",
+      "result_digest": "e1e150cacfc0e1ab",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:19.403Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6d60c40d8fe8f683",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; grep -o '\"salience_version\": *\"[^\"]*\"' metrics/statpack.json | sort | uniq -c; grep -n \"Reasons for Granting\\|REASONS FOR GRANTING\\|split\\|conflict\" data/cases/scotus/9026000501/record/documents/petition.txt | head -40; uv run fedcourts query --help 2>&1 | head -60",
+      "result_capture": "captured",
+      "result_digest": "0132488d53cb229d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:20.984Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "417bbfb888481cad",
+      "query": "uv run fedcourts query --help 2>&1 | grep -E \"^\\S*\u2502 +--\" | sed 's/\\x1b\\[[0-9;]*m//g' | cut -c1-70; uv run fedcourts query --court scotus --disposition granted --era modern --limit 5 2>&1 | cut -c1-600",
+      "result_capture": "captured",
+      "result_digest": "84a02a02d9ccdeeb",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:25.879Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "bcb951d59f3152ae",
+      "query": "uv run fedcourts query --court scotus --disposition granted --era 2020s --limit 5 2>&1 | cut -c1-500; grep -n \"dissent\\|order-writers\\|route\" metrics/statpack.md | head -10",
+      "result_capture": "captured",
+      "result_digest": "59b37f324f25c220",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:31.679Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a38f573c08b94da0",
+      "query": "python3 -c \"\nimport json\nfor f in ['agent_flags','agent_tooling']:\n    s=json.load(open(f'schemas/{f}.schema.json'))\n    print(f, s.get('required'), list(s['properties'].keys()))\n    for k,v in s.get('\\$defs',{}).items(): print(' ',k, v.get('required'), list(v.get('properties',{}).keys()))\n\"",
+      "result_capture": "captured",
+      "result_digest": "4925b25613911a07",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:49:40.957Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8f11c15baefda22e",
+      "query": "D=data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z; mkdir -p $D; cd $D\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000501\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261203T142436Z\",\n  \"created_at\": \"2026-12-03T14:50:00Z\",\n  \"input_snapshot\": \"2026-12-03.json\",\n  \"granted\": 0,\n  \"probability\"",
+      "result_capture": "captured",
+      "result_digest": "4663b09620d28878",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:50:18.675Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3f1e6e56732bdff0",
+      "query": "D=data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z; sed -i 's|\"notes\": \\[\"The --era vocabulary (decade tokens) is easy to miss; the usage error was clear.\"\\]|\"notes\": \"The --era vocabulary (decade tokens) is easy to miss; the usage error was clear.\"|' $D/tooling.json; uv run fedcourts validate data --cell $D 2>&1 | tail -5; ls $D",
+      "result_capture": "captured",
+      "result_digest": "2ff0a30f8bdae979",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-03T14:50:38.324Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000501",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 1,
+    "queries_ok": 1
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261203T142436Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

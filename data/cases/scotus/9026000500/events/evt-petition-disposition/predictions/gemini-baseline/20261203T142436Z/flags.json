@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000500",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "record/context.json freezes salience_version 'sal-v10' (with non-null cert_anchor.rate = 0.051784 pooled from metrics/statpack.json's sal-v10 slice), whereas the rendered table heading in metrics/statpack.md displays 'Segment base rate by salience band (sal-v9)'. Anchored on context.cert_anchor.rate (0.0518) as verified by 'fedcourts segment-anchors --term 2026 --salience-version sal-v10'; noted per the prompt's salience-version mismatch instruction."
+    }
+  ]
+}

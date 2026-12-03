@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000473",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query --docket-number", "metrics/statpack.md", "provisioned record documents"],
+  "helpful": ["--docket-number lookup of the lead case the petition would be held for", "provisioned BIO and cert reply", "frozen cert_anchor in context.json"],
+  "gaps": ["No staged docket or argument transcript for a lead case that both parties name as the hold target but the Court has not linked as Vide", "No base rate for petitions the SG asks to hold for a pending merits case"],
+  "notes": "The outcome here depends almost entirely on a pending merits case (No. 25-966); record/related/ was absent because the docket carries no Vide link."
+}

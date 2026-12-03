@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000700",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "Salience-version heading mismatch between record/context.json (salience_version: 'sal-v10', with frozen cert_anchor.rate = 0.731132) and metrics/statpack.md ('Segment base rate by salience band (sal-v9)'). Per prompt instructions, anchored on the federal caption-class floor's bracketed reached rate across OT2017-OT2025 in statpack.md, which identically equals 155/212 (73.11%)."
+    }
+  ]
+}

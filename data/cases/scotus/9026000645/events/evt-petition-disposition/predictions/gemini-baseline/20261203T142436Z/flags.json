@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000645",
+  "run_id": "20261203T142436Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "record/context.json freezes salience_version 'sal-v10' (with a valid non-null cert_anchor.rate = 0.051784 pooled from metrics/statpack.json's sal-v10 rows), whereas metrics/statpack.md renders its 'Segment base rate by salience band' table under the heading '(sal-v9)'. Prediction anchored on context.json's cert_anchor.rate and cert_amicus_line.rate."
+    },
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "record/documents/appendix.txt was truncated at PDF page 97 of 496 by the 150,000-character cap, omitting the prior Colorado Supreme Court opinion addressing the jury-trial issue (2023 CO 23, 529 P.3d 599, App. 112a-145a), the 2021 Court of Appeals opinion (2021 COA 117, App. 146a-189a), and the 2016 trial-court order striking jury demand (App. 486a-495a); additionally, record/same-question.json did not surface pending companion petition No. 26-647 (Swan Energy, Inc. v. Delaware Department of Justice, docketed Nov. 17, 2026, not yet distributed)."
+    }
+  ]
+}
