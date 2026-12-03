@@ -6134,19 +6134,31 @@ def application_rotation(
 def order_named_rows(
     conn: sqlite3.Connection, named: Mapping[str, date], *, term_floor_year: int = 2017
 ) -> tuple[list[CorpusRow], list[CorpusRow]]:
-    """The live petitions and unresolved applications an order names and no poll has read since.
+    """The live petitions and unresolved applications an order names and still owes a poll.
 
     ``named`` maps a docket number to the latest day an order document names it
     (:func:`fedcourtsai.pipeline.order_named.read_order_named`). A row is owed
-    while it is one its rotation would poll at all (:func:`live_rotation`,
+    only while it is one its rotation would poll at all (:func:`live_rotation`,
     :func:`application_rotation`: the same tests, so a decided docket named in
-    a rehearing denial is never re-polled) and its ``last_live_polled`` is not
-    after that day. The stamp is a date, so a poll on the order's own day
-    cannot say whether it ran before the order was entered: the row stays owed
-    through that day, and the first poll of the next one clears it. The stamp
-    is a UTC day and the document's day is the Court's own, so an order entered
-    in the Eastern evening, after a poll already stamped the next UTC day, is
-    not owed and the row keeps its ordinary place.
+    a rehearing denial is never re-polled).
+
+    A **petition** is owed while its ``last_live_polled`` is not after that
+    day. The stamp is a date, so a poll on the order's own day cannot say
+    whether it ran before the order was entered: the row stays owed through
+    that day, and the first poll of the next one clears it. The stamp is a UTC
+    day and the document's day is the Court's own, so an order entered in the
+    Eastern evening, after a poll already stamped the next UTC day, is not owed
+    and the row keeps its ordinary place.
+
+    An **application** is owed for as long as it is named and unresolved,
+    whatever its stamp. An order that names an application almost always
+    disposes of it, so a named application the corpus still holds open is one
+    whose docket no poll has read the order on: the Court can post the order's
+    entry to an application's docket most of a day after the order issues, and
+    a poll dated after the order then reads the docket as it stood before.
+    The stamp cannot tell that poll from one that read the entry; the open row
+    can. The rare application an order names without disposing of it is
+    re-polled each cycle until its order leaves the caller's window.
 
     Each number resolves through the identity join
     (:func:`scotus_case_ids_by_docket_numbers`, lowest docket id), so a
@@ -6169,16 +6181,16 @@ def order_named_rows(
     applications: list[CorpusRow] = []
     case_ids = sorted(owed)
     marks = ",".join("?" for _ in case_ids)
-    for select, rows in (
-        (_LIVE_PETITION_SQL, petitions),
-        (_UNRESOLVED_APPLICATION_SQL, applications),
+    for select, rows, until_resolved in (
+        (_LIVE_PETITION_SQL, petitions, False),
+        (_UNRESOLVED_APPLICATION_SQL, applications, True),
     ):
         for record in conn.execute(
             f"{select}AND case_id IN ({marks})", (term_floor_year, *case_ids)
         ):
             row = _from_record(record)
             polled = row.last_live_polled
-            if polled is None or polled <= owed[row.case_id]:
+            if until_resolved or polled is None or polled <= owed[row.case_id]:
                 rows.append(row)
     petitions = [row for row in petitions if is_modern_cert(row)]
     applications = [

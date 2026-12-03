@@ -1,7 +1,7 @@
 # Milestones
 
 Where the project is, and what each increment of funding buys. The scaling
-plan is six milestones taken in order, each with the annual funding level the
+plan is five milestones taken in order, each with the annual funding level the
 project needs to reach **before committing to it**. Dollar figures are rough
 planning estimates built on the rates in [budget.md](budget.md); the ledger
 re-measures them as each step lands. (The project's accountable forecasts are
@@ -16,7 +16,7 @@ paid SCOTUS cert docket and every interim and merits event downstream of it,
 at twelve declared moments across the cert, interim and merits stages
 ([budget.md](budget.md), *What is forecast*, lists them). Milestone 1 below is
 reached apart from its late-Term moment; milestone 2's watchlist is followed
-and published as a feed, and none of its cases is forecast yet. Measured
+and published as a feed, and its district-stage moments are forecast. Measured
 committed model spend runs at about $1,300 over the trailing 30 days against
 the $3,000 monthly envelope, most of it on the engines' previous models; on
 the current ones an in-Term month projects to about the envelope
@@ -63,7 +63,7 @@ linked to the public docket). Each update's body is rendered from committed
 data, and each send is a draft a person approves; neither update is scored.
 A ruling in the AI-cases feed carries a short summary labelled with the
 model that wrote it, from the summary lane. Still to come for the feed: that
-slice's forecasts as an opt-in addition, once the watchlist has forecasts.
+slice's forecasts as an opt-in addition.
 The feeds cost almost nothing beyond those summaries, so they sit outside the
 scaling plan.
 
@@ -74,9 +74,8 @@ scaling plan.
 | 1. More prediction events (today) | ≈$22K (of the $36K envelope) | $7K | **≈$43K** |
 | 2. The AI-case watchlist | ≈$24K (of the $36K envelope) | $7K | **≈$43K** |
 | 3. All paid cases | ≈$47K | $28K | **≈$75K** |
-| 4. A D.C. Circuit slice | ≈$52K | $28K | **≈$80K** |
-| 5. Seven model developers | ≈$74K | $28K | **≈$102K** |
-| 6. Prompt lenses | up to $120K | $28K | **≈$148K** |
+| 4. Seven model developers | ≈$69K | $28K | **≈$97K** |
+| 5. Prompt lenses | up to $120K | $28K | **≈$148K** |
 
 Every column is cumulative: each row is the whole project's annual run rate
 at that milestone, not the increment over the row above. The first two rows
@@ -88,7 +87,7 @@ event, the pinned planning table's total as it stood when the plan was priced
 (the table sums to $24.64, so the column reads about 30% low), and $30–60 per lower-court
 event. The table prices the gemini pair at about $9.25 of each event, set
 against the rate in force from 2026-12-01 ([budget.md](budget.md));
-the scaling is rough from milestone 5, where more predictors change each
+the scaling is rough from milestone 4, where more predictors change each
 engine's share of an event. At milestone 2 the column sits inside the
 bootstrapping envelope; on the measured cost below, today's row alone takes most of it at the top of the event count.
 
@@ -111,13 +110,11 @@ ceiling until a round of measured cells re-anchors it.
 The order is deliberate. New moments are cheap and raise the value of every
 case already covered, so they come first. The AI-case watchlist comes next
 because it costs little and is built for its audience: at most a few dozen
-events a year fit inside the bootstrapping envelope, and it builds the lower-
-court machinery the D.C. Circuit slice reuses. Full SCOTUS coverage comes
-before more models because the project's claims are coverage claims, and every
-later predictor multiplies over the events this step buys. The D.C. Circuit
-slice follows full SCOTUS coverage, so it is measured against a finished
-baseline, and both lower-court slices come before new models, so their
-sourcing and costs are learned at three predictors rather than seven. New
+events a year fit inside the bootstrapping envelope, and it is the project's
+lower-court slice: district, appellate and state-court sourcing and their
+costs are learned on it, at three predictors rather than seven. Full SCOTUS
+coverage comes before more models because the project's claims are coverage
+claims, and every later predictor multiplies over the events this step buys. New
 developers come before prompt variants because a baseline for each model has
 to exist before a variant of it means anything.
 
@@ -202,7 +199,21 @@ What the step adds:
   appeal is forecast once, when its briefing closes: affirmed, reversed,
   vacated, in whole or in part, dismissed, or no merits decision. A petition
   for permission to appeal is a moment of its own. The stage is designed and
-  not registered, and the D.C. Circuit slice adds its panel moments to it.
+  not registered.
+- **Panel moments, in a later registration.** Some courts of appeals name the
+  argument panel well before argument; the D.C. Circuit posts it about 30
+  days ahead. No listed appeal sits in such a court today (the list's two
+  D.C. Circuit dockets are companions, which the appeal stage does not
+  admit), so the moments wait on a listed appeal there, or on a rule
+  admitting those dockets. For a listed appeal in such a court the
+  appeal stage can add a forecast once the panel is known, with each judge's
+  vote and whether anyone dissents, and another after argument, once argument
+  audio can be transcribed (the court posts audio and no transcript). Set
+  beside the briefing-close forecast of the same case, the panel forecast
+  describes how much knowing who will judge a case moves the forecast; at
+  watchlist size that is a description, not a test. Designed in
+  [appeal-stage.md](appeal-stage.md#panel-moments-a-later-registration), not
+  built or registered.
 - **A listed case at the Supreme Court.** A petition or application from a
   listed case is linked to it by the lower-court docket it names, and is
   forecast on the Court's own moments whether or not the salience gate
@@ -226,7 +237,13 @@ What the step adds:
 - **The lower-court machinery.** Docket ingestion for exactly the listed
   dockets (the one planned exception to the corpus's exclusion of district
   courts), documents from the RECAP archive, a prediction scope keyed on a
-  committed slice list, and docket push. The D.C. Circuit slice reuses each.
+  committed slice list, and docket push. A listed appeal has no free live
+  source, so docket push for it means CourtListener docket-alert webhooks
+  through a small relay; webhook access is unpriced pending Free Law
+  Project's commercial terms. A filing missing from the archive can be bought
+  from PACER through RECAP Fetch, which returns it to the public archive,
+  under a per-run cap that fails closed and a log of every purchase. Neither
+  is in this step's figures; each is priced when it is built.
 
 A case reaches one or two moments in a typical year, so the watchlist is
 roughly 10–40 events a year, the first of them each listed case's
@@ -237,8 +254,9 @@ the margin the bootstrapping envelope leaves above today's row except at the
 very top of the SCOTUS event count ([budget.md](budget.md)), and if every
 case reached all four moments in one year (80 events at $60), it would be
 ≈$5K and the step would outgrow it. Those counts are of the three briefed
-motions and the final disposition; the injunction moment, the appeal stage
-and a listed case's Supreme Court events add events not yet estimated. Most of these dockets are already well
+motions and the final disposition; the injunction moment, the appeal stage,
+its panel moments with their transcription, and a listed case's Supreme Court
+events add events not yet estimated. Most of these dockets are already well
 covered in RECAP, so document purchases should be rare, appeals being the
 likely exception. Watchlist forecasts score in their own population and never
 enter SCOTUS headline figures; the list is not a coverage claim.
@@ -252,53 +270,7 @@ substantive applications. Roughly 2,100–2,500 events a Term, up from
 ~850–1,100. At this point salience stops being a spend control and survives
 as the public, pre-registered ranking.
 
-### 4. A D.C. Circuit slice — ≈$80K / yr
-
-Forecast a small, pre-registered slice of the U.S. Court of Appeals for the
-D.C. Circuit: on the order of 25–50 argued cases a year, chosen by a rule
-committed before the first forecast. The slice is a test, not a coverage
-claim. It proves circuit sourcing, cost, and resolution end to end before any
-wider lower-court work is planned or priced.
-
-The D.C. Circuit fits a first appellate slice. Its docket leans toward agency and
-government cases, which often reach the Supreme Court. It runs CM/ECF on
-PACER, its opinions are free, and it posts argument audio. The corpus already
-ingests `cadc`, so base rates and retrieval history exist.
-
-It reuses the lower-court machinery the AI-case watchlist built. What the
-step adds:
-
-- **Three moments per case, around the panel.** A forecast when argument is
-  scheduled but the panel is not yet known; another once the court posts the
-  panel, about 30 days before argument; and a third after argument. The first
-  two are built first. The post-argument moment follows once argument audio
-  can be transcribed, since the court posts audio but no transcript.
-- **What the panel changes.** The first two forecasts are on the same case and
-  record, differing mainly in whether the panel is known. Comparing them
-  measures how much knowing who will judge a case moves and improves the
-  forecast, prospectively and on the public ledger. At slice size this is a
-  description, not a significance test.
-- **Circuit outcomes** — the appeal stage's ([appeal-stage.md](appeal-stage.md)):
-  affirm, reverse or vacate, with or without a remand, in whole or in part,
-  dismiss, or no merits decision at all. Once the panel is known, also each
-  judge's vote and whether anyone dissents. Nothing is voided: a panel swap or
-  a settlement is something forecasts price in, and a case can be re-predicted
-  beside its earlier forecasts, which still score.
-- **Circuit documents** — briefs and orders from the RECAP archive, or bought
-  from PACER through RECAP Fetch when missing, which returns them to the
-  public archive. Roughly $20–40 a case.
-- **Docket push** — CourtListener docket-alert webhooks through a small relay,
-  since the circuit docket has no free live source. Webhook access is unpriced
-  pending Free Law Project's commercial terms, and getting a real quote is one
-  aim of this step.
-
-At the ≈$30–60 estimated for a fully evaluated lower-court event, two moments
-on about 50 cases is about 100 events a year, ≈$5K of model spend, re-measured
-on the first circuit events; the post-argument moment adds about half again,
-plus transcription. Circuit forecasts are scored in their own stratum and never
-enter SCOTUS headline figures.
-
-### 5. Seven model developers — ≈$102K / yr
+### 4. Seven model developers — ≈$97K / yr
 
 Add a baseline predictor for four more developers — **xAI, Moonshot, Meta, and
 Alibaba** — each running its most capable model inside its own coding harness
@@ -318,7 +290,7 @@ runner, and its own steps in both cell workflows. That adapter work is in none
 of the figures above, and it is why prompt lenses — which are a registry entry plus a prompt template — come
 last.
 
-### 6. Prompt lenses — up to ≈$148K / yr
+### 5. Prompt lenses — up to ≈$148K / yr
 
 Field three **prompt-lens variants** that instruct a model to reason from one
 perspective — **legal/doctrinal, political, economic** — and let the
@@ -341,10 +313,18 @@ against the lenses when the milestone opens:
   track forecasting skill within a family?
 - **Retrieval ablations** — closed-book or no-CourtListener variants, which
   double as a contamination probe.
-- **A second circuit with different panel practice** — the 4th, 7th and
-  Federal Circuits do not announce panels before argument, so every
-  pre-argument forecast there is panel-blind. Set beside the D.C. Circuit
-  slice, it asks whether courts that reveal panels early are more predictable
-  before argument.
+- **A circuit slice chosen by rule** — a small set of argued cases from one
+  court of appeals, taken by a rule over the court's own calendar committed
+  before the first forecast, on the appeal stage the watchlist registers. The
+  D.C. Circuit fits a first one: its docket leans toward agency and
+  government cases, which often reach the Supreme Court, its opinions are
+  free, it posts argument audio and names panels early, and the corpus
+  already ingests `cadc`. On the order of 25–50 cases a year at two moments
+  is about 100 events, ≈$5K of model spend at three predictors and more at seven, where each
+  event carries four more predictions, plus roughly
+  $20–40 a case in documents. A second circuit with different panel practice
+  (the 4th, 7th and Federal Circuits do not announce panels before argument,
+  so every pre-argument forecast there is panel-blind) would ask whether
+  courts that reveal panels early are more predictable before argument.
 - **Open-harness twins** — each model re-run inside one shared open-source
   harness, separating the model's contribution from its vendor harness's.

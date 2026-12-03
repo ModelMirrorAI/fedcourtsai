@@ -4,9 +4,9 @@ What a court-of-appeals forecast is, before any is committed: the moments an
 appeal passes, what each predicts, when each opens, and how each resolves. The
 stage is court-agnostic, so every slice that reaches a circuit reuses it. The
 first to use it is the AI-case watchlist (`config/ai-watchlist.yaml`), whose
-listed appeals sit in several circuits; the D.C. Circuit slice
-([milestones.md](milestones.md)) adds its panel moments to the same stage. The
-last section says what happens when a listed case reaches the Supreme Court.
+listed appeals sit in several circuits. One section sets out the panel moments
+a later registration can add, and another says what happens when a listed
+case reaches the Supreme Court.
 
 **Status: designed, not registered.** Nothing here is forecast yet. The stage
 registers under the watchlist slice's process label, after the trial stage
@@ -53,8 +53,10 @@ a voluntary dismissal, a stipulated dismissal, a settlement. The split between
 the last two is who ended the appeal, which the docket states.
 
 **Not forecast in the first registration:** which judges sit, how each votes,
-and whether anyone dissents. The panel moments and the vote claims belong to
-the D.C. Circuit slice, whose court names its panel well before argument. A
+and whether anyone dissents. The panel moments and the vote claims wait
+for a later registration
+([below](#panel-moments-a-later-registration)), for a court that names its
+panel well before argument, as the D.C. Circuit does. A
 court that names its panel only days before argument leaves no window in
 which a forecast could use it, so an appeal in such a court has this stage's
 two moments and no more.
@@ -247,6 +249,52 @@ the slice's own resolved events can supply one. The Administrative Office of
 the U.S. Courts' published tables of appeals terminated on the merits are the
 candidate source; none is adopted yet, and a general civil-appeal rate would
 describe a different population from a hand-picked list.
+
+## Panel moments, a later registration
+
+Two more moments are designed for a listed appeal in a court that names its
+argument panel well before argument. No listed appeal sits in such a court
+today: the list's two D.C. Circuit dockets are companions, which this stage
+does not admit, so the moments wait on a listed appeal there, or on a rule
+admitting those dockets. Neither is in the first registration;
+each lands at a registration of its own, with its claims and base rates dated
+in [freeze-record.md](freeze-record.md) before its first forecast.
+
+| Moment | Opens when | Predicts |
+| --- | --- | --- |
+| `appeal-panel` | the court posts the argument panel (in the D.C. Circuit, about 30 days before argument) | disposition, each sitting judge's vote, whether anyone dissents |
+| `appeal-argued` | argument audio is posted and transcribed | the same |
+
+- **The briefing-close forecast is the panel-blind one.** `appeal-disposition`
+  is given no panel, even where a model could guess it.
+- **The comparison is registered with the moment.** Same case and
+  substantially the same record: each `appeal-panel` forecast records which
+  filings arrived since `appeal-disposition` opened, so a change in the record
+  can be told apart from the panel. The reported figures are the shift in
+  probability and the change in Brier score between the two, per case and
+  pooled, on each case's first forecast at each moment, and descriptive at
+  watchlist size.
+- **Votes are scored over the judges who sit**, as the Supreme Court's are
+  scored over the participating Justices ([decision-model.md](decision-model.md)).
+  After a panel swap a fresh `appeal-panel` forecast opens against the new
+  panel and names the new judge. The original stands: its disposition and
+  any-dissent claims score as usual, and its vote claim for a judge who did
+  not sit is not scored, like a recused Justice's. Votes by seat, and "sits
+  and joins the majority", are not used: the first loses
+  the named judge and the second mixes staffing into vote accuracy.
+- **Votes and authorship are read from the opinion's panel and author
+  lines.** A judgment without an opinion records the disposition only.
+  Authorship is not scored.
+- **Argument cancelled.** Where the court decides the case without argument,
+  `appeal-argued` never opens and the earlier forecasts score on the
+  judgment. An appeal held in abeyance stays open and resolves when it does.
+- **The post-argument moment waits on transcription.** The court posts audio
+  and no transcript, so the moment needs a transcription step in provisioning
+  (the pipeline transcribes, a cell never does), a new input and a new
+  process version.
+- **A timing check comes first.** From stored dockets of the court: how often
+  the panel posting follows briefing close by enough to make the two
+  forecasts distinct.
 
 ## A listed case at the Supreme Court
 

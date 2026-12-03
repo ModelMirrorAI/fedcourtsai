@@ -375,8 +375,8 @@ per-day cap of two suites holds the worst case near $110.
 
 The funded target. Every paid SCOTUS petition is forecast at every prediction
 moment, by seven model developers' predictors plus prompt-lens variants — the
-end state of the six milestones in [milestones.md](milestones.md), both
-lower-court slices included.
+end state of the five milestones in [milestones.md](milestones.md), the
+AI-case watchlist's lower-court slice included.
 
 | | Monthly | Yearly |
 |---|---:|---:|

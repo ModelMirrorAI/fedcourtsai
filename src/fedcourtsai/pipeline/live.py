@@ -25,7 +25,7 @@ Deterministic, no agent. Each cycle:
   cert grant mints the open merits event that keeps its docket in this
   rotation until the judgment.
   Ahead of the rotation it polls the live dockets an order document of the
-  last days names and no poll has read since
+  last days names and still owes a poll
   (:mod:`fedcourtsai.pipeline.order_named`): an order changes a docket the day
   it issues, and a docket not distributed for a conference would otherwise
   wait days for its staleness turn. The application rotation leads with the
@@ -2187,7 +2187,7 @@ def _order_named_pass(
 
     Reads the order documents of the last ``config.order_named_lookback_days``
     days (:func:`~.order_named.read_order_named`) and returns the rows they
-    name that no poll has read since (:func:`corpus.order_named_rows`), less
+    name that are still owed a poll (:func:`corpus.order_named_rows`), less
     the ones discovery just onboarded, at most ``config.order_named_per_run``
     of them, applications (as many as their rotation's cap holds) before
     petitions. The ledger goes on
