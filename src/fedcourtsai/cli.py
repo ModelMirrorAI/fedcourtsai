@@ -23235,10 +23235,10 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     transport change, not a different surface).
 
     Maintained as-is: cells' open-web retrieval moved to the official
-    CourtListener MCP server, so this surface stays the corpus-priors/base-rates
-    read (the one retrieval a *replay* cell leans on) rather than growing into a
-    bespoke search engine. Defects, and what a filter costs to serve, still get
-    fixed.
+    CourtListener MCP server, so this surface gets no further *retrieval*
+    features — it stays the corpus-priors/base-rates read (the one retrieval a
+    *replay* cell leans on) rather than growing into a bespoke search engine.
+    Defects, and what a filter costs to serve, still get fixed.
     """
     settings = get_settings()
     # The two closed vocabularies are judged before the corpus is looked for:

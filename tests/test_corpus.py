@@ -4260,6 +4260,29 @@ def test_a_merits_filter_returns_the_same_rows_without_its_index(tmp_path: Path)
     assert len(indexed) == 2
 
 
+def test_a_merits_filter_composes_with_no_court_and_with_a_docket_number(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _merits_scope(db)
+    with corpus.connect(db) as conn:
+        courtless = corpus.retrieve_priors(
+            conn, corpus.PriorQuery(merits_judgment="vacated"), limit=10
+        )
+        number = corpus.get_row(conn, "scotus/2")
+        assert number is not None
+        one = corpus.PriorQuery(
+            court="scotus", docket_number=number.docket_number, resolved_only=False
+        )
+        judged = corpus.retrieve_priors(
+            conn, one.model_copy(update={"merits_judgment": "reversed"}), limit=10
+        )
+        other = corpus.retrieve_priors(
+            conn, one.model_copy(update={"merits_judgment": "vacated"}), limit=10
+        )
+    assert [row.case_id for row in courtless] == ["scotus/1", "scotus/4"]
+    assert [row.case_id for row in judged] == ["scotus/2"]
+    assert other == []
+
+
 def test_an_empty_merits_filter_says_how_far_back_the_judged_rows_reach(tmp_path: Path) -> None:
     db = tmp_path / "corpus.db"
     _merits_scope(db)
