@@ -19485,7 +19485,7 @@ def mcp_serve(
         raise typer.Exit(code=2)
     if port is None:
         port = mcp.SIDECAR_PORTS.get(entry.id, mcp.MCP_SIDECAR_DEFAULT_PORT)
-    is_web_search = entry.id == web_search.WEB_SEARCH_SERVER_ID
+    is_web_search = entry.id == ids.WEB_SEARCH_SERVER_ID
     if not is_web_search and (context is not None or unbounded):
         typer.echo("--context and --unbounded apply to the web search server only", err=True)
         raise typer.Exit(code=2)
@@ -26177,9 +26177,18 @@ def corpus_integration_case(
 @app.command("mcp-integration-check")
 def mcp_integration_check(
     url: Annotated[
+        str | None,
+        typer.Option(
+            help="The MCP endpoint to probe. Default: the localhost URL of --server's sidecar."
+        ),
+    ] = None,
+    server: Annotated[
         str,
-        typer.Option(help="The MCP endpoint to probe (the tokenless sidecar's localhost URL)."),
-    ] = f"http://127.0.0.1:{mcp.MCP_SIDECAR_DEFAULT_PORT}/mcp",
+        typer.Option(
+            help="The manifest server the endpoint serves; its recorded tools are the "
+            "ones compared. The web search server is also sent one search."
+        ),
+    ] = "courtlistener",
     budget_seconds: Annotated[
         float, typer.Option(help="Wall-clock budget for the whole probe.")
     ] = 120.0,
@@ -26191,7 +26200,7 @@ def mcp_integration_check(
         ),
     ] = None,
 ) -> None:
-    """Probe the CourtListener MCP sidecar; fail unless it hands out tools.
+    """Probe one MCP sidecar; fail unless it hands out its recorded tools.
 
     The integration-test workflow's mcp-sidecar scenario: a minimal MCP client
     completes the streamable-HTTP handshake (``initialize`` +
@@ -26206,21 +26215,55 @@ def mcp_integration_check(
     snapshots and is captured by hand at pin time, so this is what stops a
     version bump from leaving it silently wrong.
 
-    Exits 2 when the endpoint cannot be probed at all (a setup problem), 1
-    when the protocol disappoints (no server name, no tools), the manifest has
-    drifted from the server, or the budget blows.
+    ``--server websearch`` probes the web search sidecar instead and adds one
+    billed search through it, which is the only step that reaches the search
+    provider: it fails when the provider refuses the request (an HTTP 4xx: a
+    wrong request shape or a wrong key) or no result comes back, and passes
+    with a ``NOT VERIFIED`` detail and a workflow warning when the sidecar
+    holds no key or the provider is down, since that proves nothing either
+    way. The summary carries counts, never result text.
+
+    Exits 2 when the endpoint cannot be probed at all or ``--server`` names no
+    sidecar (a setup problem), 1 when the protocol disappoints (no server
+    name, no tools), the manifest has drifted from the server, the search
+    fails, or the budget blows.
     """
+    if server not in mcp.SIDECAR_PORTS:
+        typer.echo(f"--server {server!r} is not one of {sorted(mcp.SIDECAR_PORTS)}", err=True)
+        raise typer.Exit(code=2)
     expected: list[str] = []
     registry = get_settings().config_root / "predictors.yaml"
     if registry.exists():
-        expected = sorted({tool for server in load_mcp_servers(registry) for tool in server.tools})
+        expected = sorted(
+            {
+                tool
+                for entry in load_mcp_servers(registry)
+                if entry.id == server
+                for tool in entry.tools
+            }
+        )
+    call = None
+    if server == ids.WEB_SEARCH_SERVER_ID:
+        call = integration_check.McpToolCall(
+            tool=web_search.WEB_SEARCH_TOOL,
+            arguments={"query": web_search.PROBE_QUERY, "max_results": 3},
+            grade=web_search.grade_probe_answer,
+        )
     try:
         report = integration_check.run_mcp_check(
-            mcp_url=url, budget_seconds=budget_seconds, expected_tools=expected
+            mcp_url=url or f"http://127.0.0.1:{mcp.SIDECAR_PORTS[server]}/mcp",
+            budget_seconds=budget_seconds,
+            expected_tools=expected,
+            call=call,
         )
     except integration_check.McpProbeError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
+    for step in report.steps:
+        if step.ok and step.detail.startswith(web_search.PROBE_UNVERIFIED):
+            # A workflow command: a green probe that reached no provider must
+            # not read as a verified one.
+            typer.echo(f"::warning::web search probe: {step.detail}", err=True)
     _finish_integration_report(report, summary_out)
 
 

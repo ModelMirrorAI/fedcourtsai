@@ -800,11 +800,15 @@ Attribution is given in the README *Data & attribution* section and the top-leve
 The SCOTUS predictors and judges can search the open web through the pipeline's own MCP
 sidecar (`fedcourtsai.web_search`), which sends each query to
 [Tavily](https://tavily.com/)'s search API under the project's paid account.
-It is a retrieval tool, not an ingestion channel: nothing it returns enters
-the corpus or `data/`. A cell's `retrieval_log.json` keeps the query it typed
-and a digest of the answer, never the result text. The account's terms were not readable
-from the session that wired the tool in, so nothing here is a reading of them;
-the design stores and republishes no result so that it leans on none.
+It is a retrieval tool, not an ingestion channel: the harness stores nothing
+it returns, in the corpus or under `data/`. A cell's `retrieval_log.json`
+keeps the query it typed and a digest of the answer, never the result text.
+What can reach a committed file is what a cell writes in its own prose: a
+cell may cite a page it found or quote a line of a snippet, as it may from
+its engine's native search. The provider's terms of use have not been
+reviewed for this project, so nothing here is a reading of them; that review
+is the maintainer's, and it is owed before result text is used for anything
+beyond a cell's own reading.
 
 ### State trial courts: read by hand
 

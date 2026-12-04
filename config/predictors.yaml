@@ -76,8 +76,10 @@ mcp_servers:
   - id: websearch
     # The pipeline's own web search server (`fedcourtsai.web_search`): one
     # `web_search` tool, the same for every engine, beside whatever search an
-    # engine's CLI offers. `package` pins the MCP server library the sidecar
-    # is run with (`uv run --with`), and `command` is the module it runs. It
+    # engine's CLI offers. `package` names the MCP server library the sidecar
+    # runs on, which is installed from the lockfile's `sidecar` dependency
+    # group (`pyproject.toml`; a test holds the two pins equal), and `command`
+    # is the module it runs. It
     # has no stdio form: the cell workflows launch it as a localhost sidecar
     # (`fedcourts mcp-serve --server websearch --context <the cell's
     # record/context.json>`) whose launch step holds the search provider's

@@ -12,13 +12,13 @@ from typer.testing import CliRunner
 
 from fedcourtsai import mcp, tool_reach
 from fedcourtsai.cli import app
+from fedcourtsai.ids import WEB_SEARCH_SERVER_ID
 from fedcourtsai.registry import load_mcp_servers, load_predictors, resolve_mcp_servers
 from fedcourtsai.schemas import McpServerConfig, RetrievalCall
 from fedcourtsai.web_search import (
     FORWARD,
     WEB_SEARCH_KEY_ENV,
     WEB_SEARCH_MAX_RESULTS,
-    WEB_SEARCH_SERVER_ID,
     WEB_SEARCH_SNIPPET_CHARS,
     WEB_SEARCH_TOOL,
     SearchBound,
@@ -222,8 +222,9 @@ def test_the_sidecar_launch_carries_the_bound_on_argv_and_the_key_in_env(
     assert command == "uv"
     assert args == [
         "run",
-        "--with",
-        "fastmcp==3.4.0",
+        "--locked",
+        "--group",
+        "sidecar",
         "python",
         "-m",
         "fedcourtsai.web_search",
@@ -282,7 +283,10 @@ def test_the_registry_gives_the_scotus_predictors_the_one_tool() -> None:
     ["mcp__websearch__web_search", "mcp_websearch_web_search", "mcp:websearch:web_search"],
 )
 def test_a_sidecar_search_counts_as_web_reach_not_courtlistener(tool: str) -> None:
-    assert tool_reach.call_families(RetrievalCall(tool=tool, query="q")) == {"web"}
+    assert tool_reach.call_families(RetrievalCall(tool=tool, query="q")) == {"web", "websearch"}
+    # A refused or failed search still shows the route was wired, not that it answered.
+    failed = RetrievalCall(tool=tool, query="q", result_capture="captured", result_status="error")
+    assert tool_reach.call_families(failed) == {"web"}
     assert tool_reach.call_families(RetrievalCall(tool="mcp__courtlistener__search")) == {
         "courtlistener"
     }
@@ -376,3 +380,22 @@ def test_cli_mcp_config_sidecar_names_every_sidecar_the_actor_has() -> None:
         ).stdout
     )
     assert set(doc["mcpServers"]) == {"courtlistener"}
+
+
+def test_the_locked_server_library_is_the_one_the_manifest_records() -> None:
+    """The sidecar runs from the lockfile's `sidecar` group, and the manifest's
+    `package` is what the process digest and every retrieval log record: the
+    two must name the same pin."""
+    import tomllib  # noqa: PLC0415
+
+    pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    group = pyproject["dependency-groups"][mcp.WEB_SEARCH_DEPENDENCY_GROUP]
+    manifest = {s.id: s for s in load_mcp_servers(Path("config") / "predictors.yaml")}
+    assert group == [manifest[WEB_SEARCH_SERVER_ID].package]
+    judges = {s.id: s for s in load_mcp_servers(Path("config") / "evaluators.yaml")}
+    ours, theirs = manifest[WEB_SEARCH_SERVER_ID], judges[WEB_SEARCH_SERVER_ID]
+    assert (theirs.package, theirs.command, theirs.tools) == (
+        ours.package,
+        ours.command,
+        ours.tools,
+    )

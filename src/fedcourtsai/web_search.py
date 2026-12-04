@@ -10,9 +10,12 @@ replaces nothing.
 Three properties follow from serving it here rather than leaving it to the
 engines:
 
-- **The key stays out of the cell.** The sidecar's launch step holds the search
-  provider's API key, exactly as the CourtListener sidecar's holds its token;
-  the client configs name a localhost URL and no credential.
+- **The key stays out of the agent's environment and every config file.** The
+  sidecar's launch step holds the search provider's API key, exactly as the
+  CourtListener sidecar's holds its token; the client configs name a localhost
+  URL and no credential. (The sidecar process itself holds it, which is the
+  residual ``docs/security.md`` states for an engine whose shell runs as the
+  same user.)
 - **Every query is logged.** A call arrives in ``retrieval_log.json`` as an
   ordinary manifest row (``mcp__websearch__web_search``), for all three
   engines alike.
@@ -28,13 +31,20 @@ engines:
 
 The module is two halves. Everything a test can reach (the bound, the provider
 request, the result filter, the per-cell budget) is plain code over an
-``httpx.Client``. The MCP server itself needs FastMCP, which the project does
-not depend on: :func:`serve` imports it lazily and the sidecar runs under
-``uv run --with <the manifest pin>``.
+``httpx.Client``. The MCP server itself needs FastMCP, which only the
+``sidecar`` dependency group carries: :func:`serve` imports it lazily and the
+sidecar runs under ``uv run --locked --group sidecar``, so the library and
+everything beneath it resolve from ``uv.lock`` like the rest of the project.
 
 Results are web text, which is untrusted wherever a cell reads it. The tool
-returns titles, addresses, publication dates and a capped snippet, never a
-fetched page, and the sidecar reaches one outbound host only.
+returns titles, addresses, publication dates and a snippet, each capped, never
+a fetched page, and the sidecar reaches one outbound host only.
+
+Everything here but the manifest entry is harness code, outside the process
+digest: the provider, the request, the caps, the budget and the bound can
+change under unchanged digests while changing what a cell can find, so a
+change to any of them owes a dated freeze-record entry
+(``docs/process-version.md``, *Harness code is outside the digest*).
 """
 
 from __future__ import annotations
@@ -42,20 +52,21 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import threading
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Final
 
 import httpx
 
-WEB_SEARCH_SERVER_ID: Final = "websearch"
-"""The manifest id of the sidecar; calls read ``mcp__websearch__<tool>``."""
-
 WEB_SEARCH_TOOL: Final = "web_search"
+
+WEB_SEARCH_DEPENDENCY_GROUP: Final = "sidecar"
+"""The ``pyproject.toml`` dependency group that carries the MCP server library."""
 
 # The corpus query sidecar holds 8377 and the CourtListener MCP sidecar 8378.
 WEB_SEARCH_DEFAULT_PORT: Final = 8379
@@ -65,13 +76,21 @@ WEB_SEARCH_KEY_ENV: Final = "WEB_SEARCH_API_KEY"
 
 WEB_SEARCH_MAX_CALLS: Final = 20
 """Searches one cell may make. The sidecar lives for one cell, so the count is
-the process's own. It bounds what a looping agent can spend; the provider
-account's own monthly limit bounds the fleet."""
+the process's own. It bounds what one looping agent can spend through the
+sidecar; nothing bounds the fleet's month, which :mod:`fedcourtsai.web_search_spend`
+estimates and warns on."""
 
 WEB_SEARCH_MAX_RESULTS: Final = 8
 WEB_SEARCH_DEFAULT_RESULTS: Final = 5
 WEB_SEARCH_SNIPPET_CHARS: Final = 1500
+WEB_SEARCH_TITLE_CHARS: Final = 300
+WEB_SEARCH_URL_CHARS: Final = 2000
+# A provider answer larger than this is refused unparsed: eight capped results
+# are a few kilobytes, and the body is third-party bytes read into memory.
+WEB_SEARCH_BODY_BYTES: Final = 2_000_000
 WEB_SEARCH_QUERY_CHARS: Final = 400
+
+_ISO_DAY: Final = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 _PROVIDER_URL: Final = "https://api.tavily.com/search"
 _PROVIDER_TIMEOUT_SECONDS: Final = 30.0
@@ -121,12 +140,16 @@ def bound_from_context(context: dict[str, Any]) -> SearchBound:
     raw = context.get("cutoff")
     if raw is None:
         return SearchBound(refuse=True)
+    if not isinstance(raw, str) or _ISO_DAY.fullmatch(raw) is None:
+        raise SearchBoundError(f"cell context cutoff is not a YYYY-MM-DD date: {raw!r}")
     try:
-        cutoff = date.fromisoformat(str(raw))
-    except ValueError as exc:
-        raise SearchBoundError(f"cell context cutoff is not a date: {raw!r}") from exc
-    if context.get("cut_kind") == "arrival-position":
-        cutoff -= timedelta(days=1)
+        cutoff = date.fromisoformat(raw)
+        if context.get("cut_kind") == "arrival-position":
+            cutoff -= timedelta(days=1)
+        # The request asks the provider for the day before the bound.
+        _ = cutoff - timedelta(days=1)
+    except (ValueError, OverflowError) as exc:
+        raise SearchBoundError(f"cell context cutoff is not a usable date: {raw!r}") from exc
     return SearchBound(before=cutoff)
 
 
@@ -145,19 +168,30 @@ def _published(raw: object) -> date | None:
     """A provider's publication date as a day, or ``None`` where it has none.
 
     Providers write the field as an ISO day, an ISO timestamp or an RFC 2822
-    date; anything unparsed reads as undated, which a bounded search drops.
+    date; anything unparsed reads as undated, which a bounded search drops. A
+    timestamp that carries an offset is read as its UTC day, which is never
+    earlier than its day in a United States time zone: a page stamped late in
+    the evening on the west coast must not read as a day before the Court's.
     """
     if not isinstance(raw, str) or not raw.strip():
         return None
     text = raw.strip()
+    if _ISO_DAY.fullmatch(text):
+        try:
+            return date.fromisoformat(text)
+        except ValueError:
+            return None
+    moment: datetime | None = None
     try:
-        return date.fromisoformat(text[:10])
+        moment = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
-        pass
-    try:
-        return parsedate_to_datetime(text).date()
-    except (TypeError, ValueError):
-        return None
+        try:
+            moment = parsedate_to_datetime(text)
+        except (TypeError, ValueError):
+            return None
+    if moment.tzinfo is not None:
+        moment = moment.astimezone(UTC)
+    return moment.date()
 
 
 def provider_request(query: str, max_results: int, bound: SearchBound) -> dict[str, object]:
@@ -188,7 +222,8 @@ def filter_results(
 ) -> tuple[list[dict[str, str | None]], int]:
     """The results a cell is shown, and how many the date bound withheld.
 
-    Each kept result is a title, an address, a publication day (null where the
+    Each kept result is a capped title, an ``http(s)`` address of ordinary
+    length (anything else is dropped), a publication day (null where the
     provider found none) and a capped snippet. Under a bound, a result with no
     publication date, or one on or after the bound, is withheld.
     """
@@ -200,7 +235,11 @@ def filter_results(
         if not isinstance(item, dict):
             continue
         url = item.get("url")
-        if not isinstance(url, str) or not url:
+        if (
+            not isinstance(url, str)
+            or not url.startswith(("http://", "https://"))
+            or len(url) > WEB_SEARCH_URL_CHARS
+        ):
             continue
         published = _published(item.get("published_date"))
         if bound.before is not None and (published is None or published >= bound.before):
@@ -210,7 +249,7 @@ def filter_results(
         content = item.get("content")
         kept.append(
             {
-                "title": title if isinstance(title, str) else None,
+                "title": title[:WEB_SEARCH_TITLE_CHARS] if isinstance(title, str) else None,
                 "url": url,
                 "published_date": published.isoformat() if published else None,
                 "snippet": content[:WEB_SEARCH_SNIPPET_CHARS] if isinstance(content, str) else None,
@@ -275,6 +314,8 @@ class WebSearchService:
             raise _ProviderError(f"search provider unreachable ({type(exc).__name__})") from exc
         if response.status_code != 200:
             raise _ProviderError(f"search provider answered HTTP {response.status_code}")
+        if len(response.content) > WEB_SEARCH_BODY_BYTES:
+            raise _ProviderError("search provider answered with an oversized body")
         try:
             payload = response.json()
         except ValueError as exc:
@@ -298,7 +339,11 @@ class WebSearchService:
                 return {"error": f"this cell's web search budget ({self._max_calls}) is spent"}
             self._calls += 1
             remaining = self._max_calls - self._calls
-        wanted = max(1, min(int(max_results), WEB_SEARCH_MAX_RESULTS))
+        wanted = (
+            max(1, min(max_results, WEB_SEARCH_MAX_RESULTS))
+            if isinstance(max_results, int)
+            else WEB_SEARCH_DEFAULT_RESULTS
+        )
         try:
             raw = self._fetch(query, wanted)
         except _ProviderError as exc:
@@ -328,14 +373,18 @@ _TOOL_DESCRIPTION: Final = (
 def serve(*, port: int, bound: SearchBound) -> None:  # pragma: no cover - needs FastMCP
     """Run the sidecar on a loopback port until killed.
 
-    FastMCP is imported here, not at module import: the project does not depend
-    on it, and the sidecar runs under ``uv run --with`` the manifest's pin.
+    FastMCP is imported here, not at module import: only the ``sidecar``
+    dependency group carries it, and the sidecar runs under ``uv run --locked
+    --group sidecar``.
     """
     from fastmcp import FastMCP  # type: ignore[import-not-found,unused-ignore]  # noqa: PLC0415
     from fastmcp.exceptions import ToolError  # type: ignore[import-not-found,unused-ignore]  # noqa: PLC0415
     from starlette.responses import JSONResponse  # type: ignore[import-not-found,unused-ignore]  # noqa: PLC0415
 
     service = WebSearchService(
+        # Popped so nothing this process spawns inherits it. That is hygiene
+        # for children only: the process's own initial environment stays
+        # readable to its user through /proc.
         api_key=os.environ.pop(WEB_SEARCH_KEY_ENV, None),
         bound=bound,
         # The session's proxy settings apply as they do to any client; nothing
@@ -358,6 +407,39 @@ def serve(*, port: int, bound: SearchBound) -> None:  # pragma: no cover - needs
         return JSONResponse({"status": "healthy"})
 
     server.run(transport="http", host="127.0.0.1", port=port, stateless_http=True)
+
+
+PROBE_QUERY: Final = "Supreme Court of the United States oral argument"
+PROBE_UNVERIFIED: Final = "NOT VERIFIED"
+
+
+def grade_probe_answer(result: dict[str, object]) -> tuple[bool, str]:
+    """How one probe search through the sidecar reads: pass or fail, and why.
+
+    The integration probe's reading of a ``tools/call`` result. It fails on
+    what a promotion would carry into every cell: the provider refusing the
+    request this module builds (an HTTP 4xx, which is a wrong request shape or
+    a wrong key), or an answer with no usable result. An outage, a provider
+    5xx, or a sidecar launched without a key proves nothing either way, so it
+    passes with a detail that opens :data:`PROBE_UNVERIFIED`. The detail
+    carries counts only, never result text.
+    """
+    if result.get("isError"):
+        content = result.get("content")
+        first = content[0] if isinstance(content, list) and content else None
+        message = str(first.get("text", "")) if isinstance(first, dict) else ""
+        if "answered HTTP 4" in message:
+            return False, f"the provider refused the request: {message}"
+        return True, f"{PROBE_UNVERIFIED}: {message or 'the tool answered with an error'}"
+    answer = result.get("structuredContent")
+    results = answer.get("results") if isinstance(answer, dict) else None
+    if not isinstance(results, list) or not results:
+        return False, "the provider answered, and no result survived the sidecar's filter"
+    dated = sum(1 for row in results if isinstance(row, dict) and row.get("published_date"))
+    return True, (
+        f"{len(results)} result(s), {dated} carrying a publication date "
+        + "(the date a replay cell's bound filters on)"
+    )
 
 
 def bound_args(bound: SearchBound) -> list[str]:

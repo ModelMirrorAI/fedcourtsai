@@ -294,6 +294,13 @@ CourtListener MCP sidecar composite the
 cell workflows use, deliberately without its optional token input, and runs
 the tested `fedcourts mcp-integration-check` client against it (initialize +
 tools/list, failing unless the handshake completes and tools are advertised).
+The same launch starts the web search sidecar, with the search provider's key
+where the run's environment holds one, and the client's second pass
+(`--server websearch`) sends one search through it: the one place the request
+this repository builds meets the provider before a production cell does, on
+`staging` as on `prod`. That pass is red when the provider refuses the request
+or returns nothing, and green with a warning, having verified nothing, when
+the environment holds no key or the provider is down.
 `collect` exercises the `collect-run` composite — the single writer for a
 predict/evaluate run's agent output — against synthetic stamped cells the job
 itself builds from the fixture corpus and uploads to its own run: a `gh` shim

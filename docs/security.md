@@ -1850,7 +1850,11 @@ path and is not a sandbox. The back-test and local cells, launched by
 ### The web search sidecar holds the search provider's key
 
 The SCOTUS predictors and judges carry a second MCP server, the pipeline's own web search
-(`fedcourtsai.web_search`, manifest id `websearch`, one tool). It runs as a
+(`fedcourtsai.web_search`, manifest id `websearch`, one tool); the AI-watchlist
+actors and the back-test's cells carry none. Its server library is a locked
+dependency group of this repository (`sidecar` in `pyproject.toml`, hashed in
+`uv.lock`), so the process that holds the key runs reviewed, pinned code and
+resolves nothing at launch. It runs as a
 localhost sidecar on port 8379, launched by the same composite as the
 CourtListener one, and it is held to the same rule as that token: the search
 provider's key is an environment secret that reaches the composite's launch
@@ -1860,10 +1864,28 @@ step and no file in the workspace carries it, which
 `tests/test_workflow_cell_invariants.py` holds for the workflows. The residual
 is the CourtListener sidecar's own: on claude and gemini the agent's shell runs
 as the user that owns the sidecar process, so nothing but the prompt contract
-stands between that shell and the process's environment. What a leaked key is
-worth is searches billed to the provider account until the key is rotated;
-the monthly warning below does not see them, since it counts committed cells. It is not a model key, a GitHub token
-or a corpus credential.
+stands between that shell and the process's environment; the same shell could
+stop the sidecar, whose pid file and log sit in the workspace, and bind its
+port with a process of its own, which would change what the cell's own
+searches return and nothing outside the cell. What a leaked key is
+worth is searches billed to the provider account until the key is rotated,
+with no ceiling: the account carries no hard limit, and the monthly warning
+below does not see them, since it counts committed cells. It is not a model
+key, a GitHub token or a corpus credential.
+
+The collect jobs' secret scan knows this key by shape (`search-provider-key`
+in `fedcourtsai.secretscan`, the provider's `tvly-` prefix), and the
+retrieval capture redacts the same shape. The scan's literal-and-encoded
+containment detector is not run for it: that detector fails a collect closed
+when a named value is unset, and this key is optional in every environment.
+So a base64 or otherwise encoded copy of the key in a cell's output is not
+caught, where the CourtListener token's would be.
+
+`prod` holds the key for the cells; `staging` holds its own copy for the
+integration suite's `mcp-sidecar` leg, which sends one search and is the only
+check of the provider a promotion gets before a production cell runs. Unset,
+the tool answers every call with an error, the cell carries on with its other
+tools, and that leg passes with a warning that it verified nothing.
 
 What the sidecar adds to a cell's reach:
 
@@ -1885,10 +1907,15 @@ What the sidecar adds to a cell's reach:
   `web_search_spend.MONTHLY_WARN_USD`. That step holds the job token it files
   the issue with and no other credential.
 - **Queries leave the runner.** A query is whatever the agent typed, sent to a
-  third party. Cells hold no credential to type, and the forecasts they could
-  describe are of public dockets.
+  third party the pipeline did not send agent text to before: an egress
+  channel in the sense the threat model uses, capped at
+  `web_search.WEB_SEARCH_QUERY_CHARS` characters a query and the cell's search
+  budget. Cells hold no credential to type, and the forecasts they could
+  describe are of public dockets; a replay cell's record is public too.
 
-A replay cell's searches are date-bounded by the sidecar from the cell's
+No replay cell carries the tool: `run-predict` provisions forward cells and
+the back-test's cells are given no MCP server. Where one does, its searches
+are date-bounded by the sidecar from the cell's
 `record/context.json`, read by the harness before the agent starts: the
 provider is asked for pages published before the cell's cutoff, and a result
 with no publication date, or one on or after the bound, is withheld. A replay
@@ -1896,7 +1923,7 @@ context with no cutoff serves no results at all, and a context that does not
 read starts no sidecar. A judge's sidecar serves unbounded, since a judge is
 handed the outcome it grades against and has no leakage clock, and so does
 the integration suite's tool probe, which forecasts nothing and runs under
-`prod` alone.
+`prod` alone, and its `mcp-sidecar` leg, where no agent runs at all.
 
 ## The `website` environment
 

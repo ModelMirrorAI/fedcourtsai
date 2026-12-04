@@ -110,6 +110,7 @@ from .schemas import (
     ToolUsefulnessSegment,
     UsageRole,
     normalize_call,
+    throttle_subject,
 )
 from .serialize import read_model
 from .store import prediction_counts
@@ -242,6 +243,14 @@ class _Ledger:
     cells: list[ToolUsageCell] = field(default_factory=list)
     predicted: dict[tuple[Path, str], _PredictedCell] = field(default_factory=dict)
 
+    def _count_offered(self, log: RetrievalLog) -> None:
+        """Count the servers a cell pinned and the tools its engine was offered."""
+        for pin in log.mcp_servers:
+            self.pins[pin] += 1
+        for offered in log.mcp_tools:
+            self.offered_cells[offered] += 1
+        self.logs_without_offered += not log.mcp_tools
+
     def absorb(self, path: Path, log: RetrievalLog) -> None:
         """Count one cell's log into every tally it belongs to."""
         self.logs += 1
@@ -249,15 +258,10 @@ class _Ledger:
         # these fields are already the plain strings the types say are an Engine
         # and a UsageRole — a mismatch mypy cannot see, and `.value` fails on.
         engine = str(log.engine)
-        for pin in log.mcp_servers:
-            self.pins[pin] += 1
-        if log.mcp_tools:
-            for offered in log.mcp_tools:
-                self.offered_cells[offered] += 1
-        else:
-            self.logs_without_offered += 1
+        self._count_offered(log)
         seen_here: set[str] = set()
         used_web = False
+        seen_non_web = False
         mcp_calls = 0
         for call in log.calls:
             if call.result_digest is not None:
@@ -270,6 +274,11 @@ class _Ledger:
                     used_web = True
                 continue
             mcp_calls += 1
+            # The manifest's own web search is open-web reach as well as a
+            # manifest call: it keeps its row in the offered-and-called table,
+            # and the cell counts as having used the web.
+            manifest_web = not throttle_subject(call.tool)
+            used_web = used_web or manifest_web
             self.calls_by_tool[normalized] += 1
             self.engines_by_tool[normalized][engine] += 1
             self.actors_by_tool[normalized][log.actor_id] += 1
@@ -277,13 +286,15 @@ class _Ledger:
                 self.null_results[normalized][engine] += 1
             else:
                 self.mcp_result_calls[engine] += 1
-            self._count_condition(call, engine)
+            if not manifest_web:
+                self._count_condition(call, engine)
+                seen_non_web = True
             seen_here.add(normalized)
         for normalized in seen_here:
             self.cells_by_tool[normalized] += 1
         self.cells_with_mcp += bool(seen_here)
         self.cells_with_web += used_web
-        if used_web and not seen_here:
+        if used_web and not seen_non_web:
             self.web_without_mcp[engine] += 1
         base = _event_base(path)
         cell = ToolUsageCell(

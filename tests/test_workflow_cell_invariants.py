@@ -1185,13 +1185,50 @@ def test_the_probe_names_the_web_search_sidecar_only_where_one_was_launched() ->
 
 def test_only_the_sidecar_launch_step_names_the_search_provider_key() -> None:
     """The provider key reaches the composite's launch input and nothing else:
-    no agent step, config step or other job carries it."""
-    for name in ("run-predict.yml", "integration-test.yml", "run-evaluate.yml"):
-        for line in (WORKFLOWS / name).read_text(encoding="utf-8").splitlines():
+    no agent step, config step or other job carries it, in any workflow."""
+    carriers = set()
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for line in path.read_text(encoding="utf-8").splitlines():
             if "WEB_SEARCH_API_KEY" in line:
-                assert line.strip().startswith("web-search-api-key:"), f"{name}: {line.strip()}"
+                assert line.strip().startswith("web-search-api-key:"), f"{path.name}: {line}"
+                carriers.add(path.name)
+    assert carriers == {"run-predict.yml", "run-evaluate.yml", "integration-test.yml"}
     action = (ACTIONS / "mcp-sidecar" / "action.yml").read_text(encoding="utf-8")
+    # The env binding, the emptiness test and the unset: no other step reads it.
+    assert action.count("WEB_SEARCH_API_KEY") == 3
     assert action.count("WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}") == 1
+
+
+def test_a_predict_cell_is_bounded_by_its_own_context_and_never_unbounded() -> None:
+    """The date bound is the leakage control on a predict cell's searches, so
+    run-predict hands the sidecar the cell's context and never the unbounded
+    switch; a judge and the probes, which forecast nothing, serve unbounded."""
+    predict = (WORKFLOWS / "run-predict.yml").read_text(encoding="utf-8")
+    assert "web-search-unbounded" not in predict
+    assert (
+        "web-search-context: data/cases/${{ matrix.court }}/${{ matrix.docket }}"
+        + "/record/context.json"
+    ) in predict
+    for name in ("run-evaluate.yml", "integration-test.yml"):
+        text = (WORKFLOWS / name).read_text(encoding="utf-8")
+        assert "web-search-context" not in text, name
+        assert text.count('web-search-unbounded: "true"') == text.count("web-search:"), name
+
+
+def test_the_sidecar_launch_lets_the_command_refuse_a_double_or_missing_bound() -> None:
+    """The composite passes both bound flags as given, so `mcp-serve` is what
+    refuses a launch naming both or neither; and its quiet exit keys on the
+    words `mcp-serve` prints for an actor without the server."""
+    action = (ACTIONS / "mcp-sidecar" / "action.yml").read_text(encoding="utf-8")
+    assert "bound+=(--unbounded)" in action and 'bound+=(--context "$WEB_SEARCH_CONTEXT")' in action
+    assert "elif" not in action
+    assert 'grep -q "has no manifest server" web-search-sidecar.log' in action
+    cli = (REPO_ROOT / "src" / "fedcourtsai" / "cli.py").read_text(encoding="utf-8")
+    assert "has no manifest server" in cli
+    # Both sidecars are launched before either health wait.
+    assert action.index("Launch the web search sidecar") < action.index(
+        "Wait for the CourtListener MCP sidecar"
+    )
 
 
 # A credential-shaped env name on an `mcp-config` step is the one input that

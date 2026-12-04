@@ -13,8 +13,8 @@ description: >-
   warn-only (the degraded-upstream posture the prompt contract promises) and
   the token input itself is optional (the integration-test probe runs
   token-free on purpose). The corpus query sidecar's sibling
-  (`corpus-sidecar`); one port, 8378, hard-coded here and in the callers'
-  generated configs.
+  (`corpus-sidecar`). Two ports, hard-coded here and in the callers'
+  generated configs: 8378 for CourtListener and 8379 for web search.
 
 inputs:
   role:
@@ -91,6 +91,38 @@ runs:
           --port 8378 > cl-mcp-sidecar.log 2>&1 &
         echo "$!" > cl-mcp-sidecar.pid
 
+    # The web search sidecar: the pipeline's own server, launched before either
+    # health wait so a slow first resolve of one does not hold the other. Its
+    # bound comes from the cell's context, read here by the harness before any
+    # agent starts.
+    - name: Launch the web search sidecar
+      if: ${{ inputs.web-search == 'true' }}
+      shell: bash
+      env:
+        WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}
+        MCP_ROLE: ${{ inputs.role }}
+        MCP_ACTOR: ${{ inputs.actor }}
+        WEB_SEARCH_CONTEXT: ${{ inputs.web-search-context }}
+        WEB_SEARCH_UNBOUNDED: ${{ inputs.web-search-unbounded }}
+      run: |
+        set -euo pipefail
+        if [ -z "$WEB_SEARCH_API_KEY" ]; then
+          unset WEB_SEARCH_API_KEY
+        fi
+        # Both flags are passed as given: `mcp-serve` refuses a launch that
+        # names both or neither, so a caller's mistake starts no sidecar
+        # rather than an unbounded one.
+        bound=()
+        if [ "$WEB_SEARCH_UNBOUNDED" = "true" ]; then
+          bound+=(--unbounded)
+        fi
+        if [ -n "$WEB_SEARCH_CONTEXT" ]; then
+          bound+=(--context "$WEB_SEARCH_CONTEXT")
+        fi
+        nohup uv run fedcourts mcp-serve --role "$MCP_ROLE" --actor "$MCP_ACTOR" \
+          --server websearch "${bound[@]}" > web-search-sidecar.log 2>&1 &
+        echo "$!" > web-search-sidecar.pid
+
     - name: Wait for the CourtListener MCP sidecar
       shell: bash
       env:
@@ -115,34 +147,6 @@ runs:
           exit 1
         fi
         echo "::warning::CourtListener MCP sidecar not healthy; the cell degrades to corpus tooling"
-
-    # The web search sidecar: the pipeline's own server, launched after the
-    # CourtListener one so a slow first resolve of either does not hold the
-    # other. Its bound comes from the cell's context, read here by the harness
-    # before any agent starts.
-    - name: Launch the web search sidecar
-      if: ${{ inputs.web-search == 'true' }}
-      shell: bash
-      env:
-        WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}
-        MCP_ROLE: ${{ inputs.role }}
-        MCP_ACTOR: ${{ inputs.actor }}
-        WEB_SEARCH_CONTEXT: ${{ inputs.web-search-context }}
-        WEB_SEARCH_UNBOUNDED: ${{ inputs.web-search-unbounded }}
-      run: |
-        set -euo pipefail
-        if [ -z "$WEB_SEARCH_API_KEY" ]; then
-          unset WEB_SEARCH_API_KEY
-        fi
-        bound=()
-        if [ "$WEB_SEARCH_UNBOUNDED" = "true" ]; then
-          bound=(--unbounded)
-        elif [ -n "$WEB_SEARCH_CONTEXT" ]; then
-          bound=(--context "$WEB_SEARCH_CONTEXT")
-        fi
-        nohup uv run fedcourts mcp-serve --role "$MCP_ROLE" --actor "$MCP_ACTOR" \
-          --server websearch "${bound[@]}" > web-search-sidecar.log 2>&1 &
-        echo "$!" > web-search-sidecar.pid
 
     - name: Wait for the web search sidecar
       if: ${{ inputs.web-search == 'true' }}

@@ -101,7 +101,7 @@ from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
-from .schemas import RetrievalCall, RetrievalResultStatus, normalize_call
+from .schemas import RetrievalCall, RetrievalResultStatus, throttle_subject
 from .secretscan import REDACTION_MARKER_PREFIX, redact_credentials
 from .usage import (
     _decode_json_objects,
@@ -358,7 +358,8 @@ def _result_status(
 
     The two tests are gated differently, and the split is the point. The
     **throttle** test reads the payload's *text*, so it runs only where the tool
-    is a manifest one (:func:`~fedcourtsai.schemas.normalize_call`): a builtin's
+    is a manifest one other than the web search server
+    (:func:`~fedcourtsai.schemas.throttle_subject`): a builtin's
     result is whatever the agent asked it to read — its own ``reasoning.md``,
     this repository's source, another cell's artifacts — and prose *about*
     throttling is not this call being throttled. The gate narrows the text this
@@ -383,7 +384,7 @@ def _result_status(
     """
     if not captured:
         return "unobserved"
-    if normalize_call(tool) is not None and _THROTTLE_RE.search(text):
+    if throttle_subject(tool) and _THROTTLE_RE.search(text):
         return "throttled"
     return "error" if engine_error else "ok"
 

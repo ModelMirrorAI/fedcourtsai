@@ -1005,7 +1005,9 @@ against the real corpus remote for every scenario but collect, qp-topic,
 and qp-labeler-smoke —
 the tested `fedcourts corpus-integration-check` read set, a
 cell's-eye probe of the service sidecar, the tokenless CourtListener MCP
-sidecar under the tested `mcp-integration-check` client, a stub
+sidecar and the web search sidecar under the tested `mcp-integration-check`
+client (the second with one real search where the environment holds the
+search key), a stub
 `local-cascade` cell, the `collect-run` composite over synthetic cell
 artifacts (corpus-free and environment-free; every write surface stubbed or
 diverted on the runner), the `qp-topic-measure` composite over canned labels
@@ -1064,9 +1066,9 @@ the canary, is the thing that blocks.
 
 The **tool probe** is `engine-tool-smoke`, dispatched per engine and never
 part of `gate`. It drives the same invocation blocks as the boot probe with a
-prompt that asks for one call of each kind of tool a cell is offered (the
-engine's own web search, a CourtListener search, a shell command running
-`fedcourts query`), then reads the retrieval log the cells' capture writes
+prompt that asks for one call of each kind of tool a cell is offered (a
+search through the manifest's web search server, a CourtListener search, a
+shell command running `fedcourts query`), then reads the retrieval log the cells' capture writes
 from the engine's log and fails naming any tool family with no call
 (`fedcourts tool-probe-check`). It is the direct form of the question the
 daily tool-reach alarm answers by inference over weeks of cells: a cell that

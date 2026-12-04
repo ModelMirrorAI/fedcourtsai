@@ -37,7 +37,9 @@ run-name: "integration-test: ${{ github.event_name == 'schedule' && 'engine-acti
 # Four whole-suite selections, two questions. `gate` is the promotion gate's
 # required suite (the `gate: true` legs of the `suite` literal below, plus the
 # collect job) and spends three cells' worth plus three probes; `offline-gate`
-# is that suite with both engine families dropped and spends nothing. `all` is
+# is that suite with both engine families dropped and spends no model tokens
+# (its one paid call is the mcp-sidecar leg's single web search, under a cent,
+# where the environment holds the search key). `all` is
 # every scenario this workflow offers — the dispatch-only ones included: the
 # repro leg and the labeler smoke — so it spends what `gate` does plus one
 # evaluate cell and the labeler's cents; `all-offline` is every token-free
@@ -2797,33 +2799,48 @@ jobs:
             fi
           done
 
-      # --- mcp-sidecar: the tokenless CourtListener MCP surface --------------
+      # --- mcp-sidecar: the MCP sidecars' client surface --------------------
 
-      # The same composite the cell workflows launch, deliberately token-free:
-      # the probe proves the handshake and the tool listing — everything an
-      # engine's client needs before its first CourtListener call — without
-      # spending one, so this scenario needs no secret and no AWS role at
-      # all. Strict health, unlike the cells: there an unhealthy sidecar
-      # degrades the cell to corpus tooling, but here the sidecar IS the
-      # thing under test. The actor names an enabled predictor whose manifest
-      # includes the CourtListener server (the sidecar scopes tool manifests
-      # per actor).
+      # The same composite the cell workflows launch. The CourtListener half is
+      # deliberately token-free: the probe proves the handshake and the tool
+      # listing — everything an engine's client needs before its first
+      # CourtListener call — without spending one. Strict health, unlike the
+      # cells: there an unhealthy sidecar degrades the cell to corpus tooling,
+      # but here the sidecar IS the thing under test. The actor names an
+      # enabled predictor whose manifest includes both servers (the sidecar
+      # scopes tool manifests per actor).
+      #
+      # The web search half takes the provider key where the run's environment
+      # holds one, because its check below sends one real search: the only
+      # place the request this repository builds meets the provider before a
+      # production cell does, on staging as on prod. It serves unbounded, the
+      # shape every cell launched today gets. This leg needs no AWS role, and
+      # the key is the one secret it reads.
       - uses: ./.github/actions/mcp-sidecar
         if: ${{ matrix.scenario == 'mcp-sidecar' }}
         with:
           role: predictor
           actor: claude-baseline
           strict-health: "true"
+          web-search: "true"
+          web-search-api-key: ${{ secrets.WEB_SEARCH_API_KEY }}
+          web-search-unbounded: "true"
 
       # The tested MCP client check: initialize + tools/list through the
       # streamable-HTTP surface the generated cell configs point at, failing
-      # the job unless the sidecar completes the handshake and hands out a
-      # non-empty tool list.
+      # the job unless each sidecar completes the handshake and hands out the
+      # tools the manifest records. The web search pass adds one billed search
+      # (under a cent): red when the provider refuses the request (a wrong
+      # request shape or a wrong key) or returns nothing, and green with a
+      # warning annotation, verifying nothing, when the environment holds no
+      # key or the provider is down — an outage must not hold a promotion.
       - name: Run the MCP client check against the sidecar
         if: ${{ matrix.scenario == 'mcp-sidecar' }}
         run: |
           set -euo pipefail
           uv run fedcourts mcp-integration-check --summary-out "$GITHUB_STEP_SUMMARY"
+          uv run fedcourts mcp-integration-check --server websearch \
+            --summary-out "$GITHUB_STEP_SUMMARY"
 
   # --- collect: the run-PR writer over synthetic cells, environment-free ---
 

@@ -21,10 +21,19 @@ a reach that stopped reads differently from one that was always rare.
 
 The families are the reaches a cell is meant to have:
 
-- ``web``: the engine's own open-web tools, by :func:`tool_usage.is_web_tool`,
-  a code-mode program's call to its standalone search tool, and the manifest's
-  own web search server (:data:`web_search.WEB_SEARCH_SERVER_ID`), which is
-  open-web reach whichever engine calls it.
+- ``web``: any open-web tool: the engine's own, by
+  :func:`tool_usage.is_web_tool`, a code-mode program's call to its standalone
+  search tool, and the manifest's own web search server. It says a cell could
+  search the web by some route, and no longer which: an engine whose native
+  search stopped still reads as reaching the web while its cells search
+  through the sidecar.
+- ``websearch``: the manifest's own web search server alone
+  (:data:`ids.WEB_SEARCH_SERVER_ID`), and only a call the engine did not log
+  as an error. The sidecar answers a call it cannot serve (no key, a spent
+  budget, a provider that refused) with a tool error, so a key that expired or
+  was never set reads here as a reach that stopped, where ``web`` would count
+  the attempt. An actor whose manifest does not list the server reads
+  ``silent`` or ``thin`` here for good, which is not an alarm.
 - ``courtlistener``: any other manifest (MCP) tool, by
   :func:`schemas.normalize_call`.
 - ``shell``: the engine's command tool.
@@ -60,10 +69,10 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Final
 
+from .ids import WEB_SEARCH_SERVER_ID
 from .schemas import RetrievalCall, RetrievalLog, UsageRole, normalize_call
 from .serialize import read_model
 from .tool_usage import is_web_tool
-from .web_search import WEB_SEARCH_SERVER_ID
 
 TOOL_REACH_MIN_CELLS: Final = 30
 """Cells an actor needs in the window before a zero is reported ``silent``.
@@ -89,7 +98,7 @@ however long it lasts instead of fading once the prior window is all zeros too.
 
 TOOL_REACH_DEFAULT_DAYS: Final = 14
 
-FAMILIES: Final = ("web", "courtlistener", "shell", "corpus-query")
+FAMILIES: Final = ("web", "websearch", "courtlistener", "shell", "corpus-query")
 
 # Each engine's command tool, by the name its transcript gives it. A code-mode
 # codex program reaches the shell through `exec_command`, lifted into a row of
@@ -211,6 +220,8 @@ def call_families(call: RetrievalCall) -> set[str]:
         or (call.tool == "exec" and call.query and _CODE_MODE_WEB_CALL.search(call.query))
     ):
         families.add("web")
+    if manifest_web and call.result_status != "error":
+        families.add("websearch")
     if manifest_call is not None and not manifest_web:
         families.add("courtlistener")
     if call.tool in _SHELL_TOOLS:

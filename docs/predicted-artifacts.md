@@ -498,7 +498,7 @@ left none or one over 160 words, and the cell still lands.
 Free-form markdown, not schema-validated: what the cell consulted beyond the
 provisioned inputs — each corpus lookup (the `fedcourts` command line and the
 `ranged corpus reads: …` line it printed), each CourtListener MCP lookup, and
-any web searches the engine surfaced. What a cell consults is logged, not
+any web searches, the engine's own or the `websearch` sidecar's. What a cell consults is logged, not
 limited. A cell that consulted nothing writes the single line "No retrieval
 beyond the provisioned inputs."
 

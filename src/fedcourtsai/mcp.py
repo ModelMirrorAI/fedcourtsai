@@ -36,11 +36,12 @@ from __future__ import annotations
 import json
 import os
 
+from .ids import WEB_SEARCH_SERVER_ID
 from .schemas import McpServerConfig
 from .web_search import (
     WEB_SEARCH_DEFAULT_PORT,
+    WEB_SEARCH_DEPENDENCY_GROUP,
     WEB_SEARCH_KEY_ENV,
-    WEB_SEARCH_SERVER_ID,
     SearchBound,
     bound_args,
 )
@@ -149,12 +150,15 @@ def web_search_sidecar_launch(
 
     The server is this package's own (:mod:`fedcourtsai.web_search`), so the
     launch is the project environment plus the one thing it lacks: the MCP
-    server library the manifest entry pins, layered on with ``uv run --with``.
-    The bound rides the command line because it is the harness's reading of the
-    cell's context, taken before the agent starts; the provider key rides the
-    env, read from this process's environment like the CourtListener token.
-    There is no stdio form: a client that spawned the server itself would have
-    to be handed the key.
+    server library, which the ``sidecar`` dependency group carries. ``uv run
+    --locked --group sidecar`` installs it from ``uv.lock``, so nothing the
+    key-holding process imports is resolved at cell time by version alone; the
+    manifest entry's ``package`` records the same pin for the digest, and a
+    test holds the two equal. The bound rides the command line because it is
+    the harness's reading of the cell's context, taken before the agent
+    starts; the provider key rides the env, read from this process's
+    environment like the CourtListener token. There is no stdio form: a client
+    that spawned the server itself would have to be handed the key.
     """
     if server.id != WEB_SEARCH_SERVER_ID:
         raise ValueError(f"'{server.id}' is not the web search server")
@@ -166,8 +170,9 @@ def web_search_sidecar_launch(
         "uv",
         [
             "run",
-            "--with",
-            server.package,
+            "--locked",
+            "--group",
+            WEB_SEARCH_DEPENDENCY_GROUP,
             "python",
             "-m",
             server.command,
@@ -184,8 +189,10 @@ def _emitted(servers: list[McpServerConfig], http_urls: dict[str, str]) -> list[
 
     The web search server has no stdio form, so without a URL it is left out of
     the config: a local run, or a job that launched no web search sidecar, gets
-    a client that simply lacks the tool rather than one pointed at a server
-    nothing started or handed a key to spawn it with.
+    a client that simply lacks the tool rather than one handed a key to spawn
+    it with. Given a URL the entry is always emitted, whether or not the
+    sidecar came up: a client pointed at a sidecar that failed to start gets a
+    server that does not answer, the CourtListener sidecar's own posture.
     """
     return [s for s in servers if s.id != WEB_SEARCH_SERVER_ID or s.id in http_urls]
 

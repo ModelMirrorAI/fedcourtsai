@@ -627,6 +627,8 @@ _OPAQUE = base64.urlsafe_b64encode(bytes(range(7, 71))).decode().rstrip("=")
         ("github_pat_" + "aB3dE6gH9jK2mN5pQ8sT1vW4yZ7bC", "github-token"),
         ("AIza" + "SyD3fG6hJ9kL2mN5pQ8rS1tU4vW7xY0zA", "google-key"),
         ("ya29." + "a0AfH6SMBx3dE6gH9jK2mN5pQ8sT1vW4yZ7", "google-key"),
+        ("tvly-" + "dev-aB3dE6gH9jK2mN5pQ8sT1vW4yZ7", "search-provider-key"),
+        ("tvly-" + "aB3dE6gH9jK2mN5pQ8sT1vW4yZ7", "search-provider-key"),
         ("AKIA" + "IOSFODNN7EXAMPLE", "aws-key-id"),
         ("ASIA" + "IOSFODNN7EXAMPLE", "aws-key-id"),
         (_OPAQUE, "opaque"),
@@ -646,6 +648,7 @@ _SHAPED = {
     "aws-key-id": "AKIA" + "IOSFODNN7EXAMPLE",
     "google-key": "AIza" + "SyD3fG6hJ9kL2mN5pQ8rS1tU4vW7xY0zA",
     "slack-token": "xoxb-" + "123456789012-aBcDeFgHiJkL",
+    "search-provider-key": "tvly-" + "dev-aB3dE6gH9jK2mN5pQ8sT1vW4yZ7",
 }
 
 

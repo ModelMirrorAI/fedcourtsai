@@ -21,9 +21,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
+from .ids import WEB_SEARCH_SERVER_ID
 from .schemas import RetrievalLog, normalize_call
 from .serialize import read_model
-from .web_search import WEB_SEARCH_SERVER_ID
 
 USD_PER_SEARCH: Final = 0.008
 """The provider's pay-as-you-go price of one basic search, as quoted in
