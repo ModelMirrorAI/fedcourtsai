@@ -180,9 +180,10 @@ live:
   # for its staleness turn, which can be most of max_poll_staleness_days. The
   # cycle after the one that stored the transcript polls the case, that poll
   # mints the moment, and the row leaves the list, so this costs one poll per
-  # argued case. The window bounds a row a poll cannot mint for, and matches
-  # max_poll_staleness_days, past which the overdue tier reaches the row
-  # anyway. 0 disables the pass.
+  # argued case. A row whose poll fails leads again each cycle; the window
+  # bounds that, and a row a poll cannot mint for, and is sized
+  # to max_poll_staleness_days, roughly when the overdue tier would reach the
+  # row anyway. 0 disables the pass.
   transcript_lead_days: 7
   # New petitions onboarded from the Term's numbering frontier per cycle
   # (sequential probing: paid from <term>-1, IFP from <term>-5001). Sized to

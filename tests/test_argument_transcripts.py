@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -643,13 +644,17 @@ def test_a_stored_transcript_owes_a_poll_until_the_moment_is_open(tmp_path: Path
         _argued_row(9025000176, "25-176", argued).model_copy(
             update={"disposition": Disposition.gvr}
         ),
-        # The grant moment is not open.
+        # The grant moment is closed.
+        _argued_row(9025000178, "25-178", argued),
+        # The grant moment was never minted.
         _argued_row(9025000177, "25-177", argued),
     ]
     with corpus.connect(db) as conn:
         corpus.upsert_rows(conn, rows)
-        for row in rows[:-1]:
+        for row in rows[:-2]:
             corpus.upsert_events(conn, _events(row.case_id, MERITS_EVENT_ID))
+        corpus.upsert_events(conn, _events(rows[-2].case_id, MERITS_EVENT_ID, resolved=True))
+        corpus.upsert_events(conn, _events(rows[-2].case_id, "evt-brief-judgment"))
         corpus.upsert_events(conn, _events(rows[2].case_id, "evt-argument-judgment"))
         corpus.upsert_events(conn, _events(rows[-1].case_id, "evt-brief-judgment"))
 
@@ -748,5 +753,61 @@ def test_the_cycle_after_the_transcript_polls_the_case_first_and_opens_the_momen
         ]
 
 
-def test_the_lead_is_off_by_default(tmp_path: Path) -> None:
+def _two_owed(db: Path) -> None:
+    rows = [
+        _argued_row(9025000170, "25-170", date(2026, 10, 21)),
+        _argued_row(9025000171, "25-171", date(2026, 10, 20)),
+    ]
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(conn, rows)
+        for row in rows:
+            corpus.upsert_events(conn, _events(row.case_id, MERITS_EVENT_ID))
+
+
+_LEAD = LiveConfig(
+    max_cases_per_run=1,
+    max_applications_per_run=0,
+    max_new_cases_per_run=0,
+    argument_transcripts_per_run=0,
+    transcript_lead_days=7,
+)
+
+
+def test_an_unserved_docket_leads_again_and_the_cap_holds_the_rest(tmp_path: Path) -> None:
+    """A failed poll opens nothing, so the row is owed the next cycle too."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _two_owed(db)
+    client, requested = _client({})
+    with client:
+        for _cycle in range(2):
+            requested.clear()
+            queues, _discovery = live_module.live_poll_all(
+                client, db, tmp_path / "data", term=26, config=_LEAD, today=_TODAY
+            )
+            assert queues.transcript_owed == {"owed": 2, "led": 1}
+            # Newest argument first, inside the one slot.
+            assert [url.rsplit("/", 1)[-1] for url in requested] == ["25-170.json"]
+
+
+def test_a_read_that_raises_costs_the_cycle_only_the_ordering(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _two_owed(db)
+
+    def refuse(*_args: Any, **_kwargs: Any) -> list[corpus.CorpusRow]:
+        raise sqlite3.OperationalError("disk I/O error")
+
+    monkeypatch.setattr(corpus, "transcript_owed_rows", refuse)
+    client, requested = _client({})
+    with client:
+        queues, _discovery = live_module.live_poll_all(
+            client, db, tmp_path / "data", term=26, config=_LEAD, today=_TODAY
+        )
+    assert queues.transcript_owed == {"error": "OperationalError"}
+    # The rotation still polls its one slot.
+    assert len(requested) == 1
+
+
+def test_the_lead_is_off_by_default() -> None:
     assert LiveConfig().transcript_lead_days == 0

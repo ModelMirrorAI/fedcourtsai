@@ -6437,14 +6437,16 @@ def transcript_owed_rows(
 
     The transcript pass latches ``argument_transcript_at`` and the moment is
     minted by the case's next poll, so a row is owed that poll while it is one
-    the rotation would poll at all (:func:`live_rotation`: the same test), its
+    the rotation would poll at all (:func:`live_rotation`: the same SQL test), its
     transcript day is on or after ``since``, and the events table holds the
     open grant moment (``grant_event_id``) and no post-argument one
     (``argued_event_id``). The remaining tests are the mint's own guards as the
-    stored row can state them (no merits judgment, no recorded termination, not
-    excluded from prediction, a grant a merits proceeding follows), so a row
+    stored row can state them (no merits judgment, no recorded termination, a
+    grant a merits proceeding follows, and not excluded from prediction, since
+    the poll reads no open event on an excluded row), so a row
     returned here mints at its poll and leaves the list, and one that cannot
-    mint is never returned. ``since`` bounds the read for a row those guards
+    mint is never returned. A row whose poll fails is returned again, the
+    poll stamp notwithstanding. ``since`` bounds that, and a row those guards
     misjudge: past it the row waits for its ordinary turn. Newest argument
     first, then ``case_id``.
     """

@@ -261,7 +261,9 @@ turn, which can be days, and until then the corpus records it as pending.
 Each cycle therefore reads the Court's order listings and the documents they
 list for the last `live.order_named_lookback_days` days (order lists,
 miscellaneous orders, opinions relating to orders), takes the docket numbers
-they name (`pipeline/order_named.py`), and polls the named rows first, ahead
+they name (`pipeline/order_named.py`), and polls the named rows first (on the
+petition side behind only the transcript-owed dockets, see *Argument
+transcripts*), ahead
 of every tier above, the staleness bound's overdue tier included: up to
 `live.order_named_per_run` a cycle, applications first (as many as
 `live.max_applications_per_run` holds) and petitions inside
@@ -1071,11 +1073,14 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   stored a transcript polls its case and mints the moment, about two hours
   later on the live cadence. The read applies the mint's guards as the stored
   row states them (the grant moment open, no judgment or recorded termination,
-  not excluded from prediction), so one poll clears a row and a row no poll
-  could mint for is never led; the window bounds a row those guards misjudge.
+  and not excluded from prediction, since the poll reads no open event on an
+  excluded row), so one poll clears a row and a row no poll
+  could mint for is never led. A row whose poll fails or goes unserved is led
+  again each cycle, one slot of the cap, until a poll lands or the window
+  closes; the window bounds that, and a row those guards misjudge.
   Newest argument first, inside `live.max_cases_per_run`, failure-isolated,
   and 0 disables it. A cycle that leads any prints a `Transcript-owed
-  dockets:` ledger line (owed, led).
+  dockets:` ledger line (owed, led; `error=<type>` where the read raised).
 - **Who reads it.** Only a cell of the post-argument moment
   (`provision.documents_for_moment`). The date rule keeps the transcript from a
   grant or briefed cell already, since both are cut before the argument; the

@@ -599,8 +599,8 @@ class LiveConfig(BaseModel):
     # (`live._transcript_owed_pass`). The transcript pass runs last in a cycle
     # and the moment is minted by the case's next poll, so the cycle after the
     # one that stored the transcript polls the case first. One poll mints the
-    # moment and clears the row; the window only bounds a row that poll cannot
-    # mint for. 0 disables the pass.
+    # moment and clears the row; a row whose poll fails leads again each cycle,
+    # and the window bounds that. 0 disables the pass.
     transcript_lead_days: int = Field(default=0, ge=0, le=30)
     # New petitions onboarded from the Term's numbering frontier per cycle.
     max_new_cases_per_run: int = Field(default=25, ge=0)
