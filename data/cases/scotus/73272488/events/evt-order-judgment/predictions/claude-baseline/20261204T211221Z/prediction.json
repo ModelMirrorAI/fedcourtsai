@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Recurring, practically important rule of federal criminal trial practice (11 circuits split 7-4), but a technical preservation question with little public salience.",
+  "big_case_score": 0.3,
+  "case_id": "scotus/73272488",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.06,
+        "Barrett": 0.11,
+        "Gorsuch": 0.13,
+        "Jackson": 0.15,
+        "Kagan": 0.13,
+        "Kavanaugh": 0.1,
+        "Roberts": 0.08,
+        "Sotomayor": 0.15,
+        "Thomas": 0.07,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.35,
+        "Barrett": 0.15,
+        "Gorsuch": 0.22,
+        "Jackson": 0.22,
+        "Kagan": 0.07,
+        "Kavanaugh": 0.15,
+        "Roberts": 0.04,
+        "Sotomayor": 0.15,
+        "Thomas": 0.28
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.77
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-05",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 3,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-04",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-04T21:19:10.897400Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-04.json",
+  "judgment": "vacated",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.77,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
+    "label": "proc-v24",
+    "pipeline_sha": "dc6350f33a266cadcae2ab7cb0e25fa932d6c7a1",
+    "stamped_at": "2026-12-04T21:19:10.897400Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261204T211221Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that a general Rule 29 motion for judgment of acquittal preserves sufficiency-of-the-evidence challenges for ordinary (de novo) appellate review, resting on the text of the Criminal Rules: a Rule 29 motion by its nature tells the district court the action the defendant wants and its one ground (the evidence is insufficient to sustain a conviction), which satisfies Rule 51(b) as read in Holguin-Hernandez v. United States; Rule 29, unlike Civil Rule 50(a)(2), contains no specificity requirement, and Rule 47(b) does not add one. The Court rejects the Third Circuit's importation of its general argument-level preservation doctrine and does not rest the judgment on plain-error analysis under Olano."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority announces a categorical rule for all federal criminal trials that a general, unelaborated Rule 29 motion preserves every sufficiency challenge, rather than a holding tied to this record; but it confines itself to the question presented, expressly leaving undecided both whether a Rule 29 motion that states specific grounds forfeits unstated ones and whether petitioner's failure to renew the motion at the close of all the evidence independently triggers plain-error review, remanding for the Third Circuit to apply the correct standard."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}
