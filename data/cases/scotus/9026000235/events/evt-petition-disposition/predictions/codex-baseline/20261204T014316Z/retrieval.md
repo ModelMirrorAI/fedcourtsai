@@ -1,0 +1,7 @@
+- Read the modern cert, originating-court, paid-segment relist, CVSG, amicus and salience sections of `metrics/statpack.md`. Checked the Massachusetts originating-court bucket and the sal-v10 prior-Term baseline rows in `metrics/statpack.json`.
+- `uv run fedcourts query --help` displayed structured filters and their coverage.
+- `uv run fedcourts query --court scotus --citation '555 U.S. 70' --limit 2` returned no *Altria* row. The coverage note reported that only 195 SCOTUS rows had reporter citations. Transfer reported as `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 24-1068 --limit 1` returned *Monsanto Company v. John L. Durnell*. Transfer reported as `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- CourtListener MCP opinion search for Massachusetts docket SJC-13778, filed before April 23, 2026, returned zero results.
+- CourtListener MCP opinion search for Fontaine in Massachusetts, bounded by April 21 and April 23, 2026, returned zero results.
+- Repeated `uv run fedcourts query --court scotus --docket-number 24-1068 --limit 1` and selected docket fields. The row recorded a June 30, 2025 invitation to the Solicitor General, three distributions and a grant. Transfer reported as `ranged corpus reads: 0 GET(s), 0 byte(s)`.

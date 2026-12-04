@@ -23771,8 +23771,8 @@ freeze commit is recorded here.
   is composition, not a cut, exclusion or rank key on any board. A later
   dated entry must register one before any figure reads it.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-03-2` (merge
+  commit `33975c3ea98e90e2bbb491458913cccff5dc0c85`, merged `2026-12-03T22:35:05Z`).
 
   The runnable effect check once it is live:
   - on the first predict run after the carrying merge, no claude cell's

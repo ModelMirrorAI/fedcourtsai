@@ -1,0 +1,10 @@
+{
+  "case_id": "scotus/9026000195",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {"category": "data-quality", "severity": "info", "event_id": "evt-petition-disposition",
+     "message": "metrics/statpack.md's 'Segment base rate by salience band' table is headed sal-v9, while record/context.json freezes salience_version sal-v10. I anchored on the frozen cert_anchor.rate (0.052) rather than the table."}
+  ]
+}

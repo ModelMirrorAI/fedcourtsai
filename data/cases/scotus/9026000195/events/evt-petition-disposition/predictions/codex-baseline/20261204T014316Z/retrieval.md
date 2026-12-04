@@ -1,0 +1,6 @@
+- `uv run fedcourts query --help` showed the citation and docket-number lookup options.
+- `uv run fedcourts query --court scotus --citation '595 U.S. 9' --limit 2` returned zero rows and a note about sparse reporter-citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 20-1668 --limit 1` returned *City of Tahlequah v. Bond*, with three distributions, a grant, and a reversal dated the same day as the grant. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- CourtListener MCP `search` for opinions in ca6, case name `Salter v. City of Detroit`, citation `133 F.4th 527`, returned one March 21, 2025 opinion (10827652).
+- CourtListener MCP `search_document` for `Moldowan` in opinion 10827652 returned 29 matches, showing 20. The excerpts describe the officer’s duty to pass apparently exculpatory evidence to the prosecutor, the circuit’s treatment of bad faith, and Olsen’s concession below.
+- Consulted the committed `metrics/statpack.md` for modern cert, Sixth Circuit, relist, CVSG, amicus and salience counts. Checked prior-Term private-petitioner totals under sal-v9 and sal-v10 in `metrics/statpack.json`.
