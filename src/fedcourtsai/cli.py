@@ -9602,8 +9602,11 @@ def same_question_lists_cmd(
     lists = same_question.cell_lists(
         frame, [cell for cell in cells if provision.carries_same_question(cell.event_id)]
     )
-    lists.similar = same_question.similar_cell_lists(
-        frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
+    lists = SameQuestionLists(
+        lists=lists.lists,
+        similar=same_question.similar_cell_lists(
+            frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
+        ),
     )
     write_raw_json(out, lists.model_dump(mode="json"))
     listed = [item for item in lists.lists if item.petitions is not None]
@@ -9761,7 +9764,8 @@ def similar_questions_cmd(
     presented reaches `--floor`: the best `--limit`, each with its judgment and
     the day of it. `--census` counts, over every pending merits case, how many
     get a list and how many cases are listed at several thresholds and list
-    lengths, and names each one's best match. Counts and identifiers only,
+    lengths, and names each one's best match; its population is the rows as
+    stored now, whatever `--as-of` says. Counts and identifiers only,
     never filing text. JSON `{"lists", "census"}` to stdout; a malformed date
     exits 2, a missing corpus 1.
     """
@@ -9793,7 +9797,9 @@ def similar_questions_cmd(
     for number in docket or []:
         normalized = corpus.normalize_docket_number(number) or number
         case_id = by_number.get(normalized)
-        if case_id is None or case_id not in index.vectors:
+        if case_id is None or not same_question.listable(
+            index, same_question.CellCutoff(case_id=case_id, event_id="", cutoff=cutoff)
+        ):
             lists[normalized] = None
             typer.echo(
                 f"{normalized}: no stored questions presented in the frame by {day.isoformat()}",

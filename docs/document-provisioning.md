@@ -66,10 +66,12 @@ it ([process-version.md](process-version.md)), so a kind is staged only in the
 re-bless whose prompt tells cells about it. Until then
 `provision.WITHHELD_KINDS` keeps it from every cell at every moment, and the
 case-summary plan leaves it out of the record it reads. One kind is held
-there now: `merits-brief-appointed-amicus`. One record input that is not a document is held back on the same rule:
+there now: `merits-brief-appointed-amicus`. Two record inputs that are not documents are held back on the same rule:
 the post-argument merits cell's `record/authorship-tally.json`, the Term's
 tally of who has written from each argument sitting
-(`provision.AUTHORSHIP_TALLY_WITHHELD`).
+(`provision.AUTHORSHIP_TALLY_WITHHELD`), and a merits cell's
+`record/similar-questions.json`, the decided cases whose questions presented
+read most like its own (`provision.SIMILAR_QUESTION_WITHHELD`).
 
 Amicus briefs other than the United States' and a Court-appointed amicus's are
 never selected: the Solicitor General's invited brief at the cert stage, the
@@ -114,20 +116,23 @@ Each of these is stated, with its reason, where the code makes the choice:
   boundary `cert-same-question-list`).
 
 - **A merits cell is not given the decided cases on questions like its own.**
-  The corpus has no subject column on the Court's rows, so `fedcourts query`
+  The corpus's topic column is empty on the Court's rows, so `fedcourts query`
   cannot find the prior merits decisions on a cell's statute or doctrine. The
-  same index answers it: `fedcourts similar-questions` lists, for a docket and
+  index `same-question` reads answers it: `fedcourts similar-questions` lists, for a docket and
   a date, the cases the Court had decided by then, after argument or with an
   opinion, whose questions presented read most like the docket's, each with
   its judgment and the day of it, and no text. The list is the best three at a
   score of 0.05 or above, a cut chosen from an informal, unblinded reading of
   the pending merits cases' best matches by one grader; the command's
-  `--census` counts what each cut would list. Its pool is the decided cases
-  with a stored questions presented, which the corpus holds for few cases
-  decided before 2022. Provisioning can stage a forward merits cell's list as
+  `--census` counts what each cut lists on the corpus as it stands. Its pool
+  is the decided cases in the labeling frame with a stored questions
+  presented, which leaves out most cases decided before the Court's docket
+  carried the text, and each docket is its own entry, so a consolidated
+  decision can take more than one place. Provisioning can stage a forward merits cell's list as
   `record/similar-questions.json`, and stages none: the list is held back from
   every cell (`provision.SIMILAR_QUESTION_WITHHELD`) until the re-bless whose
-  prompt tells cells about it and registers its harness boundary.
+  prompt tells cells about it, which clears the flag and registers the list's
+  harness boundary.
 
 - **A combined opposition is cut brief by brief, its page count estimated.**
   Each brief is placed by the docket date in its header, so a cell placed

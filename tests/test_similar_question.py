@@ -242,7 +242,7 @@ def test_a_cell_reads_its_list_only_while_not_held_back(
         )
         is None
     )
-    # A lists file written before the similar lists existed still reads.
+    # A lists file with no `similar` key reads as none.
     assert SameQuestionLists.model_validate_json('{"lists": []}').similar == []
 
 
@@ -394,6 +394,15 @@ def test_the_lists_command_builds_a_merits_list_only_once_released(
     held = runner.invoke(app, args)
     assert held.exit_code == 0, held.output
     assert SameQuestionLists.model_validate_json(out.read_bytes()).similar == []
+    # While held, a round of merits cells alone reads no frame at all.
+    alone = tmp_path / "merits.json"
+    alone.write_text(
+        json.dumps({"include": [{"court": "scotus", "docket": 1, "event_id": MERITS_EVENT}]})
+    )
+    quiet = runner.invoke(
+        app, ["same-question-lists", "--matrix-file", str(alone), "--out", str(out)]
+    )
+    assert "0 petition(s) in the frame" in quiet.output
     monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", False)
     released = runner.invoke(app, args)
     assert released.exit_code == 0, released.output

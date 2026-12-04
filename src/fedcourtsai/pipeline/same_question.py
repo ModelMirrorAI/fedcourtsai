@@ -56,20 +56,23 @@ the Court did to the judgment below. :func:`similar_decided_cases` ranks the
 indexed cases the Court decided before the cutoff, after argument or with an
 opinion (:data:`SIMILAR_METHODS`: an ordinary GVR says nothing about the
 question it was held for), and keeps the best :data:`SIMILAR_LIMIT` that reach
-:data:`SIMILAR_FLOOR`. The pool is the decided cases with a stored questions
-presented, which the corpus holds for few cases decided before 2022.
+:data:`SIMILAR_FLOOR`. The pool is the decided cases the index holds: those in
+the labeling frame with a stored questions presented, which leaves out most
+cases decided before the Court's docket carried the text. Each docket is its
+own entry, so the members of a consolidated decision can take more than one
+place on a list.
 
 The floor is far below the same-question threshold because the two lists ask
 different things. A petition raising the *same* question shares most of its
 weighted terms with the listing one; a decided case on the same statute or
-doctrine shares a few, and no forward merits case scores 0.25 against any
-decided case. The floor and the limit are chosen from an informal, unblinded
-single-grader reading of each pending merits case's best match: at 0.05 or
-above it was on the same doctrine or statute, or on a neighbouring question in
-the same area of law, in all but one case read, and below it half were
-unrelated. That reading is not a precision estimate.
-:func:`similar_census` (``fedcourts similar-questions --census``) counts what
-each cut would list.
+doctrine shares a few, and scores a fraction of what a companion petition
+does. The floor and the limit are chosen from an informal, unblinded
+single-grader reading of each pending merits case's best match: at the floor
+or above nearly every best match was on the same doctrine or statute or on a
+neighbouring question in the same area of law, and below it about half were
+unrelated. That reading is not a precision estimate. :func:`similar_census`
+(``fedcourts similar-questions --census``) counts what each cut lists on the
+corpus as it stands.
 
 :func:`similar_cell_lists` builds one :class:`SimilarQuestionList` per
 merits-stage cell; provisioning stages it as ``record/similar-questions.json``
@@ -441,7 +444,7 @@ class CellCutoff:
     cutoff: date
 
 
-def _listable(index: QuestionIndex, cell: CellCutoff) -> bool:
+def listable(index: QuestionIndex, cell: CellCutoff) -> bool:
     """Whether the cell's own case has a text docketed before its cutoff to match on."""
     own = index.petitions.get(cell.case_id)
     return (
@@ -473,7 +476,7 @@ def cell_lists(
             same_question_petitions(
                 index, cell.case_id, cell.cutoff, threshold=threshold, limit=limit
             )
-            if _listable(index, cell)
+            if listable(index, cell)
             else None
         )
         out[position] = SameQuestionList(
@@ -573,7 +576,7 @@ def similar_cell_lists(
             ),
             cases=(
                 similar_decided_cases(index, cell.case_id, cell.cutoff, floor=floor, limit=limit)
-                if _listable(index, cell)
+                if listable(index, cell)
                 else None
             ),
         )
@@ -601,7 +604,9 @@ def read_merits_population(conn: corpus.ReadConnection, *, today: date) -> Merit
     Pending is a granted row whose merits proceeding is open
     (:func:`corpus.opens_merits_proceeding`) with neither a judgment nor a
     termination, and not stale (:func:`corpus.is_stale_unparsed_grant`): the
-    cases a forward merits cell can be minted for.
+    cases a forward merits cell can be minted for. Both are read off the rows
+    as stored now: ``today`` bounds staleness alone, so the population is not
+    the one of an earlier day.
     """
     judged = 0
     pending = []
@@ -641,18 +646,24 @@ class SimilarCensus(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    judged: int = Field(ge=0, description="Live-slice rows carrying a merits judgment")
+    judged: int = Field(
+        ge=0, description="Live-slice rows carrying a merits judgment, as stored now"
+    )
     judged_with_text: int = Field(
-        ge=0, description="Of `judged`, indexed with a stored questions presented"
+        ge=0,
+        description="Of `judged`, indexed: in the labeling frame with a stored questions "
+        "presented, docketed before the end of the cutoff's month",
     )
     decided: int = Field(
         ge=0,
         description="Of `judged_with_text`, decided before the cutoff after argument or with "
         "an opinion: the pool",
     )
-    pending: int = Field(ge=0, description="Pending merits cases")
+    pending: int = Field(ge=0, description="Pending merits cases, as stored now")
     pending_with_text: int = Field(
-        ge=0, description="Of `pending`, indexed with a stored questions presented"
+        ge=0,
+        description="Of `pending`, indexed with a stored questions presented docketed "
+        "before the cutoff",
     )
     at_threshold: dict[str, SimilarCensusCut] = Field(
         description="By least score, with no limit on a list's length"
@@ -673,33 +684,37 @@ def similar_census(
     *,
     floor: float = SIMILAR_FLOOR,
 ) -> SimilarCensus:
-    """Measure the similar-question list over the pending merits cases, as of ``cutoff``."""
+    """Measure the similar-question list over the pending merits cases, as of ``cutoff``.
+
+    Each cut is read through :func:`similar_decided_cases`, so it counts exactly
+    what a list at that floor and limit holds. The pool and the scores are cut
+    at ``cutoff``; the population is as stored now
+    (:func:`read_merits_population`).
+    """
     cell = [
         case_id
         for case_id in population.pending
-        if _listable(index, CellCutoff(case_id=case_id, event_id="", cutoff=cutoff))
+        if listable(index, CellCutoff(case_id=case_id, event_id="", cutoff=cutoff))
     ]
-    # Every decided neighbour of every pending case, best first, with no floor and no limit.
-    ranked = {
-        case_id: similar_decided_cases(index, case_id, cutoff, floor=0.0, limit=len(index.vectors))
-        for case_id in cell
-    }
+    everything = max(len(index.vectors), 1)
 
-    def cut(least: float, limit: int | None) -> SimilarCensusCut:
+    def cut(least: float, limit: int) -> SimilarCensusCut:
         kept = [
-            sum(1 for entry in entries[:limit] if entry.score >= least)
-            for entries in ranked.values()
+            len(similar_decided_cases(index, case_id, cutoff, floor=least, limit=limit))
+            for case_id in cell
         ]
         return SimilarCensusCut(cases=sum(1 for n in kept if n), listed=sum(kept))
 
-    best = [
-        SimilarCensusBest(
-            docket_number=index.petitions[case_id].docket_number,
-            best=entries[0].docket_number if entries else None,
-            score=entries[0].score if entries else 0.0,
+    best = []
+    for case_id in cell:
+        top = similar_decided_cases(index, case_id, cutoff, floor=0.0, limit=1)
+        best.append(
+            SimilarCensusBest(
+                docket_number=index.petitions[case_id].docket_number,
+                best=top[0].docket_number if top else None,
+                score=top[0].score if top else 0.0,
+            )
         )
-        for case_id, entries in ranked.items()
-    ]
     best.sort(key=lambda item: (-item.score, item.docket_number))
     with_text = [p for case_id, p in index.petitions.items() if case_id in index.vectors]
     return SimilarCensus(
@@ -708,7 +723,7 @@ def similar_census(
         decided=sum(1 for p in with_text if decided_before(p, cutoff)),
         pending=len(population.pending),
         pending_with_text=len(cell),
-        at_threshold={f"{least:g}": cut(least, None) for least in CENSUS_THRESHOLDS},
+        at_threshold={f"{least:g}": cut(least, everything) for least in CENSUS_THRESHOLDS},
         best_n={str(limit): cut(floor, limit) for limit in CENSUS_LIMITS},
         floor=floor,
         best=best,

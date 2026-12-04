@@ -731,7 +731,7 @@ of a forward merits cell's information set, which the process digest does not
 see, so it is held back as the authorship tally is
 (:data:`AUTHORSHIP_TALLY_WITHHELD`) until the re-bless whose prompt tells cells
 about it, which flips this and registers the harness boundary. While held, no
-list is built and none is read.
+list is built for a cell and none is read.
 """
 
 
