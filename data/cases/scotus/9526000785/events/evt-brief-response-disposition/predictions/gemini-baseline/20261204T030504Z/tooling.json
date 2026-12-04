@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000785",
+  "run_id": "20261204T030504Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Substantive applications by applicant class x capital banner cut in metrics/statpack.md and statpack.json",
+    "Provisioned full text of application.txt, application-response.txt, and application-reply.txt",
+    "CourtListener RECAP access to both lower-court stay orders (D. Kan. Doc. 23 and 10th Cir. Doc. 17), which were bound separately from application.txt",
+    "fedcourts query on recent 2020s SCOTUS denied substantive applications confirming universal full-Court referral on execution-week capital stay applications"
+  ],
+  "gaps": [
+    "A --capital-case or --application-kind filter on fedcourts query would let interim cells pull substantive capital stay priors directly without scanning mixed cert/application results",
+    "Provisioning decision-below.txt / lower-court-docket.txt on interim cells from federal courts of appeals (when matched in RECAP) would save manual CourtListener RECAP lookups when an application files its appendix in a separate volume"
+  ],
+  "notes": "All three party briefs were cleanly extracted and non-empty, and CourtListener RECAP carried both the 23-page D. Kan. stay order and the 6-page Tenth Circuit per curiam vacatur order."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000785",
+  "run_id": "20261204T030504Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["applicant-class table in the statpack interim section", "staged application, response and reply text"],
+  "gaps": ["a corpus filter for capital stay applications (capital_case / application_kind) so resolved priors of the same kind can be pulled", "the decision below (Tenth Circuit order) staged separately on application dockets"],
+  "notes": "A granted + include-applications query returned only recent extension applications; no way to filter to substantive capital stays."
+}
