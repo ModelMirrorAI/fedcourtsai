@@ -1647,8 +1647,8 @@
     },
     {
       "name": "argument-transcript-cap",
-      "merge": null,
-      "at": null,
+      "merge": "daa33363bcfad36741c75cfacc3a9a503f5be755",
+      "at": "2026-12-04T23:38:07Z",
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true
