@@ -74,6 +74,7 @@ from ..matrix import event_has_predictions, last_predicted_dates, predicted_case
 from ..prediction_slices import SCOTUS_POPULATION_KEY
 from ..provision import WITHHELD_KINDS
 from ..registry import predictors_for
+from ..schemas import Moment, Stage
 from ..store import event_has_claimable_prediction, forecastable_events, petition_distributed
 from ..supremecourt import (
     IFP_SERIAL_BASE,
@@ -111,9 +112,11 @@ from .ingest import (
     upsert_to_corpus,
 )
 from .interim_signals import ApplicationKind
+from .moments import moments_for
 from .order_lineups import OrderFetcher
 from .order_named import read_order_named
 from .outcome import (
+    MERITS_EVENT_ID,
     OutcomeConvergence,
     UnrecordedOutcome,
     converge_ledger_outcomes,
@@ -659,7 +662,8 @@ def fetch_argument_transcripts(
     :func:`~fedcourtsai.pipeline.documents.extract_transcript_text`, stored under
     the argument day, and the day latched into ``argument_transcript_at``
     (:func:`~fedcourtsai.corpus.latch_argument_transcript_at`), which opens the
-    moment at the case's next poll. Last, within the deadline, an older Term
+    moment at the case's next poll; the next cycle leads with that poll
+    (:func:`_transcript_owed_pass`). Last, within the deadline, an older Term
     whose sittings are not stored has them back-filled
     (:func:`_backfill_sittings`), a GET or more until every Term from OT2020
     holds them.
@@ -1870,7 +1874,9 @@ def live_poll_all(  # noqa: PLR0913,PLR0915 - soft-budget deadline + injected cl
     debounce; everything else on the rotation is ground-truth collection.
     Both rotations lead with the rows recent order documents name
     (:func:`_order_named_pass`), up to ``config.order_named_per_run`` a cycle,
-    inside the two caps rather than on top of them.
+    inside the two caps rather than on top of them. Ahead of those, the
+    petition rotation leads with the argued dockets whose stored transcript has
+    not yet opened the post-argument moment (:func:`_transcript_owed_pass`).
     After the polls, :func:`~.outcome.converge_ledger_outcomes` records every
     selected moment the corpus closed without a ledger outcome, which no poll
     revisits because detection reads open events only.
@@ -1995,7 +2001,16 @@ def live_poll_all(  # noqa: PLR0913,PLR0915 - soft-budget deadline + injected cl
         deadline=deadline,
         time_fn=time_fn,
     )
+    # Ahead of them, the argued dockets whose transcript an earlier cycle
+    # stored: the poll is what opens the post-argument moment.
+    argued = _transcript_owed_pass(corpus_db_path, config, queues, exclude=fresh, today=today)[
+        :max_cases
+    ]
+    argued_ids = {row.case_id for row in argued}
+    named_petitions = argued + [row for row in named_petitions if row.case_id not in argued_ids]
     named_petitions = named_petitions[:max_cases]
+    if argued:
+        queues.transcript_owed["led"] = len(argued)
     named_ids = {row.case_id for row in named_petitions}
     rotation_room = max_cases - len(named_petitions)
     with corpus.connect(corpus_db_path) as conn:
@@ -2232,6 +2247,51 @@ def _order_named_pass(
         "applications": len(applications),
     }
     return petitions, applications
+
+
+def _transcript_owed_pass(
+    corpus_db_path: Path,
+    config: LiveConfig,
+    queues: PullQueues,
+    *,
+    exclude: set[str],
+    today: date,
+) -> list[corpus.CorpusRow]:
+    """The argued dockets a stored transcript owes a poll, to lead this cycle's rotation.
+
+    The transcript pass runs last in a cycle and latches the argument day; the
+    post-argument moment is minted by the case's next poll
+    (:func:`~.outcome.argued_merits_event_for`), and nothing about an argument
+    moves a granted docket forward in the rotation. So each cycle reads the
+    rows argued in the last ``config.transcript_lead_days`` days whose
+    transcript is stored and whose moment is not open
+    (:func:`corpus.transcript_owed_rows`) and polls them first. The count goes
+    on ``queues.transcript_owed`` for the run log.
+
+    Failure-isolated: a read that raises costs the cycle this ordering and
+    nothing else. Empty when the pass is off (``0``).
+    """
+    if config.transcript_lead_days <= 0:
+        return []
+    argued_event_id = next(
+        spec.event_id for spec in moments_for(Stage.merits) if spec.moment is Moment.argued
+    )
+    try:
+        with corpus.connect(corpus_db_path) as conn:
+            rows = corpus.transcript_owed_rows(
+                conn,
+                since=today - timedelta(days=config.transcript_lead_days),
+                grant_event_id=MERITS_EVENT_ID,
+                argued_event_id=argued_event_id,
+                term_floor_year=config.term_floor_year,
+            )
+    except Exception as exc:  # the ordering is an optimization; the window's polls come first
+        queues.transcript_owed = {"error": type(exc).__name__}
+        return []
+    rows = [row for row in rows if row.case_id not in exclude]
+    if rows:
+        queues.transcript_owed = {"owed": len(rows)}
+    return rows
 
 
 def _argument_transcript_pass(
