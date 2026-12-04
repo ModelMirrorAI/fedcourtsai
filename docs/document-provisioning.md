@@ -24,7 +24,7 @@ documents: `provision-opinion` stages a majority opinion in its own slot
 | Argument features | Not a document: a deterministic parse of the transcript a post-argument cell is staged counts each Justice's turns and words by the side of the advocate whose time it was, read from the segment headers, and reports what it could not attribute. Written beside the documents as `record/argument-features.json`, from the staged copy, so the counts describe the text the cell reads; a parse whose totals do not reconcile writes no file. | `pipeline/argument_features.py`: `parse_argument_features`; `provision.py`: `staged_argument_features`; `fedcourts argument-features` | live-sources.md, *Argument transcripts* |
 | Paper-only fill | On a docket the Court keeps on paper only (Rule 34.6), where no filing has a link, the Solicitor General's own posted petition, opposition or cert-stage reply is read from the Office's pages on www.justice.gov and stored under that kind, dated by the docket's entry for the filing. `run-pull`'s live job runs it on four dockets each full window. | `pipeline/sg_briefs.py`: `fill_candidates`, `fill_sg_briefs`; `fedcourts enrich-sg-briefs` | data-sources.md, *The Solicitor General's posted briefs* |
 | Back-fill | A dispatched pass fetches the selection for predict-relevant cases whose stored set is missing kinds. | `pipeline/document_backfill.py`; `fedcourts backfill-documents` | live-sources.md, *Contract for the document back-fill pass* |
-| Extract | pypdf text, cut at the cap. Petitions, applications and appendices are cut around the appendix so the argument survives. A combined row of several filings is cut filing by filing, every filing's own text before any appendix, the cap shared between them. Each cut leaves a `[pipeline note: …]` line, and so does each run of three or more pages in a row whose text layer holds little or nothing (page images inside a filing that otherwise extracts). The questions presented are cut from the petition text, from the QUESTION(S) PRESENTED heading (or a "Questions to/for Review" heading) to the next front-matter heading, at most 4,000 characters; a section cut at that cap is stored `truncated`, and `backfill-questions-presented` re-derives stored rows when the cutter changes. An argument transcript is cleaned of its line numbers, headers and word index before the plain cut. | `extract_pdf_text`, `extract_filing_text`, `extract_questions_presented`, `extract_transcript_text` | live-sources.md, *The appendix-aware cut* |
+| Extract | pypdf text, cut at the cap. Petitions, applications and appendices are cut around the appendix so the argument survives. A combined row of several filings is cut filing by filing, every filing's own text before any appendix, the cap shared between them. Each cut leaves a `[pipeline note: …]` line, and so does each run of three or more pages in a row whose text layer holds little or nothing (page images inside a filing that otherwise extracts). The questions presented are cut from the petition text, from the QUESTION(S) PRESENTED heading (or a "Questions to/for Review" heading) to the next front-matter heading, at most 4,000 characters; a section cut at that cap is stored `truncated`, and `backfill-questions-presented` re-derives stored rows when the cutter changes. An argument transcript is cleaned of its line numbers, headers and word index before the plain cut, which it takes at twice the cap. | `extract_pdf_text`, `extract_filing_text`, `extract_questions_presented`, `extract_transcript_text` | live-sources.md, *The appendix-aware cut* |
 | Re-cut | A stored petition, application or appendix still under the plain head cut (truncated, not OCR-derived, no cut note) is re-fetched by its stored URL and re-cut by the appendix-aware rule. run-repair's `recut` pass applies it a slice at a time. | `pipeline/document_recut.py`; `fedcourts recut-documents` | live-sources.md, *Contract for the re-cut pass* |
 | Recover | A stored document whose text is empty or thin (under 200 characters a page, such as a letterhead over a scanned body) though its PDF has pages, or that is marked with an unread run, is OCR'd locally (pdftoppm + tesseract) and marked `ocr_derived`. A standing sweep on run-seed's walker windows catches new scans, the predict backlog holds a case's forward cells while a fresh scan of it waits for that sweep (`held_unread_scan`), and run-repair's `ocr-recovery` pass clears a backlog. | `pipeline/ocr_recovery.py`, `pipeline/ocr_sweep.py`, `pipeline/pull.py` (`_unread_scan_hold`); `fedcourts ocr-recover-petitions` | live-sources.md, *Contract for the recovery pass*; data-pipeline.md, *Historical — the Term walker* |
 | Cut at the moment | A document is kept only if its proceedings entry is dated before the cell's moment cutoff, so a grant-moment cell never reads the merits briefs. The argument transcript is kept only for a post-argument cell, and a stored-not-staged kind for no cell. | `provision.py`: `moment_cutoff`, `documents_for_moment`, `documents_before` | data-pipeline.md, *Provisioning: how a cell gets its record* |
@@ -66,10 +66,12 @@ it ([process-version.md](process-version.md)), so a kind is staged only in the
 re-bless whose prompt tells cells about it. Until then
 `provision.WITHHELD_KINDS` keeps it from every cell at every moment, and the
 case-summary plan leaves it out of the record it reads. One kind is held
-there now: `merits-brief-appointed-amicus`. One record input that is not a document is held back on the same rule:
+there now: `merits-brief-appointed-amicus`. Two record inputs that are not documents are held back on the same rule:
 the post-argument merits cell's `record/authorship-tally.json`, the Term's
 tally of who has written from each argument sitting
-(`provision.AUTHORSHIP_TALLY_WITHHELD`).
+(`provision.AUTHORSHIP_TALLY_WITHHELD`), and a merits cell's
+`record/similar-questions.json`, the decided cases whose questions presented
+read most like its own (`provision.SIMILAR_QUESTION_WITHHELD`).
 
 Amicus briefs other than the United States' and a Court-appointed amicus's are
 never selected: the Solicitor General's invited brief at the cert stage, the
@@ -81,7 +83,7 @@ upstream.
 
 | Setting | Value | What it bounds |
 | --- | --- | --- |
-| `live.document_text_cap`, `historical.document_text_cap` | 150,000 characters | The stored text of one document |
+| `live.document_text_cap`, `historical.document_text_cap` | 150,000 characters | The stored text of one document; an argument transcript keeps twice it, so that a long argument keeps its rebuttal |
 | `live.document_freshness_per_run` | 10 | Cases the freshness pass fetches for in one live cycle |
 | `live.argument_transcripts_per_run` | 5 | Transcripts the argument-transcript pass downloads in one live cycle |
 | `historical.sweep_caps.ocr` | 50 | Documents the OCR sweep recovers in one walker window |
@@ -112,6 +114,28 @@ Each of these is stated, with its reason, where the code makes the choice:
   cutoff, which provisioning stages as a forward cert cell's
   `record/same-question.json` (`pipeline/same_question.py`; the harness
   boundary `cert-same-question-list`).
+
+- **A merits cell is not given the decided cases on questions like its own.**
+  The corpus's topic column is empty on the Court's rows, so `fedcourts query`
+  cannot find the prior merits decisions on a cell's statute or doctrine. The
+  index `same-question` reads answers it in part: `fedcourts similar-questions` lists, for a docket and
+  a date, the cases the Court had decided by then, after argument or with an
+  opinion, whose questions presented read most like the docket's, each with
+  its judgment and the day of it, and no text. The list is the best three at a
+  score of 0.05 or above and below 0.5, where a match raises the docket's own
+  question and so is a companion whose judgment may be its own. The floor is
+  chosen from an informal, unblinded reading of the pending merits cases' best
+  matches by one grader, and the limit is a cap with no reading behind it; the
+  command's
+  `--census` counts what each cut lists on the corpus as it stands. Its pool
+  is the decided cases in the labeling frame with a stored questions
+  presented, which leaves out most cases decided before the Court's docket
+  carried the text, and each docket is its own entry, so a consolidated
+  decision can take more than one place. Provisioning can stage a forward merits cell's list as
+  `record/similar-questions.json`, and stages none: the list is held back from
+  every cell (`provision.SIMILAR_QUESTION_WITHHELD`) until the re-bless whose
+  prompt tells cells about it, which clears the flag and registers the list's
+  harness boundary.
 
 - **A combined opposition is cut brief by brief, its page count estimated.**
   Each brief is placed by the docket date in its header, so a cell placed

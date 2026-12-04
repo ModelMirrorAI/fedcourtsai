@@ -74,6 +74,7 @@ from ..matrix import event_has_predictions, last_predicted_dates, predicted_case
 from ..prediction_slices import SCOTUS_POPULATION_KEY
 from ..provision import WITHHELD_KINDS
 from ..registry import predictors_for
+from ..schemas import Moment, Stage
 from ..store import event_has_claimable_prediction, forecastable_events, petition_distributed
 from ..supremecourt import (
     IFP_SERIAL_BASE,
@@ -101,6 +102,7 @@ from .documents import (
     fetch_consolidation_lead,
     member_respondent_brief_date,
     select_documents,
+    text_cap_for_kind,
     unheld_document_kinds,
 )
 from .events import extract_events
@@ -111,9 +113,11 @@ from .ingest import (
     upsert_to_corpus,
 )
 from .interim_signals import ApplicationKind
+from .moments import moments_for
 from .order_lineups import OrderFetcher
 from .order_named import read_order_named
 from .outcome import (
+    MERITS_EVENT_ID,
     OutcomeConvergence,
     UnrecordedOutcome,
     converge_ledger_outcomes,
@@ -654,12 +658,16 @@ def fetch_argument_transcripts(
     each list are stored as they read (:func:`~fedcourtsai.corpus.upsert_argument_sittings`),
     the Court's own grouping of the Term's argument days. A matched case whose
     stored ``argument-transcript`` row is missing or holds another URL owes the
-    transcript; owed rows are fetched newest argument first, at most ``cap`` a
+    transcript, as does a latched one whose stored transcript was cut short of
+    the transcript's cap (:func:`_owed_transcripts`); owed rows are fetched
+    newest argument first, at most ``cap`` a
     cycle and within the deadline, extracted by
-    :func:`~fedcourtsai.pipeline.documents.extract_transcript_text`, stored under
+    :func:`~fedcourtsai.pipeline.documents.extract_transcript_text` (``char_cap``
+    is the document cap, which a transcript keeps a multiple of), stored under
     the argument day, and the day latched into ``argument_transcript_at``
     (:func:`~fedcourtsai.corpus.latch_argument_transcript_at`), which opens the
-    moment at the case's next poll. Last, within the deadline, an older Term
+    moment at the case's next poll; the next cycle leads with that poll
+    (:func:`_transcript_owed_pass`). Last, within the deadline, an older Term
     whose sittings are not stored has them back-filled
     (:func:`_backfill_sittings`), a GET or more until every Term from OT2020
     holds them.
@@ -695,7 +703,9 @@ def fetch_argument_transcripts(
     if sittings:
         with corpus.connect(corpus_db_path) as conn:
             corpus.upsert_argument_sittings(conn, sittings, read_at=today)
-    owed, unmatched, held = _owed_transcripts(corpus_db_path, listed)
+    owed, unmatched, held, cut = _owed_transcripts(
+        corpus_db_path, listed, char_cap=char_cap, today=today
+    )
     ledger.update(
         listed=len(listed),
         sittings=len(sittings),
@@ -713,7 +723,13 @@ def fetch_argument_transcripts(
             continue
         try:
             outcome = _store_transcript(
-                client, corpus_db_path, case_id, row, char_cap=char_cap, today=today
+                client,
+                corpus_db_path,
+                case_id,
+                row,
+                char_cap=char_cap,
+                today=today,
+                stored_bytes=cut.get(case_id),
             )
         except Exception as exc:  # one transcript's failure must not cost the pass the rest
             logger.warning("argument-transcripts: %s failed: %s", case_id, type(exc).__name__)
@@ -802,20 +818,43 @@ def _listed_transcripts(
     return listed, sittings, failed
 
 
+#: How long after its argument a latched case's stored transcript is still
+#: checked for a cut (:func:`_owed_transcripts`). The post-argument moment is
+#: forecast in the days after the argument, so that is when a cut costs a cell
+#: its rebuttal; the window is what keeps the check to the last sittings' cases
+#: rather than every docket the two lists name.
+TRANSCRIPT_CUT_RECHECK_DAYS = 60
+
+
 def _owed_transcripts(
-    corpus_db_path: Path, listed: list[ArgumentTranscript]
-) -> tuple[list[tuple[str, ArgumentTranscript]], int, int]:
+    corpus_db_path: Path, listed: list[ArgumentTranscript], *, char_cap: int, today: date
+) -> tuple[list[tuple[str, ArgumentTranscript]], int, int, dict[str, int]]:
     """The listed transcripts a corpus case lacks, newest argument first.
 
-    Returns ``(owed, unmatched, held)``: the ``(case_id, row)`` pairs owed, the
-    rows no corpus case carries the docket number of, and the cases already
-    holding a transcript. A case whose row has ``argument_transcript_at``
-    latched is held without a store read: the transcript that opened its moment
-    is the one it keeps, so neither a reargument's later transcript nor a
-    re-posted link replaces it, and the steady state costs one index read per
-    listed docket. Only an unlatched case has its stored link read, which is
-    what keeps a transcript stored with no text from being downloaded again. A
-    case listed in both Terms is matched on its newer row.
+    Returns ``(owed, unmatched, held, cut)``: the ``(case_id, row)`` pairs owed,
+    the rows no corpus case carries the docket number of, the cases already
+    holding a transcript, and, for each owed case that holds a cut transcript,
+    the size in bytes of the text it kept. A case whose row has ``argument_transcript_at``
+    latched keeps the transcript that opened its moment: neither a reargument's
+    later transcript nor a re-posted link replaces a whole one, and outside the
+    window below it is held without a store read, so the steady state costs one
+    index read per listed docket and one manifest read per case argued inside
+    that window. Only an unlatched case has its stored link
+    read, which is what keeps a transcript stored with no text from being
+    downloaded again. A case listed in both Terms is matched on its newer row.
+
+    The one latched case that owes is one whose stored transcript was cut short
+    of the transcript's cap: its row is ``truncated`` and smaller
+    than :func:`~fedcourtsai.pipeline.documents.text_cap_for_kind` allows under
+    ``char_cap``. It is fetched again from the link the list names today, which
+    need not be the stored one (the Court re-posts a transcript at a new link),
+    where the list gives the latched argument day, so a reargument is still
+    never taken. The check is a manifest read and is made only for a case
+    argued within :data:`TRANSCRIPT_CUT_RECHECK_DAYS`. It converges once a
+    fetch stores: the row comes back whole, or cut at the cap and no longer
+    smaller than it. A fetch that would keep no more than the stored text
+    writes nothing (:func:`_store_transcript`), and the case is asked again
+    each cycle inside the window.
     """
     ordered = sorted(listed, key=lambda r: r.argued, reverse=True)
     matched: dict[str, ArgumentTranscript] = {}
@@ -832,12 +871,18 @@ def _owed_transcripts(
             elif case_id not in matched:
                 matched[case_id] = row
         unlatched: list[str] = []
-        for case_id in matched:
+        recheck: list[str] = []
+        for case_id, row in matched.items():
             stored_row = corpus.get_row(conn, case_id)
-            if stored_row is not None and stored_row.argument_transcript_at is not None:
-                held += 1
-            else:
+            if stored_row is None or stored_row.argument_transcript_at is None:
                 unlatched.append(case_id)
+            elif (
+                stored_row.argument_transcript_at == row.argued
+                and 0 <= (today - row.argued).days <= TRANSCRIPT_CUT_RECHECK_DAYS
+            ):
+                recheck.append(case_id)
+            else:
+                held += 1
         # The links alone, as the freshness check reads them: a manifest read
         # per case under the corpus split, prefetched, and no document body.
         with prefetch_by_case(
@@ -846,14 +891,32 @@ def _owed_transcripts(
             thread_name_prefix="argument-transcripts",
         ) as fetched:
             stored_urls = dict(fetched)
-    owed: list[tuple[str, ArgumentTranscript]] = []
-    for case_id in unlatched:
-        row = matched[case_id]
-        if stored_urls.get(case_id, {}).get(KIND_ARGUMENT_TRANSCRIPT) == row.url:
-            held += 1
-        else:
-            owed.append((case_id, row))
-    return owed, unmatched, held
+        # The same manifest read, for whether the stored transcript was cut.
+        with prefetch_by_case(
+            recheck,
+            lambda case_id: corpus.truncated_document_bytes_for_case(conn, case_id),
+            thread_name_prefix="argument-transcripts",
+        ) as fetched_cuts:
+            cut_bytes = dict(fetched_cuts)
+    transcript_cap = text_cap_for_kind(KIND_ARGUMENT_TRANSCRIPT, char_cap)
+    owing = {
+        case_id
+        for case_id in unlatched
+        if stored_urls.get(case_id, {}).get(KIND_ARGUMENT_TRANSCRIPT) != matched[case_id].url
+    } | {
+        case_id
+        for case_id in recheck
+        if cut_bytes.get(case_id, {}).get(KIND_ARGUMENT_TRANSCRIPT, transcript_cap) < transcript_cap
+    }
+    held += len(unlatched) + len(recheck) - len(owing)
+    # In the matched order, which is newest argument first.
+    owed = [(case_id, row) for case_id, row in matched.items() if case_id in owing]
+    cut = {
+        case_id: cut_bytes[case_id][KIND_ARGUMENT_TRANSCRIPT]
+        for case_id in recheck
+        if case_id in owing
+    }
+    return owed, unmatched, held, cut
 
 
 def _store_transcript(
@@ -864,8 +927,15 @@ def _store_transcript(
     *,
     char_cap: int,
     today: date,
+    stored_bytes: int | None = None,
 ) -> Literal["stored", "empty", "unavailable", "failed"]:
     """Download, extract and store one transcript; return what became of it.
+
+    ``stored_bytes`` is the size of the cut transcript the case already holds,
+    where it holds one. Such a row is replaced only by text that keeps more of
+    the argument, so a link serving an error page or a shorter reading never
+    costs the case the transcript its cells have read; that fetch is counted
+    ``unavailable`` and writes nothing.
 
     Stored under the argument day, which is what places it against a moment
     cutoff. Only a transcript that carries text latches ``argument_transcript_at``:
@@ -879,6 +949,8 @@ def _store_transcript(
     if data is None:
         return "unavailable"
     extracted = extract_transcript_text(data, char_cap=char_cap)
+    if stored_bytes is not None and len(extracted.text.encode()) <= stored_bytes:
+        return "unavailable"
     document = corpus.CaseDocument(
         case_id=case_id,
         kind=KIND_ARGUMENT_TRANSCRIPT,
@@ -1870,7 +1942,9 @@ def live_poll_all(  # noqa: PLR0913,PLR0915 - soft-budget deadline + injected cl
     debounce; everything else on the rotation is ground-truth collection.
     Both rotations lead with the rows recent order documents name
     (:func:`_order_named_pass`), up to ``config.order_named_per_run`` a cycle,
-    inside the two caps rather than on top of them.
+    inside the two caps rather than on top of them. Ahead of those, the
+    petition rotation leads with the argued dockets whose stored transcript has
+    not yet opened the post-argument moment (:func:`_transcript_owed_pass`).
     After the polls, :func:`~.outcome.converge_ledger_outcomes` records every
     selected moment the corpus closed without a ledger outcome, which no poll
     revisits because detection reads open events only.
@@ -1995,7 +2069,16 @@ def live_poll_all(  # noqa: PLR0913,PLR0915 - soft-budget deadline + injected cl
         deadline=deadline,
         time_fn=time_fn,
     )
+    # Ahead of them, the argued dockets whose transcript an earlier cycle
+    # stored: the poll is what opens the post-argument moment.
+    argued = _transcript_owed_pass(corpus_db_path, config, queues, exclude=fresh, today=today)[
+        :max_cases
+    ]
+    argued_ids = {row.case_id for row in argued}
+    named_petitions = argued + [row for row in named_petitions if row.case_id not in argued_ids]
     named_petitions = named_petitions[:max_cases]
+    if argued:
+        queues.transcript_owed["led"] = len(argued)
     named_ids = {row.case_id for row in named_petitions}
     rotation_room = max_cases - len(named_petitions)
     with corpus.connect(corpus_db_path) as conn:
@@ -2232,6 +2315,51 @@ def _order_named_pass(
         "applications": len(applications),
     }
     return petitions, applications
+
+
+def _transcript_owed_pass(
+    corpus_db_path: Path,
+    config: LiveConfig,
+    queues: PullQueues,
+    *,
+    exclude: set[str],
+    today: date,
+) -> list[corpus.CorpusRow]:
+    """The argued dockets a stored transcript owes a poll, to lead this cycle's rotation.
+
+    The transcript pass runs last in a cycle and latches the argument day; the
+    post-argument moment is minted by the case's next poll
+    (:func:`~.outcome.argued_merits_event_for`), and nothing about an argument
+    moves a granted docket forward in the rotation. So each cycle reads the
+    rows argued in the last ``config.transcript_lead_days`` days whose
+    transcript is stored and whose moment is not open
+    (:func:`corpus.transcript_owed_rows`) and polls them first. The count goes
+    on ``queues.transcript_owed`` for the run log.
+
+    Failure-isolated: a read that raises costs the cycle this ordering and
+    nothing else. Empty when the pass is off (``0``).
+    """
+    if config.transcript_lead_days <= 0:
+        return []
+    argued_event_id = next(
+        spec.event_id for spec in moments_for(Stage.merits) if spec.moment is Moment.argued
+    )
+    try:
+        with corpus.connect(corpus_db_path) as conn:
+            rows = corpus.transcript_owed_rows(
+                conn,
+                since=today - timedelta(days=config.transcript_lead_days),
+                grant_event_id=MERITS_EVENT_ID,
+                argued_event_id=argued_event_id,
+                term_floor_year=config.term_floor_year,
+            )
+    except Exception as exc:  # the ordering is an optimization; the window's polls come first
+        queues.transcript_owed = {"error": type(exc).__name__}
+        return []
+    rows = [row for row in rows if row.case_id not in exclude]
+    if rows:
+        queues.transcript_owed = {"owed": len(rows)}
+    return rows
 
 
 def _argument_transcript_pass(

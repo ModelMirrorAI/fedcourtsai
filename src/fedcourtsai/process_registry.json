@@ -1644,6 +1644,14 @@
       ],
       "reach": "all",
       "gradual": false
+    },
+    {
+      "name": "argument-transcript-cap",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "granted dockets",
+      "gradual": true
     }
   ]
 }

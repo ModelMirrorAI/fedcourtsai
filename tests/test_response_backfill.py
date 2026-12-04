@@ -77,6 +77,9 @@ class _LiveSnapshotSource:
     def document_urls(self, case_id: str) -> dict[str, str]:
         return {}
 
+    def truncated_document_bytes(self, case_id: str) -> dict[str, int]:
+        return {}
+
     def opinion_text(self, case_id: str) -> str | None:
         return None
 

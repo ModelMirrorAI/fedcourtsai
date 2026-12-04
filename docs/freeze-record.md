@@ -23786,3 +23786,103 @@ freeze commit is recorded here.
     "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('claude-direct-tool-definitions' in {b.name for b in H})"` prints
     `True` once the promotion record has stamped the row.
+
+- **An argument transcript keeps twice the document cap; recorded
+  2026-12-04.** A **provisioning** change with a harness boundary, recorded
+  ahead of the promotion that carries it.
+
+  **Why.** The transcript of 25-238 (`scotus/73275179`, argued 2026-12-02
+  with its consolidated member 25-566) was stored `truncated` at exactly
+  150,000 characters, the document cap, and `gemini-baseline` flagged it in
+  predict run `20261203T142436Z`. A transcript was cleaned of its line
+  numbers, headers and word index and then head-cut at the cap like any
+  plain-cut document, and the rebuttal is the last thing in it. Read on
+  2026-12-04 from blob
+  `b024c7a337cb9495337106e31a473ca56b863f8b29f92369047deecfb4b116d6`
+  (`staging`'s pointer, which differed from `main`'s that day; newest pull
+  2026-12-04, newest stored snapshot row 2026-07-13; the case last polled
+  2026-12-03): 17 OT2026 cases hold a latched transcript, and this row is the
+  only one stored `truncated`.
+
+  **What moved.** `pipeline.documents.extract_transcript_text` keeps the
+  cleaned text up to twice `document_text_cap`
+  (`documents.text_cap_for_kind`, 300,000 characters at the configured cap);
+  every other kind keeps the document cap as before. The transcript pass
+  (`live.fetch_argument_transcripts`) fetches a latched case's transcript
+  again in one case only: its stored row is `truncated` and smaller than the
+  transcript's cap, the Court's list gives the latched argument day, and the
+  argument is no more than 60 days old (`live.TRANSCRIPT_CUT_RECHECK_DAYS`).
+  The fetch is from the link the list names today, and it replaces the
+  stored row only where it keeps more text. A whole transcript
+  re-posted at a new link, and a reargument's, are still not taken.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte-equal with and without
+  the change.
+
+  **Measured.** The Court's list on 2026-12-04 names the 25-238 transcript at
+  another link than the stored one, and the stored link answers 404. Of the
+  17 stored OT2026 transcript links, 11 differ from the link the list names
+  that day. The listed PDF is 189 pages, where the stored row records 188,
+  and extracts to 433,631 characters. Under the change it cleans to 154,452
+  characters, not truncated, ending on the reporter's closing line, and
+  `argument_features.parse_argument_features` reads four segments from it,
+  the rebuttal among them, where it reads three from the first 150,000
+  characters. Against the same blob and that day's list, the pass's match
+  step (`live._owed_transcripts`) owes exactly `scotus/73275179` and holds
+  the other 16.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a post-argument predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `argument-transcript-cap`. It applies to every
+    predictor, and its reach is `granted dockets`: only a post-argument
+    cell is handed the transcript. It is **gradual**: a stored cut row
+    changes only when a live cycle's transcript pass fetches it again, a
+    fetch that fails or is deferred leaves it cut, and one argued more than
+    60 days earlier is never fetched again. A figure that reads this
+    boundary's effect selects the post-argument cells whose staged
+    `argument-transcript.txt` is longer than 150,000 characters; a
+    transcript under the document cap is stored as it was. It is registered **pending** in this change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration, and its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case's cut transcript was fetched again reads the cut text, and most
+    after-side cells read a transcript under the document cap, so the
+    after-side `n` is an upper bound on exposure.
+
+  **What the change does not reach.** The three post-argument forecasts
+  already committed on `scotus/73275179` (run `20261203T142436Z`) were made
+  on the cut transcript and stand as made; nothing re-forecasts them. A
+  transcript whose cleaned text runs past 300,000 characters is head-cut
+  there and flagged. A cut row argued more than 60 days before the change is
+  live is not fetched again; the blob above holds none.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_argument_transcripts.py` is green;
+  - where the corpus is pulled after a `run-pull` live job has stored
+    `scotus/73275179`'s transcript again, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings; s = get_settings();
+    conn = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); print([(d.pages, d.truncated,
+    len(d.text)) for d in corpus.documents_for_case(conn, 'scotus/73275179')
+    if d.kind == 'argument-transcript'])"` prints one row that is not
+    truncated and is longer than 150,000 characters;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('argument-transcript-cap' in {b.name for b in H})"` prints `True`.

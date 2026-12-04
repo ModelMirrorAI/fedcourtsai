@@ -428,6 +428,12 @@ class PullQueues:
     # petitions and applications put at the head of this cycle's rotations —
     # or ``{"error": <type>}`` when the pass itself raised. Empty when disabled.
     order_named: dict[str, object] = field(default_factory=dict)
+    # Live-channel only: the transcript-owed pass's ledger for the run log
+    # (`live._transcript_owed_pass`) — argued dockets whose stored transcript
+    # has not opened the post-argument moment, and how many of them lead this
+    # cycle's petition rotation — or ``{"error": <type>}`` when the read raised.
+    # Empty when the pass is disabled or nothing is owed.
+    transcript_owed: dict[str, object] = field(default_factory=dict)
 
 
 def _in_predict_scope(

@@ -13301,10 +13301,55 @@ class SameQuestionList(_Strict):
     )
 
 
-class SameQuestionLists(_Strict):
-    """A round's same-question lists, one per cert-stage cell, as the plan job writes them."""
+class SimilarQuestionEntry(_Strict):
+    """One decided merits case on a similar-question list: identifiers and judgment, no text."""
 
-    lists: list[SameQuestionList]
+    docket_number: str
+    case_id: str
+    score: float = Field(ge=0, le=1, description="The TF-IDF cosine with the listing case")
+    judgment: str = Field(
+        description="What the Court did to the judgment below (a `Judgment` value), as the "
+        "corpus row carries it"
+    )
+    decided: date = Field(description="The docket date of the disposition, before the cutoff")
+
+
+class SimilarQuestionList(_Strict):
+    """One merits cell's decided cases on similar questions (``record/similar-questions.json``)."""
+
+    case_id: str = Field(description="The listing case's id")
+    event_id: str = Field(description="The cell's event, whose moment set the cutoff")
+    cutoff: date = Field(
+        description="Exclusive: only cases decided before this day are listed, and only "
+        "texts docketed before it are weighted"
+    )
+    floor: float = Field(ge=0, le=1, description="The least score a case had to reach to be listed")
+    limit: int = Field(ge=1, description="The most cases a list holds")
+    decided: int = Field(
+        ge=0,
+        description="Cases decided before the cutoff, after argument or with an opinion, with "
+        "a stored questions presented: the pool the list is drawn from",
+    )
+    earliest_decided: date | None = Field(
+        description="The earliest decision in the pool, which holds nothing decided before "
+        "it: an empty list says no case since then reads alike, not that none ever did; "
+        "`null` where the pool is empty"
+    )
+    cases: list[SimilarQuestionEntry] | None = Field(
+        description="Best first, a case raising the listing case's own question left off; "
+        "`null` where the listing case has no stored questions "
+        "presented docketed before the cutoff to match on"
+    )
+
+
+class SameQuestionLists(_Strict):
+    """A round's question lists, as the plan job writes them: one per cell that carries one."""
+
+    lists: list[SameQuestionList] = Field(description="One per cert-stage cell")
+    similar: list[SimilarQuestionList] = Field(
+        default_factory=list,
+        description="One per merits-stage cell; empty while the similar-question list is held back",
+    )
 
 
 class TrialBriefingEntry(_Strict):
@@ -18110,6 +18155,7 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "amicus_line_fit": AmicusLineFit,
     "authorship_tally": AuthorshipTally,
     "same_question_list": SameQuestionList,
+    "similar_question_list": SimilarQuestionList,
     "trial_record": TrialRecord,
     "argument_features": ArgumentFeatures,
     "docket": DocketPack,

@@ -98,6 +98,46 @@ runs:
           echo "::error::expected the empty server-info file codex-user-setup creates at $server_info"
           exit 1
         fi
+        # What a refused sign-in is compared against. The proxy reports a
+        # refusal as a status code alone, so on a failed start this mints one
+        # more OIDC token, prints the claims a provider and a mapping match on
+        # (identifiers, never the token), and makes the documented exchange
+        # itself to print OpenAI's own error. A refusal carries no credential;
+        # an exchange that succeeds here has its token masked and dropped, and
+        # says the fault is the proxy's rather than the provider's.
+        diagnose() {
+          local jwt status encoded
+          encoded="$(jq -rn --arg a "$audience" '$a | @uri')"
+          jwt="$(curl -fsS --max-time 30 --retry 2 --retry-all-errors \
+            -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${encoded}" | jq -er .value)"
+          echo "::add-mask::$jwt"
+          echo "The job's OIDC token, as the provider and the mapping see it:"
+          JWT="$jwt" python3 -I -c '
+        import base64, json, os
+        payload = os.environ["JWT"].split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        for name in ("iss", "aud", "sub", "repository", "repository_id", "environment", "ref", "workflow_ref"):
+            print(f"  {name}: {claims.get(name)!r}")
+        '
+          status="$(jq -n --arg t "$jwt" --arg p "$provider" --arg s "$account" '{
+              grant_type: "urn:ietf:params:oauth:grant-type:token-exchange",
+              subject_token_type: "urn:ietf:params:oauth:token-type:jwt",
+              subject_token: $t, identity_provider_id: $p, service_account_id: $s
+            }' | curl -sS --max-time 30 -o "$dir/exchange.json" -w '%{http_code}' \
+              -H 'Content-Type: application/json' --data-binary @- \
+              https://auth.openai.com/oauth/token)"
+          if [ "$status" = 200 ]; then
+            echo "::add-mask::$(jq -r '.access_token // empty' "$dir/exchange.json")"
+            rm -f "$dir/exchange.json"
+            echo "A direct exchange of that token succeeds (HTTP 200): the provider and the mapping accept it, and the fault is in the proxy's own exchange"
+            return 0
+          fi
+          echo "A direct exchange of that token is refused (HTTP $status):"
+          jq -c 'if type == "object" then del(.access_token) else "a non-object body" end' \
+            "$dir/exchange.json" 2>/dev/null | cut -c1-800 || echo "  a body that is not JSON"
+          rm -f "$dir/exchange.json"
+        }
         dir="$RUNNER_TEMP/codex-federation"
         rm -rf "$dir"
         umask 077
@@ -132,6 +172,7 @@ runs:
           # error body is not printed whole.
           sed '/^Stack backtrace:/,$d' "$dir/proxy.log" | grep -v '^WARNING' | head -n 20 | cut -c1-300 || true
           kill "$pid" 2>/dev/null || true
+          diagnose || echo "the diagnosis itself failed; the proxy's line above is all there is"
           echo "::error::the Responses API proxy did not start under workload identity; the codex step would have no sign-in, so the job stops here"
           exit 1
         fi

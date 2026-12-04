@@ -1748,7 +1748,11 @@ so the proxy's own renewal is what carries a cell that runs for most of an
 hour. The action finds the proxy already announced in its server-info file,
 starts none of its own, and is passed a placeholder where the key would go.
 A proxy that does not start fails the job before the engine step, and a
-federated step never falls back to the key.
+federated step never falls back to the key. The proxy reports a refused
+exchange as a status code alone, so the failed step then mints one more OIDC
+token, prints the claims a provider and a mapping match on (issuer, audience,
+subject, repository, environment and workflow: identifiers, never the token)
+and makes the documented exchange itself to print OpenAI's own error.
 
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
@@ -1769,10 +1773,16 @@ settings → Security → Workload Identity Provider*):
    each to a service account of its own in the project that environment's key belongs
    to (the provider admits one mapping for each service account). Every row
    of a mapping must match:
-   - `sub` exactly `repo:ModelMirrorAI/fedcourtsai:environment:<env>`;
    - `repository_id` equal to `1279067239`, so a renamed or recreated
      repository does not inherit the mapping;
    - `environment` equal to `<env>`.
+   The two claims name the repository and the environment whatever shape the
+   token's subject takes. A `sub` row may be added beside them, and must then
+   be the subject GitHub issues for this repository, which carries the owner's
+   and the repository's ids:
+   `repo:ModelMirrorAI@273827419/fedcourtsai@1279067239:environment:<env>`.
+   A row that does not match refuses the exchange, and the failed sign-in
+   step prints the token's claims to compare against.
    A mapping row matches a value exactly or by one trailing wildcard, so it
    cannot name several workflow files; to admit only the workflows that run a
    Codex step, give the provider an attribute transformation that is true for
@@ -1780,11 +1790,9 @@ settings → Security → Workload Identity Provider*):
 3. Leave the mapping's permissions unset, or narrow them to model requests;
    a mapping cannot grant more than its service account has.
 
-The mapping's subject is the environment, and each environment admits only
+The mapping is held to the environment, and each environment admits only
 its own branches (`staging` also the promotion train's `promote/*`
-candidates), so a PR-branch job matches neither mapping. The repository
-keeps GitHub's default OIDC subject format, which is what the `sub` row and
-the AWS roles' trust both read.
+candidates), so a PR-branch job matches neither mapping.
 
 **What it changes, and what it does not.** No OpenAI key reaches a federated
 step, and the proxy holds no credential that outlives the job. What the proxy

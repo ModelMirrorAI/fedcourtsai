@@ -482,9 +482,9 @@ def test_the_cascade_reads_a_list_not_held_back(
     )
 
     def lists(mode: str) -> dict[str, SameQuestionList]:
-        return cascade._read_same_question_lists(
+        return cascade._read_question_lists(
             db, "local", "scotus/1", {event: placement}, {event: read}, {event: mode}
-        )
+        )[0]
 
     monkeypatch.setattr(provision, "SAME_QUESTION_WITHHELD", True)
     assert lists("forward") == {}
