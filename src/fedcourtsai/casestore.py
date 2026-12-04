@@ -1185,6 +1185,23 @@ def read_document_urls(transport: ObjectTransport, case_id: str) -> dict[str, st
     return {entry["kind"]: entry["url"] for entry in json.loads(body).get("documents", [])}
 
 
+def read_truncated_document_bytes(transport: ObjectTransport, case_id: str) -> dict[str, int]:
+    """The case's truncated documents as kind -> stored text bytes, off its manifest.
+
+    Behind :func:`fedcourtsai.corpus.truncated_document_bytes_for_case`: one
+    read and no leaf bodies, as :func:`read_document_urls` is. An entry that
+    records no size is left out: nothing can be said of how much it kept.
+    """
+    body = transport.get(documents_manifest_key(case_id))
+    if body is None:
+        return {}
+    return {
+        entry["kind"]: entry["bytes"]
+        for entry in json.loads(body).get("documents", [])
+        if entry.get("truncated") and isinstance(entry.get("bytes"), int)
+    }
+
+
 def read_events(transport: ObjectTransport, case_id: str) -> list[CorpusEvent]:
     """The case's predictable events, event_id-ordered (empty if none stored)."""
     body = transport.get(events_key(case_id))
@@ -1254,6 +1271,10 @@ class _CasestoreReadSource:
     def document_urls(self, case_id: str) -> dict[str, str]:
         transport = active_transport()
         return {} if transport is None else read_document_urls(transport, case_id)
+
+    def truncated_document_bytes(self, case_id: str) -> dict[str, int]:
+        transport = active_transport()
+        return {} if transport is None else read_truncated_document_bytes(transport, case_id)
 
     def opinion_text(self, case_id: str) -> str | None:
         # Broad by design, mirroring `_best_effort` on the write side. This read

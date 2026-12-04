@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -18,8 +18,10 @@ from fedcourtsai.pipeline import moments
 from fedcourtsai.pipeline.documents import (
     KIND_ARGUMENT_TRANSCRIPT,
     KIND_MERITS_BRIEF_PETITIONER,
+    KIND_PETITION,
     clean_transcript_text,
     extract_transcript_text,
+    text_cap_for_kind,
 )
 from fedcourtsai.pipeline.ingest import CorpusRow
 from fedcourtsai.pipeline.outcome import (
@@ -186,7 +188,18 @@ def test_the_transcript_cut_is_made_after_the_clean() -> None:
     extracted = extract_transcript_text(_pdf("JUSTICE THOMAS: A question."), char_cap=1_000)
     assert (extracted.text, extracted.truncated) == ("JUSTICE THOMAS: A question.", False)
     cut = extract_transcript_text(_pdf("JUSTICE THOMAS: A question."), char_cap=10)
-    assert (cut.text, cut.truncated) == ("JUSTICE TH", True)
+    assert (cut.text, cut.truncated) == ("JUSTICE THOMAS: A qu", True)
+
+
+def test_a_transcript_keeps_twice_the_document_cap() -> None:
+    # The rebuttal closes a transcript, so the head cut every other plain-cut
+    # kind takes at the document cap would drop it from a long argument.
+    assert text_cap_for_kind(KIND_ARGUMENT_TRANSCRIPT, 150_000) == 300_000
+    assert text_cap_for_kind(KIND_PETITION, 150_000) == 150_000
+    turn = "JUSTICE THOMAS: A question."
+    assert len(turn) < 2 * 20 < 2 * len(turn)
+    whole = extract_transcript_text(_pdf(turn), char_cap=20)
+    assert (whole.text, whole.truncated) == (turn, False)
 
 
 # --- the pass --------------------------------------------------------------------
@@ -285,6 +298,118 @@ def test_the_pass_stores_each_listed_transcript_once_and_latches_its_day(
     with corpus.connect(db) as conn:
         blank = corpus.get_row(conn, cases["24-624"])
     assert blank is not None and blank.argument_transcript_at is None
+
+
+def _cut_and_reposted(tmp_path: Path, *, kept: str) -> tuple[Path, str, dict[str, Any]]:
+    """A latched case whose stored transcript is cut to ``kept``, re-posted at a new link."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    case_id = _seed(db, "25-170")["25-170"]
+    client, _ = _client(_served())
+    with client:
+        live_module.fetch_argument_transcripts(client, db, cap=5, char_cap=100, today=_TODAY)
+    with corpus.connect(db) as conn:
+        (whole,) = corpus.documents_for_case(conn, case_id)
+        assert (whole.text, whole.truncated) == ("JUSTICE ALITO: Counsel.", False)
+        corpus.upsert_documents(conn, [whole.model_copy(update={"text": kept, "truncated": True})])
+    served = _served()
+    served[_LIST_2026] = _listing(
+        _listing_row("25-170", "../argument_transcripts/2026/25-170_new.pdf", "10/05/26"),
+        session="October 05, 2026 - October 14, 2026",
+    )
+    served[f"{_HOST}/2026/25-170_new.pdf"] = served.pop(f"{_HOST}/2026/25-170.pdf")
+    return db, case_id, served
+
+
+def test_a_latched_transcript_cut_under_its_cap_is_fetched_again(tmp_path: Path) -> None:
+    # It kept 10 characters, where a transcript now keeps 40.
+    db, case_id, served = _cut_and_reposted(tmp_path, kept="JUSTICE AL")
+    client, asked = _client(served)
+    with client:
+        ledger = live_module.fetch_argument_transcripts(
+            client, db, cap=5, char_cap=20, today=_TODAY
+        )
+    assert (ledger["owed"], ledger["stored"], ledger["held"]) == (1, 1, 0)
+    # From the link the list names today, not the stored one.
+    assert f"{_HOST}/2026/25-170_new.pdf" in asked
+    with corpus.connect(db) as conn:
+        (document,) = corpus.documents_for_case(conn, case_id)
+        row = corpus.get_row(conn, case_id)
+    assert (document.text, document.truncated) == ("JUSTICE ALITO: Counsel.", False)
+    assert document.url == f"{_HOST}/2026/25-170_new.pdf"
+    assert (document.entry_date, document.fetched_at) == ("2026-10-05", _TODAY)
+    assert row is not None and row.argument_transcript_at == date(2026, 10, 5)
+    # Whole now: held, and never asked for again.
+    client, asked = _client(served)
+    with client:
+        again = live_module.fetch_argument_transcripts(client, db, cap=5, char_cap=20, today=_TODAY)
+    assert (again["owed"], again["held"]) == (0, 1)
+    assert f"{_HOST}/2026/25-170_new.pdf" not in asked
+
+
+def test_a_refetch_that_keeps_no_more_leaves_the_stored_transcript(tmp_path: Path) -> None:
+    db, case_id, served = _cut_and_reposted(tmp_path, kept="JUSTICE AL")
+    link = f"{_HOST}/2026/25-170_new.pdf"
+    with corpus.connect(db) as conn:
+        (stored,) = corpus.documents_for_case(conn, case_id)
+    # An error page served as the transcript, a reading no longer than the
+    # stored one, and a link not served: none replaces the stored text, and
+    # each leaves the case owed for the next cycle.
+    for body in (b"<html>challenge</html>", _pdf("JUSTICE AL"), None):
+        attempt = dict(served)
+        if body is None:
+            del attempt[link]
+        else:
+            attempt[link] = body
+        client, asked = _client(attempt)
+        with client:
+            ledger = live_module.fetch_argument_transcripts(
+                client, db, cap=5, char_cap=20, today=_TODAY
+            )
+        assert link in asked
+        assert (ledger["owed"], ledger["stored"], ledger["unavailable"]) == (1, 0, 1)
+        with corpus.connect(db) as conn:
+            assert corpus.documents_for_case(conn, case_id) == [stored]
+
+
+def _recheck(db: Path, served: dict[str, Any], *, char_cap: int, today: date) -> tuple[int, int]:
+    client, asked = _client(served)
+    with client:
+        ledger = live_module.fetch_argument_transcripts(
+            client, db, cap=5, char_cap=char_cap, today=today
+        )
+    assert f"{_HOST}/2026/25-170_new.pdf" not in asked
+    return cast(int, ledger["owed"]), cast(int, ledger["held"])
+
+
+def test_a_latched_transcript_is_otherwise_kept_as_stored(tmp_path: Path) -> None:
+    db, case_id, served = _cut_and_reposted(tmp_path, kept="JUSTICE AL")
+    # Cut at the transcript's own cap: another fetch would keep no more.
+    assert _recheck(db, served, char_cap=5, today=_TODAY) == (0, 1)
+    # Past the window after the argument, the row is not read at all.
+    late = date(2026, 10, 5) + timedelta(days=live_module.TRANSCRIPT_CUT_RECHECK_DAYS + 1)
+    assert _recheck(db, served, char_cap=20, today=late) == (0, 1)
+    # A reargument's row carries another day than the latched one.
+    reargued = dict(served)
+    reargued[_LIST_2026] = _listing(
+        _listing_row("25-170", "../argument_transcripts/2026/25-170_new.pdf", "10/13/26"),
+        session="October 05, 2026 - October 14, 2026",
+    )
+    assert _recheck(db, reargued, char_cap=20, today=_TODAY) == (0, 1)
+    # A whole transcript re-posted at a new link is not taken.
+    with corpus.connect(db) as conn:
+        (cut,) = corpus.documents_for_case(conn, case_id)
+        corpus.upsert_documents(conn, [cut.model_copy(update={"truncated": False})])
+    assert _recheck(db, served, char_cap=20, today=_TODAY) == (0, 1)
+
+
+def test_the_cut_read_names_truncated_rows_and_their_size(tmp_path: Path) -> None:
+    db, case_id, _ = _cut_and_reposted(tmp_path, kept="JUSTICE § ")
+    with corpus.connect(db) as conn:
+        # Bytes, not characters: the section sign is two.
+        assert corpus.truncated_document_bytes_for_case(conn, case_id) == {
+            KIND_ARGUMENT_TRANSCRIPT: 11
+        }
+        assert corpus.truncated_document_bytes_for_case(conn, "scotus/1") == {}
 
 
 def test_the_pass_backfills_one_older_terms_sittings_a_cycle(tmp_path: Path) -> None:

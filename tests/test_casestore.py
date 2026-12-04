@@ -644,3 +644,21 @@ def test_the_document_link_read_reads_the_manifest_alone() -> None:
     assert casestore.read_document_urls(t, "ca9/64512345") == stored
     assert t.gets == [casestore.documents_manifest_key("ca9/64512345")]
     assert casestore.read_document_urls(t, "ca9/1") == {}
+
+
+def test_the_cut_read_reads_the_manifest_alone() -> None:
+    t = _CountingTransport()
+    cut = _doc("argument-transcript", "§ cut").model_copy(update={"truncated": True})
+    casestore.write_documents(t, "ca9/64512345", [_doc("petition", "p"), cut])
+    t.gets.clear()
+    # Only the truncated row, at its stored size in bytes.
+    assert casestore.read_truncated_document_bytes(t, "ca9/64512345") == {"argument-transcript": 6}
+    assert t.gets == [casestore.documents_manifest_key("ca9/64512345")]
+    assert casestore.read_truncated_document_bytes(t, "ca9/1") == {}
+    # An entry recording no size says nothing of how much it kept.
+    key = casestore.documents_manifest_key("ca9/64512345")
+    manifest = json.loads(t.get(key) or b"")
+    for entry in manifest["documents"]:
+        del entry["bytes"]
+    t.put(key, json.dumps(manifest).encode())
+    assert casestore.read_truncated_document_bytes(t, "ca9/64512345") == {}

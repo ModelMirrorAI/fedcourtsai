@@ -2825,6 +2825,14 @@ class PayloadReadSource(Protocol):
         """
         ...
 
+    def truncated_document_bytes(self, case_id: str) -> dict[str, int]:
+        """The case's truncated documents as kind -> stored text size in bytes.
+
+        What :func:`truncated_document_bytes_for_case` serves: which rows were
+        cut and how much each kept, off the manifest alone.
+        """
+        ...
+
     def opinion_text(self, case_id: str) -> str | None: ...
 
 
@@ -7793,6 +7801,31 @@ def document_urls_for_case(conn: ReadConnection, case_id: str) -> dict[str, str]
             return {}
         raise
     return {str(kind): str(url) for kind, url in cur.fetchall()}
+
+
+def truncated_document_bytes_for_case(conn: ReadConnection, case_id: str) -> dict[str, int]:
+    """The case's truncated documents as kind -> the UTF-8 size of the text kept.
+
+    Whether a stored row was cut, and at what size, without its text: the
+    question a pass asks before fetching again a row cut short of its cap.
+    One manifest read under the corpus-split mode, as
+    :func:`document_urls_for_case` is. The size is in bytes, which is never
+    under the character count, so a row whose size is under a cap in characters
+    kept fewer characters than that cap allows.
+    """
+    if (source := _payload_read_source()) is not None:
+        return source.truncated_document_bytes(case_id)
+    try:
+        cur = conn.execute(
+            "SELECT kind, length(CAST(text AS BLOB)) FROM documents "
+            "WHERE case_id = ? AND truncated",
+            (case_id,),
+        )
+    except Exception as exc:
+        if "no such table" in str(exc).lower():
+            return {}
+        raise
+    return {str(kind): int(size) for kind, size in cur.fetchall()}
 
 
 def has_documents_for_case(conn: ReadConnection, case_id: str) -> bool:
