@@ -84,6 +84,7 @@ from .schemas import (
     Moment,
     PredictableEvent,
     SameQuestionList,
+    SimilarQuestionList,
     SnapshotContactScrub,
     Stage,
     StagedDecision,
@@ -722,6 +723,31 @@ def carries_same_question(event_id: str) -> bool:
     return spec is not None and spec.stage == Stage.cert
 
 
+SIMILAR_QUESTION_WITHHELD = True
+"""Whether a cell's record goes without its similar-question list of decided cases.
+
+The list (:func:`fedcourtsai.pipeline.same_question.similar_cell_lists`) is part
+of a forward merits cell's information set, which the process digest does not
+see, so it is held back as the authorship tally is
+(:data:`AUTHORSHIP_TALLY_WITHHELD`) until the re-bless whose prompt tells cells
+about it, which flips this and registers the harness boundary. While held, no
+list is built for a cell and none is read. A replay cell is given none either
+way, since the list reads each judgment as the row carries it now.
+"""
+
+
+def carries_similar_question(event_id: str) -> bool:
+    """Whether a cell for ``event_id`` is given its similar-question list.
+
+    The merits stage's moments alone: the list holds what the Court did on
+    questions like the cell's, which is what a merits forecast is about. A cert
+    cell reads the petitions pending on its question instead
+    (:func:`carries_same_question`).
+    """
+    spec = moments.spec_for(event_id)
+    return spec is not None and spec.stage == Stage.merits
+
+
 def carries_authorship_tally(event_id: str) -> bool:
     """Whether a cell for ``event_id`` is given the Term's authorship tally.
 
@@ -1347,6 +1373,7 @@ class RecordWrite:
     related: tuple[RelatedPlacement, ...] = ()
     authorship_tally: AuthorshipTally | None = None
     same_question: SameQuestionList | None = None
+    similar_question: SimilarQuestionList | None = None
     trial: TrialRecord | None = None
 
 
@@ -1361,6 +1388,7 @@ def write_cell_record(  # noqa: PLR0913 - one record, each optional part a keywo
     related: Sequence[RelatedPlacement] = (),
     authorship_tally: AuthorshipTally | None = None,
     same_question: SameQuestionList | None = None,
+    similar_question: SimilarQuestionList | None = None,
     trial: TrialRecord | None = None,
     decided_before: str | None = None,
     anchor_pool: AnchorPool | None = None,
@@ -1378,7 +1406,9 @@ def write_cell_record(  # noqa: PLR0913 - one record, each optional part a keywo
     ``authorship_tally`` is given and not held back
     (:data:`AUTHORSHIP_TALLY_WITHHELD`), ``authorship-tally.json``, and, where
     ``same_question`` is given and not held back (:data:`SAME_QUESTION_WITHHELD`),
-    ``same-question.json``, and, where ``trial`` is given (a trial-stage cell,
+    ``same-question.json``, and, where ``similar_question`` is given and not held
+    back (:data:`SIMILAR_QUESTION_WITHHELD`), ``similar-questions.json``, and,
+    where ``trial`` is given (a trial-stage cell,
     :func:`fedcourtsai.pipeline.trial_record.build`), ``trial.json``, and, where a
     transcript is staged,
     ``argument-features.json`` parsed from it (:func:`staged_argument_features`).
@@ -1436,6 +1466,7 @@ def write_cell_record(  # noqa: PLR0913 - one record, each optional part a keywo
         _clear_dir(paths.related_dir)
         paths.authorship_tally.unlink(missing_ok=True)
         paths.same_question.unlink(missing_ok=True)
+        paths.similar_question.unlink(missing_ok=True)
         paths.trial_record.unlink(missing_ok=True)
         paths.argument_features.unlink(missing_ok=True)
         clear_opinion_slot(paths)
@@ -1561,6 +1592,11 @@ def write_cell_record(  # noqa: PLR0913 - one record, each optional part a keywo
     )
     if same_question_written and same_question is not None:
         write_raw_json(paths.same_question, same_question.model_dump(mode="json"))
+    similar_question_written = (
+        similar_question is not None and snapshot_dest is None and not SIMILAR_QUESTION_WITHHELD
+    )
+    if similar_question_written and similar_question is not None:
+        write_raw_json(paths.similar_question, similar_question.model_dump(mode="json"))
     trial_written = trial is not None and snapshot_dest is None
     if trial_written and trial is not None:
         write_raw_json(paths.trial_record, trial.model_dump(mode="json"))
@@ -1572,6 +1608,7 @@ def write_cell_record(  # noqa: PLR0913 - one record, each optional part a keywo
         related=tuple(related) if snapshot_dest is None else (),
         authorship_tally=authorship_tally if tally_written else None,
         same_question=same_question if same_question_written else None,
+        similar_question=similar_question if similar_question_written else None,
         trial=trial if trial_written else None,
     )
 

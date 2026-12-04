@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "SimilarQuestionEntry": {
+      "additionalProperties": false,
+      "description": "One decided merits case on a similar-question list: identifiers and judgment, no text.",
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "decided": {
+          "description": "The docket date of the disposition, before the cutoff",
+          "format": "date",
+          "title": "Decided",
+          "type": "string"
+        },
+        "docket_number": {
+          "title": "Docket Number",
+          "type": "string"
+        },
+        "judgment": {
+          "description": "What the Court did to the judgment below (a `Judgment` value), as the corpus row carries it",
+          "title": "Judgment",
+          "type": "string"
+        },
+        "score": {
+          "description": "The TF-IDF cosine with the listing case",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "docket_number",
+        "case_id",
+        "score",
+        "judgment",
+        "decided"
+      ],
+      "title": "SimilarQuestionEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One merits cell's decided cases on similar questions (``record/similar-questions.json``).",
+  "properties": {
+    "case_id": {
+      "description": "The listing case's id",
+      "title": "Case Id",
+      "type": "string"
+    },
+    "cases": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/SimilarQuestionEntry"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Best first, a case raising the listing case's own question left off; `null` where the listing case has no stored questions presented docketed before the cutoff to match on",
+      "title": "Cases"
+    },
+    "cutoff": {
+      "description": "Exclusive: only cases decided before this day are listed, and only texts docketed before it are weighted",
+      "format": "date",
+      "title": "Cutoff",
+      "type": "string"
+    },
+    "decided": {
+      "description": "Cases decided before the cutoff, after argument or with an opinion, with a stored questions presented: the pool the list is drawn from",
+      "minimum": 0,
+      "title": "Decided",
+      "type": "integer"
+    },
+    "earliest_decided": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The earliest decision in the pool, which holds nothing decided before it: an empty list says no case since then reads alike, not that none ever did; `null` where the pool is empty",
+      "title": "Earliest Decided"
+    },
+    "event_id": {
+      "description": "The cell's event, whose moment set the cutoff",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "floor": {
+      "description": "The least score a case had to reach to be listed",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Floor",
+      "type": "number"
+    },
+    "limit": {
+      "description": "The most cases a list holds",
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "case_id",
+    "event_id",
+    "cutoff",
+    "floor",
+    "limit",
+    "decided",
+    "earliest_decided",
+    "cases"
+  ],
+  "title": "SimilarQuestionList",
+  "type": "object"
+}

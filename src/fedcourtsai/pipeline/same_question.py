@@ -48,6 +48,42 @@ predict plan job runs (``fedcourts same-question-lists``); provisioning stages a
 cell's own list as ``record/same-question.json`` for a forward cell, behind the
 harness boundary ``cert-same-question-list``
 (:data:`fedcourtsai.provision.SAME_QUESTION_WITHHELD` holds it back when set).
+
+**Decided cases on similar questions.** A merits cell wants a different list
+from the same index: not the petitions waiting on its question, but the cases
+the Court has decided whose question reads most like its own, each with what
+the Court did to the judgment below. :func:`similar_decided_cases` ranks the
+indexed cases the Court decided before the cutoff, after argument or with an
+opinion (:data:`SIMILAR_METHODS`: an ordinary GVR says nothing about the
+question it was held for), and keeps the best :data:`SIMILAR_LIMIT` that reach
+:data:`SIMILAR_FLOOR`. The pool is the decided cases the index holds: those in
+the labeling frame with a stored questions presented, which leaves out most
+cases decided before the Court's docket carried the text. Each docket is its
+own entry, so the members of a consolidated decision can take more than one
+place on a list.
+
+The floor is far below the same-question threshold because the two lists ask
+different things. A petition raising the *same* question shares most of its
+weighted terms with the listing one; a decided case on the same statute or
+doctrine shares a few, and scores a fraction of what a companion petition
+does. The floor is chosen from an informal, unblinded single-grader reading of
+each pending merits case's best match: at the floor or above about half the
+best matches were on the same doctrine or statute and nearly all the rest on a
+neighbouring question in the same area of law, and below it about half were
+unrelated. That reading is not a precision estimate, and it read best matches
+only. The limit is a cap with no reading behind it: at the floor few cases
+have more than three. A case scoring :data:`DEFAULT_THRESHOLD` or above is
+left off: at that score it raises the cell's own question, so it is a
+companion, and a companion decided on a docket of its own while the cell's row
+still reads pending would hand the cell its own outcome. :func:`similar_census`
+(``fedcourts similar-questions --census``) counts what each cut lists on the
+corpus as it stands.
+
+:func:`similar_cell_lists` builds one :class:`SimilarQuestionList` per
+merits-stage cell; provisioning stages it as ``record/similar-questions.json``
+for a forward cell once :data:`fedcourtsai.provision.SIMILAR_QUESTION_WITHHELD`
+is cleared, which it is not: no prompt names the file, and no harness boundary
+dates the cells that would read it.
 """
 
 from __future__ import annotations
@@ -64,7 +100,14 @@ from typing import Final
 from pydantic import BaseModel, ConfigDict, Field
 
 from .. import corpus
-from ..schemas import SameQuestionEntry, SameQuestionList, SameQuestionLists
+from ..schemas import (
+    MeritsDecisionMethod,
+    SameQuestionEntry,
+    SameQuestionList,
+    SameQuestionLists,
+    SimilarQuestionEntry,
+    SimilarQuestionList,
+)
 from .documents import questions_presented_extract
 from .prefetch import prefetch_by_case
 from .vide_links import vide_docket_numbers
@@ -77,6 +120,24 @@ DEFAULT_THRESHOLD: Final = 0.5
 
 #: The default number of matches listed for one petition.
 DEFAULT_LIMIT: Final = 10
+
+#: The least score a decided case must reach to be listed as a similar question.
+SIMILAR_FLOOR: Final = 0.05
+
+#: The most decided cases listed for one merits case.
+SIMILAR_LIMIT: Final = 3
+
+#: How a decided case must have been decided to be listed: after argument, or
+#: with an opinion. A summary order (the ordinary GVR) and an unclassified
+#: decision are left out.
+SIMILAR_METHODS: Final = frozenset(
+    [
+        MeritsDecisionMethod.argued_signed.value,
+        MeritsDecisionMethod.argued_per_curiam.value,
+        MeritsDecisionMethod.summary_opinion.value,
+        MeritsDecisionMethod.dig.value,
+    ]
+)
 
 _WORD_RE = re.compile(r"[a-z0-9§]+(?:[.'][a-z0-9]+)*")
 
@@ -187,6 +248,9 @@ class Petition:
     resolved: date | None
     disposition: str | None
     text: str
+    judgment: str | None = None
+    decided: date | None = None
+    method: str | None = None
 
 
 def read_petitions(conn: corpus.ReadConnection) -> list[Petition]:
@@ -194,7 +258,9 @@ def read_petitions(conn: corpus.ReadConnection) -> list[Petition]:
 
     The frame is the QP labeling extract's (:func:`.documents.questions_presented_extract`):
     the live slice's modern discretionary-cert petitions. A petition's
-    resolution date is its cert grant or denial, else its termination.
+    resolution date is its cert grant or denial, else its termination. A granted
+    one carries its merits judgment, the day of it and how it was decided where
+    the row holds them, which is what the similar-question list reads.
     """
     extract = questions_presented_extract(conn)
     rows = {row.case_id: row for row in corpus.iter_rows(conn, court="scotus", live_slice=True)}
@@ -211,6 +277,9 @@ def read_petitions(conn: corpus.ReadConnection) -> list[Petition]:
                 resolved=row.date_cert_granted or row.date_cert_denied or row.date_decided,
                 disposition=str(row.disposition) if row.disposition else None,
                 text=qp.text,
+                judgment=row.merits_judgment,
+                decided=row.merits_decided,
+                method=row.merits_decision_method,
             )
         )
     return petitions
@@ -380,6 +449,17 @@ class CellCutoff:
     cutoff: date
 
 
+def listable(index: QuestionIndex, cell: CellCutoff) -> bool:
+    """Whether the cell's own case has a text docketed before its cutoff to match on."""
+    own = index.petitions.get(cell.case_id)
+    return (
+        own is not None
+        and own.docketed is not None
+        and own.docketed < cell.cutoff
+        and cell.case_id in index.vectors
+    )
+
+
 def cell_lists(
     frame: QuestionFrame,
     cells: Iterable[CellCutoff],
@@ -397,18 +477,11 @@ def cell_lists(
     out: dict[int, SameQuestionList] = {}
     for position, cell in sorted(enumerate(given), key=lambda pair: pair[1].cutoff):
         index = frame.index(cell.cutoff)
-        own = index.petitions.get(cell.case_id)
-        listable = (
-            own is not None
-            and own.docketed is not None
-            and own.docketed < cell.cutoff
-            and cell.case_id in index.vectors
-        )
         petitions = (
             same_question_petitions(
                 index, cell.case_id, cell.cutoff, threshold=threshold, limit=limit
             )
-            if listable
+            if listable(index, cell)
             else None
         )
         out[position] = SameQuestionList(
@@ -425,6 +498,249 @@ def cell_lists(
             petitions=petitions,
         )
     return SameQuestionLists(lists=[out[position] for position in range(len(given))])
+
+
+def decided_before(petition: Petition, cutoff: date) -> bool:
+    """Whether ``petition`` is in the similar-question pool as of ``cutoff``, exclusive.
+
+    Decided before the cutoff, after argument or with an opinion
+    (:data:`SIMILAR_METHODS`), and docketed before it. A judgment with no date
+    cannot be placed before any cutoff, so it is out.
+    """
+    return (
+        petition.judgment is not None
+        and petition.decided is not None
+        and petition.decided < cutoff
+        and petition.method in SIMILAR_METHODS
+        and petition.docketed is not None
+        and petition.docketed < cutoff
+    )
+
+
+def similar_decided_cases(
+    index: QuestionIndex,
+    case_id: str,
+    cutoff: date,
+    *,
+    floor: float = SIMILAR_FLOOR,
+    limit: int = SIMILAR_LIMIT,
+) -> list[SimilarQuestionEntry]:
+    """The cases decided before ``cutoff`` whose question scores at least ``floor``, best first.
+
+    The cutoff is exclusive, so a case decided on the cutoff day is not listed:
+    the list never carries a judgment the cell's moment could not have seen. A
+    case scoring :data:`DEFAULT_THRESHOLD` or above is not listed either,
+    whatever ``floor`` says: it raises the same question, which makes it a
+    companion whose judgment may be the listing case's own.
+    """
+    scored = []
+    for other, score in index.scores(case_id).items():
+        p = index.petitions[other]
+        if score < floor or score >= DEFAULT_THRESHOLD or not decided_before(p, cutoff):
+            continue
+        if p.judgment is None or p.decided is None:  # what `decided_before` admits has both
+            continue
+        scored.append((score, p.docket_number, p.case_id, p.judgment, p.decided))
+    scored.sort(key=lambda item: (-item[0], item[1]))
+    return [
+        SimilarQuestionEntry(
+            docket_number=number,
+            case_id=other,
+            score=round(min(score, 1.0), 4),
+            judgment=judgment,
+            decided=decided,
+        )
+        for score, number, other, judgment, decided in scored[:limit]
+    ]
+
+
+def similar_cell_lists(
+    frame: QuestionFrame,
+    cells: Iterable[CellCutoff],
+    *,
+    floor: float = SIMILAR_FLOOR,
+    limit: int = SIMILAR_LIMIT,
+) -> list[SimilarQuestionList]:
+    """Each merits cell's similar-question list at its own cutoff, in the order given.
+
+    Walked by cutoff as :func:`cell_lists` walks, one index per month.
+    ``decided`` counts the pool as of the cell's cutoff, the cell's own case
+    left out.
+    """
+    given = list(cells)
+    out: dict[int, SimilarQuestionList] = {}
+    for position, cell in sorted(enumerate(given), key=lambda pair: pair[1].cutoff):
+        index = frame.index(cell.cutoff)
+        pool = [
+            decided
+            for case_id in index.vectors
+            if case_id != cell.case_id
+            and decided_before(index.petitions[case_id], cell.cutoff)
+            and (decided := index.petitions[case_id].decided) is not None
+        ]
+        out[position] = SimilarQuestionList(
+            case_id=cell.case_id,
+            event_id=cell.event_id,
+            cutoff=cell.cutoff,
+            floor=floor,
+            limit=limit,
+            decided=len(pool),
+            earliest_decided=min(pool, default=None),
+            cases=(
+                similar_decided_cases(index, cell.case_id, cell.cutoff, floor=floor, limit=limit)
+                if listable(index, cell)
+                else None
+            ),
+        )
+    return [out[position] for position in range(len(given))]
+
+
+#: The scores the census counts neighbours at.
+CENSUS_THRESHOLDS: Final = (0.5, 0.3, 0.2, 0.15, 0.1, 0.07, 0.05)
+
+#: The best-N cuts the census counts neighbours at, each at the floor.
+CENSUS_LIMITS: Final = (1, 3, 5)
+
+
+@dataclass(frozen=True)
+class MeritsPopulation:
+    """The live slice's merits proceedings: how many are decided, and which are open."""
+
+    judged: int
+    pending: tuple[str, ...]
+
+
+def read_merits_population(conn: corpus.ReadConnection, *, today: date) -> MeritsPopulation:
+    """Count the rows carrying a merits judgment, and name the pending merits cases.
+
+    Pending is a granted row whose merits proceeding is open
+    (:func:`corpus.opens_merits_proceeding`) with neither a judgment nor a
+    termination, and not stale (:func:`corpus.is_stale_unparsed_grant`): the
+    most cases a forward merits cell can be minted for, since the predict scope
+    and the open event are not asked. Both are read off the rows
+    as stored now: ``today`` bounds staleness alone, so the population is not
+    the one of an earlier day.
+    """
+    judged = 0
+    pending = []
+    for row in corpus.iter_rows(conn, court="scotus", live_slice=True):
+        if row.merits_judgment is not None:
+            judged += 1
+        elif (
+            corpus.opens_merits_proceeding(row)
+            and row.merits_terminated is None
+            and not corpus.is_stale_unparsed_grant(row, today=today)
+        ):
+            pending.append(row.case_id)
+    return MeritsPopulation(judged=judged, pending=tuple(sorted(pending)))
+
+
+class SimilarCensusCut(BaseModel):
+    """How many pending merits cases one cut gives a list, and how many cases it lists."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cases: int = Field(ge=0, description="Pending merits cases with at least one decided case")
+    listed: int = Field(ge=0, description="Decided cases listed across them")
+
+
+class SimilarCensusBest(BaseModel):
+    """One pending merits case's best decided match: identifiers and a score."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    docket_number: str
+    best: str | None = Field(description="The best-scoring decided case's docket number")
+    score: float = Field(ge=0, le=1)
+
+
+class SimilarCensus(BaseModel):
+    """What the similar-question list would hold for every pending merits case, at several cuts."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    judged: int = Field(
+        ge=0, description="Live-slice rows carrying a merits judgment, as stored now"
+    )
+    judged_with_text: int = Field(
+        ge=0,
+        description="Of `judged`, indexed: in the labeling frame with a stored questions "
+        "presented, docketed before the end of the cutoff's month",
+    )
+    decided: int = Field(
+        ge=0,
+        description="Of `judged_with_text`, decided before the cutoff after argument or with "
+        "an opinion: the pool",
+    )
+    pending: int = Field(ge=0, description="Pending merits cases, as stored now")
+    pending_with_text: int = Field(
+        ge=0,
+        description="Of `pending`, indexed with a stored questions presented docketed "
+        "before the cutoff",
+    )
+    at_threshold: dict[str, SimilarCensusCut] = Field(
+        description="By least score, with no limit on a list's length"
+    )
+    best_n: dict[str, SimilarCensusCut] = Field(
+        description="By list length, each list held to the floor"
+    )
+    floor: float = Field(ge=0, le=1, description="The floor the `best_n` cuts are held to")
+    best: list[SimilarCensusBest] = Field(
+        description="Each pending case with a text, best score first"
+    )
+
+
+def similar_census(
+    index: QuestionIndex,
+    population: MeritsPopulation,
+    cutoff: date,
+    *,
+    floor: float = SIMILAR_FLOOR,
+) -> SimilarCensus:
+    """Measure the similar-question list over the pending merits cases, as of ``cutoff``.
+
+    Each cut is read through :func:`similar_decided_cases`, so it counts exactly
+    what a list at that floor and limit holds. The pool and the scores are cut
+    at ``cutoff``; the population is as stored now
+    (:func:`read_merits_population`).
+    """
+    cell = [
+        case_id
+        for case_id in population.pending
+        if listable(index, CellCutoff(case_id=case_id, event_id="", cutoff=cutoff))
+    ]
+    everything = max(len(index.vectors), 1)
+
+    def cut(least: float, limit: int) -> SimilarCensusCut:
+        kept = [
+            len(similar_decided_cases(index, case_id, cutoff, floor=least, limit=limit))
+            for case_id in cell
+        ]
+        return SimilarCensusCut(cases=sum(1 for n in kept if n), listed=sum(kept))
+
+    best = []
+    for case_id in cell:
+        top = similar_decided_cases(index, case_id, cutoff, floor=0.0, limit=1)
+        best.append(
+            SimilarCensusBest(
+                docket_number=index.petitions[case_id].docket_number,
+                best=top[0].docket_number if top else None,
+                score=top[0].score if top else 0.0,
+            )
+        )
+    best.sort(key=lambda item: (-item.score, item.docket_number))
+    with_text = [p for case_id, p in index.petitions.items() if case_id in index.vectors]
+    return SimilarCensus(
+        judged=population.judged,
+        judged_with_text=sum(1 for p in with_text if p.judgment is not None),
+        decided=sum(1 for p in with_text if decided_before(p, cutoff)),
+        pending=len(population.pending),
+        pending_with_text=len(cell),
+        at_threshold={f"{least:g}": cut(least, everything) for least in CENSUS_THRESHOLDS},
+        best_n={str(limit): cut(floor, limit) for limit in CENSUS_LIMITS},
+        floor=floor,
+        best=best,
+    )
 
 
 class VideAgreement(BaseModel):

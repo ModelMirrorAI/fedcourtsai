@@ -79,6 +79,7 @@ from ..schemas import (
     PredictableEvent,
     PredictorConfig,
     SameQuestionList,
+    SimilarQuestionList,
     Stage,
     TrialRecord,
     UsageRole,
@@ -282,6 +283,7 @@ def _provision_record(  # noqa: PLR0913
     *,
     authorship_tally: AuthorshipTally | None = None,
     same_question_list: SameQuestionList | None = None,
+    similar_question_list: SimilarQuestionList | None = None,
     anchor_pool: provision.AnchorPool | None = None,
     statpack_digest: str | None = None,
     trial: TrialRecord | None = None,
@@ -292,7 +294,8 @@ def _provision_record(  # noqa: PLR0913
     mode and conditioning, and the documents cut with the snapshot — through the
     same placement and writer ``provision-snapshot`` uses, contact scrubs,
     the ``Vide``-linked companions under ``record/related/``, a merits cell's
-    authorship tally, a cert cell's same-question list and its frozen anchor,
+    authorship tally and similar-question list, a cert cell's same-question list
+    and its frozen anchor,
     a forward trial cell's ``trial.json``,
     and the statpack build every predict cell was placed against, included. A
     cascade that wrote only the snapshot would hand the agent no frozen mode,
@@ -318,6 +321,7 @@ def _provision_record(  # noqa: PLR0913
             ],
             authorship_tally=authorship_tally,
             same_question=same_question_list,
+            similar_question=similar_question_list,
             anchor_pool=anchor_pool,
             statpack_digest=statpack_digest,
             trial=trial,
@@ -454,39 +458,47 @@ def _read_authorship_tallies(
     return found
 
 
-def _read_same_question_lists(
+def _read_question_lists(
     db_path: Path,
     backend: corpus.CorpusBackend,
     case_id: str,
     placed: Mapping[str, provision.Placement | None],
     reads: Mapping[str, provision.CellRead],
     modes: Mapping[str, str],
-) -> dict[str, SameQuestionList]:
-    """Each placed forward cert target's same-question list, as the plan job builds it.
+) -> tuple[dict[str, SameQuestionList], dict[str, SimilarQuestionList]]:
+    """Each placed forward target's question list, as the plan job builds it.
 
-    Read only where the list is not held back and some target carries one. An
-    uncut cell's list is cut at the day after its snapshot, where the plan job
-    cuts at the day after the plan: the cascade's fixture corpus has no today.
+    A cert target's same-question list and a merits target's similar-question
+    list, by event, each read only where it is not held back and some target
+    carries one; one read of the frame serves both. An uncut cell's list is cut
+    at the day after its snapshot, where the plan job cuts at the day after the
+    plan: the cascade's fixture corpus has no today.
     """
-    if provision.SAME_QUESTION_WITHHELD:
-        return {}
-    wanted = [
-        same_question.CellCutoff(
-            case_id=case_id,
-            event_id=event_id,
-            cutoff=reads[event_id].cutoff or placement.snapshot_date + timedelta(days=1),
-        )
-        for event_id, placement in placed.items()
-        if placement is not None
-        and modes[event_id] == "forward"
-        and provision.carries_same_question(event_id)
-    ]
-    if not wanted:
-        return {}
+
+    def wanted(held_back: bool, carries: Callable[[str], bool]) -> list[same_question.CellCutoff]:
+        if held_back:
+            return []
+        return [
+            same_question.CellCutoff(
+                case_id=case_id,
+                event_id=event_id,
+                cutoff=reads[event_id].cutoff or placement.snapshot_date + timedelta(days=1),
+            )
+            for event_id, placement in placed.items()
+            if placement is not None and modes[event_id] == "forward" and carries(event_id)
+        ]
+
+    same = wanted(provision.SAME_QUESTION_WITHHELD, provision.carries_same_question)
+    similar = wanted(provision.SIMILAR_QUESTION_WITHHELD, provision.carries_similar_question)
+    if not same and not similar:
+        return {}, {}
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         petitions = same_question.read_petitions(conn)
-    lists = same_question.cell_lists(same_question.QuestionFrame(petitions), wanted)
-    return {item.event_id: item for item in lists.lists}
+    frame = same_question.QuestionFrame(petitions)
+    return (
+        {item.event_id: item for item in same_question.cell_lists(frame, same).lists},
+        {item.event_id: item for item in same_question.similar_cell_lists(frame, similar)},
+    )
 
 
 def _cell_mode(event: corpus.CorpusEvent, row: corpus.CorpusRow) -> str:
@@ -1198,6 +1210,7 @@ def run_cascade(  # noqa: PLR0913 - the cell contract's independent knobs, one a
             related.get(event_id, ()),
             authorship_tally=tallies.get(event_id),
             same_question_list=same_question_lists.get(event_id),
+            similar_question_list=similar_question_lists.get(event_id),
             anchor_pool=(
                 anchor_pool
                 if provision.freezes_cert_anchor(case_paths.event(event_id).event_file, event_id)
@@ -1216,7 +1229,7 @@ def run_cascade(  # noqa: PLR0913 - the cell contract's independent knobs, one a
     related = _read_related(corpus_db_path, chosen_backend, case_id, placed)
     modes = {ev.event_id: _cell_mode(ev, row) for ev in targets}
     tallies = _read_authorship_tallies(corpus_db_path, chosen_backend, placed, reads, modes)
-    same_question_lists = _read_same_question_lists(
+    same_question_lists, similar_question_lists = _read_question_lists(
         corpus_db_path, chosen_backend, case_id, placed, reads, modes
     )
 

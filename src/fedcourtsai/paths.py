@@ -347,6 +347,13 @@ class CasePaths:
         return self.record / "same-question.json"
 
     @property
+    def similar_question(self) -> Path:
+        # A merits cell's list of decided cases on similar questions, cut to its
+        # moment (`pipeline.same_question.similar_cell_lists`). Gitignored with
+        # the rest of record/.
+        return self.record / "similar-questions.json"
+
+    @property
     def trial_record(self) -> Path:
         # A trial-stage cell's judge, briefing entries and related dockets, read
         # off its own snapshot and the watchlist (`pipeline.trial_record.build`).

@@ -697,6 +697,7 @@ from .schemas import (
     SalienceReplay,
     SameQuestionList,
     SameQuestionLists,
+    SimilarQuestionList,
     Stage,
     StagedOpinion,
     StatPack,
@@ -9541,7 +9542,7 @@ def same_question_lists_cmd(
         ),
     ] = None,
 ) -> None:
-    """Build a round's same-question lists, one per cert-stage cell. Read-only on the corpus.
+    """Build a round's question lists, one per cell that carries one. Read-only on the corpus.
 
     For each distinct `(case, event)` of the matrix whose moment is on the cert
     stage (`provision.carries_same_question`), the list is cut where the cell
@@ -9549,7 +9550,11 @@ def same_question_lists_cmd(
     declares one, else at the day after `--today`. One read of the QP frame
     serves every cell (`pipeline/same_question.py`). Writes the lists file
     `provision-snapshot --same-question-file` stages from, and echoes counts
-    only. A matrix that cannot be read exits 2, a missing corpus 1.
+    only. A merits-stage cell (`provision.carries_similar_question`) gets its
+    similar-question list of decided cases in the same file, cut the same way,
+    unless that list is held back (`provision.SIMILAR_QUESTION_WITHHELD`), as it
+    is: then none is built. A matrix that cannot be read exits 2, a missing
+    corpus 1.
     """
     try:
         day = date.fromisoformat(today) if today else datetime.now(UTC).date()
@@ -9563,6 +9568,10 @@ def same_question_lists_cmd(
                 (ids.case_id(str(cell["court"]), int(cell["docket"])), str(cell["event_id"]))
                 for cell in entries
                 if provision.carries_same_question(str(cell["event_id"]))
+                or (
+                    not provision.SIMILAR_QUESTION_WITHHELD
+                    and provision.carries_similar_question(str(cell["event_id"]))
+                )
             }
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -9589,7 +9598,16 @@ def same_question_lists_cmd(
                 )
             )
         petitions = same_question.read_petitions(conn) if cells else []
-    lists = same_question.cell_lists(same_question.QuestionFrame(petitions), cells)
+    frame = same_question.QuestionFrame(petitions)
+    lists = same_question.cell_lists(
+        frame, [cell for cell in cells if provision.carries_same_question(cell.event_id)]
+    )
+    lists = SameQuestionLists(
+        lists=lists.lists,
+        similar=same_question.similar_cell_lists(
+            frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
+        ),
+    )
     write_raw_json(out, lists.model_dump(mode="json"))
     listed = [item for item in lists.lists if item.petitions is not None]
     typer.echo(
@@ -9598,6 +9616,13 @@ def same_question_lists_cmd(
         f"match(es) listed, {len(petitions)} petition(s) in the frame -> {out}",
         err=True,
     )
+    if lists.similar:
+        typer.echo(
+            f"same-question-lists: {len(lists.similar)} merits cell(s), "
+            f"{sum(1 for item in lists.similar if item.cases)} with a decided case listed, "
+            f"{sum(len(item.cases or []) for item in lists.similar)} listed in all",
+            err=True,
+        )
 
 
 @app.command("same-question")
@@ -9702,6 +9727,109 @@ def same_question_cmd(
                 "lists": lists,
                 "vide_check": agreement.model_dump(mode="json") if agreement else None,
             }
+        )
+    )
+
+
+@app.command("similar-questions")
+def similar_questions_cmd(
+    docket: Annotated[
+        list[str] | None,
+        typer.Option("--docket", help="A case's docket number to list decided cases for."),
+    ] = None,
+    as_of: Annotated[
+        str | None,
+        typer.Option("--as-of", help="Cutoff date (YYYY-MM-DD) for the lists. Default: today."),
+    ] = None,
+    floor: Annotated[
+        float,
+        typer.Option("--floor", min=0.0, max=1.0, help="Least score a decided case must reach."),
+    ] = same_question.SIMILAR_FLOOR,
+    limit: Annotated[
+        int, typer.Option("--limit", min=1, help="Most decided cases listed for one case.")
+    ] = same_question.SIMILAR_LIMIT,
+    census: Annotated[
+        bool,
+        typer.Option(
+            "--census",
+            help="Also measure the list over every pending merits case, at several cuts.",
+        ),
+    ] = False,
+) -> None:
+    """List decided merits cases on questions like a docket's, by QP text similarity. Read-only.
+
+    Reads the index `same-question` reads (`pipeline/same_question.py`) and,
+    for each `--docket`, lists the cases the Court decided by `--as-of`, after
+    argument or with an opinion, whose cosine with the docket's questions
+    presented reaches `--floor`: the best `--limit`, each with its judgment and
+    the day of it. `--census` counts, over every pending merits case, how many
+    get a list and how many cases are listed at several thresholds and list
+    lengths, and names each one's best match; its population is the rows as
+    stored now, whatever `--as-of` says. Counts and identifiers only,
+    never filing text. JSON `{"lists", "census"}` to stdout; a malformed date
+    exits 2, a missing corpus 1.
+    """
+    try:
+        day = date.fromisoformat(as_of) if as_of else datetime.now(UTC).date()
+    except ValueError:
+        typer.echo(f"similar-questions: --as-of {as_of!r} is not a YYYY-MM-DD date.", err=True)
+        raise typer.Exit(code=2) from None
+    # `--as-of` is inclusive; the lists' cutoff, like a cell's, is exclusive.
+    cutoff = day + timedelta(days=1)
+    settings = get_settings()
+    db_path = corpus.corpus_db_path(settings.corpus_root)
+    if settings.corpus_backend != "ranged" and not db_path.exists():
+        typer.echo(
+            f"the corpus database is missing at {db_path}; provision it (fedcourts corpus-pull) "
+            "before matching questions.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    with corpus.connect_readonly(db_path, backend=settings.corpus_backend) as conn:
+        petitions = same_question.read_petitions(conn)
+        population = same_question.read_merits_population(conn, today=day) if census else None
+    by_number = {
+        corpus.normalize_docket_number(p.docket_number) or p.docket_number: p.case_id
+        for p in petitions
+    }
+    index = same_question.QuestionFrame(petitions).index(cutoff)
+    lists: dict[str, list[dict[str, object]] | None] = {}
+    for number in docket or []:
+        normalized = corpus.normalize_docket_number(number) or number
+        case_id = by_number.get(normalized)
+        if case_id is None or not same_question.listable(
+            index, same_question.CellCutoff(case_id=case_id, event_id="", cutoff=cutoff)
+        ):
+            lists[normalized] = None
+            typer.echo(
+                f"{normalized}: no stored questions presented in the frame by {day.isoformat()}",
+                err=True,
+            )
+            continue
+        entries = same_question.similar_decided_cases(
+            index, case_id, cutoff, floor=floor, limit=limit
+        )
+        lists[normalized] = [entry.model_dump(mode="json") for entry in entries]
+        typer.echo(
+            f"{normalized}: {len(entries)} decided case(s) at {floor} or above (at most {limit})",
+            err=True,
+        )
+    measured = (
+        same_question.similar_census(index, population, cutoff, floor=floor)
+        if population is not None
+        else None
+    )
+    if measured is not None:
+        typer.echo(
+            f"similar-questions: {measured.judged} judged row(s), {measured.judged_with_text} "
+            f"with stored questions presented, {measured.decided} in the pool by "
+            f"{day.isoformat()}; {measured.pending} pending merits case(s), "
+            f"{measured.pending_with_text} with stored questions presented",
+            err=True,
+        )
+    typer.echo(
+        json.dumps(
+            {"lists": lists, "census": measured.model_dump(mode="json") if measured else None}
         )
     )
 
@@ -24190,6 +24318,55 @@ def _echo_staged_lists(case: str, written: provision.RecordWrite, paths: CasePat
             f"{'no stored questions presented' if listed is None else len(listed)} "
             f"-> {paths.same_question}"
         )
+    if written.similar_question is not None:
+        # Counts only, as for the same-question list.
+        decided = written.similar_question.cases
+        typer.echo(
+            f"{case} similar-question cases decided before "
+            f"{written.similar_question.cutoff.isoformat()}: "
+            f"{'no stored questions presented' if decided is None else len(decided)} "
+            f"-> {paths.similar_question}"
+        )
+
+
+def _read_similar_question(
+    lists_file: Path, case: str, event: str, *, cutoff: date | None, mode: str
+) -> SimilarQuestionList | None:
+    """A merits cell's own similar-question list, out of the round's lists file.
+
+    Read on the terms a cert cell's same-question list is
+    (:func:`_read_same_question`): nothing while the list is held back
+    (:data:`provision.SIMILAR_QUESTION_WITHHELD`), for a moment that carries
+    none, or for a replay cell, and a cell placed at its moment takes its list
+    only where the list was cut at the same day.
+    """
+    if (
+        provision.SIMILAR_QUESTION_WITHHELD
+        or not provision.carries_similar_question(event)
+        or mode != "forward"
+    ):
+        return None
+    try:
+        lists = SameQuestionLists.model_validate_json(lists_file.read_bytes())
+    except (OSError, ValidationError) as exc:
+        typer.echo(
+            f"::warning::no similar-question list: {lists_file} unreadable ({exc})", err=True
+        )
+        return None
+    found = next(
+        (item for item in lists.similar if item.case_id == case and item.event_id == event), None
+    )
+    if found is None:
+        typer.echo(f"::warning::no similar-question list for {case} {event}", err=True)
+        return None
+    if cutoff is not None and found.cutoff != cutoff:
+        typer.echo(
+            f"::warning::no similar-question list: {case} {event} is cut at "
+            f"{cutoff.isoformat()}, its list at {found.cutoff.isoformat()}",
+            err=True,
+        )
+        return None
+    return found
 
 
 def _read_same_question(
@@ -24669,6 +24846,11 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
             related=related,
             authorship_tally=tally,
             same_question=listed,
+            similar_question=(
+                _read_similar_question(same_question_file, case, event, cutoff=cutoff, mode=mode)
+                if event and out is None and same_question_file is not None
+                else None
+            ),
             trial=(
                 _read_trial_record(case, event, placement.payload, cutoff=cutoff, mode=mode)
                 if event and out is None
