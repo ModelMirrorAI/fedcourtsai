@@ -1,0 +1,3 @@
+I expect the Court to deny the petition after the January 8, 2027 conference. The docket shows one distribution. I expect zero further distributions, no call for the Solicitor General’s views, and no public dissent or statement respecting denial.
+
+If the Court grants review, I expect it to narrow question 5 to whether the First Amendment requires a civil court to defer to a church’s view that a communication was confidential when deciding whether clergy had to report child abuse. That question reaches the admissions made in front of others and leaves the facial validity of Arizona’s statute open. I expect briefing and argument on a grant. The petition identifies no later controlling decision that would supply a basis for an immediate remand.

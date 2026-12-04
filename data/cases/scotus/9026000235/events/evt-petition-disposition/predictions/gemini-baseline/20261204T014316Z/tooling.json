@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000235",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "web_fetch",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Provisioned petition, BIO, and cert reply texts in record/documents/",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "mcp_courtlistener_search_document on Monsanto v. Durnell (2026)",
+    "Live supremecourt.gov docket check confirming Rule 15.5 conference reschedule to 1/8/2027"
+  ],
+  "gaps": [
+    "petition.txt hit the 150,000-character cap inside Appendix A, truncating 9,266 characters (App. 36-41, the SJC's preemption discussion), and the April 2026 Massachusetts SJC opinion is not yet indexed in CourtListener",
+    "fedcourts open-events requires a single docket identifier rather than listing open SCOTUS cert petitions across the current Term to check for companion petitions"
+  ],
+  "notes": "Having full text of the petition, BIO, and December 1 cert reply staged together made vehicle and preservation assessment straightforward despite the 9,266-character appendix cap at the end of Appendix A."
+}

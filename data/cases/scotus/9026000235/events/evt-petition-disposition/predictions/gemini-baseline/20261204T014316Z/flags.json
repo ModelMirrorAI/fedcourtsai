@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000235",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "petition.txt hit the 150,000-character extraction cap near the end of Appendix A, omitting 9,266 characters (PDF pages 90-95, App. 36-41 of Fontaine v. Philip Morris USA Inc., 497 Mass. 436 (Apr. 22, 2026)), which contain the Massachusetts SJC's Federal Cigarette Labeling and Advertising Act preemption analysis, and that recent state opinion is not yet indexed in CourtListener. Non-blocking because the petition, BIO, and cert reply quote and analyze those pages extensively."
+    },
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "Two non-blocking state notes: (1) metrics/statpack.md renders its salience-band table under heading sal-v9 while record/context.json carries salience_version sal-v10 (not an anchoring obstacle because context.json already froze cert_anchor.rate = 0.051784 from statpack.json's sal-v10 block, which coincides on baseline); and (2) between the provisioned 2026-12-04.json snapshot (12/03/2026 JSON feed showing Nov 24 distribution for the 12/11/2026 conference) and the live supremecourt.gov HTML docket, the Clerk replaced the pre-reply Nov 24 entry with Dec 2, 2026 ('DISTRIBUTED for Conference of 1/8/2027'), leaving distribution_count = 1."
+    }
+  ]
+}

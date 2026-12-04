@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000651",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "record/context.json freezes salience_version 'sal-v10' (with non-null cert_anchor.rate = 0.05178402), while metrics/statpack.md renders its 'Segment base rate by salience band' markdown table heading under '(sal-v9)'. Verified in metrics/statpack.json that sal-v10 appears in alt_segments and pools to the identical 0.05178402 reached rate (n=12,668) on the private-petitioner baseline floor."
+    }
+  ]
+}

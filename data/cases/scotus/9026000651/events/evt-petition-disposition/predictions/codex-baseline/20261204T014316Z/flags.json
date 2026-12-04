@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000651",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The rendered statpack salience table is labeled sal-v9 and the provisioned context uses sal-v10. The JSON pack carries both versions. Their pooled prior-Term private baseline rates coincide with the frozen 5.18% anchor for this cell."
+    }
+  ]
+}
