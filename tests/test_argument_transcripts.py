@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, cast
@@ -9,6 +11,7 @@ from typing import Any, cast
 import httpx
 
 from fedcourtsai import corpus, supremecourt
+from fedcourtsai.config import LiveConfig
 from fedcourtsai.paths import CasePaths
 from fedcourtsai.pipeline import live as live_module
 from fedcourtsai.pipeline import moments
@@ -700,3 +703,236 @@ def test_the_pass_spends_nothing_past_the_deadline_and_isolates_one_failure(
             client, db, cap=5, char_cap=10_000, today=_TODAY
         )
     assert (ledger["failed"], ledger["stored"]) == (1, 1)
+
+
+# --- the poll that opens the moment ------------------------------------------------
+
+
+def _argued_row(
+    docket_id: int, number: str, argued: date | None, **fields: Any
+) -> corpus.CorpusRow:
+    return corpus.CorpusRow(
+        case_id=f"scotus/{docket_id}",
+        court="scotus",
+        docket_number=number,
+        disposition=Disposition.granted,
+        date_cert_granted=date(2026, 1, 9),
+        argument_transcript_at=argued,
+        last_live_polled=date(2026, 10, 19),
+        **fields,
+    )
+
+
+def _events(case_id: str, *event_ids: str, resolved: bool = False) -> list[corpus.CorpusEvent]:
+    return [
+        corpus.CorpusEvent(
+            event_id=event_id,
+            case_id=case_id,
+            court="scotus",
+            kind="order",
+            stage=Stage.merits,
+            title=case_id,
+            resolved=resolved,
+        )
+        for event_id in event_ids
+    ]
+
+
+def _owed(db: Path, since: date) -> list[str | None]:
+    with corpus.connect(db) as conn:
+        rows = corpus.transcript_owed_rows(
+            conn,
+            since=since,
+            grant_event_id=MERITS_EVENT_ID,
+            argued_event_id="evt-argument-judgment",
+        )
+    return [row.docket_number for row in rows]
+
+
+def test_a_stored_transcript_owes_a_poll_until_the_moment_is_open(tmp_path: Path) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    argued = date(2026, 10, 21)
+    rows = [
+        # Argued, transcript stored, the grant moment open: owed.
+        _argued_row(9025000170, "25-170", argued),
+        # Argued the day before: owed too, behind the newer argument.
+        _argued_row(9025000171, "25-171", date(2026, 10, 20)),
+        # Its post-argument moment is already open.
+        _argued_row(9025000172, "25-172", argued),
+        # No transcript stored yet.
+        _argued_row(9025000173, "25-173", None),
+        # Argued before the window: its ordinary turn.
+        _argued_row(9025000174, "25-174", date(2026, 10, 5)),
+        # Excluded from prediction: a poll would open nothing.
+        _argued_row(9025000175, "25-175", argued, predict_excluded=True),
+        # A grant with no merits proceeding behind it.
+        _argued_row(9025000176, "25-176", argued).model_copy(
+            update={"disposition": Disposition.gvr}
+        ),
+        # The grant moment is closed.
+        _argued_row(9025000178, "25-178", argued),
+        # The grant moment was never minted.
+        _argued_row(9025000177, "25-177", argued),
+    ]
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(conn, rows)
+        for row in rows[:-2]:
+            corpus.upsert_events(conn, _events(row.case_id, MERITS_EVENT_ID))
+        corpus.upsert_events(conn, _events(rows[-2].case_id, MERITS_EVENT_ID, resolved=True))
+        corpus.upsert_events(conn, _events(rows[-2].case_id, "evt-brief-judgment"))
+        corpus.upsert_events(conn, _events(rows[2].case_id, "evt-argument-judgment"))
+        corpus.upsert_events(conn, _events(rows[-1].case_id, "evt-brief-judgment"))
+
+    assert _owed(db, date(2026, 10, 15)) == ["25-170", "25-171"]
+    assert _owed(db, date(2026, 10, 21)) == ["25-170"]
+
+
+def test_the_cycle_after_the_transcript_polls_the_case_first_and_opens_the_moment(
+    tmp_path: Path,
+) -> None:
+    """A granted docket at the rotation's tail is polled ahead of it, once."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    argued = _argued_row(9025000170, "25-170", date(2026, 10, 21))
+    # Distributed for a past conference and stale: the rotation's head.
+    pending = corpus.CorpusRow(
+        case_id="scotus/9026000001",
+        court="scotus",
+        docket_number="26-1",
+        distributed_for_conference=date(2026, 10, 16),
+        last_live_polled=date(2026, 10, 17),
+    )
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(conn, [argued, pending])
+        corpus.upsert_events(conn, _events(argued.case_id, MERITS_EVENT_ID))
+        corpus.upsert_events(
+            conn,
+            [
+                corpus.CorpusEvent(
+                    event_id="evt-petition-disposition",
+                    case_id=pending.case_id,
+                    court="scotus",
+                    kind="petition",
+                    title=pending.case_id,
+                )
+            ],
+        )
+    granted: dict[str, Any] = {
+        "CaseNumber": "25-170 ",
+        "bCapitalCase": False,
+        "sJsonCaseType": "Paid",
+        "sJsonTerm": "2025",
+        "DocketedDate": "August 11, 2025",
+        "PetitionerTitle": "Doe, Petitioner",
+        "RespondentTitle": "Roe, Respondent",
+        "ProceedingsandOrder": [
+            {"Date": "Aug 11 2025", "Text": "Petition for a writ of certiorari filed."},
+            {"Date": "Jan 09 2026", "Text": "Petition GRANTED."},
+            {"Date": "Oct 21 2026", "Text": "Argued. For petitioner: A. For respondent: B."},
+        ],
+    }
+    client, requested = _client(
+        {
+            "https://www.supremecourt.gov/rss/cases/JSON/25-170.json": json.dumps(granted),
+            "https://www.supremecourt.gov/rss/cases/JSON/26-1.json": json.dumps(
+                granted
+                | {
+                    "CaseNumber": "26-1 ",
+                    "ProceedingsandOrder": granted["ProceedingsandOrder"][:1],
+                }
+            ),
+        }
+    )
+    config = LiveConfig(
+        max_cases_per_run=1,
+        max_applications_per_run=0,
+        max_new_cases_per_run=0,
+        argument_transcripts_per_run=0,
+        transcript_lead_days=7,
+    )
+
+    def cycle() -> Any:
+        queues, _discovery = live_module.live_poll_all(
+            client, db, tmp_path / "data", term=26, config=config, today=_TODAY
+        )
+        return queues
+
+    with client:
+        queues = cycle()
+        assert queues.transcript_owed == {"owed": 1, "led": 1}
+        assert [url for url in requested if url.endswith(".json")] == [
+            "https://www.supremecourt.gov/rss/cases/JSON/25-170.json"
+        ]
+        event_file = (
+            CasePaths(tmp_path / "data", "scotus", 9025000170)
+            .event("evt-argument-judgment")
+            .event_file
+        )
+        event = read_model(event_file, PredictableEvent)
+        assert (event.moment, event.opened_at) == (Moment.argued, date(2026, 10, 21))
+        # The moment is open, so the next cycle's slot is the rotation's again.
+        requested.clear()
+        queues = cycle()
+        assert queues.transcript_owed == {}
+        assert [url for url in requested if url.endswith(".json")] == [
+            "https://www.supremecourt.gov/rss/cases/JSON/26-1.json"
+        ]
+
+
+def _two_owed(db: Path) -> None:
+    rows = [
+        _argued_row(9025000170, "25-170", date(2026, 10, 21)),
+        _argued_row(9025000171, "25-171", date(2026, 10, 20)),
+    ]
+    with corpus.connect(db) as conn:
+        corpus.upsert_rows(conn, rows)
+        for row in rows:
+            corpus.upsert_events(conn, _events(row.case_id, MERITS_EVENT_ID))
+
+
+_LEAD = LiveConfig(
+    max_cases_per_run=1,
+    max_applications_per_run=0,
+    max_new_cases_per_run=0,
+    argument_transcripts_per_run=0,
+    transcript_lead_days=7,
+)
+
+
+def test_an_unserved_docket_leads_again_and_the_cap_holds_the_rest(tmp_path: Path) -> None:
+    """A failed poll opens nothing, so the row is owed the next cycle too."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _two_owed(db)
+    client, requested = _client({})
+    with client:
+        for _cycle in range(2):
+            requested.clear()
+            queues, _discovery = live_module.live_poll_all(
+                client, db, tmp_path / "data", term=26, config=_LEAD, today=_TODAY
+            )
+            assert queues.transcript_owed == {"owed": 2, "led": 1}
+            # Newest argument first, inside the one slot.
+            assert [url.rsplit("/", 1)[-1] for url in requested] == ["25-170.json"]
+
+
+def test_a_read_that_raises_costs_the_cycle_only_the_ordering(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    _two_owed(db)
+
+    def refuse(*_args: Any, **_kwargs: Any) -> list[corpus.CorpusRow]:
+        raise sqlite3.OperationalError("disk I/O error")
+
+    monkeypatch.setattr(corpus, "transcript_owed_rows", refuse)
+    client, requested = _client({})
+    with client:
+        queues, _discovery = live_module.live_poll_all(
+            client, db, tmp_path / "data", term=26, config=_LEAD, today=_TODAY
+        )
+    assert queues.transcript_owed == {"error": "OperationalError"}
+    # The rotation still polls its one slot.
+    assert len(requested) == 1
+
+
+def test_the_lead_is_off_by_default() -> None:
+    assert LiveConfig().transcript_lead_days == 0
