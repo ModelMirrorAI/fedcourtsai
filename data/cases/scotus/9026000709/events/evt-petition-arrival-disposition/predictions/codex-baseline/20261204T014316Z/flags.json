@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000709",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "The displayed statpack band table is sal-v9 and the cell context uses sal-v10. The sal-v10 alternate segments in statpack.json reproduce the frozen 656/12,668 private-petitioner anchor. The displayed version difference did not change the forecast."
+    }
+  ]
+}

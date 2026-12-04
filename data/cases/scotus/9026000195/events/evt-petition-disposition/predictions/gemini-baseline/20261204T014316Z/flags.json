@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000195",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "Salience-version heading mismatch noted per predict.md: record/context.json carries salience_version='sal-v10' (with frozen cert_anchor.rate=0.051784 pooled from statpack.json's sal-v10 alt_segments), whereas metrics/statpack.md's rendered markdown table heading is 'Segment base rate by salience band (sal-v9)'. Both give virtually identical private-class floor anchors (5.18% frozen sal-v10 cert_anchor vs. 5.19% pooled sal-v9 baseline reached rate across OT2017-OT2025, n=12,668)."
+    }
+  ]
+}

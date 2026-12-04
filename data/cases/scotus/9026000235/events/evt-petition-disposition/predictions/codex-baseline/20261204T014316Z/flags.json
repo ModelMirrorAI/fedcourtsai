@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000235",
+  "run_id": "20261204T014316Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The rendered statpack band table is sal-v9 and the frozen context is sal-v10. The sal-v10 alternate rows in statpack.json reproduce the frozen 5.18% baseline, which the forecast uses."
+    }
+  ]
+}
