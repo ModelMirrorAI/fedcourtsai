@@ -261,7 +261,9 @@ turn, which can be days, and until then the corpus records it as pending.
 Each cycle therefore reads the Court's order listings and the documents they
 list for the last `live.order_named_lookback_days` days (order lists,
 miscellaneous orders, opinions relating to orders), takes the docket numbers
-they name (`pipeline/order_named.py`), and polls the named rows first, ahead
+they name (`pipeline/order_named.py`), and polls the named rows first (on the
+petition side behind only the transcript-owed dockets, see *Argument
+transcripts*), ahead
 of every tier above, the staleness bound's overdue tier included: up to
 `live.order_named_per_run` a cycle, applications first (as many as
 `live.max_applications_per_run` holds) and petitions inside
@@ -1041,7 +1043,8 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   on the interim docket has no merits stage, and a row whose date cannot be read
   is left out. A docket listed twice in one Term keeps its later row.
 - **Match.** Each row is matched to a corpus case by its docket number. A case
-  with `argument_transcript_at` latched is held without a store read; any other
+  with `argument_transcript_at` latched is held, without a store read outside
+  the cut check under *Latch* below; any other
   case owes the transcript unless its stored `argument-transcript` row already
   holds the listed link. A consolidated member the list does not name gets nothing: the list names
   the docket the argument was heard under.
@@ -1052,16 +1055,47 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   numbers, page numbers, running headers and footers, and the word index after
   the reporter's closing line are dropped. Measured on the OT2025 *Sripetch v.
   SEC* transcript (97 pages), that takes the text from 219,076 characters to
-  79,488, under the cap; a longer one is head-cut and flagged. The row is stored
+  79,488. The cleaned text is kept up to twice `document_text_cap`
+  (`documents.text_cap_for_kind`), because a transcript has no part a cut can
+  spare: the rebuttal closes it, so a head cut at the document cap drops the
+  rebuttal from the long arguments, the consolidated and divided ones. A
+  189-page transcript cleans to 154,452 characters, so twice the cap is about
+  360 pages; one longer still is head-cut there and flagged. The row is stored
   under the argument day, which is what places it against a cell's cutoff.
 - **Latch.** A transcript that carries text latches its argument day into
-  `argument_transcript_at`, fill-in. A latched case is never fetched again, so
-  the stored transcript stays the one whose date opened the moment: a
-  reargument's later transcript, or the same one re-posted at a new link, is
-  not taken. That date opens the merits
+  `argument_transcript_at`, fill-in. A latched case keeps the transcript whose
+  date opened the moment: a reargument's later transcript, or a whole one
+  re-posted at a new link, is not taken. The one exception is a stored
+  transcript cut short of the transcript's cap, a `truncated` row whose
+  stored text is fewer bytes than twice `document_text_cap`: it is fetched again, from the link the list
+  names today (the Court re-posts a transcript at a new link), where the list gives the latched argument day. The check reads
+  the case's document manifest and is made only within
+  `live.TRANSCRIPT_CUT_RECHECK_DAYS` (60) of the argument, the period the
+  post-argument cells are forecast in. It converges once a fetch stores, since
+  the row comes back whole or cut at the cap. A fetch that would keep no more
+  text than the stored row (an error page, a link not served) writes nothing,
+  is counted unavailable or failed, and is asked again each cycle inside the
+  window. The latched date opens the merits
   post-argument moment (`evt-argument-judgment`) at the case's next poll, behind
   the briefed moment's guards: a merits proceeding, no judgment, the grant
   moment still open.
+- **The poll that opens it.** The pass runs last in a cycle, and a granted
+  docket rotates on Term and staleness, so nothing about an argument brings its
+  next poll forward. Each cycle therefore leads the petition rotation, ahead of
+  the order-named rows, with the dockets argued in the last
+  `live.transcript_lead_days` days whose transcript is stored and whose moment
+  is not open (`corpus.transcript_owed_rows`): the cycle after the one that
+  stored a transcript polls its case and mints the moment, about two hours
+  later on the live cadence. The read applies the mint's guards as the stored
+  row states them (the grant moment open, no judgment or recorded termination,
+  and not excluded from prediction, since the poll reads no open event on an
+  excluded row), so one poll clears a row and a row no poll
+  could mint for is never led. A row whose poll fails or goes unserved is led
+  again each cycle, one slot of the cap, until a poll lands or the window
+  closes; the window bounds that, and a row those guards misjudge.
+  Newest argument first, inside `live.max_cases_per_run`, failure-isolated,
+  and 0 disables it. A cycle that leads any prints a `Transcript-owed
+  dockets:` ledger line (owed, led; `error=<type>` where the read raised).
 - **Who reads it.** Only a cell of the post-argument moment
   (`provision.documents_for_moment`). The date rule keeps the transcript from a
   grant or briefed cell already, since both are cut before the argument; the
@@ -1110,7 +1144,7 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   `record/argument-features.json`, so a post-argument cell reads the counts of
   the text it was handed; `fedcourts argument-features` runs it on demand. A
   parse whose totals do not reconcile writes no file. A transcript longer than
-  `document_text_cap` once cleaned is stored head-cut, often without its
+  twice `document_text_cap` once cleaned is stored head-cut, without its
   rebuttal. On such a row the parse finds no closing line and says so.
 - **Ledger.** The `Argument transcripts:` line carries listed, unmatched, held,
   owed, stored (empty among them), unavailable, failed, deferred, sittings,

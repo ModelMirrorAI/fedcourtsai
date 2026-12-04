@@ -27155,6 +27155,12 @@ def live_poll(
             + ", ".join(f"{key}={value}" for key, value in queues.order_named.items())
             + "."
         )
+    if queues.transcript_owed:
+        typer.echo(
+            "Transcript-owed dockets: "
+            + ", ".join(f"{key}={value}" for key, value in queues.transcript_owed.items())
+            + "."
+        )
     if queues.document_freshness:
         typer.echo(
             "Document freshness: "

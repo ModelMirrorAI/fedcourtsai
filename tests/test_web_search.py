@@ -17,6 +17,7 @@ from fedcourtsai.registry import load_mcp_servers, load_predictors, resolve_mcp_
 from fedcourtsai.schemas import McpServerConfig, RetrievalCall
 from fedcourtsai.web_search import (
     FORWARD,
+    WEB_SEARCH_DEPENDENCY_GROUP,
     WEB_SEARCH_KEY_ENV,
     WEB_SEARCH_MAX_RESULTS,
     WEB_SEARCH_SNIPPET_CHARS,
@@ -389,7 +390,7 @@ def test_the_locked_server_library_is_the_one_the_manifest_records() -> None:
     import tomllib  # noqa: PLC0415
 
     pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-    group = pyproject["dependency-groups"][mcp.WEB_SEARCH_DEPENDENCY_GROUP]
+    group = pyproject["dependency-groups"][WEB_SEARCH_DEPENDENCY_GROUP]
     manifest = {s.id: s for s in load_mcp_servers(Path("config") / "predictors.yaml")}
     assert group == [manifest[WEB_SEARCH_SERVER_ID].package]
     judges = {s.id: s for s in load_mcp_servers(Path("config") / "evaluators.yaml")}

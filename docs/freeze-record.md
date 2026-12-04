@@ -34937,6 +34937,106 @@ freeze commit is recorded here.
     print('claude-direct-tool-definitions' in {b.name for b in H})"` prints
     `True` once the promotion record has stamped the row.
 
+- **An argument transcript keeps twice the document cap; recorded
+  2026-12-04.** A **provisioning** change with a harness boundary, recorded
+  ahead of the promotion that carries it.
+
+  **Why.** The transcript of 25-238 (`scotus/73275179`, argued 2026-12-02
+  with its consolidated member 25-566) was stored `truncated` at exactly
+  150,000 characters, the document cap, and `gemini-baseline` flagged it in
+  predict run `20261203T142436Z`. A transcript was cleaned of its line
+  numbers, headers and word index and then head-cut at the cap like any
+  plain-cut document, and the rebuttal is the last thing in it. Read on
+  2026-12-04 from blob
+  `b024c7a337cb9495337106e31a473ca56b863f8b29f92369047deecfb4b116d6`
+  (`staging`'s pointer, which differed from `main`'s that day; newest pull
+  2026-12-04, newest stored snapshot row 2026-07-13; the case last polled
+  2026-12-03): 17 OT2026 cases hold a latched transcript, and this row is the
+  only one stored `truncated`.
+
+  **What moved.** `pipeline.documents.extract_transcript_text` keeps the
+  cleaned text up to twice `document_text_cap`
+  (`documents.text_cap_for_kind`, 300,000 characters at the configured cap);
+  every other kind keeps the document cap as before. The transcript pass
+  (`live.fetch_argument_transcripts`) fetches a latched case's transcript
+  again in one case only: its stored row is `truncated` and smaller than the
+  transcript's cap, the Court's list gives the latched argument day, and the
+  argument is no more than 60 days old (`live.TRANSCRIPT_CUT_RECHECK_DAYS`).
+  The fetch is from the link the list names today, and it replaces the
+  stored row only where it keeps more text. A whole transcript
+  re-posted at a new link, and a reargument's, are still not taken.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v24` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte-equal with and without
+  the change.
+
+  **Measured.** The Court's list on 2026-12-04 names the 25-238 transcript at
+  another link than the stored one, and the stored link answers 404. Of the
+  17 stored OT2026 transcript links, 11 differ from the link the list names
+  that day. The listed PDF is 189 pages, where the stored row records 188,
+  and extracts to 433,631 characters. Under the change it cleans to 154,452
+  characters, not truncated, ending on the reporter's closing line, and
+  `argument_features.parse_argument_features` reads four segments from it,
+  the rebuttal among them, where it reads three from the first 150,000
+  characters. Against the same blob and that day's list, the pass's match
+  step (`live._owed_transcripts`) owes exactly `scotus/73275179` and holds
+  the other 16.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a post-argument predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `argument-transcript-cap`. It applies to every
+    predictor, and its reach is `granted dockets`: only a post-argument
+    cell is handed the transcript. It is **gradual**: a stored cut row
+    changes only when a live cycle's transcript pass fetches it again, a
+    fetch that fails or is deferred leaves it cut, and one argued more than
+    60 days earlier is never fetched again. A figure that reads this
+    boundary's effect selects the post-argument cells whose staged
+    `argument-transcript.txt` is longer than 150,000 characters; a
+    transcript under the document cap is stored as it was. It is registered **pending** in this change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration, and its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case's cut transcript was fetched again reads the cut text, and most
+    after-side cells read a transcript under the document cap, so the
+    after-side `n` is an upper bound on exposure.
+
+  **What the change does not reach.** The three post-argument forecasts
+  already committed on `scotus/73275179` (run `20261203T142436Z`) were made
+  on the cut transcript and stand as made; nothing re-forecasts them. A
+  transcript whose cleaned text runs past 300,000 characters is head-cut
+  there and flagged. A cut row argued more than 60 days before the change is
+  live is not fetched again; the blob above holds none.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_argument_transcripts.py` is green;
+  - where the corpus is pulled after a `run-pull` live job has stored
+    `scotus/73275179`'s transcript again, `uv run python -c "from fedcourtsai import
+    corpus; from fedcourtsai.config import get_settings; s = get_settings();
+    conn = corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); print([(d.pages, d.truncated,
+    len(d.text)) for d in corpus.documents_for_case(conn, 'scotus/73275179')
+    if d.kind == 'argument-transcript'])"` prints one row that is not
+    truncated and is longer than 150,000 characters;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('argument-transcript-cap' in {b.name for b in H})"` prints `True`.
+
 - **`proc-v25`, the SCOTUS predictors and judges are given one web search
   tool, served by the pipeline; recorded 2026-12-04.** Carried to `main` by
   the promotion tagged `<FILL: promotion tag>` (merge
@@ -35081,20 +35181,20 @@ freeze commit is recorded here.
   - `uv run fedcourts web-search-spend` on `main` prints the month's count.
 
   **The registration** (`uv run fedcourts register-process --label
-  proc-v25`, run 2026-12-04 over `staging` at `a3f7095e1` with `proc-v24`
+  proc-v25`, run 2026-12-04 over `staging` at `48e45112d` with `proc-v24`
   stamped). Six digests move.
 
   | Actor | Before | `proc-v25` |
   | --- | --- | --- |
-  | `claude-baseline` | `sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4` (`proc-v24`) | `sha256:e7f995e714483c0073710009b3fbd15768cffb229d6336ef7d183b62bc0639d8` (new) |
-  | `codex-baseline` | `sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987` (`proc-v24`) | `sha256:7ccc7541bb8aad40abae8965492bc567213cd632268c32f5de9de0beadad80e2` (new) |
-  | `gemini-baseline` | `sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32` (`proc-v24`) | `sha256:2b0232629d04cdcb68fa61f231fd1fc9a4559c8410581526349f33540dfd80c6` (new) |
-  | `claude-judge` | `sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5` (`proc-v24`) | `sha256:d4e59c7bc7578d8db0ac8dd17033b65d3cd428f446c218d29dd19fcdf72e3d0f` (new) |
-  | `codex-judge` | `sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022` (`proc-v24`) | `sha256:8cd07e2650d6861cbf0cfdc5c93c16aa7d143f8cc0b01c1d8a56031a8fb3145b` (new) |
-  | `gemini-judge` | `sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf` (`proc-v24`) | `sha256:cdce16ae105531bd42a79bb8a79f66c5d5eb294d33c94405da6a63f7fa6a3e6e` (new) |
+  | `claude-baseline` | `sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4` (`proc-v24`) | `sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf` (new) |
+  | `codex-baseline` | `sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987` (`proc-v24`) | `sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa` (new) |
+  | `gemini-baseline` | `sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32` (`proc-v24`) | `sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346` (new) |
+  | `claude-judge` | `sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5` (`proc-v24`) | `sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507` (new) |
+  | `codex-judge` | `sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022` (`proc-v24`) | `sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98` (new) |
+  | `gemini-judge` | `sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf` (`proc-v24`) | `sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e` (new) |
 
-  **What was made under the retiring digests.** At `origin/main` `2f4685cb2`
-  (`2026-12-04T13:24:48Z`), committed files under `data/cases` naming each
+  **What was made under the retiring digests.** At `origin/main` `9ac835a8c`
+  (`2026-12-04T15:04:21Z`), committed files under `data/cases` naming each
   retiring digest: 61 for each of the three `proc-v24` predictor digests and
   33 for each of the three evaluator digests. Those evaluator files are
   gradings made under the rubric text and the tools the replaced digests
@@ -35112,9 +35212,9 @@ freeze commit is recorded here.
   | `claude-baseline` (`6a8149a0…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
   | `codex-baseline` (`76886de4…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
   | `gemini-baseline` (`b4d3cf93…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
-  | `claude-baseline` (`e7f995e7…`) | `proc-v25` | this label's instant | open (new) |
-  | `codex-baseline` (`7ccc7541…`) | `proc-v25` | this label's instant | open (new) |
-  | `gemini-baseline` (`2b023262…`) | `proc-v25` | this label's instant | open (new) |
+  | `claude-baseline` (`acd6b5f1…`) | `proc-v25` | this label's instant | open (new) |
+  | `codex-baseline` (`994ad491…`) | `proc-v25` | this label's instant | open (new) |
+  | `gemini-baseline` (`bc24c739…`) | `proc-v25` | this label's instant | open (new) |
 
   Earlier windows keep the closes earlier labels gave them, and the registry
   holds 51 windows where it held 48, three of them the `ai-watchlist` slice's.

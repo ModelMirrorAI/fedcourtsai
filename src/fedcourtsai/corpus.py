@@ -2825,6 +2825,14 @@ class PayloadReadSource(Protocol):
         """
         ...
 
+    def truncated_document_bytes(self, case_id: str) -> dict[str, int]:
+        """The case's truncated documents as kind -> stored text size in bytes.
+
+        What :func:`truncated_document_bytes_for_case` serves: which rows were
+        cut and how much each kept, off the manifest alone.
+        """
+        ...
+
     def opinion_text(self, case_id: str) -> str | None: ...
 
 
@@ -6425,6 +6433,47 @@ def order_named_rows(
     return sorted(petitions, key=stalest_first), sorted(applications, key=stalest_first)
 
 
+def transcript_owed_rows(
+    conn: sqlite3.Connection,
+    *,
+    since: date,
+    grant_event_id: str,
+    argued_event_id: str,
+    term_floor_year: int = 2017,
+) -> list[CorpusRow]:
+    """The argued dockets whose stored transcript has not yet opened the post-argument moment.
+
+    The transcript pass latches ``argument_transcript_at`` and the moment is
+    minted by the case's next poll, so a row is owed that poll while it is one
+    the rotation would poll at all (:func:`live_rotation`: the same SQL test), its
+    transcript day is on or after ``since``, and the events table holds the
+    open grant moment (``grant_event_id``) and no post-argument one
+    (``argued_event_id``). The remaining tests are the mint's own guards as the
+    stored row can state them (no merits judgment, no recorded termination, a
+    grant a merits proceeding follows, and not excluded from prediction, since
+    the poll reads no open event on an excluded row), so a row
+    returned here mints at its poll and leaves the list, and one that cannot
+    mint is never returned. A row whose poll fails is returned again, the
+    poll stamp notwithstanding. ``since`` bounds that, and a row those guards
+    misjudge: past it the row waits for its ordinary turn. Newest argument
+    first, then ``case_id``.
+    """
+    sql = (
+        f"{_LIVE_PETITION_SQL}"
+        "AND argument_transcript_at IS NOT NULL AND argument_transcript_at >= ? "
+        "AND merits_judgment IS NULL AND merits_terminated IS NULL "
+        "AND predict_excluded = 0 "
+        "AND EXISTS (SELECT 1 FROM events "
+        "            WHERE events.case_id = cases.case_id "
+        "            AND events.event_id = ? AND events.resolved = 0) "
+        "AND NOT EXISTS (SELECT 1 FROM events "
+        "                WHERE events.case_id = cases.case_id AND events.event_id = ?) "
+        "ORDER BY argument_transcript_at DESC, case_id"
+    )
+    cur = conn.execute(sql, (term_floor_year, since.isoformat(), grant_event_id, argued_event_id))
+    return [row for record in cur if opens_merits_proceeding(row := _from_record(record))]
+
+
 def conference_watchlist(conn: ReadConnection, *, term_floor_year: int = 2017) -> list[CorpusRow]:
     """Every pending petition distributed for a conference, nearest date first.
 
@@ -7752,6 +7801,31 @@ def document_urls_for_case(conn: ReadConnection, case_id: str) -> dict[str, str]
             return {}
         raise
     return {str(kind): str(url) for kind, url in cur.fetchall()}
+
+
+def truncated_document_bytes_for_case(conn: ReadConnection, case_id: str) -> dict[str, int]:
+    """The case's truncated documents as kind -> the UTF-8 size of the text kept.
+
+    Whether a stored row was cut, and at what size, without its text: the
+    question a pass asks before fetching again a row cut short of its cap.
+    One manifest read under the corpus-split mode, as
+    :func:`document_urls_for_case` is. The size is in bytes, which is never
+    under the character count, so a row whose size is under a cap in characters
+    kept fewer characters than that cap allows.
+    """
+    if (source := _payload_read_source()) is not None:
+        return source.truncated_document_bytes(case_id)
+    try:
+        cur = conn.execute(
+            "SELECT kind, length(CAST(text AS BLOB)) FROM documents "
+            "WHERE case_id = ? AND truncated",
+            (case_id,),
+        )
+    except Exception as exc:
+        if "no such table" in str(exc).lower():
+            return {}
+        raise
+    return {str(kind): int(size) for kind, size in cur.fetchall()}
 
 
 def has_documents_for_case(conn: ReadConnection, case_id: str) -> bool:

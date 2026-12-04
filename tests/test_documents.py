@@ -3615,6 +3615,11 @@ class _DictReadSource:
     def document_urls(self, case_id: str) -> dict[str, str]:
         return {d.kind: d.url for d in self._documents.get(case_id, [])}
 
+    def truncated_document_bytes(self, case_id: str) -> dict[str, int]:
+        return {
+            d.kind: len(d.text.encode()) for d in self._documents.get(case_id, []) if d.truncated
+        }
+
     def opinion_text(self, case_id: str) -> str | None:
         return None
 

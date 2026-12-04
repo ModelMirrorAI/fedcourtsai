@@ -480,9 +480,9 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:a13a262f8efeece0faf5e8f1909f2f38dcd2da55eb2fa3d5b911a57ed01bb0ba": ("ai-watchlist-v1",),
     "sha256:e2a74c7a57a3a95476fa3f19f6786119c39c496da72f556f097834817ca428d1": ("ai-watchlist-v1",),
     "sha256:656e90b9930605ab0c0841cdf0ee7ad4907f0512f57d2daaef57a0678ccd8cb7": ("ai-watchlist-v1",),
-    "sha256:d4e59c7bc7578d8db0ac8dd17033b65d3cd428f446c218d29dd19fcdf72e3d0f": ("proc-v25",),
-    "sha256:8cd07e2650d6861cbf0cfdc5c93c16aa7d143f8cc0b01c1d8a56031a8fb3145b": ("proc-v25",),
-    "sha256:cdce16ae105531bd42a79bb8a79f66c5d5eb294d33c94405da6a63f7fa6a3e6e": ("proc-v25",),
+    "sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507": ("proc-v25",),
+    "sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98": ("proc-v25",),
+    "sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e": ("proc-v25",),
 }
 
 _SCRUB_0921 = "a2f84f2eedb4e3b3dcc222522a55b8a93ae1eff0"

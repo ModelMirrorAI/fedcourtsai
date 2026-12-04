@@ -594,6 +594,14 @@ class LiveConfig(BaseModel):
     # An application is owed while it is unresolved, so the window is also how
     # long the pass waits for the Court to post the order to its docket.
     order_named_lookback_days: int = Field(default=3, ge=0, le=14)
+    # Days after its argument that a docket leads the petition rotation while
+    # its stored transcript has not yet opened the post-argument moment
+    # (`live._transcript_owed_pass`). The transcript pass runs last in a cycle
+    # and the moment is minted by the case's next poll, so the cycle after the
+    # one that stored the transcript polls the case first. One poll mints the
+    # moment and clears the row; a row whose poll fails leads again each cycle,
+    # and the window bounds that. 0 disables the pass.
+    transcript_lead_days: int = Field(default=0, ge=0, le=30)
     # New petitions onboarded from the Term's numbering frontier per cycle.
     max_new_cases_per_run: int = Field(default=25, ge=0)
     # Unresolved interim applications re-polled per cycle (the application
@@ -613,6 +621,7 @@ class LiveConfig(BaseModel):
     # run 30-300 pages, and the cap is what keeps the corpus blob's growth sane.
     # ~150k characters is roughly 40 dense pages — the petition's argument in
     # full for a typical filing; a longer one is stored truncated (and flagged).
+    # An argument transcript keeps twice it (`documents.text_cap_for_kind`).
     document_text_cap: int = Field(default=150_000, ge=1_000)
     # Cases per cycle whose stored documents the freshness pass may fetch for
     # (`live.refresh_stale_documents`): a polled, predict-relevant case not
