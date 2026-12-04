@@ -113,6 +113,22 @@ Each of these is stated, with its reason, where the code makes the choice:
   `record/same-question.json` (`pipeline/same_question.py`; the harness
   boundary `cert-same-question-list`).
 
+- **A merits cell is not given the decided cases on questions like its own.**
+  The corpus has no subject column on the Court's rows, so `fedcourts query`
+  cannot find the prior merits decisions on a cell's statute or doctrine. The
+  same index answers it: `fedcourts similar-questions` lists, for a docket and
+  a date, the cases the Court had decided by then, after argument or with an
+  opinion, whose questions presented read most like the docket's, each with
+  its judgment and the day of it, and no text. The list is the best three at a
+  score of 0.05 or above, a cut chosen from an informal, unblinded reading of
+  the pending merits cases' best matches by one grader; the command's
+  `--census` counts what each cut would list. Its pool is the decided cases
+  with a stored questions presented, which the corpus holds for few cases
+  decided before 2022. Provisioning can stage a forward merits cell's list as
+  `record/similar-questions.json`, and stages none: the list is held back from
+  every cell (`provision.SIMILAR_QUESTION_WITHHELD`) until the re-bless whose
+  prompt tells cells about it and registers its harness boundary.
+
 - **A combined opposition is cut brief by brief, its page count estimated.**
   Each brief is placed by the docket date in its header, so a cell placed
   between two respondents' briefs reads the earlier one alone. The stored row
