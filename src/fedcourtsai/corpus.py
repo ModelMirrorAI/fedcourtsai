@@ -6425,6 +6425,45 @@ def order_named_rows(
     return sorted(petitions, key=stalest_first), sorted(applications, key=stalest_first)
 
 
+def transcript_owed_rows(
+    conn: sqlite3.Connection,
+    *,
+    since: date,
+    grant_event_id: str,
+    argued_event_id: str,
+    term_floor_year: int = 2017,
+) -> list[CorpusRow]:
+    """The argued dockets whose stored transcript has not yet opened the post-argument moment.
+
+    The transcript pass latches ``argument_transcript_at`` and the moment is
+    minted by the case's next poll, so a row is owed that poll while it is one
+    the rotation would poll at all (:func:`live_rotation`: the same test), its
+    transcript day is on or after ``since``, and the events table holds the
+    open grant moment (``grant_event_id``) and no post-argument one
+    (``argued_event_id``). The remaining tests are the mint's own guards as the
+    stored row can state them (no merits judgment, no recorded termination, not
+    excluded from prediction, a grant a merits proceeding follows), so a row
+    returned here mints at its poll and leaves the list, and one that cannot
+    mint is never returned. ``since`` bounds the read for a row those guards
+    misjudge: past it the row waits for its ordinary turn. Newest argument
+    first, then ``case_id``.
+    """
+    sql = (
+        f"{_LIVE_PETITION_SQL}"
+        "AND argument_transcript_at IS NOT NULL AND argument_transcript_at >= ? "
+        "AND merits_judgment IS NULL AND merits_terminated IS NULL "
+        "AND predict_excluded = 0 "
+        "AND EXISTS (SELECT 1 FROM events "
+        "            WHERE events.case_id = cases.case_id "
+        "            AND events.event_id = ? AND events.resolved = 0) "
+        "AND NOT EXISTS (SELECT 1 FROM events "
+        "                WHERE events.case_id = cases.case_id AND events.event_id = ?) "
+        "ORDER BY argument_transcript_at DESC, case_id"
+    )
+    cur = conn.execute(sql, (term_floor_year, since.isoformat(), grant_event_id, argued_event_id))
+    return [row for record in cur if opens_merits_proceeding(row := _from_record(record))]
+
+
 def conference_watchlist(conn: ReadConnection, *, term_floor_year: int = 2017) -> list[CorpusRow]:
     """Every pending petition distributed for a conference, nearest date first.
 

@@ -1062,6 +1062,20 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   post-argument moment (`evt-argument-judgment`) at the case's next poll, behind
   the briefed moment's guards: a merits proceeding, no judgment, the grant
   moment still open.
+- **The poll that opens it.** The pass runs last in a cycle, and a granted
+  docket rotates on Term and staleness, so nothing about an argument brings its
+  next poll forward. Each cycle therefore leads the petition rotation, ahead of
+  the order-named rows, with the dockets argued in the last
+  `live.transcript_lead_days` days whose transcript is stored and whose moment
+  is not open (`corpus.transcript_owed_rows`): the cycle after the one that
+  stored a transcript polls its case and mints the moment, about two hours
+  later on the live cadence. The read applies the mint's guards as the stored
+  row states them (the grant moment open, no judgment or recorded termination,
+  not excluded from prediction), so one poll clears a row and a row no poll
+  could mint for is never led; the window bounds a row those guards misjudge.
+  Newest argument first, inside `live.max_cases_per_run`, failure-isolated,
+  and 0 disables it. A cycle that leads any prints a `Transcript-owed
+  dockets:` ledger line (owed, led).
 - **Who reads it.** Only a cell of the post-argument moment
   (`provision.documents_for_moment`). The date rule keeps the transcript from a
   grant or briefed cell already, since both are cut before the argument; the
