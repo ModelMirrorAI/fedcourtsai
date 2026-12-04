@@ -97,6 +97,8 @@ from . import (
     term_calendar,
     tool_reach,
     tool_usage,
+    web_search,
+    web_search_spend,
     window_records,
     write_confinement,
 )
@@ -12895,6 +12897,46 @@ def tool_reach_command(
         raise typer.Exit(3)
 
 
+@app.command("web-search-spend")
+def web_search_spend_command(
+    month: Annotated[
+        str | None,
+        typer.Option(help="The calendar month to count, YYYY-MM (UTC). Default: this month."),
+    ] = None,
+    warn_usd: Annotated[
+        float, typer.Option(help="The month's estimated spend that counts as over.")
+    ] = web_search_spend.MONTHLY_WARN_USD,
+    markdown_out: Annotated[
+        Path | None, typer.Option(help="Also write the Markdown report to this file.")
+    ] = None,
+    check: Annotated[
+        bool, typer.Option("--check", help="Exit 1 when the estimate passes --warn-usd.")
+    ] = False,
+) -> None:
+    """Estimate one month's web search sidecar spend from the committed logs.
+
+    Counts the sidecar searches in every committed ``retrieval_log.json``
+    whose run id falls in the month, predictor and evaluator cells alike, and
+    prices them at ``web_search_spend.USD_PER_SEARCH``. The level is a
+    warning: nothing limits a search for passing it, and the search provider's
+    dashboard is the bill. Reads ``data/`` only, so it runs offline.
+    """
+    chosen = month or datetime.now(UTC).strftime("%Y-%m")
+    try:
+        spend = web_search_spend.build_web_search_spend(
+            get_settings().data_root, chosen, warn_usd=warn_usd
+        )
+    except ValueError as exc:
+        typer.echo(f"web-search-spend: {exc}", err=True)
+        raise typer.Exit(2) from None
+    markdown = web_search_spend.render_web_search_spend(spend)
+    if markdown_out is not None:
+        write_text(markdown_out, markdown)
+    typer.echo(markdown)
+    if check and spend.over:
+        raise typer.Exit(1)
+
+
 @app.command("tool-probe-check")
 def tool_probe_check_command(
     log: Annotated[
@@ -19300,6 +19342,15 @@ def mcp_config_cmd(
             "holds it)."
         ),
     ] = None,
+    sidecar: Annotated[
+        bool,
+        typer.Option(
+            "--sidecar",
+            help="Emit every resolved server that runs as a localhost sidecar at "
+            "its own sidecar URL, so the caller names no server: what the cell "
+            "workflows pass. An --http-url for the same id wins.",
+        ),
+    ] = False,
 ) -> None:
     """Emit one engine's MCP client config from the versioned tool manifest.
 
@@ -19348,6 +19399,8 @@ def mcp_config_cmd(
     if unknown:
         typer.echo(f"--http-url names no resolved manifest server: {', '.join(unknown)}", err=True)
         raise typer.Exit(code=2)
+    if sidecar:
+        http_urls = {**mcp.sidecar_urls(servers), **http_urls}
     if engine == "claude-code":
         typer.echo(mcp.claude_mcp_config(servers, http_urls=http_urls), nl=False)
     elif engine == "codex":
@@ -19371,10 +19424,34 @@ def mcp_serve(
         str, typer.Option(help="Manifest id of the server to run.")
     ] = "courtlistener",
     port: Annotated[
-        int, typer.Option(help="Loopback port to serve on.")
-    ] = mcp.MCP_SIDECAR_DEFAULT_PORT,
+        int | None,
+        typer.Option(help="Loopback port to serve on. Default: the server's own sidecar port."),
+    ] = None,
+    context: Annotated[
+        Path | None,
+        typer.Option(
+            help="The cell's record/context.json. Read by the web search server "
+            "alone, which takes its date bound from the cell's mode and cutoff."
+        ),
+    ] = None,
+    unbounded: Annotated[
+        bool,
+        typer.Option(
+            "--unbounded",
+            help="Web search server only: serve with no date bound and no cell "
+            "context, for a judge or a probe, neither of which forecasts.",
+        ),
+    ] = False,
 ) -> None:
     """Run one manifest server as the tokenless HTTP sidecar (foreground).
+
+    The web search server (``--server websearch``) is this package's own and
+    needs to know what its cell may see: ``--context`` names the cell's
+    ``record/context.json``, from which a replay cell's searches are bounded to
+    pages published before its cutoff, and a context that cannot be read is
+    refused rather than served unbounded. ``--unbounded`` is for a judge,
+    which holds the outcome it grades against, and for a probe with no cell
+    behind it.
 
     The write side of ``mcp-config --http-url``: the cell workflows launch
     this as a background step whose env holds the server's API token, so the
@@ -19406,8 +19483,27 @@ def mcp_serve(
     if entry is None:
         typer.echo(f"{role} '{actor}' has no manifest server '{server}'", err=True)
         raise typer.Exit(code=2)
+    if port is None:
+        port = mcp.SIDECAR_PORTS.get(entry.id, mcp.MCP_SIDECAR_DEFAULT_PORT)
+    is_web_search = entry.id == web_search.WEB_SEARCH_SERVER_ID
+    if not is_web_search and (context is not None or unbounded):
+        typer.echo("--context and --unbounded apply to the web search server only", err=True)
+        raise typer.Exit(code=2)
     try:
-        command, args, env = mcp.http_sidecar_launch(entry, port=port)
+        if is_web_search:
+            if (context is None) == (not unbounded):
+                typer.echo(
+                    "the web search server needs exactly one of --context, --unbounded", err=True
+                )
+                raise typer.Exit(code=2)
+            bound = (
+                web_search.FORWARD
+                if context is None
+                else web_search.bound_from_context_file(context)
+            )
+            command, args, env = mcp.web_search_sidecar_launch(entry, bound, port=port)
+        else:
+            command, args, env = mcp.http_sidecar_launch(entry, port=port)
     except ValueError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc

@@ -460,9 +460,10 @@ does not bear on it.
 
 `engine-tool-smoke` asks the question that parse cannot: whether the engine
 can still **reach** each kind of tool through the cells' invocation. It runs
-the same blocks and the same capture tail on a prompt that asks for one web
-search, one CourtListener search and one shell command running `fedcourts
-query`, then fails naming any tool family the captured retrieval log holds no
+the same blocks and the same capture tail on a prompt that asks for one
+search through the manifest's web search server (launched for this scenario
+with no date bound, since the probe forecasts nothing), one CourtListener
+search and one shell command running `fedcourts query`, then fails naming any tool family the captured retrieval log holds no
 call in, a call logged as an error not counting (`tool-probe-check`). The verdict is the harness's reading of the
 engine log, never the model's account of what it called. It is dispatch-only
 and outside the gate suite, because red is its finding; and because its agent

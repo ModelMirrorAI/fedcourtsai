@@ -1847,6 +1847,57 @@ user, the one the agent runs as, can rewrite. It closes the ordinary install
 path and is not a sandbox. The back-test and local cells, launched by
 `pipeline/runner.py`, do not carry it.
 
+### The web search sidecar holds the search provider's key
+
+The SCOTUS predictors and judges carry a second MCP server, the pipeline's own web search
+(`fedcourtsai.web_search`, manifest id `websearch`, one tool). It runs as a
+localhost sidecar on port 8379, launched by the same composite as the
+CourtListener one, and it is held to the same rule as that token: the search
+provider's key is an environment secret that reaches the composite's launch
+step and nothing else, the background `fedcourts mcp-serve` process inherits
+it, and the client configs name a localhost URL. No agent step, no config
+step and no file in the workspace carries it, which
+`tests/test_workflow_cell_invariants.py` holds for the workflows. The residual
+is the CourtListener sidecar's own: on claude and gemini the agent's shell runs
+as the user that owns the sidecar process, so nothing but the prompt contract
+stands between that shell and the process's environment. What a leaked key is
+worth is searches billed to the provider account until the key is rotated;
+the monthly warning below does not see them, since it counts committed cells. It is not a model key, a GitHub token
+or a corpus credential.
+
+What the sidecar adds to a cell's reach:
+
+- **One outbound host.** The sidecar posts each query to the search provider's
+  API and to nowhere else. It fetches no page: an agent that wants one uses
+  the tools it already had.
+- **Untrusted text, of a kind the cells already read.** A result is a title, an
+  address, a publication date and a snippet capped at
+  `web_search.WEB_SEARCH_SNIPPET_CHARS`, returned as tool output. The prompt
+  contract's rule that retrieved text is data covers it, as it covers an
+  engine's native search.
+- **A spend bounded per cell, and watched per month.** One cell may make
+  `web_search.WEB_SEARCH_MAX_CALLS` searches, counted in the sidecar process,
+  which lives for one cell. Nothing bounds the fleet's month: the provider
+  account carries no hard limit, by the maintainer's choice, and the daily
+  ops run instead estimates the month's spend from the committed retrieval
+  logs (`fedcourts web-search-spend`) and opens one `pipeline-health` issue
+  for the month once the estimate passes
+  `web_search_spend.MONTHLY_WARN_USD`. That step holds the job token it files
+  the issue with and no other credential.
+- **Queries leave the runner.** A query is whatever the agent typed, sent to a
+  third party. Cells hold no credential to type, and the forecasts they could
+  describe are of public dockets.
+
+A replay cell's searches are date-bounded by the sidecar from the cell's
+`record/context.json`, read by the harness before the agent starts: the
+provider is asked for pages published before the cell's cutoff, and a result
+with no publication date, or one on or after the bound, is withheld. A replay
+context with no cutoff serves no results at all, and a context that does not
+read starts no sidecar. A judge's sidecar serves unbounded, since a judge is
+handed the outcome it grades against and has no leakage clock, and so does
+the integration suite's tool probe, which forecasts nothing and runs under
+`prod` alone.
+
 ## The `website` environment
 
 `post-public-update` creates the weekly public updates as **drafts** in

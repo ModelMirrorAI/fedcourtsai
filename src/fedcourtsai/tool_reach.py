@@ -22,8 +22,11 @@ a reach that stopped reads differently from one that was always rare.
 The families are the reaches a cell is meant to have:
 
 - ``web``: the engine's own open-web tools, by :func:`tool_usage.is_web_tool`,
-  and a code-mode program's call to its standalone search tool.
-- ``courtlistener``: any manifest (MCP) tool, by :func:`schemas.normalize_call`.
+  a code-mode program's call to its standalone search tool, and the manifest's
+  own web search server (:data:`web_search.WEB_SEARCH_SERVER_ID`), which is
+  open-web reach whichever engine calls it.
+- ``courtlistener``: any other manifest (MCP) tool, by
+  :func:`schemas.normalize_call`.
 - ``shell``: the engine's command tool.
 - ``corpus-query``: a command whose text names ``fedcourts query``, the corpus
   CLI every cell is offered through its shell. Only a command counts: a cell
@@ -60,6 +63,7 @@ from typing import Final
 from .schemas import RetrievalCall, RetrievalLog, UsageRole, normalize_call
 from .serialize import read_model
 from .tool_usage import is_web_tool
+from .web_search import WEB_SEARCH_SERVER_ID
 
 TOOL_REACH_MIN_CELLS: Final = 30
 """Cells an actor needs in the window before a zero is reported ``silent``.
@@ -196,13 +200,18 @@ def _run_day(run_id: str) -> date | None:
 def call_families(call: RetrievalCall) -> set[str]:
     """The families one logged call counts toward; empty for file IO and the like."""
     families: set[str] = set()
+    manifest_call = normalize_call(call.tool)
+    manifest_web = manifest_call is not None and (
+        manifest_call.partition(".")[0] == WEB_SEARCH_SERVER_ID
+    )
     if (
         is_web_tool(call.tool)
+        or manifest_web
         or call.tool == _CODE_MODE_WEB_TOOL
         or (call.tool == "exec" and call.query and _CODE_MODE_WEB_CALL.search(call.query))
     ):
         families.add("web")
-    if normalize_call(call.tool) is not None:
+    if manifest_call is not None and not manifest_web:
         families.add("courtlistener")
     if call.tool in _SHELL_TOOLS:
         families.add("shell")

@@ -168,7 +168,11 @@ under `pipeline-health`, **Tool reach: an actor stopped reaching a tool**,
 while any actor's cells of the last two weeks called nothing in a tool family
 its earlier cells reached; the first run that finds no such pair closes it,
 and a run with no verdict (too few cells in the window, or a check that did
-not run) leaves it as it is.
+not run) leaves it as it is. It also estimates the calendar month's web search
+sidecar spend from the same logs (`fedcourts web-search-spend`), appends it to
+the run summary, and on `main` opens one `pipeline-health` issue for the month
+once the estimate passes its warning level; the level limits nothing, and the
+issue is the maintainer's to close.
 
 ### Schedule delivery
 

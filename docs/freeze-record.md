@@ -23786,3 +23786,180 @@ freeze commit is recorded here.
     "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('claude-direct-tool-definitions' in {b.name for b in H})"` prints
     `True` once the promotion record has stamped the row.
+
+- **`proc-v25`, the SCOTUS predictors and judges are given one web search
+  tool, served by the pipeline; recorded 2026-12-04.** Carried to `main` by
+  the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`), to be tagged
+  **`prereg/proc-v25`**. Registered under the merge-stamped rule, so its
+  counting instant, its six bless moments and every window edge it moves are
+  the carrying merge's committer time. The tool manifest of all six SCOTUS
+  actors changes and both prompts change, so all six digests move. No harness
+  boundary is registered here: the label is the boundary. No committed
+  prediction or grading is re-stamped and no scored value is recomputed.
+
+  **Why.** `codex-baseline` cells have made no web search since the Codex CLI
+  moved to 0.169.0 on 2026-11-18. Over predictor cells with a run id from
+  2026-11-21 to 2026-12-04 (the daily tool-reach report of 2026-12-04, on
+  `main`), `codex-baseline` reached a `web` tool in 0 of 54 cells against 94
+  of 110 in the fourteen days before, while `claude-baseline` did in 15 of 54
+  and `gemini-baseline` in 21 of 54; 15 of the 54 codex cells fetched a remote
+  address from the shell instead. The cause is upstream: on the pinned CLI the
+  model's search tool is not registered under the provider the cells run
+  through. So the three predictors scored against each other have not had the
+  same reach to the open web, and what each has depends on its vendor's CLI
+  release. The maintainer chose on 2026-12-04 to serve one search tool from
+  the pipeline to every engine, beside each engine's own, and to give it to
+  the judges as well.
+
+  **What changes.**
+  - *One more server in the tool manifest.* `config/predictors.yaml` and
+    `config/evaluators.yaml` each gain a `websearch` entry
+    (`fedcourtsai.web_search`, run with `fastmcp==3.4.0`, one tool,
+    `web_search`), listed on `claude-baseline`, `codex-baseline`,
+    `gemini-baseline`, `claude-judge`, `codex-judge` and `gemini-judge`. It
+    runs as a localhost sidecar beside the CourtListener one. A search returns
+    up to eight results, each a title, an address, a publication date where
+    the provider found one, and a snippet of at most 1,500 characters. It
+    fetches no page. The provider is Tavily's search API, on the project's
+    paid account; the provider is not a digest input, and a change of provider
+    is a dated entry of its own.
+  - *It supplements.* Every engine keeps whatever search its own CLI offers.
+    Nothing is withdrawn from any cell.
+  - *A per-cell budget.* One cell may make 20 searches
+    (`web_search.WEB_SEARCH_MAX_CALLS`); a search past that answers with an
+    error. The budget is harness code and not a digest input.
+  - *A replay predict cell's searches are date-bounded by the harness.* The
+    sidecar is started with the cell's `record/context.json`. On a `replay`
+    cell it asks the provider for pages published before the cell's `cutoff`
+    and then withholds every returned result that carries no publication date
+    or one on or after the bound; under an `arrival-position` cut the bound is
+    the day before the cutoff, so the opening day is outside it. A replay cell
+    whose context fixes no cutoff gets no results. A `forward` cell searches
+    with no bound, as its retrieval rule already allows. The bound is harness
+    code and not a digest input; the predict prompt states it, and the prompt
+    is.
+  - *A judge's searches are not bounded.* A judge is handed the outcome it
+    grades against, so there is no leakage clock to hold its searches to.
+  - *Both prompts.* The predict prompt names the server and its tool, says it
+    returns snippets and allows a fixed number of searches, and says what a
+    short answer means on a replay cell. The evaluate prompt tells a judge how
+    to read a candidate's `web_search` row when grading leakage, and names the
+    tool in the judge's own retrieval note.
+  - *The slice is unchanged.* The six `ai-watchlist` actors keep
+    `ai-watchlist-v1` and are not given the tool here: a promotion carries one
+    new label, and theirs is a later entry's.
+  - *Unchanged.* Every model, every engine CLI pin, the CourtListener server's
+    pin and tool list, and every scoring rule.
+
+  **Pre-registered.** No direction of skill movement is predicted for any
+  predictor. `codex-baseline` regains an open-web search it had before
+  2026-11-18 and lost without a registration, so its `proc-v24` window holds
+  cells with and without one; a movement in its record across this label is
+  not read as the effect of the tool alone. For `claude-baseline` and
+  `gemini-baseline` the tool is a second search beside one they already had,
+  and a movement in either direction across this label in their windows is
+  not read as an effect of it. The replay bound applies to this tool only: an
+  engine's native search on a replay cell stays under the prompt rule alone,
+  so a replay cell is not date-walled by this entry and the leakage grade
+  remains the control. A publication date is the provider's estimate, and a
+  page dated before the bound can describe a later event if it was edited, so
+  the bound narrows what a replay cell can surface and proves nothing about
+  what it saw. The judge-authored grades from this label on are made by
+  judges that can search the open web, one more change each judge's series
+  pools across; a per-rubric reading of a judge across this label compares
+  that as well as the candidates.
+
+  **What `tool-reach` counts.** A call to the `websearch` server counts in the
+  `web` family, for every engine, and no longer in `courtlistener`, which is
+  every other manifest call. The `web` column therefore no longer says
+  whether an engine's own search is reachable: a codex cell that searches
+  through the sidecar reads as reaching the web. The integration suite's tool
+  probe asks for the sidecar's tool by name for the same reason.
+
+  **What is not verified at registration.** No search has reached the
+  provider from this code: its host was unreachable from the session that
+  registered this label, and so were its reference pages, so the request
+  fields (`end_date`, `filter_by_published_date`, `include_published_date`)
+  and the response's `published_date` rest on a search-index reading of that
+  reference. The result filter does not depend on the provider honouring the
+  date fields, since it applies the bound again to what comes back; if the
+  provider returns no publication dates at all, a replay cell gets no results
+  and a forward cell is unaffected. Verified locally: the server starts under
+  the manifest's pin, completes the MCP handshake over streamable HTTP, lists
+  the one tool and answers a call with a tool error when the provider cannot
+  be reached. That each engine's CLI lists and calls the tool through its
+  client config is owed to the `engine-tool-smoke` legs, which run under
+  `prod` only and so from `main` after the carrying merge; a predict
+  rehearsal from the promotion candidate, with the provider key set on
+  `staging`, is the check owed before it.
+
+  **What it costs.** About $0.008 a search at the provider's pay-as-you-go
+  rate as quoted in December 2026, so at most about $0.16 a cell. There is no
+  monthly limit: the daily ops run estimates the month from the committed
+  retrieval logs and opens one issue once the estimate passes $50
+  (`fedcourts web-search-spend`). The spend is not in `usage.json` and no
+  board reads it.
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.process_version import
+    CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v25`, and `uv run
+    fedcourts process-digest --all` prints the six digests below beside the
+    six `ai-watchlist-v1` digests;
+  - on the first predict run's collect PR after the carrying merge, each
+    baseline predictor's `retrieval_log.json` lists `websearch.web_search` in
+    `mcp_tools`, and across that run's cells `jq -r '.calls[].tool'
+    data/cases/*/*/events/*/predictions/codex-baseline/<run_id>/retrieval_log.json
+    | grep -c websearch` prints more than 0;
+  - `uv run fedcourts tool-reach` on `main`, a week of runs later, shows
+    `codex-baseline`'s `web` count above 0, and the daily ops run then closes
+    the tool-reach issue for that pair;
+  - `uv run fedcourts web-search-spend` on `main` prints the month's count.
+
+  **The registration** (`uv run fedcourts register-process --label
+  proc-v25`, run 2026-12-04 over `staging` at `a3f7095e1` with `proc-v24`
+  stamped). Six digests move.
+
+  | Actor | Before | `proc-v25` |
+  | --- | --- | --- |
+  | `claude-baseline` | `sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4` (`proc-v24`) | `sha256:e7f995e714483c0073710009b3fbd15768cffb229d6336ef7d183b62bc0639d8` (new) |
+  | `codex-baseline` | `sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987` (`proc-v24`) | `sha256:7ccc7541bb8aad40abae8965492bc567213cd632268c32f5de9de0beadad80e2` (new) |
+  | `gemini-baseline` | `sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32` (`proc-v24`) | `sha256:2b0232629d04cdcb68fa61f231fd1fc9a4559c8410581526349f33540dfd80c6` (new) |
+  | `claude-judge` | `sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5` (`proc-v24`) | `sha256:d4e59c7bc7578d8db0ac8dd17033b65d3cd428f446c218d29dd19fcdf72e3d0f` (new) |
+  | `codex-judge` | `sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022` (`proc-v24`) | `sha256:8cd07e2650d6861cbf0cfdc5c93c16aa7d143f8cc0b01c1d8a56031a8fb3145b` (new) |
+  | `gemini-judge` | `sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf` (`proc-v24`) | `sha256:cdce16ae105531bd42a79bb8a79f66c5d5eb294d33c94405da6a63f7fa6a3e6e` (new) |
+
+  **What was made under the retiring digests.** At `origin/main` `2f4685cb2`
+  (`2026-12-04T13:24:48Z`), committed files under `data/cases` naming each
+  retiring digest: 61 for each of the three `proc-v24` predictor digests and
+  33 for each of the three evaluator digests. Those evaluator files are
+  gradings made under the rubric text and the tools the replaced digests
+  name; an evaluator digest records and never partitions, so they keep
+  counting on their timing, and each judge's series pools across this label.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the six newly
+  blessed digests, and **4901** files there carry a `process_version` stamp.
+
+  **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
+
+  | Predictor | Label | Opens | Closes |
+  | --- | --- | --- | --- |
+  | `claude-baseline` (`6a8149a0…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
+  | `codex-baseline` (`76886de4…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
+  | `gemini-baseline` (`b4d3cf93…`) | `proc-v24` | `2026-11-18T22:03:05Z` | this label's instant (was open) |
+  | `claude-baseline` (`e7f995e7…`) | `proc-v25` | this label's instant | open (new) |
+  | `codex-baseline` (`7ccc7541…`) | `proc-v25` | this label's instant | open (new) |
+  | `gemini-baseline` (`2b023262…`) | `proc-v25` | this label's instant | open (new) |
+
+  Earlier windows keep the closes earlier labels gave them, and the registry
+  holds 51 windows where it held 48, three of them the `ai-watchlist` slice's.
+  The earliest-window rule is unchanged: on an event a `proc-v24` cell already
+  forecast, that cell stays the counted forecast, and this entry declares no
+  re-prediction.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v24 --successor proc-v25` is run once the carrying merge has stamped
+  the registry, and a dated follow-up entry quotes it before any `proc-v24`
+  window figure is quoted outside the committed board. No provisional run is
+  quoted here.

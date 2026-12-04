@@ -594,6 +594,51 @@ jobs:
             gh_retry gh issue close "$num" --repo "$REPO" --reason completed
           fi
 
+      - name: Warn when the month's web search spend passes its level
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC1091  # resolved on the runner; actionlint lints this block out of tree
+          source "${GITHUB_WORKSPACE}/scripts/gh_retry.sh"
+          # The cells' web search sidecar bills each search to a provider
+          # account that carries no hard limit, by the maintainer's choice.
+          # This step is the warning in its place: it estimates the calendar
+          # month's spend from the committed retrieval logs (fedcourts
+          # web-search-spend) and, once the estimate passes the level, opens
+          # ONE issue for that month. It limits nothing, reads `data/` only,
+          # and never closes the issue: the maintainer reads it and does.
+          status=0
+          uv run fedcourts web-search-spend --markdown-out web-search-spend.md --check > /dev/null || status=$?
+          if [ -s web-search-spend.md ]; then
+            cat web-search-spend.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$status" -ne 1 ]; then
+            exit 0
+          fi
+          echo "::warning::the month's estimated web search spend passed its warning level"
+          # Only `main` carries the cells production ran.
+          if [ "$REF_NAME" != "main" ]; then
+            echo "Not on main; the estimate is reported above and no issue is opened."
+            exit 0
+          fi
+          title="Web search spend passed its monthly warning level ($(date -u +%Y-%m))"
+          gh_retry gh label create pipeline-health --repo "$REPO" --force \
+            --color b60205 --description "Long-lived corpus-writer failure"
+          # Open or closed: one issue a month, so a closed one is not reopened
+          # by the next day's run. The listing is captured first so a failed
+          # read fails the step instead of reading as "none filed".
+          listing=$(gh_retry gh api "repos/${REPO}/issues?labels=pipeline-health&state=all&per_page=100&sort=created&direction=desc")
+          num=$(jq -r --arg title "$title" '[.[] | select(.title == $title
+                          and .user.login == "github-actions[bot]"
+                          and (has("pull_request") | not))][0].number // empty' <<<"$listing")
+          if [ -z "$num" ]; then
+            gh_retry gh issue create --repo "$REPO" --title "$title" \
+              --label pipeline-health --body-file web-search-spend.md
+          fi
+
   # The prediction-reading habit: one predicted event with every predictor side
   # by side, opened as a fresh `daily-digest` issue the maintainer reads and
   # closes — so the open issues under that label ARE the unread backlog and no

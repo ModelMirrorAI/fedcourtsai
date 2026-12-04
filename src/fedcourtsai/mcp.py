@@ -37,6 +37,13 @@ import json
 import os
 
 from .schemas import McpServerConfig
+from .web_search import (
+    WEB_SEARCH_DEFAULT_PORT,
+    WEB_SEARCH_KEY_ENV,
+    WEB_SEARCH_SERVER_ID,
+    SearchBound,
+    bound_args,
+)
 
 # The generated client-config filenames, referenced by the workflows and
 # .gitignore. Grouped here so a rename stays one diff.
@@ -46,6 +53,25 @@ GEMINI_SETTINGS_FILENAME = "settings.json"
 
 # The HTTP sidecar's default port; the corpus query sidecar holds 8377.
 MCP_SIDECAR_DEFAULT_PORT = 8378
+
+# Each sidecar's loopback port, by manifest id: what `mcp-config --sidecar`
+# points a client at and what the sidecar actions launch on. One table, so a
+# server added to an actor's manifest list reaches its client config without a
+# workflow naming its URL.
+SIDECAR_PORTS: dict[str, int] = {
+    "courtlistener": MCP_SIDECAR_DEFAULT_PORT,
+    WEB_SEARCH_SERVER_ID: WEB_SEARCH_DEFAULT_PORT,
+}
+
+
+def sidecar_urls(servers: list[McpServerConfig]) -> dict[str, str]:
+    """The localhost MCP URL of every resolved server that runs as a sidecar."""
+    return {
+        server.id: f"http://127.0.0.1:{SIDECAR_PORTS[server.id]}/mcp"
+        for server in servers
+        if server.id in SIDECAR_PORTS
+    }
+
 
 # The permission profile a codex cell runs under, named here because both ends
 # of the invocation read it from this one constant: the emitted config.toml
@@ -116,6 +142,54 @@ _COURTLISTENER_MCP_HTTP_SHIM_TEMPLATE = (
 )
 
 
+def web_search_sidecar_launch(
+    server: McpServerConfig, bound: SearchBound, *, port: int = WEB_SEARCH_DEFAULT_PORT
+) -> tuple[str, list[str], dict[str, str]]:
+    """(command, args, env) to run the web search sidecar for one cell.
+
+    The server is this package's own (:mod:`fedcourtsai.web_search`), so the
+    launch is the project environment plus the one thing it lacks: the MCP
+    server library the manifest entry pins, layered on with ``uv run --with``.
+    The bound rides the command line because it is the harness's reading of the
+    cell's context, taken before the agent starts; the provider key rides the
+    env, read from this process's environment like the CourtListener token.
+    There is no stdio form: a client that spawned the server itself would have
+    to be handed the key.
+    """
+    if server.id != WEB_SEARCH_SERVER_ID:
+        raise ValueError(f"'{server.id}' is not the web search server")
+    env: dict[str, str] = {}
+    key = os.environ.get(WEB_SEARCH_KEY_ENV, "")
+    if key:
+        env[WEB_SEARCH_KEY_ENV] = key
+    return (
+        "uv",
+        [
+            "run",
+            "--with",
+            server.package,
+            "python",
+            "-m",
+            server.command,
+            "--port",
+            str(port),
+            *bound_args(bound),
+        ],
+        env,
+    )
+
+
+def _emitted(servers: list[McpServerConfig], http_urls: dict[str, str]) -> list[McpServerConfig]:
+    """The servers a client config names, given the sidecar URLs it was handed.
+
+    The web search server has no stdio form, so without a URL it is left out of
+    the config: a local run, or a job that launched no web search sidecar, gets
+    a client that simply lacks the tool rather than one pointed at a server
+    nothing started or handed a key to spawn it with.
+    """
+    return [s for s in servers if s.id != WEB_SEARCH_SERVER_ID or s.id in http_urls]
+
+
 def _launch(server: McpServerConfig) -> tuple[str, list[str], dict[str, str]]:
     """(command, args, env) for one manifest entry's stdio launch."""
     env: dict[str, str] = {}
@@ -183,7 +257,8 @@ def claude_mcp_config(
     streamable-HTTP entry — a localhost URL, no launch command, **no token**;
     the rest keep the stdio launch.
     """
-    doc = {"mcpServers": {server.id: _claude_entry(server, http_urls or {}) for server in servers}}
+    urls = http_urls or {}
+    doc = {"mcpServers": {s.id: _claude_entry(s, urls) for s in _emitted(servers, urls)}}
     return json.dumps(doc, indent=2, sort_keys=True) + "\n"
 
 
@@ -216,7 +291,7 @@ def codex_mcp_config(
     """
     urls = http_urls or {}
     blocks: list[str] = [_CODEX_PERMISSION_PROFILE_TOML]
-    for server in servers:
+    for server in _emitted(servers, urls):
         url = urls.get(server.id)
         if url is not None:
             # `url` selects codex's streamable-HTTP client transport (native
@@ -261,7 +336,8 @@ def gemini_mcp_settings(
     remote streamable-HTTP entry (no launch command, no token).
     """
     doc: dict[str, object] = dict(base or {})
-    doc["mcpServers"] = {server.id: _gemini_entry(server, http_urls or {}) for server in servers}
+    urls = http_urls or {}
+    doc["mcpServers"] = {s.id: _gemini_entry(s, urls) for s in _emitted(servers, urls)}
     return json.dumps(doc, indent=2, sort_keys=True) + "\n"
 
 

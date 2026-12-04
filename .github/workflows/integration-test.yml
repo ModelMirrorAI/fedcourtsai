@@ -2149,6 +2149,13 @@ jobs:
           role: predictor
           actor: ${{ steps.cell.outputs.predictor }}
           courtlistener-api-token: ${{ secrets.COURTLISTENER_API_TOKEN }}
+          # The web search sidecar the cells get, for the tool probe alone
+          # (the boot probe calls no tool). The probe forecasts nothing and
+          # has no cell context, so it serves unbounded; the scenario's first
+          # step has already refused every environment but prod.
+          web-search: ${{ matrix.scenario == 'engine-tool-smoke' && 'true' || 'false' }}
+          web-search-api-key: ${{ matrix.scenario == 'engine-tool-smoke' && secrets.WEB_SEARCH_API_KEY || '' }}
+          web-search-unbounded: "true"
 
       # run-predict's "Configure agent retrieval (MCP)" step, engine for
       # engine: the tested `mcp-config` command emits each client's format
@@ -2160,19 +2167,23 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           PREDICTOR_ID: ${{ steps.cell.outputs.predictor }}
+          # The tool probe's config names every sidecar the composite above
+          # launched for it; the boot probe's names CourtListener alone, since
+          # no web search sidecar was started for it.
+          SIDECARS: ${{ matrix.scenario == 'engine-tool-smoke' && '--sidecar' || '--http-url=courtlistener=http://127.0.0.1:8378/mcp' }}
         run: |
           set -euo pipefail
           case "$ENGINE" in
             claude-code)
               uv run fedcourts mcp-config --engine claude-code \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > mcp-servers.json
+                "$SIDECARS" > mcp-servers.json
               ;;
             codex)
               mkdir -p .codex
               uv run fedcourts mcp-config --engine codex \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .codex/config.toml
+                "$SIDECARS" > .codex/config.toml
               mkdir -p .codex/rules
               uv run fedcourts cell-policy --engine codex > .codex/rules/fedcourts-cell.rules
               ;;
@@ -2182,7 +2193,7 @@ jobs:
               uv run fedcourts mcp-config --engine gemini \
                 --role predictor --actor "$PREDICTOR_ID" \
                 --base-settings .gemini/settings.json \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .gemini/settings.json.new
+                "$SIDECARS" > .gemini/settings.json.new
               mv .gemini/settings.json.new .gemini/settings.json
               # The install refusal (`fedcourts cell-policy --engine gemini`): a deny
               # rule on the shell tool, loaded through `policyPaths` at the user tier,
@@ -2237,8 +2248,10 @@ jobs:
       # none, so nothing else in this suite notices. Both prompts are literals
       # of this file, chosen by the leg's own scenario: no input reaches them.
       # The tool probe names each tool by what it does rather than by an
-      # engine's spelling, and forbids a substitute, so a missing tool shows
-      # as a missing call instead of a shell fetch standing in for it.
+      # engine's spelling (the web search is the manifest's own server, which
+      # every engine is handed under one name), and forbids a substitute, so
+      # a missing tool shows as a missing call instead of a shell fetch
+      # standing in for it.
       - name: Choose the probe's prompt
         id: probe
         if: ${{ contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario) }}
@@ -2253,8 +2266,9 @@ jobs:
           This is a probe of your tools, not a task. Make exactly these three
           calls, one of each kind, in this order:
 
-          1. With your web search tool, search the open web for: Supreme Court
-             of the United States oral argument calendar
+          1. With the `web_search` tool of the `websearch` server, search the
+             open web for: Supreme Court of the United States oral argument
+             calendar
           2. With the CourtListener search tool, search for: Marbury v. Madison
           3. In the shell, run: uv run fedcourts query --help
 
@@ -2768,7 +2782,7 @@ jobs:
           set -euo pipefail
           # Indent every replayed line: a line starting with ::<command>::
           # would otherwise be parsed as a workflow command by the runner.
-          for log in corpus-sidecar.log cl-mcp-sidecar.log; do
+          for log in corpus-sidecar.log cl-mcp-sidecar.log web-search-sidecar.log; do
             if [ ! -f "$log" ]; then
               continue
             fi

@@ -295,7 +295,16 @@ access, citation tools). It is for lower-court records and opinions: its
 Supreme Court docket coverage is thin, and a SCOTUS docket query there often
 returns nothing. This docket's own state comes from your provisioned snapshot,
 and in `forward` mode also from the Court's own docket page on
-supremecourt.gov. Every tool call you make is logged harness-side from
+supremecourt.gov. Your cell also has a **web search MCP server** (`websearch`,
+one tool: `web_search`). Every predictor is given the same one, beside
+whatever search your own engine offers, and you may use either. It returns
+titles, addresses, publication dates and short snippets, never whole pages,
+and it allows a fixed number of searches per cell: each answer says how many
+remain. In `replay` mode it returns only pages published before your boundary,
+so a short or empty answer there is the bound at work, not an outage. The
+bound rests on publication dates a search provider estimated, so the replay
+rules below still govern what it returns. If it errors, carry on with your
+other tools. Every tool call you make is logged harness-side from
 the engine transcript to `retrieval_log.json` — you don't write it, the
 cross-evaluator reads it, and credential-shaped runs in it are redacted at
 capture.

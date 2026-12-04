@@ -1079,6 +1079,15 @@ def test_corpus_readonly_call_sites_carry_the_pointer_only_on_the_rehearsable_la
 # written where the CLI does not read it, the codex step names a profile no
 # config defines and the cell dies at startup instead of degrading.
 CODEX_MCP_HTTP_URL = "--http-url courtlistener=http://127.0.0.1:8378/mcp"
+# The spellings that point a client at the sidecars: the CourtListener URL by
+# name; `--sidecar`, which emits every resolved server at its own sidecar URL
+# (`mcp.sidecar_urls`); and the probe leg's variable, which is one or the other
+# by scenario.
+CODEX_MCP_SIDECAR_SPELLINGS = (CODEX_MCP_HTTP_URL, "--sidecar", '"$SIDECARS"')
+PROBE_SIDECARS_EXPRESSION = (
+    "${{ matrix.scenario == 'engine-tool-smoke' && '--sidecar' || "
+    "'--http-url=courtlistener=http://127.0.0.1:8378/mcp' }}"
+)
 CODEX_MCP_CONFIG_REDIRECT = "> .codex/config.toml"
 CODEX_HOME_EXPRESSION = "${{ github.workspace }}/.codex"
 CODEX_MCP_WORKFLOWS = ("run-predict.yml", "run-evaluate.yml", "integration-test.yml")
@@ -1155,15 +1164,34 @@ def test_the_codex_mcp_wiring_agrees_across_the_cells_and_the_smoke() -> None:
         blocks = [b for b in _joined_run_blocks(name) if "mcp-config --engine codex" in b]
         assert blocks, f"{name}: no codex mcp-config invocation found"
         for block in blocks:
-            assert CODEX_MCP_HTTP_URL in block, (
-                f"{name}: codex mcp-config must name the sidecar as "
-                f"{CODEX_MCP_HTTP_URL!r}; a drifted port or server id "
+            assert any(spelling in block for spelling in CODEX_MCP_SIDECAR_SPELLINGS), (
+                f"{name}: codex mcp-config must name the sidecar as one of "
+                f"{CODEX_MCP_SIDECAR_SPELLINGS!r}; a drifted port or server id "
                 f"silently falls back to a stdio spawn or fails the step"
             )
             assert CODEX_MCP_CONFIG_REDIRECT in block, (
                 f"{name}: codex mcp-config must write {CODEX_MCP_CONFIG_REDIRECT!r} "
                 f"— the CODEX_HOME the cell runs under"
             )
+
+
+def test_the_probe_names_the_web_search_sidecar_only_where_one_was_launched() -> None:
+    """The boot probe launches no web search sidecar, so its config must not
+    name one: the probe leg's variable is `--sidecar` for the tool probe alone."""
+    text = (WORKFLOWS / "integration-test.yml").read_text(encoding="utf-8")
+    assert f"SIDECARS: {PROBE_SIDECARS_EXPRESSION}" in text
+    assert "web-search: ${{ matrix.scenario == 'engine-tool-smoke' && 'true' || 'false' }}" in text
+
+
+def test_only_the_sidecar_launch_step_names_the_search_provider_key() -> None:
+    """The provider key reaches the composite's launch input and nothing else:
+    no agent step, config step or other job carries it."""
+    for name in ("run-predict.yml", "integration-test.yml", "run-evaluate.yml"):
+        for line in (WORKFLOWS / name).read_text(encoding="utf-8").splitlines():
+            if "WEB_SEARCH_API_KEY" in line:
+                assert line.strip().startswith("web-search-api-key:"), f"{name}: {line.strip()}"
+    action = (ACTIONS / "mcp-sidecar" / "action.yml").read_text(encoding="utf-8")
+    assert action.count("WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}") == 1
 
 
 # A credential-shaped env name on an `mcp-config` step is the one input that
@@ -2079,6 +2107,7 @@ SOURCING_OPS_STEPS = (
     "Escalate a failing AI watchlist check",
     "Escalate a discovery frontier that is behind",
     "Escalate an actor that stopped reaching a tool",
+    "Warn when the month's web search spend passes its level",
     "Sweep the off-ledger spend records",
 )
 # `(workflow, job, step name)` for the record-keeping writes that source the

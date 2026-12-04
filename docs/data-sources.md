@@ -795,6 +795,17 @@ Two layers of rights apply, and they are different:
 Attribution is given in the README *Data & attribution* section and the top-level
 [`NOTICE`](../NOTICE), and is required wherever CourtListener content is surfaced.
 
+### Web search: a paid search API, read by cells and not stored
+
+The SCOTUS predictors and judges can search the open web through the pipeline's own MCP
+sidecar (`fedcourtsai.web_search`), which sends each query to
+[Tavily](https://tavily.com/)'s search API under the project's paid account.
+It is a retrieval tool, not an ingestion channel: nothing it returns enters
+the corpus or `data/`. A cell's `retrieval_log.json` keeps the query it typed
+and a digest of the answer, never the result text. The account's terms were not readable
+from the session that wired the tool in, so nothing here is a reading of them;
+the design stores and republishes no result so that it leans on none.
+
 ### State trial courts: read by hand
 
 The AI-case watchlist admits one state trial court, the Superior Court of
