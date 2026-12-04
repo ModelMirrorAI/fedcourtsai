@@ -118,12 +118,15 @@ Each of these is stated, with its reason, where the code makes the choice:
 - **A merits cell is not given the decided cases on questions like its own.**
   The corpus's topic column is empty on the Court's rows, so `fedcourts query`
   cannot find the prior merits decisions on a cell's statute or doctrine. The
-  index `same-question` reads answers it: `fedcourts similar-questions` lists, for a docket and
+  index `same-question` reads answers it in part: `fedcourts similar-questions` lists, for a docket and
   a date, the cases the Court had decided by then, after argument or with an
   opinion, whose questions presented read most like the docket's, each with
   its judgment and the day of it, and no text. The list is the best three at a
-  score of 0.05 or above, a cut chosen from an informal, unblinded reading of
-  the pending merits cases' best matches by one grader; the command's
+  score of 0.05 or above and below 0.5, where a match raises the docket's own
+  question and so is a companion whose judgment may be its own. The floor is
+  chosen from an informal, unblinded reading of the pending merits cases' best
+  matches by one grader, and the limit is a cap with no reading behind it; the
+  command's
   `--census` counts what each cut lists on the corpus as it stands. Its pool
   is the decided cases in the labeling frame with a stored questions
   presented, which leaves out most cases decided before the Court's docket

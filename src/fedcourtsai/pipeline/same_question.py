@@ -66,11 +66,16 @@ The floor is far below the same-question threshold because the two lists ask
 different things. A petition raising the *same* question shares most of its
 weighted terms with the listing one; a decided case on the same statute or
 doctrine shares a few, and scores a fraction of what a companion petition
-does. The floor and the limit are chosen from an informal, unblinded
-single-grader reading of each pending merits case's best match: at the floor
-or above nearly every best match was on the same doctrine or statute or on a
+does. The floor is chosen from an informal, unblinded single-grader reading of
+each pending merits case's best match: at the floor or above about half the
+best matches were on the same doctrine or statute and nearly all the rest on a
 neighbouring question in the same area of law, and below it about half were
-unrelated. That reading is not a precision estimate. :func:`similar_census`
+unrelated. That reading is not a precision estimate, and it read best matches
+only. The limit is a cap with no reading behind it: at the floor few cases
+have more than three. A case scoring :data:`DEFAULT_THRESHOLD` or above is
+left off: at that score it raises the cell's own question, so it is a
+companion, and a companion decided on a docket of its own while the cell's row
+still reads pending would hand the cell its own outcome. :func:`similar_census`
 (``fedcourts similar-questions --census``) counts what each cut lists on the
 corpus as it stands.
 
@@ -523,12 +528,15 @@ def similar_decided_cases(
     """The cases decided before ``cutoff`` whose question scores at least ``floor``, best first.
 
     The cutoff is exclusive, so a case decided on the cutoff day is not listed:
-    the list never carries a judgment the cell's moment could not have seen.
+    the list never carries a judgment the cell's moment could not have seen. A
+    case scoring :data:`DEFAULT_THRESHOLD` or above is not listed either,
+    whatever ``floor`` says: it raises the same question, which makes it a
+    companion whose judgment may be the listing case's own.
     """
     scored = []
     for other, score in index.scores(case_id).items():
         p = index.petitions[other]
-        if score < floor or not decided_before(p, cutoff):
+        if score < floor or score >= DEFAULT_THRESHOLD or not decided_before(p, cutoff):
             continue
         if p.judgment is None or p.decided is None:  # what `decided_before` admits has both
             continue
@@ -563,17 +571,21 @@ def similar_cell_lists(
     out: dict[int, SimilarQuestionList] = {}
     for position, cell in sorted(enumerate(given), key=lambda pair: pair[1].cutoff):
         index = frame.index(cell.cutoff)
+        pool = [
+            decided
+            for case_id in index.vectors
+            if case_id != cell.case_id
+            and decided_before(index.petitions[case_id], cell.cutoff)
+            and (decided := index.petitions[case_id].decided) is not None
+        ]
         out[position] = SimilarQuestionList(
             case_id=cell.case_id,
             event_id=cell.event_id,
             cutoff=cell.cutoff,
             floor=floor,
             limit=limit,
-            decided=sum(
-                1
-                for case_id in index.vectors
-                if case_id != cell.case_id and decided_before(index.petitions[case_id], cell.cutoff)
-            ),
+            decided=len(pool),
+            earliest_decided=min(pool, default=None),
             cases=(
                 similar_decided_cases(index, cell.case_id, cell.cutoff, floor=floor, limit=limit)
                 if listable(index, cell)
@@ -604,7 +616,8 @@ def read_merits_population(conn: corpus.ReadConnection, *, today: date) -> Merit
     Pending is a granted row whose merits proceeding is open
     (:func:`corpus.opens_merits_proceeding`) with neither a judgment nor a
     termination, and not stale (:func:`corpus.is_stale_unparsed_grant`): the
-    cases a forward merits cell can be minted for. Both are read off the rows
+    most cases a forward merits cell can be minted for, since the predict scope
+    and the open event are not asked. Both are read off the rows
     as stored now: ``today`` bounds staleness alone, so the population is not
     the one of an earlier day.
     """

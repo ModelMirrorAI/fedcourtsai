@@ -149,6 +149,30 @@ def test_a_summary_order_and_an_undated_judgment_are_outside_the_pool() -> None:
         )
 
 
+def test_a_companion_on_the_same_question_is_never_listed() -> None:
+    # A companion decided on its own docket while the listing case still reads
+    # pending would carry the listing case's own outcome.
+    cutoff = date(2026, 1, 1)
+    index = _index(
+        _petition("scotus/1", RLUIPA, judgment="reversed", decided=date(2025, 3, 1)),
+        _petition("scotus/2", RLUIPA, judgment="reversed", decided=date(2025, 3, 1)),
+        _petition("scotus/3", RLUIPA_DAMAGES, judgment="affirmed", decided=date(2025, 6, 20)),
+        _petition("scotus/4", PATENT, judgment="reversed", decided=date(2025, 5, 1)),
+        _petition("scotus/5", HABEAS),
+    )
+    assert index.scores("scotus/1")["scotus/2"] > 0.99
+    listed = similar_decided_cases(index, "scotus/1", cutoff, floor=0.0, limit=10)
+    # Nor is the case itself, though it is decided and in the pool.
+    assert [entry.case_id for entry in listed] == ["scotus/3"]
+    (only,) = similar_cell_lists(
+        QuestionFrame(list(index.petitions.values()), max_df_share=1.0),
+        [CellCutoff("scotus/1", MERITS_EVENT, cutoff)],
+        floor=0.0,
+        limit=10,
+    )
+    assert "scotus/2" not in {entry.case_id for entry in only.cases or []}
+
+
 def test_the_floor_and_the_limit_bound_the_list() -> None:
     index = _fixture()
     cutoff = date(2026, 1, 1)
@@ -173,7 +197,7 @@ def test_each_merits_cell_gets_its_list_at_its_own_cutoff() -> None:
         floor=0.2,
     )
     assert (early.decided, early.cases) == (2, [])
-    assert late.decided == 3
+    assert (late.decided, late.earliest_decided) == (3, date(2025, 5, 1))
     assert [entry.case_id for entry in late.cases or []] == ["scotus/2"]
     assert (late.floor, late.limit) == (0.2, SIMILAR_LIMIT)
     # A case with no stored text has nothing to match on, which is not an empty list.
@@ -211,6 +235,7 @@ def _lists(cutoff: date) -> SameQuestionLists:
                 floor=SIMILAR_FLOOR,
                 limit=SIMILAR_LIMIT,
                 decided=3,
+                earliest_decided=date(2025, 5, 1),
                 cases=[],
             )
         ],

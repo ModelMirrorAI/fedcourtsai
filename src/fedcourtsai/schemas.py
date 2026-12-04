@@ -13330,8 +13330,14 @@ class SimilarQuestionList(_Strict):
         description="Cases decided before the cutoff, after argument or with an opinion, with "
         "a stored questions presented: the pool the list is drawn from",
     )
+    earliest_decided: date | None = Field(
+        description="The earliest decision in the pool, which holds nothing decided before "
+        "it: an empty list says no case since then reads alike, not that none ever did; "
+        "`null` where the pool is empty"
+    )
     cases: list[SimilarQuestionEntry] | None = Field(
-        description="Best first; `null` where the listing case has no stored questions "
+        description="Best first, a case raising the listing case's own question left off; "
+        "`null` where the listing case has no stored questions "
         "presented docketed before the cutoff to match on"
     )
 

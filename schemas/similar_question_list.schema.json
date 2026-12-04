@@ -62,7 +62,7 @@
           "type": "null"
         }
       ],
-      "description": "Best first; `null` where the listing case has no stored questions presented docketed before the cutoff to match on",
+      "description": "Best first, a case raising the listing case's own question left off; `null` where the listing case has no stored questions presented docketed before the cutoff to match on",
       "title": "Cases"
     },
     "cutoff": {
@@ -76,6 +76,19 @@
       "minimum": 0,
       "title": "Decided",
       "type": "integer"
+    },
+    "earliest_decided": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The earliest decision in the pool, which holds nothing decided before it: an empty list says no case since then reads alike, not that none ever did; `null` where the pool is empty",
+      "title": "Earliest Decided"
     },
     "event_id": {
       "description": "The cell's event, whose moment set the cutoff",
@@ -103,6 +116,7 @@
     "floor",
     "limit",
     "decided",
+    "earliest_decided",
     "cases"
   ],
   "title": "SimilarQuestionList",
