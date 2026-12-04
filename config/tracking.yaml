@@ -246,7 +246,9 @@ live:
   # and brought up to each polled docket by the freshness pass below; the cap
   # bounds corpus blob growth, a petition, application or appendix over it is
   # cut appendix-first with inline notes, and a truncated document is flagged
-  # in its provisioning manifest.
+  # in its provisioning manifest. An argument transcript keeps twice the cap
+  # (`documents.text_cap_for_kind`): its rebuttal comes last, and a head cut
+  # would drop it from the long arguments.
   document_text_cap: 150000
   # Cases per cycle the document-freshness pass may fetch for: a polled,
   # predict-relevant case not provisioned on a trigger whose stored documents

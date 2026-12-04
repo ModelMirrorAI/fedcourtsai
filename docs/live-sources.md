@@ -1041,7 +1041,8 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   on the interim docket has no merits stage, and a row whose date cannot be read
   is left out. A docket listed twice in one Term keeps its later row.
 - **Match.** Each row is matched to a corpus case by its docket number. A case
-  with `argument_transcript_at` latched is held without a store read; any other
+  with `argument_transcript_at` latched is held, without a store read outside
+  the cut check under *Latch* below; any other
   case owes the transcript unless its stored `argument-transcript` row already
   holds the listed link. A consolidated member the list does not name gets nothing: the list names
   the docket the argument was heard under.
@@ -1052,13 +1053,27 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   numbers, page numbers, running headers and footers, and the word index after
   the reporter's closing line are dropped. Measured on the OT2025 *Sripetch v.
   SEC* transcript (97 pages), that takes the text from 219,076 characters to
-  79,488, under the cap; a longer one is head-cut and flagged. The row is stored
+  79,488. The cleaned text is kept up to twice `document_text_cap`
+  (`documents.text_cap_for_kind`), because a transcript has no part a cut can
+  spare: the rebuttal closes it, so a head cut at the document cap drops the
+  rebuttal from the long arguments, the consolidated and divided ones. A
+  189-page transcript cleans to 154,452 characters, so twice the cap is about
+  360 pages; one longer still is head-cut there and flagged. The row is stored
   under the argument day, which is what places it against a cell's cutoff.
 - **Latch.** A transcript that carries text latches its argument day into
-  `argument_transcript_at`, fill-in. A latched case is never fetched again, so
-  the stored transcript stays the one whose date opened the moment: a
-  reargument's later transcript, or the same one re-posted at a new link, is
-  not taken. That date opens the merits
+  `argument_transcript_at`, fill-in. A latched case keeps the transcript whose
+  date opened the moment: a reargument's later transcript, or a whole one
+  re-posted at a new link, is not taken. The one exception is a stored
+  transcript cut short of the transcript's cap, a `truncated` row whose
+  stored text is fewer bytes than twice `document_text_cap`: it is fetched again, from the link the list
+  names today (the Court re-posts a transcript at a new link), where the list gives the latched argument day. The check reads
+  the case's document manifest and is made only within
+  `live.TRANSCRIPT_CUT_RECHECK_DAYS` (60) of the argument, the period the
+  post-argument cells are forecast in. It converges once a fetch stores, since
+  the row comes back whole or cut at the cap. A fetch that would keep no more
+  text than the stored row (an error page, a link not served) writes nothing,
+  is counted unavailable or failed, and is asked again each cycle inside the
+  window. The latched date opens the merits
   post-argument moment (`evt-argument-judgment`) at the case's next poll, behind
   the briefed moment's guards: a merits proceeding, no judgment, the grant
   moment still open.
@@ -1110,7 +1125,7 @@ pass, after document freshness (`live.fetch_argument_transcripts`):
   `record/argument-features.json`, so a post-argument cell reads the counts of
   the text it was handed; `fedcourts argument-features` runs it on demand. A
   parse whose totals do not reconcile writes no file. A transcript longer than
-  `document_text_cap` once cleaned is stored head-cut, often without its
+  twice `document_text_cap` once cleaned is stored head-cut, without its
   rebuttal. On such a row the parse finds no closing line and says so.
 - **Ledger.** The `Argument transcripts:` line carries listed, unmatched, held,
   owed, stored (empty among them), unavailable, failed, deferred, sittings,

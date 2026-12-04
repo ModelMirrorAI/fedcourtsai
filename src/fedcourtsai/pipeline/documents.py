@@ -2589,20 +2589,41 @@ def clean_transcript_text(text: str) -> str:
     return "\n".join(kept)
 
 
-def extract_transcript_text(data: bytes, *, char_cap: int) -> ExtractedText:
-    """Extract an argument transcript's text, cleaned, under the plain head cut.
+#: How many document caps an argument transcript's stored text may run to. The
+#: transcript is the one stored document with no part a cut can spare: the
+#: rebuttal closes it, so a head cut at the document cap drops the rebuttal
+#: from exactly the long arguments, the consolidated and divided ones. It is
+#: one row a case and bounded by the argument's length. Cleaned, a transcript
+#: runs to about 820 characters a page, so twice the cap is some 360 pages.
+TRANSCRIPT_CAP_MULTIPLE = 2
 
-    The whole transcript is read (up to :data:`_READ_CEILING_CAPS` times the
-    cap) before :func:`clean_transcript_text`, because the furniture it removes
-    is what would otherwise spend the cap: an hour's argument fits once its line
-    numbers and index are gone. What is still over the cap is head-cut and
-    flagged, as any other plain-cut document is.
+
+def text_cap_for_kind(kind: str, char_cap: int) -> int:
+    """The most characters a stored row of ``kind`` keeps under the document cap ``char_cap``.
+
+    The document cap itself for every kind but the argument transcript, which
+    keeps :data:`TRANSCRIPT_CAP_MULTIPLE` times it.
+    """
+    return char_cap * TRANSCRIPT_CAP_MULTIPLE if kind == KIND_ARGUMENT_TRANSCRIPT else char_cap
+
+
+def extract_transcript_text(data: bytes, *, char_cap: int) -> ExtractedText:
+    """Extract an argument transcript's text, cleaned, under the transcript's own cap.
+
+    ``char_cap`` is the document cap. The whole transcript is read (up to
+    :data:`_READ_CEILING_CAPS` times it) before :func:`clean_transcript_text`,
+    because the furniture it removes is what would otherwise spend the cap: an
+    hour's argument fits once its line numbers and index are gone. The cleaned
+    text is kept up to the transcript's cap (:func:`text_cap_for_kind`), some
+    360 pages, so a long argument keeps its rebuttal; what is still over that
+    is head-cut and flagged, as any other plain-cut document is.
     """
     raw = extract_pdf_text(data, char_cap=char_cap * _READ_CEILING_CAPS)
     text = clean_transcript_text(raw.text)
     truncated = raw.truncated
-    if len(text) > char_cap:
-        text = text[:char_cap]
+    cap = text_cap_for_kind(KIND_ARGUMENT_TRANSCRIPT, char_cap)
+    if len(text) > cap:
+        text = text[:cap]
         truncated = True
     return ExtractedText(
         text=text, pages=raw.pages, truncated=truncated, ocr_derived=raw.ocr_derived

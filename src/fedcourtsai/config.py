@@ -613,6 +613,7 @@ class LiveConfig(BaseModel):
     # run 30-300 pages, and the cap is what keeps the corpus blob's growth sane.
     # ~150k characters is roughly 40 dense pages — the petition's argument in
     # full for a typical filing; a longer one is stored truncated (and flagged).
+    # An argument transcript keeps twice it (`documents.text_cap_for_kind`).
     document_text_cap: int = Field(default=150_000, ge=1_000)
     # Cases per cycle whose stored documents the freshness pass may fetch for
     # (`live.refresh_stale_documents`): a polled, predict-relevant case not
