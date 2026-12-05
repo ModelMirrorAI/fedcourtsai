@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000795",
+  "run_id": "20261205T141636Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "statpack",
+    "CourtListener MCP search and search_document"
+  ],
+  "helpful": [
+    "Applicant-class counts provided a private noncapital comparison.",
+    "The docket-number lookup distinguished the separate federal petition from the stay proceeding."
+  ]
+}

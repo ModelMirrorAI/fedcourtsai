@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000795",
+  "run_id": "20261205T141636Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Provisioned full OCR text of application.txt (including Appendix A's Colorado Supreme Court order) allowed direct verification of the procedural posture and lower-court stay denial.",
+    "metrics/statpack.md and metrics/statpack.json interim-docket finer_* per-Term counts and applicant-class cuts cleanly grounded both the 11.7% scored pool and the 7.0% private non-capital descriptive baseline.",
+    "fedcourts query --docket-number quickly verified the status of companion pending petition 26-480 and three prior denied petitions (22-1106, 23-1292, 25-27), while --era 2020s priors surfaced directly comparable pro se non-capital chambers denials (26A752, 26A729)."
+  ],
+  "gaps": [
+    "A --stage interim or --applications-only filter on fedcourts query (alongside --applicant-class or --party) would make retrieving historical substantive stay applications even more direct without mixing cert petitions into --era queries."
+  ],
+  "notes": "All needed inputs and base rates were staged cleanly; no external web or CourtListener queries were needed."
+}
