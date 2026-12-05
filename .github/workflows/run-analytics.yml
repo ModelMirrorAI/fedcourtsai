@@ -269,10 +269,12 @@ on:
     # render the same `main`; its own minute keeps the two off one runner
     # queue tick, and a dropped tick is caught up the next Monday.
     - cron: "59 12 * * 1"
-    # Weekly topic labeling, one cron per frame: the petition frame Tue 09:08
-    # UTC and the application frame Wed 09:04 UTC, the day after the Monday
-    # metrics refresh and clear of every pull window (08:47 live, 10:47 live)
-    # and of run-predict's 14:12. Each is its own minute on the repo's grid.
+    # Weekly topic labeling, one cron per frame: the petition frame Sat 09:08
+    # UTC and the application frame Sun 09:04 UTC, so the week's new filings
+    # carry a label when the Monday metrics refresh and the Monday email
+    # drafts read `main`, and clear of every pull window (08:47 live, 10:47
+    # live) and of run-predict's 14:12. Each is its own minute on the repo's
+    # grid.
     # A run prices its batch and waits on the review hold unless it
     # auto-releases (`config/review-hold.yaml`), and a frame with nothing new
     # to label stands down at the extract, as does one whose open labels PR
@@ -282,8 +284,8 @@ on:
     # largely the same rows scored the same way, and it waits on a maintainer
     # while the frame's last gated run stands refused — releasing it calls for
     # a stated change.
-    - cron: "8 9 * * 2"
-    - cron: "4 9 * * 3"
+    - cron: "8 9 * * 6"
+    - cron: "4 9 * * 0"
     # Weekly merits side coding (Thu 09:14 UTC), the labeling lane's third
     # frame (`docs/merits-alignment-baseline.md`): each week's new merits grants
     # are coded within days of the grant, inside the clean check's lag, so the
@@ -1329,8 +1331,8 @@ jobs:
           scheduled=false
           replicate=false
           case "${EVENT_NAME}:${SCHEDULE}" in
-            "schedule:8 9 * * 2") mode=qp-topic-label; scheduled=true ;;
-            "schedule:4 9 * * 3") mode=qp-topic-label-applications; scheduled=true ;;
+            "schedule:8 9 * * 6") mode=qp-topic-label; scheduled=true ;;
+            "schedule:4 9 * * 0") mode=qp-topic-label-applications; scheduled=true ;;
             "schedule:14 9 * * 4") mode=alignment-side-code; scheduled=true ;;
             workflow_dispatch:*) mode="$MODE" ;;
             *) echo "::error::no labeling mode for a ${EVENT_NAME} event"; exit 1 ;;

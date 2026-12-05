@@ -5999,8 +5999,8 @@ def test_the_application_labeling_mode_reads_its_frame_off_the_mode_alone() -> N
     crons = _schedule("run-analytics.yml")
     run = next(s for s in resolve["steps"] if s.get("id") == "resolve")["run"]
     for cron, mode in (
-        ("8 9 * * 2", "qp-topic-label"),
-        ("4 9 * * 3", "qp-topic-label-applications"),
+        ("8 9 * * 6", "qp-topic-label"),
+        ("4 9 * * 0", "qp-topic-label-applications"),
     ):
         assert cron in crons
         assert f"startsWith(github.event.schedule, '{cron.split()[0]} ')" in gate
