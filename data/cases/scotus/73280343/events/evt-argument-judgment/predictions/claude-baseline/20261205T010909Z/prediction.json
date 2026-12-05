@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Circuit-split statutory question under 8 U.S.C. 1159(b) affecting a small class of former asylees and their derivative family members; real human stakes, narrow doctrinal reach.",
+  "big_case_score": 0.3,
+  "case_id": "scotus/73280343",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.16,
+        "Barrett": 0.13,
+        "Gorsuch": 0.08,
+        "Jackson": 0.15,
+        "Kagan": 0.12,
+        "Kavanaugh": 0.09,
+        "Roberts": 0.07,
+        "Sotomayor": 0.04,
+        "Thomas": 0.14,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.12,
+        "Barrett": 0.1,
+        "Gorsuch": 0.15,
+        "Jackson": 0.2,
+        "Kagan": 0.1,
+        "Kavanaugh": 0.2,
+        "Roberts": 0.03,
+        "Sotomayor": 0.75,
+        "Thomas": 0.12
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.15
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-01",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-05T01:42:53.898075Z",
+  "engine": "claude-code",
+  "event_id": "evt-argument-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": "affirmed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.15,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
+    "label": "proc-v24",
+    "pipeline_sha": "2cd0a6728577e7a2f23a0e085b921597ef700639",
+    "stamped_at": "2026-12-05T01:42:53.898075Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T010909Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that the phrase \"the status of any alien granted asylum\" in 8 U.S.C. 1159(b) describes a present asylum status that is being adjusted, so an alien whose asylum has been terminated is ineligible; it rests that reading on the status-to-status structure of the adjustment clause and on the parallel use of \"alien granted asylum\" in 8 U.S.C. 1158(c)(1) to mean current asylees, and it rejects the petitioners' inference from the express continuing-condition language elsewhere in Section 1159 (subsections (a)(1)(A), (b)(3) and (b)(5))."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a categorical rule that every alien whose asylum has been terminated, on whatever ground and whether a principal or a derivative asylee, is ineligible to adjust under Section 1159(b); it does not carve out derivative asylees, does not invalidate or pass on the automatic derivative-termination regulation, and does not order a remand for the petitioners to seek re-sequenced proceedings, leaving any relief to the Attorney General's discretion over whether and when to terminate asylum."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

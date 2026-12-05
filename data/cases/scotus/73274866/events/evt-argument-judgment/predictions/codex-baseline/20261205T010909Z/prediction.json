@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "The ruling will settle a circuit split over when employees of federally funded schools and universities can go directly to court over workplace sex discrimination.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/73274866",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.16,
+        "Barrett": 0.19,
+        "Gorsuch": 0.17,
+        "Jackson": 0.027,
+        "Kagan": 0.09,
+        "Kavanaugh": 0.09,
+        "Roberts": 0.13,
+        "Sotomayor": 0.04,
+        "Thomas": 0.1,
+        "per-curiam": 0.003
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.15,
+        "Barrett": 0.1,
+        "Gorsuch": 0.34,
+        "Jackson": 0.22,
+        "Kagan": 0.43,
+        "Kavanaugh": 0.18,
+        "Roberts": 0.05,
+        "Sotomayor": 0.3,
+        "Thomas": 0.26
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.34
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-01",
+    "cvsg_date": "2025-12-08",
+    "decided_before": null,
+    "distribution_count": 4,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-05T01:41:13.041334Z",
+  "engine": "codex",
+  "event_id": "evt-argument-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": "affirmed",
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.34,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
+    "label": "proc-v24",
+    "pipeline_sha": "2cd0a6728577e7a2f23a0e085b921597ef700639",
+    "stamped_at": "2026-12-05T01:41:13.041334Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T010909Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Congress\u2019s express extension of Title VII\u2019s detailed employment remedy to educational employees defeats the inference that it also authorized a direct employment-discrimination suit through Title IX\u2019s implied cause of action."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The holding will apply across federally funded educational institutions to claims seeking redress for sex discrimination in an employee\u2019s own terms of employment, while preserving Jackson suits by employees punished for reporting discrimination against students."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "dissent",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": "none"
+    }
+  ]
+}

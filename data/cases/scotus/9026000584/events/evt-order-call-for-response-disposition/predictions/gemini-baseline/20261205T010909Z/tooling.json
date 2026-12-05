@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000584",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "metrics/amicus-line.json",
+    "mcp_courtlistener_search",
+    "web_fetch",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Provisioned context.json with frozen cert_anchor (sal-v10) and cert_amicus_line (amicus-line-v2)",
+    "Full text of petition.txt, decision-below.txt, appendix.txt, and lower-court-docket.txt",
+    "same-question.json confirming no overlapping pending SCOTUS petitions",
+    "supremecourt.gov docket feeds for 26-584 and prior-Term comparator 25-107 (Gilliam v. Gerregano)"
+  ],
+  "gaps": [
+    "CourtListener MCP hit the 300/hour rate limit (HTTP 429) on all three attempted search calls",
+    "metrics/statpack.md salience-band markdown table header still renders sal-v9 while active SALIENCE_VERSION and context.json use sal-v10 (though statpack.json alt_segments and frozen cert_anchor carry sal-v10)"
+  ],
+  "notes": "Provisioned case documents and frozen base-rate context were comprehensive, making graceful fallback from the CourtListener MCP HTTP 429 throttle seamless."
+}

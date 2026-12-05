@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000517",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Pre-pooled sal-v10 cert_anchor and cert_amicus_line in record/context.json",
+    "Complete OCR/text extraction of petition.txt, questions-presented.txt, and appendix.txt",
+    "CourtListener MCP unpublished opinion search (stat_Unpublished=true) and read_document for prior CA5 appeals 22-20084 and 23-20432"
+  ],
+  "gaps": [
+    "metrics/statpack.md still renders the Segment base rate by salience band table under sal-v9 while active cells freeze sal-v10 (stored in statpack.json alt_segments)",
+    "fedcourts query lacks a direct --originating-court filter on SCOTUS cert petitions"
+  ],
+  "notes": "Having both cert_anchor and cert_amicus_line pre-frozen in context.json prevented any ambiguity despite statpack.md rendering sal-v9."
+}

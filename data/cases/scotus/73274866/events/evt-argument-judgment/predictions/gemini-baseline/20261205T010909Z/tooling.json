@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73274866",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "record/argument-features.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "Full staged merits briefing (including the United States CVSG and merits amicus briefs) plus the complete oral argument transcript and deterministic turn/word breakdown in argument-features.json.",
+    "metrics/statpack.json per-Term merits, per-Justice vote, pairwise agreement, and authorship tables for exact strictly-prior pooling before grant Term 2025.",
+    "CourtListener MCP opinion search and document snippet search for verifying exact 6-3 vote splits and authors on recent OT2024-OT2025 implied-right-of-action and Spending Clause precedents (Medina, FS Credit, Cisco Systems, Landor)."
+  ],
+  "gaps": [
+    "Some newer CourtListener S. Ct.-paginated split-opinion records return search snippets with authorship metadata while read_document reports no body text unless using the combined slip-opinion ID."
+  ],
+  "notes": "All staged case filings and the November 30, 2026 oral argument transcript were complete and untruncated except for the bound appendix at the end of petition.txt, which was separately available in appendix.txt and decision-below.txt."
+}

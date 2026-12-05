@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000549",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack",
+    "CourtListener MCP search and search_document"
+  ],
+  "helpful": [
+    "The petition appendix supplied the panel opinion and rehearing order. CourtListener supplied the two published opinions underlying the claimed conflict."
+  ],
+  "gaps": [
+    "A prior-Term grant rate for paid petitions after a response request would quantify the incremental value of this docket event."
+  ]
+}

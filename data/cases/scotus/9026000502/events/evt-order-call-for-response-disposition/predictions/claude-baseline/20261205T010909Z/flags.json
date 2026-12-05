@@ -1,0 +1,10 @@
+{
+  "case_id": "scotus/9026000502",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {"category": "data-quality", "severity": "info", "event_id": "evt-order-call-for-response-disposition",
+     "message": "context.json freezes salience_version sal-v10 but the statpack band table is headed sal-v9; anchored on the frozen cert_anchor.rate (0.0518) rather than the table. Also, context distribution_count is 1 while the snapshot shows two DISTRIBUTED entries (conferences of 10/9/2026 and 12/11/2026)."}
+  ]
+}

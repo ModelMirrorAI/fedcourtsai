@@ -1,0 +1,27 @@
+{
+  "case_id": "scotus/9026000549",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Pre-pooled cert_anchor (sal-v10) and cert_amicus_line (amicus-line-v2) in record/context.json provided exact leakage-safe base-rate and zero-amicus anchors.",
+    "Full text extraction of petition.txt including Appendices A-D supplied the unpublished Fifth Circuit per curiam opinion, Judge Oldham's concurrence, the Southern District of Texas dismissal order, and the en banc rehearing denial order.",
+    "CourtListener search_document snippets from Jeanmarie v. United States (242 F.3d 600) and Angulo v. Brown (978 F.3d 942) clarified how the Fifth Circuit quotes and distinguishes Gasho v. United States (39 F.3d 1420).",
+    "record/same-question.json ruled out companion or held same-question petitions across 16,019 indexed dockets."
+  ],
+  "gaps": [
+    "CourtListener MCP shared 300/hour rate limit returned HTTP 429 on the fifth call, and recent SCOTUS slip opinions (Martin v. United States, 605 U.S. 395) lacked indexed plain text in search_document.",
+    "A corpus query filter on cert procedural signals (e.g., --response-requested) would let cells read historical post-CFR grant rates directly from the corpus."
+  ],
+  "notes": "Clean forward-mode cert cell at moment response-requested; all needed lower-court opinions were staged inside petition.txt appendices despite absence of decision-below.txt on CourtListener."
+}
