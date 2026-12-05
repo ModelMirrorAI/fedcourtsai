@@ -1,0 +1,24 @@
+{
+  "actor_id": "gemini-judge",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 3433361,
+  "case_id": "scotus/9526000785",
+  "created_at": "2026-12-05T15:43:30Z",
+  "engine": "gemini",
+  "engine_version": "0.71.1",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 6.4330402,
+  "event_id": "evt-brief-response-disposition",
+  "input_tokens": 1213037,
+  "model": "gemini-4-carbon",
+  "output_tokens": 44711,
+  "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+  "post_run_poll": null,
+  "pre_mint_poll": null,
+  "role": "evaluator",
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gemini-4-carbon"
+  ]
+}

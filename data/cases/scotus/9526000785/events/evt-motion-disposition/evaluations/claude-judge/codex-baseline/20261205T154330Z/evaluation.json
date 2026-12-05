@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.72,
+    "notes": "Stay application on the eve of what would be the first U.S. military execution since 1961 (the Fort Hood shooting), raising whether a court-martial capital prisoner may get an All Writs Act stay to prepare a first civilian habeas petition without a likelihood-of-success showing. High public salience and a real structural question, but a tiny affected population (military death row) and the Court disposed of it in a one-line unsigned denial two days after filing, with no writing or noted dissent on the docket."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -3.230932544378698,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.04398598006566459
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.34,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.045,
+          "Gorsuch": 0.025,
+          "Jackson": 0.23,
+          "Kagan": 0.07,
+          "Kavanaugh": 0.035,
+          "Roberts": 0.015,
+          "Sotomayor": 0.34,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.04398598006566459,
+    "total": -0.04398598006566459
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T15:54:23.825622Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward log, predicted 2026-12-03 ~15:18Z, before the 2026-12-04 resolution. Capture is partial (0.29); the unobserved rows are graded on their queries. CourtListener searches were bounded to entries filed through 2026-12-03 (CA10 26-3250, D. Kan. 5:26-cv-03460) and reads covered the government's motion to vacate, the panel's Dec 2 vacatur order, the district order and McFarland (the one legible doc date is 1994-06-30). No query for 26A785's own disposition, no data/qp-topics read, and the reasoning treats the outcome as open. Nothing surfaced as already decided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.68,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket, Dec 04 2026: 'Application (26A785) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied.'",
+        "claim": "The Court will likely deny the stay by short order on December 4 or before the 1 p.m. Central execution time on December 5.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: 'Application (26A785) referred to the Court', Dec 04 2026; outcome.json referred_to_court true.",
+        "claim": "Justice Gorsuch will refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json response_requested false; the response was filed Dec 3 with no request entry on the docket.",
+        "claim": "An expedited request for the government's response is expected.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json amicus_briefs 0.",
+        "claim": "Zero additional amicus briefs before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Tenth Circuit's order was left in effect, but the denial is unexplained; the staged record carries no reasoning to check the ground against.",
+        "claim": "The majority will leave the Tenth Circuit's order in effect because the military courts reviewed the trial defense and the animus evidence was too thin, requiring more than the prospect that counsel could uncover another claim.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:54:23.825622Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

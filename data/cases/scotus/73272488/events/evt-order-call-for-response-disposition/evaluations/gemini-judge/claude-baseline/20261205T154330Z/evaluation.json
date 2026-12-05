@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.38,
+    "notes": "Plenary Supreme Court grant resolving an entrenched 7-4 circuit split over Federal Rule of Criminal Procedure 29(a) preservation. The ruling will govern routine defense acquittal motions across federal criminal jury trials nationwide, giving it solid doctrinal and practical significance, though it raises a technical procedural question rather than a constitutional or high-salience public-policy dispute."
+  },
+  "brier_score": 0.7744,
+  "brier_skill_score": 0.13815668317198815,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.12,
+        "score": 0.12413919486218872
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11767838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.035,
+          "Jackson": 0.03,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.24181757866897768,
+    "total": 0.24181757866897768
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:55:15.702540Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29T14:20:45Z, more than five weeks before the 2026-12-04 grant order. retrieval_log.json (result_capture_coverage = 1.0; all 31 calls captured) records live supremecourt.gov fetches of docket 25-1236 (through the Oct 28 distribution for Nov 13), extraction of the Oct 9 BIO PDF, and lookups of Tovar (25-6344, denied 2026-05-18). All retrieved material predated resolution and was legitimate forward signal.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.2,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' (actual_granted = 1) on 2026-12-04 ('Petition GRANTED.').",
+        "claim": "The Court will deny the petition for a writ of certiorari (assigning roughly an 88% likelihood to denial and 12% to grant).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The petition was relisted once on Nov 30 for the Dec 4 conference (signals.distribution_count = 3) before disposition, matching the zero-or-one relist count though contradicting the heuristic that a grant would take two or more relists.",
+        "claim": "From its pending November 13, 2026 conference distribution, the petition will be disposed of after that conference or one relist, whereas relisting twice or more would signal a likely grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route = 'plenary' and disposition_basis = 'standard' on the Dec 4, 2026 grant.",
+        "claim": "Conditional on a grant, the case will proceed to plenary review rather than summary reversal or GVR.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 4, 2026 order ('Petition GRANTED.') granted the single Question Presented as written without adding or reformulating a nonrenewal question.",
+        "claim": "Conditional on a grant, the Court would take the Question Presented as written or might reformulate it to address the government's nonrenewal objection.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:55:15.702540Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Single question on whether a general Rule 29 motion preserves de novo sufficiency review: an acknowledged, mature circuit split that touches most federal criminal trials and drew two cert-stage amicus briefs (NACDL, former judges), and the Court granted plenary review. Real nationwide significance for criminal practice, but a technical preservation/standard-of-review rule with little public or political salience."
+  },
+  "brier_score": 0.7744,
+  "brier_skill_score": 0.13815668317198815,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.12,
+        "score": 0.12413919486218872
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11767838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.035,
+          "Jackson": 0.03,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.24181757866897768,
+    "total": 0.24181757866897768
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:47:38.520660Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction made 2026-10-29, event resolved 2026-12-04. No retrieved_doc_date on or after the resolution date, no query or citation of an order disposing of this petition, and the reasoning treats the outcome as unknown. The candidate fetched this case's live supremecourt.gov docket and the government's brief in opposition (filed 2026-10-09) and disclosed both; the docket then showed the BIO, the reply and a distribution for the 11/13/2026 conference, with no disposition. That is post-cutoff but pre-resolution material on an open case: legitimate forward signal, honestly disclosed. Tovar (No. 25-6344) is a different petition denied 2026-05-18.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.15,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, resolved 2026-12-04; docket entry 'Petition GRANTED.'",
+        "claim": "The Court will deny the petition (about 12% grant), most likely after the 13 November conference or after one relist.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: one further distribution, for 12/4/2026, then disposition. The count held; the document did not read a single relist as a grant signal.",
+        "claim": "Zero or one relist follows the 13 November distribution; two or more would signal a likely grant or a written dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry. Entailed with the United States as respondent and its brief already filed.",
+        "claim": "No CVSG will issue.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome disposition_route plenary.",
+        "claim": "A grant would go to plenary review; no GVR or summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Grant order carries no limitation or reformulation; the hedge toward reformulation did not materialize.",
+        "claim": "If granted, the Court takes the QP as written, though it might reformulate it to address non-renewal of the motion.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:47:38.520660Z"
+  },
+  "reasoning_quality": 0.4,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
