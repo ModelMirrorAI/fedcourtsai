@@ -1435,7 +1435,11 @@ def test_record_retrieval_writes_log_with_manifest(
     )
     log = json.loads(destination.read_text())
     assert log["mode"] == "forward"
-    assert log["mcp_servers"] == ["courtlistener=courtlistener-api-client[mcp]==1.1.0"]
+    assert log["mcp_servers"] == [
+        "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+        "websearch=fastmcp==3.4.0",
+    ]
+    assert "websearch.web_search" in log["mcp_tools"]
     assert log["calls"][0]["tool"] == "mcp__courtlistener__search"
     # The transcript carries the call and no result block for it, so the
     # written artifact says so rather than leaving a reader to infer it from a

@@ -74,3 +74,10 @@ def parse_run_id(value: str) -> datetime:
     callers can fall back to an explicit timestamp.
     """
     return datetime.strptime(value, _RUN_ID_FMT).replace(tzinfo=UTC)
+
+
+WEB_SEARCH_SERVER_ID = "websearch"
+"""The manifest id of the pipeline's own web search server; a call to it reads
+``mcp__websearch__<tool>`` in an engine's transcript. Named here, beside the
+other identifiers, because the models that classify a logged call and the
+sidecar that serves it must agree on it and neither should import the other."""

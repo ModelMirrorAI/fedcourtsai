@@ -33,14 +33,21 @@ _SERVER = McpServerConfig(
 
 
 def test_repo_registries_carry_the_manifest() -> None:
-    for registry in (Path("config/predictors.yaml"), Path("config/evaluators.yaml")):
+    expected = {
+        Path("config/predictors.yaml"): ["courtlistener", "websearch"],
+        Path("config/evaluators.yaml"): ["courtlistener", "websearch"],
+    }
+    for registry, ids in expected.items():
         manifest = load_mcp_servers(registry)
-        assert [s.id for s in manifest] == ["courtlistener"]
+        assert [s.id for s in manifest] == ids
         assert manifest[0].package.startswith("courtlistener-api-client[mcp]==")
-    # Every enabled predictor references a resolvable manifest id.
+    # Every enabled predictor references resolvable manifest ids, CourtListener
+    # first; which predictors also carry the web search server is
+    # test_web_search's to say.
+    manifest = load_mcp_servers(Path("config/predictors.yaml"))
     for predictor in load_predictors(Path("config/predictors.yaml")):
         resolved = resolve_mcp_servers(manifest, predictor.mcp_servers)
-        assert [s.id for s in resolved] == ["courtlistener"]
+        assert next(s.id for s in resolved) == "courtlistener"
 
 
 def test_resolve_unknown_id_fails_loudly() -> None:

@@ -73,13 +73,39 @@ mcp_servers:
       timing is the control; the cross-evaluator's leakage grading covers
       replay-cell usage.
 
+  - id: websearch
+    # The pipeline's own web search server (`fedcourtsai.web_search`): one
+    # `web_search` tool, the same for every engine, beside whatever search an
+    # engine's CLI offers. `package` names the MCP server library the sidecar
+    # runs on, which is installed from the lockfile's `sidecar` dependency
+    # group (`pyproject.toml`; a test holds the two pins equal), and `command`
+    # is the module it runs. It
+    # has no stdio form: the cell workflows launch it as a localhost sidecar
+    # (`fedcourts mcp-serve --server websearch --context <the cell's
+    # record/context.json>`) whose launch step holds the search provider's
+    # key, so no client config carries one. A replay cell's searches are
+    # bounded by the sidecar to pages published before the cell's cutoff.
+    # A judge's sidecar serves unbounded (config/evaluators.yaml).
+    # Listed on the SCOTUS predictors only: a prediction slice's actors are
+    # registered under the slice's own label, and one promotion carries one
+    # new label.
+    package: "fastmcp==3.4.0"
+    command: fedcourtsai.web_search
+    token_env: WEB_SEARCH_API_KEY
+    tools:
+      - web_search
+    description: >-
+      First-party open-web search: titles, addresses, publication dates and
+      snippets from one search provider, date-bounded on replay cells and
+      logged like any manifest call.
+
 predictors:
   - id: claude-baseline
     engine: claude-code
     model: null
     prompt: .github/prompts/predict.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: >-
       Baseline Claude Code predictor. Reads the case snapshot and event, emits a
       calibrated grant/deny probability, panel votes, its own rationale, and a
@@ -90,7 +116,7 @@ predictors:
     model: null
     prompt: .github/prompts/predict.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: >-
       Baseline Codex predictor using the same prompt for an apples-to-apples
       comparison against claude-baseline.
@@ -100,7 +126,7 @@ predictors:
     model: null
     prompt: .github/prompts/predict.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: >-
       Baseline Gemini predictor using the same prompt for an apples-to-apples
       comparison against claude-baseline and codex-baseline.

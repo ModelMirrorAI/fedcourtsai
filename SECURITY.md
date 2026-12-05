@@ -77,7 +77,16 @@ runbook, [docs/security.md](docs/security.md).
   while an engine processes adversarial docket text.
   Residual blast radius if the token leaked despite this: it spends pull's
   quota and forces a rotation that touches pull — it is not a model key or a
-  GitHub token.
+  GitHub token. The **search provider's key**, which the cells' web
+  search sidecar spends, is held the same way and in one kind of place only:
+  the same composite's launch step for that sidecar, in the predict and
+  evaluate cells and the integration suite's tool probe and sidecar check. No
+  agent step and no client config carries it; leaked, it bills searches to
+  the provider account, which carries no hard limit, until it is rotated. The
+  collect scan looks for it by the provider's key shape, not by its live
+  value: the scan's containment detector is handed the CourtListener token
+  alone, so an encoded copy of this key in a cell's output would pass it (`docs/security.md`, *The web search sidecar holds
+  the search provider's key*).
   **The remaining residual is process-level, and the output channel is
   gated.** On-runner step-scoping is not hard isolation for the unsandboxed
   engines: on a claude or gemini cell the sidecar runs as the same user as the

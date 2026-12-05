@@ -722,8 +722,28 @@ def _mcp_result(response: httpx.Response) -> dict[str, object]:
     return result
 
 
+@dataclass(frozen=True)
+class McpToolCall:
+    """One tool call a probe makes after the listing, and how its answer reads.
+
+    ``grade`` takes the ``tools/call`` result object and returns whether the
+    step passes and the detail to show. A call that could not be judged (the
+    upstream was unreachable, the server holds no credential) passes with a
+    detail that says so: the probe then proved nothing about the upstream, and
+    the detail is where a reader learns it.
+    """
+
+    tool: str
+    arguments: dict[str, object]
+    grade: Callable[[dict[str, object]], tuple[bool, str]]
+
+
 def run_mcp_check(
-    *, mcp_url: str, budget_seconds: float = 120.0, expected_tools: list[str] | None = None
+    *,
+    mcp_url: str,
+    budget_seconds: float = 120.0,
+    expected_tools: list[str] | None = None,
+    call: McpToolCall | None = None,
 ) -> McpCheckReport:
     """Probe the MCP sidecar: complete the handshake, list the tools.
 
@@ -738,7 +758,9 @@ def run_mcp_check(
     reports as a failed step.
 
     ``expected_tools`` adds a third step: the manifest's recorded ``tools`` for
-    this pin, compared against what the server actually advertises. The
+    this pin, compared against what the server actually advertises. ``call``
+    adds a last step: one ``tools/call``, graded by the caller's own reading of
+    the answer (:class:`McpToolCall`); without it no tool is called. The
     manifest list is the offered denominator every retrieval log snapshots, and
     it is captured by hand at pin time — so without this check a version bump
     that adds or drops a tool leaves it silently wrong, and every later
@@ -826,6 +848,28 @@ def run_mcp_check(
                     seconds=0.0,
                 )
             )
+        if call is not None:
+            t0 = time.monotonic()
+            response = _mcp_post(
+                client,
+                mcp_url,
+                {
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {"name": call.tool, "arguments": call.arguments},
+                },
+                session_id,
+            )
+            ok, detail = call.grade(_mcp_result(response))
+            steps.append(
+                IntegrationStep(
+                    name=f"tools/call {call.tool}",
+                    ok=ok,
+                    detail=detail,
+                    seconds=time.monotonic() - t0,
+                )
+            )
 
     seconds = time.monotonic() - started
     within_budget = seconds <= budget_seconds
@@ -842,7 +886,7 @@ def run_mcp_check(
 def render_markdown(report: IntegrationReport | McpCheckReport) -> str:
     """The human summary of a report, for the Actions step summary."""
     if isinstance(report, McpCheckReport):
-        title = f"## CourtListener MCP check — {report.url}"
+        title = f"## MCP sidecar check — {report.url}"
     else:
         title = f"## Corpus integration check — {report.case_id} [{report.backend}]"
     lines = [

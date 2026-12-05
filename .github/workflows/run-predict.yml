@@ -1017,6 +1017,13 @@ jobs:
           role: predictor
           actor: ${{ matrix.predictor_id }}
           courtlistener-api-token: ${{ secrets.COURTLISTENER_API_TOKEN }}
+          # The web search sidecar, for a predictor whose manifest lists it.
+          # Its launch step alone holds the provider key, and it reads the
+          # cell's provisioned context for the date bound a replay cell's
+          # searches are held to.
+          web-search: "true"
+          web-search-api-key: ${{ secrets.WEB_SEARCH_API_KEY }}
+          web-search-context: data/cases/${{ matrix.court }}/${{ matrix.docket }}/record/context.json
 
       # Configure the cell's MCP retrieval from the versioned tool
       # manifest (config/predictors.yaml `mcp_servers:`). The tested `mcp-config`
@@ -1037,13 +1044,13 @@ jobs:
             claude-code)
               uv run fedcourts mcp-config --engine claude-code \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > mcp-servers.json
+                --sidecar > mcp-servers.json
               ;;
             codex)
               mkdir -p .codex
               uv run fedcourts mcp-config --engine codex \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .codex/config.toml
+                --sidecar > .codex/config.toml
               mkdir -p .codex/rules
               uv run fedcourts cell-policy --engine codex > .codex/rules/fedcourts-cell.rules
               ;;
@@ -1105,7 +1112,7 @@ jobs:
               uv run fedcourts mcp-config --engine gemini \
                 --role predictor --actor "$PREDICTOR_ID" \
                 --base-settings .gemini/settings.json \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .gemini/settings.json.new
+                --sidecar > .gemini/settings.json.new
               mv .gemini/settings.json.new .gemini/settings.json
               # The install refusal (`fedcourts cell-policy --engine gemini`): a deny
               # rule on the shell tool, loaded through `policyPaths` at the user tier,
@@ -2315,7 +2322,7 @@ jobs:
           # Indent every replayed line: the logs are agent-adjacent bytes, and
           # a line starting with ::<command>:: would otherwise be parsed as a
           # workflow command by the runner.
-          for log in corpus-sidecar.log cl-mcp-sidecar.log; do
+          for log in corpus-sidecar.log cl-mcp-sidecar.log web-search-sidecar.log; do
             if [ -f "$log" ]; then
               echo "--- $log"
               tail -n 100 "$log" | sed 's/^/  /'

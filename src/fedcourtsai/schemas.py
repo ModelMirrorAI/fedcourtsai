@@ -24,7 +24,7 @@ from pydantic import (
     model_validator,
 )
 
-from .ids import CASE_ID_PATTERN, EVENT_ID_PATTERN
+from .ids import CASE_ID_PATTERN, EVENT_ID_PATTERN, WEB_SEARCH_SERVER_ID
 
 SCHEMA_VERSION: Final = "1.0"
 
@@ -3597,6 +3597,21 @@ _MCP_CALL = re.compile(
 )
 
 
+def throttle_subject(tool: str) -> bool:
+    """Whether a call's result can show the CourtListener quota's throttle.
+
+    A manifest call to any server but the pipeline's own web search. That
+    server's results are snippets of arbitrary web pages, where the strings the
+    throttle predicate quotes from the CourtListener server can occur as
+    ordinary text, and its upstream is a different one with a different quota:
+    counting its calls would mint false throttles and dilute the rate of real
+    ones. One predicate for the same three layers :func:`normalize_call`
+    serves.
+    """
+    name = normalize_call(tool)
+    return name is not None and name.partition(".")[0] != WEB_SEARCH_SERVER_ID
+
+
 def normalize_call(tool: str) -> str | None:
     """An MCP call name as ``<server>.<tool>``, or ``None`` if it is not one.
 
@@ -3841,9 +3856,11 @@ def observed_mcp_conditions(calls: Sequence[RetrievalCall]) -> list[RetrievalCal
     The one denominator behind every throttle figure — this log's own
     ``throttled_calls``, the collect job's per-run note, and the corpus rollup's
     per-engine rate — so the three cannot mean different things by the same
-    word. Two exclusions, and each drops calls that could never have shown a
+    word. Three exclusions, and each drops calls that could never have shown a
     throttle: a **builtin**, because only a manifest tool talks to the upstream
-    whose quota this is, and an **unobserved** result, because a condition
+    whose quota this is; a call to the manifest's own **web search** server,
+    which talks to a different upstream (:func:`throttle_subject`); and an
+    **unobserved** result, because a condition
     nobody captured cannot be read. A call predating the marker is excluded on
     the same ground as the second.
     """
@@ -3852,7 +3869,7 @@ def observed_mcp_conditions(calls: Sequence[RetrievalCall]) -> list[RetrievalCal
         for call in calls
         if call.result_status is not None
         and call.result_status != "unobserved"
-        and normalize_call(call.tool) is not None
+        and throttle_subject(call.tool)
     ]
 
 
@@ -16953,7 +16970,10 @@ class McpServerConfig(_Strict):
     OAuth flow does not fit headless CI. The transport is a deployment
     concern, not a manifest property: the same pinned package runs over stdio
     (local runs) or as the cells' tokenless localhost HTTP sidecar
-    (``fedcourts mcp-serve`` + ``mcp-config --http-url``).
+    (``fedcourts mcp-serve`` + ``mcp-config --http-url``). One entry is the
+    exception to the launch shape: the pipeline's own web search server
+    (``websearch``) is a module of this package, runs as a sidecar only, and
+    its ``package`` pins the server library its dependency group installs.
     """
 
     id: str = Field(
@@ -16965,9 +16985,15 @@ class McpServerConfig(_Strict):
     )
     package: str = Field(
         description="Pinned installable, e.g. `courtlistener-api-client[mcp]==1.1.0` — "
-        "launched via `uvx --from <package> <command>` so no separate install step runs"
+        "launched via `uvx --from <package> <command>` so no separate install step runs. "
+        "For the pipeline's own `websearch` server, the pinned MCP server library its "
+        "sidecar runs with, held equal to the `sidecar` dependency group's pin"
     )
-    command: str = Field(description="The stdio server entrypoint, e.g. `courtlistener-mcp`")
+    command: str = Field(
+        description="The stdio server entrypoint, e.g. `courtlistener-mcp`; for the "
+        "pipeline's own `websearch` server, the module the sidecar runs "
+        "(`fedcourtsai.web_search`), which has no stdio form"
+    )
     token_env: str | None = Field(
         default=None,
         description="Environment variable carrying the server's API token. Unset/empty "

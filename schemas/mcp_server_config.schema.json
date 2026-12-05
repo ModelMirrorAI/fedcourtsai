@@ -1,9 +1,9 @@
 {
   "additionalProperties": false,
-  "description": "One MCP server in the tool manifest (``mcp_servers:`` in the registry).\n\nThe manifest is the pipeline-attribution record once cells' retrieval\nvaries: it pins exactly which retrieval tooling a cell was configured with\n(echoed into each cell's ``retrieval_log.json``), and is frozen before the\nSeptember prediction freeze. Local-install only \u2014 the hosted endpoint's\nOAuth flow does not fit headless CI. The transport is a deployment\nconcern, not a manifest property: the same pinned package runs over stdio\n(local runs) or as the cells' tokenless localhost HTTP sidecar\n(``fedcourts mcp-serve`` + ``mcp-config --http-url``).",
+  "description": "One MCP server in the tool manifest (``mcp_servers:`` in the registry).\n\nThe manifest is the pipeline-attribution record once cells' retrieval\nvaries: it pins exactly which retrieval tooling a cell was configured with\n(echoed into each cell's ``retrieval_log.json``), and is frozen before the\nSeptember prediction freeze. Local-install only \u2014 the hosted endpoint's\nOAuth flow does not fit headless CI. The transport is a deployment\nconcern, not a manifest property: the same pinned package runs over stdio\n(local runs) or as the cells' tokenless localhost HTTP sidecar\n(``fedcourts mcp-serve`` + ``mcp-config --http-url``). One entry is the\nexception to the launch shape: the pipeline's own web search server\n(``websearch``) is a module of this package, runs as a sidecar only, and\nits ``package`` pins the server library its dependency group installs.",
   "properties": {
     "command": {
-      "description": "The stdio server entrypoint, e.g. `courtlistener-mcp`",
+      "description": "The stdio server entrypoint, e.g. `courtlistener-mcp`; for the pipeline's own `websearch` server, the module the sidecar runs (`fedcourtsai.web_search`), which has no stdio form",
       "title": "Command",
       "type": "string"
     },
@@ -26,7 +26,7 @@
       "type": "string"
     },
     "package": {
-      "description": "Pinned installable, e.g. `courtlistener-api-client[mcp]==1.1.0` \u2014 launched via `uvx --from <package> <command>` so no separate install step runs",
+      "description": "Pinned installable, e.g. `courtlistener-api-client[mcp]==1.1.0` \u2014 launched via `uvx --from <package> <command>` so no separate install step runs. For the pipeline's own `websearch` server, the pinned MCP server library its sidecar runs with, held equal to the `sidecar` dependency group's pin",
       "title": "Package",
       "type": "string"
     },
