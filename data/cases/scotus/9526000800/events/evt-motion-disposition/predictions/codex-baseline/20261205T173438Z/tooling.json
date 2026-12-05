@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000800",
+  "run_id": "20261205T173438Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack",
+    "Supreme Court docket and filing links",
+    "fedcourts pdf-text"
+  ],
+  "helpful": [
+    "The exact docket-number query distinguished the first stay request from the renewed application.",
+    "The linked lower-court orders identified what review each claim received."
+  ],
+  "gaps": [
+    "Direct PDF input on stdin would simplify reading a linked appendix without saving a copy."
+  ]
+}

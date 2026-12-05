@@ -1,0 +1,17 @@
+# Predicted Court Action and Procedural Trajectory
+
+## Current Docket State at Prediction Time
+
+At the `arrival` moment (`2026-12-05.json`, cut at opening entry index 0), Application No. 26A800 has just been submitted to Justice Gorsuch as Circuit Justice for the Tenth Circuit on the morning of Applicant Nidal Malik Hasan's scheduled 1:00 p.m. CST execution on Saturday, December 5, 2026. No response has been called for (`response_requested: false`), the application has not yet been referred to the full Court (`referred_to_court: false`), and zero amicus curiae submissions or briefs appear on the docket (`amicus_briefs: 0`).
+
+## Forecast of Docket Escalation and Disposition
+
+1. **Response Request (`response-requested-increment`: 0.12):** Neither Justice Gorsuch nor the Clerk is likely to enter a formal docketed request calling for a response. In execution-day capital stay litigation — including Applicant's prior stay application denied yesterday (`No. 26A785`) — the Solicitor General routinely files a rapid opposition on the Government's own initiative under capital-case coordination protocols (or the Court acts directly on the lower-court record without issuing a formal call), leaving only a modest chance (~12%) that a formal response-request entry is docketed before disposition.
+2. **Referral to the Full Court (`referral-increment`: 0.94):** Justice Gorsuch will almost certainly refer Application No. 26A800 to the full Court rather than acting in chambers alone, matching settled institutional practice on applications to stay an imminent execution of a death sentence and matching his referral of No. 26A785 on December 4, 2026.
+3. **Amicus Filings (`amicus-increment`: 0.04):** Expect zero amicus curiae submissions or accepted briefs before the order issues. With roughly three and a half hours remaining before the 1:00 p.m. CST execution window on a Saturday morning — and after No. 26A785 drew zero amicus filings over two days — third-party amicus participation before resolution is highly unlikely.
+4. **Timing and Disposition (`interim-disposition`: 0.02, `denied`):** Expect the full Court to issue a brief unsigned order later today, December 5, 2026 — at or shortly before the 1:00 p.m. CST (2:00 p.m. EST) scheduled execution — denying the application for a stay of execution in full.
+5. **Separate Writings (`order-writers`):** Most likely, no Justice writes separately on the denial order, just as no Justice noted a dissent or statement in No. 26A785 on December 4. There is a small chance that Justice Sotomayor (6%) or Justice Jackson (4%) authors a brief dissent or statement respecting the denial focused on the summary disposition of a military capital prisoner's first 28 U.S.C. § 2241 habeas petition prior to execution.
+
+## Conditional Merits / Relief Trajectory
+
+If the Court were unexpectedly to grant interim relief, it would enter a stay of execution pending disposition of the linked petition for a writ of certiorari (`No. 26-6325`) rather than granting plenary review immediately without full certiorari-stage briefing. Were the Court also to grant certiorari, review would focus on the first question presented — the scope of civilian Article III habeas review of court-martial convictions under *Burns v. Wilson*, 346 U.S. 137 (1953) — rather than the second question under *Lonchar v. Thomas*, 517 U.S. 314 (1995), because the district court resolved and denied the habeas petition on the merits prior to the scheduled execution.
