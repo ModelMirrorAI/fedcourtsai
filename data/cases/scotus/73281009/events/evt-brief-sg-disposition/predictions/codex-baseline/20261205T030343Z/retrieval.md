@@ -1,0 +1,4 @@
+- Read `metrics/statpack.md` for the modern-cert, circuit, relist, CVSG, amicus and Term tables. Checked the prior-Term high band and state floor against the versioned rows in `metrics/statpack.json`.
+- Ran `uv run fedcourts paths --court scotus --docket 73281009 --event evt-brief-sg-disposition --role predictor` to resolve the cell and `uv run fedcourts query --help` to check the query filters.
+- `uv run fedcourts query --court scotus --citation '553 U.S. 181' --limit 1` returned no row for *Crawford*. The service reported sparse reporter-citation coverage (195 SCOTUS rows with citations). The service reported `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 22-30 --limit 1` returned *Ritter v. Migliori*, a separate earlier Third Circuit case involving Pennsylvania’s date requirement. The row records a GVR on October 11, 2022. The service reported `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.

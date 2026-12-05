@@ -1,0 +1,5 @@
+The Court will grant the RNC’s petition and hear it together with Pennsylvania’s No. 25-967. The docket shows two distributions, for the April 17 and June 25 conferences. I expect two more distributions as the petition returns to conference with the Solicitor General’s brief and the Justices relist it once before the grant. The June 29 invitation has been answered.
+
+I expect the grant order to reformulate the RNC’s three questions along the lines the Solicitor General proposes. The questions will ask whether the *Anderson–Burdick* balancing test applies to nondiscriminatory rules governing how ballots are cast and, if so, what scrutiny applies when the burden is less than severe. The Pennsylvania envelope requirement presents both questions because the Third Circuit found a minimal burden and nevertheless barred the rejection of ballots for dating errors.
+
+Expect full briefing and oral argument. The court of appeals had the state notice-and-cure decision before it at rehearing, which reduces the reason for an immediate remand. If the Court denies this petition, I expect a silent order. Justice Alito is the likeliest author of a dissent if one appears.

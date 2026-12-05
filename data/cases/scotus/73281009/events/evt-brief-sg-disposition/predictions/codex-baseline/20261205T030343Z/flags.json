@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/73281009",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-brief-sg-disposition",
+      "message": "The rendered statpack labels its band table sal-v9. The cell freezes sal-v10. The sal-v10 alternative rows in statpack.json reproduce the frozen high-band anchor (246/712)."
+    },
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-brief-sg-disposition",
+      "message": "The frozen amicus count is three. The snapshot has three direct brief entries plus the Morley brief submitted by motion on March 16 and granted leave on June 29. Counting that brief once gives four. Both counts fall in the same amicus comparison groups."
+    }
+  ]
+}
