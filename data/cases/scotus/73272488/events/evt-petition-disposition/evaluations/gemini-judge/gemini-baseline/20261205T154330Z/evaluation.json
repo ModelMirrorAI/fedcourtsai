@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Plenary Supreme Court grant resolving an entrenched 7-4 circuit conflict over whether a general Federal Rule of Criminal Procedure 29 motion preserves de novo appellate review of evidentiary sufficiency. Because certiorari was granted on a recurring procedural issue raised in criminal trials nationwide (drawing NACDL and Former Judges amicus support), its practical significance for federal trial and appellate practice sits solidly in the middle tier of the Court's docket, well above routine denials, though as a narrow federal-rules preservation question it lacks broad constitutional, regulatory, or public-salience stakes."
+  },
+  "brier_score": 0.7224999999999999,
+  "brier_skill_score": 0.19591710174555976,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.15,
+        "score": 0.17603919486218877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11677838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.29281757866897773,
+    "total": 0.29281757866897773
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:54:24.790160Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-17 against the 2026-10-10 snapshot, nearly seven weeks before the December 4, 2026 grant. Although tool results are unobserved in this engine's telemetry (result_capture_coverage: 0.0), every logged call query is confined to local provisioned case metadata, questions-presented.txt, statpack.md, and schema validation, with no external lookups or data/qp-topics/ reads; no outcome material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.4,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The 2026-12-05 docket snapshot shows two post-opposition distributions \u2014 October 28 for the November 13, 2026 conference and November 30 for the December 4, 2026 conference (one post-BIO relist; signals.distribution_count: 3) \u2014 before certiorari was granted on December 4.",
+        "claim": "The Court will relist the petition once or twice as it considers the vehicle.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date: null and the 2026-12-05 docket records no CVSG.",
+        "claim": "No CVSG is possible because the United States is already the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition: granted with disposition_route: plenary rather than a summary merits order or GVR.",
+        "claim": "A summary disposition is unlikely for this procedural circuit split.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was granted on December 4, 2026 (actual_disposition: granted), so the denial condition never occurred.",
+        "claim": "Conditional on denial, a noted dissent from denial is possible but not highly likely.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 4, 2026 order granted certiorari without adding or limiting questions ('Petition GRANTED.'), consistent with taking the question presented, while any merits opinion addressing the split has not yet occurred.",
+        "claim": "Conditional on a grant, the Court will address the Rule 29 preservation split directly.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T173457Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:54:24.790160Z"
+  },
+  "reasoning_quality": 0.42,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "A recurring federal criminal-procedure question (whether a general Rule 29 motion preserves de novo sufficiency review) on an acknowledged circuit conflict, with two cert-stage amici (NACDL, former judges) and a plenary grant after a called-for response. Nationally relevant to criminal appellate practice, but procedural, with little public salience and no direct effect on substantive liability or a government programme."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": 0.45467042194508556,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.3,
+        "score": 0.40853919486218876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11767838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.5262175786689778,
+    "total": 0.5262175786689778
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:47:04.903139Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, cutoff null; prediction made 2026-10-17 on the 2026-10-10 snapshot; event resolved 2026-12-04). No retrieved_doc_date on or after the resolution, no order or opinion resolving this petition cited, and the reasoning treats the petition as pending after the 2026-10-09 opposition. All calls captured. Two CourtListener docket searches for the companion petition (Tovar, No. 25-6344) returned nothing and concern another case; one `fedcourts query --help` only.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.38,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, resolved 2026-12-04.",
+        "claim": "Disposition: more likely denied than granted (P(grant) about 0.30).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: 'DISTRIBUTED for Conference of 11/13/2026' entered Oct 28 2026.",
+        "claim": "Further distribution is near-certain: redistributed for a conference in late October or November 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: redistributed Nov 30 for the 12/4 conference after the 11/13 conference, then granted Dec 4 \u2014 a grant after exactly one relist.",
+        "claim": "Decided at the first post-opposition conference or after one or two relists; a grant, if it comes, is most likely after at least one relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome disposition_route plenary; unqualified 'Petition GRANTED.'",
+        "claim": "If granted: the question is taken as written on plenary review, not a summary disposition or GVR.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Nothing in the staged record shows the companion docket's status.",
+        "claim": "If granted, the companion petition Tovar v. United States (No. 25-6344) is held for it.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:47:04.903139Z"
+  },
+  "reasoning_quality": 0.66,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Application to stay what would be the first U.S. military execution in 65 years (since 1961), arising out of the 2009 Fort Hood attack following Presidential sentence approval under 10 U.S.C. \u00a7 857(a)(3), and testing whether an Article III court may stay a court-martial execution under the All Writs Act so newly appointed counsel can file a prisoner's first 28 U.S.C. \u00a7 2241 habeas petition. High public, historical, and structural habeas salience among emergency applications, tempered slightly below the top of the scale by its case-specific delay/merits posture and unreasoned summary denial with zero noted dissents."
+  },
+  "brier_score": 0.010000000000000002,
+  "brier_skill_score": 0.26546309993425377,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": 0.003614019934335402
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.04,
+          "Gorsuch": 0.05,
+          "Jackson": 0.28,
+          "Kagan": 0.06,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.4,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.003614019934335402,
+    "total": 0.003614019934335402
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T16:03:09.168899Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run (2026-12-04T03:09Z\u201303:11Z, prior to the Court's December 4 referral and denial order; frozen context had referred_to_court=false). All 13 logged calls had full result capture (result_capture_coverage=1.0) and were confined to provisioned case files, metrics/statpack.md, and two fedcourts query lookups returning unrelated extension applications.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', interim_reading='denied', interim_granted=0, and resolved_at='2026-12-04'; record/snapshots/2026-12-04.json shows an unreasoned one-sentence denial order entered on December 4, 2026, before the scheduled December 5, 1:00 p.m. CST execution.",
+        "claim": "The Court will deny the application without giving reasons on December 4 or the morning of December 5, 2026 (before the 1 p.m. CST execution), leaving the Tenth Circuit's vacatur of the district court's stay in place.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court=true, and record/snapshots/2026-12-04.json recites verbatim: 'Application (26A785) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied.'",
+        "claim": "Justice Gorsuch will not act alone; the order will recite that the application was presented to him and by him referred to the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested=false and interim_signals.amicus_briefs=0, matching record/snapshots/2026-12-04.json.",
+        "claim": "No call for a response will follow and no late amicus filing will enter on the docket before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "In record/snapshots/2026-12-04.json, the December 4, 2026 denial entry contains only the standard one-sentence denial with no 'would grant' noted-dissent clause and no attached separate writings (outcome.json records votes=[] and writing_roles=null). While the modal call of no separate written opinion held, the affirmative prediction that Sotomayor, Kagan, and Jackson (or some of them) would most likely note dissents did not.",
+        "claim": "A denial will most likely note the dissent of Justices Sotomayor, Kagan, and Jackson (or some of them), while a separate written dissent is plausible (Sotomayor ~40%, Jackson ~28%) but not the single likeliest outcome.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 4, 2026 order in record/snapshots/2026-12-04.json was an unreasoned summary denial with no separate opinions (record/opinion/ absent), so neither conditional branch (if the Court explained a denial, or if it granted relief) was tested.",
+        "claim": "Conditionally, if the Court explains a denial it will rest on delay and the absence of a claim with a significant possibility of success (Hill v. McDonough; McFarland's dilatory-defendant caveat), and if it grants it will rest on preserving a first federal habeas proceeding (McFarland, Lonchar).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261204T030504Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T16:03:09.168899Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

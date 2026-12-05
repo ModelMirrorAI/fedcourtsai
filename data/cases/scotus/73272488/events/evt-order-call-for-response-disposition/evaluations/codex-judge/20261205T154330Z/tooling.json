@@ -1,0 +1,18 @@
+{
+  "case_id": "scotus/73272488",
+  "run_id": "20261205T154330Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "git show (historical statpack)",
+    "Python",
+    "rg"
+  ],
+  "helpful": [
+    "The dated docket entries distinguish the known November conference from the later relist.",
+    "The staged reply and petition appendix make it possible to check both vehicle objections."
+  ]
+}

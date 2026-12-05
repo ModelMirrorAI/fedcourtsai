@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "A recurring federal criminal-procedure question (whether a general Rule 29 motion preserves de novo sufficiency review) on an acknowledged circuit conflict, with two cert-stage amici (NACDL, former judges) and a plenary grant after a called-for response. Nationally relevant to criminal appellate practice, but procedural, with little public salience and no direct effect on substantive liability or a government programme."
+  },
+  "brier_score": 0.5776,
+  "brier_skill_score": 0.35717884839894154,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.24,
+        "score": 0.3209391948621887
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10487838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.4258175786689777,
+    "total": 0.4258175786689777
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:47:04.903139Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, cutoff null; prediction made 2026-10-17 on the 2026-10-10 snapshot; event resolved 2026-12-04). No retrieved_doc_date on or after the resolution, no order or opinion resolving this petition cited, and the reasoning treats the petition as pending after the 2026-10-09 opposition. Two web-search rows are unobserved; graded on their queries, which are a generic Rule 10 search and the Court's rules PDF, neither naming this case. A `find ... -not -path 'data/qp-topics/*'` excludes that tree and is not a read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.25,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, resolved 2026-12-04; docket entry 'Petition GRANTED.'",
+        "claim": "The Court will deny certiorari, most likely without a separate writing (P(grant) 24%).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The further distribution happened (Oct 28 for the 11/13 conference) but a second followed (Nov 30 for 12/4) and the path ended in a grant, not a denial; outcome distribution_count 3.",
+        "claim": "One further distribution after the opposition, followed by denial in late 2026 or early 2027; more distributions possible but not modal.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket. Low discriminating content: the United States is the respondent.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome disposition_route plenary; the docket entry is an unqualified 'Petition GRANTED.' with no limitation of the question.",
+        "claim": "If granted, the Court takes the question substantially as written and sets the case for briefing and argument rather than disposing of it in the cert order (12% summary route).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:47:04.903139Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
