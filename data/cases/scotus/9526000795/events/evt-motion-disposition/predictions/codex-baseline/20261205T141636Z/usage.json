@@ -1,0 +1,56 @@
+{
+  "actor_id": "codex-baseline",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1063312,
+  "case_id": "scotus/9526000795",
+  "created_at": "2026-12-05T14:16:36Z",
+  "engine": "codex",
+  "engine_version": "0.172.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 1.2889008,
+  "event_id": "evt-motion-disposition",
+  "input_tokens": 79707,
+  "model": "gpt-6.2-astra",
+  "output_tokens": 5648,
+  "pipeline_sha": "c5b95ec2721aa8b82e2fcb402cdb0a9e209a1d0e",
+  "post_run_poll": {
+    "docket_number": "26A795",
+    "polled_at": "2026-12-05T14:25:20.756767Z",
+    "reason": null,
+    "signals": {
+      "cvsg": null,
+      "referred_to_court": {
+        "entry_date": null,
+        "present": false
+      },
+      "response_requested": {
+        "entry_date": null,
+        "present": false
+      }
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26A795",
+    "polled_at": "2026-12-05T14:21:31.516722Z",
+    "reason": null,
+    "signals": {
+      "cvsg": null,
+      "referred_to_court": {
+        "entry_date": null,
+        "present": false
+      },
+      "response_requested": {
+        "entry_date": null,
+        "present": false
+      }
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261205T141636Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gpt-6.2-astra"
+  ]
+}
