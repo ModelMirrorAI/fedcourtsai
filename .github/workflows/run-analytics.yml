@@ -49,8 +49,8 @@ run-name: "run-analytics: ${{ github.event_name == 'workflow_dispatch' && inputs
 #   - qp-topic-label:  run the `qp-topic-v0` topic labeler over the next batch
 #                      of the questions-presented frame the pulled corpus
 #                      carries (`docs/qp-topic.md`) and land the measured
-#                      per-case labels file as a **reviewed** PR — never
-#                      auto-merged. Also a weekly cron's job. The only mode that
+#                      per-case labels file as a PR the publish job merges
+#                      once its required checks pass. Also a weekly cron's job. The only mode that
 #                      runs an agent, so it is split into jobs: `qp-topic-extract`
 #                      holds the S3 role, produces the extract and prices the
 #                      round; the round then waits on the `review` hold
@@ -270,11 +270,12 @@ on:
     # queue tick, and a dropped tick is caught up the next Monday.
     - cron: "59 12 * * 1"
     # Weekly topic labeling, one cron per frame: the petition frame Sat 09:08
-    # UTC and the application frame Sun 09:04 UTC, so the week's new filings
-    # carry a label when the Monday metrics refresh and the Monday email
-    # drafts read `main`, and clear of every pull window (08:47 live, 10:47
-    # live) and of run-predict's 14:12. Each is its own minute on the repo's
-    # grid.
+    # UTC and the application frame Sun 09:04 UTC, so a batch that
+    # auto-releases and merges unattended has the week's new filings labeled
+    # when the Monday metrics refresh and the Monday email drafts read `main`
+    # (one held for a maintainer lands when it is released), and clear of
+    # every pull window (08:47 live, 10:47 live) and of run-predict's 14:12.
+    # Each is its own minute on the repo's grid.
     # A run prices its batch and waits on the review hold unless it
     # auto-releases (`config/review-hold.yaml`), and a frame with nothing new
     # to label stands down at the extract, as does one whose open labels PR
