@@ -1244,7 +1244,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1324,7 +1324,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1454,14 +1454,10 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
-      "response_due": {
-        "set_for": "2026-11-25",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
+      "response_due": null,
       "stale_reason": "conference_passed"
     },
     {
@@ -1479,7 +1475,7 @@
         }
       ],
       "distributed_for_conference": null,
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1501,7 +1497,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1550,7 +1546,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1665,7 +1661,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -1810,7 +1806,7 @@
         }
       ],
       "distributed_for_conference": "2026-09-28",
-      "last_live_polled": "2026-11-27",
+      "last_live_polled": "2026-12-05",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
