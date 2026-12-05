@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73275187",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_search_document"
+  ],
+  "helpful": [
+    "Full provisioned oral argument transcript (argument-transcript.txt) and 100%-attributed turn/word table (argument-features.json)",
+    "Provisioned cert-stage Brief in Opposition alongside merits briefs, which allowed direct verification of the Rule 15.2 shift pressed at oral argument",
+    "Committed merits, justice_votes, and authorship tables in metrics/statpack.md and metrics/statpack.json",
+    "CourtListener cluster syllabus and opinion snippets for the OT2025 hold case Pung v. Isabella County (decided June 23, 2026)"
+  ],
+  "gaps": [
+    "Recent OT2025 Supreme Court opinions on CourtListener (e.g., Pung v. Isabella County) carried cluster syllabus and snippets on search, but sub-opinion full text was unavailable via read_document/search_document",
+    "Reporter citations are sparsely populated on SCOTUS rows in fedcourts query (--citation), making subject-matter SCOTUS precedent lookup reliant on provisioned briefs and CourtListener MCP"
+  ],
+  "notes": "All 11 provisioned case filings and the December 1, 2026 oral argument transcript extracted cleanly and provided rich case-specific signal."
+}

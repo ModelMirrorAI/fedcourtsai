@@ -1,0 +1,6 @@
+- `uv run fedcourts paths --court scotus --docket 73274866 --event evt-argument-judgment --role predictor` returned the case, corpus and event paths.
+- `uv run fedcourts query --help` returned the structured filters and reporter-citation lookup instructions.
+- `uv run fedcourts query --court scotus --citation '544 U.S. 167' --limit 1` returned no rows and reported sparse citation coverage. The transfer line was `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- CourtListener MCP `search` for opinions in `scotus` with citation `544 U.S. 167`, filed before 2006-01-01, requested one result and the case name, filing date, opinions and cluster ID. It returned *Jackson v. Birmingham Board of Education*, decided March 29, 2005, cluster 142881.
+- CourtListener MCP `read_document` for opinion 9434769 returned Justice O’Connor’s majority opinion in *Jackson*. I used its description of retaliation as intentional discrimination and its account of how retaliation would suppress reports of discrimination.
+- Read the merits and per-Justice sections of `metrics/statpack.md` and pooled the strictly prior Term rows in `metrics/statpack.json` for judgment, participation and Barrett–Kavanaugh agreement counts.

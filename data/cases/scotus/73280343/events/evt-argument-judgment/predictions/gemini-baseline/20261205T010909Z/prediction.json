@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Technical INA statutory interpretation question under 8 U.S.C. 1159(b) resolving a 2-1 circuit split over permanent-residence eligibility for former asylees whose asylum status was terminated, carrying meaningful stakes for affected noncitizens and derivative family members (five merits amicus briefs) but limited broader doctrinal or constitutional reach.",
+  "big_case_score": 0.3,
+  "case_id": "scotus/73280343",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.115,
+        "Barrett": 0.155,
+        "Gorsuch": 0.09,
+        "Jackson": 0.175,
+        "Kagan": 0.13,
+        "Kavanaugh": 0.095,
+        "Roberts": 0.09,
+        "Sotomayor": 0.04,
+        "Thomas": 0.105,
+        "per-curiam": 0.005
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.14,
+        "Barrett": 0.065,
+        "Gorsuch": 0.11,
+        "Jackson": 0.13,
+        "Kagan": 0.045,
+        "Kavanaugh": 0.17,
+        "Roberts": 0.015,
+        "Sotomayor": 0.58,
+        "Thomas": 0.15
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.2
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-01",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-05T01:57:40.082947Z",
+  "engine": "gemini",
+  "event_id": "evt-argument-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": "affirmed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.2,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32",
+    "label": "proc-v24",
+    "pipeline_sha": "2cd0a6728577e7a2f23a0e085b921597ef700639",
+    "stamped_at": "2026-12-05T01:57:40.082947Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T010909Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The Court holds that 'the status of any alien granted asylum' in 8 U.S.C. 1159(b) denotes a present, unterminated asylum status rather than a completed past grant, resting on the INA's standard status-naming syntax ('the status of an alien lawfully admitted for permanent residence' in Section 1159(b) and 'conditionally admitted' in the 1965 Hart-Celler precursor), consistent usage with adjacent Section 1158(c)(1) ('an alien granted asylum'), and the negative implication of Section 104(d)(1)(A) of the Immigration Act of 1990 ('regardless of whether or not such asylum has been terminated'), while explaining that Section 1159(c) waivers remain operative for non-terminating inadmissibility grounds and when immigration judges adjudicate adjustment before discretionary termination."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The Court adopts a categorical statutory rule barring any noncitizen whose asylum status has already been terminated from adjusting to lawful permanent resident status under 8 U.S.C. 1159(b) regardless of the ground for termination, rejecting termination-reason carveouts and declining to remand on unpreserved case-specific sequencing grounds, while leaving intact agency discretion under Matter of K-A- to adjudicate adjustment before ruling on termination and to entertain independent nunc pro tunc asylum applications by former derivative asylees."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

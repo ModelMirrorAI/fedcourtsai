@@ -1,0 +1,37 @@
+{
+  "available": [],
+  "available_rule": null,
+  "day": "2026-12-05",
+  "entries": [
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "ca2",
+      "date_filed": "2026-12-04",
+      "docket_id": 70880280,
+      "docket_number": "25-1756",
+      "entry_id": 487876524,
+      "entry_number": 61,
+      "kind": "opinion",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/70880280/61/1/in-re-openai-inc-copyright-infringement-litigation/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "ca2",
+      "date_filed": "2026-12-04",
+      "docket_id": 70880280,
+      "docket_number": "25-1756",
+      "entry_id": 487877957,
+      "entry_number": 64,
+      "kind": "opinion",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/70880280/64/in-re-openai-inc-copyright-infringement-litigation/"
+    }
+  ],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

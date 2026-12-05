@@ -1,0 +1,19 @@
+{
+  "case_id": "scotus/73272488",
+  "run_id": "20261204T211221Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener MCP search and read_document",
+    "metrics/statpack.md and metrics/statpack.json"
+  ],
+  "helpful": [
+    "The trial exchange in the staged opinion and the two sides’ accounts of nonrenewal made it possible to distinguish the preservation issue from the remedy. CourtListener supplied the full analogous opinions."
+  ],
+  "gaps": [
+    "The reporter-citation filter returned no Holguin-Hernandez row. The Dupree prior was retrievable by docket number but lacked opinion text."
+  ]
+}

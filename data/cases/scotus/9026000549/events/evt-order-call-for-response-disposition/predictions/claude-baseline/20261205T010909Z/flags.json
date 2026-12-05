@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000549",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "message": "record/context.json carries salience_version sal-v10 (band baseline), but the committed metrics/statpack.md 'Segment base rate by salience band' table is headed sal-v9. Per the prompt I treated the table as no anchor for the band by name and used the private class floor (baseline reached rate), which coincides with the frozen cert_anchor.rate of 0.052.",
+      "event_id": "evt-order-call-for-response-disposition"
+    }
+  ]
+}

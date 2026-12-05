@@ -1,0 +1,6 @@
+- `uv run fedcourts paths --court scotus --docket 9026000517 --event evt-petition-disposition --role predictor` resolved the local event and corpus paths.
+- `uv run fedcourts query --help` listed the docket-number filter.
+- `uv run fedcourts query --court scotus --docket-number 23-340 --limit 1` returned Perez’s earlier petition against Disney, denied December 11, 2023, from Fifth Circuit No. 22-20084. Transfer report: `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- CourtListener opinion search for Ninth Circuit No. 03-16034, filed before January 1, 2005, returned *Rossi*, 391 F.3d 1000. The opinion excerpt identifies the good-faith issue under the copyright notice-and-takedown provisions. [Opinion](https://www.courtlistener.com/opinion/788608/michael-j-rossi-dba-internet-moviescom-v-motion-picture-association-of/)
+- CourtListener opinion search for Fifth Circuit No. 24-20354, filed before October 30, 2024, returned zero results. The filed appendix supplied the order.
+- Read the committed `metrics/statpack.md` modern cert, originating-circuit, paid-segment and per-Term tables. Checked the salience versions and pooled the strictly prior-Term sal-v10 baseline rows in `metrics/statpack.json`.

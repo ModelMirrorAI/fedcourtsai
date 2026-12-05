@@ -23870,8 +23870,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-04` (merge
+  commit `daa33363bcfad36741c75cfacc3a9a503f5be755`, merged `2026-12-04T23:38:07Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_argument_transcripts.py` is green;

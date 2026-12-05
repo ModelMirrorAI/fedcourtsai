@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000502",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "metrics/statpack.md renders the 'Segment base rate by salience band (sal-v9)' table under sal-v9, whereas record/context.json freezes band 'baseline' under salience_version 'sal-v10'. Anchored on context.json's frozen sal-v10 cert_anchor.rate (0.051784, pooled from metrics/statpack.json alt_segments over 10 prior Terms) and cross-checked against statpack.md's private-petitioner baseline caption-class floor (~0.0509 over OT2017-OT2025)."
+    }
+  ]
+}

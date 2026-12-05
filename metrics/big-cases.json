@@ -1,12 +1,12 @@
 {
-  "cases": 448,
+  "cases": 458,
   "cases_at_court_next_conference": 45,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-04",
   "coverage": [
     {
-      "cases": 409,
+      "cases": 419,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1341,
+  "current_reads": 1371,
   "declared_no_view": 29,
   "frozen_process": {
     "digests": [
@@ -421,6 +421,229 @@
   "rows": [
     {
       "asking_declined": null,
+      "asking_party": "Khaya",
+      "caption": "Christopher Khaya, et al. v. Cook County, Illinois, et al.",
+      "caption_event_id": "evt-argument-judgment",
+      "case_id": "scotus/73275179",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Whether the Second Amendment protects AR-15-type rifles: the first assault-weapons-ban merits case, with the United States arguing as amicus and roughly ninety amicus entries.",
+          "big_case_score": 0.95,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A constitutional ruling on home possession of one of the country's most widely owned rifles would govern challenges to similar bans across multiple states.",
+          "big_case_score": 0.97,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "Landmark Second Amendment challenge to state and county categorical bans on AR-15-platform and similar semiautomatic rifles, consolidated with Grant v. Higgins with Solicitor General participation and direct national impact across roughly a dozen state and major local regimes.",
+          "big_case_score": 0.94,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 73275179,
+      "docket_number": "25-238",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-238.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-argument-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Whether the Second Amendment protects AR-15-type rifles: the first assault-weapons-ban merits case, with the United States arguing as amicus and roughly ninety amicus entries.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/73275179/events/evt-argument-judgment/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-argument-judgment/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.88,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A constitutional ruling on home possession of one of the country's most widely owned rifles would govern challenges to similar bans across multiple states.",
+              "big_case_score": 0.97,
+              "cell_path": "data/cases/scotus/73275179/events/evt-argument-judgment/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-argument-judgment/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.91,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "Landmark Second Amendment challenge to state and county categorical bans on AR-15-platform and similar semiautomatic rifles, consolidated with Grant v. Higgins with Solicitor General participation and direct national impact across roughly a dozen state and major local regimes.",
+              "big_case_score": 0.94,
+              "cell_path": "data/cases/scotus/73275179/events/evt-argument-judgment/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-argument-judgment/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.89,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Christopher Khaya, et al. v. Cook County, Illinois, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "First plenary ruling on whether states/localities may ban AR-15-platform rifles; affects bans in roughly ten states and many localities.",
+              "big_case_score": 0.93,
+              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/claude-baseline/20261105T015156Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/claude-baseline/20261105T015156Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.88,
+              "run_id": "20261105T015156Z"
+            },
+            {
+              "big_case_rationale": "The constitutional status of AR-15 possession has national consequences for categorical rifle bans and for the boundary between protected civilian arms and regulable weapon classes.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/codex-baseline/20261105T015156Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/codex-baseline/20261105T015156Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.89,
+              "run_id": "20261105T015156Z"
+            },
+            {
+              "big_case_rationale": "Major Second Amendment test of state and local bans on AR-15 platform and similar semiautomatic rifles, resolving a deep circuit split affecting laws across roughly a dozen states and numerous municipalities.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/gemini-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/gemini-baseline/20261105T213502Z",
+              "confidence": 0.85,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.88,
+              "run_id": "20261105T213502Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Cutberto Viramontes, et al. v. Cook County, Illinois, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Whether the Second Amendment protects AR-15-platform rifles \u2014 the most widely owned rifle in America \u2014 decided on plenary review of consolidated CA7/CA2 cases, controls assault-weapons bans in roughly ten states and many localities.",
+              "big_case_score": 0.97,
+              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/claude-baseline/20260816T173750Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/claude-baseline/20260816T173750Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.86,
+              "run_id": "20260816T173750Z"
+            },
+            {
+              "big_case_rationale": "The case asks whether governments may ban the country's most popular rifle platform, with nationwide consequences for assault-weapons laws and Second Amendment doctrine.",
+              "big_case_score": 0.93,
+              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/codex-baseline/20260816T173750Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/codex-baseline/20260816T173750Z",
+              "confidence": 0.82,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.88,
+              "run_id": "20260816T173750Z"
+            },
+            {
+              "big_case_rationale": "Directly addresses the constitutionality of AR-15 assault weapon bans, a highly salient and politically charged issue under the Second Amendment.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/gemini-baseline/20260816T173750Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/gemini-baseline/20260816T173750Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20260816T173750Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Cutberto Viramontes, et al. v. Cook County, Illinois, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.9533,
+      "moment": "evt-argument-judgment",
+      "moment_opened_at": "2026-12-02",
+      "n": 3,
+      "other_party": "Cook County",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "Khaya wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "Cook County wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.97,
+      "score_min": 0.94,
+      "score_range": 0.03,
+      "short_caption": "Khaya v. Cook County",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Grant",
       "caption": "Eddie Grant, Jr., et al. v. Ronnell Higgins, in His Official Capacity as Commissioner of the Connecticut Department of Emergency Services and Public Transportation, et al.",
       "caption_event_id": "evt-order-judgment",
@@ -759,179 +982,6 @@
       "score_range": 0.03,
       "short_caption": "Trump v. California",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Viramontes",
-      "caption": "Cutberto Viramontes, et al. v. Cook County, Illinois, et al.",
-      "caption_event_id": "evt-brief-judgment",
-      "case_id": "scotus/73275179",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "First plenary ruling on whether states/localities may ban AR-15-platform rifles; affects bans in roughly ten states and many localities.",
-          "big_case_score": 0.93,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261105T015156Z"
-        },
-        {
-          "big_case_rationale": "The constitutional status of AR-15 possession has national consequences for categorical rifle bans and for the boundary between protected civilian arms and regulable weapon classes.",
-          "big_case_score": 0.95,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261105T015156Z"
-        },
-        {
-          "big_case_rationale": "Major Second Amendment test of state and local bans on AR-15 platform and similar semiautomatic rifles, resolving a deep circuit split affecting laws across roughly a dozen states and numerous municipalities.",
-          "big_case_score": 0.95,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        }
-      ],
-      "docket_id": 73275179,
-      "docket_number": "25-238",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-238.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-brief-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "First plenary ruling on whether states/localities may ban AR-15-platform rifles; affects bans in roughly ten states and many localities.",
-              "big_case_score": 0.93,
-              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/claude-baseline/20261105T015156Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/claude-baseline/20261105T015156Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.88,
-              "run_id": "20261105T015156Z"
-            },
-            {
-              "big_case_rationale": "The constitutional status of AR-15 possession has national consequences for categorical rifle bans and for the boundary between protected civilian arms and regulable weapon classes.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/codex-baseline/20261105T015156Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/codex-baseline/20261105T015156Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.89,
-              "run_id": "20261105T015156Z"
-            },
-            {
-              "big_case_rationale": "Major Second Amendment test of state and local bans on AR-15 platform and similar semiautomatic rifles, resolving a deep circuit split affecting laws across roughly a dozen states and numerous municipalities.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/73275179/events/evt-brief-judgment/predictions/gemini-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-brief-judgment/predictions/gemini-baseline/20261105T213502Z",
-              "confidence": 0.85,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.88,
-              "run_id": "20261105T213502Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Cutberto Viramontes, et al. v. Cook County, Illinois, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "Whether the Second Amendment protects AR-15-platform rifles \u2014 the most widely owned rifle in America \u2014 decided on plenary review of consolidated CA7/CA2 cases, controls assault-weapons bans in roughly ten states and many localities.",
-              "big_case_score": 0.97,
-              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/claude-baseline/20260816T173750Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/claude-baseline/20260816T173750Z",
-              "confidence": 0.72,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.86,
-              "run_id": "20260816T173750Z"
-            },
-            {
-              "big_case_rationale": "The case asks whether governments may ban the country's most popular rifle platform, with nationwide consequences for assault-weapons laws and Second Amendment doctrine.",
-              "big_case_score": 0.93,
-              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/codex-baseline/20260816T173750Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/codex-baseline/20260816T173750Z",
-              "confidence": 0.82,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.88,
-              "run_id": "20260816T173750Z"
-            },
-            {
-              "big_case_rationale": "Directly addresses the constitutionality of AR-15 assault weapon bans, a highly salient and politically charged issue under the Second Amendment.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/73275179/events/evt-order-judgment/predictions/gemini-baseline/20260816T173750Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73275179/events/evt-order-judgment/predictions/gemini-baseline/20260816T173750Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20260816T173750Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Cutberto Viramontes, et al. v. Cook County, Illinois, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.9433,
-      "moment": "evt-brief-judgment",
-      "moment_opened_at": "2026-10-21",
-      "n": 3,
-      "other_party": "Cook County",
-      "outcome_lines": [
-        {
-          "action": "reversed",
-          "line": "Viramontes wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
-          "side": "disturbed"
-        },
-        {
-          "action": "affirmed",
-          "line": "Cook County wins: the lower court's decision is upheld.",
-          "side": "undisturbed"
-        },
-        {
-          "action": "vacated",
-          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
-          "side": "disturbed"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.95,
-      "score_min": 0.93,
-      "score_range": 0.02,
-      "short_caption": "Viramontes v. Cook County",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -3603,6 +3653,174 @@
       "score_min": 0.8,
       "score_range": 0.1,
       "short_caption": "Zeldin v. Climate United Fund",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Nidal Malik Hasan",
+      "caption": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks",
+      "caption_event_id": "evt-brief-response-disposition",
+      "case_id": "scotus/9526000785",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Stay of what would be the first U.S. military execution in 65 years (the Fort Hood shooter), raising whether a military death-row prisoner is entitled to a stay to pursue a first federal habeas petition.",
+          "big_case_score": 0.8,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T030504Z"
+        },
+        {
+          "big_case_rationale": "An execution after the Fort Hood court-martial would be the first U.S. military execution in decades and would test what opportunity a military prisoner receives for federal habeas review.",
+          "big_case_score": 0.93,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T030504Z"
+        },
+        {
+          "big_case_rationale": "First scheduled U.S. military execution since 1961 (Fort Hood shooter Nidal Hasan) and a rare test of whether Article III courts may stay a Presidentially approved court-martial execution before any first 28 U.S.C. \u00a7 2241 habeas petition is filed.",
+          "big_case_score": 0.85,
+          "event_id": "evt-brief-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T030504Z"
+        }
+      ],
+      "docket_id": 9526000785,
+      "docket_number": "26A785",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a785.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Stay of what would be the first U.S. military execution in 65 years (the Fort Hood shooter), raising whether a military death-row prisoner is entitled to a stay to pursue a first federal habeas petition.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/claude-baseline/20261204T030504Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/claude-baseline/20261204T030504Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.1,
+              "run_id": "20261204T030504Z"
+            },
+            {
+              "big_case_rationale": "An execution after the Fort Hood court-martial would be the first U.S. military execution in decades and would test what opportunity a military prisoner receives for federal habeas review.",
+              "big_case_score": 0.93,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/codex-baseline/20261204T030504Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/codex-baseline/20261204T030504Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.16,
+              "run_id": "20261204T030504Z"
+            },
+            {
+              "big_case_rationale": "First scheduled U.S. military execution since 1961 (Fort Hood shooter Nidal Hasan) and a rare test of whether Article III courts may stay a Presidentially approved court-martial execution before any first 28 U.S.C. \u00a7 2241 habeas petition is filed.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/gemini-baseline/20261204T030504Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-brief-response-disposition/predictions/gemini-baseline/20261204T030504Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.08,
+              "run_id": "20261204T030504Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Would be the first U.S. military execution since 1961 (the Fort Hood shooter, by firing squad on presidential order), and raises whether a military capital prisoner is owed a first counseled federal habeas petition before execution.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.13,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "The first U.S. military execution since 1961 is at stake, along with the opportunity for a military prisoner to seek civilian habeas review before execution.",
+              "big_case_score": 0.96,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.24,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "Emergency stay application ahead of what would be the first U.S. military execution since 1961 (the 2009 Fort Hood shooting), testing whether a district court may stay an execution under the All Writs Act before a first 28 U.S.C. \u00a7 2241 military habeas petition is filed without a pre-petition showing of likelihood of success on uninvestigated claims.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000785/events/evt-motion-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.08,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.86,
+      "moment": "evt-brief-response-disposition",
+      "moment_opened_at": "2026-12-03",
+      "n": 3,
+      "other_party": "Colonel Andrew Sergent",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Nidal Malik Hasan gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Nidal Malik Hasan does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.93,
+      "score_min": 0.8,
+      "score_range": 0.13,
+      "short_caption": "Nidal Malik Hasan v. Colonel Andrew Sergent",
       "status": "pending"
     },
     {
@@ -8069,6 +8287,132 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Center for Excellence in Higher Education",
+      "caption": "Center for Excellence in Higher Education, Inc., et al. v. Colorado, ex rel. Philip J. Weiser, Colorado Attorney General, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000645",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Asks the Court to overrule Bombolis (1916) and incorporate the Seventh Amendment civil-jury right against the States - a landmark question if decided, though the underlying dispute is a $3M state consumer-protection penalty.",
+          "big_case_score": 0.6,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "Applying the federal civil jury guarantee to the states would change who can decide liability in state enforcement actions and could reach private civil suits nationwide.",
+          "big_case_score": 0.9,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, resolving whether the Fourteenth Amendment incorporates the Seventh Amendment civil jury right against the States (reconsidering Bombolis (1916)) would be a landmark constitutional ruling reshaping civil and regulatory litigation across all fifty state court systems.",
+          "big_case_score": 0.85,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 9026000645,
+      "docket_number": "26-645",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-645.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Asks the Court to overrule Bombolis (1916) and incorporate the Seventh Amendment civil-jury right against the States - a landmark question if decided, though the underlying dispute is a $3M state consumer-protection penalty.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.05,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "Applying the federal civil jury guarantee to the states would change who can decide liability in state enforcement actions and could reach private civil suits nationwide.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.13,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, resolving whether the Fourteenth Amendment incorporates the Seventh Amendment civil jury right against the States (reconsidering Bombolis (1916)) would be a landmark constitutional ruling reshaping civil and regulatory litigation across all fifty state court systems.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000645/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.025,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Center for Excellence in Higher Education, Inc., et al. v. Colorado, ex rel. Philip J. Weiser, Colorado Attorney General, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7833,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-17",
+      "n": 3,
+      "other_party": "Colorado",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up the Center for Excellence in Higher Education's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Center for Excellence in Higher Education's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.9,
+      "score_min": 0.6,
+      "score_range": 0.3,
+      "short_caption": "Center for Excellence in Higher Education v. Colorado",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Mullin",
       "caption": "Markwayne Mullin, Secretary of Homeland Security, et al. v. National TPS Alliance, et al.",
       "caption_event_id": "evt-motion-disposition",
@@ -9867,6 +10211,118 @@
       "score_min": 0.68,
       "score_range": 0.14,
       "short_caption": "Anibowei v. Blanche",
+      "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Gabriel Antonio Buele Morocho, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000700",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying question (no-bond detention under 8 U.S.C. 1225(b)(2)(A) for long-resident noncitizens who entered without inspection) is a national, heavily litigated issue, but this docket is a follow-on to the already-granted lead case and will likely be resolved by its outcome rather than argued itself.",
+          "big_case_score": 0.6,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "The decision could determine access to bond hearings nationwide for people arrested inside the country years after entering without inspection.",
+          "big_case_score": 0.88,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, the case tests mandatory detention without bond under 8 U.S.C. \u00a7 1225(b)(2)(A) and Fifth Amendment procedural due process for millions of unadmitted interior residents, though No. 26-700 arrives as a follow-on companion petition behind Rhoney v. Barbosa da Cunha (No. 26-104).",
+          "big_case_score": 0.82,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 9026000700,
+      "docket_number": "26-700",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-700.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying question (no-bond detention under 8 U.S.C. 1225(b)(2)(A) for long-resident noncitizens who entered without inspection) is a national, heavily litigated issue, but this docket is a follow-on to the already-granted lead case and will likely be resolved by its outcome rather than argued itself.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.55,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "The decision could determine access to bond hearings nationwide for people arrested inside the country years after entering without inspection.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.62,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case tests mandatory detention without bond under 8 U.S.C. \u00a7 1225(b)(2)(A) and Fifth Amendment procedural due process for millions of unadmitted interior residents, though No. 26-700 arrives as a follow-on companion petition behind Rhoney v. Barbosa da Cunha (No. 26-104).",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000700/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.57,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Gabriel Antonio Buele Morocho, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7667,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-02",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.88,
+      "score_min": 0.6,
+      "score_range": 0.28,
+      "short_caption": null,
       "status": "pending"
     },
     {
@@ -15389,6 +15845,136 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Sligo Creek Center",
+      "caption": "Sligo Creek Center v. Department of Health and Human Services, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000473",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Seventh Amendment / public-rights challenge to agency civil penalties under Medicare, asking the Court to overrule Atlas Roofing; significant for administrative adjudication, but likely to be resolved in the shadow of Sun Valley Orchards rather than as its own headline case.",
+          "big_case_score": 0.5,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A ruling on when agencies may impose punitive fines without a jury would affect Medicare enforcement nationwide. Overruling Atlas Roofing would reach well beyond health care.",
+          "big_case_score": 0.83,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A merits decision addressing whether to overrule Atlas Roofing and whether Medicare/Spending Clause participation conditions permit juryless administrative civil money penalties would reshape enforcement across federal healthcare and regulatory programs.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 9026000473,
+      "docket_number": "26-473",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-473.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Seventh Amendment / public-rights challenge to agency civil penalties under Medicare, asking the Court to overrule Atlas Roofing; significant for administrative adjudication, but likely to be resolved in the shadow of Sun Valley Orchards rather than as its own headline case.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.4,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when agencies may impose punitive fines without a jury would affect Medicare enforcement nationwide. Overruling Atlas Roofing would reach well beyond health care.",
+              "big_case_score": 0.83,
+              "cell_path": "data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.45,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A merits decision addressing whether to overrule Atlas Roofing and whether Medicare/Spending Clause participation conditions permit juryless administrative civil money penalties would reshape enforcement across federal healthcare and regulatory programs.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000473/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.43,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Sligo Creek Center v. Department of Health and Human Services, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6833,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-08",
+      "n": 3,
+      "other_party": "Department of Health and Human Services",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up the Sligo Creek Center's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "The Sligo Creek Center's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-09",
+          "kind": "response_due"
+        },
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
+      "score_max": 0.83,
+      "score_min": 0.5,
+      "score_range": 0.33,
+      "short_caption": "Sligo Creek Center v. Department of Health and Human Services",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Pharmaceutical Research and Manufacturers of America",
       "caption": "Pharmaceutical Research and Manufacturers of America v. Sean O'Day, in His Official Capacity as Director of the Oregon Department of Consumer and Business Services",
       "caption_event_id": "evt-order-cvsg-disposition",
@@ -19669,6 +20255,132 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Philip Morris USA",
+      "caption": "Philip Morris USA Inc. v. Armand Fontaine, Individually and as Personal Representative of the Estate of Barbara Ellen Fontaine",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000235",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Asks the Court to overrule Altria v. Good and retire the presumption against preemption in express-preemption cases; ten cert-stage amici, a $1 billion (remitted) punitive verdict; stakes reach tobacco litigation nationwide and preemption doctrine generally.",
+          "big_case_score": 0.55,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "Revisiting Altria could change which cigarette fraud suits can proceed nationwide and how courts read federal statutes that displace state law.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "A merits decision revisiting Altria Group, Inc. v. Good (2008) and express preemption under the Federal Cigarette Labeling and Advertising Act would carry major nationwide product-liability and preemption stakes, as reflected by ten business and state amicus briefs, though confined to statutory tort preemption rather than constitutional structure.",
+          "big_case_score": 0.62,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        }
+      ],
+      "docket_id": 9026000235,
+      "docket_number": "26-235",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-235.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Asks the Court to overrule Altria v. Good and retire the presumption against preemption in express-preemption cases; ten cert-stage amici, a $1 billion (remitted) punitive verdict; stakes reach tobacco litigation nationwide and preemption doctrine generally.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.1,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "Revisiting Altria could change which cigarette fraud suits can proceed nationwide and how courts read federal statutes that displace state law.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.12,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "A merits decision revisiting Altria Group, Inc. v. Good (2008) and express preemption under the Federal Cigarette Labeling and Advertising Act would carry major nationwide product-liability and preemption stakes, as reflected by ten business and state amicus briefs, though confined to statutory tort preemption rather than constitutional structure.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000235/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.08,
+              "run_id": "20261204T014316Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Philip Morris USA Inc. v. Armand Fontaine, Individually and as Personal Representative of the Estate of Barbara Ellen Fontaine"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.63,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-08-24",
+      "n": 3,
+      "other_party": "Fontaine",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Philip Morris USA's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Philip Morris USA's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.72,
+      "score_min": 0.55,
+      "score_range": 0.17,
+      "short_caption": "Philip Morris USA v. Fontaine",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "General Dynamics",
       "caption": "General Dynamics Corporation, et al. v. Susan Scharpf",
       "caption_event_id": "evt-order-cvsg-disposition",
@@ -22823,6 +23535,121 @@
       "score_min": 0.4,
       "score_range": 0.38,
       "short_caption": "Mohan v. Watkins",
+      "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Jane Doe, By and Through Conservator, Fleming & Curti PLC, et al. v. The Corporation of the President of the Church of Jesus Christ of Latter-Day Saints, a Utah Corporation Sole, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000651",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Clergy exemption from child-abuse reporting duties and church-autonomy deference is a publicly salient subject, but the ruling below is a state-statute construction in a private tort suit.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "A constitutional rule about who decides whether a disclosure to clergy was confidential could affect when children receive protection under state reporting laws.",
+          "big_case_score": 0.74,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "If granted, a First Amendment ruling on church autonomy and mandatory clergy child-abuse reporting involving the LDS Church would draw intense national media attention and shape Religion Clause limits on state reporting laws nationwide.",
+          "big_case_score": 0.74,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        }
+      ],
+      "docket_id": 9026000651,
+      "docket_number": "26-651",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-651.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Clergy exemption from child-abuse reporting duties and church-autonomy deference is a publicly salient subject, but the ruling below is a state-statute construction in a private tort suit.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.012,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "A constitutional rule about who decides whether a disclosure to clergy was confidential could affect when children receive protection under state reporting laws.",
+              "big_case_score": 0.74,
+              "cell_path": "data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "If granted, a First Amendment ruling on church autonomy and mandatory clergy child-abuse reporting involving the LDS Church would draw intense national media attention and shape Religion Clause limits on state reporting laws nationwide.",
+              "big_case_score": 0.74,
+              "cell_path": "data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000651/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.012,
+              "run_id": "20261204T014316Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Jane Doe, By and Through Conservator, Fleming & Curti PLC, et al. v. The Corporation of the President of the Church of Jesus Christ of Latter-Day Saints, a Utah Corporation Sole, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5933,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-18",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.74,
+      "score_min": 0.3,
+      "score_range": 0.44,
+      "short_caption": null,
       "status": "pending"
     },
     {
@@ -30239,6 +31066,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Banks",
+      "caption": "Tavaris Banks v. United States",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000708",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The question (unanimous court-martial verdicts after Ramos) would matter to every service member if decided, but this vehicle is a special court-martial battery conviction with a 45-day sentence and no split.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "Requiring unanimity would change how military panels across the services convict defendants and could affect a service member\u2019s choice between trial by panel and trial by judge.",
+          "big_case_score": 0.68,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling on whether Fifth Amendment due process requires unanimous court-martial verdicts would test Article 52 of the UCMJ across the armed forces, though the impact is confined to military trials and this petition arises from a minor special-court-martial battery.",
+          "big_case_score": 0.55,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        }
+      ],
+      "docket_id": 9026000708,
+      "docket_number": "26-708",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-708.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The question (unanimous court-martial verdicts after Ramos) would matter to every service member if decided, but this vehicle is a special court-martial battery conviction with a 45-day sentence and no split.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.012,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "Requiring unanimity would change how military panels across the services convict defendants and could affect a service member\u2019s choice between trial by panel and trial by judge.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.015,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling on whether Fifth Amendment due process requires unanimous court-martial verdicts would test Article 52 of the UCMJ across the armed forces, though the impact is confined to military trials and this petition arises from a minor special-court-martial battery.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000708/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261204T014316Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Tavaris Banks v. United States"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.51,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-03",
+      "n": 3,
+      "other_party": "United States",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Banks' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Banks' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.68,
+      "score_min": 0.3,
+      "score_range": 0.38,
+      "short_caption": "Banks v. United States",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Juan Carlos Alvarez",
       "caption": "Juan Carlos Alvarez v. Eric Guerrero, Director, Texas Department of Criminal Justice, Correctional Institutions Division",
       "caption_event_id": "evt-petition-disposition",
@@ -35707,6 +36657,132 @@
       "status": "pending"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Jimenez",
+      "caption": "Moises Jimenez v. Alexandre Ansari",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000195",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Qualified immunity for police on Brady-derived claims matters to municipalities and wrongful-conviction litigation, but the case is a fact-bound post-verdict appeal with a forfeiture overlay.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "A nationwide rule on the fault required to hold detectives liable for withholding favorable evidence would affect wrongful-conviction suits and police disclosure practices.",
+          "big_case_score": 0.65,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, resolving whether circuit precedent can clearly establish law for qualified immunity or setting a national mens rea standard for \u00a7 1983 Brady claims against police officers would meaningfully reshape wrongful-conviction civil-rights litigation nationwide, without reaching blockbuster constitutional or national-policy salience.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        }
+      ],
+      "docket_id": 9026000195,
+      "docket_number": "26-195",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-195.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Qualified immunity for police on Brady-derived claims matters to municipalities and wrongful-conviction litigation, but the case is a fact-bound post-verdict appeal with a forfeiture overlay.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/claude-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.025,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "A nationwide rule on the fault required to hold detectives liable for withholding favorable evidence would affect wrongful-conviction suits and police disclosure practices.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/codex-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.06,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, resolving whether circuit precedent can clearly establish law for qualified immunity or setting a national mens rea standard for \u00a7 1983 Brady claims against police officers would meaningfully reshape wrongful-conviction civil-rights litigation nationwide, without reaching blockbuster constitutional or national-policy salience.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000195/events/evt-petition-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.025,
+              "run_id": "20261204T014316Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Moises Jimenez v. Alexandre Ansari"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.4433,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-08-17",
+      "n": 3,
+      "other_party": "Ansari",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Jimenez's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Jimenez's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.65,
+      "score_min": 0.3,
+      "score_range": 0.35,
+      "short_caption": "Jimenez v. Ansari",
+      "status": "pending"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "Benjamin M. Bauer v. Anne Elizabeth Alma Marks",
@@ -37841,12 +38917,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-03",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.56,
       "score_min": 0.35,
@@ -47830,6 +48901,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Gann",
+      "caption": "Tom Gann v. Oklahoma, ex rel. Oklahoma Corporation Commission, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000709",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "State utility-ratemaking procedure; a $119.5M rate increase matters regionally but the federal question is fact-bound.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "The $119.5 million rate increase affects a large body of Oklahoma customers, and a federal notice ruling could affect how other states hear challenges to utility rates.",
+          "big_case_score": 0.43,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling extending Fourteenth Amendment due process notice and Logan anti-exhaustion rules to general public-utility ratemaking would reshape state utility commission procedure nationwide, though present stakes are confined to Oklahoma rate litigation.",
+          "big_case_score": 0.32,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261204T014316Z"
+        }
+      ],
+      "docket_id": 9026000709,
+      "docket_number": "26-709",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-709.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "State utility-ratemaking procedure; a $119.5M rate increase matters regionally but the federal question is fact-bound.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.012,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "The $119.5 million rate increase affects a large body of Oklahoma customers, and a federal notice ruling could affect how other states hear challenges to utility rates.",
+              "big_case_score": 0.43,
+              "cell_path": "data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.01,
+              "run_id": "20261204T014316Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling extending Fourteenth Amendment due process notice and Logan anti-exhaustion rules to general public-utility ratemaking would reshape state utility commission procedure nationwide, though present stakes are confined to Oklahoma rate litigation.",
+              "big_case_score": 0.32,
+              "cell_path": "data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000709/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261204T014316Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261204T014316Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Tom Gann v. Oklahoma, ex rel. Oklahoma Corporation Commission, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.29,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-03",
+      "n": 3,
+      "other_party": "Oklahoma",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Gann's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gann's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-04",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.43,
+      "score_min": 0.12,
+      "score_range": 0.31,
+      "short_caption": "Gann v. Oklahoma",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Gonzalez",
       "caption": "Ricardo Gonzalez v. Richard Comerford, Secretary, Florida Department of Corrections",
       "caption_event_id": "evt-brief-response-disposition",
@@ -50562,6 +51756,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Reguli",
+      "caption": "Connie L. Reguli, et al. v. Tracy Hetzel, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000501",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Fact-bound Section 1983 malicious-prosecution and immunity dispute over one Tennessee indictment; no amici, no acknowledged split, little reach beyond the parties.",
+          "big_case_score": 0.08,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A ruling on when a legal mistake can justify criminal charges would guide civil rights suits nationwide, though the visitation law and the distinct grounds for immunity could narrow its reach.",
+          "big_case_score": 0.4,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, the case would clarify Fourth Amendment malicious-prosecution qualified immunity after Chiaverini and the outer jurisdictional bounds of prosecutorial immunity under Buckley, affecting section 1983 litigation nationwide without implicating a federal statute or structural constitutional power.",
+          "big_case_score": 0.28,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 9026000501,
+      "docket_number": "26-501",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-501.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A fact-bound \u00a71983 malicious-prosecution/immunity dispute between private plaintiffs and local Tennessee officials; the Heien/Chiaverini and Buckley questions have some doctrinal reach, but as framed they are case-specific error correction.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261016T142604Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261016T142604Z",
+              "confidence": 0.9,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261016T142604Z"
+            },
+            {
+              "big_case_rationale": "Limits on civil liability for allegedly knowing prosecution of noncriminal conduct could affect police, prosecutors, and child-welfare officials nationally, but this petition presents a fact-specific Tennessee dispute with several independent immunity grounds.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261016T142604Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261016T142604Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.025,
+              "run_id": "20261016T142604Z"
+            },
+            {
+              "big_case_rationale": "Routine error-correction petition by a private individual raising fact-specific Fourth Amendment and immunity issues with no significant national importance.",
+              "big_case_score": 0.0,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261016T142604Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261016T142604Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.01,
+              "run_id": "20261016T142604Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Connie L. Reguli, et al. v. Tracy Hetzel, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Fact-bound Section 1983 malicious-prosecution and immunity dispute over one Tennessee indictment; no amici, no acknowledged split, little reach beyond the parties.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when a legal mistake can justify criminal charges would guide civil rights suits nationwide, though the visitation law and the distinct grounds for immunity could narrow its reach.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.008,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case would clarify Fourth Amendment malicious-prosecution qualified immunity after Chiaverini and the outer jurisdictional bounds of prosecutorial immunity under Buckley, affecting section 1983 litigation nationwide without implicating a federal statute or structural constitutional power.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": 0.88,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Connie L. Reguli, et al. v. Tracy Hetzel, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.2533,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-15",
+      "n": 3,
+      "other_party": "Hetzel",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Reguli's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Reguli's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.4,
+      "score_min": 0.08,
+      "score_range": 0.32,
+      "short_caption": "Reguli v. Hetzel",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Burford German Funding",
       "caption": "Burford German Funding LLC, et al. v. financialright claims GmbH",
       "caption_event_id": "evt-petition-disposition",
@@ -51031,6 +52401,132 @@
       "score_range": 0.3,
       "short_caption": "Bernard v. Ignelzi",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Hudson",
+      "caption": "Shelly G. Hudson v. Charleston County School District, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000500",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Fact-bound Title VII employer-notice dispute from an unpublished, non-precedential Fourth Circuit affirmance; no amici, no response; consequences confined to the parties.",
+          "big_case_score": 0.08,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A ruling on when ordinary workplace reports give notice of harassment could affect employees beyond schools. A ruling confined to student discipline at an alternative school would have narrower reach.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        },
+        {
+          "big_case_rationale": "A merits decision clarifying Title VII employer-notice and third-party harassment standards in public schools and high-friction workplaces would carry moderate nationwide statutory significance for employment litigation, though the dispute involves routine statutory application rather than constitutional or structural stakes.",
+          "big_case_score": 0.28,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261203T142436Z"
+        }
+      ],
+      "docket_id": 9026000500,
+      "docket_number": "26-500",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-500.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Fact-bound Title VII employer-notice dispute from an unpublished, non-precedential Fourth Circuit affirmance; no amici, no response; consequences confined to the parties.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/claude-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.007,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when ordinary workplace reports give notice of harassment could affect employees beyond schools. A ruling confined to student discipline at an alternative school would have narrower reach.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/codex-baseline/20261203T142436Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.005,
+              "run_id": "20261203T142436Z"
+            },
+            {
+              "big_case_rationale": "A merits decision clarifying Title VII employer-notice and third-party harassment standards in public schools and high-friction workplaces would carry moderate nationwide statutory significance for employment litigation, though the dispute involves routine statutory application rather than constitutional or structural stakes.",
+              "big_case_score": 0.28,
+              "cell_path": "data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000500/events/evt-petition-disposition/predictions/gemini-baseline/20261203T142436Z",
+              "confidence": 0.9,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.007,
+              "run_id": "20261203T142436Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Shelly G. Hudson v. Charleston County School District, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.2467,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-15",
+      "n": 3,
+      "other_party": "Charleston County School District",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Hudson's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Hudson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2026-12-11",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2026-12-11",
+        "kind": "conference"
+      },
+      "score_max": 0.38,
+      "score_min": 0.08,
+      "score_range": 0.3,
+      "short_caption": "Hudson v. Charleston County School District",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -54595,132 +56091,6 @@
       "score_range": 0.22,
       "short_caption": "Ricky Darnell Patterson v. Michigan",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Reguli",
-      "caption": "Connie L. Reguli, et al. v. Tracy Hetzel, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000501",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A fact-bound \u00a71983 malicious-prosecution/immunity dispute between private plaintiffs and local Tennessee officials; the Heien/Chiaverini and Buckley questions have some doctrinal reach, but as framed they are case-specific error correction.",
-          "big_case_score": 0.12,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261016T142604Z"
-        },
-        {
-          "big_case_rationale": "Limits on civil liability for allegedly knowing prosecution of noncriminal conduct could affect police, prosecutors, and child-welfare officials nationally, but this petition presents a fact-specific Tennessee dispute with several independent immunity grounds.",
-          "big_case_score": 0.42,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261016T142604Z"
-        },
-        {
-          "big_case_rationale": "Routine error-correction petition by a private individual raising fact-specific Fourth Amendment and immunity issues with no significant national importance.",
-          "big_case_score": 0.0,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261016T142604Z"
-        }
-      ],
-      "docket_id": 9026000501,
-      "docket_number": "26-501",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-501.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A fact-bound \u00a71983 malicious-prosecution/immunity dispute between private plaintiffs and local Tennessee officials; the Heien/Chiaverini and Buckley questions have some doctrinal reach, but as framed they are case-specific error correction.",
-              "big_case_score": 0.12,
-              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261016T142604Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261016T142604Z",
-              "confidence": 0.9,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.02,
-              "run_id": "20261016T142604Z"
-            },
-            {
-              "big_case_rationale": "Limits on civil liability for allegedly knowing prosecution of noncriminal conduct could affect police, prosecutors, and child-welfare officials nationally, but this petition presents a fact-specific Tennessee dispute with several independent immunity grounds.",
-              "big_case_score": 0.42,
-              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261016T142604Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261016T142604Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.025,
-              "run_id": "20261016T142604Z"
-            },
-            {
-              "big_case_rationale": "Routine error-correction petition by a private individual raising fact-specific Fourth Amendment and immunity issues with no significant national importance.",
-              "big_case_score": 0.0,
-              "cell_path": "data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261016T142604Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000501/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261016T142604Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.01,
-              "run_id": "20261016T142604Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Connie L. Reguli, et al. v. Tracy Hetzel, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.18,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-15",
-      "n": 3,
-      "other_party": "Hetzel",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Reguli's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Reguli's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.42,
-      "score_min": 0.0,
-      "score_range": 0.42,
-      "short_caption": "Reguli v. Hetzel",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -65829,5 +67199,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1303
+  "scored_reads": 1333
 }
