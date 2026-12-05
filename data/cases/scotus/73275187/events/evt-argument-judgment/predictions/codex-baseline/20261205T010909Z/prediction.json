@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "The standard would guide criminal courts nationwide when a state seeks a valuable car, plane, or other property as punishment, even if Alaska ultimately keeps this plane.",
+  "big_case_score": 0.69,
+  "case_id": "scotus/73275187",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.035,
+        "Barrett": 0.16,
+        "Gorsuch": 0.14,
+        "Jackson": 0.035,
+        "Kagan": 0.07,
+        "Kavanaugh": 0.19,
+        "Roberts": 0.1,
+        "Sotomayor": 0.07,
+        "Thomas": 0.18,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.39,
+        "Barrett": 0.1,
+        "Gorsuch": 0.42,
+        "Jackson": 0.52,
+        "Kagan": 0.19,
+        "Kavanaugh": 0.11,
+        "Roberts": 0.06,
+        "Sotomayor": 0.16,
+        "Thomas": 0.23
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.8
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 3,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-02",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 3,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-02",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-05T01:41:48.535396Z",
+  "engine": "codex",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-02.json",
+  "judgment": "vacated",
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.8,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
+    "label": "proc-v24",
+    "pipeline_sha": "2cd0a6728577e7a2f23a0e085b921597ef700639",
+    "stamped_at": "2026-12-05T01:41:48.535396Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T010909Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Under Bajakajian, a court reviewing a punitive criminal forfeiture must weigh the gravity of the defendant\u2019s own conduct. Alaska could give substantial weight to the use of the plane and the danger to the village, but erred in treating those considerations as sufficient regardless of how much alcohol Jouppi knew he was carrying or whether he had done this before."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The holding will require individualized review of forfeitures imposed at criminal sentencing, including forfeitures of the means used to commit the crime. It will leave the standard for civil proceedings against property and the ultimate excessiveness of taking Jouppi\u2019s plane open."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": "dissent"
+    }
+  ]
+}

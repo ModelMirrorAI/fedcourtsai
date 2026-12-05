@@ -1,0 +1,3 @@
+The Court will likely deny the petition after the January 8, 2027 conference. The docket shows one distribution. I expect zero further distributions, no invitation to the Solicitor General, and no noted dissent or statement from any Justice. Denial would leave the dismissal in place and award Perez no damages.
+
+If the Court grants review, it would likely reformulate the question as whether the Fifth Circuit had jurisdiction over Perez’s appeal from the August 1 judgment entered after the earlier affirmance. I would favor a correction by summary order over full briefing and argument. Nothing in the record points to an intervening copyright decision that would warrant sending the case back.

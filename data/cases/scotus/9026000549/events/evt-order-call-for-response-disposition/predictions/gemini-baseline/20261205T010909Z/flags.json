@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000549",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "record/context.json freezes salience_version 'sal-v10' (with pre-pooled cert_anchor.rate = 0.051784 from statpack.json), whereas metrics/statpack.md renders its salience-band table under the heading '(sal-v9)'. Because cert_anchor is non-null in context.json (and the private-petitioner baseline floor is identical across sal-v9 and sal-v10), anchoring was unaffected."
+    },
+    {
+      "category": "capture-gap",
+      "severity": "info",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "record/documents/lower-court-docket.txt reports no opinion on judgment date and no en banc rehearing entries on CourtListener docket 72158401 (CA5 No. 25-40204), so decision-below.txt was not staged; however, the unpublished CA5 per curiam opinion, Judge Oldham's concurrence, and the poll-less en banc denial order were all available in full in petition.txt Appendices A and D."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Resolves an 8-3 circuit split on whether school and university employees can sue under Title IX for sex discrimination in employment; affects nearly every federally funded school as an employer and tests the Court's implied-right-of-action doctrine, but it is a remedial-channel question with Title VII as a backstop.",
+  "big_case_score": 0.6,
+  "case_id": "scotus/73274866",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.05,
+        "Barrett": 0.18,
+        "Gorsuch": 0.09,
+        "Jackson": 0.05,
+        "Kagan": 0.16,
+        "Kavanaugh": 0.22,
+        "Roberts": 0.1,
+        "Sotomayor": 0.08,
+        "Thomas": 0.05,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.3,
+        "Barrett": 0.2,
+        "Gorsuch": 0.5,
+        "Jackson": 0.25,
+        "Kagan": 0.12,
+        "Kavanaugh": 0.2,
+        "Roberts": 0.08,
+        "Sotomayor": 0.2,
+        "Thomas": 0.45
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.7
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-01",
+    "cvsg_date": "2025-12-08",
+    "decided_before": null,
+    "distribution_count": 4,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-05T01:38:27.041034Z",
+  "engine": "claude-code",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.7,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
+    "label": "proc-v24",
+    "pipeline_sha": "2cd0a6728577e7a2f23a0e085b921597ef700639",
+    "stamped_at": "2026-12-05T01:38:27.041034Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T010909Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that Title IX's private right of action reaches an employee's claim of intentional sex discrimination in employment because the Court's own precedents already settle it: Cannon recognized the right of action, North Haven v. Bell held employment discrimination is within the section 901 prohibition, and Jackson v. Birmingham allowed an employee's suit because the conduct was intentional discrimination 'on the basis of sex'. The Court treats this as applying the existing right of action rather than extending it under Sandoval/Stoneridge, and rejects the argument that the contemporaneous extension of Title VII to educational employers shows Congress withheld the remedy."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority's ground is confined to whether the Title IX cause of action exists for employees' intentional sex-discrimination claims: it expressly leaves open, for the Eleventh Circuit on remand, whether Title VII precludes or displaces Title IX employment claims that Title VII also covers, and it does not decide a general Spending Clause clear-notice rule for implied remedies or say anything that reopens implied rights of action under other statutes."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

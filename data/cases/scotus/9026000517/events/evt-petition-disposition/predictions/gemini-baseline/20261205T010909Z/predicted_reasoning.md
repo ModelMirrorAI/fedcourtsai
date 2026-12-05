@@ -1,0 +1,17 @@
+# Predicted Court Action — No. 26-517 (*Perez v. Disney Corporation, et al.*)
+
+The Court will **deny** the petition for a writ of certiorari on the routine order list following its first scheduled consideration at the Conference of January 8, 2027, without calling for a response, without relisting, and without any separate writing.
+
+## Procedural Trajectory Before Disposition
+
+- **Further distributions / relists (`relist-increment`: 0.012):** The docket currently records a single distribution (December 2, 2026, for the Conference of January 8, 2027) and zero relists, with no response filed by the November 16, 2026 due date and no counsel appearance entered for Respondents. The Court will dispose of the petition at that first conference without further distribution. The residual ~1.2% chance of an additional distribution reflects almost entirely administrative conference rescheduling rather than substantive conference interest, a call for a response, or a hold (no pending petitions share the question presented, and no pending merits case implicates appellate jurisdiction over a ministerial post-affirmance Rule 58 judgment).
+- **Call for the Views of the Solicitor General (`cvsg-increment`: 0.001):** The Court will not invite the Solicitor General to file a brief. No federal officer, agency, or regulatory scheme is implicated in this private dispute, Respondents have not appeared, and the order below is a summary jurisdictional dismissal of a repetitive pro se appeal.
+
+## Conditional Scope and Route If Review Were Granted
+
+- **Question presented if taken (context-only):** The petition's stated Question Presented — asking whether the Court wishes to mediate a $54.081 billion settlement, apologies, and licenses, or enforce *Rossi v. Motion Picture Ass'n of America, Inc.*, 391 F.3d 1000 (9th Cir. 2004), and treat Respondents' prior non-response in No. 23-340 as a default — will not be taken as written under any circumstances. Conditional on the Court granting review at all, it would reformulate the question strictly to the sole procedural ruling actually entered by the Fifth Circuit in No. 24-20354: whether the court of appeals had jurisdiction under 28 U.S.C. § 1291 and Federal Rule of Civil Procedure 58(a) over a notice of appeal filed from a separate final-judgment document entered ministerially after the court of appeals had already affirmed the underlying dismissal order on a prior appeal.
+- **Summary disposition vs. plenary review (`summary-disposition-route`: 0.78 conditional on grant):** Conditional on the extreme tail event of a grant, the Court is substantially more likely (~78%) to dispose of the petition in the certiorari order itself — specifically via a grant, vacatur, and remand (GVR) to the Fifth Circuit on a narrow appellate-procedure or finality ground (after first calling for a response) — than to set an unrepresented, jurisdictionally barred third appeal down for full merits briefing and oral argument (~22%). If granted for plenary or summary review, the Court would address only appellate jurisdiction over the August 1, 2024 Rule 58 judgment and would not reach the underlying personal-jurisdiction, copyright, antitrust, or tort allegations resolved in earlier appeals.
+
+## Separate Writings on Disposition
+
+- **Dissent or statement respecting denial (`dissent-from-denial`: 0.002):** Conditional on denial, the order will issue as a single-line routine denial with no noted dissent and no statement respecting the denial of certiorari from any Justice.

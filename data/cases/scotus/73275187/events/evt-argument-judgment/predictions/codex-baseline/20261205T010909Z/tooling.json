@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73275187",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts paths", "fedcourts query", "CourtListener MCP", "committed statpack", "argument transcript and argument features", "fedcourts validate"],
+  "helpful": ["The argument transcript preserved the parties’ different reasons for accepting a possible remand. The appendix made it possible to check which factual assumptions the state court actually made."],
+  "gaps": ["The corpus citation lookup did not locate Bajakajian by its U.S. Reports citation. CourtListener identified the opinion."]
+}

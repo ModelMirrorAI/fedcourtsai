@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000584",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "Salience version mismatch: record/context.json carries salience_version sal-v10 (band state) but the committed metrics/statpack.md segment table is headed sal-v9. Per the prompt I anchored on the state caption-class floor (reached rate pooled OT2017-OT2025 = 99/421 = 23.5%), which equals the frozen cert_anchor.rate, so the forecast is unaffected."
+    }
+  ]
+}

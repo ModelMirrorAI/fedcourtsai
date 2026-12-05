@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000502",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "courtlistener MCP (search, search_document, read_document)",
+    "metrics/statpack.md and metrics/statpack.json",
+    "web_fetch (supremecourt.gov docket)"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "fedcourts query lookup of linked stay application 26A715",
+    "CourtListener MCP full-text reads of state split authorities (DCPP v. S.K., A.M.F., Brad S.)",
+    "Full OCR petition text in record/documents/petition.txt"
+  ],
+  "gaps": [
+    "Cert-petition appendix opinions (App. 1a-22a) were not separately extracted where filed only in appendix/sealed supplemental volume",
+    "metrics/statpack.md rendered sal-v9 in the segment band heading while context.json froze sal-v10 (though cert_anchor in context.json already pooled sal-v10 from statpack.json)"
+  ],
+  "notes": "Linked application lookup via fedcourts query (26A715) and CourtListener opinion searches materially clarified both Justice Gorsuch's prior denial of a stay and the corroborating-evidence distinction in the cited Baxter v. Palmigiano cases."
+}

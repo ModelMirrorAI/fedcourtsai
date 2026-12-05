@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000549",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "The rendered statpack band table is sal-v9 and the frozen context is sal-v10. For this private petitioner, both versions\u2019 prior-Term baseline pools in statpack.json reproduce the frozen 5.18% rate."
+    }
+  ]
+}

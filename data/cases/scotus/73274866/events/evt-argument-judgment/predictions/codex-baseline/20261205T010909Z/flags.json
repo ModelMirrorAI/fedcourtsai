@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73274866",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-argument-judgment",
+      "message": "In argument-transcript.txt, the opening immediately after the John Henry Thompson segment header bears the label JUSTICE THOMAS. The Chief had just called Thompson, and this is the respondents’ opening submission. The label inflates Thomas’s respondent-side word count in argument-features.json. I attributed the opening to counsel and used Thomas’s actual questions."
+    },
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-argument-judgment",
+      "message": "The extracted en banc disposition in lower-court-docket.txt reads granted. The Supreme Court snapshot and the petition (p. 13, citing Pet. App. 116a) record that the Eleventh Circuit denied rehearing on April 8, 2025. I used the denial and the November 7, 2024 panel judgment."
+    }
+  ]
+}

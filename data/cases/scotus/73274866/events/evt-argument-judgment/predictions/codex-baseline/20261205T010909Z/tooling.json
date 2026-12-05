@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73274866",
+  "run_id": "20261205T010909Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "CourtListener MCP",
+    "metrics/statpack.md and metrics/statpack.json",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "The merits table reports both parsed and eligible grants.",
+    "The transcript preserves the advocates’ segment headers, which help check speaker attribution."
+  ],
+  "gaps": [
+    "The corpus reporter-citation filter returned no row for Jackson v. Birmingham Board of Education."
+  ]
+}
