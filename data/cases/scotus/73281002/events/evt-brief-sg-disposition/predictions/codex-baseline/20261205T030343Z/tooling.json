@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/73281002",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener MCP search"
+  ],
+  "helpful": [
+    "The invited brief and the linked state petition\u2019s docket distinguish a joint grant from a remand."
+  ],
+  "gaps": [
+    "The CVSG table pools briefs recommending a grant, denial, hold or remand."
+  ]
+}

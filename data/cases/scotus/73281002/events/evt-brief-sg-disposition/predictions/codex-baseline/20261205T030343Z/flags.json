@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/73281002",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-brief-sg-disposition",
+      "message": "The committed metrics/statpack.md salience table is labeled sal-v9. The frozen context specifies sal-v10 and supplies its own reached-high rate (34.55%). I used the frozen figure and the recommendation-independent CVSG cut, and read only the private caption floor from the printed band table."
+    }
+  ]
+}
