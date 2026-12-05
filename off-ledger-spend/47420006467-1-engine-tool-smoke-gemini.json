@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "prod",
+  "estimated_cost_usd": 0.2107018,
+  "lane": "engine-tool-smoke",
+  "leg": "engine-tool-smoke-gemini",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 69029,
+      "engine": "gemini",
+      "estimated_cost_usd": 0.2107018,
+      "input_tokens": 34014,
+      "model": "gemini-4-carbon",
+      "output_tokens": 3042,
+      "priced_as": null,
+      "records": null,
+      "source": "gemini-telemetry"
+    }
+  ],
+  "recorded_at": "2026-12-04T20:37:08.271520Z",
+  "ref": "main",
+  "run_attempt": 1,
+  "run_id": "47420006467",
+  "schema_version": "1.0",
+  "selection": "engine-tool-smoke",
+  "workflow": "integration-test"
+}

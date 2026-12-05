@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "prod",
+  "estimated_cost_usd": 0.6189088,
+  "lane": "engine-tool-smoke",
+  "leg": "engine-tool-smoke-claude-code",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 56839,
+      "cache_read_input_tokens": 48234,
+      "engine": "claude-code",
+      "estimated_cost_usd": 0.6189088,
+      "input_tokens": 4,
+      "model": "claude-fable-5-2",
+      "output_tokens": 1021,
+      "priced_as": null,
+      "records": null,
+      "source": "claude-execution-file"
+    }
+  ],
+  "recorded_at": "2026-12-04T20:36:27.176602Z",
+  "ref": "main",
+  "run_attempt": 1,
+  "run_id": "47419971346",
+  "schema_version": "1.0",
+  "selection": "engine-tool-smoke",
+  "workflow": "integration-test"
+}
