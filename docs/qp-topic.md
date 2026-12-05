@@ -47,7 +47,8 @@ version bump and its own review, not an edit to this document.
 
 Of the machinery this document contracts for on the petition frame, everything
 up to the labels artifact exists (the application frame's state is in
-*Applications* below): the vocabulary, the reference set (both blocks), the labeling
+*Applications* below, and the docket-only input for a petition with no stored
+questions, of which only the extract exists, is in its own section): the vocabulary, the reference set (both blocks), the labeling
 prompt (`.github/prompts/qp-topic-label.md`), the extract and measurement
 commands (`fedcourts qp-corpus` / `fedcourts qp-topics`), the shadow rules
 (`fedcourtsai.pipeline.qp_topics`), the run mode that runs the labeler
@@ -597,6 +598,54 @@ soon as the lane labels it (`pipeline.application_policy`).
   published policy row, so `policy_unlabeled` can rise at the switch: a policy
   row the hand set never labeled and the labeler has not reached yet is counted
   there beside the cells until a later batch gives it an area.
+
+## Petitions with no stored questions (`petition-docket-extract-v1`)
+
+A petition's questions are stored only once it is queued for a forecast, so
+most docketed petitions hold none and the text-only contract has nothing to
+read on them. Every published petition label is read under that contract.
+What exists for the rest is an extract, built for a later labeling design in
+which a petition's label is read from the stored questions where the
+questions-presented extract reads them and from the docket otherwise, each
+label stamped with its input and agreement measured per input. That design
+would change what a petition label may be read from, so under the rule in
+*Applications* it arrives as a new vocabulary version; none is named yet.
+
+The docket-only input is built by
+`fedcourtsai.pipeline.petition_docket_topics`: the caption, the court below
+and up to 40 docket entries, the earliest kept, the shape a `docket-only`
+application row has. Its cutoff is the first entry the docket-level
+cert-disposition reading names, by position (a direct appeal's non-plenary
+exit included), and the earliest of that entry's date and the row's stored
+cert-grant, cert-denial and decision dates. Nothing from that entry on is
+kept; of the entries before it, one dated on or after the cutoff date, one
+with no readable date, and one recording the Court's own act are dropped. The
+Court's acts are matched by the module's own pattern, not the application
+extract's: any grant, denial, dismissal, affirmance, reversal or remand, an
+argument, an opinion, a writing on a denial, and an invitation to the
+Solicitor General, which names no outcome but tracks one closely. A request
+for a response, a distribution for conference, a rescheduling and a request
+for the record are kept, since none names an outcome. A row the corpus holds
+as decided on whose docket no disposition is read is cut by its stored dates
+alone, or not at all, and the extract counts those rows.
+
+The frame is the petition frame, one row per docket number, less every docket
+whose stored questions the questions-presented extract reads; where several
+corpus rows share a docket number, stored questions on any of them keep the
+docket out. A caller can hold the frame to a named set of cases.
+
+A caption lets a labeler recognize a well-known case, which the text-only
+contract rules out. The terms a labeler would read such a row on are the
+application frame's: the labeler contract still forbids using that knowledge,
+a label is read from the row, and a row whose caption and entries name no
+subject is `unclassifiable`. On the application frame `docket-only` rows come
+out `unclassifiable` far more often than rows with text; the share for
+petitions is not measured.
+
+Only the extract exists. No command writes it, no labeler reads it, and no
+label read from it is published: the reference block that measures docket-only
+petition labels, the run mode, and the labels artifact's input stamp are not
+built.
 
 ## The reference set
 
