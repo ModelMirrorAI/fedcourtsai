@@ -1033,9 +1033,9 @@ def _codex_login(api_key: str, env: Mapping[str, str]) -> int:
 
 # The port of a localhost Responses API proxy that signs Codex in. A workflow's
 # `codex-federation` step starts the proxy under workload identity and reports
-# the port; the name carries no credential shape, so the agent keeps it, and it
-# names nothing the agent could not already reach: the proxy answers on
-# localhost for the cell's own requests.
+# the port; the name carries no credential shape, so every engine's agent
+# keeps it, and it names nothing an agent could not already reach: the proxy
+# answers on localhost, and its port is in the listener table.
 CODEX_PROXY_PORT_VAR = "FEDCOURTS_CODEX_PROXY_PORT"
 
 # The model provider the proxy is declared as. The CLI attaches no credential
@@ -1052,7 +1052,7 @@ def _codex_proxy_port() -> int | None:
     raw = os.environ.get(CODEX_PROXY_PORT_VAR, "")
     if raw == "":
         return None
-    if not raw.isascii() or not raw.isdigit() or not 1 <= int(raw) <= 65535:
+    if len(raw) > 5 or not raw.isascii() or not raw.isdigit() or not 1 <= int(raw) <= 65535:
         raise EngineFailed(f"{CODEX_PROXY_PORT_VAR} is not a port: {raw!r}")
     return int(raw)
 
@@ -1060,9 +1060,11 @@ def _codex_proxy_port() -> int | None:
 def _codex_proxy_overrides() -> list[str]:
     """The ``-c`` overrides that point ``codex exec`` at the sign-in proxy.
 
-    The same provider table codex-action writes into the config of a live
-    cell, as command-line overrides: they layer over whatever config the home
-    holds and write nothing into it. Empty when no proxy is named.
+    A provider table of the shape codex-action writes into the config of a
+    live cell (a name, the proxy's base URL and the Responses wire API, and
+    no credential variable), as command-line overrides: they layer over
+    whatever config the home holds and write nothing into it. Empty when no
+    proxy is named.
     """
     port = _codex_proxy_port()
     if port is None:

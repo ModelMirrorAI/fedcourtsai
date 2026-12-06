@@ -1846,19 +1846,46 @@ def test_codex_runner_signs_in_through_a_named_proxy_and_holds_no_key(
         _predict_request(tmp_path / "data")
     )
     assert logins == []
-    overrides = _codex_overrides(recorder.argv)
-    assert 'model_provider="fedcourts-responses-proxy"' in overrides
-    assert (
-        'model_providers.fedcourts-responses-proxy.base_url="http://127.0.0.1:41163/v1"'
-        in overrides
-    )
-    assert 'model_providers.fedcourts-responses-proxy.wire_api="responses"' in overrides
-    # The provider names no credential variable, so the CLI attaches none.
-    assert not any("env_key" in override for override in overrides)
+    # Exactly the provider table, over what an unproxied cell carries: a
+    # name, the proxy's address and the wire API, and no credential variable,
+    # so the CLI attaches none.
+    monkeypatch.delenv("FEDCOURTS_CODEX_PROXY_PORT")
+    plain = _Recorder()
+    CodexRunner(command_runner=plain).run(_predict_request(tmp_path / "data"))
+    table = "model_providers.fedcourts-responses-proxy"
+    assert _codex_overrides(recorder.argv) - _codex_overrides(plain.argv) == {
+        'model_provider="fedcourts-responses-proxy"',
+        f'{table}.name="FedCourts Responses API proxy"',
+        f'{table}.base_url="http://127.0.0.1:41163/v1"',
+        f'{table}.wire_api="responses"',
+    }
+    assert _codex_overrides(plain.argv) <= _codex_overrides(recorder.argv)
     assert "OPENAI_API_KEY" not in recorder.env
     assert recorder.env["CODEX_HOME"].startswith(tempfile.gettempdir())
     # The prompt is still the last argument.
     assert not recorder.argv[-1].startswith("model_provider")
+
+
+def test_codex_runner_keeps_a_caller_set_codex_home_under_a_proxy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The engine-smoke cascade's shape: the workflow pins the home its MCP
+    # config was written into, and the proxied sign-in leaves it alone.
+    monkeypatch.setenv("FEDCOURTS_CODEX_PROXY_PORT", "41163")
+    monkeypatch.setenv("CODEX_HOME", str(tmp_path / "workspace-home"))
+    logins: list[str] = []
+    recorder = _Recorder()
+
+    def login(api_key: str, _env: Mapping[str, str]) -> int:
+        logins.append(api_key)
+        return 0
+
+    CodexRunner(command_runner=recorder, login_runner=login).run(
+        _predict_request(tmp_path / "data")
+    )
+    assert logins == []
+    assert recorder.env["CODEX_HOME"] == str(tmp_path / "workspace-home")
+    assert 'model_provider="fedcourts-responses-proxy"' in _codex_overrides(recorder.argv)
 
 
 def test_codex_runner_names_no_provider_without_a_proxy(tmp_path: Path) -> None:
@@ -1888,7 +1915,9 @@ def test_codex_runner_refuses_a_key_beside_a_proxy(
     assert recorder.argv == []
 
 
-@pytest.mark.parametrize("value", ["0", "65536", "41163/v1", "localhost:1", "-1", " 80", "٣"])
+@pytest.mark.parametrize(
+    "value", ["0", "65536", "41163/v1", "localhost:1", "-1", " 80", "٣", "9" * 5000]
+)
 def test_codex_runner_refuses_a_proxy_port_that_is_not_a_port(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, value: str
 ) -> None:

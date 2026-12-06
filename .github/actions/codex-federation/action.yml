@@ -40,8 +40,9 @@ description: >-
   environment, as codex-action does with a key. The proxy runs as the runner
   user. Under codex-action the codex account is a separate one that cannot
   read its memory; a bare-CLI cell runs as the runner user too, which is the
-  co-residency those jobs already state, and what the proxy holds there
-  expires within minutes where the key it replaces did not.
+  co-residency those jobs already state: the request credential the proxy
+  holds is one every step of such a job holds and dies with the job, and the
+  token it exchanges expires within minutes.
   Run it after `codex-user-setup`, which creates the account, the empty
   server-info file and the pinned CLI this starts, or, for a bare-CLI caller,
   after the `engine-cli` step that installs the pinned CLI.
@@ -193,7 +194,8 @@ runs:
         ) > "$dir/proxy.log" 2>&1 &
         pid=$!
         for _ in $(seq 1 60); do
-          if [ -s "$server_info" ] || ! kill -0 "$pid" 2>/dev/null; then
+          # Ready is a parsed port, not a first byte: the port is read below.
+          if jq -e '.port' "$server_info" >/dev/null 2>&1 || ! kill -0 "$pid" 2>/dev/null; then
             break
           fi
           sleep 1

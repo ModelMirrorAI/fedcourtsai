@@ -1266,8 +1266,9 @@ jobs:
       # through the `codex-federation` action's proxy, wherever the bound
       # environment holds the three federation variables: the cascade step is
       # then given the proxy's port and no key, and the runner seam points
-      # `codex exec` at it. An environment that holds none of them leaves the
-      # cell on the key.
+      # `codex exec` at it. An environment that holds none of them has the
+      # action report `started=false`, and on that report alone the cell
+      # takes the key.
       - name: Sign Codex in by workload identity for the cascade cell
         id: cascade-codex-federation
         if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
@@ -1306,7 +1307,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && steps.cascade-codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && steps.cascade-codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ matrix.engine == 'gemini' && secrets.GEMINI_API_KEY || '' }}
           # Pin codex's home to the workspace dir the MCP config was written

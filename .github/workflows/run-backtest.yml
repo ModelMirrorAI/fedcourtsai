@@ -744,9 +744,10 @@ jobs:
       # exchanges the job's OIDC token and renews the exchange itself for as
       # long as the replay runs, the replay steps are given its port and no
       # key, and the runner seam points each `codex exec` at it. With none of
-      # the variables set the action starts nothing and the lane signs in
-      # with the key. A replay that leaves the codex lane out starts no
-      # sign-in.
+      # the variables set the action starts nothing, reports `started=false`,
+      # and the lane signs in with the key: the key is read on that report
+      # alone. A replay that leaves the codex lane out, or runs the stub,
+      # starts no sign-in and reads no key.
       - name: Sign Codex in by workload identity for the replay cells
         id: codex-federation
         if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
@@ -775,7 +776,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The corpus estate's base URL: the pulled corpus.db is a payload-free
@@ -867,7 +868,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
@@ -912,7 +913,7 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
@@ -986,11 +987,14 @@ jobs:
         continue-on-error: true
         env:
           # The keys the codex and gemini lanes held; the claude lane held a
-          # token file, and an exchanged token is caught by shape. A codex
-          # lane that signed in through the federated proxy held no key
-          # either, so there is none to look for.
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
-          CODEX_FEDERATED: ${{ steps.codex-federation.outputs.started }}
+          # token file, and an exchanged token is caught by shape. The codex
+          # lane held the key only where its sign-in step ran and started
+          # nothing; a federated lane, and a replay with no codex lane, held
+          # none, so there is none to look for. The federated proxy's own
+          # exchanged token stays in the proxy's memory, and the scan's shape
+          # and entropy rules are what stand against one a cell dug out.
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
+          CODEX_KEYED: ${{ steps.codex-federation.outputs.started == 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
@@ -1040,7 +1044,7 @@ jobs:
           cp -- "$kept/run-id" "$out/run-id"
           : > "$RUNNER_TEMP/no-changes.txt"
           known=(--known-secret-env GEMINI_API_KEY)
-          if [ "$CODEX_FEDERATED" != true ]; then
+          if [ "$CODEX_KEYED" = true ]; then
             known+=(--known-secret-env OPENAI_API_KEY)
           fi
           if ! uv run fedcourts scan-diff-for-secrets \

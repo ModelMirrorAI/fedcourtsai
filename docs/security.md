@@ -1494,8 +1494,10 @@ here, since building it is how that lane avoids running the agent's own
 workspace Python. Those tokens are the credential worth a check there: the
 job's own `github.token` is capped at `contents: read` and dies with the job.
 A `gate` dispatch fans one engine-smoke and one engine-actions-smoke leg per
-engine, so a single run reads the Codex and Gemini keys and mints the Claude
-legs' federated sign-in — each confined to its own job — and spends three
+engine, so a single run reads the Gemini key, mints the Claude
+legs' federated sign-in, and reads the Codex key or, where its environment
+holds the OpenAI federation variables, mints the Codex legs' federated
+sign-in — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
@@ -1826,14 +1828,22 @@ the cells is given that port and an empty key, and the seam points each
 overrides that carry the provider table codex-action writes and no
 credential; it runs no `codex login`, so no `auth.json` is written, and it
 refuses a cell handed both a port and a key. The proxy's own renewal is what
-carries a replay that runs for hours. The back-test's merits scan looks for
-the OpenAI key only where the lane held it. The residual, stated: these cells
+carries a replay that runs for hours. These steps read the key only where
+the sign-in step ran and reported that it started nothing; a replay with no
+codex lane, or on the stub, runs no sign-in and reads no key, and the
+back-test's merits scan looks for the OpenAI key on the same report. The
+residual, stated: these cells
 run as the runner user, which the proxy does too, so the separate-account
 boundary of the codex-action cells is absent here, as it is for everything
-else in those jobs (*same-user co-residency*, above); a cell that reads the
-proxy's memory carries away the job's OIDC request credential, which the
-Claude sign-in's refresh loop holds in the same jobs already and which dies
-with the job, where the key such a cell held before did not expire.
+else in those jobs (*same-user co-residency*, above). A cell that reads the
+proxy's memory carries away the job's OIDC request credential, which every
+step of a job that mints OIDC tokens holds, the cell's own parent process
+among them, and which dies with the job; the key an unfederated
+environment's cell holds does not expire. And any process on the runner can
+call the proxy's port, the back-test's Claude and Gemini cells included:
+that is OpenAI spend on the mapped service account and nothing else, as a
+key in a same-user-readable `auth.json` allows where an environment does not
+federate.
 
 **What still holds the key.** Only an environment that holds no federation
 variables: its Codex steps, codex-action and bare-CLI alike, take the OpenAI
