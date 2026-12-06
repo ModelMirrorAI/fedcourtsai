@@ -1453,8 +1453,8 @@ measurements (`fedcourtsai.planning_rates`).
 ### Weekly runs, the review hold, and the spend record
 
 The petition and application frames each have a **weekly cron** on
-`run-analytics` (the petition frame on Tuesdays, the application frame on
-Wednesdays; the schedule is in [pipeline.md](pipeline.md)), and a dispatch of
+`run-analytics` (the petition frame on Saturdays, the application frame on
+Sundays; the schedule is in [pipeline.md](pipeline.md)), and a dispatch of
 either mode runs the same jobs; the docket-only petition frame runs on
 dispatch alone. A
 run whose frame has nothing new to label — converged, or a batch the reference

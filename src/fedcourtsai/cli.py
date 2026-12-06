@@ -26781,7 +26781,8 @@ def local_cascade(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
     real headless agents against the same env-var + prompt contract the workflows use;
     auth is inherited from the environment (``ANTHROPIC_API_KEY`` or the subscription
     ``CLAUDE_CODE_OAUTH_TOKEN`` from ``claude setup-token`` for Claude,
-    ``OPENAI_API_KEY`` for Codex, ``GEMINI_API_KEY`` for Gemini). Writes derived
+    ``OPENAI_API_KEY`` or a workflow's federated sign-in proxy for Codex,
+    ``GEMINI_API_KEY`` for Gemini). Writes derived
     artifacts under ``data/`` exactly as a real run would — review and discard them
     rather than committing a local cascade's output. See ``docs/cli.md``.
     """

@@ -1264,6 +1264,24 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
+      # The Codex cell signs in the way the cells' codex-action steps do,
+      # through the `codex-federation` action's proxy, wherever the bound
+      # environment holds the three federation variables: the cascade step is
+      # then given the proxy's port and no key, and the runner seam points
+      # `codex exec` at it. An environment that holds none of them has the
+      # action report `started=false`, and on that report alone the cell
+      # takes the key.
+      - name: Sign Codex in by workload identity for the cascade cell
+        id: cascade-codex-federation
+        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          cli-prefix: ${{ steps.engine-cli.outputs.prefix }}
+
       - name: Run one real-engine cascade cell over the service sidecar
         if: ${{ matrix.scenario == 'engine-smoke' }}
         env:
@@ -1291,11 +1309,12 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && steps.cascade-codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ matrix.engine == 'gemini' && secrets.GEMINI_API_KEY || '' }}
           # Pin codex's home to the workspace dir the MCP config was written
           # into, exactly as the live codex cell step does: unset, the cascade
-          # picks a run-scoped temp home for the API-key login, and both the
+          # picks a run-scoped temp home for its sign-in, and both the
           # config the cell must read and the session rollout the shape
           # distillation reads land somewhere no later step can name. Inert
           # for the other two engines, which never read it.
