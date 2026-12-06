@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281002",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Provisioned sg-invited-brief.txt, appendix.txt (including the 7-6 en banc dissents), brief-in-opposition.txt, cert-reply.txt, and related/25-967.json gave a complete cert-stage record.",
+    "Frozen cert_anchor (sal-v10) and cert_amicus_line in record/context.json provided exact skill baselines.",
+    "fedcourts query quickly surfaced both historical companion election petitions (19-1257 / 19-1258) and recent June-CVSG / January-granted comparators (24-1068, 24-889, 24-856, 25-944)."
+  ],
+  "gaps": [
+    "A --has-cvsg filter on fedcourts query (and a statpack cut separating CVSG outcomes by the Solicitor General's recommendation once sg-brief cells accrue) would directly surface post-CVSG-brief empirical base rates without scanning broader disposition slices.",
+    "metrics/statpack.md currently renders the sal-v9 band table heading while newly placed cells freeze sal-v10 in context.json (handled cleanly via cert_anchor.rate, though aligning the markdown heading with active sal-v10 would aid manual cross-checks)."
+  ],
+  "notes": "All nine staged documents in record/documents/documents.json had non-empty text; lower-court en banc dissents omitted from CourtListener docket entries were verified directly from appendix.txt."
+}

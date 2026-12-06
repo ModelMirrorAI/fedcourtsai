@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000785",
+  "run_id": "20261205T154330Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "jq",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The dated docket entries and the response_requested field distinguished a filed opposition from a formal response request.",
+    "The pinned statpack allowed the applicant-class counts to be checked against the build all three candidates used."
+  ]
+}

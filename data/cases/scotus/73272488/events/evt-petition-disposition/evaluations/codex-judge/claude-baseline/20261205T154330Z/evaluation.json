@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "The choice between de novo and plain-error review can determine which challenges to the sufficiency of the evidence receive full appellate review across federal circuits. The rule reaches many federal criminal trials, with its practical effect concentrated in cases where the defendant made a general acquittal motion."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": 0.45467042194508556,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.3,
+        "score": 0.40853919486218876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11767838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.5262175786689778,
+    "total": 0.5262175786689778
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:48:40.393184Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on October 17 using the October 10 snapshot. The two captured CourtListener searches concerned Tovar, No. 25-6344. The candidate reported no hits. Its account of Abrams ends at the opposition filing and shows no knowledge of the subsequent relist or the December 4 grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.4,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The October 28 distribution set the November 13 conference. A November 30 relist set the December 4 conference, when the Court granted the petition.",
+        "claim": "The fully briefed petition will return to conference in late October or November, with at least one relist likely before a grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records the government\u2019s brief in opposition and the outcome records no CVSG.",
+        "claim": "There will be no CVSG with the Solicitor General already appearing for the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 4 order granted certiorari.",
+        "claim": "Denial is more likely than a grant despite the acknowledged circuit conflict.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The grant order contains no limitation on the petition\u2019s sole question, and the outcome records the plenary route.",
+        "claim": "If granted, the Court will take the Rule 29 question as written for plenary review.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged October 9 opposition at page 8 lists Tovar, No. 25-6344, among petitions already denied. It could not be held for the December grant.",
+        "claim": "If the Court grants Abrams, it will hold Tovar for the decision.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:48:40.393184Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

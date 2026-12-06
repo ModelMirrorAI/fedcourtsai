@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Application to stay what would be the first U.S. military execution in 65 years (since 1961), arising out of the 2009 Fort Hood attack following Presidential sentence approval under 10 U.S.C. \u00a7 857(a)(3), and testing whether an Article III court may stay a court-martial execution under the All Writs Act so newly appointed counsel can file a prisoner's first 28 U.S.C. \u00a7 2241 habeas petition. High public, historical, and structural habeas salience among emergency applications, tempered slightly below the top of the scale by its case-specific delay/merits posture and unreasoned summary denial with zero noted dissents."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": 0.5298963839579225,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": 0.007214019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.02,
+          "Gorsuch": 0.04,
+          "Jackson": 0.15,
+          "Kagan": 0.03,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.22,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.007214019934335404,
+    "total": 0.007214019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T16:03:09.168899Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run (2026-12-04T03:09Z\u201303:25Z, prior to the Court's December 4 referral and denial; frozen context had referred_to_court=false). Engine telemetry logged calls as outcome_only (result_capture_coverage=0.0); query inspection across provisioned reads, fedcourts corpus queries, and CourtListener RECAP lookups (D. Kan. Nov. 30 stay order and 10th Cir. Dec. 2 vacatur order) confirms the event was genuinely open and no outcome material existed or was sought.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', interim_reading='denied', interim_granted=0, and resolved_at='2026-12-04'; record/snapshots/2026-12-04.json shows the miscellaneous order denying the stay on Friday, December 4, 2026, prior to the December 5, 1:00 p.m. CST execution.",
+        "claim": "The Supreme Court will deny Hasan's emergency application to vacate the Tenth Circuit's order or stay his execution, acting most likely by miscellaneous order on Friday, December 4, 2026, or the morning of Saturday, December 5, 2026, before 1:00 p.m. CST.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals={response_requested: false, referred_to_court: true, amicus_briefs: 0}, and record/snapshots/2026-12-04.json carries the exact predicted recital: 'Application (26A785) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied.'",
+        "claim": "Neither Justice Gorsuch nor the Court will request a response, the amicus count will remain zero, and Justice Gorsuch will refer the application to the full Court with an order reciting that it was presented to him, by him referred to the Court, and denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "record/snapshots/2026-12-04.json records a one-sentence unsigned summary denial with no opinion of the Court and no attached document links (record/opinion/ absent).",
+        "claim": "The dispositive order will issue as a brief, unsigned summary denial without an opinion of the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 4, 2026 order entry in record/snapshots/2026-12-04.json contains no 'would grant' noted-dissent clause and links no separate dissent (outcome.json records votes=[] and writing_roles=null), so the affirmative prediction that Sotomayor, Kagan, and Jackson would likely note dissents was not borne out.",
+        "claim": "Justices Sotomayor, Kagan, and Jackson will likely note that they would grant the application for a stay of execution, with a meaningful likelihood (~22% / ~15%) that Justice Sotomayor or Justice Jackson authors a separate dissent.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Because the Court entered an unreasoned one-sentence denial with no concurrences or dissents (record/snapshots/2026-12-04.json; record/opinion/ absent), neither conditional branch (if a concurrence addressed the merits or if the Court granted a cabined conditional stay) was tested.",
+        "claim": "Conditionally, if a concurrence addresses the merits it will rely on the statutory limits of 28 U.S.C. \u00a7 2251(a)(3) and 18 U.S.C. \u00a7 3599(a)(2), Dunn v. McNabb, delay, Burns v. Wilson, and Trump v. Hawaii; if the Court grants relief it will enter a narrow 30\u201360 day conditional stay under Lonchar v. Thomas and the All Writs Act.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261204T030504Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T16:03:09.168899Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

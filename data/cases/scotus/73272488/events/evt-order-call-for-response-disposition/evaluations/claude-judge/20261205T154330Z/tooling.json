@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73272488",
+  "run_id": "20261205T154330Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots made the distribution path and the grant order easy to check against each forecast.",
+    "Per-call result_capture markers in the staged retrieval logs."
+  ],
+  "gaps": [
+    "The candidates' own cutoff snapshot is not staged, so a candidate's misreading of pre-cutoff docket entries can only be inferred from entry dates, not confirmed."
+  ],
+  "notes": "Did not run statpack-at; no candidate's base-rate figure was marked wrong, so the pooled anchors were taken as stated."
+}

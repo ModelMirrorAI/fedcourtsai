@@ -1,0 +1,121 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.75,
+    "notes": "Emergency application to stay what would be the first U.S. military execution since 1961, of the Fort Hood shooter, raising whether a military death-row prisoner can obtain a stay to prepare a first section 2241 habeas petition without a likelihood-of-success showing. Very high public salience and real human stakes; lower doctrinal footprint, since the Court denied in a one-line order on the docket with no recorded reasoning or noted dissent."
+  },
+  "brier_score": 0.0256,
+  "brier_skill_score": -0.88041446416831,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.16,
+        "score": -0.011985980065664597
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.985,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.052,
+          "Barrett": 0.009,
+          "Gorsuch": 0.014,
+          "Jackson": 0.15,
+          "Kagan": 0.028,
+          "Kavanaugh": 0.011,
+          "Roberts": 0.006,
+          "Sotomayor": 0.3,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011985980065664597,
+    "total": -0.011985980065664597
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T15:50:47.455464Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell. Log has 76 calls, 29 captured and 47 unobserved (capture coverage 0.38); the unobserved rows are graded on their queries, which are reads of the provisioned record, statpack and source schema, one corpus citation query, and CourtListener searches for McFarland v. Scott (1994) and Lonchar v. Thomas (1996). Only legible document date is 1994-06-30. No query for this case's own docket or caption outside the provisioned files, no web search, no read under data/qp-topics/. Prediction written about 03:15Z on 2026-12-04, before the referral and denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.62,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 04 2026: 'Application (26A785) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied.' outcome.json: interim_reading denied, resolved_at 2026-12-04.",
+        "claim": "The Court will issue a short order denying a stay on December 4 or before the 1 p.m. Central execution on December 5, leaving the Tenth Circuit's vacatur in effect.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry Dec 04 2026 'Application (26A785) referred to the Court'; outcome interim_signals.referred_to_court true.",
+        "claim": "Justice Gorsuch will likely refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome interim_signals: response_requested false, amicus_briefs 0.",
+        "claim": "The Justices will act on the existing papers without calling for another response or receiving an amicus brief.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261204T030504Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:50:47.455464Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

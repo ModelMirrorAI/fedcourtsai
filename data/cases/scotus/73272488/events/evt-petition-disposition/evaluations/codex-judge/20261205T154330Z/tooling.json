@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73272488",
+  "run_id": "20261205T154330Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "local git statpack reads",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "Dated conference entries distinguished redistribution after briefing from the subsequent relist.",
+    "The staged opposition resolved the forecast about Tovar.",
+    "statpack-at identified the historical sal-v4 table."
+  ]
+}

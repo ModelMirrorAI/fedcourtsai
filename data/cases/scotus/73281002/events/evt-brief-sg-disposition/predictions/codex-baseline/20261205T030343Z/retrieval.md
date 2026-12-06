@@ -1,0 +1,5 @@
+- `uv run fedcourts paths --court scotus --docket 73281002 --event evt-brief-sg-disposition --role predictor` resolved the case and event paths.
+- Read the committed `metrics/statpack.md` modern cert, Third Circuit, paid relist, CVSG, amicus and prior-Term salience tables. Checked the top-level metadata keys in `metrics/statpack.json`.
+- `uv run fedcourts query --help` returned the structured filters and the decision-clock rules.
+- `uv run fedcourts query --court scotus --docket-number 07-21 --decided-before 2025 --limit 1` returned one historical row for the *Crawford* docket, with caption and disposition unavailable under the selected clock. It supplied no substantive comparison. The service reported `ranged corpus reads: 769 GET(s), 201457664 byte(s)`.
+- CourtListener MCP `search` for opinions (`type=o`, `court=pa`, `case_name=Baxter`, `q="elections"`, `filed_after=2026-12-01`, `filed_before=2026-12-05`, fields `caseName,dateFiled,absolute_url`, limit 5) returned zero matches. The search was limited to the parallel state case around the date of the federal brief.

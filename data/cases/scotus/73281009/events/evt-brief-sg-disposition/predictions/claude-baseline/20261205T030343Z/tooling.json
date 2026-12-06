@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281009",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "WebSearch"],
+  "helpful": ["Provisioned SG invited brief and the Vide companion snapshot", "cert_anchor and cert_amicus_line in context.json"],
+  "gaps": ["No committed cut of CVSG outcomes by the SG's recommendation (grant/deny/GVR/hold)", "No free-text or topic filter to find prior CVSG petitions on similar questions"],
+  "notes": "The generic granted-priors query added nothing for this cell."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73272488",
+  "run_id": "20261205T154330Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact sal-v4 statpack build (886549a3ac32) in force on 2026-10-17 when all three candidates ran, allowing verification of their prior-Term risk-set citations after the repository statpack advanced to sal-v10"
+  ],
+  "gaps": [],
+  "notes": "Provisioned case documents (petition, brief in opposition, cert reply, questions presented) and the December 5, 2026 docket snapshot provided complete ground truth for grading reasoning and forecast documents without external retrieval."
+}

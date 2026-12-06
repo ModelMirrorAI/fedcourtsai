@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Plenary Supreme Court grant resolving an entrenched 7-4 circuit conflict over whether a general Federal Rule of Criminal Procedure 29 motion preserves de novo appellate review of evidentiary sufficiency. Because certiorari was granted on a recurring procedural issue raised in criminal trials nationwide (drawing NACDL and Former Judges amicus support), its practical significance for federal trial and appellate practice sits solidly in the middle tier of the Court's docket, well above routine denials, though as a narrow federal-rules preservation question it lacks broad constitutional, regulatory, or public-salience stakes."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": 0.45467042194508556,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.3,
+        "score": 0.40853919486218876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11767838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.5262175786689778,
+    "total": 0.5262175786689778
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:54:24.790160Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-17 against the 2026-10-10 snapshot, nearly seven weeks before the December 4, 2026 grant. All 15 logged calls were captured (100% coverage), consisting of local reads of provisioned case inputs and statpack.md plus two zero-result CourtListener MCP docket searches for companion petition Tovar v. United States (No. 25-6344); no outcome material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The 2026-12-05 docket snapshot shows redistribution on October 28, 2026 for the November 13, 2026 conference, followed by one relist (distributed November 30 for the December 4, 2026 conference, signals.distribution_count: 3) and a grant on December 4, 2026.",
+        "claim": "With the brief in opposition filed, the petition will be redistributed for a late October or November 2026 conference and decided there or after one or two relists, with any grant most likely following at least one relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date: null and the 2026-12-05 docket records no CVSG.",
+        "claim": "No CVSG will be issued because the Solicitor General is already the opposing party.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and the 2026-12-05 docket snapshot record 'Petition GRANTED.' on December 4, 2026 (actual_disposition: granted, actual_granted: 1).",
+        "claim": "Certiorari is more likely denied than granted (P(grant) approximately 0.30).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Held in substantial part on the grant itself \u2014 certiorari was granted unqualifiedly for plenary review (disposition_route: plenary, 'Petition GRANTED.') \u2014 but failed on the Tovar hold because the Solicitor General's opposition (brief-in-opposition.txt, p. 8) records that Tovar v. United States, 146 S. Ct. 2659 (2026) (No. 25-6344), had already been denied.",
+        "claim": "Conditional on a grant, the Court takes the question presented as written for plenary review (not summary disposition or GVR) and holds companion petition Tovar v. United States (No. 25-6344).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Certiorari was granted on December 4, 2026 (actual_disposition: granted), so the denial condition never occurred.",
+        "claim": "Conditional on denial, the order will most likely carry no noted dissent or separate statement.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:54:24.790160Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

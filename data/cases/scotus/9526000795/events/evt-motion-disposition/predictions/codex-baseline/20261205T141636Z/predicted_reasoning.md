@@ -1,0 +1,3 @@
+Justice Gorsuch will likely deny the application himself in a short order within about two weeks of the December 1 submission. Brannberg wants to prevent collection of attorney fees, but the order she asks him to suspend closed a state proceeding. Pausing that order would leave the underlying fee award in place. The application gives little reason to expect that collection during review would cause a loss that could never be repaired.
+
+At submission there was no response request, no referral and no amicus brief. I expect Justice Gorsuch to decide on the papers already filed, without calling for a response or referring the application to the full Court. I expect zero additional amicus briefs and no separate writing.

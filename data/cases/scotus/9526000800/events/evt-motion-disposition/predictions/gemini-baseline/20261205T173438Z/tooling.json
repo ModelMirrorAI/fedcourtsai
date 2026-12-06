@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000800",
+  "run_id": "20261205T173438Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_schema",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number quickly surfaced both Hasan's prior stay application (26A785, denied Dec. 4, 2026) and direct-review certiorari petition (24-5225, denied Mar. 31, 2025), and recent 2020s capital application rows cleanly calibrated referral-increment vs. response-requested-increment.",
+    "CourtListener RECAP had full text of all four underlying D. Kan. and Tenth Circuit orders and the Government's same-morning Tenth Circuit stay opposition.",
+    "metrics/statpack.md and metrics/statpack.json provided exact 10-Term interim finer_granted/finer_resolved counts and the private-capital applicant-class cut (10/288 = 3.5%)."
+  ],
+  "gaps": [
+    "On interim dockets where 'Lower Court Orders/Opinions' (Appendix.pdf) is uploaded as a separate link on the same opening docket entry rather than bound into the Main Document PDF, provisioning that appendix alongside application.txt would avoid relying on RECAP availability for the orders below.",
+    "A --capital-case or --application-kind filter on fedcourts query would let interim cells pull substantive capital application priors directly without post-filtering."
+  ],
+  "notes": "Clean forward-mode arrival cell; all provisioned files were complete and readable."
+}

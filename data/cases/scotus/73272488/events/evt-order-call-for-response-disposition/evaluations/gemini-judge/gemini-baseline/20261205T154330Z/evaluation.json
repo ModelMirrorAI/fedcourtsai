@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.38,
+    "notes": "Plenary Supreme Court grant resolving an entrenched 7-4 circuit split over Federal Rule of Criminal Procedure 29(a) preservation. The ruling will govern routine defense acquittal motions across federal criminal jury trials nationwide, giving it solid doctrinal and practical significance, though it raises a technical procedural question rather than a constitutional or high-salience public-policy dispute."
+  },
+  "brier_score": 0.5625,
+  "brier_skill_score": 0.3739839027430828,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.25,
+        "score": 0.3360391948621887
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11677838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.015,
+          "Jackson": 0.012,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.012,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.45281757866897765,
+    "total": 0.45281757866897765
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:55:15.702540Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29T14:20:45Z, more than five weeks before the 2026-12-04 grant order. retrieval_log.json (result_capture_coverage = 0.0; all calls outcome_only) shows reads of provisioned inputs, metrics/statpack.md, and fedcourts query calls including companion petition No. 25-6344 (Tovar, denied 2026-05-18). No disposition of this case existed at prediction time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.22,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' (actual_granted = 1) on 2026-12-04 ('Petition GRANTED.').",
+        "claim": "The Court will deny the petition for a writ of certiorari.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket records redistribution on Oct 28, 2026 for the Nov 13 conference after the BIO and Reply, followed by a single relist on Nov 30 for the Dec 4 conference (signals.distribution_count = 3, signals.cvsg_date = null), though ending in a grant rather than denial.",
+        "claim": "After the Solicitor General files the Brief in Opposition, the petition will be redistributed once and experience zero or at most one conference relist before disposition, with no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route = 'plenary' and disposition_basis = 'standard', and the Dec 4, 2026 order ('Petition GRANTED.') left the single Question Presented unmodified.",
+        "claim": "Conditional on a grant, the Court will take the single Question Presented as written for plenary review rather than entering a GVR or summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record ends at the Dec 4, 2026 certiorari grant and contains no merits decision or opinion.",
+        "claim": "Conditional on reaching the merits after a grant, the Court will likely hold that a general Rule 29 motion preserves de novo sufficiency review while leaving the Third Circuit free to affirm on remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:55:15.702540Z"
+  },
+  "reasoning_quality": 0.58,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

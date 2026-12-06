@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.9,
+    "notes": "The application put a military execution after the Fort Hood court-martial at issue before Hasan had filed his first federal habeas petition. The immediate consequence was irreversible, and the dispute mattered to other military prisoners seeking time for collateral review. The one-sentence denial settled this stay request without announcing a rule for those prisoners."
+  },
+  "brier_score": 0.010000000000000002,
+  "brier_skill_score": 0.26546309993425377,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": 0.003614019934335402
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.04,
+          "Gorsuch": 0.05,
+          "Jackson": 0.28,
+          "Kagan": 0.06,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.4,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.003614019934335402,
+    "total": 0.003614019934335402
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T15:52:15.841434Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 14 calls in this forward log have captured results. The candidate read the truncated snapshot and the parties' filings. Its successful corpus search was filtered to grants and carries a December 3 document date. The log ends on December 3 in Court time, before the December 4 denial. The rationale describes referral as still pending.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 4 docket entry denies the requested stay. The district court's stay was never reinstated by this order.",
+        "claim": "The Court would deny the application on December 4 or before the December 5 execution deadline, leaving the Tenth Circuit's vacatur in effect.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records a referral on December 4, and the denial expressly says Gorsuch referred the application to the Court.",
+        "claim": "Justice Gorsuch would refer the application, and the denial would recite the referral.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 3 reply is followed directly by referral and denial. The outcome records no response request and zero amicus briefs.",
+        "claim": "No further response request or amicus filing would precede disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged denial states the disposition in one sentence without an explanation.",
+        "claim": "The majority would give no reasons for denying the stay.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The recorded denial names no Justice as dissenting. The public notation was the forecast, and individual votes remain undisclosed.",
+        "claim": "The denial would most likely note dissent by some or all of Justices Sotomayor, Kagan and Jackson.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261204T030504Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:52:15.841434Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,29 @@
+# Evaluation — `codex-baseline` (`scotus/73272488`, `evt-petition-disposition`)
+
+## Outcome and quantitative summary
+
+This is a **cert-stage** cell (`moment: distribution`) for *James P. Abrams v. United States*, No. 25-1236. On December 4, 2026, after two post-opposition distributions (October 28 for the November 13 conference and November 30 for the December 4 conference, bringing `distribution_count` from 1 to 3), the Supreme Court granted certiorari for plenary review (`actual_disposition: "granted"`, `actual_granted: 1`, `disposition_route: "plenary"`).
+
+Predicting forward on October 17, 2026 from the `2026-10-10.json` snapshot (`distribution_count: 1`, frozen `band: "baseline"` under `sal-v4`), `codex-baseline` predicted `"denied"` with `probability: 0.24`, yielding `correct = 0` and `brier_score = 0.5776`. Because moving substantially upward from the stamped segment base rate toward 0.24 gave real weight to the grant possibility, the forecast substantially outperforms a naive baseline anchor despite missing the binary label. (Per contract, the baseline and skill fields are left for the harness stamp.)
+
+## Reasoning quality (`0.80`)
+
+`codex-baseline`'s `reasoning.md` is disciplined, well-structured, and closely grounded in the provisioned text:
+
+- **Statistical discipline.** Verified against the historical statpack build in force at prediction time (`886549a3ac32bdba039691b6d2ca7dc57bb72561`, `sha256:1d7fbb9fce0582c4e5a8b7dbbb54fb504532c2bdd7ef8b9946c8145115860bde`, carrying `sal-v4`, reconstructed via `fedcourts statpack-at`), `codex-baseline` computed the exact weighted risk-set pool over strictly-prior Terms (2017–2024, properly excluding 2025 and 2026), correctly placed a private criminal petitioner opposing the United States in the private `baseline` risk set rather than `federal`, and correctly refused to treat terminal relist/CVSG tables as forward hazard rates or treat briefing extensions as relists.
+- **Substantive and procedural signals.** Rather than relying on the petition's characterization alone, `codex-baseline` verified from the appended Third Circuit opinion (`Pet. App. 18a–19a`) that the panel expressly acknowledged and rejected the majority rule of sister circuits on Rule 29 preservation, confirmed that the trial colloquy squarely presented a general motion, and weighted the June 9 response request (after the Solicitor General's initial waiver) alongside the NACDL and Former Judges amicus briefs.
+- **Vehicle assessment and main limitation.** `codex-baseline` anticipated from `Pet. App. 23a–24a` and `38a–39a` the primary vehicle objection the Solicitor General in fact pressed in the October 9 brief in opposition (which had not yet been provisioned on October 17): that the Third Circuit found strong evidentiary support and "no error" under `Olano`'s first prong, raising doubts whether the standard of review mattered. Where the analysis fell slightly short of the strongest reading of `petition.txt` is that it missed two countervailing vehicle points already visible in the petition: (1) on one of the § 1028A aggravated-identity-theft theories, the panel relied on later `Olano` prongs ("not plain") rather than de novo sufficiency, giving petitioner a live argument that the standard dictated the outcome; and (2) the government below had affirmatively invited the Third Circuit to use this case to resolve the split (and waived nonrenewal), weakening its posture to claim vehicle defects at cert. Slightly over-crediting the harmlessness objection kept `codex-baseline` at 0.24, which was nonetheless a well-calibrated pre-relist upward adjustment.
+
+## Predicted reasoning (`0.25`)
+
+`codex-baseline`'s `predicted_reasoning.md` receives **0.25**, matching the rubric anchor for a forecast in which a central claim failed while the remaining claims were mixed or low-discrimination:
+
+- **Central claim 1 — Denial of certiorari (`not-borne-out`).** The document opens and anchors on an outright forecast that "[t]he Court will deny certiorari, most likely without a separate writing" (24% grant probability). Certiorari was granted on December 4, 2026.
+- **Central claim 2 — Post-BIO redistribution (`borne-out`).** Expecting at least one further distribution (96%) after the October 9 opposition, with disposition in late 2026 or early 2027, held up (`distribution_count` rose from 1 to 3, resolved December 4, 2026), though redistribution once a requested BIO has been filed is nearly automatic procedurally.
+- **Central claim 3 — Modal single-distribution path (`not-borne-out`).** The document specifically committed to "one further distribution, followed by denial" as its modal path rather than subsequent relists; in fact, the Court relisted the case after the November 13 conference before granting on December 4 (two post-BIO distributions).
+- **Central claim 4 — No CVSG (`borne-out`).** Correct (`cvsg_date: null`), though non-discriminating because the United States was already respondent.
+- **Central claim 5 — Conditional plenary grant on the existing question (`borne-out`).** Because the Court granted certiorari, `codex-baseline`'s conditional grant forecast was tested: the Court indeed granted plenary review (`disposition_route: "plenary"`, `"Petition GRANTED."`) rather than disposing of the case summarily in the cert order. Subsequent speculation about the eventual merits focus remains unresolved at the cert stage.
+
+## Leakage check
+
+`mode` is `forward` (run October 17, 2026, nearly seven weeks before the December 4, 2026 grant). Inspection of `retrieval_log.json` (93.1% capture coverage) confirms local reads of provisioned files and the statpack (using `-not -path 'data/qp-topics/*'` to exclude `data/qp-topics/`) plus two generic Supreme Court Rules web searches that returned no usable content. `retrieved_outcome_material = false`, `influenced_prediction = "not_applicable"`, `leakage_suspected = false`.

@@ -1,0 +1,80 @@
+{
+  "available": [
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-10-23",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "documents": 9,
+      "entry_id": 482658071,
+      "entry_number": 2171,
+      "kind": "exhibits",
+      "motion": "summary-judgment",
+      "url": "https://www.courtlistener.com/docket/69879510/2171/in-re-openai-inc-copyright-infringement-litigation/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-10-23",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "documents": 9,
+      "entry_id": 482675912,
+      "entry_number": 2184,
+      "kind": "exhibits",
+      "motion": "summary-judgment",
+      "url": "https://www.courtlistener.com/docket/69879510/2184/in-re-openai-inc-copyright-infringement-litigation/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-10-23",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "documents": 1,
+      "entry_id": 482694152,
+      "entry_number": 2206,
+      "kind": "unsealed",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/69879510/2206/in-re-openai-inc-copyright-infringement-litigation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-06",
+  "entries": [
+    {
+      "case": "Concord Music Group v. Anthropic",
+      "category": "copyright",
+      "court": "cand",
+      "date_filed": "2026-12-04",
+      "docket_id": 72199828,
+      "docket_number": "5:26-cv-00880",
+      "entry_id": 487985728,
+      "entry_number": 147,
+      "kind": "complaint",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/72199828/147/concord-music-group-inc-v-anthropic-pbc/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-12-04",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "entry_id": 487944214,
+      "entry_number": 2659,
+      "kind": "opinion",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/69879510/2659/in-re-openai-inc-copyright-infringement-litigation/"
+    }
+  ],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

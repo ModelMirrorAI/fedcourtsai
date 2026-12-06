@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.9,
+    "notes": "The stay would determine whether there was time for civilian habeas review before what would be the first U.S. military execution since 1961. The emergency order directly affected that opportunity and announced no general rule for future military prisoners."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -3.230932544378698,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.04398598006566459
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.34,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.045,
+          "Gorsuch": 0.025,
+          "Jackson": 0.23,
+          "Kagan": 0.07,
+          "Kavanaugh": 0.035,
+          "Roberts": 0.015,
+          "Sotomayor": 0.34,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.04398598006566459,
+    "total": -0.04398598006566459
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T15:57:28.773400Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward. The December 3 log includes searches of the lower-court dockets for the November 30 stay and December 2 vacatur, and a lookup of McFarland. Eighteen of 63 calls have captured results. The queries, retrieval note and reasoning identify pre-decision materials, with the Supreme Court disposition still forecast as of December 3. The denial was entered December 4.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The outcome records response_requested as false. The December 3 docket entry records the opposition itself.",
+        "claim": "Justice Gorsuch will request an expedited response from the government.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs at disposition, matching the count at arrival.",
+        "claim": "No additional amicus brief will be filed before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 4 docket records a one-sentence denial after referral, leaving the Tenth Circuit\u2019s vacatur in force.",
+        "claim": "Justice Gorsuch will refer the application to the full Court, which will deny the stay by short order on December 4 or before the scheduled execution the next day.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order contains no explanation. The lower courts\u2019 reasons and the parties\u2019 briefs cannot establish which ground persuaded the Justices.",
+        "claim": "The majority will require a stronger showing on the underlying claims given prior military review and the evidence about presidential approval.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The denial entry supplies no separate writing against which to test the conditional forecast.",
+        "claim": "If there is a separate writing, Justice Sotomayor is the likeliest dissenter and would focus on the lost opportunity for a first petition.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:57:28.773400Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

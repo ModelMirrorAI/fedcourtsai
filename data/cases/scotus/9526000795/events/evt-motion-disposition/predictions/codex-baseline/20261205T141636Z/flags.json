@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000795",
+  "run_id": "20261205T141636Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-motion-disposition",
+      "message": "The staged OCR application retains part of the self-represented applicant\u2019s mailing address after a withholding placeholder on the cover and signature block. The document manifest reports zero residuals. Please check the redaction pass."
+    },
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-motion-disposition",
+      "message": "The event and snapshot spell the respondent\u2019s name \u201cSterling Rach Development Corporation.\u201d The application and the state court order in Appendix A both say \u201cSterling Ranch Development Corporation.\u201d The state docket number matches."
+    }
+  ]
+}

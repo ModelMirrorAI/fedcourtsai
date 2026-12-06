@@ -1,0 +1,114 @@
+{
+  "big_case_rationale": "The immediate ruling governs which Pennsylvania mail ballots count. The proposed questions could set the standard nationwide for constitutional challenges to ordinary voting rules.",
+  "big_case_score": 0.88,
+  "case_id": "scotus/73281009",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.02,
+        "Barrett": 0.002,
+        "Gorsuch": 0.006,
+        "Jackson": 0.006,
+        "Kagan": 0.003,
+        "Kavanaugh": 0.004,
+        "Roberts": 0.002,
+        "Sotomayor": 0.007,
+        "Thomas": 0.012
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.83
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.995
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.0
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.12
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.2
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 3,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 501,
+      "basis": "arm",
+      "fit_digest": "sha256:d126557d9fb5aed151e3a92b04a525d8e282849a33fce8add3b4eb264d1a3151",
+      "rate": 0.35129740518962077,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.3455056179775281,
+      "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-03",
+    "cvsg_date": "2026-06-29",
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 6,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-03",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+    "term": 2025,
+    "vide_links": [
+      "25-962"
+    ]
+  },
+  "created_at": "2026-12-05T03:23:26.290355Z",
+  "engine": "codex",
+  "event_id": "evt-brief-sg-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-03.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.83,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
+    "label": "proc-v24",
+    "pipeline_sha": "8a119351e5d123800ca864961db18e079ee493db",
+    "stamped_at": "2026-12-05T03:23:26.290355Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261205T030343Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

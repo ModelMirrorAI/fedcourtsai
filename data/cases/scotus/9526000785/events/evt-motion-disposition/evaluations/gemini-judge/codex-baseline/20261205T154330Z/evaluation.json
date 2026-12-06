@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "Emergency stay application ahead of the first U.S. military execution in 65 years (since 1961), arising from the 2009 Fort Hood mass shooting following Presidential authorization of the court-martial death sentence. High public, historical, and institutional salience places the application firmly in the 0.60-0.85 major-national-stakes band, while the narrow UCMJ/28 U.S.C. \u00a7 2241 pre-petition posture (affecting a tiny military death-row population) and the Court's summary unsigned denial with zero amici and zero noted dissents keep it below generational doctrinal reach."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -3.230932544378698,
+  "case_id": "scotus/9526000785",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.04398598006566459
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.34,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.045,
+          "Gorsuch": 0.025,
+          "Jackson": 0.23,
+          "Kagan": 0.07,
+          "Kavanaugh": 0.035,
+          "Roberts": 0.015,
+          "Sotomayor": 0.34,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.04398598006566459,
+    "total": -0.04398598006566459
+  },
+  "correct": 1,
+  "created_at": "2026-12-05T16:01:29.249203Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction completed 2026-12-03T15:18Z, one day before the December 4, 2026 referral and denial order. Retrieval log shows CourtListener searches and document reads limited to McFarland v. Scott (512 U.S. 849) and the prior D. Kan. (5:26-cv-03460) and 10th Cir. (26-3250) filings through December 2-3, 2026.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.62,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records interim_signals.response_requested = false; snapshot 2026-12-04.json shows Respondent filed an opposition on Dec 3, 2026 without any docketed response request.",
+        "claim": "Justice Gorsuch will issue an expedited request for the government's response.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-04.json and outcome.json record referral to the Court on Dec 4, 2026, zero amicus briefs (amicus_briefs = 0), and an unsigned Dec 4, 2026 order denying the stay (actual_disposition = 'denied', interim_granted = 0).",
+        "claim": "Justice Gorsuch will refer the application to the full Court, zero additional amicus briefs will be docketed before disposition, and the Court will deny the stay by short order on December 4 or before the 1 p.m. Central execution on December 5, leaving the Tenth Circuit's order in effect.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court resolved 26A785 in a routine one-sentence unsigned denial order on Dec 4, 2026 with no opinion stating the majority's reasoning.",
+        "claim": "In leaving the Tenth Circuit's order in effect, a majority will require more than the prospect that counsel could uncover another claim given prior military review of the trial defense and insufficient evidence of unconstitutional animus in sentence approval.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Snapshot 2026-12-04.json and outcome.json (writing_roles = null, noted_dissent_from_denial = null) record no separate writings or noted dissents.",
+        "claim": "If a Justice writes separately, Justice Sotomayor is the likeliest author of a dissent emphasizing the loss of a first habeas opportunity and a post-review claim.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T16:01:29.249203Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

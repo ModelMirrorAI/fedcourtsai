@@ -1,0 +1,11 @@
+# Forecast — RNC v. Eakin, No. 25-962 (with Pennsylvania v. Eakin, No. 25-967)
+
+The docket shows two distributions so far (conferences of 4/17/2026 and 6/25/2026), a called-for response, a CVSG on 29 June 2026, and the Solicitor General's invited brief filed 2 December 2026.
+
+- **Disposition.** The Court grants certiorari, most likely together with the Commonwealth's petition in No. 25-967 and consolidates the two. Grant probability 0.87.
+- **Further distribution.** The petition will be distributed at least once more: the invited brief triggers a fresh distribution, most likely for a January 2027 conference (after any supplemental briefs). I expect the grant at that conference or after a single relist, so that the case can be argued in April 2027 and decided by the end of the October 2026 Term, as the SG urges. One further distribution is the most likely count; two is plausible.
+- **CVSG.** Already on the docket; none further.
+- **Question presented.** The Court is likely to reformulate or limit the questions rather than take the RNC's three as written — most likely something close to the SG's two questions (whether Anderson-Burdick applies to nondiscriminatory time/place/manner rules for casting ballots, and if so what scrutiny applies to a non-severe burden). A grant on both petitions without reformulation is the main alternative.
+- **Summary route.** Unlikely (about 4% of grants). Pennsylvania's requested GVR in light of *Center for Coalfield Justice* is opposed by the SG, and the Third Circuit already saw that decision at rehearing. A summary reversal on a question this large is improbable.
+- **If denied.** A denial would most likely come from a supervening development (e.g., the Pennsylvania Supreme Court striking the date requirement on state-constitutional grounds in *Baxter*, making the federal question academic). On a denial, a noted dissent or statement is about even odds, most plausibly from Justices Thomas, Alito or Gorsuch.
+- **Conditional merits view.** If granted, the likely outcome is reversal of the Third Circuit, on the narrower ground that non-severe, nondiscriminatory burdens get deferential review without evidentiary or tailoring demands, rather than a wholesale confinement of Anderson-Burdick to ballot-access cases.

@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "A recurring federal criminal-procedure question (whether a general Rule 29 motion preserves de novo sufficiency review) on an acknowledged circuit conflict, with two cert-stage amici (NACDL, former judges) and a plenary grant after a called-for response. Nationally relevant to criminal appellate practice, but procedural, with little public salience and no direct effect on substantive liability or a government programme."
+  },
+  "brier_score": 0.7224999999999999,
+  "brier_skill_score": 0.19591710174555976,
+  "case_id": "scotus/73272488",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.15,
+        "score": 0.17603919486218877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11677838380678897
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.29281757866897773,
+    "total": 0.29281757866897773
+  },
+  "correct": 0,
+  "created_at": "2026-12-05T15:47:04.903139Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, cutoff null; prediction made 2026-10-17 on the 2026-10-10 snapshot; event resolved 2026-12-04). No retrieved_doc_date on or after the resolution, no order or opinion resolving this petition cited, and the reasoning treats the petition as pending after the 2026-10-09 opposition. Every row is unobserved (the log's standing shape, coverage 0.0), so graded on queries alone: all are reads of the prompt, the provisioned record, the statpack and the schema, plus the cell's own writes and a validate run. No external or case-named retrieval.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.4,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: distributed Oct 28 for 11/13, redistributed Nov 30 for 12/4, then decided \u2014 one relist.",
+        "claim": "Expect one or two relists as the Court considers the vehicle.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null. Low discriminating content.",
+        "claim": "No CVSG, since the United States is already the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome disposition_route plenary; unqualified 'Petition GRANTED.'",
+        "claim": "A summary disposition is unlikely for this kind of procedural split; if granted the Court addresses the split directly.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a denial that did not happen.",
+        "claim": "If denied, a dissent from denial is possible but not highly likely.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T173457Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "216b1d1554ed5f47ccf311476e4f2c6e270ec167",
+    "stamped_at": "2026-12-05T15:47:04.903139Z"
+  },
+  "reasoning_quality": 0.35,
+  "run_id": "20261205T154330Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

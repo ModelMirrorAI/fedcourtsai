@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281009",
+  "run_id": "20261205T030343Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-brief-sg-disposition",
+      "message": "record/context.json carries salience_version 'sal-v10' (with frozen cert_anchor.rate 0.345506), whereas metrics/statpack.md renders its salience-band table heading under '(sal-v9)' (sal-v10 sits in metrics/statpack.json alt_segments with identical OT2017-OT2024 high-band reached rate 246/712 = 34.55% and state floor 89/390 = 22.82%)."
+    },
+    {
+      "category": "capture-gap",
+      "severity": "info",
+      "event_id": "evt-brief-sg-disposition",
+      "message": "lower-court-docket.txt reports 'disposition: not found' and 'dissent noted: not found' for the Third Circuit en banc rehearing petition on CourtListener docket 69840084 (whereas appendix.txt Pet. App. 63a-94a reproduces the Oct. 14, 2025 order denying rehearing en banc over six noted dissents and two written dissenting opinions); additionally, the first combined entry in party-letter.txt (Delaware County Board of Elections' June 1, 2026 letter) extracted blank text without setting ocr_derived or a page-image pipeline note."
+    }
+  ]
+}
