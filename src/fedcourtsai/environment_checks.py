@@ -273,15 +273,21 @@ def environment_problems(
     return problems
 
 
-#: The environment `post-public-update`'s three drafting jobs bind.
+#: The environment `post-public-update`'s four drafting jobs bind.
 WEBSITE_ENVIRONMENT = "website"
 
 #: Its one secret, the Buttondown API key the drafts are created with.
 WEBSITE_SECRETS = frozenset({"BUTTONDOWN_API_KEY"})
 
-#: Its variables, the Buttondown ids of the tags the drafts are addressed to.
+#: Its variables: the Buttondown ids of the tags the drafts are addressed to,
+#: and the switch between one draft per feed and one combined draft.
 WEBSITE_VARIABLES = frozenset(
-    {"WEEKLY_SCOTUS_TAG_ID", "SCOTUS_PREDICTIONS_TAG_ID", "AI_CASES_TAG_ID"}
+    {
+        "WEEKLY_SCOTUS_TAG_ID",
+        "SCOTUS_PREDICTIONS_TAG_ID",
+        "AI_CASES_TAG_ID",
+        "COMBINED_WEEKLY_EMAIL",
+    }
 )
 
 

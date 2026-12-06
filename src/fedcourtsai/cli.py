@@ -131,7 +131,13 @@ from .backtest import (
     run_backtest,
     select_backtest_set,
 )
-from .buttondown import API_KEY_ENV, ButtondownError, make_client, post_draft
+from .buttondown import (
+    API_KEY_ENV,
+    ButtondownError,
+    make_client,
+    post_draft,
+    post_draft_for_tags,
+)
 from .cell_access import AccessHit, AccessKind, audit_cell_access
 from .cert_backtest import (
     CERT_BACKTEST_SCOPES,
@@ -803,6 +809,17 @@ from .vote_writer import (
     stamp_order_votes,
     vote_docket_numbers,
     vote_plan,
+)
+from .weekly_email import (
+    AI_CASES_TAG,
+    COURT_TAG,
+    FORECASTS_TAG,
+    WeeklyEmail,
+    build_weekly_email,
+    render_for,
+    render_personas,
+    render_weekly_email,
+    weekly_email_subject,
 )
 from .withheld_alarm import post_withheld_alarm
 
@@ -19511,6 +19528,154 @@ def post_ai_cases_update_cmd(
     verb = "created draft" if draft.created else f"already present ({draft.status})"
     where = f" {draft.url}" if draft.url else ""
     typer.echo(f"post-ai-cases-update: {start} to {end}: {verb} {draft.email_id}{where}")
+
+
+def _weekly_email(week: str, command: str) -> tuple[str, WeeklyEmail]:
+    """The chosen week's combined email, or a usage exit on a week that does not parse."""
+    settings = get_settings()
+    chosen = week or last_complete_week(datetime.now(UTC))
+    try:
+        week_bounds(chosen)
+    except ValueError as exc:
+        typer.echo(f"{command}: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    watchlist = _ai_cases_watchlist(settings.config_root)
+    return chosen, build_weekly_email(settings.data_root, chosen, watchlist)
+
+
+@app.command("weekly-email")
+def weekly_email_cmd(
+    *,
+    week: Annotated[
+        str,
+        typer.Option(
+            help="ISO week to render, as YYYY-Www; defaults to the last complete week (UTC)."
+        ),
+    ] = "",
+    tags: Annotated[
+        str,
+        typer.Option(
+            help="Render what a subscriber carrying these tags receives, as a comma-separated "
+            "list of tag names; omit to print the template Buttondown is given."
+        ),
+    ] = "",
+    personas: Annotated[
+        bool,
+        typer.Option(
+            "--personas",
+            help="Print what each kind of subscriber receives, each section's tag alone "
+            "and all of them, one collapsed block per persona.",
+        ),
+    ] = False,
+) -> None:
+    """Render the combined weekly email, whose sections show by the reader's tags.
+
+    Read-only and deterministic: the same tree and week render the same bytes.
+    Without an option it prints the template; ``--tags`` and ``--personas``
+    print what readers receive from it. Exits 3 on a week no feed reported on.
+    """
+    if tags.strip() and personas:
+        typer.echo("weekly-email: give at most one of --tags and --personas.", err=True)
+        raise typer.Exit(code=2)
+    chosen, email = _weekly_email(week, "weekly-email")
+    if email.empty:
+        typer.echo(f"weekly-email: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    if personas:
+        typer.echo(render_personas(email), nl=False)
+        return
+    body = render_weekly_email(email)
+    if tags.strip():
+        carried = {name.strip() for name in tags.split(",") if name.strip()}
+        typer.echo(render_for(body, carried), nl=False)
+        return
+    typer.echo(body, nl=False)
+
+
+@app.command("post-weekly-email")
+def post_weekly_email_cmd(
+    *,
+    court_tag_id: Annotated[
+        str,
+        typer.Option("--court-tag-id", help=f"Buttondown id of the `{COURT_TAG}` tag."),
+    ] = "",
+    forecasts_tag_id: Annotated[
+        str,
+        typer.Option("--forecasts-tag-id", help=f"Buttondown id of the `{FORECASTS_TAG}` tag."),
+    ] = "",
+    ai_cases_tag_id: Annotated[
+        str,
+        typer.Option("--ai-cases-tag-id", help=f"Buttondown id of the `{AI_CASES_TAG}` tag."),
+    ] = "",
+    week: Annotated[
+        str,
+        typer.Option(
+            help="ISO week to post, as YYYY-Www; defaults to the last complete week (UTC)."
+        ),
+    ] = "",
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run", help="Render the subject and body and print them; contact nothing."
+        ),
+    ] = False,
+) -> None:
+    """Create the week's combined email as one Buttondown draft for the three tags' subscribers.
+
+    One draft whose sections show by the reader's tags, addressed to the
+    subscribers carrying the tag of any section the week has. Draft only: a
+    person reads it and presses send in Buttondown. Idempotent per week. Exits 3
+    on a week no feed reported on, 2 on a bad week, a missing key or a missing
+    tag id for a section the week has, 1 when Buttondown refuses. The key is
+    read from the environment and never printed.
+    """
+    chosen, email = _weekly_email(week, "post-weekly-email")
+    if email.empty:
+        typer.echo(f"post-weekly-email: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    given = {
+        COURT_TAG: court_tag_id.strip(),
+        FORECASTS_TAG: forecasts_tag_id.strip(),
+        AI_CASES_TAG: ai_cases_tag_id.strip(),
+    }
+    missing = [tag for tag in email.tags if not given[tag]]
+    if missing and not dry_run:
+        typer.echo(
+            f"post-weekly-email: no tag id given for {', '.join(missing)}; "
+            "refusing a draft some of its readers would not be addressed by.",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    subject = weekly_email_subject(email)
+    try:
+        body = render_weekly_email(email)
+    except ValueError as exc:
+        typer.echo(f"post-weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if dry_run:
+        typer.echo(f"Subject: {subject}\nTags: {', '.join(email.tags)}\n\n{body}", nl=False)
+        return
+    api_key = os.environ.get(API_KEY_ENV, "")
+    if not api_key.strip():
+        typer.echo(f"post-weekly-email: the {API_KEY_ENV} environment variable is unset.", err=True)
+        raise typer.Exit(code=2)
+    try:
+        with make_client(api_key) as client:
+            draft = post_draft_for_tags(
+                client,
+                subject=subject,
+                body=body,
+                tag_ids=[given[tag] for tag in email.tags],
+            )
+    except ButtondownError as exc:
+        typer.echo(f"post-weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    verb = "created draft" if draft.created else f"already present ({draft.status})"
+    where = f" {draft.url}" if draft.url else ""
+    sections = ", ".join(email.tags)
+    typer.echo(
+        f"post-weekly-email: {chosen}: {verb} {draft.email_id}{where} (sections: {sections})"
+    )
 
 
 @app.command("daily-digest")
