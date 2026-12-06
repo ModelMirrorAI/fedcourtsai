@@ -149,6 +149,7 @@
       "enum": [
         "petitions",
         "applications",
+        "petition-dockets",
         "alignment-sides"
       ],
       "title": "Frame",

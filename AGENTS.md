@@ -14,7 +14,8 @@ development** (change the Python package, workflows, docs, schemas, or prompts
 — in an interactive session on the branch-and-PR flow below, like any
 contributor; do **not** touch `data/`) or **data production** (a `run-pull`,
 `run-predict`, `run-evaluate` or `run-backtest` round, and the dispatched
-`qp-topic-label`, `qp-topic-label-applications`, `qp-topic-replicate`,
+`qp-topic-label`, `qp-topic-label-applications`,
+`qp-topic-label-petition-dockets`, `qp-topic-replicate`,
 `qp-topic-replicate-applications` and `alignment-side-code` labeling runs — produce or update the corpus
 and/or the derived artifacts under `data/`; do **not** change pipeline code to
 make your task easier, and never weaken validation, CI, lint, type, or
@@ -530,9 +531,10 @@ same PR; an edit to `AGENTS.md` makes that PR wait for the maintainer.
   See `docs/pipeline.md`.
 - **The public site reads this repository.** fedcourts.ai
   (`ModelMirrorAI/fedcourts.ai`) builds daily from `main` and fails closed:
-  it reads `metrics/*.json`, `metrics/updates/*.md`, the two topic labels
-  files `data/qp-topics/qp-topics.json` and
-  `data/qp-topics/qp-topics-applications.json`, the `event.yaml`, `outcome.json`,
+  it reads `metrics/*.json`, `metrics/updates/*.md`, the three topic labels
+  files `data/qp-topics/qp-topics.json`,
+  `data/qp-topics/qp-topics-applications.json` and
+  `data/qp-topics/qp-topics-petition-dockets.json`, the `event.yaml`, `outcome.json`,
   `prediction.json`, `prediction_summary.md` and `evaluation.json` records and
   the case summaries under `data/cases/`, the release manifest `docs/releases.json`, each release
   document at its tag, and the daily `status.json` on the `ops-metrics` branch.
@@ -639,7 +641,7 @@ task-specific instructions: the prompt file named in your run
 | Which command does X, and with which flags? | `docs/cli.md` |
 | How does a PR get its corpus-dependent figure checked without corpus access? | `docs/corpus-check.md` |
 | Which cases get predicted, and against which base rate? | `docs/salience.md` |
-| What do the petitions ask about, and how are QP texts labeled? (vocabulary, reference set, labeler, run mode, and the docket-pack cut all built; the labels artifact accrues batch by batch, weekly per frame, and its `batches` list is the count; the weekly metrics refresh regenerates `metrics/docket.md`, so its cut follows the labels `main` publishes) | `docs/qp-topic.md` |
+| What do the petitions ask about, and how are QP texts labeled? (vocabulary, reference set, labeler, run mode, and the docket-pack cut all built; each frame's labels artifact accrues batch by batch, weekly on the petition and application frames and on dispatch on the docket-only petition frame, and its `batches` list is the count; the weekly metrics refresh regenerates `metrics/docket.md`, so its cut follows the labels `main` publishes) | `docs/qp-topic.md` |
 | What is pre-registered, and when does a digest move? | `docs/process-version.md` (the rules), `docs/freeze-record.md` (the dated record) |
 | How is a predicted outcome decomposed and scored? (mechanical cert, interim, and merits-judgment claims implemented; vote pre-registered; writing elicited as distribution claims on every moment (authorship scored on the merits moments, order writers collected); the semantic family an alpha declared, elicited, staged and graded on the merits moments, producing only the availability mask while opinion coverage is a rounding error; a grade of `predicted_reasoning.md` itself, `predicted_reasoning_quality`, registered and collected on every stage, rolled up per judge on the `forecast-document-grades` board) | `docs/outcome-decomposition.md` |
 | How many votes decide this, and what can I ever observe? (merits scoring registered and wired; vote accuracy scored, merits-gated and completeness-gated, and recomputed over the whole bench for the leaderboard's `mean_vote_accuracy` — the orders vote source (cert and interim, banked unscored) is stamped on committed outcomes, while the opinions source (merits) is registered with a dispatch-only writer and not yet populated; margins pre-registered only) | `docs/decision-model.md` |

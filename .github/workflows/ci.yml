@@ -195,7 +195,7 @@ jobs:
             metrics/public-updates) jail=updates ;;
             metrics/refresh) jail=refresh ;;
             summaries/refresh) jail=summaries ;;
-            qp-topics/refresh|qp-topics/applications-refresh|merits-alignment/side-codes) jail=labels ;;
+            qp-topics/refresh|qp-topics/applications-refresh|qp-topics/petition-dockets-refresh|merits-alignment/side-codes) jail=labels ;;
             record-fill/*) jail=record-fill ;;
             *) echo "not a jailed branch; path jail not applicable"; exit 0 ;;
           esac
@@ -457,6 +457,7 @@ jobs:
           startsWith(github.head_ref, 'metrics/backtest-comparison-') ||
           github.head_ref == 'qp-topics/refresh' ||
           github.head_ref == 'qp-topics/applications-refresh' ||
+          github.head_ref == 'qp-topics/petition-dockets-refresh' ||
           github.head_ref == 'merits-alignment/side-codes' ||
           github.head_ref == 'merits-alignment/fits' ||
           github.head_ref == 'summaries/refresh'
