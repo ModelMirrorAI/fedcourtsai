@@ -48,7 +48,8 @@ version bump and its own review, not an edit to this document.
 Of the machinery this document contracts for on the petition frame, everything
 up to the labels artifact exists (the application frame's state is in
 *Applications* below, and the docket-only input for a petition with no stored
-questions, of which the extract and the reference block exist, is in its own section): the vocabulary, the reference set (both blocks), the labeling
+questions, of which the extract, the reference block and the extract and
+measurement commands exist and no run mode or labels file, is in its own section): the vocabulary, the reference set (both blocks), the labeling
 prompt (`.github/prompts/qp-topic-label.md`), the extract and measurement
 commands (`fedcourts qp-corpus` / `fedcourts qp-topics`), the shadow rules
 (`fedcourtsai.pipeline.qp_topics`), the run mode that runs the labeler
@@ -605,8 +606,8 @@ soon as the lane labels it (`pipeline.application_policy`).
 A petition's questions are fetched when it is queued for a forecast, so most
 docketed petitions hold none and the text-only contract has nothing to read
 on them. Every published petition label is read under that contract. What
-exists for the rest is an extract and a reference block, built for a labeling
-design in which a petition's label is read from the stored questions where the
+exists for the rest is an extract, a reference block and the two commands
+that cut and measure a batch, built for a labeling design in which a petition's label is read from the stored questions where the
 questions-presented extract reads them and from the docket otherwise, each
 label stamped with its input and agreement measured per input. That design
 changes what a petition label may be read from, so, as v1 was for
@@ -673,9 +674,27 @@ the court below to read a subject from, and the rest divide as: `immigration`
 of `sovereignty-and-foreign-relations`, `constitutional-rights` and `tax`. Six
 labels have no row, so the block cannot measure a labeler on them.
 
-The extract and the block exist. No command writes the extract, no labeler
-reads it, and no label read from it is published: the run mode and the labels
-file for this frame are not built.
+**The frame's commands.** `fedcourts qp-corpus --frame petition-dockets`
+writes the extract, held to the petitions with a committed event directory
+under the data root, which are the ones a published surface lists. It is
+batched by the petition frame's rule against this block and this frame's own
+labels file, stratified on Term and fee class under its own seed, with the
+same sidecar and the same refusals; it takes neither `--all` nor
+`--reference-only`. `fedcourts qp-topics --frame petition-dockets` measures a
+batch against the block under the same gate and accrues
+`data/qp-topics/qp-topics-petition-dockets.json`, every row stamped
+`docket-only`. A reference member publishes the block's label.
+
+**Which label a reader takes.** A petition labeled here can later have its
+questions stored and be labeled from them in `qp-topics.json`; the extract
+drops it from this frame from then on, and its row here stays. A reader that
+pools the two files takes the `qp-topics.json` label where both exist, and
+reports the docket-read rows apart.
+
+No labeler run mode reads this frame yet, so no labels file is committed and
+no label read from a petition's docket is published. The labels file is
+outside the disclosure exception until it is argued in *The reference set*,
+which the run mode that first commits one owes.
 
 ## The reference set
 

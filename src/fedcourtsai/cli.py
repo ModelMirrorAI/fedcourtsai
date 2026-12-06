@@ -323,7 +323,7 @@ from .ops import (
     summarize_substance,
     summarize_trigger_issues,
 )
-from .paths import CasePaths, EventPaths
+from .paths import CasePaths, EventPaths, court_cases_dir
 from .pipeline import (
     ai_candidates,
     ai_follow_ons,
@@ -522,6 +522,11 @@ from .pipeline.party import (
     party_census,
 )
 from .pipeline.party_rates import DEFAULT_RATES_RULE, party_rates
+from .pipeline.petition_docket_topics import (
+    PETITION_DOCKET_EXTRACT_RULE,
+    PetitionDocketRow,
+    petition_docket_extract,
+)
 from .pipeline.policy_area import policy_areas, policy_source
 from .pipeline.pull import (
     BACKLOG_MAX_POLL_AGE_DAYS,
@@ -687,6 +692,8 @@ from .schemas import (
     QpTopicFrame,
     QpTopicLabelEntry,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
+    QpTopicPetitionDocketReference,
     QpTopicReference,
     QpTopicReplicate,
     QpTopicRunOutcome,
@@ -9287,7 +9294,7 @@ def _work_tree_root() -> Path | None:
 
 
 def _policy_batch(
-    frame: Sequence[QpExtractRow | ApplicationExtractRow],
+    frame: Sequence[QpExtractRow | ApplicationExtractRow | PetitionDocketRow],
     topic_batch: Sequence[str],
     artifact: QpTopicApplicationLabels | None,
 ) -> PolicyBatch:
@@ -9329,13 +9336,14 @@ def _with_policy(
     return [replace(row, policy_row=False) for row in batch]
 
 
-def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR0912, PLR0915 - one refusal per state
+def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow)](  # noqa: PLR0912, PLR0915 - one refusal per state
     frame: Sequence[Row],
     *,
     data_root: Path,
     out: Path,
     scope: str,
     applications: bool = False,
+    petition_dockets: bool = False,
     converged_ok: bool = False,
     reference_only: bool = False,
 ) -> list[Row] | None:
@@ -9360,7 +9368,9 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
 
     ``applications`` cuts the application frame's batch by the same rule, from
     the application reference block and the application labels artifact,
-    stratified on Term alone.
+    stratified on Term alone. ``petition_dockets`` cuts the docket-only petition
+    frame's, from its reference block and its labels artifact, stratified as
+    the petition frame is.
 
     ``reference_only`` cuts a replicate batch instead: the in-frame reference
     rows alone, with no fill. Neither stand-down applies to it — a replicate
@@ -9371,6 +9381,8 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
     reference_file = (
         qp_topics.application_reference_path(data_root)
         if applications
+        else qp_topics.petition_docket_reference_path(data_root)
+        if petition_dockets
         else qp_topics.reference_path(data_root)
     )
     if not reference_file.is_file():
@@ -9382,7 +9394,7 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             err=True,
         )
         raise typer.Exit(code=1)
-    reference: QpTopicReference | QpTopicApplicationReference
+    reference: QpTopicReference | QpTopicApplicationReference | QpTopicPetitionDocketReference
     labeled: set[str] = set()
     application_labels: QpTopicApplicationLabels | None = None
     if applications:
@@ -9392,6 +9404,17 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             application_labels = read_model(labels_file, QpTopicApplicationLabels)
             labeled = {e.case_id for e in application_labels.entries}
         stratum, seed = qp_topics.application_stratum_key, qp_topics.APPLICATION_BATCH_ORDER_SEED
+    elif petition_dockets:
+        reference = read_model(reference_file, QpTopicPetitionDocketReference)
+        labels_file = qp_topics.petition_docket_labels_path(data_root)
+        if labels_file.is_file():
+            labeled = {
+                e.case_id for e in read_model(labels_file, QpTopicPetitionDocketLabels).entries
+            }
+        stratum, seed = (
+            qp_topics.petition_stratum_key,
+            qp_topics.PETITION_DOCKET_BATCH_ORDER_SEED,
+        )
     else:
         reference = read_model(reference_file, QpTopicReference)
         labels_file = qp_topics.labels_path(data_root)
@@ -9428,6 +9451,19 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             "a labeling run over this frame would be refused at the gate whatever it "
             "labeled. Nothing was written. A reference application leaves the frame when "
             "the live slice drops it or its ask is re-read as an extension.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    if batch.reference_covered < qp_topics.COVERAGE_FLOOR and petition_dockets:
+        typer.echo(
+            f"qp-corpus: only {batch.reference_rows} of {batch.reference_total} docket-only "
+            f"petition reference case(s) are in the frame ({batch.reference_covered:.1%}), "
+            f"under the {qp_topics.COVERAGE_FLOOR:.0%} coverage floor `fedcourts qp-topics` "
+            "enforces — a labeling run over this frame would be refused at the gate whatever "
+            "it labeled. Nothing was written. A reference petition leaves this frame when its "
+            "questions presented are stored or its case directory is no longer under the "
+            "data root; the block then "
+            "needs a reviewed redraw.",
             err=True,
         )
         raise typer.Exit(code=1)
@@ -9508,7 +9544,12 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             "row(s) alone, no fill; the run measures the labeler and publishes nothing",
             err=True,
         )
-    typer.echo(qp_topics.render_batch(batch), err=True)
+    typer.echo(
+        qp_topics.render_batch(
+            batch, seed=seed, strata="Term" if applications else "Term x fee class"
+        ),
+        err=True,
+    )
     if policy is not None and policy.held is not None:
         typer.echo(
             f"qp-corpus: policy areas owed on {policy.owed} row(s) but none asked for: "
@@ -9849,11 +9890,13 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
         ),
     ] = False,
     frame: Annotated[
-        Literal["petitions", "applications"],
+        Literal["petitions", "applications", "petition-dockets"],
         typer.Option(
             help="`petitions`: the questions-presented frame (qp-topic-v0). "
             "`applications`: the live slice's non-extension application dockets "
-            "(qp-topic-v1), pre-disposition text only. Both are batched.",
+            "(qp-topic-v1), pre-disposition text only. `petition-dockets`: the "
+            "petitions with a committed event directory and no stored questions "
+            "(qp-topic-v2), read from the docket. All are batched.",
         ),
     ] = "petitions",
     converged_ok: Annotated[
@@ -9946,7 +9989,18 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
     two states, and prints its coverage by Term, ask and input kind to stderr.
     ``--all`` does not combine with it.
 
-    **``--reference-only``** cuts a **replicate** batch on either frame: the
+    **``--frame petition-dockets``** extracts the docket-only petition frame a
+    ``qp-topic-v2`` labeler reads
+    (:mod:`~fedcourtsai.pipeline.petition_docket_topics`): the petitions with a
+    committed event directory under the data root whose questions presented
+    are not stored, each row carrying the caption, the court below and the
+    docket entries dated before the Court's answer. It is batched by the same
+    rule against the docket-only petition reference block and its own labels
+    artifact, stratified on Term and fee class, and refuses the same two
+    states. Neither ``--all`` nor ``--reference-only`` combines with it.
+
+    **``--reference-only``** cuts a **replicate** batch on the petition or the
+    application frame: the
     reference rows the frame holds and nothing else, for the reference-only
     replicate mode that measures how far one labeler's agreement moves between
     runs on identical inputs (``docs/qp-topic.md``). The coverage floor still
@@ -9982,6 +10036,15 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
             converged_ok=converged_ok,
             reference_only=reference_only,
         )
+        return
+    if frame == "petition-dockets":
+        if all_texts or reference_only:
+            typer.echo(
+                "qp-corpus: neither --all nor --reference-only cuts the petition-dockets frame",
+                err=True,
+            )
+            raise typer.Exit(code=2)
+        _qp_corpus_petition_dockets(settings, corpus_db, out, converged_ok=converged_ok)
         return
     db_path = corpus_db if corpus_db is not None else corpus.corpus_db_path(settings.corpus_root)
     if not db_path.is_file():
@@ -10063,6 +10126,63 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
             err=True,
         )
     typer.echo(f"qp-corpus: {len(rows)} question(s) presented ({scope}) -> {out}")
+
+
+def _qp_corpus_petition_dockets(
+    settings: Settings, corpus_db: Path | None, out: Path, *, converged_ok: bool = False
+) -> None:
+    """``qp-corpus --frame petition-dockets``: the docket-only petition extract, batched."""
+    db_path = corpus_db if corpus_db is not None else corpus.corpus_db_path(settings.corpus_root)
+    backend = "local" if corpus_db is not None else settings.corpus_backend
+    if backend != "ranged" and not db_path.is_file():
+        typer.echo(f"qp-corpus: no corpus at {db_path} (run `fedcourts corpus-pull`)", err=True)
+        raise typer.Exit(code=1)
+    # The frame is held to the petitions a published surface lists: the ones
+    # with a committed event directory.
+    listed_root = court_cases_dir(settings.data_root, "scotus")
+    listed = (
+        {f"scotus/{entry.name}" for entry in listed_root.iterdir() if entry.is_dir()}
+        if listed_root.is_dir()
+        else set()
+    )
+    try:
+        with corpus.connect_readonly(db_path, backend=backend) as conn:
+            extract = petition_docket_extract(conn, case_ids=listed)
+    except Exception as exc:
+        # Broad for the reason the petition frame's read is: a content-store
+        # transport failure surfaces as whatever the client raises.
+        typer.echo(f"qp-corpus: cannot read stored payloads for {db_path}: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if not extract.rows:
+        typer.echo(
+            f"qp-corpus: no listed petition without stored questions in {db_path} "
+            f"({len(listed)} listed case(s), {extract.with_questions} with stored questions)",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"qp-corpus: {PETITION_DOCKET_EXTRACT_RULE}; {len(extract.rows)} docket-only row(s) of "
+        f"{len(listed)} listed case(s); {extract.with_questions} with stored questions and "
+        f"{extract.duplicate_rows} duplicate row(s) left out; {extract.decided_unread} decided "
+        f"row(s) with no disposition read on the docket; {extract.caption_only} with no entry "
+        "to read",
+        err=True,
+    )
+    for term, count in sorted(extract.coverage.items(), key=lambda item: item[0] or 0):
+        typer.echo(f"  OT{term if term is not None else '?'}: {count}", err=True)
+    rows = _labeling_batch(
+        extract.rows,
+        data_root=settings.data_root,
+        out=out,
+        scope="listed petitions with no stored questions presented",
+        petition_dockets=True,
+        converged_ok=converged_ok,
+    )
+    if rows is None:
+        typer.echo("qp-corpus: nothing owed in this frame; standing down (--converged-ok)")
+        return
+    write_raw_json(out, [row.as_json() for row in rows])
+    typer.echo(f"qp-corpus: {len(rows)} petition(s) -> {out}")
 
 
 def _qp_corpus_applications(
@@ -10156,11 +10276,13 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         ),
     ] = None,
     frame: Annotated[
-        Literal["petitions", "applications"],
+        Literal["petitions", "applications", "petition-dockets"],
         typer.Option(
             help="Which frame the extract labels: `petitions` measures against the "
             "reference set and accrues qp-topics.json; `applications` measures against "
-            "the application reference block and accrues qp-topics-applications.json.",
+            "the application reference block and accrues qp-topics-applications.json; "
+            "`petition-dockets` measures against the docket-only petition block and "
+            "accrues qp-topics-petition-dockets.json.",
         ),
     ] = "petitions",
     agreement_out: Annotated[
@@ -10254,6 +10376,9 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
     """
     settings = get_settings()
     if replicate_out is not None:
+        if frame == "petition-dockets":
+            typer.echo("qp-topics: the petition-dockets frame has no replicate mode", err=True)
+            raise typer.Exit(code=2)
         if prompt_file is None:
             typer.echo("qp-topics: --replicate-out needs --prompt-file", err=True)
             raise typer.Exit(code=2)
@@ -10269,6 +10394,11 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         return
     if frame == "applications":
         _qp_topics_applications(settings, labels, texts, labeler, out, frame_rows, agreement_out)
+        return
+    if frame == "petition-dockets":
+        _qp_topics_petition_dockets(
+            settings, labels, texts, labeler, out, frame_rows, agreement_out
+        )
         return
     reference_path = qp_topics.reference_path(settings.data_root)
     if not reference_path.is_file():
@@ -10295,6 +10425,49 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         write_json(agreement_out, artifact.agreement)
     _report_labels_run(artifact, reference_name="the reference set")
     destination = out if out is not None else qp_topics.labels_path(settings.data_root)
+    write_json(destination, artifact)
+    typer.echo(f"qp-topics: gate passed -> {destination}")
+
+
+def _qp_topics_petition_dockets(
+    settings: Settings,
+    labels: Path,
+    texts: Path,
+    labeler: str,
+    out: Path | None,
+    frame_rows: int | None,
+    agreement_out: Path | None = None,
+) -> None:
+    """``qp-topics --frame petition-dockets``: measure a docket-only batch and accrue it."""
+    reference_path = qp_topics.petition_docket_reference_path(settings.data_root)
+    if not reference_path.is_file():
+        typer.echo(f"qp-topics: no docket-only petition block at {reference_path}", err=True)
+        raise typer.Exit(code=1)
+    prior_path = qp_topics.petition_docket_labels_path(settings.data_root)
+    prior = read_model(prior_path, QpTopicPetitionDocketLabels) if prior_path.is_file() else None
+    try:
+        # Every row of this frame is docket-only; a row of any other shape is
+        # the wrong extract for this command.
+        kinds = set(qp_topics.read_input_kinds(texts).values())
+        if kinds - {"docket-only"}:
+            raise qp_topics.QpTopicError(
+                f"{texts}: not a petition-dockets extract (input kinds {sorted(kinds)})"
+            )
+        artifact = qp_topics.build_petition_docket_labels(
+            entries=qp_topics.read_label_lines(labels),
+            texts=qp_topics.read_texts(texts),
+            reference=read_model(reference_path, QpTopicPetitionDocketReference),
+            labeler=labeler,
+            prior=prior,
+            frame_rows=frame_rows,
+        )
+    except qp_topics.QpTopicError as exc:
+        typer.echo(f"qp-topics: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if agreement_out is not None:
+        write_json(agreement_out, artifact.agreement)
+    _report_labels_run(artifact, reference_name="the docket-only petition block")
+    destination = out if out is not None else prior_path
     write_json(destination, artifact)
     typer.echo(f"qp-topics: gate passed -> {destination}")
 
@@ -10446,7 +10619,9 @@ def _qp_topics_replicate(
 
 
 def _report_labels_run(
-    artifact: QpTopicLabels | QpTopicApplicationLabels, *, reference_name: str
+    artifact: QpTopicLabels | QpTopicApplicationLabels | QpTopicPetitionDocketLabels,
+    *,
+    reference_name: str,
 ) -> None:
     """Print one labeling run's measured block, and exit non-zero below the gate."""
     batch = artifact.batches[-1]
@@ -10466,7 +10641,7 @@ def _report_labels_run(
             artifact.agreement,
             against="the v0 reference rater"
             if isinstance(artifact, QpTopicLabels)
-            else "the application reference block",
+            else reference_name,
         )
     )
     typer.echo(
