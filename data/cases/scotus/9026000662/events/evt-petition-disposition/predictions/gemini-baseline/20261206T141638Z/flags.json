@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000662",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "metrics/statpack.md renders the 'Segment base rate by salience band' markdown table under heading (sal-v9), whereas record/context.json assigns salience_version 'sal-v10'. Because record/context.json carries a non-null cert_anchor (rate 0.05178402273444901) and cert_amicus_line (rate 0.026859903381642514) already pooled under sal-v10 from metrics/statpack.json, the forecast anchored directly on those sal-v10 pooled rates (and noted that sal-v9's baseline caption-class floor over strictly prior Terms OT2017-OT2025 is virtually identical at ~5.2%)."
+    }
+  ]
+}
