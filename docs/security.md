@@ -2283,7 +2283,7 @@ understood: on a bucket of only public court-derived objects, `ListBucket` lets
 a holder *enumerate* the ingested-set extent — the compilation extent, the same
 boundary `data/scope/scope.json` withholds from the committed public surface
 (it can enumerate keys for ingested-but-unpublished dockets). The stated,
-bounded exception to that boundary covers exactly seven committed artifacts,
+bounded exception to that boundary covers exactly eight committed artifacts,
 all argued and accepted in `docs/qp-topic.md` and nowhere else: the three
 emergency-docket analytics references under `src/fedcourtsai/` (the
 policy-area labels, the policy keys, and the scope rule's hand reading), which
@@ -2292,10 +2292,13 @@ hand-labeled qp-topic reference set; the accrued per-case qp-topic labels file
 over the QP-bearing rows *in the labeling scope* — the live-slice modern
 discretionary-cert frame; its `qp-topic-v1` counterpart, the accrued
 application labels file over the live slice's non-extension application
-dockets; and the hand-labeled application reference block, a stratified
+dockets; the hand-labeled application reference block, a stratified
 sample of those applications whose membership is outcome-conditioned by its
 disposition strata and complete only for the applications pending at the draw
-and those with a stored application document.
+and those with a stored application document; and the `qp-topic-v2`
+docket-only petition reference block, a hash-drawn sample of decided
+petitions with no stored questions presented, every one of which already has
+a directory under `data/cases`.
 Each labels file's extent is bounded by its **frame**, not by
 the extract ceiling: a labels file accumulates one batch a dispatch and
 converges on the whole frame, so it tracks corpus growth in that scope and the
@@ -2308,7 +2311,8 @@ republished — while their *membership* (which of those dockets this pipeline
 holds a QP text for, or holds at all, for the application frame) is
 the compilation extent, derivable from no public source, and disclosing exactly
 that is what the compilation-extent exception buys. Nothing further comes from history-differencing
-here, because the file's own accrual makes the union readable at HEAD. Each names
+here, because the file's own accrual makes the union readable at HEAD. Each but
+the docket-only petition block names
 ingested-but-unpublished dockets by public docket number; the reference set's
 membership is outcome-conditioned (presence predicts a cert grant), the labels
 file's is fetch- **and scope-**conditioned (a questions-presented document is
@@ -2320,7 +2324,10 @@ two classes: every application with a stored application document, and every
 application pending at the draw. So, against the application labels file,
 absence from the block says an application was decided at the draw (a
 fact the Court's docket page states), and nothing finer, since its granted
-applications are sampled. The three analytics references are
+applications are sampled. The docket-only petition block's membership is
+fetch-conditioned and not outcome-conditioned: it says a petition's questions
+were not stored at the draw, for dockets the ledger already names. The three
+analytics references are
 population-conditioned, not outcome-conditioned: differenced against the
 application labels file, they reveal at most which applications are
 federal-side. That composition is the thing argued in

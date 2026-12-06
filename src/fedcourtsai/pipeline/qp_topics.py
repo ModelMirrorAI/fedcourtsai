@@ -269,6 +269,15 @@ def application_reference_path(data_root: Path) -> Path:
     return data_root / "qp-topics" / "qp-topic-reference-applications.json"
 
 
+def petition_docket_reference_path(data_root: Path) -> Path:
+    """Where the docket-only petition reference block lives under a data root.
+
+    A file of its own for the reason the application block is one: the other
+    two reference files stay byte-identical, and this frame's gate binds apart.
+    """
+    return data_root / "qp-topics" / "qp-topic-reference-petition-dockets.json"
+
+
 def labels_path(data_root: Path) -> Path:
     """Where a labeler run's artifact lives under a data root.
 

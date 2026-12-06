@@ -10638,6 +10638,68 @@ class QpTopicApplicationReference(_Strict):
         return self
 
 
+class QpTopicPetitionDocketReferenceEntry(_Strict):
+    """One hand-labeled petition with no stored questions: a case and its primary topic.
+
+    Labeled under ``qp-topic-v2`` from the ``petition-docket-extract-v1`` row a
+    labeler reads (``docs/qp-topic.md``, *Petitions with no stored questions*),
+    so a labeler can be scored against it on identical input.
+    """
+
+    case_id: str = Field(
+        description="Canonical ``<court>/<docket>`` id — joins the corpus row and the extract"
+    )
+    docket_number: str = Field(
+        description="The petition's docket number (e.g. ``25-52``) — the second half of "
+        "the key pair the reference join is checked on"
+    )
+    input_kind: Literal["docket-only"] = Field(
+        default="docket-only",
+        description="The extract shape the label was read from: the caption, court below "
+        "and docket entries alone",
+    )
+    label: QpTopicLabel = Field(description="The adjudicated primary label")
+
+
+class QpTopicPetitionDocketReference(_Strict):
+    """``data/qp-topics/qp-topic-reference-petition-dockets.json`` — the docket-only petition block.
+
+    The measurement baseline for a ``qp-topic-v2`` labeler on petitions whose
+    questions presented are not stored, kept apart from the petition reference
+    set and the application block so each stays byte-identical and each gate's
+    floors bind apart. Every member is a decided petition with a committed
+    event directory, drawn across Terms, so the block names no case the ledger
+    does not; the cell prompts still forbid predict/evaluate cells from reading
+    anything under ``data/qp-topics/``. Nothing frozen depends on it.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    vocabulary: Literal["qp-topic-v2"] = Field(
+        default="qp-topic-v2",
+        description="The label vocabulary every entry draws from",
+    )
+    extract_rule: Literal["petition-docket-extract-v1"] = Field(
+        default="petition-docket-extract-v1",
+        description="The extract rule whose rows the labels were read from",
+    )
+    cases: int = Field(
+        default=0, ge=0, description="Number of hand-labeled petitions (== len(entries))"
+    )
+    entries: list[QpTopicPetitionDocketReferenceEntry] = Field(
+        default_factory=list,
+        description="One entry per hand-labeled petition, in case_id order",
+    )
+
+    @model_validator(mode="after")
+    def _canonical(self) -> QpTopicPetitionDocketReference:
+        if self.cases != len(self.entries):
+            raise ValueError("cases must equal len(entries)")
+        ids = [entry.case_id for entry in self.entries]
+        if ids != sorted(ids) or len(set(ids)) != len(ids):
+            raise ValueError("entries must be sorted by case_id and unique")
+        return self
+
+
 class AlignmentSide(StrEnum):
     """Which party argues the conservative position in a granted merits case."""
 
@@ -18114,6 +18176,7 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "term-calendar.json": TermCalendar,
     "qp-topic-reference.json": QpTopicReference,
     "qp-topic-reference-applications.json": QpTopicApplicationReference,
+    "qp-topic-reference-petition-dockets.json": QpTopicPetitionDocketReference,
     "qp-topics.json": QpTopicLabels,
     "qp-topics-applications.json": QpTopicApplicationLabels,
     "alignment-side-codes.json": AlignmentSideCodes,
@@ -18168,6 +18231,7 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "blinding_record": BlindingRecord,
     "qp_topic_reference": QpTopicReference,
     "qp_topic_application_reference": QpTopicApplicationReference,
+    "qp_topic_petition_docket_reference": QpTopicPetitionDocketReference,
     "qp_topics": QpTopicLabels,
     "qp_topics_applications": QpTopicApplicationLabels,
     "qp_topic_run_spend": QpTopicRunSpend,
