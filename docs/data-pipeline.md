@@ -582,12 +582,14 @@ disclosure properties differ. The **scope manifest** (`fedcourts
 scope-manifest`) is enumerated from the committed `data/cases` tree alone,
 never a corpus scan, so it discloses only the already-public set and cannot
 enumerate the wider ingested corpus. The `data/qp-topics/` artifacts are
-**not** roll-ups, and all four carry the deliberate disclosure exception argued in
+**not** roll-ups, and all five carry the deliberate disclosure exception argued in
 `docs/qp-topic.md`. `qp-topic-reference.json` is hand-authored judgment (the
 `qp-topic-v0` measurement baseline), and so is
-`qp-topic-reference-applications.json` (the `qp-topic-v1` application block);
+`qp-topic-reference-applications.json` (the `qp-topic-v1` application block)
+and `qp-topic-reference-petition-dockets.json` (the `qp-topic-v2` block for
+petitions with no stored questions);
 each is edited only in an interactive session and only via its own reviewed staging PR —
-neither the deterministic writers nor any workflow regenerates either. `qp-topics.json` is machine-produced and appears once a
+neither the deterministic writers nor any workflow regenerates any of them. `qp-topics.json` is machine-produced and appears once a
 labeling run has produced one: the per-case labels, written by
 `run-analytics`'s agent-backed `qp-topic-label` mode (`fedcourts qp-topics`,
 which refuses to write below the publication gate) and landed as a PR to

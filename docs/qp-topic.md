@@ -1,4 +1,4 @@
-# QP topics (`qp-topic-v0`, `qp-topic-v1`)
+# QP topics (`qp-topic-v0`, `qp-topic-v1`, `qp-topic-v2`)
 
 A subject-matter vocabulary for the **questions presented** in SCOTUS
 petitions: what a petition *asks about*, labeled from the stored
@@ -16,7 +16,7 @@ why this vocabulary exists.
 
 "QP topic" is the vocabulary's name, not a limit on what it labels: an
 application carries no questions presented, and its label is still a QP topic.
-The `qp-topic-v0` and `qp-topic-v1` tokens, the `data/qp-topics/` path, the
+The `qp-topic-v0`, `qp-topic-v1` and `qp-topic-v2` tokens, the `data/qp-topics/` path, the
 `qp-corpus` command and the `qp-topic-label` and `qp-topic-label-applications`
 run modes keep the name, because
 every committed label and every published cut is stamped with it. Prose may
@@ -48,7 +48,7 @@ version bump and its own review, not an edit to this document.
 Of the machinery this document contracts for on the petition frame, everything
 up to the labels artifact exists (the application frame's state is in
 *Applications* below, and the docket-only input for a petition with no stored
-questions, of which only the extract exists, is in its own section): the vocabulary, the reference set (both blocks), the labeling
+questions, of which the extract and the reference block exist, is in its own section): the vocabulary, the reference set (both blocks), the labeling
 prompt (`.github/prompts/qp-topic-label.md`), the extract and measurement
 commands (`fedcourts qp-corpus` / `fedcourts qp-topics`), the shadow rules
 (`fedcourtsai.pipeline.qp_topics`), the run mode that runs the labeler
@@ -268,8 +268,9 @@ forecast can all be cut by one vocabulary.
 boundary are unchanged, so a petition row's v0 label *is* its v1 label and no
 petition is relabeled. What v1 adds applies only to application rows. A cut
 that pools the two frames is a v1 cut, and it reports the frames apart beside
-the pooled figure, since they were read from different inputs. A later change
-to any boundary, petition or application, is v2.
+the pooled figure, since they were read from different inputs. A change to
+what a label may be read from, as here, or to any boundary, petition or
+application, is a further version.
 
 **The frame** is the live slice's application dockets, one row per docket
 number (a row with no docket number is not deduplicated), with extensions left
@@ -601,15 +602,18 @@ soon as the lane labels it (`pipeline.application_policy`).
 
 ## Petitions with no stored questions (`petition-docket-extract-v1`)
 
-A petition's questions are stored only once it is queued for a forecast, so
-most docketed petitions hold none and the text-only contract has nothing to
-read on them. Every published petition label is read under that contract.
-What exists for the rest is an extract, built for a later labeling design in
-which a petition's label is read from the stored questions where the
+A petition's questions are fetched when it is queued for a forecast, so most
+docketed petitions hold none and the text-only contract has nothing to read
+on them. Every published petition label is read under that contract. What
+exists for the rest is an extract and a reference block, built for a labeling
+design in which a petition's label is read from the stored questions where the
 questions-presented extract reads them and from the docket otherwise, each
 label stamped with its input and agreement measured per input. That design
-would change what a petition label may be read from, so under the rule in
-*Applications* it arrives as a new vocabulary version; none is named yet.
+changes what a petition label may be read from, so, as v1 was for
+applications, it is a new vocabulary version, `qp-topic-v2`. The register's
+sixteen labels and every boundary are unchanged, so a v0 petition label and a
+v1 application label are each their v2 label and nothing is relabeled; what v2
+adds applies only to petition rows read from the docket.
 
 The docket-only input is built by
 `fedcourtsai.pipeline.petition_docket_topics`: the caption, the court below
@@ -642,10 +646,36 @@ subject is `unclassifiable`. On the application frame `docket-only` rows come
 out `unclassifiable` far more often than rows with text; the share for
 petitions is not measured.
 
-Only the extract exists. No command writes it, no labeler reads it, and no
-label read from it is published: the reference block that measures docket-only
-petition labels, the run mode, and the labels artifact's input stamp are not
-built.
+**The reference block** is
+`data/qp-topics/qp-topic-reference-petition-dockets.json`: 240 petitions with
+no stored questions, each labeled from its `petition-docket-extract-v1` row.
+The sample is drawn from every such petition with a committed event
+directory that was docketed in OT2021 to OT2025 (796 rows at the 2026-12-04
+pull), cut in proportion to each Term's rows (45, 71, 74, 22, 28) and drawn
+within a Term by a seeded hash. Every member's petition is decided. It is
+drawn from decided petitions because a pending one leaves this frame the day
+its questions are stored, so a block of pending rows would shrink under the
+coverage floor on its own. Its membership is not conditioned on outcome.
+
+Each row was labeled by three raters working blind to one another, and the
+block holds the majority label. The pairs agreed on 97.9%, 97.9% and 98.3% of
+rows (kappa 0.97 to 0.98); 233 rows were unanimous and none split three ways.
+The raters are instances of one model, the labeler's own family, applying
+this document's rules. Raters that share a model make correlated errors, so
+the figure overstates what independent human raters would reach, and it says
+nothing about whether a docket-read label matches the label the petition's
+questions would have drawn; that is not measured. 81 of the 240 rows are
+`unclassifiable`. A docket with no text offers little beyond the parties and
+the court below to read a subject from, and the rest divide as: `immigration`
+53, `criminal-law` 32, `civil-procedure` 30,
+`habeas-and-postconviction` 27,
+`administrative-law-and-benefit-programs` 10, `election-law` 4, and one each
+of `sovereignty-and-foreign-relations`, `constitutional-rights` and `tax`. Six
+labels have no row, so the block cannot measure a labeler on them.
+
+The extract and the block exist. No command writes the extract, no labeler
+reads it, and no label read from it is published: the run mode and the labels
+file for this frame are not built.
 
 ## The reference set
 
@@ -758,18 +788,21 @@ Three consequences bind every use of the set:
   are maximally public (SCOTUS petitions, named on the Court's own site) and
   no QP text is republished; the extent-by-counts the coverage caveat also
   carries is the posture the docket pack already publishes. The exception is
-  accepted for **exactly four committed labeling artifacts** — this set; the
+  accepted for **exactly five committed labeling artifacts** — this set; the
   labeler's per-case labels file `data/qp-topics/qp-topics.json`, which every
   labeling run commits in full so a reviewer reads the labels themselves rather
   than a summary of them — every row, including the batches before this one, and
   each stamped with the batch and the source that published it; the
   application reference block
-  `data/qp-topics/qp-topic-reference-applications.json`; and the application
+  `data/qp-topics/qp-topic-reference-applications.json`; the application
   labels file `data/qp-topics/qp-topics-applications.json`, the `qp-topic-v1`
-  counterpart of the petition labels file, committed in full the same way. The
-  last two are argued below together. Beside them, the exception covers
+  counterpart of the petition labels file, committed in full the same way; and
+  the docket-only petition reference block
+  `data/qp-topics/qp-topic-reference-petition-dockets.json`. The application
+  pair is argued below together, and the docket-only block after it. Beside
+  them, the exception covers
   **three hand references of the emergency-docket analytics**, argued last
-  below. None of the seven is precedent for another: any further committed
+  below. None of the eight is precedent for another: any further committed
   surface that enumerates the ingested corpus is argued here, before it
   exists.
 
@@ -839,6 +872,26 @@ Three consequences bind every use of the set:
   application text or docket-entry text: they carry identifiers, an input kind
   and a subject label. Nor does it relax the cell boundary, since the predict
   and evaluate prompts already prohibit the whole `data/qp-topics/` path.
+
+  **The docket-only petition block, stated plainly.** The block names 240
+  petition dockets, and every one has a directory under `data/cases`, so it
+  names no case the committed ledger does not. Its membership is
+  **fetch-conditioned** and not outcome-conditioned: a member is a decided
+  petition docketed in OT2021 to OT2025 whose questions presented were not
+  stored at the draw, drawn across Terms by a seeded hash with no stratum on
+  disposition. What it discloses is that fetch state, for 240 named dockets,
+  and the size of the frame it was drawn from; both are compilation extent,
+  which is what the exception exists to disclose. A member's petition is
+  decided, but its case may carry a later event that is still pending, a
+  granted petition's merits judgment for one; the label a cell would find
+  here is a subject read from the docket that cell already holds. Joined with
+  the petition labels file, it adds no outcome inference: the two were
+  disjoint at the draw, a member whose questions are stored later can enter
+  the labels file too, and absence from both says only that a petition was
+  neither labeled from its text yet nor sampled here. The block carries identifiers and a subject
+  label, and republishes no docket-entry text. It is accepted on the same
+  ground as the others, and it does not relax the cell boundary, since the
+  predict and evaluate prompts prohibit the whole `data/qp-topics/` path.
 
   **The emergency-docket analytics references, stated plainly.** Three
   committed, hand-built references under `src/fedcourtsai/` name application

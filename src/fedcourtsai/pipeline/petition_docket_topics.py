@@ -75,6 +75,9 @@ from .prefetch import prefetch_by_case
 #: This extract rule's version.
 PETITION_DOCKET_EXTRACT_RULE: Final[str] = "petition-docket-extract-v1"
 
+#: The vocabulary a docket-only petition row is labeled under.
+PETITION_DOCKET_TOPIC_VERSION: Final[str] = "qp-topic-v2"
+
 #: An entry recording the Court's own act, not a filing. This module's own
 #: pattern, so the rule's version owns its filter.
 _COURT_ACTION_RE: Final = re.compile(

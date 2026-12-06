@@ -1,0 +1,1448 @@
+{
+  "cases": 240,
+  "entries": [
+    {
+      "case_id": "scotus/65877270",
+      "docket_number": "25-63",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72470303",
+      "docket_number": "21-1002",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72470357",
+      "docket_number": "21-1051",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72470411",
+      "docket_number": "21-11",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470429",
+      "docket_number": "21-1115",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72470447",
+      "docket_number": "21-1130",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470483",
+      "docket_number": "21-1166",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470558",
+      "docket_number": "21-1236",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72470561",
+      "docket_number": "21-124",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72470562",
+      "docket_number": "21-1240",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470593",
+      "docket_number": "21-127",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72470613",
+      "docket_number": "21-129",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72470719",
+      "docket_number": "21-1386",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72470756",
+      "docket_number": "21-1420",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470763",
+      "docket_number": "21-1427",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470769",
+      "docket_number": "21-1432",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72470778",
+      "docket_number": "21-1442",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72470807",
+      "docket_number": "21-1473",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470828",
+      "docket_number": "21-1494",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72470981",
+      "docket_number": "21-186",
+      "input_kind": "docket-only",
+      "label": "sovereignty-and-foreign-relations"
+    },
+    {
+      "case_id": "scotus/72471021",
+      "docket_number": "21-22",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72471032",
+      "docket_number": "21-229",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72471100",
+      "docket_number": "21-294",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72471118",
+      "docket_number": "21-31",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72471119",
+      "docket_number": "21-310",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72471122",
+      "docket_number": "21-313",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72471145",
+      "docket_number": "21-332",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72471226",
+      "docket_number": "21-411",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72471284",
+      "docket_number": "21-474",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72471812",
+      "docket_number": "21-545",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72471903",
+      "docket_number": "21-553",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72472115",
+      "docket_number": "21-572",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72472382",
+      "docket_number": "21-596",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72472737",
+      "docket_number": "21-628",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72472950",
+      "docket_number": "21-647",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72473155",
+      "docket_number": "21-665",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72473198",
+      "docket_number": "21-669",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72473209",
+      "docket_number": "21-67",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72473433",
+      "docket_number": "21-69",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72473435",
+      "docket_number": "21-690",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72474747",
+      "docket_number": "21-807",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72474858",
+      "docket_number": "21-817",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72474903",
+      "docket_number": "21-821",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475091",
+      "docket_number": "21-924",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475098",
+      "docket_number": "21-930",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475158",
+      "docket_number": "21-987",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475214",
+      "docket_number": "22-1038",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475220",
+      "docket_number": "22-1044",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475310",
+      "docket_number": "22-1126",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72475318",
+      "docket_number": "22-1136",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72475418",
+      "docket_number": "22-1229",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475551",
+      "docket_number": "22-228",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72475552",
+      "docket_number": "22-229",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72475640",
+      "docket_number": "22-313",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475646",
+      "docket_number": "22-319",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475672",
+      "docket_number": "22-344",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475716",
+      "docket_number": "22-385",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72475770",
+      "docket_number": "22-436",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475771",
+      "docket_number": "22-437",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72475927",
+      "docket_number": "22-5080",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72475960",
+      "docket_number": "22-5110",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476104",
+      "docket_number": "22-5240",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476115",
+      "docket_number": "22-5250",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476169",
+      "docket_number": "22-5300",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476171",
+      "docket_number": "22-5302",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476192",
+      "docket_number": "22-5320",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476203",
+      "docket_number": "22-5330",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476226",
+      "docket_number": "22-5350",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476245",
+      "docket_number": "22-5370",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476267",
+      "docket_number": "22-5390",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476290",
+      "docket_number": "22-5410",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476301",
+      "docket_number": "22-5419",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476478",
+      "docket_number": "22-5570",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476500",
+      "docket_number": "22-5590",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476520",
+      "docket_number": "22-5609",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476523",
+      "docket_number": "22-5610",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476566",
+      "docket_number": "22-565",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476622",
+      "docket_number": "22-570",
+      "input_kind": "docket-only",
+      "label": "election-law"
+    },
+    {
+      "case_id": "scotus/72476623",
+      "docket_number": "22-5700",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476631",
+      "docket_number": "22-5708",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476686",
+      "docket_number": "22-5758",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476711",
+      "docket_number": "22-5780",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72476918",
+      "docket_number": "22-5970",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72476949",
+      "docket_number": "22-6",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72476975",
+      "docket_number": "22-6020",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72477001",
+      "docket_number": "22-6045",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477007",
+      "docket_number": "22-605",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72477042",
+      "docket_number": "22-6080",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72477085",
+      "docket_number": "22-612",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72477086",
+      "docket_number": "22-6120",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72477111",
+      "docket_number": "22-6143",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477141",
+      "docket_number": "22-617",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72477275",
+      "docket_number": "22-6290",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477373",
+      "docket_number": "22-6380",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477413",
+      "docket_number": "22-6417",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477641",
+      "docket_number": "22-6620",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72477695",
+      "docket_number": "22-6670",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72477736",
+      "docket_number": "22-6707",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72477801",
+      "docket_number": "22-6767",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477817",
+      "docket_number": "22-6780",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477851",
+      "docket_number": "22-681",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72477874",
+      "docket_number": "22-6830",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477907",
+      "docket_number": "22-6860",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72477929",
+      "docket_number": "22-6880",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72477952",
+      "docket_number": "22-6900",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72477975",
+      "docket_number": "22-6920",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72478164",
+      "docket_number": "22-7090",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72478432",
+      "docket_number": "22-7330",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72478478",
+      "docket_number": "22-7372",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72478497",
+      "docket_number": "22-7390",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72478605",
+      "docket_number": "22-7488",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479065",
+      "docket_number": "22-79",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72479152",
+      "docket_number": "22-867",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479153",
+      "docket_number": "22-868",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479166",
+      "docket_number": "22-879",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479205",
+      "docket_number": "22-92",
+      "input_kind": "docket-only",
+      "label": "election-law"
+    },
+    {
+      "case_id": "scotus/72479284",
+      "docket_number": "22-993",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72479299",
+      "docket_number": "23-1006",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72479320",
+      "docket_number": "23-1026",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72479329",
+      "docket_number": "23-1033",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479368",
+      "docket_number": "23-1071",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72479424",
+      "docket_number": "23-1123",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72479473",
+      "docket_number": "23-117",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479488",
+      "docket_number": "23-1183",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479545",
+      "docket_number": "23-1237",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479547",
+      "docket_number": "23-1240",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479671",
+      "docket_number": "23-136",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479687",
+      "docket_number": "23-138",
+      "input_kind": "docket-only",
+      "label": "election-law"
+    },
+    {
+      "case_id": "scotus/72479737",
+      "docket_number": "23-189",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479769",
+      "docket_number": "23-22",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479805",
+      "docket_number": "23-254",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479808",
+      "docket_number": "23-257",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72479906",
+      "docket_number": "23-345",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72479921",
+      "docket_number": "23-359",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72479923",
+      "docket_number": "23-360",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72479961",
+      "docket_number": "23-399",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72480031",
+      "docket_number": "23-454",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72480063",
+      "docket_number": "23-484",
+      "input_kind": "docket-only",
+      "label": "election-law"
+    },
+    {
+      "case_id": "scotus/72480091",
+      "docket_number": "23-501",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480114",
+      "docket_number": "23-5030",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72480135",
+      "docket_number": "23-5050",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480146",
+      "docket_number": "23-5060",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72480276",
+      "docket_number": "23-518",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72480298",
+      "docket_number": "23-52",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72480322",
+      "docket_number": "23-5220",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480380",
+      "docket_number": "23-5270",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72480431",
+      "docket_number": "23-5318",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480500",
+      "docket_number": "23-538",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72480501",
+      "docket_number": "23-5380",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480743",
+      "docket_number": "23-56",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72480821",
+      "docket_number": "23-5670",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72480870",
+      "docket_number": "23-5715",
+      "input_kind": "docket-only",
+      "label": "tax"
+    },
+    {
+      "case_id": "scotus/72480942",
+      "docket_number": "23-5780",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72481051",
+      "docket_number": "23-588",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72481057",
+      "docket_number": "23-5885",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72481060",
+      "docket_number": "23-5888",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72481111",
+      "docket_number": "23-5931",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72481276",
+      "docket_number": "23-608",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72481497",
+      "docket_number": "23-628",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72481552",
+      "docket_number": "23-633",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72481665",
+      "docket_number": "23-6430",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72481848",
+      "docket_number": "23-6596",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72481910",
+      "docket_number": "23-6650",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72481976",
+      "docket_number": "23-6710",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72481998",
+      "docket_number": "23-6730",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72482063",
+      "docket_number": "23-6790",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72482219",
+      "docket_number": "23-6930",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72482313",
+      "docket_number": "23-7010",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72482324",
+      "docket_number": "23-7020",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482380",
+      "docket_number": "23-7070",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482391",
+      "docket_number": "23-7080",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482405",
+      "docket_number": "23-7092",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482491",
+      "docket_number": "23-7170",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482636",
+      "docket_number": "23-7300",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72482737",
+      "docket_number": "23-7390",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/72482782",
+      "docket_number": "23-7430",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482849",
+      "docket_number": "23-7493",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482869",
+      "docket_number": "23-7510",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482880",
+      "docket_number": "23-7520",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72482902",
+      "docket_number": "23-7541",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483014",
+      "docket_number": "23-7640",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72483195",
+      "docket_number": "23-7802",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483217",
+      "docket_number": "23-7820",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/72483225",
+      "docket_number": "23-7830",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483251",
+      "docket_number": "23-79",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483328",
+      "docket_number": "23-863",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483334",
+      "docket_number": "23-869",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483338",
+      "docket_number": "23-872",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483368",
+      "docket_number": "23-90",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483384",
+      "docket_number": "23-916",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483410",
+      "docket_number": "23-941",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72483502",
+      "docket_number": "24-103",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483504",
+      "docket_number": "24-1031",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483542",
+      "docket_number": "24-1069",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72483575",
+      "docket_number": "24-11",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483781",
+      "docket_number": "24-1278",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72483794",
+      "docket_number": "24-1292",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483888",
+      "docket_number": "24-183",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72483913",
+      "docket_number": "24-206",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/72483974",
+      "docket_number": "24-263",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72484131",
+      "docket_number": "24-419",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72484143",
+      "docket_number": "24-432",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72484155",
+      "docket_number": "24-445",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72484164",
+      "docket_number": "24-454",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72484171",
+      "docket_number": "24-46",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72484211",
+      "docket_number": "24-497",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72484956",
+      "docket_number": "24-567",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72485008",
+      "docket_number": "24-572",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72486879",
+      "docket_number": "24-74",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/72487042",
+      "docket_number": "24-771",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72487077",
+      "docket_number": "24-805",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/72487192",
+      "docket_number": "24-913",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/72487201",
+      "docket_number": "24-92",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/73265897",
+      "docket_number": "25-1083",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/73272765",
+      "docket_number": "25-35",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/73274954",
+      "docket_number": "25-5169",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/73275172",
+      "docket_number": "25-230",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73277471",
+      "docket_number": "25-354",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/73278950",
+      "docket_number": "25-510",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/73279008",
+      "docket_number": "25-565",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/73279072",
+      "docket_number": "25-628",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/73281406",
+      "docket_number": "25-1123",
+      "input_kind": "docket-only",
+      "label": "administrative-law-and-benefit-programs"
+    },
+    {
+      "case_id": "scotus/73281680",
+      "docket_number": "25-1154",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/73281690",
+      "docket_number": "25-1206",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73309036",
+      "docket_number": "25-1262",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/73344702",
+      "docket_number": "25-1284",
+      "input_kind": "docket-only",
+      "label": "criminal-law"
+    },
+    {
+      "case_id": "scotus/73500213",
+      "docket_number": "25-1312",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction"
+    },
+    {
+      "case_id": "scotus/73500246",
+      "docket_number": "25-1343",
+      "input_kind": "docket-only",
+      "label": "immigration"
+    },
+    {
+      "case_id": "scotus/73500272",
+      "docket_number": "25-1370",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73500277",
+      "docket_number": "25-1375",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73500278",
+      "docket_number": "25-1377",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73500281",
+      "docket_number": "25-1381",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/73500292",
+      "docket_number": "25-1390",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73500578",
+      "docket_number": "25-1397",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73514999",
+      "docket_number": "25-1405",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73521705",
+      "docket_number": "25-1409",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73530077",
+      "docket_number": "25-1416",
+      "input_kind": "docket-only",
+      "label": "civil-procedure"
+    },
+    {
+      "case_id": "scotus/73536165",
+      "docket_number": "25-1420",
+      "input_kind": "docket-only",
+      "label": "constitutional-rights"
+    },
+    {
+      "case_id": "scotus/73554499",
+      "docket_number": "25-1429",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    },
+    {
+      "case_id": "scotus/73556878",
+      "docket_number": "25-1430",
+      "input_kind": "docket-only",
+      "label": "unclassifiable"
+    }
+  ],
+  "extract_rule": "petition-docket-extract-v1",
+  "schema_version": "1.0",
+  "vocabulary": "qp-topic-v2"
+}

@@ -338,8 +338,9 @@ pending public docket's next conference, argument day and response deadline,
 with each petition's conference history and exact relist count (rewritten each live window, not a reviewed roll-up), and its source `data/schedule/term-calendar.json`, the Court's conference calendar read from its case distribution schedule (refreshed daily by the same poll), and the `data/qp-topics/` artifacts, which are not roll-ups at all
 (`docs/qp-topic.md`): `qp-topic-reference.json`, the hand-labeled topic
 reference set, authored as a judgment and changed only in its own reviewed diff,
-and `qp-topic-reference-applications.json`, its application block, authored
-the same way;
+and `qp-topic-reference-applications.json`, its application block, and
+`qp-topic-reference-petition-dockets.json`, its block for petitions with no
+stored questions, each authored the same way;
 and — once a labeling run has produced one — `qp-topics.json`, the
 machine-produced per-case labels, written by the agent-backed `qp-topic-label`
 run mode and landed as a PR to `main` that merges unattended once its
