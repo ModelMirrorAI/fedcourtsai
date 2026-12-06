@@ -13264,8 +13264,10 @@ def tool_probe_check_command(
     for family in tool_reach.FAMILIES:
         typer.echo(f"- `{family}`: {'no call' if family in missing else 'called'}")
     if missing:
+        # `str()`, not `.value`: the models use `use_enum_values`, so a parsed
+        # log carries the engine as a plain string.
         typer.echo(
-            f"tool-probe-check: {parsed.engine.value} made no call in: {', '.join(missing)}",
+            f"tool-probe-check: {parsed.engine!s} made no call in: {', '.join(missing)}",
             err=True,
         )
         raise typer.Exit(1)

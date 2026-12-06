@@ -293,8 +293,14 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
     assert code == 0 and "no call" not in output
     code, output = check("blind")
     assert code == 1 and "- `web`: no call" in output and "- `shell`: called" in output
+    # The exit is the verdict's own, not an exception's that shares its code.
+    assert "tool-probe-check: codex made no call in: web" in output
+    refused = runner.invoke(
+        app, ["tool-probe-check", "--log", str(tmp_path / "blind" / "retrieval_log.json")]
+    )
+    assert isinstance(refused.exception, SystemExit)
     code, output = check("none")
-    assert code == 1 and output.count("no call") == len(FAMILIES)
+    assert code == 1 and output.count("`: no call") == len(FAMILIES)
     # A missing or malformed log is no verdict, and says so with its own code.
     assert check("absent")[0] == 2
     (tmp_path / "bad").mkdir()
