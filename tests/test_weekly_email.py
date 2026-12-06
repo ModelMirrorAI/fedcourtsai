@@ -1,0 +1,247 @@
+"""The combined weekly email: one template, a section per tag, read back per persona."""
+
+from __future__ import annotations
+
+from datetime import date
+from pathlib import Path
+
+import httpx
+import pytest
+from typer.testing import CliRunner
+
+from fedcourtsai.buttondown import (
+    API_KEY_ENV,
+    NO_ARCHIVE,
+    ButtondownError,
+    post_draft_for_tags,
+    tags_filter,
+    targets_exactly,
+)
+from fedcourtsai.cli import app
+from fedcourtsai.weekly_email import (
+    AI_CASES_TAG,
+    COURT_TAG,
+    FORECASTS_TAG,
+    Section,
+    WeeklyEmail,
+    build_weekly_email,
+    neutralize,
+    personas,
+    render_for,
+    render_personas,
+    render_weekly_email,
+    template_problems,
+    weekly_email_subject,
+)
+
+from .test_buttondown import FakeButtondown, _client, _no_sleep
+from .test_public_update import _base, _event, _forecast, _week_of
+
+runner = CliRunner()
+
+IDS = ["tag_court", "tag_forecasts", "tag_ai"]
+
+
+def _email(*tags: str) -> WeeklyEmail:
+    sections = tuple(
+        Section(tag, f"Heading {tag}", f"Body of {tag}.\n\n---\n\nFooter.\n") for tag in tags
+    )
+    return WeeklyEmail("2026-W41", date(2026, 10, 5), date(2026, 10, 11), sections)
+
+
+def test_each_section_sits_in_a_condition_on_its_tag() -> None:
+    email = _email(COURT_TAG, FORECASTS_TAG, AI_CASES_TAG)
+    body = render_weekly_email(email)
+    for tag in email.tags:
+        assert f'{{% if "{tag}" in subscriber.tags %}}' in body
+    assert body.count("{% endif %}") == 3
+    assert not body.lstrip().startswith("---")
+    assert template_problems(body, email.tags) == []
+    assert weekly_email_subject(email) == (
+        "FedCourtsAI weekly update: October 5 \N{EN DASH} October 11, 2026"
+    )
+
+
+def test_a_reader_receives_exactly_the_sections_of_the_tags_they_carry() -> None:
+    email = _email(COURT_TAG, FORECASTS_TAG, AI_CASES_TAG)
+    body = render_weekly_email(email)
+    one = render_for(body, {AI_CASES_TAG})
+    assert "Body of ai-cases." in one
+    assert "weekly-scotus" not in one
+    assert "scotus-predictions" not in one
+    assert "{%" not in one
+    everything = render_for(body, set(email.tags))
+    assert [everything.index(f"Body of {tag}.") for tag in email.tags] == sorted(
+        everything.index(f"Body of {tag}.") for tag in email.tags
+    )
+    assert render_for(body, {"some-other-tag"}).strip() == ""
+
+
+def test_template_syntax_in_a_section_body_is_neutralized() -> None:
+    hostile = "A caption with {{ subscriber.email }} and {% if x %}y{% endif %} and {# note #}."
+    email = WeeklyEmail(
+        "2026-W41", date(2026, 10, 5), date(2026, 10, 11), (Section(COURT_TAG, "H", hostile),)
+    )
+    body = render_weekly_email(email)
+    assert template_problems(body, (COURT_TAG,)) == []
+    assert "subscriber.email" in body
+    assert "{{" not in body
+    assert body.count("{%") == 2  # the one condition this module wrote, and its close
+    assert neutralize("50% of {braces} stay") == "50% of {braces} stay"
+
+
+def test_a_malformed_template_is_named_and_refused() -> None:
+    good = render_weekly_email(_email(COURT_TAG, AI_CASES_TAG))
+    assert template_problems(good.replace("{% endif %}", "", 1), (COURT_TAG, AI_CASES_TAG))
+    assert template_problems(good + "{% nosuchtag %}", (COURT_TAG, AI_CASES_TAG))
+    assert template_problems(good + "{{ subscriber.email }}", (COURT_TAG, AI_CASES_TAG))
+    assert template_problems(good + "{% endif %}", (COURT_TAG, AI_CASES_TAG))
+    assert template_problems(good, (COURT_TAG,))  # a condition the caller did not expect
+    assert template_problems(good + "half {% open", (COURT_TAG, AI_CASES_TAG))
+    with pytest.raises(ValueError, match="unexpected template tag"):
+        render_for(good + "{% else %}", {COURT_TAG})
+    with pytest.raises(ValueError, match="not a tag name"):
+        render_weekly_email(_email('bad" tag'))
+
+
+def test_personas_are_each_tag_alone_then_all_of_them() -> None:
+    email = _email(COURT_TAG, AI_CASES_TAG)
+    assert personas(email) == [(COURT_TAG,), (AI_CASES_TAG,), (COURT_TAG, AI_CASES_TAG)]
+    assert personas(_email(COURT_TAG)) == [(COURT_TAG,)]
+    text = render_personas(email)
+    assert text.count("<details>") == 3
+    assert "Subscribed to: weekly-scotus, ai-cases" in text
+    assert "{%" not in text
+
+
+def test_a_week_with_nothing_in_any_feed_has_no_sections(tmp_path: Path) -> None:
+    email = build_weekly_email(tmp_path / "data", "2026-W01", None)
+    assert email.empty
+    assert email.tags == ()
+
+
+def test_the_audience_is_any_of_the_tags_and_the_echo_must_be_exactly_that() -> None:
+    assert tags_filter(IDS)["predicate"] == "or"
+    assert tags_filter(IDS[:1])["predicate"] == "and"
+    assert targets_exactly({"filters": tags_filter(IDS)}, IDS)
+    assert targets_exactly({"filters": tags_filter(list(reversed(IDS)))}, IDS)
+    assert not targets_exactly({"filters": tags_filter(IDS[:2])}, IDS)
+    assert not targets_exactly({"filters": tags_filter([*IDS, "tag_extra"])}, IDS)
+    assert not targets_exactly({"filters": {**tags_filter(IDS), "predicate": "and"}}, IDS)
+    nested = {**tags_filter(IDS), "groups": [tags_filter(IDS[:1])]}
+    assert not targets_exactly({"filters": nested}, IDS)
+    assert not targets_exactly({}, IDS)
+    assert not targets_exactly({"filters": tags_filter([])}, [])
+
+
+def test_the_draft_for_a_set_of_tags_is_one_unarchived_draft() -> None:
+    fake = FakeButtondown()
+    with _client(fake) as client:
+        draft = post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+        again = post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    assert draft.created
+    assert not again.created
+    (payload,) = fake.posts()
+    assert payload["status"] == "draft"
+    assert payload["filters"] == tags_filter(IDS)
+    assert payload["archival_mode"] == NO_ARCHIVE
+    assert not any(r.url.path == "/v1/tags" for r in fake.requests)
+
+
+def test_an_untargeted_or_mis_echoed_set_of_tags_fails() -> None:
+    fake = FakeButtondown()
+    with _client(fake) as client:
+        for bad in ([], ["tag_court", " "], ["tag_court", "tag_court"]):
+            with pytest.raises(ButtondownError):
+                post_draft_for_tags(client, subject="S", body="B", tag_ids=bad, sleep=_no_sleep)
+    assert fake.requests == []
+    dropped = FakeButtondown(echo_filters=False)
+    with _client(dropped) as client, pytest.raises(ButtondownError, match="without a filter"):
+        post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    narrower = FakeButtondown(
+        emails=[
+            {"id": "em_old", "subject": "S", "status": "draft", "filters": tags_filter(IDS[:2])}
+        ]
+    )
+    with _client(narrower) as client, pytest.raises(ButtondownError, match="not addressed"):
+        post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    assert narrower.posts() == []
+
+
+def test_cli_renders_posts_dry_and_refuses_a_missing_tag_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"
+    base = _base()
+    _event(data, 101, "Alpha v. Beta")
+    _forecast(data, 101, at=base, probability=0.4)
+    week = _week_of(base.date())
+    monkeypatch.delenv(API_KEY_ENV, raising=False)
+    env = {"FEDCOURTS_DATA_ROOT": str(data)}
+
+    template = runner.invoke(app, ["weekly-email", "--week", week], env=env)
+    assert template.exit_code == 0, template.output
+    assert f'{{% if "{FORECASTS_TAG}" in subscriber.tags %}}' in template.output
+    assert "Alpha v. Beta" in template.output
+
+    reader = runner.invoke(app, ["weekly-email", "--week", week, "--tags", FORECASTS_TAG], env=env)
+    assert reader.exit_code == 0, reader.output
+    assert "Alpha v. Beta" in reader.output
+    assert "{%" not in reader.output
+    other = runner.invoke(app, ["weekly-email", "--week", week, "--tags", "nobody"], env=env)
+    assert "Alpha v. Beta" not in other.output
+
+    shown = runner.invoke(app, ["weekly-email", "--week", week, "--personas"], env=env)
+    assert shown.exit_code == 0, shown.output
+    assert f"Subscribed to: {FORECASTS_TAG}" in shown.output
+    both = runner.invoke(
+        app, ["weekly-email", "--week", week, "--personas", "--tags", "x"], env=env
+    )
+    assert both.exit_code == 2
+
+    dry = runner.invoke(app, ["post-weekly-email", "--week", week, "--dry-run"], env=env)
+    assert dry.exit_code == 0, dry.output
+    assert dry.output.startswith("Subject: FedCourtsAI weekly update: ")
+
+    no_ids = runner.invoke(app, ["post-weekly-email", "--week", week], env=env)
+    assert no_ids.exit_code == 2
+    assert "no tag id given" in no_ids.output
+
+    ids = ["--court-tag-id", "a", "--forecasts-tag-id", "b", "--ai-cases-tag-id", "c"]
+    no_key = runner.invoke(app, ["post-weekly-email", "--week", week, *ids], env=env)
+    assert no_key.exit_code == 2
+    assert API_KEY_ENV in no_key.output
+
+    for command in ("weekly-email", "post-weekly-email"):
+        assert runner.invoke(app, [command, "--week", "2026-W01"], env=env).exit_code == 3
+        assert runner.invoke(app, [command, "--week", "nope"], env=env).exit_code == 2
+
+
+def test_cli_posts_one_draft_addressed_to_the_tags_of_the_sections_present(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data = tmp_path / "data"
+    base = _base()
+    _event(data, 101, "Alpha v. Beta")
+    _forecast(data, 101, at=base, probability=0.4)
+    week = _week_of(base.date())
+    present = build_weekly_email(data, week, None).tags
+    assert FORECASTS_TAG in present
+    given = {COURT_TAG: "id_court", FORECASTS_TAG: "id_forecasts", AI_CASES_TAG: "id_ai"}
+    fake = FakeButtondown()
+    monkeypatch.setattr(
+        "fedcourtsai.cli.make_client",
+        lambda _key: httpx.Client(
+            base_url="https://api.buttondown.com/v1", transport=httpx.MockTransport(fake)
+        ),
+    )
+    env = {"FEDCOURTS_DATA_ROOT": str(data), "FEDCOURTS_CONFIG_ROOT": str(tmp_path / "config")}
+    monkeypatch.setenv(API_KEY_ENV, "test-key")
+    ids = ["--court-tag-id", "id_court", "--forecasts-tag-id", "id_forecasts"]
+    ids += ["--ai-cases-tag-id", "id_ai"]
+    result = runner.invoke(app, ["post-weekly-email", "--week", week, *ids], env=env)
+    assert result.exit_code == 0, result.output
+    assert "created draft em_new" in result.output
+    (payload,) = fake.posts()
+    assert payload["filters"] == tags_filter([given[tag] for tag in present])
+    assert template_problems(payload["body"], present) == []

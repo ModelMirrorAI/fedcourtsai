@@ -966,7 +966,7 @@ def test_a_claude_only_environment_holds_one_sign_in_and_its_jobs_check_it() -> 
         )
 
 
-@pytest.mark.parametrize("job_name", ["post", "post-forecasts", "post-ai-cases"])
+@pytest.mark.parametrize("job_name", ["post", "post-forecasts", "post-ai-cases", "post-weekly"])
 def test_the_public_update_poster_refuses_any_ref_but_main_first(job_name: str) -> None:
     """Each `website` key job states its branch requirement as its first step,
     so an unedited copy of the file on another ref stops before the key is

@@ -125,7 +125,12 @@ _FOOTER: Final = (
     "Court's docket, and is generated from the project's public ledger. Each "
     "one-sentence case description is written by an AI model from the case's "
     "filings and is not reviewed by a person; the Court's docket, linked beside "
-    "each case, is the authority. The models' forecasts on these cases go out in "
+    "each case, is the authority."
+)
+
+#: Where the forecasts are, for a reader of the Court update on its own.
+_FORECASTS_NOTE: Final = (
+    " The models' forecasts on these cases go out in "
     "a separate weekly email, which you can add or drop in your subscription "
     "preferences, and are on [fedcourts.ai](https://fedcourts.ai/)."
 )
@@ -447,13 +452,19 @@ def court_update_subject(update: CourtUpdate) -> str:
 
 
 def render_court_update(
-    update: CourtUpdate, *, title: bool = True, top: int | None = LISTED_TOP
+    update: CourtUpdate,
+    *,
+    title: bool = True,
+    top: int | None = LISTED_TOP,
+    forecasts_note: bool = True,
 ) -> str:
     """The update as Markdown, ready for an email body.
 
     ``title=False`` drops the heading, for a channel that carries the title as
     the message's subject instead. ``top`` is how many cases a cut list keeps;
-    ``None`` lists every case.
+    ``None`` lists every case. ``forecasts_note=False`` drops the footer's
+    pointer to the separate forecasts email, for an email that carries the
+    forecasts itself.
     """
     lines = [f"# {court_update_subject(update)}", ""] if title else []
     if update.empty:
@@ -480,5 +491,5 @@ def render_court_update(
             f"The Court's next scheduled conference is {day:%A}, {day:%B} {day.day}, {day.year}.",
             "",
         ]
-    lines += ["---", "", _FOOTER, ""]
+    lines += ["---", "", _FOOTER + (_FORECASTS_NOTE if forecasts_note else ""), ""]
     return "\n".join(lines)

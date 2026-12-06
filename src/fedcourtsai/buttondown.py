@@ -6,14 +6,17 @@ pressing send in Buttondown after reading the draft. The key it is handed can
 do more than that, which is why the request is built here, in one place, with
 the status fixed rather than passed in.
 
-Three rules shape the rest:
+Four rules shape the rest:
 
-* **A draft always targets one tag.** The recipients are the subscribers
+* **A draft always targets tags.** The recipients are the subscribers
   carrying one tag, given by its id — the form Buttondown's filter takes, and
   one that needs no permission beyond emails — or by name, resolved to the id
   by listing the account's tags before anything is written. An empty id, or a
   name that matches no tag or several, refuses the post: a draft without a
-  filter would go to the whole list when sent.
+  filter would go to the whole list when sent. The weekly email, whose body
+  shows each section by tag, is addressed to the subscribers carrying any one
+  of a set of tag ids (:func:`post_draft_for_tags`), and an empty set or an
+  empty id in it refuses the post the same way.
 * **One draft per subject.** The subject names the week, so before creating a
   draft the module looks for any email with that exact subject that is not
   deleted — a draft, a scheduled send or one already sent — and returns it
@@ -22,7 +25,9 @@ Three rules shape the rest:
 * **A draft's audience is confirmed, not assumed.** Buttondown echoes the
   filters an email carries; a draft whose echo does not name the tag — one
   just created, or one a re-run finds — fails the run, so a filter Buttondown
-  dropped or renamed surfaces before anyone presses send.
+  dropped or renamed surfaces before anyone presses send. A draft for a set of
+  tags is held to the stricter reading: its echo names exactly that set, joined
+  by "or", and nothing else.
 * **Reads retry, the write does not.** The lookups are retried on a transport
   error, a server error or a rate limit; the create is attempted once, because a retried
   ``POST`` whose first attempt reached Buttondown would make a duplicate. A
@@ -34,7 +39,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final
 
@@ -48,6 +53,10 @@ API_KEY_ENV: Final = "BUTTONDOWN_API_KEY"
 
 #: The only status this module ever writes.
 DRAFT_STATUS: Final = "draft"
+
+#: The archive setting of a draft whose body is a per-recipient template: off,
+#: since a web copy has no recipient and would show the template unrendered.
+NO_ARCHIVE: Final = "disabled"
 
 _READ_ATTEMPTS: Final = 3
 _RATE_LIMITED: Final = 429
@@ -205,7 +214,7 @@ def existing_email(
 def tag_filter(tag: str) -> dict[str, Any]:
     """Buttondown's recipient filter for the subscribers carrying one tag id."""
     return {
-        "filters": [{"field": "subscriber.tags", "operator": "contains", "value": tag}],
+        "filters": [_tag_rule(tag)],
         "groups": [],
         "predicate": "and",
     }
@@ -228,6 +237,48 @@ def targets(email: Mapping[str, Any], tag: str) -> bool:
         ) or any(walk(sub) for sub in (nested if isinstance(nested, list) else []))
 
     return walk(email.get("filters"))
+
+
+def _tag_rule(tag: str) -> dict[str, Any]:
+    return {"field": "subscriber.tags", "operator": "contains", "value": tag}
+
+
+def tags_filter(tags: Sequence[str]) -> dict[str, Any]:
+    """Buttondown's recipient filter for the subscribers carrying any of ``tags`` (ids)."""
+    return {
+        "filters": [_tag_rule(tag) for tag in tags],
+        "groups": [],
+        "predicate": "or" if len(tags) > 1 else "and",
+    }
+
+
+def targets_exactly(email: Mapping[str, Any], tags: Sequence[str]) -> bool:
+    """Whether an email's echoed filters are exactly "carries any of ``tags``".
+
+    Stricter than :func:`targets`: one flat group whose rules are the tag rules
+    for ``tags`` and no other, with no nested group, joined by "or" when there
+    is more than one. A rule Buttondown dropped would narrow the audience, an
+    added one or an "and" would change it, and either fails here.
+    """
+    group = email.get("filters")
+    if not isinstance(group, Mapping) or not tags:
+        return False
+    rules = group.get("filters")
+    if not isinstance(rules, list) or group.get("groups"):
+        return False
+    if len(tags) > 1 and str(group.get("predicate") or "").lower() != "or":
+        return False
+    echoed: list[str] = []
+    for rule in rules:
+        if (
+            not isinstance(rule, Mapping)
+            or rule.get("field") != "subscriber.tags"
+            or rule.get("operator") != "contains"
+            or not isinstance(rule.get("value"), str)
+        ):
+            return False
+        echoed.append(rule["value"])
+    return sorted(echoed) == sorted(tags)
 
 
 def _draft(email: Mapping[str, Any], *, created: bool) -> Draft:
@@ -270,11 +321,68 @@ def post_draft(
         assert tag_name is not None  # the exactly-one check above
         tag = tag_id(client, tag_name, sleep=sleep)
     label = tag_name if tag_name is not None else tag
+    return _find_or_create(
+        client,
+        subject=subject,
+        body=body,
+        filters=tag_filter(tag),
+        addressed=lambda email: targets(email, tag),
+        label=repr(label),
+        extra={},
+        sleep=sleep,
+    )
+
+
+def post_draft_for_tags(
+    client: httpx.Client,
+    *,
+    subject: str,
+    body: str,
+    tag_ids: Sequence[str],
+    sleep: Callable[[float], None] = time.sleep,
+) -> Draft:
+    """Create the week's draft for the subscribers carrying any of ``tag_ids``, or return it.
+
+    For a body that shows each section by the recipient's tags: the audience is
+    every subscriber who would see at least one section. The draft's web
+    archive copy is turned off, since that copy has no recipient to render for.
+    """
+    tags = [tag.strip() for tag in tag_ids]
+    if not tags or not all(tags):
+        raise ButtondownError("an empty tag id; refusing an untargeted draft")
+    if len(set(tags)) != len(tags):
+        raise ButtondownError("the same tag id given twice; check the tag id settings")
+    if body.lstrip().startswith("---"):
+        raise ButtondownError("the body opens with a front-matter fence, which Buttondown refuses")
+    return _find_or_create(
+        client,
+        subject=subject,
+        body=body,
+        filters=tags_filter(tags),
+        addressed=lambda email: targets_exactly(email, tags),
+        label=f"exactly the {len(tags)} tag(s) given",
+        extra={"archival_mode": NO_ARCHIVE},
+        sleep=sleep,
+    )
+
+
+def _find_or_create(
+    client: httpx.Client,
+    *,
+    subject: str,
+    body: str,
+    filters: Mapping[str, Any],
+    addressed: Callable[[Mapping[str, Any]], bool],
+    label: str,
+    extra: Mapping[str, Any],
+    sleep: Callable[[float], None],
+) -> Draft:
+    """The email already carrying ``subject``, or a new draft, its audience confirmed."""
     found = existing_email(client, subject, sleep=sleep)
     if found is not None:
-        if found.get("status") == DRAFT_STATUS and not targets(found, tag):
+        if found.get("status") == DRAFT_STATUS and not addressed(found):
             raise ButtondownError(
-                f"the week's draft {found.get('id')!r} is not addressed to {label!r}; "
+                f"the week's draft {found.get('id')!r} is not addressed to {label}; "
                 "fix or delete it in Buttondown before sending"
             )
         return _draft(found, created=False)
@@ -282,7 +390,8 @@ def post_draft(
         "subject": subject,
         "body": body,
         "status": DRAFT_STATUS,
-        "filters": tag_filter(tag),
+        "filters": filters,
+        **extra,
     }
     try:
         response = client.post("/emails", json=payload)
@@ -300,9 +409,9 @@ def post_draft(
         raise ButtondownError(
             f"Buttondown answered status {created.get('status')!r} for a draft request"
         )
-    if not targets(created, tag):
+    if not addressed(created):
         raise ButtondownError(
-            f"Buttondown created draft {created.get('id')!r} without the {label!r} "
-            "filter in its answer; fix or delete it in Buttondown before sending"
+            f"Buttondown created draft {created.get('id')!r} without a filter for {label} "
+            "in its answer; fix or delete it in Buttondown before sending"
         )
     return _draft(created, created=True)

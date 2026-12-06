@@ -1961,7 +1961,7 @@ the integration suite's tool probe, which forecasts nothing and runs under
 
 `post-public-update` creates the weekly public updates as **drafts** in
 Buttondown, the service that runs the site's email list. Its `post`,
-`post-forecasts` and `post-ai-cases` jobs alone bind `website`, which holds one secret, the
+`post-forecasts`, `post-ai-cases` and `post-weekly` jobs alone bind `website`, which holds one secret, the
 Buttondown API key. No other job in the repository names that environment, so
 neither an agent cell nor any job that binds `prod`, `staging` or `review` can
 read the key. Each job reads only committed files under `data/`, with a
@@ -1977,18 +1977,21 @@ Configure it with:
   admin-read `contexts` stage checks it whenever it runs, whether or not a
 workflow references it yet, together with the
   contents below (`fedcourts assert-website-environment`): exactly `main`,
-  exactly the one secret and the three variables, nothing else (anything added
-  here is handed to all three jobs), and no repository or organization secret
+  exactly the one secret and the four variables, nothing else (anything added
+  here is handed to all four jobs), and no repository or organization secret
   of the key's name. Required reviewers are not checked, since the draft is
   the hold. The job's first step also refuses any ref but `main`. That
   step is a backstop for an unedited copy of the workflow on another ref, such
   as `staging`; a branch that edits the workflow can delete it.
 - **one secret**: the Buttondown API key, with the permissions below.
-- **three variables**: the Buttondown ids of the tags the drafts are addressed
+- **four variables**: the Buttondown ids of the tags the drafts are addressed
   to, `WEEKLY_SCOTUS_TAG_ID` for the weekly Court update,
   `SCOTUS_PREDICTIONS_TAG_ID` for the weekly forecasts update and
-  `AI_CASES_TAG_ID` for the AI-cases update. They are not secrets; they live here so the jobs
-  that use them are the only ones that read them.
+  `AI_CASES_TAG_ID` for the AI-cases update, and `COMBINED_WEEKLY_EMAIL`, the
+  switch between those three drafts and one combined draft: `true` has the
+  `post-weekly` job draft a single email whose sections show by the reader's
+  tags, and any other value keeps the three. They are not secrets; they live
+  here so the jobs that use them are the only ones that read them.
 - **no required reviewers**: the draft is the hold, since nothing is sent
   until the maintainer presses send in Buttondown.
 
@@ -2002,6 +2005,17 @@ fixed to `draft`, and refuses an empty tag id, so no draft can default to the
 whole list. It then checks that the draft Buttondown returns names that tag in
 its filters, and fails the run if not, so a filter Buttondown dropped surfaces
 before anyone presses send. Subscribers are never read.
+
+The combined draft holds to the same guard for a set of tags: an empty set or
+an empty id in it is refused, and the filter Buttondown returns must be
+exactly those tags joined by "or", with no other rule. Its body is a template
+Buttondown evaluates for each recipient, conditioned on the recipient's tags
+alone, so the pipeline still writes one draft and reads no subscriber.
+`fedcourtsai.weekly_email` is the only writer of template syntax: it
+neutralizes every template delimiter in the rendered sections, and refuses a
+body that holds anything but its own closed conditions, since Buttondown
+accepts a malformed template at create time and can deliver one as literal
+text.
 
 Rotate the key in Buttondown and replace the secret; nothing else holds it. A
 leaked key reaches the list's emails and tag names, not its subscribers.
