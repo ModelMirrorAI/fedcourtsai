@@ -556,6 +556,7 @@ jobs:
         with:
           engine: claude-code
       - name: Install the pinned Codex CLI
+        id: codex-cli
         if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate'
         uses: ./.github/actions/engine-cli
         with:
@@ -738,6 +739,25 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
+      # The codex lane signs in through the `codex-federation` action's proxy
+      # wherever `prod` holds the three OpenAI federation variables: the proxy
+      # exchanges the job's OIDC token and renews the exchange itself for as
+      # long as the replay runs, the replay steps are given its port and no
+      # key, and the runner seam points each `codex exec` at it. With none of
+      # the variables set the action starts nothing and the lane signs in
+      # with the key. A replay that leaves the codex lane out starts no
+      # sign-in.
+      - name: Sign Codex in by workload identity for the replay cells
+        id: codex-federation
+        if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          cli-prefix: ${{ steps.codex-cli.outputs.prefix }}
+
       - name: Run the cert back-test
         if: env.BT_REPLAY == 'cert'
         env:
@@ -745,7 +765,9 @@ jobs:
           # One per routable engine — claude, codex, gemini — so `auto` runs the
           # full three-engine comparison (GEMINI_CLI_TRUST_WORKSPACE is set by the
           # GeminiRunner seam in pipeline/runner.py, not here). Claude's is
-          # the federated sign-in, and no key reaches the cells.
+          # the federated sign-in, and no key reaches the cells; Codex's is
+          # the federated proxy's port where that sign-in started, and the
+          # key only where it did not.
           ANTHROPIC_FEDERATION_RULE_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_FEDERATION_RULE_ID || '' }}
           ANTHROPIC_ORGANIZATION_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_ORGANIZATION_ID || '' }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_SERVICE_ACCOUNT_ID || '' }}
@@ -753,7 +775,8 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The corpus estate's base URL: the pulled corpus.db is a payload-free
           # index, and the replay's snapshot reads come from the per-case
@@ -844,7 +867,8 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
           UV_CACHE_DIR: /tmp/fedcourts-backtest-uv-cache
@@ -888,7 +912,8 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
           UV_CACHE_DIR: /tmp/fedcourts-backtest-uv-cache
@@ -961,8 +986,11 @@ jobs:
         continue-on-error: true
         env:
           # The keys the codex and gemini lanes held; the claude lane held a
-          # token file, and an exchanged token is caught by shape.
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # token file, and an exchanged token is caught by shape. A codex
+          # lane that signed in through the federated proxy held no key
+          # either, so there is none to look for.
+          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started != 'true' && secrets.OPENAI_API_KEY || '' }}
+          CODEX_FEDERATED: ${{ steps.codex-federation.outputs.started }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
@@ -1011,10 +1039,13 @@ jobs:
           fi
           cp -- "$kept/run-id" "$out/run-id"
           : > "$RUNNER_TEMP/no-changes.txt"
+          known=(--known-secret-env GEMINI_API_KEY)
+          if [ "$CODEX_FEDERATED" != true ]; then
+            known+=(--known-secret-env OPENAI_API_KEY)
+          fi
           if ! uv run fedcourts scan-diff-for-secrets \
               --name-status-file "$RUNNER_TEMP/no-changes.txt" \
-              --known-secret-env OPENAI_API_KEY \
-              --known-secret-env GEMINI_API_KEY \
+              "${known[@]}" \
               --run-id "$run_id" \
               "${args[@]}" \
               --run-url "https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"; then

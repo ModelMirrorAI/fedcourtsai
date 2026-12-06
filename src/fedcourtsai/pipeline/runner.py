@@ -1031,6 +1031,55 @@ def _codex_login(api_key: str, env: Mapping[str, str]) -> int:
         raise EngineUnavailable("codex") from exc
 
 
+# The port of a localhost Responses API proxy that signs Codex in. A workflow's
+# `codex-federation` step starts the proxy under workload identity and reports
+# the port; the name carries no credential shape, so the agent keeps it, and it
+# names nothing the agent could not already reach: the proxy answers on
+# localhost for the cell's own requests.
+CODEX_PROXY_PORT_VAR = "FEDCOURTS_CODEX_PROXY_PORT"
+
+# The model provider the proxy is declared as. The CLI attaches no credential
+# to a provider that names none, and the proxy adds its own to each request.
+_CODEX_PROXY_PROVIDER = "fedcourts-responses-proxy"
+
+
+def _codex_proxy_port() -> int | None:
+    """The proxy port the environment names, or ``None`` when it names none.
+
+    A value that is not a port is a misconfigured sign-in, and fails here
+    rather than sending a cell's requests to wherever it parses to.
+    """
+    raw = os.environ.get(CODEX_PROXY_PORT_VAR, "")
+    if raw == "":
+        return None
+    if not raw.isascii() or not raw.isdigit() or not 1 <= int(raw) <= 65535:
+        raise EngineFailed(f"{CODEX_PROXY_PORT_VAR} is not a port: {raw!r}")
+    return int(raw)
+
+
+def _codex_proxy_overrides() -> list[str]:
+    """The ``-c`` overrides that point ``codex exec`` at the sign-in proxy.
+
+    The same provider table codex-action writes into the config of a live
+    cell, as command-line overrides: they layer over whatever config the home
+    holds and write nothing into it. Empty when no proxy is named.
+    """
+    port = _codex_proxy_port()
+    if port is None:
+        return []
+    table = f"model_providers.{_CODEX_PROXY_PROVIDER}"
+    return [
+        "-c",
+        f'model_provider="{_CODEX_PROXY_PROVIDER}"',
+        "-c",
+        f'{table}.name="FedCourts Responses API proxy"',
+        "-c",
+        f'{table}.base_url="http://127.0.0.1:{port}/v1"',
+        "-c",
+        f'{table}.wire_api="responses"',
+    ]
+
+
 # Any env name of this shape confers — or points at — a credential. Shape-based
 # rather than an enumerated list (the same family the Gemini CLI's sanitizer
 # hard-filters), so the posture holds for names nobody thought to enumerate: a
@@ -1809,17 +1858,29 @@ class CodexRunner(AgenticRunner):
     """Run the ``codex`` CLI headless, mirroring ``run-evaluate``'s codex step.
 
     Codex gets the same inline-identifier kickoff prompt as the other engines
-    (as the workflow's ``prompt`` input now does). Auth is ``OPENAI_API_KEY``
-    — but unlike the other CLIs, ``codex exec`` never reads it from the
-    environment: with only the variable set, requests go out with no
-    credential at all and 401. The one supported API-key path is ``codex
-    login --with-api-key``, which stores the key under ``CODEX_HOME`` — what
-    codex-action does for the live cells — so :meth:`run` performs that login
-    first whenever the variable is non-empty, into a run-scoped auth home:
-    unless the caller sets ``CODEX_HOME`` itself, login and exec share a
-    temp-dir home, so an API-key run never clobbers a dev box's ``~/.codex``
-    subscription login and a runner's at-rest key stays in the disposable
-    temp dir. Without the variable, an existing login is left to serve.
+    (as the workflow's ``prompt`` input now does). It signs in one of three
+    ways, chosen by the environment.
+
+    A workflow's federated sign-in names a localhost Responses API proxy by
+    its port (:data:`CODEX_PROXY_PORT_VAR`). The proxy holds the credential
+    and renews it, so the CLI is pointed at it as a model provider of its own
+    and is handed nothing: no login runs and no key is stored. A key set
+    beside the port is refused rather than chosen between.
+
+    ``OPENAI_API_KEY`` is the key path — but unlike the other CLIs, ``codex
+    exec`` never reads it from the environment: with only the variable set,
+    requests go out with no credential at all and 401. The one supported
+    API-key path is ``codex login --with-api-key``, which stores the key
+    under ``CODEX_HOME``, so :meth:`run` performs that login first whenever
+    the variable is non-empty.
+
+    With neither, an existing login is left to serve.
+
+    The first two run in a run-scoped home: unless the caller sets
+    ``CODEX_HOME`` itself, login and exec share a temp-dir home, so a run
+    never clobbers a dev box's ``~/.codex`` subscription login, a runner's
+    at-rest key stays in the disposable temp dir, and the session rollouts
+    land where a workflow looks for them under either sign-in.
     """
 
     backend: str = "codex"
@@ -1833,11 +1894,18 @@ class CodexRunner(AgenticRunner):
     def run(self, request: RunRequest) -> list[Path]:
         overlay: dict[str, str] = {}
         api_key = os.environ.get("OPENAI_API_KEY")
+        proxied = _codex_proxy_port() is not None
+        if proxied and api_key:
+            raise EngineFailed(
+                f"{CODEX_PROXY_PORT_VAR} and OPENAI_API_KEY are both set; "
+                f"cell {request.actor_id}/{request.event_id} has two sign-ins "
+                "and runs under neither"
+            )
+        if (proxied or api_key) and "CODEX_HOME" not in os.environ:
+            home = Path(tempfile.gettempdir()) / f"fedcourts-codex-home-{os.getpid()}"
+            home.mkdir(parents=True, exist_ok=True)
+            overlay["CODEX_HOME"] = str(home)
         if api_key:
-            if "CODEX_HOME" not in os.environ:
-                home = Path(tempfile.gettempdir()) / f"fedcourts-codex-home-{os.getpid()}"
-                home.mkdir(parents=True, exist_ok=True)
-                overlay["CODEX_HOME"] = str(home)
             login = self.login_runner or _codex_login
             code = login(api_key, {**_agent_base_env(self.auth_vars), **overlay})
             if code != 0:
@@ -1867,6 +1935,7 @@ class CodexRunner(AgenticRunner):
             # In lockstep with the live codex steps.
             "-c",
             "web_search=live",
+            *_codex_proxy_overrides(),
             _claude_instruction(request, self.model),
         ]
         return EngineCommand(argv=argv, env=_cell_env(request, self.model))

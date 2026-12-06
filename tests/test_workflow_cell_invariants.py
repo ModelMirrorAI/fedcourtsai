@@ -3967,6 +3967,79 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
     assert seen == 4, f"expected four codex-action steps, found {seen}"
 
 
+def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> None:
+    """A step that runs codex through the runner seam takes its sign-in from
+    the federation action too.
+
+    The back-test's replay steps and the engine-smoke cascade hand the seam
+    `OPENAI_API_KEY`. Each is preceded by one `codex-federation` step that
+    names no codex account and starts the proxy from the CLI `engine-cli`
+    installed; the step gets the proxy's port, and the key only where the
+    sign-in reports it started nothing, so an environment that holds the
+    federation variables never sends one. The merits scan looks for the key
+    on the same condition: a federated lane held none, and the scan refuses
+    to run on a key name that is unset.
+    """
+    lanes = {
+        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", "", 3),
+        "integration-test.yml": (
+            "scenario",
+            "cascade-codex-federation",
+            "engine-cli",
+            "matrix.engine == 'codex' && ",
+            1,
+        ),
+    }
+    for name, (job_name, sign_in_id, cli_id, guard, expected) in lanes.items():
+        job = _load(name)["jobs"][job_name]
+        steps = job["steps"]
+        assert job["permissions"].get("id-token") == "write", name
+        [(at, sign_in)] = [
+            (index, step) for index, step in enumerate(steps) if step.get("id") == sign_in_id
+        ]
+        assert sign_in["uses"] == "./.github/actions/codex-federation", name
+        assert sign_in.get("env") == CODEX_FEDERATION_ENV, name
+        assert sign_in["with"] == {"cli-prefix": f"${{{{ steps.{cli_id}.outputs.prefix }}}}"}, name
+        assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
+        [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
+        assert install < at, f"{name}: the proxy starts from a CLI not yet installed"
+        key = (
+            f"${{{{ {guard}steps.{sign_in_id}.outputs.started != 'true' "
+            "&& secrets.OPENAI_API_KEY || '' }}"
+        )
+        port = f"${{{{ steps.{sign_in_id}.outputs.port }}}}"
+        keyed = [
+            (index, step)
+            for index, step in enumerate(steps)
+            if "OPENAI_API_KEY" in (step.get("env") or {})
+        ]
+        cells = [(index, step) for index, step in keyed if step.get("id") != "forecasts"]
+        assert len(cells) == expected, f"{name}: {len(cells)} keyed codex step(s)"
+        for index, step in keyed:
+            where = f"{name}:{step.get('name')}"
+            assert at < index, where
+            assert step["env"]["OPENAI_API_KEY"] == key, where
+        for _index, step in cells:
+            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, f"{name}:{step.get('name')}"
+    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
+    [scan] = [step for step in steps if step.get("id") == "forecasts"]
+    assert scan["env"]["CODEX_FEDERATED"] == "${{ steps.codex-federation.outputs.started }}"
+    run = str(scan["run"])
+    assert 'if [ "$CODEX_FEDERATED" != true ]; then' in run
+    assert run.index('"$CODEX_FEDERATED" != true') < run.index("--known-secret-env OPENAI_API_KEY")
+    assert '"${known[@]}"' in run
+
+
+def test_no_workflow_names_the_openai_key_outside_a_federation_gate() -> None:
+    """Every place a workflow reads the OpenAI key is one a federated sign-in
+    switches off, so the key can leave an environment that federates."""
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for line in path.read_text().splitlines():
+            if "secrets.OPENAI_API_KEY" not in line:
+                continue
+            assert "federation.outputs.started" in line, f"{path.name}: {line.strip()}"
+
+
 RUNNER_FEDERATION_ENV = {
     "ANTHROPIC_FEDERATION_RULE_ID": (
         "${{ steps.claude-federation.outputs.token-file != '' "
