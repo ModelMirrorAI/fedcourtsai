@@ -45,7 +45,8 @@ at a time and the better one wins.
 modern discretionary-cert petitions) less every petition with stored questions
 the questions-presented extract would read, one row per docket number. Where
 several corpus rows share a docket number, stored questions on any of them
-keep the docket out, and otherwise the first row stands for it.
+keep the docket out, and otherwise the first row stands for it, or the first
+named row where the frame is held to named cases.
 ``case_ids`` narrows it to a named set, which is how a caller holds the frame
 to the petitions a published surface lists.
 
@@ -254,11 +255,19 @@ def petition_docket_extract(
         thread_name_prefix="petition-docket-extract",
     ) as fetched:
         held = dict(fetched)
-    for group in sorted(frame, key=lambda rows: rows[0].case_id):
+
+    def representative(group: Sequence[corpus.CorpusRow]) -> corpus.CorpusRow:
+        # A named row stands for its docket, so a frame held to named cases
+        # never emits a case outside them.
+        if case_ids is not None:
+            return next(row for row in group if row.case_id in case_ids)
+        return group[0]
+
+    for group in sorted(frame, key=lambda rows: representative(rows).case_id):
         if any(has_stored_questions(held[row.case_id][1]) for row in group):
             extract.with_questions += 1
             continue
-        row = group[0]
+        row = representative(group)
         extracted, disposition_read = _row_and_read(row, held[row.case_id][0])
         extract.rows.append(extracted)
         decided = row.disposition is not None or stored_cutoff(row) is not None

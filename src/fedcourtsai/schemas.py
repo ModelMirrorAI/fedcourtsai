@@ -11391,6 +11391,81 @@ class QpTopicApplicationPublishedEntry(QpTopicPublishedEntry):
         return self
 
 
+class QpTopicPetitionDocketPublishedEntry(QpTopicPublishedEntry):
+    """One row of the accumulating docket-only petition labels artifact.
+
+    A published label plus the extract shape it was read from, stamped by the
+    builder and never by the labeler, so a reader that pools this file with the
+    petition labels file can tell a label read from a docket from one read from
+    the petition's own questions (``docs/qp-topic.md``, *Petitions with no
+    stored questions*).
+    """
+
+    input_kind: Literal["docket-only"] = Field(
+        default="docket-only",
+        description="The extract shape the label was read from: the caption, court below "
+        "and docket entries alone",
+    )
+
+
+class QpTopicPetitionDocketLabels(_Strict):
+    """``data/qp-topics/qp-topics-petition-dockets.json`` — the ``qp-topic-v2`` docket-read labels.
+
+    The primary label for every petition labeled so far from its docket because
+    no questions presented were stored for it. A file of its own, so the
+    petition labels file and every reader of it are untouched and this frame's
+    gate binds apart. It accrues batch by batch as the other two labels files
+    do, and a reference member publishes the docket-only petition block's hand
+    label, not the labeler's. ``agreement`` and ``shadow`` describe the most
+    recent run only; ``batches`` keeps every run's figures.
+
+    A case can be in this file and, once its questions are stored and labeled,
+    in the petition labels file too: a reader takes the label read from the
+    questions where both exist. Written only when this frame's gate passes.
+    Labels here are a corpus description, not a prediction claim, and nothing
+    frozen reads them.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    vocabulary: Literal["qp-topic-v2"] = Field(
+        default="qp-topic-v2",
+        description="The label vocabulary every entry draws from",
+    )
+    extract_rule: Literal["petition-docket-extract-v1"] = Field(
+        default="petition-docket-extract-v1",
+        description="The extract rule whose rows every label was read from",
+    )
+    labeler: str = Field(
+        min_length=1,
+        description="Who assigned the most recent batch's labels — engine and model. Earlier "
+        "batches carry their own labeler in `batches`",
+    )
+    cases: int = Field(
+        default=0, ge=0, description="Labeled petitions across every batch (== len(entries))"
+    )
+    agreement: QpTopicAgreement = Field(
+        description="The most recent run's measured agreement with the docket-only petition "
+        "reference block"
+    )
+    shadow: QpTopicShadow = Field(
+        description="The most recent run's shadow-rule counts; a docket-only row carries no "
+        "text, so no rule fires"
+    )
+    batches: list[QpTopicBatchEntry] = Field(
+        default_factory=list,
+        description="One row per labeling run that contributed, in batch order",
+    )
+    entries: list[QpTopicPetitionDocketPublishedEntry] = Field(
+        default_factory=list,
+        description="One entry per labeled petition, in case_id order, across every batch",
+    )
+
+    @model_validator(mode="after")
+    def _canonical(self) -> QpTopicPetitionDocketLabels:
+        _check_labels_accrual(self.cases, self.entries, self.batches)
+        return self
+
+
 class QpTopicPolicyAreaShare(_Strict):
     """One hand-labeled policy area's agreement between the labeler and the hand labels."""
 
@@ -18179,6 +18254,7 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "qp-topic-reference-petition-dockets.json": QpTopicPetitionDocketReference,
     "qp-topics.json": QpTopicLabels,
     "qp-topics-applications.json": QpTopicApplicationLabels,
+    "qp-topics-petition-dockets.json": QpTopicPetitionDocketLabels,
     "alignment-side-codes.json": AlignmentSideCodes,
     "alignment-fits.json": AlignmentFits,
 }
@@ -18234,6 +18310,7 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "qp_topic_petition_docket_reference": QpTopicPetitionDocketReference,
     "qp_topics": QpTopicLabels,
     "qp_topics_applications": QpTopicApplicationLabels,
+    "qp_topics_petition_dockets": QpTopicPetitionDocketLabels,
     "qp_topic_run_spend": QpTopicRunSpend,
     "off_ledger_spend": OffLedgerSpend,
     "alignment_side_codes": AlignmentSideCodes,

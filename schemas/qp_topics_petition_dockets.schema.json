@@ -1,0 +1,612 @@
+{
+  "$defs": {
+    "QpTopicAgreement": {
+      "additionalProperties": false,
+      "description": "A labeler's measured agreement with the ``qp-topic-v0`` reference raters.\n\nEvery quantity here is **agreement with the reference raters**, never\naccuracy: reference error and labeler error cannot be separated, least of\nall on the boundary labels, and a labeler of the reference raters' own\nmodel family partly measures shared convention. The reference set's\ntwo-block, outcome-stratified frame is disclosed in ``docs/qp-topic.md``;\nthe pooled rate here spans both streams, and the per-stream split is\nderived at measurement review by joining the reference to the corpus's\ndispositions \u2014 deliberately not carried in the committed artifacts. Only\nreference entries the labeler actually covered are compared; the rest are\ncounted in ``uncovered``.",
+      "properties": {
+        "floor": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What a constant labeler would score on the same compared entries \u2014 the largest reference class's share. An agreement rate is unreadable without it; the distance from it is the only part that is skill",
+          "title": "Floor"
+        },
+        "gate_passed": {
+          "description": "Overall agreement reached the publication gate **and** the run covered enough of the reference set to have measured the stream; failing either, a labeler publishes nothing",
+          "title": "Gate Passed",
+          "type": "boolean"
+        },
+        "overall_agree": {
+          "description": "Compared entries where the two labels match",
+          "minimum": 0,
+          "title": "Overall Agree",
+          "type": "integer"
+        },
+        "overall_n": {
+          "description": "Reference entries the labeler covered and compared",
+          "minimum": 0,
+          "title": "Overall N",
+          "type": "integer"
+        },
+        "overall_rate": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "overall_agree / overall_n \u2014 agreement with the frame's reference rater, not accuracy. Null when nothing was compared",
+          "title": "Overall Rate"
+        },
+        "per_label": {
+          "description": "Per-reference-label agreement, floor-gated, in the vocabulary's own alphabetical order",
+          "items": {
+            "$ref": "#/$defs/QpTopicLabelAgreement"
+          },
+          "title": "Per Label",
+          "type": "array"
+        },
+        "triangle": {
+          "description": "The 3x3 confusion matrix on the constitutional-rights / criminal-law / civil-procedure triangle, one row per reference label",
+          "items": {
+            "$ref": "#/$defs/QpTopicTriangleRow"
+          },
+          "title": "Triangle",
+          "type": "array"
+        },
+        "uncovered": {
+          "description": "Reference entries the labeler produced no label for, so unmeasured",
+          "minimum": 0,
+          "title": "Uncovered",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "overall_agree",
+        "overall_n",
+        "uncovered",
+        "gate_passed"
+      ],
+      "title": "QpTopicAgreement",
+      "type": "object"
+    },
+    "QpTopicBatchEntry": {
+      "additionalProperties": false,
+      "description": "One labeling run's contribution to the accumulating labels artifact.\n\nThe artifact is the union of every batch, so without this ledger a reader\ncould not tell which run produced which row, what it was measured at, or how\nmany runs the file took. Each row records both counts because they answer\ndifferent questions: ``published`` is what the batch added to the file, while\n``measured`` is what its labeler actually read \u2014 larger by the reference rows\nit re-graded, which are the per-run cost of the measurement and publish\nnothing new. The ``policy_*`` fields are the application frame's policy\nmeasurement and stay empty on the petition frame.\n\nThe measurement fields are kept per batch rather than only at the top level\nso a drifting labeler is visible as a series rather than as a single current\nnumber \u2014 with two readings the series will not support. Every batch is\nscored over the **same** reference entries, so the differences between rows\nare labeler-side re-labeling of identical items, not independent samples of\nanything: a few points of movement on ``n`` this size is noise, and only a\nsustained move reads. And ``agree``/``n`` never read without ``floor``, which\nis why it is carried here rather than recomputed: on a sixteen-label\nvocabulary most of any rate is the floor.",
+      "properties": {
+        "agree": {
+          "description": "Compared reference entries this batch matched",
+          "minimum": 0,
+          "title": "Agree",
+          "type": "integer"
+        },
+        "batch": {
+          "description": "1-indexed labeling run, ascending and gapless",
+          "minimum": 1,
+          "title": "Batch",
+          "type": "integer"
+        },
+        "disagreements": {
+          "default": 0,
+          "description": "Of those, texts where this batch's labeler differed from the rule. The shadow rules are the only instrument that touches rows the batch publishes, so the series is the regression trip-wire; its level is uninterpretable",
+          "minimum": 0,
+          "title": "Disagreements",
+          "type": "integer"
+        },
+        "fired": {
+          "default": 0,
+          "description": "Texts in this batch exactly one shadow rule fired on",
+          "minimum": 0,
+          "title": "Fired",
+          "type": "integer"
+        },
+        "floor": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What a constant labeler scores on this batch's compared entries \u2014 the rate is unreadable without it, and only the distance above it is skill",
+          "title": "Floor"
+        },
+        "frame_rows": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "QP-bearing rows in the labeling frame when this batch was cut, as the extract counted them. The denominator that turns the labeled share of the frame from a bound into a measurement, at this batch's corpus vintage and no other's. None where the extract reported no count",
+          "title": "Frame Rows"
+        },
+        "labeler": {
+          "description": "Who assigned this batch's labels \u2014 engine and model",
+          "minLength": 1,
+          "title": "Labeler",
+          "type": "string"
+        },
+        "labeler_rows": {
+          "default": 0,
+          "description": "Of those, rows carrying this labeler's own call. The remainder are reference members entering the artifact from the hand set's adjudicated labels, which no labeler assigned \u2014 so this, not `published`, is what a batch labeled",
+          "minimum": 0,
+          "title": "Labeler Rows",
+          "type": "integer"
+        },
+        "measured": {
+          "description": "Extract rows this batch's labeler read \u2014 its new rows plus every reference row in the frame, re-graded for the measurement",
+          "minimum": 0,
+          "title": "Measured",
+          "type": "integer"
+        },
+        "n": {
+          "description": "Reference entries this batch covered and compared",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "policy_agree": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Application frame: hand-labeled rows whose policy area the labeler matched; null where the batch measured no policy area",
+          "title": "Policy Agree"
+        },
+        "policy_gate_passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether this batch's policy measurement passed its gate; null where the batch measured no policy area",
+          "title": "Policy Gate Passed"
+        },
+        "policy_gate_rule": {
+          "anyOf": [
+            {
+              "enum": [
+                "policy-gate-v1",
+                "policy-gate-v2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The gate rule this batch's policy measurement was judged under; null on a measured row means policy-gate-v1. A refusal holds only while the rule is unchanged",
+          "title": "Policy Gate Rule"
+        },
+        "policy_n": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hand-labeled rows compared on policy area",
+          "title": "Policy N"
+        },
+        "policy_prompt_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "sha256 of the labeling prompt this batch's policy measurement read. After a refusal, no later batch asks for policy areas until the prompt or the gate rule changes",
+          "title": "Policy Prompt Sha256"
+        },
+        "policy_published": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Policy areas this batch published; 0 when its policy measurement was refused",
+          "title": "Policy Published"
+        },
+        "published": {
+          "description": "Rows this batch first published into the artifact",
+          "minimum": 0,
+          "title": "Published",
+          "type": "integer"
+        },
+        "superseded": {
+          "default": 0,
+          "description": "Rows already in the artifact whose published label this batch changed. Only ever rows whose published label became the hand set's: a reference entry relabeled by hand, or a row the reference set has since taken in",
+          "minimum": 0,
+          "title": "Superseded",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "batch",
+        "labeler",
+        "published",
+        "measured",
+        "agree",
+        "n"
+      ],
+      "title": "QpTopicBatchEntry",
+      "type": "object"
+    },
+    "QpTopicLabelAgreement": {
+      "additionalProperties": false,
+      "description": "One label's agreement between a labeler and the frame's reference rater.\n\nCounted over the reference entries carrying this label, so ``n`` is the\n*reference* support, not the labeler's. ``rate`` is withheld below the\nper-label support floor: under it the count is reported and the ratio is\nnot, because a single entry moves it by tens of points.",
+      "properties": {
+        "agree": {
+          "description": "Compared entries where the labeler assigned this label",
+          "minimum": 0,
+          "title": "Agree",
+          "type": "integer"
+        },
+        "label": {
+          "description": "The reference label this row counts",
+          "enum": [
+            "administrative-law-and-benefit-programs",
+            "business-and-financial-regulation",
+            "civil-procedure",
+            "constitutional-rights",
+            "criminal-law",
+            "election-law",
+            "employment-and-antidiscrimination",
+            "environment-energy-and-property",
+            "firearms",
+            "first-amendment",
+            "habeas-and-postconviction",
+            "immigration",
+            "intellectual-property",
+            "sovereignty-and-foreign-relations",
+            "tax",
+            "unclassifiable"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "n": {
+          "description": "Compared reference entries carrying this label",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "agree / n \u2014 agreement with the frame's reference rater, not accuracy. Null below the support floor, where the label is unmeasured in v0",
+          "title": "Rate"
+        }
+      },
+      "required": [
+        "label",
+        "agree",
+        "n"
+      ],
+      "title": "QpTopicLabelAgreement",
+      "type": "object"
+    },
+    "QpTopicPetitionDocketPublishedEntry": {
+      "additionalProperties": false,
+      "description": "One row of the accumulating docket-only petition labels artifact.\n\nA published label plus the extract shape it was read from, stamped by the\nbuilder and never by the labeler, so a reader that pools this file with the\npetition labels file can tell a label read from a docket from one read from\nthe petition's own questions (``docs/qp-topic.md``, *Petitions with no\nstored questions*).",
+      "properties": {
+        "batch": {
+          "description": "The labeling batch that first published this row (1-indexed)",
+          "minimum": 1,
+          "title": "Batch",
+          "type": "integer"
+        },
+        "case_id": {
+          "description": "Canonical ``<court>/<docket>`` id \u2014 joins the corpus row and ``data/cases``",
+          "minLength": 1,
+          "title": "Case Id",
+          "type": "string"
+        },
+        "docket_number": {
+          "description": "The Court's own docket number (e.g. ``25-52``) \u2014 the second half of the key pair the extract and reference joins are checked against",
+          "minLength": 1,
+          "title": "Docket Number",
+          "type": "string"
+        },
+        "input_kind": {
+          "const": "docket-only",
+          "default": "docket-only",
+          "description": "The extract shape the label was read from: the caption, court below and docket entries alone",
+          "title": "Input Kind",
+          "type": "string"
+        },
+        "label": {
+          "description": "The primary ``qp-topic-v0`` label: mandatory, single, and the only field any published count sums over",
+          "enum": [
+            "administrative-law-and-benefit-programs",
+            "business-and-financial-regulation",
+            "civil-procedure",
+            "constitutional-rights",
+            "criminal-law",
+            "election-law",
+            "employment-and-antidiscrimination",
+            "environment-energy-and-property",
+            "firearms",
+            "first-amendment",
+            "habeas-and-postconviction",
+            "immigration",
+            "intellectual-property",
+            "sovereignty-and-foreign-relations",
+            "tax",
+            "unclassifiable"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "secondary": {
+          "anyOf": [
+            {
+              "enum": [
+                "administrative-law-and-benefit-programs",
+                "business-and-financial-regulation",
+                "civil-procedure",
+                "constitutional-rights",
+                "criminal-law",
+                "election-law",
+                "employment-and-antidiscrimination",
+                "environment-energy-and-property",
+                "firearms",
+                "first-amendment",
+                "habeas-and-postconviction",
+                "immigration",
+                "intellectual-property",
+                "sovereignty-and-foreign-relations",
+                "tax",
+                "unclassifiable"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "An advisory second subject for a smuggled question \u2014 never counted, and unpublishable in v0",
+          "title": "Secondary"
+        },
+        "source": {
+          "description": "Where this row's published label came from: the labeler's own call, or the hand reference set's adjudicated label for a reference member",
+          "enum": [
+            "labeler",
+            "reference"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "vehicle": {
+          "default": false,
+          "description": "The petition asks for a GVR in light of a named decision; the label is the underlying subject. Recorded, unpublishable in v0",
+          "title": "Vehicle",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "case_id",
+        "docket_number",
+        "label",
+        "source",
+        "batch"
+      ],
+      "title": "QpTopicPetitionDocketPublishedEntry",
+      "type": "object"
+    },
+    "QpTopicShadow": {
+      "additionalProperties": false,
+      "description": "The deterministic shadow rules' standing disagreement with the agent labeler.\n\nThe rules publish nothing and pre-empt nothing: they are a regression\ntrip-wire, so a drifting labeler shows up as a moving disagreement rate\nbefore it shows up in a published cut. **Only the movement is readable, not\nthe level**: the rules' precision was measured on the reference set and is\nunmeasured on the labeled stream, which is denial-heavy where the reference\nset is grant-enriched \u2014 so a disagreement here is as likely a rule being\nwrong as a labeler being wrong. Compare a run only against another run of the\nsame labeler over the same extract.\n\n``texts`` is the denominator that makes ``fired`` readable: without it a run\nwhose extract covered nothing reports the same clean zeros as a run no rule\nhappened to fire on.",
+      "properties": {
+        "disagreements": {
+          "description": "Of those, texts where the agent label differs from the rule's label",
+          "minimum": 0,
+          "title": "Disagreements",
+          "type": "integer"
+        },
+        "fired": {
+          "description": "Of those, texts exactly one shadow rule fired on",
+          "minimum": 0,
+          "title": "Fired",
+          "type": "integer"
+        },
+        "texts": {
+          "description": "Labeled cases the extract supplied a text for \u2014 the rules' denominator",
+          "minimum": 0,
+          "title": "Texts",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "texts",
+        "fired",
+        "disagreements"
+      ],
+      "title": "QpTopicShadow",
+      "type": "object"
+    },
+    "QpTopicTriangleRow": {
+      "additionalProperties": false,
+      "description": "One row of the ``constitutional-rights`` / ``criminal-law`` / ``civil-procedure`` matrix.\n\nThe row is a reference label; ``counts`` are the labeler's assignments over\nthe same three labels in that fixed order, so ``counts[i]`` of the row for\nlabel *i* is the diagonal. A labeler label from outside the triangle lands\nin ``other``, which keeps every row summing to ``n`` without widening the\nmatrix past the three labels whose boundaries are the error sink.",
+      "properties": {
+        "counts": {
+          "description": "Labeler assignments in the fixed order constitutional-rights, criminal-law, civil-procedure",
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Counts",
+          "type": "array"
+        },
+        "n": {
+          "description": "Compared reference entries carrying this row's label",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "other": {
+          "description": "Compared entries the labeler placed outside the three triangle labels",
+          "minimum": 0,
+          "title": "Other",
+          "type": "integer"
+        },
+        "reference": {
+          "description": "The reference label this row counts",
+          "enum": [
+            "administrative-law-and-benefit-programs",
+            "business-and-financial-regulation",
+            "civil-procedure",
+            "constitutional-rights",
+            "criminal-law",
+            "election-law",
+            "employment-and-antidiscrimination",
+            "environment-energy-and-property",
+            "firearms",
+            "first-amendment",
+            "habeas-and-postconviction",
+            "immigration",
+            "intellectual-property",
+            "sovereignty-and-foreign-relations",
+            "tax",
+            "unclassifiable"
+          ],
+          "title": "Reference",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "counts",
+        "other",
+        "n"
+      ],
+      "title": "QpTopicTriangleRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``data/qp-topics/qp-topics-petition-dockets.json`` \u2014 the ``qp-topic-v2`` docket-read labels.\n\nThe primary label for every petition labeled so far from its docket because\nno questions presented were stored for it. A file of its own, so the\npetition labels file and every reader of it are untouched and this frame's\ngate binds apart. It accrues batch by batch as the other two labels files\ndo, and a reference member publishes the docket-only petition block's hand\nlabel, not the labeler's. ``agreement`` and ``shadow`` describe the most\nrecent run only; ``batches`` keeps every run's figures.\n\nA case can be in this file and, once its questions are stored and labeled,\nin the petition labels file too: a reader takes the label read from the\nquestions where both exist. Written only when this frame's gate passes.\nLabels here are a corpus description, not a prediction claim, and nothing\nfrozen reads them.",
+  "properties": {
+    "agreement": {
+      "$ref": "#/$defs/QpTopicAgreement",
+      "description": "The most recent run's measured agreement with the docket-only petition reference block"
+    },
+    "batches": {
+      "description": "One row per labeling run that contributed, in batch order",
+      "items": {
+        "$ref": "#/$defs/QpTopicBatchEntry"
+      },
+      "title": "Batches",
+      "type": "array"
+    },
+    "cases": {
+      "default": 0,
+      "description": "Labeled petitions across every batch (== len(entries))",
+      "minimum": 0,
+      "title": "Cases",
+      "type": "integer"
+    },
+    "entries": {
+      "description": "One entry per labeled petition, in case_id order, across every batch",
+      "items": {
+        "$ref": "#/$defs/QpTopicPetitionDocketPublishedEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "extract_rule": {
+      "const": "petition-docket-extract-v1",
+      "default": "petition-docket-extract-v1",
+      "description": "The extract rule whose rows every label was read from",
+      "title": "Extract Rule",
+      "type": "string"
+    },
+    "labeler": {
+      "description": "Who assigned the most recent batch's labels \u2014 engine and model. Earlier batches carry their own labeler in `batches`",
+      "minLength": 1,
+      "title": "Labeler",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "shadow": {
+      "$ref": "#/$defs/QpTopicShadow",
+      "description": "The most recent run's shadow-rule counts; a docket-only row carries no text, so no rule fires"
+    },
+    "vocabulary": {
+      "const": "qp-topic-v2",
+      "default": "qp-topic-v2",
+      "description": "The label vocabulary every entry draws from",
+      "title": "Vocabulary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "labeler",
+    "agreement",
+    "shadow"
+  ],
+  "title": "QpTopicPetitionDocketLabels",
+  "type": "object"
+}
