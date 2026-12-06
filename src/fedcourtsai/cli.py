@@ -9369,8 +9369,9 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow
     ``applications`` cuts the application frame's batch by the same rule, from
     the application reference block and the application labels artifact,
     stratified on Term alone. ``petition_dockets`` cuts the docket-only petition
-    frame's, from its reference block and its labels artifact, stratified as
-    the petition frame is.
+    frame's, from its reference block and its labels artifact, on the petition
+    frame's strata but filled newest Term first, which its sidecar records as
+    ``order``.
 
     ``reference_only`` cuts a replicate batch instead: the in-frame reference
     rows alone, with no fill. Neither stand-down applies to it — a replicate
@@ -9429,6 +9430,7 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow
             stratum=stratum,
             seed=seed,
             reference_only=reference_only,
+            newest_first=petition_dockets,
         )
     except qp_topics.QpTopicError as exc:
         typer.echo(f"qp-corpus: {exc}", err=True)
@@ -9521,6 +9523,8 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow
     selected = set(batch.case_ids)
     rows = [row for row in frame if row.case_id in selected]
     metadata = qp_topics.batch_metadata(batch, seed=seed)
+    if petition_dockets:
+        metadata["order"] = "newest-term-first"
     if policy is not None:
         rows = cast(Any, _with_policy(rows, frame, policy))
         # `rows` is the whole extract, the count the label step holds the
@@ -9546,7 +9550,10 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow
         )
     typer.echo(
         qp_topics.render_batch(
-            batch, seed=seed, strata="Term" if applications else "Term x fee class"
+            batch,
+            seed=seed,
+            strata="Term" if applications else "Term x fee class",
+            newest_first=petition_dockets,
         ),
         err=True,
     )

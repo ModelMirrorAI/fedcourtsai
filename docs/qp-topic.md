@@ -678,10 +678,15 @@ labels have no row, so the block cannot measure a labeler on them.
 writes the extract, held to the petitions with a committed event directory
 under the data root, which are the ones a published surface lists. It is
 batched by the petition frame's rule against this block and this frame's own
-labels file, stratified on Term and fee class under its own seed, with the
-same sidecar and the same refusals; it takes neither `--all` nor
-`--reference-only`. `fedcourts qp-topics --frame petition-dockets` measures a
-batch against the block under the same gate and accrues
+labels file, under its own seed, with the same sidecar and the same refusals;
+it takes neither `--all` nor `--reference-only`. One clause differs: the fill
+goes to the newest Term's unlabeled petitions first and works back a Term at
+a time, split across a Term's fee classes in proportion, because these labels
+serve a weekly reader of the current Term and the back Terms are several
+batches deep. A batch is therefore not a sample of the frame's Term mix, and
+its strata say which Terms it took; agreement is measured on the block, which
+every batch carries whole. `fedcourts qp-topics --frame petition-dockets`
+measures a batch against the block under the same gate and accrues
 `data/qp-topics/qp-topics-petition-dockets.json`, every row stamped
 `docket-only`. A reference member publishes the block's label.
 

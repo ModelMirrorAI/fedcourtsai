@@ -348,3 +348,86 @@ def test_the_batch_summary_names_the_frames_own_seed_and_strata() -> None:
     )
     assert "seed 'qp-topic-v2:petition-docket-batch-order'), stratified by Term:" in rendered
     assert "stratified by Term x fee class:" in qp_topics.render_batch(batch)
+
+
+def test_the_fill_takes_the_newest_term_before_any_older_one() -> None:
+    frame = (
+        [(f"scotus/{n}", f"26-{n}") for n in range(1, 4)]
+        + [(f"scotus/{n}", f"25-{n}") for n in range(10, 16)]
+        + [(f"scotus/{n}", f"25-{5000 + n}") for n in range(20, 26)]
+        + [(f"scotus/{n}", f"24-{n}") for n in range(30, 40)]
+        + [("scotus/99", "23-99")]
+    )
+    reference = QpTopicPetitionDocketReference(
+        cases=1,
+        entries=[{"case_id": "scotus/99", "docket_number": "23-99", "label": "tax"}],
+    )
+
+    def cut(newest_first: bool) -> dict[str, int]:
+        batch = qp_topics.derive_label_batch(
+            frame=frame,
+            reference=reference,
+            labeled=set(),
+            ceiling=8,
+            seed=qp_topics.PETITION_DOCKET_BATCH_ORDER_SEED,
+            newest_first=newest_first,
+        )
+        assert (batch.reference_rows, batch.fill) == (1, 7)
+        return {row.key: row.selected for row in batch.strata}
+
+    # All three 2026 rows, then the 2025 Term's four seats split evenly across
+    # its two fee classes, and nothing from 2024.
+    assert cut(True) == {"2024/paid": 0, "2025/ifp": 2, "2025/paid": 2, "2026/paid": 3}
+    proportional = cut(False)
+    assert proportional["2024/paid"] > 0
+    assert proportional["2026/paid"] < 3
+    batch = qp_topics.derive_label_batch(
+        frame=frame, reference=reference, labeled=set(), ceiling=8, newest_first=True
+    )
+    assert "newest Term first, by Term x fee class:" in qp_topics.render_batch(
+        batch, newest_first=True
+    )
+
+
+def test_the_command_fills_the_newest_term_first_and_says_so(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    data_root = _seed(tmp_path, monkeypatch)
+    newer = range(101, 104)
+    with corpus.connect(corpus.corpus_db_path(tmp_path / "corpus")) as conn:
+        corpus.upsert_rows(
+            conn,
+            [
+                corpus.CorpusRow(
+                    case_id=f"scotus/{number}",
+                    court="scotus",
+                    docket_number=f"26-{number}",
+                    case_name="Jane Doe v. Pamela Bondi, Attorney General",
+                    last_live_polled=date(2026, 12, 1),
+                )
+                for number in newer
+            ],
+        )
+        for number in newer:
+            corpus.upsert_snapshot(
+                conn,
+                f"scotus/{number}",
+                date(2026, 12, 1),
+                {"ProceedingsandOrder": [{"Date": "Oct 09 2026", "Text": FILED}]},
+            )
+        conn.commit()
+    for number in newer:
+        (court_cases_dir(data_root, "scotus") / str(number)).mkdir(parents=True)
+    # Room for the block and three more rows, with six unlabeled across two Terms.
+    monkeypatch.setattr(qp_topics, "LABEL_ROW_CEILING", len(REFERENCE) + 3)
+
+    out, result = _extract(tmp_path)
+
+    assert result.exit_code == 0, result.output
+    sidecar = json.loads(out.with_suffix(".batch.json").read_text())
+    assert sidecar["order"] == "newest-term-first"
+    assert {row["stratum"]: (row["pool"], row["selected"]) for row in sidecar["strata"]} == {
+        "2025/paid": (3, 0),
+        "2026/paid": (3, 3),
+    }
+    assert "newest Term first, by Term x fee class:" in result.output
