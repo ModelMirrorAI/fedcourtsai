@@ -11842,7 +11842,7 @@ class AiCaseActivity(_Strict):
         return self
 
 
-QpTopicFrame = Literal["petitions", "applications", "alignment-sides"]
+QpTopicFrame = Literal["petitions", "applications", "petition-dockets", "alignment-sides"]
 QpTopicRunOutcome = Literal["published", "refused", "incomplete", "replicate"]
 
 

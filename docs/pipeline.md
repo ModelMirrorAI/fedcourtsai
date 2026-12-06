@@ -46,7 +46,7 @@ token or role, so privilege and outside reachability stay disjoint — see
 | `run-backtest`   | biweekly schedule (even ISO weeks, Sat 06:23 UTC — pinned cert parameters over the paid population, spends only on the manual `review` release), manual dispatch (replay/engine/limit/terms params; `replay: merits` replays the predictors over decided argued cases at the merits grant and briefed moments instead, dispatch only; `replay: cert-compare` / `merits-compare` replay one predictor against the model `candidate` names, dispatch only; `replay: salience-gate` runs the token-free gate replay instead of the predictors) | Claude Code + Codex + Gemini (replay) |
 | `run-ops`        | daily schedule (ops report, weekly performance digest on the run summary, public status snapshot, prediction-reading digest), manual | script (no agent)    |
 | `post-public-update` | weekly schedule (Mon 12:57 UTC), manual dispatch (`week`; re-dispatching a missed week is safe, since the post is idempotent per week) | script (no agent); creates up to three Buttondown drafts (the Court update, the forecasts update and the AI-cases update), never sends |
-| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Tue 09:08 UTC, applications Wed 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
+| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Tue 09:08 UTC, applications Wed 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-label-petition-dockets`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
 | `summarize`      | daily schedule (03:43 UTC), manual dispatch (`limit`); every run spends only on the `review` release, or on auto-release within the trailing spend budget (*Auto-release*) | script; one Messages API call per case (two when a rejected response is retried), no tools and no agent |
 | `integration-test` | manual dispatch + daily canary  | script; engine-smoke runs one real agent cell, engine-actions-smoke one boot probe per engine (the canary), engine-tool-smoke one tool probe per engine, each repro-family scenario one real cell against its pinned record, and qp-labeler-smoke one labeling agent over a synthetic extract |
 | `corpus-check`   | schedule every 30 minutes (:19, :49), input-less manual dispatch; a check of PR code runs only on the maintainer's `corpus-check` approval, an allowlisted `at: main` query unapproved under `corpus-check-auto` | script — the PR's own declared command, or `main`'s code for an `at: main` query (no agent) |
@@ -927,6 +927,14 @@ queues behind the production run of the same mode. The modes:
   naming its frame. A mode value rather than a dispatch input,
   because the inputs are near GitHub's cap. Its first run belongs on a
   `staging` ref, where the publish job is fenced as for the petition mode.
+- **`qp-topic-label-petition-dockets`** (dispatch only) is the same jobs over
+  the docket-only petition frame under `qp-topic-v2`: the extract is
+  `qp-corpus --frame petition-dockets`, the listed petitions with no stored
+  questions presented, cut newest Term first; the measurement is against the
+  docket-only petition reference block; and the PR lands
+  `data/qp-topics/qp-topics-petition-dockets.json` on its own fixed branch,
+  `qp-topics/petition-dockets-refresh`. Its first run belongs on a `staging`
+  ref, where the publish job is fenced as for the petition mode.
 - **`qp-topic-replicate`** and **`qp-topic-replicate-applications`**
   (dispatch only) are one reference-only replicate of the petition or
   application labeler ([qp-topic.md](qp-topic.md), *Replicates: how far one
@@ -2472,8 +2480,9 @@ The mechanics:
   candidate (`promote/…`), or a non-feature
   lane (the collect run branches, the maintainer's cleanup sweep, the
   metrics-refresh, cert-backtest, merits-backtest and salience-replay PRs,
-  the qp-topic labeling runs' `qp-topics/refresh` and
-  `qp-topics/applications-refresh` PRs, the side coder's
+  the qp-topic labeling runs' `qp-topics/refresh`,
+  `qp-topics/applications-refresh` and `qp-topics/petition-dockets-refresh`
+  PRs, the side coder's
   `merits-alignment/side-codes` PR and the frozen fit's
   `merits-alignment/fits` PR, the case-summary lane's
   `summaries/refresh` PR, the big-case board's

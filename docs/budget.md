@@ -128,7 +128,8 @@ are the feeds' whole model spend.
 headless Claude Code session labels a batch of up to 1,200 questions-presented
 texts, weekly per frame (petitions and applications) behind the `review` hold
 or its budgeted auto-release, and standing down on a week with nothing new to
-label. Measured basis: a full 1,200-row petitions batch at the default
+label; the docket-only petition frame runs on dispatch alone, priced on the
+same per-row table and not yet measured. Measured basis: a full 1,200-row petitions batch at the default
 `claude-opus-5-5` has run at $8.87, $9.00 and $9.09 on the spend record (and
 at $10.01 before the record began), an application batch of 668 to 1,068 rows
 at $6.12 to $7.48; at `claude-fable-5` two full batches ran at $37.48 and

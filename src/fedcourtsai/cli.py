@@ -9904,7 +9904,7 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
             help="`petitions`: the questions-presented frame (qp-topic-v0). "
             "`applications`: the live slice's non-extension application dockets "
             "(qp-topic-v1), pre-disposition text only. `petition-dockets`: the "
-            "petitions with a committed event directory and no stored questions "
+            "petitions with a committed case directory and no stored questions "
             "(qp-topic-v2), read from the docket. All are batched.",
         ),
     ] = "petitions",
@@ -10001,7 +10001,7 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
     **``--frame petition-dockets``** extracts the docket-only petition frame a
     ``qp-topic-v2`` labeler reads
     (:mod:`~fedcourtsai.pipeline.petition_docket_topics`): the petitions with a
-    committed event directory under the data root whose questions presented
+    committed case directory under the data root whose questions presented
     are not stored, each row carrying the caption, the court below and the
     docket entries dated before the Court's answer. It is batched by the same
     rule against the docket-only petition reference block and its own labels
@@ -10438,6 +10438,16 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
     typer.echo(f"qp-topics: gate passed -> {destination}")
 
 
+def _listed_petition(listed: Path, case_id: str, docket_number: str) -> bool:
+    """Whether an extract row names a SCOTUS case directory and a readable docket number."""
+    court, _, docket_id = case_id.partition("/")
+    if court != "scotus" or not docket_id.isascii() or not docket_id.isdigit():
+        return False
+    if parse_scotus_docket_number(corpus.strip_docket_annotation(docket_number)) is None:
+        return False
+    return (listed / docket_id).is_dir()
+
+
 def _qp_topics_petition_dockets(
     settings: Settings,
     labels: Path,
@@ -10462,9 +10472,25 @@ def _qp_topics_petition_dockets(
             raise qp_topics.QpTopicError(
                 f"{texts}: not a petition-dockets extract (input kinds {sorted(kinds)})"
             )
+        extract = qp_topics.read_texts(texts)
+        # The frame is the listed petitions, and the extract is a file the
+        # labeler could have rewritten: a row is published only where its
+        # case has a directory under the data root and its docket number
+        # reads as one, so the labels file names nothing the tree does not.
+        listed = court_cases_dir(settings.data_root, "scotus")
+        unlisted = sorted(
+            case_id
+            for case_id, row in extract.items()
+            if not _listed_petition(listed, case_id, row.docket_number)
+        )
+        if unlisted:
+            raise qp_topics.QpTopicError(
+                f"{texts}: {len(unlisted)} row(s) name no listed petition "
+                f"(first: {unlisted[0][:80]!r})"
+            )
         artifact = qp_topics.build_petition_docket_labels(
             entries=qp_topics.read_label_lines(labels),
-            texts=qp_topics.read_texts(texts),
+            texts=extract,
             reference=read_model(reference_path, QpTopicPetitionDocketReference),
             labeler=labeler,
             prior=prior,

@@ -431,3 +431,31 @@ def test_the_command_fills_the_newest_term_first_and_says_so(
         "2026/paid": (3, 3),
     }
     assert "newest Term first, by Term x fee class:" in result.output
+
+
+@pytest.mark.parametrize(
+    ("case_id", "docket_number"),
+    [
+        ("scotus/15", "25-115"),  # in the corpus, with no case directory
+        ("scotus/NOT-LISTED free text", "25-101"),
+        ("ca9/1", "25-101"),
+        (None, "arbitrary agent string"),
+    ],
+)
+def test_a_row_that_names_no_listed_petition_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case_id: str | None, docket_number: str
+) -> None:
+    data_root = _seed(tmp_path, monkeypatch)
+    out, result = _extract(tmp_path)
+    assert result.exit_code == 0, result.output
+    rows = json.loads(out.read_text())
+    # Swap one non-reference row at a constant count, as a rewritten extract would.
+    target = next(r for r in rows if int(r["case_id"].split("/")[1]) not in REFERENCE)
+    target["case_id"], target["docket_number"] = case_id or target["case_id"], docket_number
+    out.write_text(json.dumps(rows))
+
+    measured = _measure(out, _label(tmp_path, out, miss=0))
+
+    assert measured.exit_code == 1
+    assert "name no listed petition" in measured.output
+    assert not qp_topics.petition_docket_labels_path(data_root).exists()

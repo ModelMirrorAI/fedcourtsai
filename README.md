@@ -60,7 +60,7 @@ tool-usage roll-up, the metrics refresh, the daily big-case board, the weekly
 public update history, the
 labeling lane (the only modes that run an agent: the qp-topic labeler per
 frame and the merits side coder weekly behind the `review` hold, the
-replicates dispatch-only), the adverse-order scan
+docket-only petition frame and the replicates dispatch-only), the adverse-order scan
 of CourtListener's RECAP index, the weekly AI-watchlist candidate and
 follow-on docket checks, the weekly merits coverage check against the
 Court's Granted & Noted list, the daily order-list reconciliation, and the
@@ -348,7 +348,9 @@ required checks pass, the `paths` jail among them. That file **accrues**: the la
 each run labels a derived batch and the artifact is the union of every batch,
 carrying a per-batch ledger of who labeled what. `qp-topics-applications.json`
 is the same kind of file for the emergency-application frame, written by the
-`qp-topic-label-applications` mode. Full
+`qp-topic-label-applications` mode, and `qp-topics-petition-dockets.json` for
+the listed petitions with no stored questions, written by the
+`qp-topic-label-petition-dockets` mode. Full
 design: [`docs/data-pipeline.md`](docs/data-pipeline.md).
 
 ## Develop

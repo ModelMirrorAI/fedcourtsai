@@ -6093,6 +6093,41 @@ def test_the_application_labeling_mode_reads_its_frame_off_the_mode_alone() -> N
     assert "needs.qp-topic-resolve.outputs.frame == 'applications'" in branch
 
 
+def test_the_docket_only_petition_mode_is_a_third_frame_of_the_labeling_lane() -> None:
+    """`qp-topic-label-petition-dockets` reuses the lane and differs only by frame.
+
+    The resolve job maps the mode to the `petition-dockets` frame and its own
+    labels file, with no cron; the measure composite admits the frame; and the
+    extract's pending-batch read and the publish job name the frame's own fixed
+    branch, which the labels jail and the `paths` and `main-base` selectors know.
+    """
+    wf = _load("run-analytics.yml")
+    triggers = wf.get("on") or wf.get(True) or {}
+    mode = "qp-topic-label-petition-dockets"
+    assert mode in triggers["workflow_dispatch"]["inputs"]["mode"]["options"]
+    resolve = wf["jobs"]["qp-topic-resolve"]
+    assert f"inputs.mode == '{mode}'" in _norm(resolve["if"])
+    run = next(s for s in resolve["steps"] if s.get("id") == "resolve")["run"]
+    assert f"{mode}) frame=petition-dockets; labels=qp-topics-petition-dockets.json ;;" in run
+    assert f"mode={mode}; scheduled=true" not in run
+    branch_name = "qp-topics/petition-dockets-refresh"
+    carry = next(s for s in wf["jobs"]["qp-topic-extract"]["steps"] if s.get("id") == "carry")
+    publish = next(
+        s
+        for s in wf["jobs"]["qp-topic-publish"]["steps"]
+        if s.get("name") == "Open or update the labels PR, and merge it once green"
+    )
+    clause = f"needs.qp-topic-resolve.outputs.frame == 'petition-dockets' && '{branch_name}'"
+    for step in (carry, publish):
+        assert clause in _norm(step["env"]["BRANCH"])
+    assert LABEL_BRANCHES[branch_name] == "data/qp-topics/qp-topics-petition-dockets.json"
+    ci = (REPO_ROOT / ".github/workflows/ci.yml").read_text()
+    assert f"|{branch_name}|" in ci
+    assert f"github.head_ref == '{branch_name}'" in ci
+    action = (REPO_ROOT / ".github/actions/qp-topic-measure/action.yml").read_text()
+    assert "petitions|applications|petition-dockets) ;;" in action
+
+
 def test_a_replicate_mode_labels_the_reference_alone_and_publishes_no_labels() -> None:
     """The two replicate modes reuse the labeling lane with one switch, `replicate`.
 

@@ -449,8 +449,9 @@ this policy.
     assert-refresh-paths` (the regenerated artifacts, written); `summarize`'s
     `summaries/refresh` branch runs `fedcourts summary-paths --strict
     --any-withdrawal` (summary files written, case summaries deleted); and the
-    labeling branches `qp-topics/refresh`, `qp-topics/applications-refresh` and
-    `merits-alignment/side-codes` run `fedcourts assert-label-paths` (that
+    labeling branches `qp-topics/refresh`,
+    `qp-topics/applications-refresh`, `qp-topics/petition-dockets-refresh`
+    and `merits-alignment/side-codes` run `fedcourts assert-label-paths` (that
     frame's labels file, written, and spend records, added) — one bounded diff
     per lane, so no unattended merge can carry code, config or a workflow.
     Those three newer lanes publish model output a human no longer reads before
@@ -2361,7 +2362,7 @@ understood: on a bucket of only public court-derived objects, `ListBucket` lets
 a holder *enumerate* the ingested-set extent — the compilation extent, the same
 boundary `data/scope/scope.json` withholds from the committed public surface
 (it can enumerate keys for ingested-but-unpublished dockets). The stated,
-bounded exception to that boundary covers exactly eight committed artifacts,
+bounded exception to that boundary covers exactly nine committed artifacts,
 all argued and accepted in `docs/qp-topic.md` and nowhere else: the three
 emergency-docket analytics references under `src/fedcourtsai/` (the
 policy-area labels, the policy keys, and the scope rule's hand reading), which
@@ -2376,7 +2377,9 @@ disposition strata and complete only for the applications pending at the draw
 and those with a stored application document; and the `qp-topic-v2`
 docket-only petition reference block, a hash-drawn sample of decided
 petitions with no stored questions presented, every one of which already has
-a directory under `data/cases`.
+a directory under `data/cases`, and the accrued `qp-topic-v2` labels file over
+the listed petitions with no stored questions presented, whose measure command
+publishes a row only for a case that has such a directory.
 Each labels file's extent is bounded by its **frame**, not by
 the extract ceiling: a labels file accumulates one batch a dispatch and
 converges on the whole frame, so it tracks corpus growth in that scope and the
@@ -2386,11 +2389,12 @@ That is a real widening over a single capped cut, and it is accepted on the
 ground already argued in `docs/qp-topic.md`: the frames' *contents* are public
 dockets, named on the Court's own site, and no QP or application text is
 republished — while their *membership* (which of those dockets this pipeline
-holds a QP text for, or holds at all, for the application frame) is
+holds a QP text for; holds at all, for the application frame; or, among the
+listed petitions, holds no QP text for) is
 the compilation extent, derivable from no public source, and disclosing exactly
 that is what the compilation-extent exception buys. Nothing further comes from history-differencing
 here, because the file's own accrual makes the union readable at HEAD. Each but
-the docket-only petition block names
+the docket-only petition pair, its block and its labels file, names
 ingested-but-unpublished dockets by public docket number; the reference set's
 membership is outcome-conditioned (presence predicts a cert grant), the labels
 file's is fetch- **and scope-**conditioned (a questions-presented document is
@@ -2404,7 +2408,11 @@ absence from the block says an application was decided at the draw (a
 fact the Court's docket page states), and nothing finer, since its granted
 applications are sampled. The docket-only petition block's membership is
 fetch-conditioned and not outcome-conditioned: it says a petition's questions
-were not stored at the draw, for dockets the ledger already names. The three
+were not stored at the draw, for dockets the ledger already names. The
+docket-only petition labels file says the same of each listed petition when
+its batch was cut; since stored questions are grant-enriched, a row there is
+weakly non-grant-correlated, which is the petition labels file's signal read
+from the other side. The three
 analytics references are
 population-conditioned, not outcome-conditioned: differenced against the
 application labels file, they reveal at most which applications are
@@ -2414,7 +2422,9 @@ artifacts under the same one-day window, publicly downloadable on this
 repository: its extract, riding between the mode's two jobs (stored petition
 text on the petition frame; on the application frame each application's
 caption, court below, pre-disposition docket entries and stored application
-text, argued with the application extract in `docs/qp-topic.md`); the
+text, and on the docket-only petition frame each listed petition's caption,
+court below and pre-disposition docket entries, both argued with the
+application extract in `docs/qp-topic.md`); the
 labeler's scanned turn-by-turn transcript, which embeds the same text plus the
 agent's own turns; and the scanned labels the run wrote, which
 republish no petition text and name the same population the committed

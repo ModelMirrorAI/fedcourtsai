@@ -42,9 +42,11 @@ inputs:
   frame:
     description: >
       Which frame the labels cover: `petitions` (measured against the reference
-      set, accrued into `qp-topics.json`) or `applications` (measured against
+      set, accrued into `qp-topics.json`), `applications` (measured against
       the application reference block, accrued into
-      `qp-topics-applications.json`). Defaults to the petition frame, which is
+      `qp-topics-applications.json`) or `petition-dockets` (measured against
+      the docket-only petition reference block, accrued into
+      `qp-topics-petition-dockets.json`). Defaults to the petition frame, which is
       what the integration-test scenario labels.
     required: false
     default: petitions
@@ -165,7 +167,7 @@ runs:
           extra+=(--replicate-out "$REPLICATE_OUT" --prompt-file "$PROMPT_FILE")
         fi
         case "$QP_FRAME" in
-          petitions|applications) ;;
+          petitions|applications|petition-dockets) ;;
           *)
             echo "::error::unknown qp-topic frame: ${QP_FRAME}"
             exit 1
@@ -200,6 +202,14 @@ runs:
             echo "are instances of the labeler's own model. Not quotable until an"
             echo "independent rater has checked it (see the Applications section"
             echo "of docs/qp-topic.md)."
+          elif [ "$QP_FRAME" = petition-dockets ]; then
+            echo "### qp-topic-v2 docket-only petition labeling run"
+            echo
+            echo "Agreement with the docket-only petition reference block's"
+            echo "majority labels, not accuracy: its blind raters are instances"
+            echo "of the labeler's own model. Not quotable until an independent"
+            echo "rater has checked it (see the Petitions with no stored"
+            echo "questions section of docs/qp-topic.md)."
           else
             echo "### qp-topic-v0 labeling run"
             echo
