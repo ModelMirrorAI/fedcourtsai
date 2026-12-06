@@ -979,21 +979,35 @@ def test_the_public_update_poster_refuses_any_ref_but_main_first(job_name: str) 
 
 
 def test_the_combined_email_switch_hands_the_week_to_exactly_one_shape() -> None:
-    """Each per-feed job stops before its post while the switch is `true`, and
-    the combined job stops before its post while it is anything else, all four
-    reading the same variable, so one run drafts one shape."""
+    """Each per-feed job stops before its post while the switch is `true` or
+    `choices`, and the combined job stops before its post while it is anything
+    else, all four reading the same variable, so one run drafts one shape."""
     jobs = _jobs(_load("post-public-update.yml"))
+    handed = 'if [ "${COMBINED}" = "true" ] || [ "${COMBINED}" = "choices" ]; then'
     for job_name, command, stop in (
-        ("post", "post-court-update", 'if [ "${COMBINED}" = "true" ]; then'),
-        ("post-forecasts", "post-public-update", 'if [ "${COMBINED}" = "true" ]; then'),
-        ("post-ai-cases", "post-ai-cases-update", 'if [ "${COMBINED}" = "true" ]; then'),
-        ("post-weekly", "post-weekly-email", 'if [ "${COMBINED}" != "true" ]; then'),
+        ("post", "post-court-update", handed),
+        ("post-forecasts", "post-public-update", handed),
+        ("post-ai-cases", "post-ai-cases-update", handed),
+        ("post-weekly", "post-weekly-email", 'elif [ "${COMBINED}" != "true" ]; then'),
     ):
         (step,) = [s for s in _steps(jobs[job_name]) if f"fedcourts {command} " in s.get("run", "")]
         assert step["env"]["COMBINED"] == "${{ vars.COMBINED_WEEKLY_EMAIL }}", job_name
         run = step["run"]
         assert stop in run, job_name
         assert run.index(stop) < run.index(f"fedcourts {command} "), job_name
+    # The narrowed shape is chosen by the one value, before the stop.
+    weekly = next(s for s in _steps(jobs["post-weekly"]) if s.get("id") == "draft")["run"]
+    chosen = 'if [ "${COMBINED}" = "choices" ]; then\n  shape=(--by-choices)\n'
+    assert chosen in weekly
+    assert weekly.index(chosen) < weekly.index('elif [ "${COMBINED}" != "true" ]; then')
+    # The chosen shape reaches the post, and the persona step reads it back.
+    assert '"${shape[@]}" > post.txt' in weekly
+    assert 'echo "shape=${shape[*]}" >> "$GITHUB_OUTPUT"' in weekly
     render = _steps(jobs["post-weekly"])[-1]
     assert "weekly-email --week" in render["run"]
+    assert render["env"]["SHAPE"] == "${{ steps.draft.outputs.shape }}"
+    narrowed = 'if [ "${SHAPE}" = "--by-choices" ]; then'
+    assert narrowed in render["run"]
+    then = render["run"].split(narrowed)[1].split("else")[0]
+    assert "--personas --by-choices" in then
     assert "BUTTONDOWN_API_KEY" not in str(render.get("env"))

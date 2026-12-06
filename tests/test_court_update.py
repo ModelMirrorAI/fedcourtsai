@@ -606,5 +606,5 @@ def test_the_cli_renders_dry_runs_and_skips_an_empty_week(
 
 
 def test_the_footer_says_what_the_update_covers_and_who_wrote_the_descriptions() -> None:
-    assert "not every matter" in court_update._FOOTER
-    assert "written by an AI model" in court_update._FOOTER
+    assert "not every matter" in court_update.FOOTER
+    assert "written by an AI model" in court_update.FOOTER
