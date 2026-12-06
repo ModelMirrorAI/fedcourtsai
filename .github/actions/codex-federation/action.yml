@@ -1,8 +1,9 @@
-name: Codex federated sign-in for a codex-action step
+name: Codex federated sign-in
 description: >-
   Start the Responses API proxy codex-action would start, signed in by
   workload identity federation rather than by a key, so the codex step that
-  follows holds no OpenAI credential at all. The proxy is the pinned codex
+  follows holds no OpenAI credential at all: a codex-action step, or a step
+  that runs the bare CLI through the runner seam. The proxy is the pinned codex
   CLI's own (`codex responses-api-proxy --github-oidc`): it asks GitHub for the
   job's OIDC token under the audience the OpenAI workload identity provider
   names, exchanges it for a short-lived access token for the mapped service
@@ -19,6 +20,13 @@ description: >-
   on the steps that point codex at the proxy and reaches no process that
   speaks to OpenAI.
 
+  How a bare-CLI caller comes to use it: it names no `codex-user`, so there
+  is no account whose home the file belongs in. The action then keeps the
+  server-info file in its own directory and reports the proxy's `port`, which
+  the caller passes to the step that runs the cells; the runner seam
+  (`pipeline/runner.py`) points each `codex exec` at that port as a model
+  provider of its own, and the step is given no key.
+
   The switch is the bound environment's three federation variables, passed in
   this step's env: the provider, the service account and the audience. With
   none of them set the action does nothing and reports `started=false`, and
@@ -30,18 +38,26 @@ description: >-
   The job needs `id-token: write`. The request credential GitHub gives the job
   for minting OIDC tokens goes to the proxy on stdin and is taken out of its
   environment, as codex-action does with a key. The proxy runs as the runner
-  user, and the codex account is a separate one that cannot read its memory.
+  user. Under codex-action the codex account is a separate one that cannot
+  read its memory; a bare-CLI cell runs as the runner user too, which is the
+  co-residency those jobs already state: the request credential the proxy
+  holds is one every step of such a job holds and dies with the job, and the
+  token it exchanges expires within minutes.
   Run it after `codex-user-setup`, which creates the account, the empty
-  server-info file and the pinned CLI this starts.
+  server-info file and the pinned CLI this starts, or, for a bare-CLI caller,
+  after the `engine-cli` step that installs the pinned CLI.
 
 inputs:
   codex-user:
-    description: The UNIX account codex runs as (the codex step's `codex-user`).
-    required: true
+    description: >-
+      The UNIX account codex runs as (the codex step's `codex-user`). Empty
+      for a bare-CLI caller, which reads the `port` output instead.
+    required: false
+    default: ""
   cli-prefix:
     description: >-
-      The npm prefix `codex-user-setup` installed the pinned codex CLI into
-      (its `cli-prefix` output).
+      The npm prefix the pinned codex CLI is installed into: the `cli-prefix`
+      output of `codex-user-setup`, or the `prefix` output of `engine-cli`.
     required: true
 
 outputs:
@@ -50,6 +66,11 @@ outputs:
       "true" when the federated proxy is up and codex-action will use it;
       "false" when the environment holds no federation variables.
     value: ${{ steps.start.outputs.started }}
+  port:
+    description: >-
+      The localhost port the federated proxy answers on; empty when it did
+      not start. A bare-CLI caller hands it to the runner seam.
+    value: ${{ steps.start.outputs.port }}
 
 runs:
   using: composite
@@ -66,7 +87,10 @@ runs:
         account="${OPENAI_SERVICE_ACCOUNT_ID:-}"
         audience="${OPENAI_WIF_AUDIENCE:-}"
         if [ -z "$provider" ] && [ -z "$account" ] && [ -z "$audience" ]; then
-          echo "started=false" >> "$GITHUB_OUTPUT"
+          {
+            echo "started=false"
+            echo "port="
+          } >> "$GITHUB_OUTPUT"
           echo "Codex federation is not configured for this environment; the codex step signs in with the key"
           exit 0
         fi
@@ -89,14 +113,21 @@ runs:
           echo "::error::expected one native codex binary under $CLI_PREFIX, found ${#found[@]}"
           exit 1
         fi
-        # codex-action derives this path from the account's home and the run
-        # id; codex-user-setup pre-creates it empty. A filled file here means
-        # a proxy this job did not start, which is not one to sign a cell in
-        # through.
-        server_info="/home/$CODEX_USER/.codex/${GITHUB_RUN_ID}.json"
-        if [ ! -f "$server_info" ] || [ -s "$server_info" ]; then
-          echo "::error::expected the empty server-info file codex-user-setup creates at $server_info"
-          exit 1
+        dir="$RUNNER_TEMP/codex-federation"
+        if [ -n "$CODEX_USER" ]; then
+          # codex-action derives this path from the account's home and the run
+          # id; codex-user-setup pre-creates it empty. A filled file here means
+          # a proxy this job did not start, which is not one to sign a cell in
+          # through.
+          server_info="/home/$CODEX_USER/.codex/${GITHUB_RUN_ID}.json"
+          if [ ! -f "$server_info" ] || [ -s "$server_info" ]; then
+            echo "::error::expected the empty server-info file codex-user-setup creates at $server_info"
+            exit 1
+          fi
+        else
+          # A bare-CLI caller: no account's home to announce the proxy in, so
+          # the file stays in this action's own directory, created below.
+          server_info="$dir/server-info.json"
         fi
         # What a refused sign-in is compared against. The proxy reports a
         # refusal as a status code alone, so on a failed start this mints one
@@ -138,10 +169,12 @@ runs:
             "$dir/exchange.json" 2>/dev/null | cut -c1-800 || echo "  a body that is not JSON"
           rm -f "$dir/exchange.json"
         }
-        dir="$RUNNER_TEMP/codex-federation"
         rm -rf "$dir"
         umask 077
         mkdir -p "$dir/home"
+        if [ -z "$CODEX_USER" ]; then
+          : > "$server_info"
+        fi
         # The subshell replaces itself with the proxy, so no shell keeps the
         # request credential for the proxy's lifetime; `env -u` keeps a second
         # copy out of the proxy's environment. The proxy reads no config: its
@@ -161,7 +194,8 @@ runs:
         ) > "$dir/proxy.log" 2>&1 &
         pid=$!
         for _ in $(seq 1 60); do
-          if [ -s "$server_info" ] || ! kill -0 "$pid" 2>/dev/null; then
+          # Ready is a parsed port, not a first byte: the port is read below.
+          if jq -e '.port' "$server_info" >/dev/null 2>&1 || ! kill -0 "$pid" 2>/dev/null; then
             break
           fi
           sleep 1
@@ -176,7 +210,15 @@ runs:
           echo "::error::the Responses API proxy did not start under workload identity; the codex step would have no sign-in, so the job stops here"
           exit 1
         fi
+        port="$(jq -er '.port | select(type == "number" and . >= 1 and . <= 65535 and . == floor)' "$server_info")" || {
+          kill "$pid" 2>/dev/null || true
+          echo "::error::the Responses API proxy announced no usable port; the job stops here"
+          exit 1
+        }
         sudo chown root "$server_info"
         sudo chmod 444 "$server_info"
-        echo "started=true" >> "$GITHUB_OUTPUT"
+        {
+          echo "started=true"
+          echo "port=$port"
+        } >> "$GITHUB_OUTPUT"
         echo "Codex federation configured: Responses API proxy signed in by workload identity"

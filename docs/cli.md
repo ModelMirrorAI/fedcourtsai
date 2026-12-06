@@ -462,4 +462,8 @@ variable itself, so the runner feeds it to `codex login --with-api-key`
 (over stdin) before each cell — into a run-scoped temp `CODEX_HOME`, so your
 `~/.codex` subscription login is never touched; unset the variable to use an
 existing `codex login` instead, and an explicitly exported `CODEX_HOME` wins
-over the run-scoped default. For Gemini, set `GEMINI_API_KEY`.
+over the run-scoped default. In CI, a workflow's `codex-federation` step
+stands up a localhost proxy that signs in by workload identity and names its
+port in `FEDCOURTS_CODEX_PROXY_PORT`; the runner then points `codex exec` at
+that port, runs no login, and refuses a key set beside it. For Gemini, set
+`GEMINI_API_KEY`.

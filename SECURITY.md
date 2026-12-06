@@ -42,9 +42,13 @@ runbook, [docs/security.md](docs/security.md).
   workload identity federation* in [docs/security.md](docs/security.md)). The
   Claude cells this repo drives through the bare CLI — the back-test's
   replays and the integration suite's engine-smoke cascade — federate the same
-  way, from a token file the `claude-federation` composite keeps fresh. The
-  engines this repo drives directly — Gemini everywhere, and Codex and Gemini
-  in the back-test and the integration suite's engine smoke — are the
+  way, from a token file the `claude-federation` composite keeps fresh, and
+  its bare-CLI Codex cells sign in through the same federated proxy as the
+  codex-action cells wherever the environment federates Codex, holding the
+  key only where it does not. The
+  engines this repo drives directly — Gemini everywhere, and Codex
+  in the back-test and the integration suite's engine smoke in an environment
+  that does not federate it — are the
   exception: their key is a scoped step env on the agent
   step, so the control there is the Gemini
   CLI's own sanitizer, which strips every env var it has not been asked to
