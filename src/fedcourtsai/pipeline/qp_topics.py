@@ -503,6 +503,27 @@ def _apportion(sizes: Mapping[str, int], quota: int) -> dict[str, int]:
     return base
 
 
+def _apportion_newest_first(sizes: Mapping[str, int], quota: int) -> dict[str, int]:
+    """Spend ``quota`` on the newest Term's strata first, then each Term back in turn.
+
+    A stratum key's Term is the text before its first ``/``; a key that carries
+    none (:data:`UNPARSED_STRATUM`) is filled last. Inside one Term the seats
+    are split across its strata by :func:`_apportion`, so a Term the quota covers
+    is taken whole and the one it runs out in keeps its own proportions.
+    """
+    terms: dict[str, dict[str, int]] = {}
+    for key, size in sizes.items():
+        term = key.split("/", 1)[0] if "/" in key else ""
+        terms.setdefault(term, {})[key] = size
+    allocation = dict.fromkeys(sizes, 0)
+    left = quota
+    for term in sorted(terms, reverse=True):
+        take = min(left, sum(terms[term].values()))
+        allocation.update(_apportion(terms[term], take))
+        left -= take
+    return allocation
+
+
 def derive_label_batch(
     *,
     frame: Sequence[tuple[str, str]],
@@ -512,6 +533,7 @@ def derive_label_batch(
     stratum: Callable[[str], str] = petition_stratum_key,
     seed: str = BATCH_ORDER_SEED,
     reference_only: bool = False,
+    newest_first: bool = False,
 ) -> QpTopicBatch:
     """Choose the rows one labeling dispatch labels, from committed state alone.
 
@@ -561,6 +583,15 @@ def derive_label_batch(
     spread is the labeler's run-to-run variation. The pool and strata are still
     counted, so the arithmetic printed beside a replicate names the frame it was
     cut from.
+
+    ``newest_first`` changes clause 2's allocation and nothing else: the fill
+    goes to the newest Term's unlabeled rows until that Term is exhausted, then
+    the next Term back, split across a Term's own strata in proportion. The
+    docket-only petition frame cuts its batches this way, because its labels
+    serve a weekly reader of the current Term and its back Terms are several
+    batches deep. A batch cut this way is not a sample of the frame's Term mix,
+    and says so in its strata; agreement is unaffected, since it is measured on
+    the reference rows every batch carries whole.
     """
     # Resolved here rather than as a default argument, which would bind the
     # module value once at import and ignore any later reading of it.
@@ -591,10 +622,9 @@ def derive_label_batch(
         buckets.setdefault(stratum(numbers[case_id]), []).append(case_id)
     for rows in buckets.values():
         rows.sort(key=lambda case_id: _batch_order_key(case_id, seed))
-    allocation = _apportion(
-        {key: len(rows) for key, rows in buckets.items()},
-        0 if reference_only else budget - len(in_reference),
-    )
+    sizes = {key: len(rows) for key, rows in buckets.items()}
+    quota = 0 if reference_only else budget - len(in_reference)
+    allocation = _apportion_newest_first(sizes, quota) if newest_first else _apportion(sizes, quota)
     drawn = [case_id for key in sorted(buckets) for case_id in buckets[key][: allocation[key]]]
     return QpTopicBatch(
         case_ids=tuple(sorted([*in_reference, *drawn])),
@@ -656,7 +686,11 @@ def batch_metadata(
 
 
 def render_batch(
-    batch: QpTopicBatch, *, seed: str = BATCH_ORDER_SEED, strata: str = "Term x fee class"
+    batch: QpTopicBatch,
+    *,
+    seed: str = BATCH_ORDER_SEED,
+    strata: str = "Term x fee class",
+    newest_first: bool = False,
 ) -> str:
     """The batch block a labeling dispatch's extract job prints for the run log."""
     lines = [
@@ -666,7 +700,8 @@ def render_batch(
         f"  measured:  {batch.reference_rows} of {batch.reference_total} reference case(s) "
         + f"({batch.reference_covered:.1%}) against a {COVERAGE_FLOOR:.0%} coverage floor",
         f"  remaining: {batch.remaining} unlabeled row(s) for later batches",
-        f"  order:     seeded hash of case_id (seed {seed!r}), stratified by {strata}:",
+        f"  order:     seeded hash of case_id (seed {seed!r}), "
+        + (f"newest Term first, by {strata}:" if newest_first else f"stratified by {strata}:"),
     ]
     lines += [f"    {row.key:16s} {row.selected} of {row.pool} unlabeled" for row in batch.strata]
     return "\n".join(lines)
