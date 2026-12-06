@@ -1,12 +1,12 @@
 {
-  "cases": 458,
+  "cases": 460,
   "cases_at_court_next_conference": 23,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-11",
   "coverage": [
     {
-      "cases": 420,
+      "cases": 422,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1371,
+  "current_reads": 1377,
   "declared_no_view": 28,
   "frozen_process": {
     "digests": [
@@ -7098,6 +7098,124 @@
       "score_range": 0.03,
       "short_caption": "United States v. Carroll",
       "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Nidal Malik Hasan",
+      "caption": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000800",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Last-hour stay bid by the Fort Hood shooter before what would be the first military execution in decades; raises whether a military capital prisoner gets merits habeas review under Burns v. Wilson.",
+          "big_case_score": 0.8,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261205T173438Z"
+        },
+        {
+          "big_case_rationale": "An imminent U.S. military execution puts the scope of civilian court review of military death sentences directly at issue.",
+          "big_case_score": 0.88,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261205T173438Z"
+        },
+        {
+          "big_case_rationale": "First scheduled U.S. military execution since 1961 (Fort Hood mass shooting) testing Article III habeas scope under Burns v. Wilson, though arising in a compressed second execution-day stay posture.",
+          "big_case_score": 0.72,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261205T173438Z"
+        }
+      ],
+      "docket_id": 9526000800,
+      "docket_number": "26A800",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a800.html",
+      "events": [
+        {
+          "actual_disposition": "denied",
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Last-hour stay bid by the Fort Hood shooter before what would be the first military execution in decades; raises whether a military capital prisoner gets merits habeas review under Burns v. Wilson.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/claude-baseline/20261205T173438Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/claude-baseline/20261205T173438Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261205T173438Z"
+            },
+            {
+              "big_case_rationale": "An imminent U.S. military execution puts the scope of civilian court review of military death sentences directly at issue.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/codex-baseline/20261205T173438Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/codex-baseline/20261205T173438Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261205T173438Z"
+            },
+            {
+              "big_case_rationale": "First scheduled U.S. military execution since 1961 (Fort Hood mass shooting) testing Article III habeas scope under Burns v. Wilson, though arising in a compressed second execution-day stay posture.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/gemini-baseline/20261205T173438Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000800/events/evt-motion-disposition/predictions/gemini-baseline/20261205T173438Z",
+              "confidence": 0.93,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.02,
+              "run_id": "20261205T173438Z"
+            }
+          ],
+          "resolved_at": "2026-12-05",
+          "title": "Nidal Malik Hasan v. Colonel Andrew Sergent, Commandant, United States Disciplinary Barracks"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-05",
+      "n": 3,
+      "other_party": "Colonel Andrew Sergent",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Nidal Malik Hasan gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Nidal Malik Hasan does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.88,
+      "score_min": 0.72,
+      "score_range": 0.16,
+      "short_caption": "Nidal Malik Hasan v. Colonel Andrew Sergent",
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -64741,6 +64859,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Brannberg",
+      "caption": "Judy A. Brannberg v. Sterling Rach Development Corporation",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000795",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se stay application arising from a long-running private dispute over charter-school denials; no question of general importance is cleanly presented.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261205T141636Z"
+        },
+        {
+          "big_case_rationale": "A stay would matter to Brannberg and the fee creditor. Its immediate effect on Colorado charter-school policy would be slight.",
+          "big_case_score": 0.08,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261205T141636Z"
+        },
+        {
+          "big_case_rationale": "Routine pro se stay application seeking relief from a $58,278.25 state-court supersedeas bond on an attorney-fee award after multiple prior denials in the same dispute, with negligible legal or institutional significance.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261205T141636Z"
+        }
+      ],
+      "docket_id": 9526000795,
+      "docket_number": "26A795",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a795.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se stay application arising from a long-running private dispute over charter-school denials; no question of general importance is cleanly presented.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/claude-baseline/20261205T141636Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/claude-baseline/20261205T141636Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261205T141636Z"
+            },
+            {
+              "big_case_rationale": "A stay would matter to Brannberg and the fee creditor. Its immediate effect on Colorado charter-school policy would be slight.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/codex-baseline/20261205T141636Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/codex-baseline/20261205T141636Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261205T141636Z"
+            },
+            {
+              "big_case_rationale": "Routine pro se stay application seeking relief from a $58,278.25 state-court supersedeas bond on an attorney-fee award after multiple prior denials in the same dispute, with negligible legal or institutional significance.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/gemini-baseline/20261205T141636Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000795/events/evt-motion-disposition/predictions/gemini-baseline/20261205T141636Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261205T141636Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Judy A. Brannberg v. Sterling Rach Development Corporation"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0433,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-01",
+      "n": 3,
+      "other_party": "Sterling Rach Development",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Brannberg gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Brannberg does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.08,
+      "score_min": 0.02,
+      "score_range": 0.06,
+      "short_caption": "Brannberg v. Sterling Rach Development",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Watkins",
       "caption": "Allen Watkins v. United States District Court for District of Arizona",
       "caption_event_id": "evt-motion-disposition",
@@ -67345,5 +67581,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1334
+  "scored_reads": 1340
 }
