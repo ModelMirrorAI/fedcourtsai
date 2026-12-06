@@ -15,6 +15,17 @@ per token on each provider's on-demand API. Everything else (CourtListener
 membership, AWS storage, development tooling) is small by comparison and close
 to flat.
 
+One retrieval cost sits beside the model spend and outside `usage.json`: the
+web search sidecar the SCOTUS predictors and judges carry bills each search to
+a search provider's account, at about $0.008 a search on its pay-as-you-go
+rate as quoted in December 2026 (`web_search_spend.USD_PER_SEARCH`). A cell
+may make at most 20 (`web_search.WEB_SEARCH_MAX_CALLS`), so one cell's ceiling
+is about $0.16. The month has no ceiling: the account carries no hard limit,
+and the daily ops run warns, with one issue for the month, once the estimate
+from the committed retrieval logs passes $50
+(`fedcourts web-search-spend`). No committed artifact records what was
+billed; the provider's own dashboard is the record.
+
 Model spend is `events × cost per event`, and two dials set it:
 
 - **`N` — how many events are forecast.** An event is one case at one

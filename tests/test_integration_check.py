@@ -393,6 +393,7 @@ class _FakeMcpHandler(BaseHTTPRequestHandler):
     sse = False
     tools: ClassVar[list[dict[str, object]]] = [{"name": "search"}, {"name": "lookup_citation"}]
     seen_sessions: ClassVar[list[str | None]]
+    call_result: ClassVar[dict[str, object] | None] = None
 
     def do_POST(self) -> None:  # BaseHTTPRequestHandler's casing contract
         length = int(self.headers.get("Content-Length") or 0)
@@ -415,6 +416,8 @@ class _FakeMcpHandler(BaseHTTPRequestHandler):
         elif method == "tools/list":
             type(self).seen_sessions.append(self.headers.get("Mcp-Session-Id"))
             self._reply(payload["id"], {"tools": type(self).tools})
+        elif method == "tools/call" and type(self).call_result is not None:
+            self._reply(payload["id"], type(self).call_result or {})
         else:
             self.send_response(404)
             self.end_headers()
@@ -466,7 +469,7 @@ def test_mcp_check_passes_and_threads_the_session() -> None:
     assert report.steps[1].detail == "search, lookup_citation"
     # Both post-handshake requests carried the session the server issued.
     assert Handler.seen_sessions == ["sess-1", "sess-1"]
-    assert f"CourtListener MCP check — {url}" in render_markdown(report)
+    assert f"MCP sidecar check — {url}" in render_markdown(report)
 
 
 def test_mcp_check_parses_sse_framed_responses() -> None:
@@ -499,8 +502,13 @@ def test_mcp_cli_writes_summary_and_exits_by_verdict(tmp_path: Path) -> None:
     # has to advertise what the manifest records or the run legitimately fails
     # on drift. Deriving it here keeps the happy path honest AND covers the
     # matching case; the drift case is the test below.
+    # Only the probed server's tools: the manifest's other servers run on
+    # ports of their own and advertise nothing here.
     manifest = sorted(
-        {t for srv in load_mcp_servers(Path("config") / "predictors.yaml") for t in srv.tools}
+        t
+        for srv in load_mcp_servers(Path("config") / "predictors.yaml")
+        if srv.id == "courtlistener"
+        for t in srv.tools
     )
 
     class Handler(_FakeMcpHandler):
@@ -513,10 +521,81 @@ def test_mcp_cli_writes_summary_and_exits_by_verdict(tmp_path: Path) -> None:
         )
     assert passed.exit_code == 0, passed.output
     assert json.loads(passed.stdout)["ok"] is True
-    assert "CourtListener MCP check" in summary_out.read_text()
+    assert "MCP sidecar check" in summary_out.read_text()
 
     down = CliRunner().invoke(app, ["mcp-integration-check", "--url", "http://127.0.0.1:9/mcp"])
     assert down.exit_code == 2
+
+
+def _search_handler(result: dict[str, object]) -> type[_FakeMcpHandler]:
+    class Handler(_FakeMcpHandler):
+        tools: ClassVar[list[dict[str, object]]] = [{"name": "web_search"}]
+        call_result: ClassVar[dict[str, object] | None] = result
+
+    return Handler
+
+
+def _tool_error(text: str) -> dict[str, object]:
+    return {"isError": True, "content": [{"type": "text", "text": text}]}
+
+
+@pytest.mark.parametrize(
+    ("result", "exit_code", "needle", "warned"),
+    [
+        (
+            {
+                "structuredContent": {
+                    "results": [
+                        {"title": "t", "url": "https://a.example", "published_date": "2025-01-02"},
+                        {"title": "u", "url": "https://b.example", "published_date": None},
+                    ]
+                }
+            },
+            0,
+            "2 result(s), 1 carrying a publication date",
+            False,
+        ),
+        ({"structuredContent": {"results": []}}, 1, "no result survived", False),
+        (_tool_error("search provider answered HTTP 401"), 1, "refused the request", False),
+        (_tool_error("search provider answered HTTP 503"), 0, "NOT VERIFIED", True),
+        (
+            _tool_error("web search is not configured for this cell; use your other tools"),
+            0,
+            "NOT VERIFIED",
+            True,
+        ),
+    ],
+)
+def test_the_web_search_probe_fails_on_a_refused_request_and_warns_on_no_evidence(
+    result: dict[str, object], exit_code: int, needle: str, warned: bool
+) -> None:
+    """One search through the sidecar: a provider that refuses the request, or
+    answers with nothing, fails; a sidecar with no key, or a provider that is
+    down, passes loudly as not verified."""
+    with _mcp_server(_search_handler(result)) as url:
+        probe = CliRunner().invoke(
+            app, ["mcp-integration-check", "--server", "websearch", "--url", url]
+        )
+    assert probe.exit_code == exit_code, probe.output
+    report = json.loads(probe.stdout)
+    step = report["steps"][-1]
+    assert step["name"] == "tools/call web_search" and needle in step["detail"]
+    assert ("::warning::web search probe" in probe.stderr) == warned
+
+
+def test_the_probe_compares_only_the_probed_servers_tools() -> None:
+    """The CourtListener probe does not expect the web search tool, and an
+    unknown server is a setup error."""
+
+    class Handler(_FakeMcpHandler):
+        tools: ClassVar[list[dict[str, object]]] = [{"name": "web_search"}]
+
+    with _mcp_server(Handler) as url:
+        wrong = CliRunner().invoke(app, ["mcp-integration-check", "--url", url])
+        unknown = CliRunner().invoke(app, ["mcp-integration-check", "--server", "x", "--url", url])
+    assert wrong.exit_code == 1 and unknown.exit_code == 2
+    drift = next(s for s in json.loads(wrong.stdout)["steps"] if s["name"] == "manifest tools")
+    assert "advertised but not recorded: web_search" in drift["detail"]
 
 
 def test_mcp_cli_fails_when_the_server_has_drifted_from_the_manifest(tmp_path: Path) -> None:

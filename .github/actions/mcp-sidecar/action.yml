@@ -1,6 +1,8 @@
-name: CourtListener MCP sidecar
+name: MCP sidecars
 description: >-
-  Launch the CourtListener MCP server as a tokenless HTTP sidecar: the tested
+  Launch the cell's MCP sidecars: the CourtListener server and, where asked,
+  the pipeline's own web search server (see the inputs). The CourtListener
+  half: launch the CourtListener MCP server as a tokenless HTTP sidecar: the tested
   `fedcourts mcp-serve` runs the same pinned package the stdio transport would
   have spawned, in HTTP mode on localhost. The CourtListener token rides the
   launch step's env only — the background server inherits it — so the client
@@ -11,8 +13,8 @@ description: >-
   warn-only (the degraded-upstream posture the prompt contract promises) and
   the token input itself is optional (the integration-test probe runs
   token-free on purpose). The corpus query sidecar's sibling
-  (`corpus-sidecar`); one port, 8378, hard-coded here and in the callers'
-  generated configs.
+  (`corpus-sidecar`). Two ports, hard-coded here and in the callers'
+  generated configs: 8378 for CourtListener and 8379 for web search.
 
 inputs:
   role:
@@ -39,6 +41,36 @@ inputs:
     required: false
     default: "false"
 
+  web-search:
+    description: >-
+      "true" also launches the web search sidecar (`fedcourts mcp-serve
+      --server websearch`, port 8379) where the actor's manifest lists it; an
+      actor without it gets none, and nothing is reported. Needs exactly one
+      of `web-search-context` and `web-search-unbounded`.
+    required: false
+    default: "false"
+  web-search-api-key:
+    description: >-
+      The search provider's API key (a secret of the job's environment). It
+      rides the launch step's env only. Optional: unset, the tool answers
+      every call with an error and the cell uses its other tools.
+    required: false
+    default: ""
+  web-search-context:
+    description: >-
+      Path of the cell's record/context.json. The sidecar takes its date bound
+      from it: a replay cell's searches return only pages published before the
+      cell's cutoff. A context that cannot be read starts no sidecar.
+    required: false
+    default: ""
+  web-search-unbounded:
+    description: >-
+      "true" serves with no date bound and no cell context: for a judge, which
+      holds the outcome it grades against, and for a probe that forecasts
+      nothing. Never set on a predict cell.
+    required: false
+    default: "false"
+
 runs:
   using: composite
   steps:
@@ -58,6 +90,38 @@ runs:
         nohup uv run fedcourts mcp-serve --role "$MCP_ROLE" --actor "$MCP_ACTOR" \
           --port 8378 > cl-mcp-sidecar.log 2>&1 &
         echo "$!" > cl-mcp-sidecar.pid
+
+    # The web search sidecar: the pipeline's own server, launched before either
+    # health wait so a slow first resolve of one does not hold the other. Its
+    # bound comes from the cell's context, read here by the harness before any
+    # agent starts.
+    - name: Launch the web search sidecar
+      if: ${{ inputs.web-search == 'true' }}
+      shell: bash
+      env:
+        WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}
+        MCP_ROLE: ${{ inputs.role }}
+        MCP_ACTOR: ${{ inputs.actor }}
+        WEB_SEARCH_CONTEXT: ${{ inputs.web-search-context }}
+        WEB_SEARCH_UNBOUNDED: ${{ inputs.web-search-unbounded }}
+      run: |
+        set -euo pipefail
+        if [ -z "$WEB_SEARCH_API_KEY" ]; then
+          unset WEB_SEARCH_API_KEY
+        fi
+        # Both flags are passed as given: `mcp-serve` refuses a launch that
+        # names both or neither, so a caller's mistake starts no sidecar
+        # rather than an unbounded one.
+        bound=()
+        if [ "$WEB_SEARCH_UNBOUNDED" = "true" ]; then
+          bound+=(--unbounded)
+        fi
+        if [ -n "$WEB_SEARCH_CONTEXT" ]; then
+          bound+=(--context "$WEB_SEARCH_CONTEXT")
+        fi
+        nohup uv run fedcourts mcp-serve --role "$MCP_ROLE" --actor "$MCP_ACTOR" \
+          --server websearch "${bound[@]}" > web-search-sidecar.log 2>&1 &
+        echo "$!" > web-search-sidecar.pid
 
     - name: Wait for the CourtListener MCP sidecar
       shell: bash
@@ -83,3 +147,24 @@ runs:
           exit 1
         fi
         echo "::warning::CourtListener MCP sidecar not healthy; the cell degrades to corpus tooling"
+
+    - name: Wait for the web search sidecar
+      if: ${{ inputs.web-search == 'true' }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        for _ in $(seq 1 90); do
+          if curl -fsS http://127.0.0.1:8379/health >/dev/null 2>&1; then
+            exit 0
+          fi
+          if ! kill -0 "$(cat web-search-sidecar.pid)" 2>/dev/null; then
+            break
+          fi
+          sleep 1
+        done
+        # An actor whose manifest does not list the server has none to wait
+        # for: `mcp-serve` says so and exits, and its client config names none.
+        if grep -q "has no manifest server" web-search-sidecar.log 2>/dev/null; then
+          exit 0
+        fi
+        echo "::warning::web search sidecar not healthy; the cell runs without the web_search tool"

@@ -381,7 +381,8 @@ before the first command rather than mid-task:
 - **No secrets in code or data.** Never print or log API tokens; they arrive
   as environment variables. In the cell workflows no config file carries one
   either: the MCP client configs name only a localhost sidecar URL, and the
-  sidecar's own launch step holds the CourtListener token. (A local stdio
+  sidecar's own launch step holds the CourtListener token; the web search
+  sidecar's launch step holds the search provider's key the same way. (A local stdio
   `mcp-config` run — dev's own token — still injects it into the runner-local,
   gitignored client-config file; that is the one sanctioned file, off-CI
   only.) Never write a token into `data/`, a commit, or an artifact; do not

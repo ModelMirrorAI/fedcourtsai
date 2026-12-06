@@ -43,13 +43,26 @@ mcp_servers:
       Official CourtListener MCP (see config/predictors.yaml for the full
       rationale; keep the two manifests' pins and tool lists in lockstep).
 
+  - id: websearch
+    # The pipeline's own web search server (see config/predictors.yaml for
+    # the full rationale; keep the two entries in lockstep). A judge holds
+    # the outcome it grades against, so its sidecar serves with no date
+    # bound. Listed on the SCOTUS judges only, as on the SCOTUS predictors.
+    package: "fastmcp==3.4.0"
+    command: fedcourtsai.web_search
+    token_env: WEB_SEARCH_API_KEY
+    tools:
+      - web_search
+    description: >-
+      First-party open-web search (see config/predictors.yaml).
+
 evaluators:
   - id: claude-judge
     engine: claude-code
     model: null
     prompt: .github/prompts/evaluate.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: Claude Code evaluator scoring reasoning quality against the outcome.
 
   - id: codex-judge
@@ -57,7 +70,7 @@ evaluators:
     model: null
     prompt: .github/prompts/evaluate.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: Codex evaluator, for cross-checking the Claude evaluator.
 
   - id: gemini-judge
@@ -65,7 +78,7 @@ evaluators:
     model: null
     prompt: .github/prompts/evaluate.md
     enabled: true
-    mcp_servers: [courtlistener]
+    mcp_servers: [courtlistener, websearch]
     description: Gemini evaluator, for cross-checking the Claude and Codex evaluators.
 
   - id: claude-trial-judge

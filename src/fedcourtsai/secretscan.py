@@ -237,6 +237,10 @@ _STRUCTURED_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
             rf"|sk-ant-[a-z]{{2,8}}[0-9]{{2}}-[A-Za-z0-9_-]{{20,}})"
         ),
     ),
+    # The web search provider's keys (`tvly-`, then a typed segment or the key
+    # itself). The sidecar's key is not handed to the scan as a known secret,
+    # so this shape is what catches it in a cell's output.
+    ("search-provider-key", re.compile(rf"{_START}tvly-[A-Za-z0-9_-]{{20,}}")),
     # Google API keys and OAuth access tokens.
     ("google-key", re.compile(rf"{_START}(?:AIza|ya29\.)[A-Za-z0-9_-]{{20,}}")),
 )
