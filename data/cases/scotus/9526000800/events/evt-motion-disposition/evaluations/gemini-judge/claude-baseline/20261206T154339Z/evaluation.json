@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "No. 26A800 was the final hours-before-execution stay bid preceding the first U.S. military execution since 1961 (arising from the 2009 Fort Hood attack) and implicated a genuine circuit divide over the scope of civilian Article III habeas review of courts-martial under Burns v. Wilson, 346 U.S. 137 (1953). Institutional and doctrinal impact at the Supreme Court was bounded, however, by the compressed second-stay emergency posture (less than a day after the unanimous denial of No. 26A785) and the Court's summary unsigned denial with no separate writings."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000800",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.015,
+          "Jackson": 0.08,
+          "Kagan": 0.02,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-06T15:57:07.904185Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode run executed at 2026-12-05T17:39Z-17:42Z (~1.3 hours before the scheduled 1:00 PM CST execution) with 100% result capture across 11 calls while No. 26A800 was unresolved. External lookups touched only the prior application No. 26A785 (corpus row resolved 2026-12-04 and its supremecourt.gov docket page) and an empty corpus check for No. 26-6325; no post-arrival or outcome material for No. 26A800 was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records interim_reading = 'denied' (interim_granted = 0), and record/snapshots/2026-12-05.json records verbatim: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.'",
+        "claim": "The Court will deny the stay in the standard referred-to-the-Court one-line form and deny the linked certiorari petition (No. 26-6325) in the same order or alongside it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested = false, and record/snapshots/2026-12-05.json shows respondent filed an unsolicited opposition on December 5, 2026 without a docketed call for response.",
+        "claim": "No formal call for a response will issue; the Government will either file an opposition uninvited or the Court will act without one.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court = true, and record/snapshots/2026-12-05.json records 'Application (26A800) referred to the Court.'",
+        "claim": "Justice Gorsuch will refer the application to the full Court rather than deny it alone.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs = 0 and resolved_at = '2026-12-05', matching record/snapshots/2026-12-05.json.",
+        "claim": "No amicus filing will appear on this docket before disposition, and the Court will act on December 5, 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = null, votes = [], and writing_roles = null, and record/snapshots/2026-12-05.json shows no separate writings or noted dissents.",
+        "claim": "Most likely no Justice writes a separate opinion or notes a dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T173438Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+    "label": "proc-v24",
+    "pipeline_sha": "103a4aa272f21ac0b62a47a85c3a8ab4c320356e",
+    "stamped_at": "2026-12-06T15:57:07.904185Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261206T154339Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
