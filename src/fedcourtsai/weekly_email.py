@@ -37,7 +37,7 @@ four rules:
 from __future__ import annotations
 
 import re
-from collections.abc import Collection
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -136,8 +136,9 @@ def neutralize(text: str) -> str:
     """Rewrite every template delimiter in ``text`` so it reads as plain characters.
 
     A brace next to a brace, a percent sign or a number sign is replaced by its
-    character reference, which Markdown renders as the brace it stands for and
-    the template engine does not read as syntax.
+    character reference, which Markdown renders as the brace it stands for
+    (outside a code span, where it stays as written) and the template engine
+    does not read as syntax.
     """
     text = re.sub(r"\{(?=[{%#])", "&#123;", text)
     return re.sub(r"(?<=[}%#])\}", "&#125;", text)
@@ -150,6 +151,8 @@ def render_weekly_email(email: WeeklyEmail) -> str:
     module means to write (:func:`template_problems`), so a caller cannot post
     one that would reach a reader broken.
     """
+    if email.empty:
+        raise ValueError("a weekly email with no section has no body")
     lines: list[str] = []
     for section in email.sections:
         if not _TAG_NAME.match(section.tag):
@@ -171,18 +174,23 @@ def render_weekly_email(email: WeeklyEmail) -> str:
     return body
 
 
-def template_problems(body: str, tags: Collection[str]) -> list[str]:
+def template_problems(body: str, tags: Sequence[str]) -> list[str]:
     """Each way ``body`` departs from one closed condition block per tag in ``tags``.
 
     The body may hold only the opening form this module writes and its closing
-    tag, alternating, one pair per expected tag in order, and no other template
-    syntax anywhere: no variable, no comment, no half-written delimiter.
+    tag, alternating, one pair per expected tag in order, no other template
+    syntax anywhere (no variable, no comment, no half-written delimiter), and
+    no text outside the conditions, which every reader would be shown.
     """
     problems: list[str] = []
     opened: str | None = None
     seen: list[str] = []
+    position = 0
     for found in _ANY_TAG.finditer(body):
         text = found.group(0)
+        if opened is None and body[position : found.start()].strip():
+            problems.append("text outside every condition")
+        position = found.end()
         opening = _OPEN_TAG.match(text)
         if opening is not None:
             if opened is not None:
@@ -197,6 +205,8 @@ def template_problems(body: str, tags: Collection[str]) -> list[str]:
             problems.append(f"an unexpected template tag: {text[:60]!r}")
     if opened is not None:
         problems.append(f"the condition on {opened!r} is never closed")
+    elif body[position:].strip():
+        problems.append("text outside every condition")
     if seen != list(tags):
         problems.append(f"conditions on {seen}, expected {list(tags)}")
     rest = _ANY_TAG.sub("", body)
@@ -211,6 +221,7 @@ def render_for(body: str, tags: Collection[str]) -> str:
     for a body :func:`template_problems` passes, not a template engine.
     Raises :class:`ValueError` on a body that does not pass.
     """
+    tags = frozenset([tags] if isinstance(tags, str) else tags)
     declared = [m.group(1) for m in map(_OPEN_TAG.match, _ANY_TAG.findall(body)) if m is not None]
     problems = template_problems(body, declared)
     if problems:

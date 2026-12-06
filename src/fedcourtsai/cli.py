@@ -19647,7 +19647,11 @@ def post_weekly_email_cmd(
         )
         raise typer.Exit(code=2)
     subject = weekly_email_subject(email)
-    body = render_weekly_email(email)
+    try:
+        body = render_weekly_email(email)
+    except ValueError as exc:
+        typer.echo(f"post-weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
     if dry_run:
         typer.echo(f"Subject: {subject}\nTags: {', '.join(email.tags)}\n\n{body}", nl=False)
         return

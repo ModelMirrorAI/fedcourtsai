@@ -15,7 +15,11 @@ name: post-public-update
 # `post-weekly` job creates one draft (`fedcourts post-weekly-email`) whose
 # body shows each of the three sections only to the subscribers carrying its
 # tag, addressed to the subscribers carrying any of them. Any other value
-# keeps the three drafts, so exactly one of the two shapes is drafted in a run.
+# keeps the three drafts, so exactly one of the two shapes is drafted in a
+# run. That holds per run, not per week: the two shapes carry different
+# subjects, so neither finds the other's draft. Change the switch between
+# weeks, and after changing it start a fresh dispatch rather than re-running
+# a run's failed jobs, which would re-read the switch in those jobs alone.
 #
 # Its own workflow, rather than a job on run-ops, because it is a different
 # risk class: it holds a third-party key that can send to the list, and that
@@ -345,6 +349,7 @@ jobs:
           restore-cache: "false"
 
       - name: Create the week's combined draft
+        id: draft
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           COMBINED: ${{ vars.COMBINED_WEEKLY_EMAIL }}
@@ -374,13 +379,25 @@ jobs:
             exit 0
           fi
           if [ "$status" -ne 0 ]; then
-            echo "Buttondown post failed (exit $status); see the step log." >> "$GITHUB_STEP_SUMMARY"
+            echo "The combined draft was not created (exit $status); see the step log." >> "$GITHUB_STEP_SUMMARY"
             exit "$status"
           fi
           cat post.txt >> "$GITHUB_STEP_SUMMARY"
-          # What each kind of subscriber receives: rendered from the same
-          # committed data, with no key and no request.
-          env -u BUTTONDOWN_API_KEY uv run fedcourts weekly-email --week "${WEEK}" --personas >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "created draft" post.txt; then
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # What each kind of subscriber receives from the draft, rendered from the
+      # same committed data. A step of its own so it holds no key and makes no
+      # request, and only beside a draft this run created: one found from an
+      # earlier run holds that run's body, which this tree may no longer render.
+      - name: Show what each kind of subscriber receives
+        if: ${{ steps.draft.outputs.created == 'true' }}
+        env:
+          WEEK: ${{ inputs.week }}
+        run: |
+          set -euo pipefail
+          uv run fedcourts weekly-email --week "${WEEK}" --personas >> "$GITHUB_STEP_SUMMARY"
 
   run-gate:
     needs: [authorize, post, post-forecasts, post-ai-cases, post-weekly]

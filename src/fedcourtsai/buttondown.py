@@ -8,7 +8,7 @@ the status fixed rather than passed in.
 
 Four rules shape the rest:
 
-* **A draft always targets tags.** The recipients are the subscribers
+* **A draft always targets tags.** A feed's recipients are the subscribers
   carrying one tag, given by its id — the form Buttondown's filter takes, and
   one that needs no permission beyond emails — or by name, resolved to the id
   by listing the account's tags before anything is written. An empty id, or a
@@ -27,7 +27,8 @@ Four rules shape the rest:
   just created, or one a re-run finds — fails the run, so a filter Buttondown
   dropped or renamed surfaces before anyone presses send. A draft for a set of
   tags is held to the stricter reading: its echo names exactly that set, joined
-  by "or", and nothing else.
+  by "or", and nothing else, and it must also echo the archive setting it was
+  created with.
 * **Reads retry, the write does not.** The lookups are retried on a transport
   error, a server error or a rate limit; the create is attempted once, because a retried
   ``POST`` whose first attempt reached Buttondown would make a duplicate. A
@@ -360,7 +361,8 @@ def post_draft_for_tags(
         body=body,
         filters=tags_filter(tags),
         addressed=lambda email: targets_exactly(email, tags),
-        label=f"exactly the {len(tags)} tag(s) given",
+        label=f"exactly the {len(tags)} tag(s) of this week's sections "
+        "(a week whose sections changed since the draft was made reads the same way)",
         extra={"archival_mode": NO_ARCHIVE},
         sleep=sleep,
     )
@@ -385,6 +387,8 @@ def _find_or_create(
                 f"the week's draft {found.get('id')!r} is not addressed to {label}; "
                 "fix or delete it in Buttondown before sending"
             )
+        if found.get("status") == DRAFT_STATUS:
+            _confirm_settings(found, extra)
         return _draft(found, created=False)
     payload = {
         "subject": subject,
@@ -414,4 +418,15 @@ def _find_or_create(
             f"Buttondown created draft {created.get('id')!r} without a filter for {label} "
             "in its answer; fix or delete it in Buttondown before sending"
         )
+    _confirm_settings(created, extra)
     return _draft(created, created=True)
+
+
+def _confirm_settings(email: Mapping[str, Any], expected: Mapping[str, Any]) -> None:
+    """Fail when a draft does not echo a setting it was meant to carry."""
+    for key, value in expected.items():
+        if email.get(key) != value:
+            raise ButtondownError(
+                f"draft {email.get('id')!r} has {key} {email.get(key)!r}, not {value!r}; "
+                "fix or delete it in Buttondown before sending"
+            )

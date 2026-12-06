@@ -18,6 +18,7 @@ from fedcourtsai.buttondown import (
     targets_exactly,
 )
 from fedcourtsai.cli import app
+from fedcourtsai.court_update import build_court_update, render_court_update
 from fedcourtsai.weekly_email import (
     AI_CASES_TAG,
     COURT_TAG,
@@ -227,6 +228,7 @@ def test_cli_posts_one_draft_addressed_to_the_tags_of_the_sections_present(
     week = _week_of(base.date())
     present = build_weekly_email(data, week, None).tags
     assert FORECASTS_TAG in present
+    assert AI_CASES_TAG not in present  # no activity recorded: the section and its tag are out
     given = {COURT_TAG: "id_court", FORECASTS_TAG: "id_forecasts", AI_CASES_TAG: "id_ai"}
     fake = FakeButtondown()
     monkeypatch.setattr(
@@ -244,4 +246,56 @@ def test_cli_posts_one_draft_addressed_to_the_tags_of_the_sections_present(
     assert "created draft em_new" in result.output
     (payload,) = fake.posts()
     assert payload["filters"] == tags_filter([given[tag] for tag in present])
+    assert "id_ai" not in str(payload["filters"])
     assert template_problems(payload["body"], present) == []
+
+
+def test_neutralize_leaves_no_delimiter_however_the_marks_are_packed() -> None:
+    marks = ("{{", "}}", "{%", "%}", "{#", "#}")
+    for packed in ("{{{", "}}}", "{%}", "{#}", "{{%", "&#123;{", "%}}", "{%%}", "#}{#"):
+        assert not any(mark in neutralize(packed) for mark in marks), packed
+
+
+def test_text_outside_a_condition_nesting_and_order_are_problems() -> None:
+    tags = (COURT_TAG, AI_CASES_TAG)
+    good = render_weekly_email(_email(*tags))
+    assert template_problems("Shown to all.\n\n" + good, tags)
+    assert template_problems(good + "Shown to all.\n", tags)
+    assert template_problems(good, tuple(reversed(tags)))
+    nested = good.replace("{% endif %}", "", 1) + "{% endif %}"
+    assert any("inside another" in problem for problem in template_problems(nested, tags))
+    with pytest.raises(ValueError, match="no section"):
+        render_weekly_email(_email())
+    assert "Body of weekly-scotus." in render_for(good, COURT_TAG)
+    assert render_for(good, "x" + COURT_TAG + "x").strip() == ""
+
+
+def test_the_court_section_drops_the_pointer_to_a_separate_forecasts_email(
+    tmp_path: Path,
+) -> None:
+    update = build_court_update(tmp_path / "data", "2026-W41")
+    assert "separate weekly email" in render_court_update(update)
+    assert "separate weekly email" not in render_court_update(update, forecasts_note=False)
+
+
+def test_a_single_tag_draft_and_a_draft_with_archiving_on() -> None:
+    fake = FakeButtondown()
+    with _client(fake) as client:
+        post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS[:1], sleep=_no_sleep)
+        with pytest.raises(ButtondownError, match="front-matter"):
+            post_draft_for_tags(client, subject="T", body="---\n", tag_ids=IDS, sleep=_no_sleep)
+    (payload,) = fake.posts()
+    assert payload["filters"]["predicate"] == "and"
+    archived = FakeButtondown(
+        emails=[
+            {
+                "id": "em_old",
+                "subject": "S",
+                "status": "draft",
+                "filters": tags_filter(IDS),
+                "archival_mode": "enabled",
+            }
+        ]
+    )
+    with _client(archived) as client, pytest.raises(ButtondownError, match="archival_mode"):
+        post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)

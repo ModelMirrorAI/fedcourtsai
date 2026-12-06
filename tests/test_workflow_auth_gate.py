@@ -976,3 +976,24 @@ def test_the_public_update_poster_refuses_any_ref_but_main_first(job_name: str) 
     first = _steps(job)[0]
     assert "REF_NAME" in str(first.get("env"))
     assert '"${REF_NAME}" != "main"' in first.get("run", "")
+
+
+def test_the_combined_email_switch_hands_the_week_to_exactly_one_shape() -> None:
+    """Each per-feed job stops before its post while the switch is `true`, and
+    the combined job stops before its post while it is anything else, all four
+    reading the same variable, so one run drafts one shape."""
+    jobs = _jobs(_load("post-public-update.yml"))
+    for job_name, command, stop in (
+        ("post", "post-court-update", 'if [ "${COMBINED}" = "true" ]; then'),
+        ("post-forecasts", "post-public-update", 'if [ "${COMBINED}" = "true" ]; then'),
+        ("post-ai-cases", "post-ai-cases-update", 'if [ "${COMBINED}" = "true" ]; then'),
+        ("post-weekly", "post-weekly-email", 'if [ "${COMBINED}" != "true" ]; then'),
+    ):
+        (step,) = [s for s in _steps(jobs[job_name]) if f"fedcourts {command} " in s.get("run", "")]
+        assert step["env"]["COMBINED"] == "${{ vars.COMBINED_WEEKLY_EMAIL }}", job_name
+        run = step["run"]
+        assert stop in run, job_name
+        assert run.index(stop) < run.index(f"fedcourts {command} "), job_name
+    render = _steps(jobs["post-weekly"])[-1]
+    assert "weekly-email --week" in render["run"]
+    assert "BUTTONDOWN_API_KEY" not in str(render.get("env"))

@@ -1990,7 +1990,16 @@ workflow references it yet, together with the
   `AI_CASES_TAG_ID` for the AI-cases update, and `COMBINED_WEEKLY_EMAIL`, the
   switch between those three drafts and one combined draft: `true` has the
   `post-weekly` job draft a single email whose sections show by the reader's
-  tags, and any other value keeps the three. They are not secrets; they live
+  tags, and any other value keeps the three. Each job reads the switch for
+  itself, so one run drafts one shape; the two shapes carry different
+  subjects, so change it between weeks and start a fresh dispatch after a
+  change, since a re-run of failed jobs re-reads it in those jobs alone.
+  Before the first `true`, send a preview of a combined draft from Buttondown
+  to a test subscriber carrying one tag and confirm it shows that tag's
+  section alone: the audience is chosen by tag id and each section by tag
+  name, and nothing in the repository can check that an id and a name are the
+  same tag, so a renamed tag or two swapped ids would address a reader whose
+  section is hidden. They are not secrets; they live
   here so the jobs that use them are the only ones that read them.
 - **no required reviewers**: the draft is the hold, since nothing is sent
   until the maintainer presses send in Buttondown.
@@ -2008,7 +2017,8 @@ before anyone presses send. Subscribers are never read.
 
 The combined draft holds to the same guard for a set of tags: an empty set or
 an empty id in it is refused, and the filter Buttondown returns must be
-exactly those tags joined by "or", with no other rule. Its body is a template
+exactly those tags joined by "or", with no other rule, and the draft must
+echo its archive setting as off. Its body is a template
 Buttondown evaluates for each recipient, conditioned on the recipient's tags
 alone, so the pipeline still writes one draft and reads no subscriber.
 `fedcourtsai.weekly_email` is the only writer of template syntax: it
