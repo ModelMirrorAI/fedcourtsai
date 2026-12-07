@@ -150,12 +150,12 @@ def test_the_contexts_verdict_is_shown_and_never_blocks() -> None:
         drafted_at="t",
     )
     assert "contexts (admin read, optional, never owed): the batch changes" in due
-    assert "**due**" not in due
+    assert "**due**" not in due and "Run `scripts/promotion-gate.sh contexts`" not in due
     assert "`.github/workflows/w0.yml`" in due and "(+1 more)" in due
     assert "scripts/promotion-gate.sh contexts" in due
     assert "merge with a **merge commit**" in due
     not_due = render(_batch(gate=clean, contexts_due=[]), drafted_at="t")
-    assert "contexts (admin read, optional): nothing it judges changed" in not_due
+    assert "contexts (admin read, optional, never owed): nothing it judges changed" in not_due
     unread = render(_batch(gate=clean), drafted_at="t")
     assert "contexts (admin read" not in unread
 
@@ -171,12 +171,12 @@ def test_the_contexts_line_appears_once_and_says_when_a_run_would_read(head_ref:
         drafted_at="t",
     )
     assert block.count("contexts (admin read") == 1
-    assert "before merging;" in block
+    assert "from the checkout, before merging." in block
     assert "the workflow changes once this merges" in block
     workflows_only = render(
         _batch(head_ref=head_ref, contexts_due=[".github/workflows/ci.yml"]), drafted_at="t"
     )
-    assert "before merging;" not in workflows_only
+    assert "from the checkout, before merging." not in workflows_only
     assert "the workflow changes once this merges" in workflows_only
 
 

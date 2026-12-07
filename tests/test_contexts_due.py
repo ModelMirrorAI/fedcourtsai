@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
         "src/fedcourtsai/corpus_check.py",
     ],
 )
-def test_a_path_the_stage_judges_against_makes_it_due(path: str) -> None:
+def test_a_path_the_stage_judges_against_is_named(path: str) -> None:
     assert contexts_due([path]) == [path]
 
 
@@ -77,7 +77,7 @@ def test_every_listed_file_exists() -> None:
         ([".github/workflows/ci.yml", "src/fedcourtsai/corpus_check.py"], True, True),
     ],
 )
-def test_the_verdict_says_when_to_run_the_stage(due: list[str], before: bool, after: bool) -> None:
+def test_the_line_says_when_a_run_would_read(due: list[str], before: bool, after: bool) -> None:
     """The stage reads main's workflows, so a workflow change is checked after the merge."""
     assert split_due(due) == (
         [p for p in due if not p.startswith(".github/")],
@@ -94,6 +94,7 @@ def test_the_verdict_names_the_paths_and_counts_the_rest() -> None:
     assert line.startswith("contexts: optional — the batch changes .github/workflows/w0.yml")
     assert "(+2 more)" in line
     assert "scripts/promotion-gate.sh contexts" in line
+    assert "; run " not in line
 
 
 def _repo(tmp_path: Path) -> tuple[Path, str]:
@@ -141,7 +142,7 @@ def test_the_cli_prints_the_verdict_or_the_list_and_never_fails_on_one(
     plain = runner.invoke(app, ["contexts-due", "--at", batch, "--main-ref", "main"])
     assert plain.exit_code == 0
     assert plain.output.startswith("contexts: optional — the batch changes nothing")
-    # The reverse diff (main's workflow change as the batch) is due, and still exits 0.
+    # The reverse diff (main's workflow change as the batch) is named, and still exits 0.
     due = runner.invoke(app, ["contexts-due", "--at", "main", "--main-ref", batch, "--json"])
     assert due.exit_code == 0
     assert json.loads(due.output) == [".github/workflows/ci.yml"]

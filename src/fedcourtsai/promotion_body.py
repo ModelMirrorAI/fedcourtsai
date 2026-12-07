@@ -233,7 +233,7 @@ def _contexts_line(batch: Batch) -> list[str]:
     if batch.contexts_due is None:
         return []
     if not batch.contexts_due:
-        return ["- contexts (admin read, optional): nothing it judges changed"]
+        return ["- contexts (admin read, optional, never owed): nothing it judges changed"]
     before, after = split_due(batch.contexts_due)
     named = _named(batch.contexts_due)
     lines = [
@@ -241,7 +241,7 @@ def _contexts_line(batch: Batch) -> list[str]:
         + " A one-off `scripts/promotion-gate.sh contexts` run would read:"
     ]
     if before:
-        lines.append("  - what it takes from the checkout, before merging;")
+        lines.append("  - what it takes from the checkout, before merging.")
     if after:
         lines.append(
             "  - the workflow changes once this merges, since it reads `main`'s workflows."

@@ -14,7 +14,7 @@ judged against: a workflow renames a required job or names a new environment
 maintainer who wants a one-off read knows what a run would cover and when. The
 stage reads `main`'s own workflows, so a workflow change is read once it has
 merged; what else it reads comes from the checkout, so the rest is read before.
-The note is informational: it never fails the gate and asks for no run.
+The line is informational: it never fails the gate and asks for no run.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ CONTEXTS_SENSITIVE: tuple[str, ...] = (
 #: it has merged, not before.
 _READ_FROM_MAIN = ".github/workflows/"
 
-#: How many due paths the one-line verdict names before counting the rest.
+#: How many paths the one line names before counting the rest.
 _NAMED = 5
 
 
@@ -76,7 +76,7 @@ def batch_paths(repo: Path, at: str, main_ref: str) -> list[str]:
     Three-dot, from the merge base, so what ``main`` gained since the batch
     branched (data commits, a promotion record) is not read as the batch's own.
     Where history criss-crosses and there is more than one merge base, git
-    picks one; the verdict is advisory, so that edge is accepted.
+    picks one; the line is informational, so that edge is accepted.
     """
     return git(repo, "diff", "--name-only", f"{main_ref}...{at}").splitlines()
 

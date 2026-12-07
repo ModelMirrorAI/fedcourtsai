@@ -2580,9 +2580,10 @@ The mechanics:
 - **The admin-read `contexts` stage is optional, always.** `contexts`
   (*Adding a required status check*, below) needs an admin-read token no CI
   job holds, so it runs by hand, as a one-off read when the maintainer wants
-  one. No promotion requires it, no owed list carries it, and nothing waits
-  on its result. What it guards drifts when a setting is changed by hand or
-  when a batch changes what the settings are judged against: a workflow
+  one. No promotion requires it, no owed list carries it, and no promotion
+  waits on its result; the one-time setup procedures that name it still do.
+  What it guards drifts when a setting is changed by hand, which is when a
+  one-off read is most useful, or when a batch changes what the settings are judged against: a workflow
   (the required jobs, and every environment a job names, which GitHub creates
   unprotected), the gate script, `required_checks.py`, `ruleset_checks.py`,
   `environment_checks.py`, or the corpus-check approver it checks against
