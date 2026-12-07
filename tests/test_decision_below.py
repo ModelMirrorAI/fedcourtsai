@@ -252,10 +252,16 @@ def test_read_entry_reads_a_poll_order_against_rehearing_as_a_denial() -> None:
 def test_read_entry_sees_en_banc_across_a_short_gap() -> None:
     spaced = read_entry(_SPACED_DENIAL)
     assert spaced.denied and spaced.dissent and not (spaced.granted or spaced.petition)
-    # The gap stays inside one clause: a panel ruling beside a separate
-    # sentence about an en banc matter is still a panel ruling.
-    apart = read_entry("ORDER denying petition for panel rehearing. En banc brief stricken.")
-    assert not (apart.petition or apart.denied or apart.granted)
+    # Only joining words span the gap: a panel ruling docketed beside some
+    # other en banc matter is still a panel ruling.
+    for panel_only in (
+        "ORDER denying petition for panel rehearing. En banc brief stricken.",
+        "ORDER: panel rehearing is denied, and the petition for en banc review remains pending.",
+        "ORDER denying petition for panel rehearing and motion of amici to file en banc brief.",
+        "ORDER denying motion for rehearing of the order denying initial hearing en banc.",
+    ):
+        apart = read_entry(panel_only)
+        assert not (apart.petition or apart.denied or apart.granted), panel_only
     # A motion about the time to petition is still set aside.
     time_motion = read_entry(
         "ORDER granting motion to extend time to file petition for rehearing by the panel "
@@ -270,7 +276,11 @@ def test_read_entry_sees_en_banc_across_a_short_gap() -> None:
         "ORDER: the Court declines to grant rehearing en banc.",
         "ORDER: rehearing en banc is not granted.",
         "ORDER: the judges did not vote to rehear; the appeal will not be reheard en banc.",
-        "ORDER on petition for rehearing en banc. Judge Roe would grant the petition.",
+        "ORDER: the Court refuses to grant rehearing en banc.",
+        "ORDER: a majority having voted against granting rehearing en banc, it is ORDERED "
+        + "that this case will not be reheard en banc.",
+        "ORDER: rehearing en banc has not yet been granted; the mandate is stayed.",
+        "MANDATE ISSUED. Rehearing by the court en banc not having been granted.",
     ],
 )
 def test_read_entry_reads_a_negated_grant_as_a_denial(text: str) -> None:
@@ -283,6 +293,27 @@ def test_read_entry_still_reads_a_plain_grant() -> None:
     assert reheard.granted and not reheard.denied
     vote = read_entry("ORDER: a majority having voted to grant it, rehearing en banc is GRANTED.")
     assert vote.granted and not vote.denied
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # A recital on a grant order is not the court's denial.
+        "ORDER: rehearing en banc GRANTED as to Part II. Judge Roe would grant in full.",
+        "ORDER: Rehearing en banc GRANTED. Judge Poe, not having voted for rehearing, dissents.",
+        "ORDER granting rehearing en banc. Judge Poe did not vote to grant.",
+        "ORDER filed: rehearing en banc granted. The motion to expedite is not granted.",
+        "ORDER granting petition for rehearing en banc in the appeal against Grant County.",
+    ],
+)
+def test_read_entry_keeps_a_grant_beside_a_negated_recital(text: str) -> None:
+    found = read_entry(text)
+    assert found.granted and not found.denied
+
+
+def test_read_entry_takes_a_judges_would_grant_as_neither() -> None:
+    noted = read_entry("ORDER on petition for rehearing en banc. Judge Roe would grant it.")
+    assert not (noted.granted or noted.denied)
 
 
 def test_read_rehearing_reads_both_circuit_forms_as_denied_with_a_dissent() -> None:

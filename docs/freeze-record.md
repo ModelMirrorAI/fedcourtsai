@@ -35274,17 +35274,25 @@ freeze commit is recorded here.
   verb, so `decision_below.read_entry` read its one grant word as a grant.
   The Third Circuit's denial puts words between "rehearing" and "en banc",
   so the en banc pattern, which wanted the two adjacent, did not see the
-  order, and the reading reported a petition with no disposition.
+  order, and the reading reported the petition, from the entry of a response
+  to it, with no disposition.
 
   **What moved.** In `pipeline.decision_below`:
-  - a grant word the text negates (`against granting`, `not granted`,
-    `declines to grant`, `will not be reheard`, `not having voted for`,
-    `would grant`, `would have granted`) states a denial and is not counted
-    as a grant, in `read_entry` and in the test of whether an entry records
-    a ruling on rehearing;
-  - the en banc phrase is `rehearing` or `reheard`, then at most 60
-    characters holding no period or semicolon, then `en banc`. A motion
-    about the time to petition is still set aside;
+  - a grant the text negates states a denial where the text states no
+    other grant, in `read_entry` and in the test of whether an entry
+    records a ruling on rehearing. The negations are `against granting` or
+    `against the granting`; `not`, `declin…` or `refus…`, then at most
+    three of `to`, `be`, `been`, `being`, `having`, `yet`, `hereby`, then
+    `grant`, `granted` or `granting`; `not reheard` or `not be reheard`,
+    with an `ordered that` ahead of it in the same clause;
+    and `not` (or `not having`) with a form of `vote` and `for`, `to` or
+    `in favor`. A negated grant is no longer counted as a grant, and
+    neither is a judge's note that he or she `would grant` or `would have
+    granted`, which states no denial either;
+  - the en banc phrase is `rehearing` or `reheard`, then at most six of the
+    words `by`, `of`, `before`, `and`, `or`, `in`, `the`, `panel`, `court`,
+    `full`, `sitting`, then `en banc`. A motion about the time to petition
+    is still set aside;
   - where the entries read as a grant and the SCOTUS docket states a
     rehearing denial, the stored record adds a line that states both and
     says to check the order.
@@ -35341,12 +35349,16 @@ freeze commit is recorded here.
 
   **What the change does not reach.** A case whose rows predate this change
   keeps them until the fill walks it again, and no walk is brought forward.
-  The five cases' stamps are dated 2026-11-07 to 2026-11-11, so each goes
-  stale before a promotion can carry this change, may be walked again by
-  the reader as it stood, and then waits out another 30 days. A denied or
-  decided petition is not walked again. The reading remains a pattern match
-  over clerks' text: a form of denial that carries neither a denial verb
-  nor one of the negations above still reads as no disposition.
+  The five cases' stamps are dated 2026-11-07 to 2026-11-11 and go stale
+  from 2026-12-07 to 2026-12-11. One that goes stale before the promotion
+  that carries this change may be walked again by the reader as it stood,
+  and then waits out another 30 days. A denied or decided petition is not
+  walked again. The reading remains a pattern match over clerks' text. A
+  form of denial that carries neither a denial verb nor one of the negations
+  above still reads as no disposition. A grant order that also carries a
+  denial verb for something else reads as a denial, as it did before, and
+  the record's conflict line does not mark it. A grant stated only as "will
+  be reheard" or "voted to rehear" reads as no disposition.
 
   **What does not move.** No base rate re-prices, no membership rule moves
   and no scored figure moves. No skill movement is predicted, and a
