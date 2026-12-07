@@ -1,21 +1,20 @@
-"""When a promotion owes the promotion gate's admin-read ``contexts`` stage.
+"""Which paths in a promotion the gate's optional admin-read ``contexts`` stage judges against.
 
 ``scripts/promotion-gate.sh contexts`` reads repository settings — the rulesets,
 the environments, the contexts ``main`` requires — and judges them against what
 the code expects. It needs repository-administration read, which no CI token
-holds, so it runs by hand rather than on every promotion. What it guards drifts
+holds, so it runs by hand, as a one-off read: it is optional on every promotion
+and no promotion owes it. What it guards drifts
 when someone changes a setting, or when a batch changes what the settings are
 judged against: a workflow renames a required job or names a new environment
 (which GitHub creates unprotected), or a check's own expectations move.
 
 :func:`contexts_due` names the paths in a batch that do the latter. The gate's
-``contexts-due`` stage and the promotion train's body print the verdict, so a
-promotion that changes one of them says so before it merges; one that changes
-none does not ask for the stage. The stage reads `main`'s own workflows, so a
-workflow change is checked once it has merged; what else it reads comes from
-the checkout, so the rest is checked before. The verdict is advisory and never fails the
-gate: a setting changed by hand drifts with no batch at all, which is what
-running the stage after any settings change is for.
+``contexts-due`` stage and the promotion train's body print them, so a
+maintainer who wants a one-off read knows what a run would cover and when. The
+stage reads `main`'s own workflows, so a workflow change is read once it has
+merged; what else it reads comes from the checkout, so the rest is read before.
+The note is informational: it never fails the gate and asks for no run.
 """
 
 from __future__ import annotations
@@ -52,7 +51,7 @@ _NAMED = 5
 
 
 def contexts_due(paths: Iterable[str]) -> list[str]:
-    """The paths in ``paths`` that make a promotion owe the ``contexts`` stage, sorted."""
+    """The paths in ``paths`` that the ``contexts`` stage judges settings against, sorted."""
     due = {
         path
         for path in (raw.strip() for raw in paths)
@@ -66,7 +65,7 @@ def contexts_due(paths: Iterable[str]) -> list[str]:
 
 
 def split_due(due: list[str]) -> tuple[list[str], list[str]]:
-    """The due paths the stage checks before the merge, and those it checks only after."""
+    """The paths the stage reads before the merge, and those it reads only after."""
     after = [path for path in due if path.startswith(_READ_FROM_MAIN)]
     return [path for path in due if not path.startswith(_READ_FROM_MAIN)], after
 
@@ -83,9 +82,9 @@ def batch_paths(repo: Path, at: str, main_ref: str) -> list[str]:
 
 
 def verdict_line(due: list[str]) -> str:
-    """The one line the gate prints: due, naming what makes it so and when to run, or not due."""
+    """The one line the gate prints: what the optional stage would read, and when."""
     if not due:
-        return "contexts: not due — the batch changes nothing the admin-read stage judges against"
+        return "contexts: optional — the batch changes nothing the admin-read stage judges against"
     named = ", ".join(due[:_NAMED])
     more = f" (+{len(due) - _NAMED} more)" if len(due) > _NAMED else ""
     before, after = split_due(due)
@@ -95,6 +94,7 @@ def verdict_line(due: list[str]) -> str:
     if after:
         when.append("after merging for the workflow changes, since it reads main's workflows")
     return (
-        f"contexts: due — the batch changes {named}{more}; run "
-        f"`scripts/promotion-gate.sh contexts` with an admin-read token {' and '.join(when)}"
+        f"contexts: optional — the batch changes {named}{more}; a one-off "
+        f"`scripts/promotion-gate.sh contexts` run with an admin-read token reads them "
+        f"{' and '.join(when)}"
     )

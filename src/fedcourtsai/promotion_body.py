@@ -87,9 +87,10 @@ class Batch(BaseModel):
     # admin escape hatch), whose change no feature PR's note covers.
     unmapped_commits: list[str] = []
     gate: list[GateCheck] = []
-    # The paths that make this batch owe the gate's admin-read `contexts`
-    # stage (`fedcourts contexts-due --json`); `None` when the job did not read
-    # them. Advisory: it never counts as a gate check that is not yet clean.
+    # The paths in this batch the gate's optional admin-read `contexts` stage
+    # judges against (`fedcourts contexts-due --json`); `None` when the job did
+    # not read them. Informational: it never counts as a gate check that is not
+    # yet clean, and the stage is never owed.
     contexts_due: list[str] | None = None
     owed_fills: list[str] = []
     # The promotion's head ref: `staging` for a hand-opened promotion, or the
@@ -223,26 +224,27 @@ def _gate_lines(batch: Batch) -> list[str]:
 
 
 def _contexts_line(batch: Batch) -> list[str]:
-    """Whether the batch owes the admin-read `contexts` stage, which no CI token can run.
+    """What the optional admin-read `contexts` stage would read in this batch.
 
-    The stage reads `main`'s own workflows, so a workflow change is checked
-    after the merge; everything else it reads from the checkout, before.
+    The stage is never owed; the line says what a one-off run would cover. It
+    reads `main`'s own workflows, so a workflow change is read after the
+    merge; everything else it reads from the checkout, before.
     """
     if batch.contexts_due is None:
         return []
     if not batch.contexts_due:
-        return ["- contexts (admin read, run by hand): **not due** — nothing it judges changed"]
+        return ["- contexts (admin read, optional): nothing it judges changed"]
     before, after = split_due(batch.contexts_due)
     named = _named(batch.contexts_due)
-    lines = [f"- contexts (admin read, run by hand): **due** — the batch changes {named}."]
+    lines = [
+        f"- contexts (admin read, optional, never owed): the batch changes {named}."
+        + " A one-off `scripts/promotion-gate.sh contexts` run would read:"
+    ]
     if before:
-        lines.append(
-            "  Run `scripts/promotion-gate.sh contexts` with an admin-read token before merging."
-        )
+        lines.append("  - what it takes from the checkout, before merging;")
     if after:
         lines.append(
-            "  It reads `main`'s workflows, so for the workflow changes run"
-            " `scripts/promotion-gate.sh contexts` again once this merges."
+            "  - the workflow changes once this merges, since it reads `main`'s workflows."
         )
     return lines
 

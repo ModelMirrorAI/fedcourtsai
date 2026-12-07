@@ -1,4 +1,4 @@
-"""When a promotion owes the gate's admin-read `contexts` stage."""
+"""Which paths in a promotion the gate's optional admin-read `contexts` stage judges against."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def test_the_due_paths_come_back_sorted_and_once() -> None:
 
 
 def test_every_listed_file_exists() -> None:
-    """A rename that leaves the list naming a missing file would read as never due."""
+    """A rename that leaves the list naming a missing file would never be named."""
     for entry in CONTEXTS_SENSITIVE:
         target = ROOT / entry
         assert target.is_dir() if entry.endswith("/") else target.is_file(), entry
@@ -88,10 +88,10 @@ def test_the_verdict_says_when_to_run_the_stage(due: list[str], before: bool, af
     assert ("after merging for the workflow changes" in line) is after
 
 
-def test_the_verdict_names_what_makes_it_due_and_counts_the_rest() -> None:
-    assert verdict_line([]).startswith("contexts: not due")
+def test_the_verdict_names_the_paths_and_counts_the_rest() -> None:
+    assert verdict_line([]).startswith("contexts: optional — the batch changes nothing")
     line = verdict_line([f".github/workflows/w{i}.yml" for i in range(7)])
-    assert line.startswith("contexts: due — the batch changes .github/workflows/w0.yml")
+    assert line.startswith("contexts: optional — the batch changes .github/workflows/w0.yml")
     assert "(+2 more)" in line
     assert "scripts/promotion-gate.sh contexts" in line
 
@@ -140,7 +140,7 @@ def test_the_cli_prints_the_verdict_or_the_list_and_never_fails_on_one(
     runner = CliRunner()
     plain = runner.invoke(app, ["contexts-due", "--at", batch, "--main-ref", "main"])
     assert plain.exit_code == 0
-    assert plain.output.startswith("contexts: not due")
+    assert plain.output.startswith("contexts: optional — the batch changes nothing")
     # The reverse diff (main's workflow change as the batch) is due, and still exits 0.
     due = runner.invoke(app, ["contexts-due", "--at", "main", "--main-ref", batch, "--json"])
     assert due.exit_code == 0
