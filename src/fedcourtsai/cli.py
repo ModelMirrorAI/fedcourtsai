@@ -20975,10 +20975,11 @@ def reread_decision_below_command(
     the case's `decision_below_attempted_at` stamp, and the fill
     (`enrich-decision-below`) walks a stamped case again only once the stamp is
     30 days old. Where the reader has changed and a stored reading is known to
-    be wrong, this pass clears the stamp of each named case, and the fill's
-    next full live window takes it as never attempted and stores what the
-    reader now reads. It makes no CourtListener request and writes no document
-    (`pipeline.decision_below_reread`).
+    be wrong, this pass clears the stamp of each named case, and the fill
+    takes it as never attempted: a forecast or salience-selected case within
+    a window or two, any other when the rotation reaches it. The walk stores
+    what the reader now produces and removes no row. It makes no CourtListener
+    request and writes no document (`pipeline.decision_below_reread`).
 
     Prints one line a named case with its state — `clear` (its stamp is
     cleared), `unstamped` (nothing to clear), `not_walked` (the rotation no
@@ -20989,15 +20990,19 @@ def reread_decision_below_command(
     case again: a dry run straight after an apply reports `total_changes = 0`.
     Run where the corpus is pulled (`run-repair`'s `decision-below-reread`
     pass in production; a dev checkout serves the dry run). Exits 1 when the
-    corpus is absent or the apply is refused, 2 on a malformed or empty case
-    list.
+    corpus is absent, the apply is refused, or the case list is malformed or
+    empty.
     """
     settings = get_settings()
+    wanted = [value.strip() for value in case or [] if value.strip()]
+    if not wanted:
+        typer.echo("reread-decision-below: name at least one case with --case", err=True)
+        raise typer.Exit(code=1)
     try:
-        case_ids = corpus_seed.parse_case_ids([value.strip() for value in case or []])
+        case_ids = corpus_seed.parse_case_ids(wanted)
     except corpus_seed.SeedSliceError as exc:
         typer.echo(f"reread-decision-below: {exc}", err=True)
-        raise typer.Exit(code=2) from exc
+        raise typer.Exit(code=1) from exc
     if apply and max_changes is None:
         typer.echo(
             "reread-decision-below: --apply requires an explicit --max-changes. "

@@ -149,6 +149,9 @@ BENIGN_REFUSALS: dict[str, str | tuple[str, ...]] = {
     # the fixture run addresses no store: the refusal fires after every flag has
     # parsed, before a listing is asked for.
     "restore-replaced-live-snapshots": "no content store is addressed",
+    # The re-read's case list is an array the step fills from `repair_target`
+    # and refuses when empty, so the argv with the array left out names no case.
+    "reread-decision-below": "name at least one case with --case",
 }
 
 
@@ -256,8 +259,9 @@ def _values(pass_name: str | None = None, handoff: Path | None = None) -> dict[s
         "REPAIR_TARGET": REPAIR_TERM if pass_name == "application-backfill" else REPAIR_PARSE_LABEL,
         **_regrade_fields(),
         # The refused-attempt removal splices each line of its cell list, and
-        # the re-cut each line of its case list.
-        "line": "scotus/1" if pass_name == "recut" else ATTEMPT_CELL,
+        # the re-cut and the decision-below re-read each line of their case
+        # lists.
+        "line": "scotus/1" if pass_name in ("recut", "decision-below-reread") else ATTEMPT_CELL,
     }
 
 

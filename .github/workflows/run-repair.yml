@@ -106,7 +106,7 @@ on:
         default: ""
         type: string
       repair_target:
-        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut."
+        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut or whose decision below to re-read."
         required: false
         default: ""
         type: string
@@ -1542,14 +1542,16 @@ jobs:
       # case's fill stamp, and the fill walks a stamped case again only once
       # the stamp is 30 days old. Where the reader has changed and a stored
       # reading is known to be wrong, this pass clears the stamp of each case
-      # `repair_target` names, and run-pull's next full live window walks it
-      # as never attempted. It asks CourtListener nothing and writes no
+      # `repair_target` names, and run-pull's fill takes it as never
+      # attempted: at its next full live window where the ledger forecasts the
+      # case, else when the rotation reaches it. It asks CourtListener nothing and writes no
       # document, so this job holds no CourtListener token for it: the fill
       # does both, in the job that already holds one.
       #
       # Corpus-only: the stamp is an index column, so a pointer-only commit,
       # and no fetch/ff-only ahead of it. Re-dispatching in `dry-run` straight
-      # after the apply is the control: it must report `total_changes = 0`.
+      # after the apply, before the fill stamps the cases again, is the
+      # control: it must report `total_changes = 0`.
       - name: Clear the decision-below fill stamps
         if: ${{ inputs.repair == 'decision-below-reread' && steps.dedupe-live-rows.outcome == 'success' }}
         # Index-only: one row read a named case, at most 50 of them.

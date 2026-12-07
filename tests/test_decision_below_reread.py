@@ -81,7 +81,7 @@ def test_the_pass_clears_only_a_named_case_the_fill_still_walks(tmp_path: Path) 
         assert reread_decision_below(conn, named, apply=False).total_changes == 0
 
 
-def test_a_cleared_case_leads_the_fills_rotation(tmp_path: Path) -> None:
+def test_a_cleared_case_joins_the_fills_rotation(tmp_path: Path) -> None:
     db = tmp_path / "corpus.db"
     _seed(db)
     with corpus.connect(db) as conn:
@@ -112,8 +112,8 @@ def test_the_command_dry_runs_applies_and_refuses(
     monkeypatch.setenv("FEDCOURTS_CORPUS_BACKEND", "local")
     cases = ["--case", "scotus/1", "--case", "scotus/2"]
     runner = CliRunner()
-    assert runner.invoke(app, ["reread-decision-below"]).exit_code == 2
-    assert runner.invoke(app, ["reread-decision-below", "--case", "25-183"]).exit_code == 2
+    assert runner.invoke(app, ["reread-decision-below"]).exit_code == 1
+    assert runner.invoke(app, ["reread-decision-below", "--case", "25-183"]).exit_code == 1
     assert runner.invoke(app, ["reread-decision-below", *cases, "--apply"]).exit_code == 2
     dry = runner.invoke(app, ["reread-decision-below", *cases])
     assert dry.exit_code == 0, dry.output

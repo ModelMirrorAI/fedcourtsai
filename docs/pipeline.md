@@ -1912,8 +1912,12 @@ reads, so the class does not regrow once the history is filled.
 `decision-below-reread` is corpus-only too, and writes one index column: it
 clears the decision-below fill's `decision_below_attempted_at` stamp on the
 cases `repair_target` names (`fedcourts reread-decision-below`), so `run-pull`'s
-next full live window walks each as never attempted and stores the decision
-below and the lower court's docket record as the reader now reads them. It is
+fill takes each as never attempted and stores the decision below and the lower
+court's docket record as the reader now produces them. A case the ledger
+forecasts or the salience selection holds is walked within a window or two, at
+six cases a window; any other waits its turn in the rotation. The walk
+replaces the rows it builds and removes none, so a reading the reader no
+longer produces is not taken out by this route. It is
 for a stored reading a reader change is known to move, which would otherwise
 stand until its 30-day stamp went stale. The pass makes no CourtListener
 request and stores no document, so the repair job holds no CourtListener token

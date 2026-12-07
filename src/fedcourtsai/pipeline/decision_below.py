@@ -2003,7 +2003,7 @@ def walked_by_fill(row: corpus.CorpusRow) -> bool:
     and whose case is not decided on the merits: :func:`fill_candidates`'s
     population, before the retry window and the case cap.
     """
-    return row.case_id.startswith("scotus/") and _fill_serial(row) is not None
+    return row.court == "scotus" and _fill_serial(row) is not None
 
 
 def fill_candidates(

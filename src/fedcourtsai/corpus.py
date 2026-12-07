@@ -393,12 +393,14 @@ class CorpusRow(BaseModel):
         "(`pipeline/decision_below.py`, `fedcourts enrich-decision-below`) last "
         "joined this case's lower-court docket on CourtListener and got an answer "
         "about it — a stored opinion, a docket with no opinion on the judgment "
-        "date, no docket at all; None until first attempted, and left alone where "
+        "date, no docket at all; None until first attempted or after the re-read pass "
+        "(`fedcourts reread-decision-below`) cleared it, and left alone where "
         "the walk stopped at a throttle or a refused credential before reaching "
         "the case. It is that fill's rotation key: never-attempted rows first, "
         "then a stale stamp, so a docket CourtListener has not ingested yet is "
         "asked again later rather than every run. Written through "
-        "`stamp_decision_below_attempt` rather than the row upsert, and a fill-in "
+        "`stamp_decision_below_attempt` and cleared through "
+        "`clear_decision_below_attempts`, rather than the row upsert, and a fill-in "
         "latch like `document_floor_probed_at`.",
     )
     last_live_polled: date | None = Field(
@@ -4421,7 +4423,8 @@ def stamp_decision_below_attempt(
 ) -> None:
     """Record the date the decision-below fill got an answer about this case.
 
-    That pass's sole writer of ``decision_below_attempted_at``, a direct
+    That pass's sole writer of ``decision_below_attempted_at`` (the re-read
+    pass clears it, through :func:`clear_decision_below_attempts`), a direct
     ``UPDATE`` for the reason :func:`stamp_document_floor_probe` gives: the pass
     reads its population off the index, where an upsert of the row would
     re-mirror a body-less ``case.json`` over the content store's. Overwrites

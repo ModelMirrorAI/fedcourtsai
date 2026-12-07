@@ -6,9 +6,18 @@ as of its ``decision_below_attempted_at`` stamp, and walks a stamped case again
 only once the stamp is :data:`~fedcourtsai.pipeline.decision_below.RETRY_DAYS`
 old. A stored reading the reader would now read differently therefore stands
 until its stamp goes stale. This pass clears the stamp of each named case, so
-the fill's rotation takes the case as never attempted and walks it at its next
-window, with the reader as it then stands. It asks CourtListener nothing and
+the fill's rotation takes the case as never attempted, with the reader as it
+then stands. A case the ledger forecasts or the salience selection holds
+joins the head of the rotation and is walked within a window or two at the
+fill's six cases a window; any other waits behind those and behind the newer
+never-attempted rows of its tier. The pass asks CourtListener nothing and
 writes no document: the fill does both, in the job that holds its token.
+
+**The fill replaces a row it builds, and removes none.** A walk stores the
+documents the reader now produces over the stored ones. Where the reader now
+finds no opinion or no docket for a case, the stored row stays, and where the
+walk's entries request faults the stored docket record is kept: a reading the
+reader no longer produces is not taken out by this route.
 
 **The cases are named, never derived.** Which stored readings a reader change
 moves is found by reading the lower court's entries again, which is the fill's

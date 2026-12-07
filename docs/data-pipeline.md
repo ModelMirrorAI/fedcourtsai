@@ -2598,13 +2598,14 @@ gh workflow run run-repair.yml --ref main \
   -f repair=application-reread -f repair_mode=apply -f repair_bound=<the ledger's total_changes>
 
 # The decision-below re-read clears the fill's stamp on the cases `repair_target`
-# names, so run-pull's next full live window walks each as never attempted and
-# stores what the reader now reads. It asks CourtListener nothing and writes no
-# document. Each named case prints as `clear`, `unstamped`, `not_walked` (cert
+# names, so run-pull's fill takes each as never attempted (a forecast or
+# salience-selected case within a window or two, any other when the rotation
+# reaches it) and stores what the reader now produces, removing no row. It asks
+# CourtListener nothing and writes no document. Each named case prints as `clear`, `unstamped`, `not_walked` (cert
 # denied, merits decided, or a court the fill does not join: left as it is) or
 # `missing`. The bound is the ledger's `total_changes`. Re-dispatching in
-# `dry-run` straight after the apply is the control: it must report
-# `total_changes = 0`. Name a case once per comparison: after the fill has
+# `dry-run` straight after the apply, before the fill stamps the cases again,
+# is the control: it must report `total_changes = 0`. Name a case once per comparison: after the fill has
 # walked it, it carries a fresh stamp, and naming it again clears that one too.
 gh workflow run run-repair.yml --ref main \
   -f repair=decision-below-reread -f repair_mode=dry-run \
