@@ -1030,11 +1030,10 @@ promotion gate's `contexts` stage checks the environment
 time): it exists, its required reviewers are exactly the approver — no other
 user, no team — its branch policy admits exactly `main`, it holds no secret,
 and its variables are among the three above. The stage runs by hand with an
-admin-read token: after any settings change, and on a promotion its
-`contexts-due` verdict marks *due* because it changes the approver
+admin-read token, as an optional one-off read; a promotion's
+`contexts-due` line names a batch that changes the approver
 (`config/corpus-check.yaml` or `corpus_check.py`) or the check itself
-(*Promotion* in [pipeline.md](pipeline.md) says when a *due* verdict can be
-skipped). The lane's plan job reads the environment too, with its
+(*Promotion* in [pipeline.md](pipeline.md) says what the stage judges). The lane's plan job reads the environment too, with its
 `actions: read` grant, and plans nothing while the reviewer or the policy is
 missing; it cannot see secrets or variables, so the gate is the check that
 holds.
@@ -1077,7 +1076,7 @@ stage checks it whenever it runs (`fedcourtsai.environment_checks`): it
 exists, its branch policy admits exactly `main`, it holds no secret, and its
 variables are among the three — so the stage fails until it is provisioned.
 The promotion carrying the `run-auto` job changes a workflow, so its
-`contexts-due` verdict marks it *due*.
+`contexts-due` line names it.
 The plan job reads its existence and branch policy on every poll, and while
 either is missing routes every request to the approval.
 

@@ -18126,13 +18126,14 @@ def contexts_due_cmd(
         bool, typer.Option("--json", help="Print the due paths as a JSON list instead.")
     ] = False,
 ) -> None:
-    """Say whether a promotion owes the gate's admin-read ``contexts`` stage.
+    """Name what a promotion changes that the optional ``contexts`` stage judges against.
 
-    Due when the batch (the three-dot diff of ``--at`` over ``--main-ref``)
-    changes anything the stage judges settings against: a workflow, the gate
-    script, the required-check, ruleset or environment judgments, or the configs
-    they read (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Advisory and
-    never failing: it prints the verdict and exits 0, and exits 1 only when git
+    The stage is never owed. The paths named are those in the batch (the
+    three-dot diff of ``--at`` over ``--main-ref``) that change anything the
+    stage judges settings against: a workflow, the gate script, the
+    required-check, ruleset or environment judgments, or the configs they read
+    (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Informational and
+    never failing: it prints the line and exits 0, and exits 1 only when git
     cannot read the diff. Reads git alone, so the caller fetches ``--main-ref``
     first.
     """
