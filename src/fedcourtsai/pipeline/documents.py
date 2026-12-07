@@ -4020,8 +4020,9 @@ class ScrubbedText:
 # opening of the document — the cover page, where a self-represented filer's
 # caption sets their address and telephone number — or on its closing, where
 # the signature block and a bundled proof of service sit, that is telephone-,
-# street-, box- or email-shaped under a wider reading, or a postal-code line
-# the scrub's city-line shape left below a withheld line. Nothing it finds is
+# street-, box- or email-shaped under a wider reading, a postal-code line
+# the scrub's city-line shape left below a withheld line, or a state and a ZIP
+# code left behind a placeholder on its line. Nothing it finds is
 # withheld (the looser shapes would cost legal text the scrub keeps); a document
 # with a residual is recorded as **not** contact-scrubbed. A clean reading is a
 # claim about those two stretches alone, and only where the shape pass ran: the
@@ -4351,13 +4352,14 @@ def scrub_contact_details(
     a city line below a withheld one with a word after its ZIP code or its
     city in lower case, and the city, state and ZIP code behind a withheld
     detail on the same line where words stand between the two, the city is
-    in lower case or the state is two capitals that are no postal code, each
-    of which the residual detector counts where the state is one it reads;
-    a one-line address whose street ends on `Dr`, `Ct` or `Pl` or is set in
-    capitals past the opening, whose state code is in lower case, whose ZIP
-    code the line break took, or whose
-    unit is in words the unit list does not hold with the city on the line
-    below, none of which it counts; a city line whose
+    in lower case or the detail is a telephone number or an email, each of
+    which the residual detector counts; a one-line address whose street is
+    set in capitals past the opening, which it counts as a street where the
+    line opens on it; one whose street ends on `Dr`, `Ct` or `Pl`, whose
+    state is two capitals that are no postal code or a code in lower case,
+    whose ZIP code the line break took, or whose unit is in words the unit
+    list does not hold with the city on the line below, none of which it
+    counts; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
     which it does not;
     and an incarcerated filer's register number beside an institution name,

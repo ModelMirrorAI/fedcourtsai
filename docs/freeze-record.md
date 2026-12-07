@@ -35247,9 +35247,9 @@ freeze commit is recorded here.
 
   **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
   `contact_residuals`):
-  - **A one-line address is withheld whole.** Behind a withheld street
-    address or box (a shape match, or the docket's own address value) and on
-    the same line, an optional unit and then a city, a state and a ZIP code
+  - **A one-line address is withheld whole.** Where the shape pass runs,
+    behind a withheld street address or box (a shape match, or the docket's
+    own address value) and on the same line, an optional unit and then a city, a state and a ZIP code
     are withheld in the street's own span, so the line keeps one placeholder
     and `contact_replacements` does not rise. Punctuation and a compass
     quadrant are read between. The unit is a unit word and its designator,
@@ -35270,12 +35270,15 @@ freeze commit is recorded here.
     so a city, state and ZIP code set after a withheld telephone number or
     email on one line is counted too, and that document is recorded
     `contact_scrubbed: false`.
-  - **Neither withheld nor counted**: a one-line address whose street ends
-    on `Dr`, `Ct` or `Pl`, or is set in capitals past the opening (each is a
-    street address only with a city line below it, which this change leaves
-    as it is); one whose state code is in lower case or whose ZIP code the
-    line break took; and a unit in words the unit list does not hold set
-    after the street with the city on the line below.
+  - **Not withheld**: a one-line address whose street ends on `Dr`, `Ct` or
+    `Pl`, or is set in capitals past the opening (each is a street address
+    only with a city line below it, which this change leaves as it is); one
+    whose state is two capitals that are no postal code, whose state code is
+    in lower case or whose ZIP code the line break took; a unit in words the
+    unit list does not hold set after the street with the city on the line
+    below; and any tail on a docket the value pass alone scrubs. None of
+    these is counted either, save the street in capitals, which the `street`
+    residual shape counts where it opens its line on the closing.
   - **Withheld beyond a filer's block, as the city line is**: a sentence
     that names a street address and goes on to its city, state and ZIP code
     loses those too, and a court or clerk street address written on one line
@@ -35287,7 +35290,7 @@ freeze commit is recorded here.
   and without the change.
 
   **The executed check.** `scotus/9526000795`, read from the production
-  content store on 2026-12-07 (its snapshot of 2026-12-07 and its one stored
+  content store on 2026-12-07 (its latest live snapshot there, of 2026-12-07, and its one stored
   document, the application), through `unrepresented_sides`,
   `party_contact_values` and `provision.staged_scrub`: at the parent the
   scrub withholds 11 spans and reports 0 residuals, and 3 of its lines carry
@@ -35299,33 +35302,58 @@ freeze commit is recorded here.
 
   **The population**, over the checkout's corpus pointer (blob
   `b87596ead34e02d93654eb05a8f32d0387f56fa33e503425d6782f85c7b05e51`, newest
-  pull 2026-12-07, newest stored snapshot row 2026-07-13) with
-  `scripts/checks/contact_scrub_residual_census.py --base` the parent: of
+  pull 2026-12-07, newest snapshot row the index itself stores 2026-07-13)
+  with `scripts/checks/contact_scrub_residual_census.py --base` the parent: of
   the 60,137 live-slice SCOTUS rows, 10,299 dockets are read as
   self-represented and 24,525 of their documents are shape-scrubbed. The
   scrubbed text differs from the parent's on 1,489 of them, across 3,216
   lines. The tail widens a span in place, so the span count does not
   measure it: no document gains a span, and 3 lose one where the wider span
-  merges two. By the parent's own detector on the parent's scrub 761
+  merges two; every document shape-scrubbed here was shape-scrubbed at the
+  parent, so each pair of figures is over the same 24,525. By the parent's
+  own detector on the parent's scrub 761
   documents are recorded `contact_scrubbed: false`; at this commit 871 are,
   with 149 moving from `true` to `false` (the summary lane then withholds
-  them) and 39 from `false` to `true`. Of the 149, the scrubbed text is the
-  parent's on 89, which move on the new residual shape alone, and differs on
-  60. Read with this commit's detector on both scrubs, the documents flagged
-  on their opening or closing are 1,770 at the parent and 871 here, 1,439
-  and 516 of them on a `city-line` shape. A reading of the masked shape
-  (letters and digits replaced) of what each of the 3,216 lines loses found
-  a five-digit ZIP code in every one, and 2,947 are a city, a state and a
-  ZIP code alone; of the other 269, the shapes holding more than one line
-  were read, and each adds a unit, a quadrant, a station or state initials.
-  The masked shapes of the 99 residuals on the 89 documents are a
-  state and a ZIP code behind a placeholder with a mark the tail does not
-  read between them (a dash, a bar, a bullet, a semicolon) or with no city.
-  The tail's state list, its `+4` reading and its unit words were set from
-  the flagged filing and the reviewers' synthetic cases, save one: a first
-  run of the census counted 96 residuals of one masked shape, read on four
-  appendices as a state court's box at a named postal station, and the
-  station was added to the unit before the run quoted here. The represented
+  them) and 39 from `false` to `true` (the summary lane may then stage
+  them). The recorded count rises because the detector widened: read with
+  this commit's detector on both scrubs, the documents flagged on their
+  opening or closing are 1,770 at the parent and 871 here, 1,439 and 516 of
+  them on a `city-line` shape.
+
+  **What was read beside the census**, in the session that ran it, from the
+  masked shape (letters and digits replaced) of each line that differs and
+  of each residual on a document that moves; the committed script reports
+  none of these. Of the 3,216 lines, 2,947 lose a city, a state and a ZIP
+  code alone. The other 269 fall in 174 shapes: the 55 shapes that more
+  than one line shares (150 lines) were read, and each adds a unit, a
+  quadrant, a station or state initials; the 119 lines of a shape of their
+  own were not read. Of the 149 documents that move to `false`, the
+  scrubbed text is the parent's on 89, which move on the new residual shape
+  alone: their 99 residuals are a state and a ZIP code behind a placeholder
+  with a mark the tail does not read between them (a dash, a bar, a bullet,
+  a semicolon) or with no city. It differs on the other 60, and on none of
+  them does a line that differs still carry a state and a ZIP code behind a
+  placeholder, so each moves on another line; those residuals were not
+  read. The 39 that move to `true` lose a city, a state and a ZIP code on
+  the lines that differ (the shapes that more than one line shares were
+  read); which of the parent's shapes had counted them was not read.
+
+  **What is in-sample.** The detector's 80-character window is the
+  below-a-line shape's own, and the tail's state list, its `+4` reading,
+  the dotted-abbreviation exclusion and its unit words were set from the
+  flagged filing and the reviewers' synthetic cases, before the run quoted
+  here, save one. A first full run of the census, on the code without the
+  station unit, read 1,413 documents and 3,088 lines differing, 941
+  recorded `false` (219 moving to `false`, 39 to `true`) and 588 flagged on
+  a `city-line` shape; 96 of its residuals, on 67 documents, shared one
+  masked shape. Four of those documents were read, each an appendix
+  carrying a state court's box at a named postal station, and the station
+  was added to the unit on that reading of four, for any named station. So
+  the 871, the 516, the 1,489 and the 3,216 are in-sample to that unit:
+  they are what remains after the commonest missed shape on this blob was
+  taken, not an estimate for unseen text.
+
+  The represented
   dockets, where no scrub runs, are the detector's comparison population:
   with the shape pass run over their 33,032 documents, 1,639 are flagged on
   the opening or closing, 1,276 of them on a `city-line` shape. The figure

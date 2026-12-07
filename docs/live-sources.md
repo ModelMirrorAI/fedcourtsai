@@ -1468,13 +1468,15 @@ its ZIP code or a city in lower case, which the residual detector counts on
 the opening and closing; a state code in lower case or a `+4` set off by a
 blank alone, which it does not), the city, state and ZIP code behind a
 withheld detail on the same line where words stand between the two, the city
-is in lower case, the state is two capitals that are no postal code, or the
-detail is a telephone number or an email (the detector counts each on the
-opening and closing where the state is one it reads), a one-line address
-whose street ends on `Dr`, `Ct` or `Pl` or is set in capitals past the
-opening, whose state code is in lower case, whose ZIP code the line break
-took, or whose unit is in words the unit list does not hold with the city on
-the line below (none of which the detector counts), or an incarcerated filer's register number beside an
+is in lower case, or the detail is a telephone number or an email (the
+detector counts each on the opening and closing, within 80 characters of the
+placeholder), a one-line address whose street is set in capitals past the
+opening (counted as a street where it opens its line on the closing), one
+whose street ends on `Dr`, `Ct` or `Pl`, whose state is two capitals that are
+no postal code or a code in lower case, whose ZIP code the line break took,
+or whose unit is in words the unit list does not hold with the city on the
+line below, and any one-line tail on a docket the value pass alone scrubs
+(none of which the detector counts), or an incarcerated filer's register number beside an
 institution name, which has no shape at all.
 
 **The staged snapshot gets the same withholding, by key rather than by shape.**
