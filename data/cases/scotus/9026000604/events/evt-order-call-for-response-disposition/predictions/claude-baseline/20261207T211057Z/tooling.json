@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000604",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "statpack", "websearch web_search", "WebFetch", "fedcourts pdf-text"],
+  "helpful": ["provisioned petition text", "cert_anchor in context.json", "fedcourts pdf-text on a fetched BIO"],
+  "gaps": ["a base-rate cut conditioned on a called-for response", "same-question.json was not provisioned for this cell; the companion petition (No. 26-208) had to be found from the petition text", "free-text or docket-number subject search over the corpus"],
+  "notes": null
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "scotus/9026000604",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "Supreme Court docket and filings", "fedcourts pdf-text"],
+  "helpful": ["The appendix preserves the officer’s testimony about the purpose of the search.", "The docket-number filter located the two petitions Eta identifies."],
+  "gaps": ["A historical grant rate for paid petitions after a response request would help quantify this docket signal."]
+}
