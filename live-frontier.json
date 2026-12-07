@@ -710,11 +710,11 @@
     },
     {
       "conference": "2026-12-04",
-      "petitions": 323
+      "petitions": 25
     },
     {
       "conference": "2026-12-11",
-      "petitions": 126
+      "petitions": 159
     },
     {
       "conference": "2027-01-08",
@@ -727,13 +727,13 @@
       {
         "alarms": [],
         "checked_on": "2026-12-07",
-        "cursor": 712,
-        "frontier": 712,
+        "cursor": 719,
+        "frontier": 719,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-04",
+        "newest_filed": "2026-12-07",
         "outside_serial": 426,
         "outside_source": "granted-noted list OT26",
         "problems": [],
@@ -744,13 +744,13 @@
       {
         "alarms": [],
         "checked_on": "2026-12-07",
-        "cursor": 6325,
-        "frontier": 6325,
+        "cursor": 6336,
+        "frontier": 6336,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-05",
+        "newest_filed": "2026-12-07",
         "outside_serial": 6325,
         "outside_source": "miscellaneous-order 2026-12-05",
         "problems": [],
@@ -761,13 +761,13 @@
       {
         "alarms": [],
         "checked_on": "2026-12-07",
-        "cursor": 800,
-        "frontier": 800,
-        "holes": 2,
+        "cursor": 804,
+        "frontier": 804,
+        "holes": 3,
         "holes_reprobed": 2,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-05",
+        "newest_filed": "2026-12-07",
         "outside_serial": 800,
         "outside_source": "miscellaneous-order 2026-12-05",
         "problems": [],
@@ -778,11 +778,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 193,
+  "documents_provisioned": 170,
   "generated_on": "2026-12-07",
   "next_conference": "2026-12-11",
-  "next_conference_petitions": 126,
+  "next_conference_petitions": 159,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 1009
+  "watchlist": 744
 }
