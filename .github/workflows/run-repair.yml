@@ -81,6 +81,7 @@ on:
           - cert-amicus-rederive
           - salience-cert-backfill
           - application-reread
+          - decision-below-reread
           - live-snapshot-restore
           - regrade-stale
           - refused-attempt-removal
@@ -105,7 +106,7 @@ on:
         default: ""
         type: string
       repair_target:
-        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut."
+        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut or whose decision below to re-read."
         required: false
         default: ""
         type: string
@@ -216,7 +217,7 @@ jobs:
     # future selector value the full writer credential set by default, which is
     # the wrong direction for a list that is expected to grow.
     if: >-
-      ${{ contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","live-snapshot-restore"]'), inputs.repair)
+      ${{ contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","decision-below-reread","live-snapshot-restore"]'), inputs.repair)
       && needs.authorize.result == 'success'
       && (needs.authorize.outputs.attempt == github.run_attempt
       || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor))) }}
@@ -238,7 +239,7 @@ jobs:
     # overlap a writer's push; the blob is content-addressed, so it reads one
     # consistent version either way.
     concurrency:
-      group: ${{ (needs.authorize.result == 'success' && (needs.authorize.outputs.attempt == github.run_attempt || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor)))) && contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","live-snapshot-restore"]'), inputs.repair) && inputs.repair_mode == 'apply' && 'corpus-write' || format('corpus-write-skip-{0}', github.run_id) }}
+      group: ${{ (needs.authorize.result == 'success' && (needs.authorize.outputs.attempt == github.run_attempt || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor)))) && contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","decision-below-reread","live-snapshot-restore"]'), inputs.repair) && inputs.repair_mode == 'apply' && 'corpus-write' || format('corpus-write-skip-{0}', github.run_id) }}
       cancel-in-progress: false
     runs-on: ubuntu-26.04
     # Headroom over the longest chain of capped steps a dispatch can run: the
@@ -1529,6 +1530,98 @@ jobs:
             apply_args+=(--apply --max-changes "${REPAIR_BOUND}")
           fi
           uv run fedcourts reread-applications "${apply_args[@]}" 2>&1 \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${REPAIR_MODE}" != "apply" ]; then
+            echo "dry-run only; nothing written."
+            exit 0
+          fi
+
+      # Bring forward the decision-below fill's next walk of named cases
+      # (`fedcourts reread-decision-below`; docs/data-pipeline.md): a stored
+      # `lower-court-docket` or `decision-below` row is a reading as of the
+      # case's fill stamp, and the fill walks a stamped case again only once
+      # the stamp is 30 days old. Where the reader has changed and a stored
+      # reading is known to be wrong, this pass clears the stamp of each case
+      # `repair_target` names, and run-pull's fill takes it as never
+      # attempted: at its next full live window where the ledger forecasts the
+      # case, else when the rotation reaches it. It asks CourtListener nothing and writes no
+      # document, so this job holds no CourtListener token for it: the fill
+      # does both, in the job that already holds one.
+      #
+      # Corpus-only: the stamp is an index column, so a pointer-only commit,
+      # and no fetch/ff-only ahead of it. Re-dispatching in `dry-run` straight
+      # after the apply, before the fill stamps the cases again, is the
+      # control: it must report `total_changes = 0`.
+      - name: Clear the decision-below fill stamps
+        if: ${{ inputs.repair == 'decision-below-reread' && steps.dedupe-live-rows.outcome == 'success' }}
+        # Index-only: one row read a named case, at most 50 of them.
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPAIR: ${{ inputs.repair }}
+          REPAIR_MODE: ${{ inputs.repair_mode }}
+          REPAIR_BOUND: ${{ inputs.repair_bound }}
+          REPAIR_TARGET: ${{ inputs.repair_target }}
+        run: |
+          set -euo pipefail
+          # The bound before anything else, as every bounded pass here.
+          # `Validate the repair selector` duplicates it word for word so a bad
+          # dispatch dies before any credential is minted; this copy is the one
+          # of record.
+          if [ "${REPAIR_MODE}" = "apply" ] \
+            && ! [[ "${REPAIR_BOUND}" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::repair=${REPAIR} with repair_mode=apply needs repair_bound set to a positive integer — the count read off a previous dry-run dispatch's ledger. Re-dispatch with that number."
+            exit 1
+          fi
+          # `repair_target` names the cases. It is maintainer-typed free text
+          # entering a shell, so it is handled as data throughout: expanded
+          # from the environment (never interpolated into this script), split
+          # on whitespace, and every line matched against the case grammar
+          # before the command sees it.
+          case_grammar='^scotus/[0-9]{1,12}$'
+          case_args=()
+          case_malformed=0
+          named_cases=" "
+          while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            if ! [[ "$line" =~ $case_grammar ]]; then
+              echo "::error::malformed case (want scotus/<docket id>, e.g. scotus/9026000654): ${line}"
+              case_malformed=1
+            elif [[ "$named_cases" == *" ${line} "* ]]; then
+              echo "::error::case named twice: ${line}"
+              case_malformed=1
+            else
+              named_cases+="${line} "
+              case_args+=(--case "$line")
+            fi
+          done < <(printf '%s\n' "${REPAIR_TARGET}" | tr -s ' \t\r' '\n')
+          if [ "$case_malformed" -ne 0 ]; then
+            echo "::error::refusing the whole case list — correct the lines above and re-dispatch."
+            exit 1
+          fi
+          # Two arguments a case.
+          if [ "${#case_args[@]}" -gt 100 ]; then
+            echo "::error::repair=${REPAIR} takes at most 50 cases in repair_target — split the list across dispatches."
+            exit 1
+          fi
+          if [ "${#case_args[@]}" -eq 0 ]; then
+            echo "::error::repair=${REPAIR} names no cases — set repair_target."
+            exit 1
+          fi
+          # No committed pointer means no corpus — no stamp to clear.
+          if [ ! -f corpus/corpus.db.ref ]; then
+            echo "no corpus pointer yet; skipping the decision-below re-read"; exit 0
+          fi
+          if [ "${REPAIR_MODE}" = "apply" ]; then
+            gh auth setup-git # persist-credentials is false on checkout
+          fi
+          # One pass, whichever mode: the command's plan IS its write set.
+          # Declared outside the guard so the expansion is total under `set -u`.
+          apply_args=()
+          if [ "${REPAIR_MODE}" = "apply" ]; then
+            apply_args+=(--apply --max-changes "${REPAIR_BOUND}")
+          fi
+          uv run fedcourts reread-decision-below "${case_args[@]}" "${apply_args[@]}" 2>&1 \
             | tee -a "$GITHUB_STEP_SUMMARY"
           if [ "${REPAIR_MODE}" != "apply" ]; then
             echo "dry-run only; nothing written."

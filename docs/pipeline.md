@@ -1909,6 +1909,24 @@ call differently from the stored `call_for_response_at` is reported as
 swept for the same reason: every poll writes the three columns on the row it
 reads, so the class does not regrow once the history is filled.
 
+`decision-below-reread` is corpus-only too, and writes one index column: it
+clears the decision-below fill's `decision_below_attempted_at` stamp on the
+cases `repair_target` names (`fedcourts reread-decision-below`), so `run-pull`'s
+fill takes each as never attempted and stores the decision below and the lower
+court's docket record as the reader now produces them. A case the ledger
+forecasts or the salience selection holds is walked within a window or two, at
+six cases a window; any other waits its turn in the rotation. The walk
+replaces the rows it builds and removes none, so a reading the reader no
+longer produces is not taken out by this route. It is
+for a stored reading a reader change is known to move, which would otherwise
+stand until its 30-day stamp went stale. The pass makes no CourtListener
+request and stores no document, so the repair job holds no CourtListener token
+for it. A named case the fill no longer walks (cert denied, the merits
+decided, or a lower court the fill does not join) is listed `not_walked` and
+left as it is. It is dispatched rather than swept because which stored
+readings a change moves is known only by reading the lower court's entries
+again, so the cases come from a comparison a maintainer has read.
+
 `application-reread` is corpus-only as well: it fills the `application_kind_wide`
 column (the ask under the widened vocabulary the OT2027 interim pool counts on)
 and the `interim_reading` column, the finer interim reading the live application branch stores beside the
