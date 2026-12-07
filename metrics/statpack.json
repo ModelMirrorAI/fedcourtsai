@@ -571,33 +571,33 @@
       }
     ]
   },
-  "corpus_rows": 2154443,
+  "corpus_rows": 2154566,
   "coverage": {
-    "census_filings": 46694,
-    "live_slice_resolved": 58501,
-    "live_slice_rows": 60014
+    "census_filings": 46777,
+    "live_slice_resolved": 58553,
+    "live_slice_rows": 60137
   },
-  "dated_resolved": 58524,
+  "dated_resolved": 58576,
   "interim": {
     "applicant_class_rule": "caption-v2",
-    "applications": 28065,
+    "applications": 28105,
     "duplicate_rows": 23,
-    "extension": 11050,
+    "extension": 11084,
     "finer_granted": 179,
     "finer_moot": 32,
-    "finer_resolved": 1574,
+    "finer_resolved": 1580,
     "finer_unread": 0,
     "moment_request_granted": 107,
     "moment_request_resolved": 287,
     "moment_response_filed_granted": 132,
-    "moment_response_filed_resolved": 391,
+    "moment_response_filed_resolved": 393,
     "moment_undated": 0,
-    "referred_to_court": 879,
+    "referred_to_court": 884,
     "response_requested": 314,
-    "substantive": 1626,
-    "substantive_grant_rate": 0.1133250311332503,
+    "substantive": 1632,
+    "substantive_grant_rate": 0.11290322580645161,
     "substantive_granted": 182,
-    "substantive_resolved": 1606,
+    "substantive_resolved": 1612,
     "terms": [
       {
         "applicant_cuts": [
@@ -629,50 +629,50 @@
             "applicant_class": "private",
             "capital_marking": "capital",
             "finer_granted": 0,
-            "finer_resolved": 22,
+            "finer_resolved": 27,
             "wide_finer_granted": 0,
-            "wide_finer_resolved": 23
+            "wide_finer_resolved": 28
           },
           {
             "applicant_class": "private",
             "capital_marking": "unmarked",
             "finer_granted": 4,
-            "finer_resolved": 89,
+            "finer_resolved": 90,
             "wide_finer_granted": 4,
-            "wide_finer_resolved": 104
+            "wide_finer_resolved": 106
           }
         ],
-        "applications": 758,
+        "applications": 798,
         "duplicate_rows": 0,
-        "extension": 594,
+        "extension": 628,
         "finer_granted": 11,
         "finer_moot": 2,
-        "finer_resolved": 124,
+        "finer_resolved": 130,
         "finer_unread": 0,
         "moment_request_granted": 8,
         "moment_request_resolved": 18,
         "moment_response_filed_granted": 8,
-        "moment_response_filed_resolved": 27,
+        "moment_response_filed_resolved": 29,
         "moment_undated": 0,
-        "referred_to_court": 38,
+        "referred_to_court": 43,
         "response_requested": 21,
-        "substantive": 130,
-        "substantive_grant_rate": 0.0873015873015873,
+        "substantive": 136,
+        "substantive_grant_rate": 0.08333333333333333,
         "substantive_granted": 11,
-        "substantive_resolved": 126,
+        "substantive_resolved": 132,
         "term": 2026,
         "unknown": 34,
         "unparsed": 0,
         "wide_finer_granted": 11,
-        "wide_finer_resolved": 141,
+        "wide_finer_resolved": 148,
         "wide_finer_unread": 0,
         "wide_granted": 11,
         "wide_moment_request_granted": 8,
-        "wide_moment_request_resolved": 20,
+        "wide_moment_request_resolved": 21,
         "wide_moment_response_filed_granted": 8,
-        "wide_moment_response_filed_resolved": 29,
+        "wide_moment_response_filed_resolved": 32,
         "wide_moment_undated": 0,
-        "wide_resolved": 143,
+        "wide_resolved": 150,
         "wide_unread": 0,
         "with_amicus": 21
       },
@@ -2007,15 +2007,15 @@
     "unknown": 625,
     "unparsed": 14764,
     "wide_finer_granted": 193,
-    "wide_finer_resolved": 1787,
+    "wide_finer_resolved": 1794,
     "wide_finer_unread": 0,
     "wide_granted": 196,
     "wide_moment_request_granted": 118,
-    "wide_moment_request_resolved": 331,
+    "wide_moment_request_resolved": 332,
     "wide_moment_response_filed_granted": 145,
-    "wide_moment_response_filed_resolved": 440,
+    "wide_moment_response_filed_resolved": 443,
     "wide_moment_undated": 0,
-    "wide_resolved": 1819,
+    "wide_resolved": 1826,
     "wide_unread": 0,
     "with_amicus": 142
   },
@@ -4991,7 +4991,7 @@
       }
     ]
   },
-  "machine_readable_resolved": 65463,
+  "machine_readable_resolved": 65515,
   "merits": {
     "affirmed": 149,
     "affirmed_in_part": 12,
@@ -5000,7 +5000,7 @@
     "disturbed": 395,
     "disturbed_rate": 0.7053571428571429,
     "equally_divided": 4,
-    "granted": 614,
+    "granted": 615,
     "parsed": 560,
     "reversed": 252,
     "terms": [
@@ -5133,92 +5133,92 @@
     ],
     "vacated": 131
   },
-  "open": 2064975,
+  "open": 2065046,
   "overall": {
-    "cases": 2154443,
+    "cases": 2154566,
     "dispositions": [
       {
-        "count": 45944,
+        "count": 45955,
         "disposition": "denied",
-        "share": 0.5135243886082175
+        "share": 0.5133489722966935
       },
       {
         "count": 24005,
         "disposition": "other",
-        "share": 0.26830822193409937
+        "share": 0.26815236818588023
       },
       {
-        "count": 11640,
+        "count": 11681,
         "disposition": "granted",
-        "share": 0.1301023829749184
+        "share": 0.13048480786416444
       },
       {
         "count": 7198,
         "disposition": "dismissed",
-        "share": 0.08045334644789198
+        "share": 0.08040661304736371
       },
       {
         "count": 642,
         "disposition": "gvr",
-        "share": 0.007175749988822819
+        "share": 0.007171581769436997
       },
       {
         "count": 36,
         "disposition": "withdrawn",
-        "share": 0.0004023785040461394
+        "share": 0.00040214477211796245
       },
       {
         "count": 3,
         "disposition": "granted-in-part",
-        "share": 3.353154200384495e-05
+        "share": 3.351206434316354e-05
       }
     ],
     "key": "",
-    "open": 2064975,
-    "resolved": 89468
+    "open": 2065046,
+    "resolved": 89520
   },
-  "resolved": 89468,
+  "resolved": 89520,
   "schema_version": "1.0",
   "sections": [
     {
       "buckets": [
         {
-          "cases": 592324,
+          "cases": 592447,
           "dispositions": [
             {
-              "count": 45517,
+              "count": 45528,
               "disposition": "denied",
-              "share": 0.774138136299471
+              "share": 0.77364101344118
             },
             {
-              "count": 11396,
+              "count": 11437,
               "disposition": "granted",
-              "share": 0.19381941255506233
+              "share": 0.19434484868052132
             },
             {
               "count": 977,
               "disposition": "dismissed",
-              "share": 0.016616494038811505
+              "share": 0.01660181141565702
             },
             {
               "count": 642,
               "disposition": "gvr",
-              "share": 0.010918924434920148
+              "share": 0.010909276283369301
             },
             {
               "count": 232,
               "disposition": "other",
-              "share": 0.003945779546575505
+              "share": 0.0039422929871365696
             },
             {
               "count": 33,
               "disposition": "withdrawn",
-              "share": 0.0005612531251594469
+              "share": 0.0005607571921358051
             }
           ],
           "key": "scotus",
-          "open": 533527,
-          "resolved": 58797
+          "open": 533598,
+          "resolved": 58849
         },
         {
           "cases": 247639,
@@ -5779,37 +5779,37 @@
           "resolved": 3
         },
         {
-          "cases": 35878,
+          "cases": 36001,
           "dispositions": [
             {
-              "count": 27280,
+              "count": 27291,
               "disposition": "denied",
-              "share": 0.7927927927927928
+              "share": 0.7919157332714294
             },
             {
-              "count": 6133,
+              "count": 6174,
               "disposition": "granted",
-              "share": 0.1782330717814589
+              "share": 0.17915385061807207
             },
             {
               "count": 580,
               "disposition": "dismissed",
-              "share": 0.01685556524266202
+              "share": 0.01683013173930706
             },
             {
               "count": 393,
               "disposition": "gvr",
-              "share": 0.011421098517872711
+              "share": 0.011403865126806337
             },
             {
               "count": 24,
               "disposition": "withdrawn",
-              "share": 0.0006974716652136007
+              "share": 0.0006964192443851199
             }
           ],
           "key": "2020s",
-          "open": 1468,
-          "resolved": 34410
+          "open": 1539,
+          "resolved": 34462
         },
         {
           "cases": 107,
@@ -5886,23 +5886,23 @@
     {
       "buckets": [
         {
-          "cases": 43039,
+          "cases": 43041,
           "dispositions": [
             {
-              "count": 43039,
+              "count": 43041,
               "disposition": "denied",
               "share": 1.0
             }
           ],
           "key": "denied",
           "open": 0,
-          "resolved": 43039
+          "resolved": 43041
         },
         {
-          "cases": 1460,
+          "cases": 1540,
           "dispositions": [],
           "key": "(open)",
-          "open": 1460,
+          "open": 1540,
           "resolved": 0
         },
         {
@@ -5919,17 +5919,17 @@
           "resolved": 924
         },
         {
-          "cases": 642,
+          "cases": 643,
           "dispositions": [
             {
-              "count": 642,
+              "count": 643,
               "disposition": "granted",
               "share": 1.0
             }
           ],
           "key": "granted",
           "open": 0,
-          "resolved": 642
+          "resolved": 643
         },
         {
           "cases": 642,
@@ -5956,35 +5956,35 @@
     {
       "buckets": [
         {
-          "cases": 12736,
+          "cases": 12775,
           "dispositions": [
             {
-              "count": 11810,
+              "count": 11811,
               "disposition": "denied",
-              "share": 0.9651847008826414
+              "share": 0.9651875459671488
             },
             {
               "count": 264,
               "disposition": "dismissed",
-              "share": 0.02157567832625041
+              "share": 0.02157391517528806
             },
             {
               "count": 92,
               "disposition": "gvr",
-              "share": 0.007518796992481203
+              "share": 0.007518182561085233
             },
             {
               "count": 70,
               "disposition": "granted",
-              "share": 0.005720823798627002
+              "share": 0.0057203562964778945
             }
           ],
           "key": "(none)",
-          "open": 500,
-          "resolved": 12236
+          "open": 538,
+          "resolved": 12237
         },
         {
-          "cases": 5822,
+          "cases": 5830,
           "dispositions": [
             {
               "count": 5383,
@@ -6008,11 +6008,11 @@
             }
           ],
           "key": "ca9",
-          "open": 151,
+          "open": 159,
           "resolved": 5671
         },
         {
-          "cases": 5548,
+          "cases": 5554,
           "dispositions": [
             {
               "count": 5101,
@@ -6036,11 +6036,11 @@
             }
           ],
           "key": "ca5",
-          "open": 154,
+          "open": 160,
           "resolved": 5394
         },
         {
-          "cases": 3852,
+          "cases": 3860,
           "dispositions": [
             {
               "count": 3568,
@@ -6064,11 +6064,11 @@
             }
           ],
           "key": "ca11",
-          "open": 83,
+          "open": 91,
           "resolved": 3769
         },
         {
-          "cases": 3373,
+          "cases": 3375,
           "dispositions": [
             {
               "count": 3121,
@@ -6092,11 +6092,11 @@
             }
           ],
           "key": "ca4",
-          "open": 86,
+          "open": 88,
           "resolved": 3287
         },
         {
-          "cases": 3105,
+          "cases": 3115,
           "dispositions": [
             {
               "count": 2903,
@@ -6120,11 +6120,11 @@
             }
           ],
           "key": "ca6",
-          "open": 74,
+          "open": 84,
           "resolved": 3031
         },
         {
-          "cases": 2284,
+          "cases": 2287,
           "dispositions": [
             {
               "count": 2052,
@@ -6148,11 +6148,11 @@
             }
           ],
           "key": "ca2",
-          "open": 76,
+          "open": 79,
           "resolved": 2208
         },
         {
-          "cases": 2239,
+          "cases": 2244,
           "dispositions": [
             {
               "count": 2081,
@@ -6176,39 +6176,39 @@
             }
           ],
           "key": "ca8",
-          "open": 57,
+          "open": 62,
           "resolved": 2182
         },
         {
-          "cases": 1963,
+          "cases": 1966,
           "dispositions": [
             {
               "count": 1806,
               "disposition": "denied",
-              "share": 0.9475341028331584
+              "share": 0.9470372312532774
             },
             {
               "count": 52,
               "disposition": "dismissed",
-              "share": 0.02728226652675761
+              "share": 0.027267960146827478
             },
             {
-              "count": 29,
+              "count": 30,
               "disposition": "granted",
-              "share": 0.015215110178384051
+              "share": 0.015731515469323543
             },
             {
               "count": 19,
               "disposition": "gvr",
-              "share": 0.009968520461699895
+              "share": 0.009963293130571578
             }
           ],
           "key": "ca3",
-          "open": 57,
-          "resolved": 1906
+          "open": 59,
+          "resolved": 1907
         },
         {
-          "cases": 1677,
+          "cases": 1680,
           "dispositions": [
             {
               "count": 1543,
@@ -6232,39 +6232,39 @@
             }
           ],
           "key": "ca7",
-          "open": 54,
+          "open": 57,
           "resolved": 1623
         },
         {
-          "cases": 1529,
+          "cases": 1532,
           "dispositions": [
             {
-              "count": 1407,
+              "count": 1408,
               "disposition": "denied",
-              "share": 0.943029490616622
+              "share": 0.943067649028801
             },
             {
               "count": 31,
               "disposition": "dismissed",
-              "share": 0.020777479892761394
+              "share": 0.020763563295378432
             },
             {
               "count": 28,
               "disposition": "granted",
-              "share": 0.01876675603217158
+              "share": 0.018754186202277295
             },
             {
               "count": 26,
               "disposition": "gvr",
-              "share": 0.01742627345844504
+              "share": 0.017414601473543203
             }
           ],
           "key": "ca10",
-          "open": 37,
-          "resolved": 1492
+          "open": 39,
+          "resolved": 1493
         },
         {
-          "cases": 923,
+          "cases": 926,
           "dispositions": [
             {
               "count": 820,
@@ -6288,11 +6288,11 @@
             }
           ],
           "key": "cafc",
-          "open": 35,
+          "open": 38,
           "resolved": 888
         },
         {
-          "cases": 912,
+          "cases": 914,
           "dispositions": [
             {
               "count": 847,
@@ -6316,7 +6316,7 @@
             }
           ],
           "key": "ca1",
-          "open": 23,
+          "open": 25,
           "resolved": 889
         },
         {
@@ -6348,30 +6348,23 @@
           "resolved": 671
         },
         {
-          "cases": 5,
-          "dispositions": [],
-          "key": "fladistctapp4",
-          "open": 5,
-          "resolved": 0
-        },
-        {
-          "cases": 4,
-          "dispositions": [],
-          "key": "va",
-          "open": 4,
-          "resolved": 0
-        },
-        {
           "cases": 3,
           "dispositions": [],
-          "key": "nebctapp",
+          "key": "va",
           "open": 3,
           "resolved": 0
         },
         {
           "cases": 2,
           "dispositions": [],
-          "key": "washctapp",
+          "key": "fladistctapp4",
+          "open": 2,
+          "resolved": 0
+        },
+        {
+          "cases": 2,
+          "dispositions": [],
+          "key": "nebctapp",
           "open": 2,
           "resolved": 0
         },
@@ -6379,13 +6372,6 @@
           "cases": 1,
           "dispositions": [],
           "key": "alacivapp",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "alnd",
           "open": 1,
           "resolved": 0
         },
@@ -6413,13 +6399,6 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "fla",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
           "key": "fladistctapp1",
           "open": 1,
           "resolved": 0
@@ -6441,14 +6420,14 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "me",
+          "key": "gactapp",
           "open": 1,
           "resolved": 0
         },
         {
           "cases": 1,
           "dispositions": [],
-          "key": "michctapp",
+          "key": "me",
           "open": 1,
           "resolved": 0
         },
@@ -6470,27 +6449,6 @@
           "cases": 1,
           "dispositions": [],
           "key": "nh",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "njsuperctappdiv",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "scctapp",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "texcrimapp",
           "open": 1,
           "resolved": 0
         },
@@ -6520,7 +6478,7 @@
     {
       "buckets": [
         {
-          "cases": 10727,
+          "cases": 10745,
           "dispositions": [
             {
               "count": 10003,
@@ -6544,11 +6502,11 @@
             }
           ],
           "key": "0",
-          "open": 399,
+          "open": 417,
           "resolved": 10328
         },
         {
-          "cases": 2572,
+          "cases": 2570,
           "dispositions": [
             {
               "count": 2160,
@@ -6572,39 +6530,39 @@
             }
           ],
           "key": "1",
-          "open": 42,
+          "open": 40,
           "resolved": 2530
         },
         {
-          "cases": 513,
+          "cases": 507,
           "dispositions": [
             {
               "count": 284,
               "disposition": "denied",
-              "share": 0.5714285714285714
+              "share": 0.570281124497992
             },
             {
-              "count": 141,
+              "count": 142,
               "disposition": "granted",
-              "share": 0.2837022132796781
+              "share": 0.285140562248996
             },
             {
               "count": 65,
               "disposition": "gvr",
-              "share": 0.13078470824949698
+              "share": 0.13052208835341367
             },
             {
               "count": 7,
               "disposition": "dismissed",
-              "share": 0.014084507042253521
+              "share": 0.014056224899598393
             }
           ],
           "key": "2",
-          "open": 16,
-          "resolved": 497
+          "open": 9,
+          "resolved": 498
         },
         {
-          "cases": 498,
+          "cases": 507,
           "dispositions": [
             {
               "count": 300,
@@ -6628,7 +6586,7 @@
             }
           ],
           "key": "3+",
-          "open": 13,
+          "open": 22,
           "resolved": 485
         },
         {
@@ -6643,39 +6601,39 @@
       "court": "scotus",
       "group_by": "relist_bucket",
       "live_slice": true,
-      "scope_note": "Relists are read off the stored distribution count, which holds the `dist-v2` reading; a parse change moves which entries count as a relist, not the tier labels, so the parse travels with the numbers. The count is an upper bound on true relists under either reading \u2014 a reschedule before first consideration also adds a distribution entry.",
+      "scope_note": "Relists are read off the stored distribution count, which holds the `dist-v3` reading; a parse change moves which entries count as a relist, not the tier labels, so the parse travels with the numbers. The count is an upper bound on true relists under either reading \u2014 a reschedule before first consideration also adds a distribution entry.",
       "title": "Cert petitions by relist count (paid scored segment)",
       "weighted": true
     },
     {
       "buckets": [
         {
-          "cases": 14124,
+          "cases": 14143,
           "dispositions": [
             {
               "count": 12644,
               "disposition": "denied",
-              "share": 0.924674564867632
+              "share": 0.9246069469835466
             },
             {
-              "count": 551,
+              "count": 552,
               "disposition": "granted",
-              "share": 0.04029545122129589
+              "share": 0.04036563071297989
             },
             {
               "count": 309,
               "disposition": "gvr",
-              "share": 0.0225976305397104
+              "share": 0.02259597806215722
             },
             {
               "count": 170,
               "disposition": "dismissed",
-              "share": 0.012432353371361709
+              "share": 0.01243144424131627
             }
           ],
           "key": "none",
-          "open": 450,
-          "resolved": 13674
+          "open": 468,
+          "resolved": 13675
         },
         {
           "cases": 186,
@@ -6724,7 +6682,7 @@
     {
       "buckets": [
         {
-          "cases": 11527,
+          "cases": 11539,
           "dispositions": [
             {
               "count": 10660,
@@ -6748,39 +6706,39 @@
             }
           ],
           "key": "0",
-          "open": 312,
+          "open": 324,
           "resolved": 11215
         },
         {
-          "cases": 1571,
+          "cases": 1575,
           "dispositions": [
             {
               "count": 1111,
               "disposition": "denied",
-              "share": 0.7614804660726525
+              "share": 0.760958904109589
             },
             {
-              "count": 265,
+              "count": 266,
               "disposition": "granted",
-              "share": 0.181631254283756
+              "share": 0.1821917808219178
             },
             {
               "count": 66,
               "disposition": "gvr",
-              "share": 0.045236463331048665
+              "share": 0.045205479452054796
             },
             {
               "count": 17,
               "disposition": "dismissed",
-              "share": 0.011651816312542838
+              "share": 0.011643835616438357
             }
           ],
           "key": "2+",
-          "open": 112,
-          "resolved": 1459
+          "open": 115,
+          "resolved": 1460
         },
         {
-          "cases": 1212,
+          "cases": 1215,
           "dispositions": [
             {
               "count": 976,
@@ -6804,7 +6762,7 @@
             }
           ],
           "key": "1",
-          "open": 46,
+          "open": 49,
           "resolved": 1166
         },
         {
@@ -6826,32 +6784,32 @@
     {
       "buckets": [
         {
-          "cases": 14130,
+          "cases": 14149,
           "dispositions": [
             {
               "count": 12598,
               "disposition": "denied",
-              "share": 0.9218498463339675
+              "share": 0.921782395551328
             },
             {
-              "count": 585,
+              "count": 586,
               "disposition": "granted",
-              "share": 0.04280696619347285
+              "share": 0.04287700299992683
             },
             {
               "count": 310,
               "disposition": "gvr",
-              "share": 0.02268403336748134
+              "share": 0.022682373600643888
             },
             {
               "count": 173,
               "disposition": "dismissed",
-              "share": 0.012659154105078297
+              "share": 0.012658227848101266
             }
           ],
           "key": "unmarked",
-          "open": 464,
-          "resolved": 13666
+          "open": 482,
+          "resolved": 13667
         },
         {
           "cases": 181,
@@ -6893,7 +6851,7 @@
     {
       "buckets": [
         {
-          "cases": 11530,
+          "cases": 11546,
           "dispositions": [
             {
               "count": 10852,
@@ -6917,39 +6875,39 @@
             }
           ],
           "key": "baseline",
-          "open": 379,
+          "open": 395,
           "resolved": 11151
         },
         {
-          "cases": 1382,
+          "cases": 1380,
           "dispositions": [
             {
               "count": 1091,
               "disposition": "denied",
-              "share": 0.7957695113056164
+              "share": 0.7951895043731778
             },
             {
-              "count": 188,
+              "count": 189,
               "disposition": "granted",
-              "share": 0.13712618526622902
+              "share": 0.1377551020408163
             },
             {
               "count": 83,
               "disposition": "gvr",
-              "share": 0.060539752005835154
+              "share": 0.060495626822157436
             },
             {
               "count": 9,
               "disposition": "dismissed",
-              "share": 0.006564551422319475
+              "share": 0.006559766763848397
             }
           ],
           "key": "elevated",
-          "open": 11,
-          "resolved": 1371
+          "open": 8,
+          "resolved": 1372
         },
         {
-          "cases": 819,
+          "cases": 823,
           "dispositions": [
             {
               "count": 496,
@@ -6973,7 +6931,7 @@
             }
           ],
           "key": "high",
-          "open": 41,
+          "open": 45,
           "resolved": 778
         },
         {
@@ -7005,7 +6963,7 @@
           "resolved": 319
         },
         {
-          "cases": 243,
+          "cases": 244,
           "dispositions": [
             {
               "count": 116,
@@ -7029,7 +6987,7 @@
             }
           ],
           "key": "federal",
-          "open": 22,
+          "open": 23,
           "resolved": 221
         }
       ],
@@ -7044,7 +7002,7 @@
     {
       "buckets": [
         {
-          "cases": 5822,
+          "cases": 5830,
           "dispositions": [
             {
               "count": 5383,
@@ -7068,11 +7026,11 @@
             }
           ],
           "key": "ca9",
-          "open": 151,
+          "open": 159,
           "resolved": 5671
         },
         {
-          "cases": 5548,
+          "cases": 5554,
           "dispositions": [
             {
               "count": 5101,
@@ -7096,11 +7054,11 @@
             }
           ],
           "key": "ca5",
-          "open": 154,
+          "open": 160,
           "resolved": 5394
         },
         {
-          "cases": 3852,
+          "cases": 3860,
           "dispositions": [
             {
               "count": 3568,
@@ -7124,11 +7082,11 @@
             }
           ],
           "key": "ca11",
-          "open": 83,
+          "open": 91,
           "resolved": 3769
         },
         {
-          "cases": 3373,
+          "cases": 3375,
           "dispositions": [
             {
               "count": 3121,
@@ -7152,11 +7110,11 @@
             }
           ],
           "key": "ca4",
-          "open": 86,
+          "open": 88,
           "resolved": 3287
         },
         {
-          "cases": 3105,
+          "cases": 3115,
           "dispositions": [
             {
               "count": 2903,
@@ -7180,11 +7138,11 @@
             }
           ],
           "key": "ca6",
-          "open": 74,
+          "open": 84,
           "resolved": 3031
         },
         {
-          "cases": 2284,
+          "cases": 2287,
           "dispositions": [
             {
               "count": 2052,
@@ -7208,11 +7166,11 @@
             }
           ],
           "key": "ca2",
-          "open": 76,
+          "open": 79,
           "resolved": 2208
         },
         {
-          "cases": 2239,
+          "cases": 2244,
           "dispositions": [
             {
               "count": 2081,
@@ -7236,39 +7194,39 @@
             }
           ],
           "key": "ca8",
-          "open": 57,
+          "open": 62,
           "resolved": 2182
         },
         {
-          "cases": 1963,
+          "cases": 1966,
           "dispositions": [
             {
               "count": 1806,
               "disposition": "denied",
-              "share": 0.9475341028331584
+              "share": 0.9470372312532774
             },
             {
               "count": 52,
               "disposition": "dismissed",
-              "share": 0.02728226652675761
+              "share": 0.027267960146827478
             },
             {
-              "count": 29,
+              "count": 30,
               "disposition": "granted",
-              "share": 0.015215110178384051
+              "share": 0.015731515469323543
             },
             {
               "count": 19,
               "disposition": "gvr",
-              "share": 0.009968520461699895
+              "share": 0.009963293130571578
             }
           ],
           "key": "ca3",
-          "open": 57,
-          "resolved": 1906
+          "open": 59,
+          "resolved": 1907
         },
         {
-          "cases": 1677,
+          "cases": 1680,
           "dispositions": [
             {
               "count": 1543,
@@ -7292,11 +7250,11 @@
             }
           ],
           "key": "ca7",
-          "open": 54,
+          "open": 57,
           "resolved": 1623
         },
         {
-          "cases": 1640,
+          "cases": 1642,
           "dispositions": [
             {
               "count": 1396,
@@ -7310,39 +7268,39 @@
             }
           ],
           "key": "(none)",
-          "open": 233,
+          "open": 235,
           "resolved": 1407
         },
         {
-          "cases": 1529,
+          "cases": 1532,
           "dispositions": [
             {
-              "count": 1407,
+              "count": 1408,
               "disposition": "denied",
-              "share": 0.943029490616622
+              "share": 0.943067649028801
             },
             {
               "count": 31,
               "disposition": "dismissed",
-              "share": 0.020777479892761394
+              "share": 0.020763563295378432
             },
             {
               "count": 28,
               "disposition": "granted",
-              "share": 0.01876675603217158
+              "share": 0.018754186202277295
             },
             {
               "count": 26,
               "disposition": "gvr",
-              "share": 0.01742627345844504
+              "share": 0.017414601473543203
             }
           ],
           "key": "ca10",
-          "open": 37,
-          "resolved": 1492
+          "open": 39,
+          "resolved": 1493
         },
         {
-          "cases": 923,
+          "cases": 926,
           "dispositions": [
             {
               "count": 820,
@@ -7366,11 +7324,11 @@
             }
           ],
           "key": "cafc",
-          "open": 35,
+          "open": 38,
           "resolved": 888
         },
         {
-          "cases": 912,
+          "cases": 914,
           "dispositions": [
             {
               "count": 847,
@@ -7394,7 +7352,7 @@
             }
           ],
           "key": "ca1",
-          "open": 23,
+          "open": 25,
           "resolved": 889
         },
         {
@@ -7426,30 +7384,30 @@
           "resolved": 671
         },
         {
-          "cases": 621,
+          "cases": 624,
           "dispositions": [
             {
-              "count": 598,
+              "count": 599,
               "disposition": "denied",
-              "share": 0.9755301794453507
+              "share": 0.9755700325732899
             },
             {
               "count": 14,
               "disposition": "dismissed",
-              "share": 0.022838499184339316
+              "share": 0.02280130293159609
             },
             {
               "count": 1,
               "disposition": "gvr",
-              "share": 0.0016313213703099511
+              "share": 0.0016286644951140066
             }
           ],
           "key": "Supreme Court of Florida",
-          "open": 8,
-          "resolved": 613
+          "open": 10,
+          "resolved": 614
         },
         {
-          "cases": 389,
+          "cases": 390,
           "dispositions": [
             {
               "count": 375,
@@ -7473,7 +7431,7 @@
             }
           ],
           "key": "Court of Criminal Appeals of Texas",
-          "open": 2,
+          "open": 3,
           "resolved": 387
         },
         {
@@ -7505,7 +7463,7 @@
           "resolved": 311
         },
         {
-          "cases": 304,
+          "cases": 305,
           "dispositions": [
             {
               "count": 294,
@@ -7524,11 +7482,11 @@
             }
           ],
           "key": "Supreme Court of Virginia",
-          "open": 5,
+          "open": 6,
           "resolved": 299
         },
         {
-          "cases": 297,
+          "cases": 298,
           "dispositions": [
             {
               "count": 284,
@@ -7542,7 +7500,7 @@
             }
           ],
           "key": "Supreme Court of California",
-          "open": 2,
+          "open": 3,
           "resolved": 295
         },
         {
@@ -7574,7 +7532,7 @@
           "resolved": 244
         },
         {
-          "cases": 225,
+          "cases": 228,
           "dispositions": [
             {
               "count": 187,
@@ -7593,11 +7551,11 @@
             }
           ],
           "key": "District Court of Appeal of Florida, Fourth District",
-          "open": 30,
+          "open": 33,
           "resolved": 195
         },
         {
-          "cases": 222,
+          "cases": 223,
           "dispositions": [
             {
               "count": 217,
@@ -7611,11 +7569,11 @@
             }
           ],
           "key": "Appellate Court of Illinois, First District",
-          "open": 3,
+          "open": 4,
           "resolved": 219
         },
         {
-          "cases": 218,
+          "cases": 221,
           "dispositions": [
             {
               "count": 212,
@@ -7629,7 +7587,7 @@
             }
           ],
           "key": "Court of Appeals of Michigan",
-          "open": 3,
+          "open": 6,
           "resolved": 215
         },
         {
@@ -7679,7 +7637,7 @@
           "resolved": 149
         },
         {
-          "cases": 151,
+          "cases": 153,
           "dispositions": [
             {
               "count": 139,
@@ -7693,7 +7651,7 @@
             }
           ],
           "key": "District Court of Appeal of Florida, Second District",
-          "open": 9,
+          "open": 11,
           "resolved": 142
         },
         {
@@ -7720,7 +7678,7 @@
           "resolved": 149
         },
         {
-          "cases": 146,
+          "cases": 148,
           "dispositions": [
             {
               "count": 136,
@@ -7739,11 +7697,11 @@
             }
           ],
           "key": "Court of Appeal of California, First Appellate District",
-          "open": 3,
+          "open": 5,
           "resolved": 143
         },
         {
-          "cases": 140,
+          "cases": 141,
           "dispositions": [
             {
               "count": 136,
@@ -7757,7 +7715,7 @@
             }
           ],
           "key": "Superior Court of New Jersey, Appellate Division",
-          "open": 2,
+          "open": 3,
           "resolved": 138
         },
         {
@@ -8060,6 +8018,24 @@
           "resolved": 103
         },
         {
+          "cases": 104,
+          "dispositions": [
+            {
+              "count": 96,
+              "disposition": "denied",
+              "share": 0.9795918367346939
+            },
+            {
+              "count": 2,
+              "disposition": "granted",
+              "share": 0.02040816326530612
+            }
+          ],
+          "key": "United States Court of Appeals for the Armed Forces",
+          "open": 6,
+          "resolved": 98
+        },
+        {
           "cases": 103,
           "dispositions": [
             {
@@ -8081,24 +8057,6 @@
           "key": "Court of Appeals of Minnesota",
           "open": 3,
           "resolved": 100
-        },
-        {
-          "cases": 103,
-          "dispositions": [
-            {
-              "count": 96,
-              "disposition": "denied",
-              "share": 0.9795918367346939
-            },
-            {
-              "count": 2,
-              "disposition": "granted",
-              "share": 0.02040816326530612
-            }
-          ],
-          "key": "United States Court of Appeals for the Armed Forces",
-          "open": 5,
-          "resolved": 98
         },
         {
           "cases": 100,
@@ -8189,19 +8147,6 @@
           "cases": 84,
           "dispositions": [
             {
-              "count": 83,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Criminal Appeals of Alabama",
-          "open": 1,
-          "resolved": 83
-        },
-        {
-          "cases": 83,
-          "dispositions": [
-            {
               "count": 73,
               "disposition": "denied",
               "share": 0.8902439024390244
@@ -8218,8 +8163,21 @@
             }
           ],
           "key": "Court of Appeals of Oregon",
-          "open": 1,
+          "open": 2,
           "resolved": 82
+        },
+        {
+          "cases": 84,
+          "dispositions": [
+            {
+              "count": 83,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Court of Criminal Appeals of Alabama",
+          "open": 1,
+          "resolved": 83
         },
         {
           "cases": 83,
@@ -8358,7 +8316,7 @@
           "resolved": 74
         },
         {
-          "cases": 74,
+          "cases": 75,
           "dispositions": [
             {
               "count": 68,
@@ -8372,11 +8330,11 @@
             }
           ],
           "key": "Court of Appeal of California, Fourth Appellate District, Division Three",
-          "open": 4,
+          "open": 5,
           "resolved": 70
         },
         {
-          "cases": 74,
+          "cases": 75,
           "dispositions": [
             {
               "count": 70,
@@ -8390,7 +8348,7 @@
             }
           ],
           "key": "Supreme Court of Arizona",
-          "open": 2,
+          "open": 3,
           "resolved": 72
         },
         {
@@ -8533,6 +8491,29 @@
           "resolved": 58
         },
         {
+          "cases": 59,
+          "dispositions": [
+            {
+              "count": 53,
+              "disposition": "denied",
+              "share": 0.9298245614035088
+            },
+            {
+              "count": 3,
+              "disposition": "dismissed",
+              "share": 0.05263157894736842
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.017543859649122806
+            }
+          ],
+          "key": "Supreme Court of Michigan",
+          "open": 2,
+          "resolved": 57
+        },
+        {
           "cases": 58,
           "dispositions": [
             {
@@ -8562,29 +8543,6 @@
           "key": "Court of Appeals of Texas, First District",
           "open": 0,
           "resolved": 58
-        },
-        {
-          "cases": 58,
-          "dispositions": [
-            {
-              "count": 53,
-              "disposition": "denied",
-              "share": 0.9298245614035088
-            },
-            {
-              "count": 3,
-              "disposition": "dismissed",
-              "share": 0.05263157894736842
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.017543859649122806
-            }
-          ],
-          "key": "Supreme Court of Michigan",
-          "open": 1,
-          "resolved": 57
         },
         {
           "cases": 56,
@@ -8736,6 +8694,29 @@
           "cases": 54,
           "dispositions": [
             {
+              "count": 50,
+              "disposition": "denied",
+              "share": 0.9615384615384616
+            },
+            {
+              "count": 1,
+              "disposition": "dismissed",
+              "share": 0.019230769230769232
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.019230769230769232
+            }
+          ],
+          "key": "Court of Appeal of California, Fourth Appellate District, Division One",
+          "open": 2,
+          "resolved": 52
+        },
+        {
+          "cases": 54,
+          "dispositions": [
+            {
               "count": 53,
               "disposition": "denied",
               "share": 1.0
@@ -8775,29 +8756,6 @@
           "key": "Appellate Division, Supreme Court of New York, Fourth Judicial Department",
           "open": 0,
           "resolved": 53
-        },
-        {
-          "cases": 53,
-          "dispositions": [
-            {
-              "count": 50,
-              "disposition": "denied",
-              "share": 0.9615384615384616
-            },
-            {
-              "count": 1,
-              "disposition": "dismissed",
-              "share": 0.019230769230769232
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.019230769230769232
-            }
-          ],
-          "key": "Court of Appeal of California, Fourth Appellate District, Division One",
-          "open": 1,
-          "resolved": 52
         },
         {
           "cases": 53,
@@ -8957,7 +8915,7 @@
           "resolved": 50
         },
         {
-          "cases": 49,
+          "cases": 50,
           "dispositions": [
             {
               "count": 46,
@@ -8966,7 +8924,7 @@
             }
           ],
           "key": "Court of Appeals of Washington, Division 2",
-          "open": 3,
+          "open": 4,
           "resolved": 46
         },
         {
@@ -9060,6 +9018,24 @@
             {
               "count": 38,
               "disposition": "denied",
+              "share": 0.95
+            },
+            {
+              "count": 2,
+              "disposition": "dismissed",
+              "share": 0.05
+            }
+          ],
+          "key": "Court of Appeals of Nebraska",
+          "open": 1,
+          "resolved": 40
+        },
+        {
+          "cases": 41,
+          "dispositions": [
+            {
+              "count": 38,
+              "disposition": "denied",
               "share": 1.0
             }
           ],
@@ -9099,7 +9075,7 @@
               "share": 0.02631578947368421
             }
           ],
-          "key": "Commonwealth Court of Pennsylvania",
+          "key": "Appellate Court of Illinois, Third District",
           "open": 2,
           "resolved": 38
         },
@@ -9107,19 +9083,19 @@
           "cases": 40,
           "dispositions": [
             {
-              "count": 38,
+              "count": 37,
               "disposition": "denied",
-              "share": 0.95
+              "share": 0.9736842105263158
             },
             {
-              "count": 2,
+              "count": 1,
               "disposition": "dismissed",
-              "share": 0.05
+              "share": 0.02631578947368421
             }
           ],
-          "key": "Court of Appeals of Nebraska",
-          "open": 0,
-          "resolved": 40
+          "key": "Commonwealth Court of Pennsylvania",
+          "open": 2,
+          "resolved": 38
         },
         {
           "cases": 39,
@@ -9135,22 +9111,17 @@
           "resolved": 38
         },
         {
-          "cases": 39,
+          "cases": 38,
           "dispositions": [
             {
-              "count": 37,
+              "count": 32,
               "disposition": "denied",
-              "share": 0.9736842105263158
-            },
-            {
-              "count": 1,
-              "disposition": "dismissed",
-              "share": 0.02631578947368421
+              "share": 1.0
             }
           ],
-          "key": "Appellate Court of Illinois, Third District",
-          "open": 1,
-          "resolved": 38
+          "key": "Appellate Court of Maryland",
+          "open": 6,
+          "resolved": 32
         },
         {
           "cases": 38,
@@ -9164,19 +9135,6 @@
           "key": "Supreme Court of Connecticut",
           "open": 2,
           "resolved": 36
-        },
-        {
-          "cases": 37,
-          "dispositions": [
-            {
-              "count": 32,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Appellate Court of Maryland",
-          "open": 5,
-          "resolved": 32
         },
         {
           "cases": 37,
@@ -9341,6 +9299,19 @@
           "resolved": 35
         },
         {
+          "cases": 35,
+          "dispositions": [
+            {
+              "count": 33,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Supreme Court of Vermont",
+          "open": 2,
+          "resolved": 33
+        },
+        {
           "cases": 34,
           "dispositions": [
             {
@@ -9372,7 +9343,7 @@
               "share": 1.0
             }
           ],
-          "key": "Supreme Court of Vermont",
+          "key": "Court of Appeals of Washington, Division 3",
           "open": 1,
           "resolved": 33
         },
@@ -9393,19 +9364,6 @@
           "key": "Appellate Division, Supreme Court of New York, Third Judicial Department",
           "open": 1,
           "resolved": 32
-        },
-        {
-          "cases": 33,
-          "dispositions": [
-            {
-              "count": 33,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Appeals of Washington, Division 3",
-          "open": 0,
-          "resolved": 33
         },
         {
           "cases": 32,
@@ -9496,7 +9454,7 @@
           "resolved": 31
         },
         {
-          "cases": 29,
+          "cases": 30,
           "dispositions": [
             {
               "count": 29,
@@ -9505,8 +9463,21 @@
             }
           ],
           "key": "Court of Appeals of South Carolina",
-          "open": 0,
+          "open": 1,
           "resolved": 29
+        },
+        {
+          "cases": 29,
+          "dispositions": [
+            {
+              "count": 26,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Court of Appeals of Utah",
+          "open": 3,
+          "resolved": 26
         },
         {
           "cases": 29,
@@ -9525,6 +9496,24 @@
           "key": "Court of Appeals of Wisconsin, District I",
           "open": 0,
           "resolved": 29
+        },
+        {
+          "cases": 29,
+          "dispositions": [
+            {
+              "count": 25,
+              "disposition": "denied",
+              "share": 0.9259259259259259
+            },
+            {
+              "count": 2,
+              "disposition": "granted",
+              "share": 0.07407407407407407
+            }
+          ],
+          "key": "Supreme Court of Oklahoma",
+          "open": 2,
+          "resolved": 27
         },
         {
           "cases": 28,
@@ -9553,43 +9542,12 @@
           "cases": 28,
           "dispositions": [
             {
-              "count": 26,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Appeals of Utah",
-          "open": 2,
-          "resolved": 26
-        },
-        {
-          "cases": 28,
-          "dispositions": [
-            {
               "count": 27,
               "disposition": "denied",
               "share": 1.0
             }
           ],
           "key": "Court of Appeals of Wisconsin, District II",
-          "open": 1,
-          "resolved": 27
-        },
-        {
-          "cases": 28,
-          "dispositions": [
-            {
-              "count": 25,
-              "disposition": "denied",
-              "share": 0.9259259259259259
-            },
-            {
-              "count": 2,
-              "disposition": "granted",
-              "share": 0.07407407407407407
-            }
-          ],
-          "key": "Supreme Court of Oklahoma",
           "open": 1,
           "resolved": 27
         },
@@ -9610,6 +9568,24 @@
           "cases": 26,
           "dispositions": [
             {
+              "count": 21,
+              "disposition": "denied",
+              "share": 0.9545454545454546
+            },
+            {
+              "count": 1,
+              "disposition": "gvr",
+              "share": 0.045454545454545456
+            }
+          ],
+          "key": "Court of Appeal of Louisiana, Fifth Circuit",
+          "open": 4,
+          "resolved": 22
+        },
+        {
+          "cases": 26,
+          "dispositions": [
+            {
               "count": 23,
               "disposition": "denied",
               "share": 0.92
@@ -9623,24 +9599,6 @@
           "key": "Court of Appeals of Iowa",
           "open": 1,
           "resolved": 25
-        },
-        {
-          "cases": 25,
-          "dispositions": [
-            {
-              "count": 21,
-              "disposition": "denied",
-              "share": 0.9545454545454546
-            },
-            {
-              "count": 1,
-              "disposition": "gvr",
-              "share": 0.045454545454545456
-            }
-          ],
-          "key": "Court of Appeal of Louisiana, Fifth Circuit",
-          "open": 3,
-          "resolved": 22
         },
         {
           "cases": 25,
@@ -9770,6 +9728,24 @@
           "cases": 22,
           "dispositions": [
             {
+              "count": 19,
+              "disposition": "denied",
+              "share": 0.9047619047619048
+            },
+            {
+              "count": 2,
+              "disposition": "dismissed",
+              "share": 0.09523809523809523
+            }
+          ],
+          "key": "Court of Appeals of Tennessee, Eastern Division",
+          "open": 1,
+          "resolved": 21
+        },
+        {
+          "cases": 22,
+          "dispositions": [
+            {
               "count": 21,
               "disposition": "denied",
               "share": 0.9545454545454546
@@ -9814,24 +9790,6 @@
           "key": "Court of Appeals of Ohio, Summit County",
           "open": 1,
           "resolved": 20
-        },
-        {
-          "cases": 21,
-          "dispositions": [
-            {
-              "count": 19,
-              "disposition": "denied",
-              "share": 0.9047619047619048
-            },
-            {
-              "count": 2,
-              "disposition": "dismissed",
-              "share": 0.09523809523809523
-            }
-          ],
-          "key": "Court of Appeals of Tennessee, Eastern Division",
-          "open": 0,
-          "resolved": 21
         },
         {
           "cases": 21,
@@ -9969,6 +9927,19 @@
           "cases": 16,
           "dispositions": [
             {
+              "count": 14,
+              "disposition": "denied",
+              "share": 1.0
+            }
+          ],
+          "key": "Court of Appeals of New Mexico",
+          "open": 2,
+          "resolved": 14
+        },
+        {
+          "cases": 16,
+          "dispositions": [
+            {
               "count": 16,
               "disposition": "denied",
               "share": 1.0
@@ -10008,19 +9979,6 @@
           "key": "Supreme Court of New Mexico",
           "open": 1,
           "resolved": 15
-        },
-        {
-          "cases": 15,
-          "dispositions": [
-            {
-              "count": 14,
-              "disposition": "denied",
-              "share": 1.0
-            }
-          ],
-          "key": "Court of Appeals of New Mexico",
-          "open": 1,
-          "resolved": 14
         },
         {
           "cases": 15,
@@ -10363,6 +10321,19 @@
           "cases": 5,
           "dispositions": [
             {
+              "count": 2,
+              "disposition": "gvr",
+              "share": 1.0
+            }
+          ],
+          "key": "United States District Court for the Northern District of Alabama",
+          "open": 3,
+          "resolved": 2
+        },
+        {
+          "cases": 5,
+          "dispositions": [
+            {
               "count": 3,
               "disposition": "dismissed",
               "share": 0.6
@@ -10376,13 +10347,6 @@
           "key": "United States District Court for the Western District of Texas",
           "open": 0,
           "resolved": 5
-        },
-        {
-          "cases": 5,
-          "dispositions": [],
-          "key": "fladistctapp4",
-          "open": 5,
-          "resolved": 0
         },
         {
           "cases": 4,
@@ -10554,26 +10518,6 @@
           "key": "United States District Court for the District of Columbia",
           "open": 0,
           "resolved": 4
-        },
-        {
-          "cases": 4,
-          "dispositions": [
-            {
-              "count": 2,
-              "disposition": "gvr",
-              "share": 1.0
-            }
-          ],
-          "key": "United States District Court for the Northern District of Alabama",
-          "open": 2,
-          "resolved": 2
-        },
-        {
-          "cases": 4,
-          "dispositions": [],
-          "key": "va",
-          "open": 4,
-          "resolved": 0
         },
         {
           "cases": 3,
@@ -10793,7 +10737,7 @@
         {
           "cases": 3,
           "dispositions": [],
-          "key": "nebctapp",
+          "key": "va",
           "open": 3,
           "resolved": 0
         },
@@ -11220,7 +11164,14 @@
         {
           "cases": 2,
           "dispositions": [],
-          "key": "washctapp",
+          "key": "fladistctapp4",
+          "open": 2,
+          "resolved": 0
+        },
+        {
+          "cases": 2,
+          "dispositions": [],
+          "key": "nebctapp",
           "open": 2,
           "resolved": 0
         },
@@ -12699,13 +12650,6 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "alnd",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
           "key": "cal",
           "open": 1,
           "resolved": 0
@@ -12721,13 +12665,6 @@
           "cases": 1,
           "dispositions": [],
           "key": "del",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "fla",
           "open": 1,
           "resolved": 0
         },
@@ -12755,14 +12692,14 @@
         {
           "cases": 1,
           "dispositions": [],
-          "key": "me",
+          "key": "gactapp",
           "open": 1,
           "resolved": 0
         },
         {
           "cases": 1,
           "dispositions": [],
-          "key": "michctapp",
+          "key": "me",
           "open": 1,
           "resolved": 0
         },
@@ -12784,27 +12721,6 @@
           "cases": 1,
           "dispositions": [],
           "key": "nh",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "njsuperctappdiv",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "scctapp",
-          "open": 1,
-          "resolved": 0
-        },
-        {
-          "cases": 1,
-          "dispositions": [],
-          "key": "texcrimapp",
           "open": 1,
           "resolved": 0
         },
@@ -12841,7 +12757,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.5,
-              "ingested": 15,
+              "ingested": 16,
               "prefix_est_grant_rate": 0.5,
               "prefix_resolved": 2,
               "prefix_weighted_resolved": 2,
@@ -12861,67 +12777,12 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.01090909090909091,
-              "ingested": 645,
+              "ingested": 663,
               "prefix_est_grant_rate": 0.024054982817869417,
               "prefix_resolved": 291,
               "prefix_weighted_resolved": 291,
               "resolved": 275,
               "weighted_resolved": 275
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.8333333333333333,
-              "ingested": 24,
-              "prefix_est_grant_rate": 0.8333333333333333,
-              "prefix_resolved": 6,
-              "prefix_weighted_resolved": 6,
-              "resolved": 6,
-              "weighted_resolved": 6
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.0,
-              "ingested": 13,
-              "prefix_est_grant_rate": 0.0,
-              "prefix_resolved": 1,
-              "prefix_weighted_resolved": 1,
-              "resolved": 1,
-              "weighted_resolved": 1
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.0,
-              "ingested": 20,
-              "prefix_est_grant_rate": 0.0,
-              "prefix_resolved": 7,
-              "prefix_weighted_resolved": 7,
-              "resolved": 7,
-              "weighted_resolved": 7
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.5,
-              "ingested": 8,
-              "prefix_est_grant_rate": 0.3333333333333333,
-              "prefix_resolved": 3,
-              "prefix_weighted_resolved": 3,
-              "resolved": 2,
-              "weighted_resolved": 2
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.0036900369003690036,
-              "ingested": 618,
-              "prefix_est_grant_rate": 0.0072992700729927005,
-              "prefix_resolved": 274,
-              "prefix_weighted_resolved": 274,
-              "resolved": 271,
-              "weighted_resolved": 271
             }
           ]
         },
@@ -12941,7 +12802,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.5,
-              "ingested": 15,
+              "ingested": 16,
               "prefix_est_grant_rate": 0.5,
               "prefix_resolved": 2,
               "prefix_weighted_resolved": 2,
@@ -12971,7 +12832,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.007462686567164179,
-              "ingested": 613,
+              "ingested": 631,
               "prefix_est_grant_rate": 0.014285714285714285,
               "prefix_resolved": 280,
               "prefix_weighted_resolved": 280,
@@ -12996,7 +12857,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.5,
-              "ingested": 15,
+              "ingested": 16,
               "prefix_est_grant_rate": 0.5,
               "prefix_resolved": 2,
               "prefix_weighted_resolved": 2,
@@ -13026,7 +12887,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.003745318352059925,
-              "ingested": 610,
+              "ingested": 628,
               "prefix_est_grant_rate": 0.010752688172043012,
               "prefix_resolved": 279,
               "prefix_weighted_resolved": 279,
@@ -13051,7 +12912,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.5,
-              "ingested": 15,
+              "ingested": 16,
               "prefix_est_grant_rate": 0.5,
               "prefix_resolved": 2,
               "prefix_weighted_resolved": 2,
@@ -13081,7 +12942,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.003745318352059925,
-              "ingested": 610,
+              "ingested": 628,
               "prefix_est_grant_rate": 0.010752688172043012,
               "prefix_resolved": 279,
               "prefix_weighted_resolved": 279,
@@ -13096,7 +12957,7 @@
             {
               "band": "federal",
               "est_grant_rate": 0.8333333333333333,
-              "ingested": 24,
+              "ingested": 25,
               "prefix_est_grant_rate": 0.8333333333333333,
               "prefix_resolved": 6,
               "prefix_weighted_resolved": 6,
@@ -13106,7 +12967,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.0,
-              "ingested": 13,
+              "ingested": 15,
               "prefix_est_grant_rate": 0.0,
               "prefix_resolved": 1,
               "prefix_weighted_resolved": 1,
@@ -13126,7 +12987,7 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.5,
-              "ingested": 8,
+              "ingested": 7,
               "prefix_est_grant_rate": 0.3333333333333333,
               "prefix_resolved": 3,
               "prefix_weighted_resolved": 3,
@@ -13136,7 +12997,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.0036900369003690036,
-              "ingested": 618,
+              "ingested": 634,
               "prefix_est_grant_rate": 0.0072992700729927005,
               "prefix_resolved": 274,
               "prefix_weighted_resolved": 274,
@@ -13161,7 +13022,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.0,
-              "ingested": 13,
+              "ingested": 15,
               "prefix_est_grant_rate": 0.0,
               "prefix_resolved": 1,
               "prefix_weighted_resolved": 1,
@@ -13181,7 +13042,7 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.5,
-              "ingested": 8,
+              "ingested": 7,
               "prefix_est_grant_rate": 0.3333333333333333,
               "prefix_resolved": 3,
               "prefix_weighted_resolved": 3,
@@ -13191,7 +13052,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.007352941176470588,
-              "ingested": 623,
+              "ingested": 640,
               "prefix_est_grant_rate": 0.01090909090909091,
               "prefix_resolved": 275,
               "prefix_weighted_resolved": 275,
@@ -13216,7 +13077,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.0,
-              "ingested": 13,
+              "ingested": 15,
               "prefix_est_grant_rate": 0.0,
               "prefix_resolved": 1,
               "prefix_weighted_resolved": 1,
@@ -13236,7 +13097,7 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.5,
-              "ingested": 8,
+              "ingested": 7,
               "prefix_est_grant_rate": 0.3333333333333333,
               "prefix_resolved": 3,
               "prefix_weighted_resolved": 3,
@@ -13246,7 +13107,7 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.0036900369003690036,
-              "ingested": 619,
+              "ingested": 636,
               "prefix_est_grant_rate": 0.0072992700729927005,
               "prefix_resolved": 274,
               "prefix_weighted_resolved": 274,
@@ -13271,7 +13132,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.0,
-              "ingested": 13,
+              "ingested": 15,
               "prefix_est_grant_rate": 0.0,
               "prefix_resolved": 1,
               "prefix_weighted_resolved": 1,
@@ -13291,7 +13152,7 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.5,
-              "ingested": 8,
+              "ingested": 7,
               "prefix_est_grant_rate": 0.3333333333333333,
               "prefix_resolved": 3,
               "prefix_weighted_resolved": 3,
@@ -13301,7 +13162,62 @@
             {
               "band": "baseline",
               "est_grant_rate": 0.0036900369003690036,
-              "ingested": 619,
+              "ingested": 636,
+              "prefix_est_grant_rate": 0.0072992700729927005,
+              "prefix_resolved": 274,
+              "prefix_weighted_resolved": 274,
+              "resolved": 271,
+              "weighted_resolved": 271
+            }
+          ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.8333333333333333,
+              "ingested": 25,
+              "prefix_est_grant_rate": 0.8333333333333333,
+              "prefix_resolved": 6,
+              "prefix_weighted_resolved": 6,
+              "resolved": 6,
+              "weighted_resolved": 6
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.0,
+              "ingested": 15,
+              "prefix_est_grant_rate": 0.0,
+              "prefix_resolved": 1,
+              "prefix_weighted_resolved": 1,
+              "resolved": 1,
+              "weighted_resolved": 1
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.0,
+              "ingested": 20,
+              "prefix_est_grant_rate": 0.0,
+              "prefix_resolved": 7,
+              "prefix_weighted_resolved": 7,
+              "resolved": 7,
+              "weighted_resolved": 7
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.5,
+              "ingested": 7,
+              "prefix_est_grant_rate": 0.3333333333333333,
+              "prefix_resolved": 3,
+              "prefix_weighted_resolved": 3,
+              "resolved": 2,
+              "weighted_resolved": 2
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.0036900369003690036,
+              "ingested": 634,
               "prefix_est_grant_rate": 0.0072992700729927005,
               "prefix_resolved": 274,
               "prefix_weighted_resolved": 274,
@@ -13312,32 +13228,32 @@
         }
       ],
       "base_rates": {
-        "cases": 1954,
+        "cases": 2037,
         "dispositions": [
           {
-            "count": 942,
+            "count": 944,
             "disposition": "denied",
-            "share": 0.9711340206185567
+            "share": 0.9711934156378601
           },
           {
             "count": 16,
             "disposition": "dismissed",
-            "share": 0.016494845360824743
+            "share": 0.01646090534979424
           },
           {
             "count": 7,
             "disposition": "gvr",
-            "share": 0.007216494845360825
+            "share": 0.00720164609053498
           },
           {
             "count": 5,
             "disposition": "granted",
-            "share": 0.005154639175257732
+            "share": 0.0051440329218107
           }
         ],
         "key": "2026",
-        "open": 984,
-        "resolved": 970
+        "open": 1065,
+        "resolved": 972
       },
       "classes": [
         {
@@ -13366,8 +13282,8 @@
           ],
           "est_grant_rate": 0.024054982817869417,
           "fee_class": "paid",
-          "filings": 693,
-          "ingested": 693,
+          "filings": 712,
+          "ingested": 712,
           "resolved": 291,
           "timing": {
             "cases": 291,
@@ -13381,45 +13297,45 @@
           "complete": true,
           "dispositions": [
             {
-              "count": 662,
+              "count": 664,
               "disposition": "denied",
-              "share": 0.9749631811487481
+              "share": 0.9750367107195301
             },
             {
               "count": 12,
               "disposition": "dismissed",
-              "share": 0.017673048600883652
+              "share": 0.01762114537444934
             },
             {
               "count": 5,
               "disposition": "gvr",
-              "share": 0.007363770250368188
+              "share": 0.007342143906020558
             }
           ],
-          "est_grant_rate": 0.007363770250368188,
+          "est_grant_rate": 0.007342143906020558,
           "fee_class": "ifp",
-          "filings": 1261,
-          "ingested": 1261,
-          "resolved": 679,
+          "filings": 1325,
+          "ingested": 1325,
+          "resolved": 681,
           "timing": {
-            "cases": 679,
-            "mean_days": 57.7,
+            "cases": 681,
+            "mean_days": 57.6,
             "median_days": 60.0,
             "p90_days": 87.0
           },
-          "weighted_resolved": 679
+          "weighted_resolved": 681
         }
       ],
-      "est_grant_family_rate": 0.012371134020618558,
+      "est_grant_family_rate": 0.012345679012345678,
       "grants": 12,
-      "ingested": 1954,
+      "ingested": 2037,
       "median_days_to_grant": 71.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
           "est_grant_rate": 0.8333333333333333,
-          "ingested": 24,
+          "ingested": 25,
           "prefix_est_grant_rate": 0.8333333333333333,
           "prefix_resolved": 6,
           "prefix_weighted_resolved": 6,
@@ -13429,7 +13345,7 @@
         {
           "band": "high",
           "est_grant_rate": 0.0,
-          "ingested": 13,
+          "ingested": 15,
           "prefix_est_grant_rate": 0.0,
           "prefix_resolved": 1,
           "prefix_weighted_resolved": 1,
@@ -13449,7 +13365,7 @@
         {
           "band": "elevated",
           "est_grant_rate": 0.5,
-          "ingested": 8,
+          "ingested": 7,
           "prefix_est_grant_rate": 0.3333333333333333,
           "prefix_resolved": 3,
           "prefix_weighted_resolved": 3,
@@ -13459,7 +13375,7 @@
         {
           "band": "baseline",
           "est_grant_rate": 0.0036900369003690036,
-          "ingested": 618,
+          "ingested": 634,
           "prefix_est_grant_rate": 0.0072992700729927005,
           "prefix_resolved": 274,
           "prefix_weighted_resolved": 274,
@@ -13469,8 +13385,8 @@
       ],
       "term": 2026,
       "timing": {
-        "cases": 970,
-        "mean_days": 60.3,
+        "cases": 972,
+        "mean_days": 60.2,
         "median_days": 61.0,
         "p90_days": 88.0
       }
@@ -13482,21 +13398,21 @@
           "segments": [
             {
               "band": "high",
-              "est_grant_rate": 0.4157303370786517,
-              "ingested": 117,
-              "prefix_est_grant_rate": 0.4157303370786517,
-              "prefix_resolved": 89,
-              "prefix_weighted_resolved": 89,
-              "resolved": 89,
-              "weighted_resolved": 89
+              "est_grant_rate": 0.42222222222222217,
+              "ingested": 119,
+              "prefix_est_grant_rate": 0.42222222222222217,
+              "prefix_resolved": 90,
+              "prefix_weighted_resolved": 90,
+              "resolved": 90,
+              "weighted_resolved": 90
             },
             {
               "band": "elevated",
               "est_grant_rate": 0.10780669144981413,
-              "ingested": 280,
-              "prefix_est_grant_rate": 0.18435754189944134,
-              "prefix_resolved": 358,
-              "prefix_weighted_resolved": 358,
+              "ingested": 278,
+              "prefix_est_grant_rate": 0.18662952646239556,
+              "prefix_resolved": 359,
+              "prefix_weighted_resolved": 359,
               "resolved": 269,
               "weighted_resolved": 269
             },
@@ -13504,66 +13420,11 @@
               "band": "baseline",
               "est_grant_rate": 0.01466275659824047,
               "ingested": 1035,
-              "prefix_est_grant_rate": 0.05865314989138305,
-              "prefix_resolved": 1381,
-              "prefix_weighted_resolved": 1381,
+              "prefix_est_grant_rate": 0.059334298118668596,
+              "prefix_resolved": 1382,
+              "prefix_weighted_resolved": 1382,
               "resolved": 1023,
               "weighted_resolved": 1023
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.5714285714285714,
-              "ingested": 30,
-              "prefix_est_grant_rate": 0.5714285714285714,
-              "prefix_resolved": 28,
-              "prefix_weighted_resolved": 28,
-              "resolved": 28,
-              "weighted_resolved": 28
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.38461538461538464,
-              "ingested": 90,
-              "prefix_est_grant_rate": 0.38461538461538464,
-              "prefix_resolved": 65,
-              "prefix_weighted_resolved": 65,
-              "resolved": 65,
-              "weighted_resolved": 65
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.14285714285714285,
-              "ingested": 25,
-              "prefix_est_grant_rate": 0.3225806451612903,
-              "prefix_resolved": 31,
-              "prefix_weighted_resolved": 31,
-              "resolved": 21,
-              "weighted_resolved": 21
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.1810344827586207,
-              "ingested": 121,
-              "prefix_est_grant_rate": 0.22807017543859648,
-              "prefix_resolved": 171,
-              "prefix_weighted_resolved": 171,
-              "resolved": 116,
-              "weighted_resolved": 116
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.0141718334809566,
-              "ingested": 1142,
-              "prefix_est_grant_rate": 0.04230769230769231,
-              "prefix_resolved": 1300,
-              "prefix_weighted_resolved": 1300,
-              "resolved": 1129,
-              "weighted_resolved": 1129
             }
           ]
         },
@@ -13582,13 +13443,13 @@
             },
             {
               "band": "high",
-              "est_grant_rate": 0.4117647058823529,
-              "ingested": 113,
-              "prefix_est_grant_rate": 0.4117647058823529,
-              "prefix_resolved": 85,
-              "prefix_weighted_resolved": 85,
-              "resolved": 85,
-              "weighted_resolved": 85
+              "est_grant_rate": 0.4186046511627907,
+              "ingested": 115,
+              "prefix_est_grant_rate": 0.4186046511627907,
+              "prefix_resolved": 86,
+              "prefix_weighted_resolved": 86,
+              "resolved": 86,
+              "weighted_resolved": 86
             },
             {
               "band": "state",
@@ -13603,10 +13464,10 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.08661417322834646,
-              "ingested": 263,
-              "prefix_est_grant_rate": 0.15030674846625766,
-              "prefix_resolved": 326,
-              "prefix_weighted_resolved": 326,
+              "ingested": 261,
+              "prefix_est_grant_rate": 0.1529051987767584,
+              "prefix_resolved": 327,
+              "prefix_weighted_resolved": 327,
               "resolved": 254,
               "weighted_resolved": 254
             },
@@ -13614,9 +13475,9 @@
               "band": "baseline",
               "est_grant_rate": 0.00999000999000999,
               "ingested": 1012,
-              "prefix_est_grant_rate": 0.044461190655614165,
-              "prefix_resolved": 1327,
-              "prefix_weighted_resolved": 1327,
+              "prefix_est_grant_rate": 0.045180722891566265,
+              "prefix_resolved": 1328,
+              "prefix_weighted_resolved": 1328,
               "resolved": 1001,
               "weighted_resolved": 1001
             }
@@ -13637,13 +13498,13 @@
             },
             {
               "band": "high",
-              "est_grant_rate": 0.3975903614457832,
-              "ingested": 111,
-              "prefix_est_grant_rate": 0.3975903614457832,
-              "prefix_resolved": 83,
-              "prefix_weighted_resolved": 83,
-              "resolved": 83,
-              "weighted_resolved": 83
+              "est_grant_rate": 0.40476190476190477,
+              "ingested": 113,
+              "prefix_est_grant_rate": 0.40476190476190477,
+              "prefix_resolved": 84,
+              "prefix_weighted_resolved": 84,
+              "resolved": 84,
+              "weighted_resolved": 84
             },
             {
               "band": "state",
@@ -13658,10 +13519,10 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.08661417322834646,
-              "ingested": 263,
-              "prefix_est_grant_rate": 0.1450617283950617,
-              "prefix_resolved": 324,
-              "prefix_weighted_resolved": 324,
+              "ingested": 261,
+              "prefix_est_grant_rate": 0.14769230769230768,
+              "prefix_resolved": 325,
+              "prefix_weighted_resolved": 325,
               "resolved": 254,
               "weighted_resolved": 254
             },
@@ -13669,9 +13530,9 @@
               "band": "baseline",
               "est_grant_rate": 0.00999000999000999,
               "ingested": 1011,
-              "prefix_est_grant_rate": 0.0430188679245283,
-              "prefix_resolved": 1325,
-              "prefix_weighted_resolved": 1325,
+              "prefix_est_grant_rate": 0.043740573152337855,
+              "prefix_resolved": 1326,
+              "prefix_weighted_resolved": 1326,
               "resolved": 1001,
               "weighted_resolved": 1001
             }
@@ -13692,13 +13553,13 @@
             },
             {
               "band": "high",
-              "est_grant_rate": 0.3975903614457832,
-              "ingested": 111,
-              "prefix_est_grant_rate": 0.3975903614457832,
-              "prefix_resolved": 83,
-              "prefix_weighted_resolved": 83,
-              "resolved": 83,
-              "weighted_resolved": 83
+              "est_grant_rate": 0.40476190476190477,
+              "ingested": 113,
+              "prefix_est_grant_rate": 0.40476190476190477,
+              "prefix_resolved": 84,
+              "prefix_weighted_resolved": 84,
+              "resolved": 84,
+              "weighted_resolved": 84
             },
             {
               "band": "state",
@@ -13713,10 +13574,10 @@
             {
               "band": "elevated",
               "est_grant_rate": 0.08661417322834646,
-              "ingested": 263,
-              "prefix_est_grant_rate": 0.1450617283950617,
-              "prefix_resolved": 324,
-              "prefix_weighted_resolved": 324,
+              "ingested": 261,
+              "prefix_est_grant_rate": 0.14769230769230768,
+              "prefix_resolved": 325,
+              "prefix_weighted_resolved": 325,
               "resolved": 254,
               "weighted_resolved": 254
             },
@@ -13724,9 +13585,9 @@
               "band": "baseline",
               "est_grant_rate": 0.00999000999000999,
               "ingested": 1011,
-              "prefix_est_grant_rate": 0.0430188679245283,
-              "prefix_resolved": 1325,
-              "prefix_weighted_resolved": 1325,
+              "prefix_est_grant_rate": 0.043740573152337855,
+              "prefix_resolved": 1326,
+              "prefix_weighted_resolved": 1326,
               "resolved": 1001,
               "weighted_resolved": 1001
             }
@@ -13748,7 +13609,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.38461538461538464,
-              "ingested": 90,
+              "ingested": 92,
               "prefix_est_grant_rate": 0.38461538461538464,
               "prefix_resolved": 65,
               "prefix_weighted_resolved": 65,
@@ -13767,21 +13628,21 @@
             },
             {
               "band": "elevated",
-              "est_grant_rate": 0.1810344827586207,
-              "ingested": 121,
-              "prefix_est_grant_rate": 0.22807017543859648,
-              "prefix_resolved": 171,
-              "prefix_weighted_resolved": 171,
-              "resolved": 116,
-              "weighted_resolved": 116
+              "est_grant_rate": 0.18803418803418803,
+              "ingested": 120,
+              "prefix_est_grant_rate": 0.23255813953488372,
+              "prefix_resolved": 172,
+              "prefix_weighted_resolved": 172,
+              "resolved": 117,
+              "weighted_resolved": 117
             },
             {
               "band": "baseline",
               "est_grant_rate": 0.0141718334809566,
-              "ingested": 1142,
-              "prefix_est_grant_rate": 0.04230769230769231,
-              "prefix_resolved": 1300,
-              "prefix_weighted_resolved": 1300,
+              "ingested": 1141,
+              "prefix_est_grant_rate": 0.04304381245196003,
+              "prefix_resolved": 1301,
+              "prefix_weighted_resolved": 1301,
               "resolved": 1129,
               "weighted_resolved": 1129
             }
@@ -13803,7 +13664,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.3880597014925373,
-              "ingested": 92,
+              "ingested": 94,
               "prefix_est_grant_rate": 0.3880597014925373,
               "prefix_resolved": 67,
               "prefix_weighted_resolved": 67,
@@ -13822,21 +13683,21 @@
             },
             {
               "band": "elevated",
-              "est_grant_rate": 0.18803418803418803,
-              "ingested": 123,
-              "prefix_est_grant_rate": 0.23121387283236994,
-              "prefix_resolved": 173,
-              "prefix_weighted_resolved": 173,
-              "resolved": 117,
-              "weighted_resolved": 117
+              "est_grant_rate": 0.19491525423728814,
+              "ingested": 122,
+              "prefix_est_grant_rate": 0.23563218390804597,
+              "prefix_resolved": 174,
+              "prefix_weighted_resolved": 174,
+              "resolved": 118,
+              "weighted_resolved": 118
             },
             {
               "band": "baseline",
               "est_grant_rate": 0.01504424778761062,
-              "ingested": 1143,
-              "prefix_est_grant_rate": 0.043745203376822715,
-              "prefix_resolved": 1303,
-              "prefix_weighted_resolved": 1303,
+              "ingested": 1142,
+              "prefix_est_grant_rate": 0.04447852760736196,
+              "prefix_resolved": 1304,
+              "prefix_weighted_resolved": 1304,
               "resolved": 1130,
               "weighted_resolved": 1130
             }
@@ -13858,7 +13719,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.38461538461538464,
-              "ingested": 90,
+              "ingested": 92,
               "prefix_est_grant_rate": 0.38461538461538464,
               "prefix_resolved": 65,
               "prefix_weighted_resolved": 65,
@@ -13877,21 +13738,21 @@
             },
             {
               "band": "elevated",
-              "est_grant_rate": 0.1810344827586207,
-              "ingested": 121,
-              "prefix_est_grant_rate": 0.22807017543859648,
-              "prefix_resolved": 171,
-              "prefix_weighted_resolved": 171,
-              "resolved": 116,
-              "weighted_resolved": 116
+              "est_grant_rate": 0.18803418803418803,
+              "ingested": 120,
+              "prefix_est_grant_rate": 0.23255813953488372,
+              "prefix_resolved": 172,
+              "prefix_weighted_resolved": 172,
+              "resolved": 117,
+              "weighted_resolved": 117
             },
             {
               "band": "baseline",
               "est_grant_rate": 0.0141718334809566,
-              "ingested": 1142,
-              "prefix_est_grant_rate": 0.04230769230769231,
-              "prefix_resolved": 1300,
-              "prefix_weighted_resolved": 1300,
+              "ingested": 1141,
+              "prefix_est_grant_rate": 0.04304381245196003,
+              "prefix_resolved": 1301,
+              "prefix_weighted_resolved": 1301,
               "resolved": 1129,
               "weighted_resolved": 1129
             }
@@ -13913,7 +13774,7 @@
             {
               "band": "high",
               "est_grant_rate": 0.38461538461538464,
-              "ingested": 90,
+              "ingested": 92,
               "prefix_est_grant_rate": 0.38461538461538464,
               "prefix_resolved": 65,
               "prefix_weighted_resolved": 65,
@@ -13932,21 +13793,76 @@
             },
             {
               "band": "elevated",
-              "est_grant_rate": 0.1810344827586207,
-              "ingested": 121,
-              "prefix_est_grant_rate": 0.22807017543859648,
-              "prefix_resolved": 171,
-              "prefix_weighted_resolved": 171,
-              "resolved": 116,
-              "weighted_resolved": 116
+              "est_grant_rate": 0.18803418803418803,
+              "ingested": 120,
+              "prefix_est_grant_rate": 0.23255813953488372,
+              "prefix_resolved": 172,
+              "prefix_weighted_resolved": 172,
+              "resolved": 117,
+              "weighted_resolved": 117
             },
             {
               "band": "baseline",
               "est_grant_rate": 0.0141718334809566,
-              "ingested": 1142,
-              "prefix_est_grant_rate": 0.04230769230769231,
-              "prefix_resolved": 1300,
-              "prefix_weighted_resolved": 1300,
+              "ingested": 1141,
+              "prefix_est_grant_rate": 0.04304381245196003,
+              "prefix_resolved": 1301,
+              "prefix_weighted_resolved": 1301,
+              "resolved": 1129,
+              "weighted_resolved": 1129
+            }
+          ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.5714285714285714,
+              "ingested": 30,
+              "prefix_est_grant_rate": 0.5714285714285714,
+              "prefix_resolved": 28,
+              "prefix_weighted_resolved": 28,
+              "resolved": 28,
+              "weighted_resolved": 28
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.38461538461538464,
+              "ingested": 92,
+              "prefix_est_grant_rate": 0.38461538461538464,
+              "prefix_resolved": 65,
+              "prefix_weighted_resolved": 65,
+              "resolved": 65,
+              "weighted_resolved": 65
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.14285714285714285,
+              "ingested": 25,
+              "prefix_est_grant_rate": 0.3225806451612903,
+              "prefix_resolved": 31,
+              "prefix_weighted_resolved": 31,
+              "resolved": 21,
+              "weighted_resolved": 21
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.18803418803418803,
+              "ingested": 120,
+              "prefix_est_grant_rate": 0.23255813953488372,
+              "prefix_resolved": 172,
+              "prefix_weighted_resolved": 172,
+              "resolved": 117,
+              "weighted_resolved": 117
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.0141718334809566,
+              "ingested": 1141,
+              "prefix_est_grant_rate": 0.04304381245196003,
+              "prefix_resolved": 1301,
+              "prefix_weighted_resolved": 1301,
               "resolved": 1129,
               "weighted_resolved": 1129
             }
@@ -13959,27 +13875,27 @@
           {
             "count": 3829,
             "disposition": "denied",
-            "share": 0.9522506839094752
+            "share": 0.9520139234211835
           },
           {
             "count": 81,
             "disposition": "dismissed",
-            "share": 0.020144242725690126
+            "share": 0.02013923421183491
           },
           {
-            "count": 56,
+            "count": 57,
             "disposition": "granted",
-            "share": 0.013926883859736384
+            "share": 0.014172053704624566
           },
           {
             "count": 55,
             "disposition": "gvr",
-            "share": 0.013678189505098234
+            "share": 0.013674788662357036
           }
         ],
         "key": "2025",
-        "open": 113,
-        "resolved": 4021
+        "open": 112,
+        "resolved": 4022
       },
       "classes": [
         {
@@ -13988,36 +13904,36 @@
             {
               "count": 1285,
               "disposition": "denied",
-              "share": 0.9304851556842868
+              "share": 0.9298118668596237
             },
             {
-              "count": 51,
+              "count": 52,
               "disposition": "granted",
-              "share": 0.036929761042722664
+              "share": 0.03762662807525326
             },
             {
               "count": 30,
               "disposition": "gvr",
-              "share": 0.02172338884866039
+              "share": 0.02170767004341534
             },
             {
               "count": 15,
               "disposition": "dismissed",
-              "share": 0.010861694424330196
+              "share": 0.01085383502170767
             }
           ],
-          "est_grant_rate": 0.05865314989138305,
+          "est_grant_rate": 0.059334298118668596,
           "fee_class": "paid",
           "filings": 1432,
           "ingested": 1432,
-          "resolved": 1381,
+          "resolved": 1382,
           "timing": {
-            "cases": 1381,
-            "mean_days": 92.1,
+            "cases": 1382,
+            "mean_days": 92.2,
             "median_days": 74.0,
             "p90_days": 158.0
           },
-          "weighted_resolved": 1381
+          "weighted_resolved": 1382
         },
         {
           "complete": true,
@@ -14057,11 +13973,11 @@
           "weighted_resolved": 2640
         }
       ],
-      "est_grant_family_rate": 0.027605073364834618,
-      "grants": 111,
+      "est_grant_family_rate": 0.0278468423669816,
+      "grants": 112,
       "ingested": 4134,
       "median_days_to_grant": 154.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -14076,7 +13992,7 @@
         {
           "band": "high",
           "est_grant_rate": 0.38461538461538464,
-          "ingested": 90,
+          "ingested": 92,
           "prefix_est_grant_rate": 0.38461538461538464,
           "prefix_resolved": 65,
           "prefix_weighted_resolved": 65,
@@ -14095,31 +14011,31 @@
         },
         {
           "band": "elevated",
-          "est_grant_rate": 0.1810344827586207,
-          "ingested": 121,
-          "prefix_est_grant_rate": 0.22807017543859648,
-          "prefix_resolved": 171,
-          "prefix_weighted_resolved": 171,
-          "resolved": 116,
-          "weighted_resolved": 116
+          "est_grant_rate": 0.18803418803418803,
+          "ingested": 120,
+          "prefix_est_grant_rate": 0.23255813953488372,
+          "prefix_resolved": 172,
+          "prefix_weighted_resolved": 172,
+          "resolved": 117,
+          "weighted_resolved": 117
         },
         {
           "band": "baseline",
           "est_grant_rate": 0.0141718334809566,
-          "ingested": 1142,
-          "prefix_est_grant_rate": 0.04230769230769231,
-          "prefix_resolved": 1300,
-          "prefix_weighted_resolved": 1300,
+          "ingested": 1141,
+          "prefix_est_grant_rate": 0.04304381245196003,
+          "prefix_resolved": 1301,
+          "prefix_weighted_resolved": 1301,
           "resolved": 1129,
           "weighted_resolved": 1129
         }
       ],
       "term": 2025,
       "timing": {
-        "cases": 4021,
+        "cases": 4022,
         "mean_days": 77.9,
         "median_days": 64.0,
-        "p90_days": 139.0
+        "p90_days": 140.0
       }
     },
     {
@@ -14156,61 +14072,6 @@
               "prefix_weighted_resolved": 1327,
               "resolved": 957,
               "weighted_resolved": 957
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.625,
-              "ingested": 16,
-              "prefix_est_grant_rate": 0.625,
-              "prefix_resolved": 16,
-              "prefix_weighted_resolved": 16,
-              "resolved": 16,
-              "weighted_resolved": 16
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.43157894736842106,
-              "ingested": 96,
-              "prefix_est_grant_rate": 0.43157894736842106,
-              "prefix_resolved": 95,
-              "prefix_weighted_resolved": 95,
-              "resolved": 95,
-              "weighted_resolved": 95
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.24137931034482757,
-              "ingested": 29,
-              "prefix_est_grant_rate": 0.3157894736842105,
-              "prefix_resolved": 38,
-              "prefix_weighted_resolved": 38,
-              "resolved": 29,
-              "weighted_resolved": 29
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.1869918699186992,
-              "ingested": 123,
-              "prefix_est_grant_rate": 0.2822966507177034,
-              "prefix_resolved": 209,
-              "prefix_weighted_resolved": 209,
-              "resolved": 123,
-              "weighted_resolved": 123
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.014506769825918763,
-              "ingested": 1036,
-              "prefix_est_grant_rate": 0.05953338696701528,
-              "prefix_resolved": 1243,
-              "prefix_weighted_resolved": 1243,
-              "resolved": 1034,
-              "weighted_resolved": 1034
             }
           ]
         },
@@ -14598,6 +14459,61 @@
               "weighted_resolved": 1034
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.625,
+              "ingested": 16,
+              "prefix_est_grant_rate": 0.625,
+              "prefix_resolved": 16,
+              "prefix_weighted_resolved": 16,
+              "resolved": 16,
+              "weighted_resolved": 16
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.43157894736842106,
+              "ingested": 96,
+              "prefix_est_grant_rate": 0.43157894736842106,
+              "prefix_resolved": 95,
+              "prefix_weighted_resolved": 95,
+              "resolved": 95,
+              "weighted_resolved": 95
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.24137931034482757,
+              "ingested": 29,
+              "prefix_est_grant_rate": 0.3157894736842105,
+              "prefix_resolved": 38,
+              "prefix_weighted_resolved": 38,
+              "resolved": 29,
+              "weighted_resolved": 29
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.1869918699186992,
+              "ingested": 123,
+              "prefix_est_grant_rate": 0.2822966507177034,
+              "prefix_resolved": 209,
+              "prefix_weighted_resolved": 209,
+              "resolved": 123,
+              "weighted_resolved": 123
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.014506769825918763,
+              "ingested": 1036,
+              "prefix_est_grant_rate": 0.05953338696701528,
+              "prefix_resolved": 1243,
+              "prefix_weighted_resolved": 1243,
+              "resolved": 1034,
+              "weighted_resolved": 1034
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -14708,7 +14624,7 @@
       "grants": 120,
       "ingested": 3859,
       "median_days_to_grant": 137.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -14803,61 +14719,6 @@
               "prefix_weighted_resolved": 1373,
               "resolved": 983,
               "weighted_resolved": 983
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.8666666666666667,
-              "ingested": 31,
-              "prefix_est_grant_rate": 0.8666666666666667,
-              "prefix_resolved": 30,
-              "prefix_weighted_resolved": 30,
-              "resolved": 30,
-              "weighted_resolved": 30
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.26506024096385544,
-              "ingested": 84,
-              "prefix_est_grant_rate": 0.26506024096385544,
-              "prefix_resolved": 83,
-              "prefix_weighted_resolved": 83,
-              "resolved": 83,
-              "weighted_resolved": 83
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.12,
-              "ingested": 25,
-              "prefix_est_grant_rate": 0.1875,
-              "prefix_resolved": 32,
-              "prefix_weighted_resolved": 32,
-              "resolved": 25,
-              "weighted_resolved": 25
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.2389937106918239,
-              "ingested": 159,
-              "prefix_est_grant_rate": 0.24255319148936172,
-              "prefix_resolved": 235,
-              "prefix_weighted_resolved": 235,
-              "resolved": 159,
-              "weighted_resolved": 159
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.019083969465648856,
-              "ingested": 1048,
-              "prefix_est_grant_rate": 0.060015588464536244,
-              "prefix_resolved": 1283,
-              "prefix_weighted_resolved": 1283,
-              "resolved": 1048,
-              "weighted_resolved": 1048
             }
           ]
         },
@@ -15245,6 +15106,61 @@
               "weighted_resolved": 1048
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.8666666666666667,
+              "ingested": 31,
+              "prefix_est_grant_rate": 0.8666666666666667,
+              "prefix_resolved": 30,
+              "prefix_weighted_resolved": 30,
+              "resolved": 30,
+              "weighted_resolved": 30
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.26506024096385544,
+              "ingested": 84,
+              "prefix_est_grant_rate": 0.26506024096385544,
+              "prefix_resolved": 83,
+              "prefix_weighted_resolved": 83,
+              "resolved": 83,
+              "weighted_resolved": 83
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.12,
+              "ingested": 25,
+              "prefix_est_grant_rate": 0.1875,
+              "prefix_resolved": 32,
+              "prefix_weighted_resolved": 32,
+              "resolved": 25,
+              "weighted_resolved": 25
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.2389937106918239,
+              "ingested": 159,
+              "prefix_est_grant_rate": 0.24255319148936172,
+              "prefix_resolved": 235,
+              "prefix_weighted_resolved": 235,
+              "resolved": 159,
+              "weighted_resolved": 159
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.019083969465648856,
+              "ingested": 1048,
+              "prefix_est_grant_rate": 0.060015588464536244,
+              "prefix_resolved": 1283,
+              "prefix_weighted_resolved": 1283,
+              "resolved": 1048,
+              "weighted_resolved": 1048
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -15355,7 +15271,7 @@
       "grants": 139,
       "ingested": 4223,
       "median_days_to_grant": 152.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -15450,61 +15366,6 @@
               "prefix_weighted_resolved": 1251,
               "resolved": 920,
               "weighted_resolved": 920
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.894736842105263,
-              "ingested": 19,
-              "prefix_est_grant_rate": 0.894736842105263,
-              "prefix_resolved": 19,
-              "prefix_weighted_resolved": 19,
-              "resolved": 19,
-              "weighted_resolved": 19
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.3414634146341463,
-              "ingested": 82,
-              "prefix_est_grant_rate": 0.3414634146341463,
-              "prefix_resolved": 82,
-              "prefix_weighted_resolved": 82,
-              "resolved": 82,
-              "weighted_resolved": 82
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.10714285714285714,
-              "ingested": 28,
-              "prefix_est_grant_rate": 0.1388888888888889,
-              "prefix_resolved": 36,
-              "prefix_weighted_resolved": 36,
-              "resolved": 28,
-              "weighted_resolved": 28
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.2265625,
-              "ingested": 128,
-              "prefix_est_grant_rate": 0.2722772277227723,
-              "prefix_resolved": 202,
-              "prefix_weighted_resolved": 202,
-              "resolved": 128,
-              "weighted_resolved": 128
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.01529051987767584,
-              "ingested": 981,
-              "prefix_est_grant_rate": 0.05917159763313609,
-              "prefix_resolved": 1183,
-              "prefix_weighted_resolved": 1183,
-              "resolved": 981,
-              "weighted_resolved": 981
             }
           ]
         },
@@ -15892,6 +15753,61 @@
               "weighted_resolved": 981
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.894736842105263,
+              "ingested": 19,
+              "prefix_est_grant_rate": 0.894736842105263,
+              "prefix_resolved": 19,
+              "prefix_weighted_resolved": 19,
+              "resolved": 19,
+              "weighted_resolved": 19
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.3414634146341463,
+              "ingested": 82,
+              "prefix_est_grant_rate": 0.3414634146341463,
+              "prefix_resolved": 82,
+              "prefix_weighted_resolved": 82,
+              "resolved": 82,
+              "weighted_resolved": 82
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.10714285714285714,
+              "ingested": 28,
+              "prefix_est_grant_rate": 0.1388888888888889,
+              "prefix_resolved": 36,
+              "prefix_weighted_resolved": 36,
+              "resolved": 28,
+              "weighted_resolved": 28
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.2265625,
+              "ingested": 128,
+              "prefix_est_grant_rate": 0.2722772277227723,
+              "prefix_resolved": 202,
+              "prefix_weighted_resolved": 202,
+              "resolved": 128,
+              "weighted_resolved": 128
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.01529051987767584,
+              "ingested": 981,
+              "prefix_est_grant_rate": 0.05917159763313609,
+              "prefix_resolved": 1183,
+              "prefix_weighted_resolved": 1183,
+              "resolved": 981,
+              "weighted_resolved": 981
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -16002,7 +15918,7 @@
       "grants": 109,
       "ingested": 4159,
       "median_days_to_grant": 143.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -16097,61 +16013,6 @@
               "prefix_weighted_resolved": 1606,
               "resolved": 1202,
               "weighted_resolved": 1202
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.75,
-              "ingested": 12,
-              "prefix_est_grant_rate": 0.75,
-              "prefix_resolved": 12,
-              "prefix_weighted_resolved": 12,
-              "resolved": 12,
-              "weighted_resolved": 12
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.26495726495726496,
-              "ingested": 117,
-              "prefix_est_grant_rate": 0.26495726495726496,
-              "prefix_resolved": 117,
-              "prefix_weighted_resolved": 117,
-              "resolved": 117,
-              "weighted_resolved": 117
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.2727272727272727,
-              "ingested": 56,
-              "prefix_est_grant_rate": 0.21875,
-              "prefix_resolved": 96,
-              "prefix_weighted_resolved": 96,
-              "resolved": 55,
-              "weighted_resolved": 55
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.2549019607843137,
-              "ingested": 153,
-              "prefix_est_grant_rate": 0.2794759825327511,
-              "prefix_resolved": 229,
-              "prefix_weighted_resolved": 229,
-              "resolved": 153,
-              "weighted_resolved": 153
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.015322580645161291,
-              "ingested": 1244,
-              "prefix_est_grant_rate": 0.05650102110279101,
-              "prefix_resolved": 1469,
-              "prefix_weighted_resolved": 1469,
-              "resolved": 1240,
-              "weighted_resolved": 1240
             }
           ]
         },
@@ -16539,6 +16400,61 @@
               "weighted_resolved": 1240
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.75,
+              "ingested": 12,
+              "prefix_est_grant_rate": 0.75,
+              "prefix_resolved": 12,
+              "prefix_weighted_resolved": 12,
+              "resolved": 12,
+              "weighted_resolved": 12
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.26495726495726496,
+              "ingested": 117,
+              "prefix_est_grant_rate": 0.26495726495726496,
+              "prefix_resolved": 117,
+              "prefix_weighted_resolved": 117,
+              "resolved": 117,
+              "weighted_resolved": 117
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.2727272727272727,
+              "ingested": 56,
+              "prefix_est_grant_rate": 0.21875,
+              "prefix_resolved": 96,
+              "prefix_weighted_resolved": 96,
+              "resolved": 55,
+              "weighted_resolved": 55
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.2549019607843137,
+              "ingested": 153,
+              "prefix_est_grant_rate": 0.2794759825327511,
+              "prefix_resolved": 229,
+              "prefix_weighted_resolved": 229,
+              "resolved": 153,
+              "weighted_resolved": 153
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.015322580645161291,
+              "ingested": 1244,
+              "prefix_est_grant_rate": 0.05650102110279101,
+              "prefix_resolved": 1469,
+              "prefix_weighted_resolved": 1469,
+              "resolved": 1240,
+              "weighted_resolved": 1240
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -16649,7 +16565,7 @@
       "grants": 151,
       "ingested": 4900,
       "median_days_to_grant": 163.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -16744,61 +16660,6 @@
               "prefix_weighted_resolved": 1825,
               "resolved": 1381,
               "weighted_resolved": 1381
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.6744186046511628,
-              "ingested": 43,
-              "prefix_est_grant_rate": 0.6744186046511628,
-              "prefix_resolved": 43,
-              "prefix_weighted_resolved": 43,
-              "resolved": 43,
-              "weighted_resolved": 43
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.3058823529411765,
-              "ingested": 86,
-              "prefix_est_grant_rate": 0.3058823529411765,
-              "prefix_resolved": 85,
-              "prefix_weighted_resolved": 85,
-              "resolved": 85,
-              "weighted_resolved": 85
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.3055555555555556,
-              "ingested": 36,
-              "prefix_est_grant_rate": 0.38636363636363635,
-              "prefix_resolved": 44,
-              "prefix_weighted_resolved": 44,
-              "resolved": 36,
-              "weighted_resolved": 36
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.21714285714285714,
-              "ingested": 175,
-              "prefix_est_grant_rate": 0.23015873015873015,
-              "prefix_resolved": 252,
-              "prefix_weighted_resolved": 252,
-              "resolved": 175,
-              "weighted_resolved": 175
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.01453287197231834,
-              "ingested": 1448,
-              "prefix_est_grant_rate": 0.046552740129640544,
-              "prefix_resolved": 1697,
-              "prefix_weighted_resolved": 1697,
-              "resolved": 1445,
-              "weighted_resolved": 1445
             }
           ]
         },
@@ -17186,6 +17047,61 @@
               "weighted_resolved": 1445
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.6744186046511628,
+              "ingested": 43,
+              "prefix_est_grant_rate": 0.6744186046511628,
+              "prefix_resolved": 43,
+              "prefix_weighted_resolved": 43,
+              "resolved": 43,
+              "weighted_resolved": 43
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.3058823529411765,
+              "ingested": 86,
+              "prefix_est_grant_rate": 0.3058823529411765,
+              "prefix_resolved": 85,
+              "prefix_weighted_resolved": 85,
+              "resolved": 85,
+              "weighted_resolved": 85
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.3055555555555556,
+              "ingested": 36,
+              "prefix_est_grant_rate": 0.38636363636363635,
+              "prefix_resolved": 44,
+              "prefix_weighted_resolved": 44,
+              "resolved": 36,
+              "weighted_resolved": 36
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.21714285714285714,
+              "ingested": 175,
+              "prefix_est_grant_rate": 0.23015873015873015,
+              "prefix_resolved": 252,
+              "prefix_weighted_resolved": 252,
+              "resolved": 175,
+              "weighted_resolved": 175
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.01453287197231834,
+              "ingested": 1448,
+              "prefix_est_grant_rate": 0.046552740129640544,
+              "prefix_resolved": 1697,
+              "prefix_weighted_resolved": 1697,
+              "resolved": 1445,
+              "weighted_resolved": 1445
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -17296,7 +17212,7 @@
       "grants": 162,
       "ingested": 5306,
       "median_days_to_grant": 144.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -17391,61 +17307,6 @@
               "prefix_weighted_resolved": 1477,
               "resolved": 1098,
               "weighted_resolved": 1098
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.962962962962963,
-              "ingested": 27,
-              "prefix_est_grant_rate": 0.962962962962963,
-              "prefix_resolved": 27,
-              "prefix_weighted_resolved": 27,
-              "resolved": 27,
-              "weighted_resolved": 27
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.28205128205128205,
-              "ingested": 78,
-              "prefix_est_grant_rate": 0.28205128205128205,
-              "prefix_resolved": 78,
-              "prefix_weighted_resolved": 78,
-              "resolved": 78,
-              "weighted_resolved": 78
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.09302325581395349,
-              "ingested": 43,
-              "prefix_est_grant_rate": 0.15384615384615385,
-              "prefix_resolved": 52,
-              "prefix_weighted_resolved": 52,
-              "resolved": 43,
-              "weighted_resolved": 43
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.18248175182481752,
-              "ingested": 137,
-              "prefix_est_grant_rate": 0.2087378640776699,
-              "prefix_resolved": 206,
-              "prefix_weighted_resolved": 206,
-              "resolved": 137,
-              "weighted_resolved": 137
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.018916595012897677,
-              "ingested": 1164,
-              "prefix_est_grant_rate": 0.047479912344777206,
-              "prefix_resolved": 1369,
-              "prefix_weighted_resolved": 1369,
-              "resolved": 1163,
-              "weighted_resolved": 1163
             }
           ]
         },
@@ -17833,6 +17694,61 @@
               "weighted_resolved": 1163
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.962962962962963,
+              "ingested": 27,
+              "prefix_est_grant_rate": 0.962962962962963,
+              "prefix_resolved": 27,
+              "prefix_weighted_resolved": 27,
+              "resolved": 27,
+              "weighted_resolved": 27
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.28205128205128205,
+              "ingested": 78,
+              "prefix_est_grant_rate": 0.28205128205128205,
+              "prefix_resolved": 78,
+              "prefix_weighted_resolved": 78,
+              "resolved": 78,
+              "weighted_resolved": 78
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.09302325581395349,
+              "ingested": 43,
+              "prefix_est_grant_rate": 0.15384615384615385,
+              "prefix_resolved": 52,
+              "prefix_weighted_resolved": 52,
+              "resolved": 43,
+              "weighted_resolved": 43
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.18248175182481752,
+              "ingested": 137,
+              "prefix_est_grant_rate": 0.2087378640776699,
+              "prefix_resolved": 206,
+              "prefix_weighted_resolved": 206,
+              "resolved": 137,
+              "weighted_resolved": 137
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.018916595012897677,
+              "ingested": 1164,
+              "prefix_est_grant_rate": 0.047479912344777206,
+              "prefix_resolved": 1369,
+              "prefix_weighted_resolved": 1369,
+              "resolved": 1163,
+              "weighted_resolved": 1163
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -17943,7 +17859,7 @@
       "grants": 159,
       "ingested": 5411,
       "median_days_to_grant": 146.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -18038,61 +17954,6 @@
               "prefix_weighted_resolved": 1593,
               "resolved": 1210,
               "weighted_resolved": 1210
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.47619047619047616,
-              "ingested": 21,
-              "prefix_est_grant_rate": 0.47619047619047616,
-              "prefix_resolved": 21,
-              "prefix_weighted_resolved": 21,
-              "resolved": 21,
-              "weighted_resolved": 21
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.37333333333333335,
-              "ingested": 75,
-              "prefix_est_grant_rate": 0.37333333333333335,
-              "prefix_resolved": 75,
-              "prefix_weighted_resolved": 75,
-              "resolved": 75,
-              "weighted_resolved": 75
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.14705882352941177,
-              "ingested": 34,
-              "prefix_est_grant_rate": 0.23809523809523808,
-              "prefix_resolved": 42,
-              "prefix_weighted_resolved": 42,
-              "resolved": 34,
-              "weighted_resolved": 34
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.19736842105263158,
-              "ingested": 152,
-              "prefix_est_grant_rate": 0.2420091324200913,
-              "prefix_resolved": 219,
-              "prefix_weighted_resolved": 219,
-              "resolved": 152,
-              "weighted_resolved": 152
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.015503875968992248,
-              "ingested": 1290,
-              "prefix_est_grant_rate": 0.04837640821736249,
-              "prefix_resolved": 1509,
-              "prefix_weighted_resolved": 1509,
-              "resolved": 1290,
-              "weighted_resolved": 1290
             }
           ]
         },
@@ -18480,6 +18341,61 @@
               "weighted_resolved": 1290
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.47619047619047616,
+              "ingested": 21,
+              "prefix_est_grant_rate": 0.47619047619047616,
+              "prefix_resolved": 21,
+              "prefix_weighted_resolved": 21,
+              "resolved": 21,
+              "weighted_resolved": 21
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.37333333333333335,
+              "ingested": 75,
+              "prefix_est_grant_rate": 0.37333333333333335,
+              "prefix_resolved": 75,
+              "prefix_weighted_resolved": 75,
+              "resolved": 75,
+              "weighted_resolved": 75
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.14705882352941177,
+              "ingested": 34,
+              "prefix_est_grant_rate": 0.23809523809523808,
+              "prefix_resolved": 42,
+              "prefix_weighted_resolved": 42,
+              "resolved": 34,
+              "weighted_resolved": 34
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.19736842105263158,
+              "ingested": 152,
+              "prefix_est_grant_rate": 0.2420091324200913,
+              "prefix_resolved": 219,
+              "prefix_weighted_resolved": 219,
+              "resolved": 152,
+              "weighted_resolved": 152
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.015503875968992248,
+              "ingested": 1290,
+              "prefix_est_grant_rate": 0.04837640821736249,
+              "prefix_resolved": 1509,
+              "prefix_weighted_resolved": 1509,
+              "resolved": 1290,
+              "weighted_resolved": 1290
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -18590,7 +18506,7 @@
       "grants": 151,
       "ingested": 6445,
       "median_days_to_grant": 152.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -18685,61 +18601,6 @@
               "prefix_weighted_resolved": 1716,
               "resolved": 1277,
               "weighted_resolved": 1277
-            }
-          ]
-        },
-        {
-          "salience_version": "sal-v10",
-          "segments": [
-            {
-              "band": "federal",
-              "est_grant_rate": 0.75,
-              "ingested": 17,
-              "prefix_est_grant_rate": 0.75,
-              "prefix_resolved": 16,
-              "prefix_weighted_resolved": 16,
-              "resolved": 16,
-              "weighted_resolved": 16
-            },
-            {
-              "band": "high",
-              "est_grant_rate": 0.4948453608247423,
-              "ingested": 98,
-              "prefix_est_grant_rate": 0.4948453608247423,
-              "prefix_resolved": 97,
-              "prefix_weighted_resolved": 97,
-              "resolved": 97,
-              "weighted_resolved": 97
-            },
-            {
-              "band": "state",
-              "est_grant_rate": 0.14634146341463414,
-              "ingested": 41,
-              "prefix_est_grant_rate": 0.19999999999999998,
-              "prefix_resolved": 50,
-              "prefix_weighted_resolved": 50,
-              "resolved": 41,
-              "weighted_resolved": 41
-            },
-            {
-              "band": "elevated",
-              "est_grant_rate": 0.1467391304347826,
-              "ingested": 184,
-              "prefix_est_grant_rate": 0.2610294117647059,
-              "prefix_resolved": 272,
-              "prefix_weighted_resolved": 272,
-              "resolved": 184,
-              "weighted_resolved": 184
-            },
-            {
-              "band": "baseline",
-              "est_grant_rate": 0.0067014147431124355,
-              "ingested": 1343,
-              "prefix_est_grant_rate": 0.04953560371517028,
-              "prefix_resolved": 1615,
-              "prefix_weighted_resolved": 1615,
-              "resolved": 1343,
-              "weighted_resolved": 1343
             }
           ]
         },
@@ -19127,6 +18988,61 @@
               "weighted_resolved": 1343
             }
           ]
+        },
+        {
+          "salience_version": "sal-v9",
+          "segments": [
+            {
+              "band": "federal",
+              "est_grant_rate": 0.75,
+              "ingested": 17,
+              "prefix_est_grant_rate": 0.75,
+              "prefix_resolved": 16,
+              "prefix_weighted_resolved": 16,
+              "resolved": 16,
+              "weighted_resolved": 16
+            },
+            {
+              "band": "high",
+              "est_grant_rate": 0.4948453608247423,
+              "ingested": 98,
+              "prefix_est_grant_rate": 0.4948453608247423,
+              "prefix_resolved": 97,
+              "prefix_weighted_resolved": 97,
+              "resolved": 97,
+              "weighted_resolved": 97
+            },
+            {
+              "band": "state",
+              "est_grant_rate": 0.14634146341463414,
+              "ingested": 41,
+              "prefix_est_grant_rate": 0.19999999999999998,
+              "prefix_resolved": 50,
+              "prefix_weighted_resolved": 50,
+              "resolved": 41,
+              "weighted_resolved": 41
+            },
+            {
+              "band": "elevated",
+              "est_grant_rate": 0.1467391304347826,
+              "ingested": 184,
+              "prefix_est_grant_rate": 0.2610294117647059,
+              "prefix_resolved": 272,
+              "prefix_weighted_resolved": 272,
+              "resolved": 184,
+              "weighted_resolved": 184
+            },
+            {
+              "band": "baseline",
+              "est_grant_rate": 0.0067014147431124355,
+              "ingested": 1343,
+              "prefix_est_grant_rate": 0.04953560371517028,
+              "prefix_resolved": 1615,
+              "prefix_weighted_resolved": 1615,
+              "resolved": 1343,
+              "weighted_resolved": 1343
+            }
+          ]
         }
       ],
       "base_rates": {
@@ -19237,7 +19153,7 @@
       "grants": 170,
       "ingested": 6316,
       "median_days_to_grant": 164.0,
-      "salience_version": "sal-v9",
+      "salience_version": "sal-v10",
       "segments": [
         {
           "band": "federal",
@@ -19300,8 +19216,8 @@
     }
   ],
   "timing": {
-    "cases": 56540,
-    "mean_days": 61.7,
+    "cases": 56591,
+    "mean_days": 61.6,
     "median_days": 55.0,
     "p90_days": 129.0
   }

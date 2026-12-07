@@ -2,12 +2,12 @@
   "by_protocol": [
     {
       "forward": {
-        "cells": 405,
+        "cells": 402,
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.029052521017685767,
-            "scored": 135
+            "mean_score": 0.029056673982573153,
+            "scored": 134
           },
           {
             "claim_id": "relist-increment",
@@ -33,13 +33,13 @@
         "declared_set_versions": [
           "cert-v2"
         ],
-        "events": 135,
+        "events": 134,
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.740204397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.04633450863317057,
-        "mean_total": 0.04633450863317057,
-        "scored_events": 135
+        "mean_lift": 0.04646763165488992,
+        "mean_total": 0.04646763165488992,
+        "scored_events": 134
       },
       "predictor_id": "claude-baseline",
       "procedural": null,
@@ -48,12 +48,12 @@
     },
     {
       "forward": {
-        "cells": 51,
+        "cells": 54,
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.028891404215438482,
-            "scored": 17
+            "mean_score": 0.049982948140257936,
+            "scored": 18
           },
           {
             "claim_id": "relist-increment",
@@ -67,8 +67,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.26286439946318774,
-            "scored": 2
+            "mean_score": 0.2144690609110548,
+            "scored": 3
           },
           {
             "claim_id": "dissent-from-denial",
@@ -79,13 +79,13 @@
         "declared_set_versions": [
           "cert-v2"
         ],
-        "events": 17,
-        "largest_claim_id": "summary-disposition-route",
-        "largest_claim_score": 0.40604432845179506,
+        "events": 18,
+        "largest_claim_id": "disposition",
+        "largest_claim_score": 0.40853919486218876,
         "mean_floor": 0.0,
-        "mean_lift": 0.05981662768169585,
-        "mean_total": 0.05981662768169585,
-        "scored_events": 17
+        "mean_lift": 0.08572779162543373,
+        "mean_total": 0.08572779162543373,
+        "scored_events": 18
       },
       "predictor_id": "claude-baseline",
       "procedural": null,
@@ -420,7 +420,7 @@
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.029458603270143834,
+            "mean_score": 0.031409557744406576,
             "scored": 150
           },
           {
@@ -435,8 +435,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.20912059391806861,
-            "scored": 12
+            "mean_score": 0.2011019623710471,
+            "scored": 13
           },
           {
             "claim_id": "dissent-from-denial",
@@ -451,8 +451,8 @@
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.821804397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.046188250783589326,
-        "mean_total": 0.046188250783589326,
+        "mean_lift": 0.048838394483230664,
+        "mean_total": 0.048838394483230664,
         "scored_events": 150
       },
       "predictor_id": "codex-baseline",
@@ -834,7 +834,7 @@
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.0038554232701438324,
+            "mean_score": 0.004839044411073248,
             "scored": 150
           },
           {
@@ -849,8 +849,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.01265809391806863,
-            "scored": 12
+            "mean_score": 0.02066734698643173,
+            "scored": 13
           },
           {
             "claim_id": "dissent-from-denial",
@@ -865,8 +865,8 @@
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.897704397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.004868070783589322,
-        "mean_total": 0.004868070783589322,
+        "mean_lift": 0.006630214483230665,
+        "mean_total": 0.006630214483230665,
         "scored_events": 150
       },
       "predictor_id": "gemini-baseline",
@@ -1251,7 +1251,7 @@
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.03215490143917967,
+            "mean_score": 0.03437737612420547,
             "scored": 171
           },
           {
@@ -1266,8 +1266,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.24250141709110054,
-            "scored": 14
+            "mean_score": 0.23417988153881308,
+            "scored": 15
           },
           {
             "claim_id": "dissent-from-denial",
@@ -1283,8 +1283,8 @@
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.740204397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.05200881862792474,
-        "mean_total": 0.05200881862792474,
+        "mean_lift": 0.05491947099603118,
+        "mean_total": 0.05491947099603118,
         "scored_events": 171
       },
       "predictor_id": "claude-baseline",
@@ -1293,12 +1293,12 @@
       "retrospective": null,
       "windows": [
         {
-          "n": 405,
+          "n": 402,
           "opens": "2026-09-16T00:26:04Z",
           "process_window": "proc-v8"
         },
         {
-          "n": 51,
+          "n": 54,
           "opens": "2026-10-11T12:00:00Z",
           "process_window": "proc-v9"
         },
@@ -1345,7 +1345,7 @@
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.03148716459707441,
+            "mean_score": 0.033198528170989096,
             "scored": 171
           },
           {
@@ -1360,8 +1360,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.2181978456625291,
-            "scored": 14
+            "mean_score": 0.21064321487214643,
+            "scored": 15
           },
           {
             "claim_id": "dissent-from-denial",
@@ -1377,8 +1377,8 @@
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.821804397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.04935131570394813,
-        "mean_total": 0.04935131570394813,
+        "mean_lift": 0.05167600315977387,
+        "mean_total": 0.05167600315977387,
         "scored_events": 171
       },
       "predictor_id": "codex-baseline",
@@ -1439,7 +1439,7 @@
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.011466363427483766,
+            "mean_score": 0.01232918898970255,
             "scored": 171
           },
           {
@@ -1454,8 +1454,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.0498585599482434,
-            "scored": 14
+            "mean_score": 0.054319881538813106,
+            "scored": 15
           },
           {
             "claim_id": "dissent-from-denial",
@@ -1471,8 +1471,8 @@
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.897704397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.015548350791667435,
-        "mean_total": 0.015548350791667435,
+        "mean_lift": 0.017094090879072123,
+        "mean_total": 0.017094090879072123,
         "scored_events": 171
       },
       "predictor_id": "gemini-baseline",
@@ -1535,7 +1535,7 @@
     "missing_reasoning_quality": 0,
     "pair_events": 171,
     "pairs": 1539,
-    "rank_agreement": 0.10498069321047777,
+    "rank_agreement": 0.10115864975977083,
     "rubrics": [
       {
         "digest": "sha256:0e123d10c73cb8a03f7859c46c1f3bd621187ecb12918542fee4512f6fde36ec",
@@ -1558,9 +1558,14 @@
         "n": 57
       },
       {
+        "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+        "evaluator_id": "claude-judge",
+        "n": 3
+      },
+      {
         "digest": "sha256:fbc0e9c364d846c5701fed0d34727d4ea7c0f002ee9337fe98f791fbb0479d13",
         "evaluator_id": "claude-judge",
-        "n": 273
+        "n": 270
       },
       {
         "digest": "sha256:0a2c019943da445c875bf3b3cbfa9dfbfcc7a3fdcf03fb84412ca0e8e45e0b30",
@@ -1573,9 +1578,14 @@
         "n": 57
       },
       {
+        "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+        "evaluator_id": "codex-judge",
+        "n": 3
+      },
+      {
         "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
         "evaluator_id": "codex-judge",
-        "n": 273
+        "n": 270
       },
       {
         "digest": "sha256:a8610eecc95ddfab4763c4b2056b85e833dbe35bc9d90341fc3c90ee907261ac",
@@ -1613,6 +1623,11 @@
         "n": 69
       },
       {
+        "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+        "evaluator_id": "gemini-judge",
+        "n": 3
+      },
+      {
         "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
         "evaluator_id": "gemini-judge",
         "n": 57
@@ -1620,18 +1635,18 @@
       {
         "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
         "evaluator_id": "gemini-judge",
-        "n": 273
+        "n": 270
       }
     ],
     "suppressed": false,
     "windows": [
       {
-        "n": 405,
+        "n": 402,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v8"
       },
       {
-        "n": 51,
+        "n": 54,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v9"
       },
@@ -1768,20 +1783,20 @@
       "codex-baseline": 3,
       "gemini-baseline": 3
     },
-    "claimed_forward": 2280,
+    "claimed_forward": 2370,
     "excluded": 9,
     "policy": "exclude"
   },
   "frozen_process": {
     "digests": [
-      "sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
-      "sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
-      "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
-      "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
-      "sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32",
-      "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5"
+      "sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e",
+      "sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507",
+      "sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
+      "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+      "sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98",
+      "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346"
     ],
-    "since": "2026-11-18T22:03:05Z",
+    "since": "2026-12-07T02:08:24Z",
     "windows": [
       {
         "closes": "2026-10-11T12:00:00Z",
@@ -2120,7 +2135,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-07T02:08:24Z",
         "digest": "sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
         "label": "proc-v24",
         "opens": "2026-11-18T22:03:05Z",
@@ -2128,7 +2143,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-07T02:08:24Z",
         "digest": "sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
         "label": "proc-v24",
         "opens": "2026-11-18T22:03:05Z",
@@ -2136,17 +2151,41 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-07T02:08:24Z",
         "digest": "sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32",
         "label": "proc-v24",
         "opens": "2026-11-18T22:03:05Z",
+        "predictor_id": "gemini-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+        "label": "proc-v25",
+        "opens": "2026-12-07T02:08:24Z",
+        "predictor_id": "claude-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
+        "label": "proc-v25",
+        "opens": "2026-12-07T02:08:24Z",
+        "predictor_id": "codex-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
+        "label": "proc-v25",
+        "opens": "2026-12-07T02:08:24Z",
         "predictor_id": "gemini-baseline",
         "revoked_at": null
       }
     ]
   },
   "leakage_exclusion": {
-    "assessed": 2280,
+    "assessed": 2370,
     "by_predictor": {
       "gemini-baseline": 4
     },
@@ -2158,12 +2197,13 @@
   "schema_version": "1.0",
   "set_aside": {
     "by_predictor": {
-      "claude-baseline": 24,
-      "codex-baseline": 24,
-      "gemini-baseline": 24
+      "claude-baseline": 27,
+      "codex-baseline": 27,
+      "gemini-baseline": 27
     },
     "by_reason": {
-      "post-conference-first-forecast": 72
+      "post-conference-first-forecast": 72,
+      "pre-docketing-distribution-count": 9
     },
     "events": [
       "scotus/73500246 evt-petition-disposition post-conference-first-forecast",
@@ -2172,20 +2212,21 @@
       "scotus/9026000080 evt-petition-disposition post-conference-first-forecast",
       "scotus/9026000095 evt-petition-disposition post-conference-first-forecast",
       "scotus/9026000121 evt-petition-disposition post-conference-first-forecast",
+      "scotus/9026000173 evt-petition-disposition pre-docketing-distribution-count",
       "scotus/9026000183 evt-petition-disposition post-conference-first-forecast",
       "scotus/9026000462 evt-petition-disposition post-conference-first-forecast"
     ],
-    "excluded": 72
+    "excluded": 81
   },
   "set_aside_sensitivity": [
     {
       "including": {
-        "cells": 537,
+        "cells": 540,
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.028981214270840622,
-            "scored": 179
+            "mean_score": 0.031089869718570334,
+            "scored": 180
           },
           {
             "claim_id": "relist-increment",
@@ -2199,8 +2240,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.23318001269999897,
-            "scored": 15
+            "mean_score": 0.22596116089417334,
+            "scored": 16
           },
           {
             "claim_id": "dissent-from-denial",
@@ -2212,26 +2253,26 @@
           "cert-v2",
           "cert-v3"
         ],
-        "events": 179,
+        "events": 180,
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.740204397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.0485214387987735,
-        "mean_total": 0.0485214387987735,
-        "scored_events": 179
+        "mean_lift": 0.051175306242496846,
+        "mean_total": 0.051175306242496846,
+        "scored_events": 180
       },
       "predictor_id": "claude-baseline",
-      "set_aside": 24,
+      "set_aside": 27,
       "stratum": "forward"
     },
     {
       "including": {
-        "cells": 537,
+        "cells": 540,
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.03022762209206967,
-            "scored": 179
+            "mean_score": 0.031842686385237,
+            "scored": 180
           },
           {
             "claim_id": "relist-increment",
@@ -2245,8 +2286,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.20783001269999896,
-            "scored": 15
+            "mean_score": 0.20139553589417336,
+            "scored": 16
           },
           {
             "claim_id": "dissent-from-denial",
@@ -2258,26 +2299,26 @@
           "cert-v2",
           "cert-v3"
         ],
-        "events": 179,
+        "events": 180,
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.821804397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.04764354494402489,
-        "mean_total": 0.04764354494402489,
-        "scored_events": 179
+        "mean_lift": 0.0497445117980524,
+        "mean_total": 0.0497445117980524,
+        "scored_events": 180
       },
       "predictor_id": "codex-baseline",
-      "set_aside": 24,
+      "set_aside": 27,
       "stratum": "forward"
     },
     {
       "including": {
-        "cells": 537,
+        "cells": 540,
         "claims": [
           {
             "claim_id": "disposition",
-            "mean_score": 0.011268555052963524,
-            "scored": 179
+            "mean_score": 0.012183947496348109,
+            "scored": 180
           },
           {
             "claim_id": "relist-increment",
@@ -2291,8 +2332,8 @@
           },
           {
             "claim_id": "summary-disposition-route",
-            "mean_score": 0.054713346033332326,
-            "scored": 15
+            "mean_score": 0.058592410894173365,
+            "scored": 16
           },
           {
             "claim_id": "dissent-from-denial",
@@ -2304,16 +2345,16 @@
           "cert-v2",
           "cert-v3"
         ],
-        "events": 179,
+        "events": 180,
         "largest_claim_id": "disposition",
         "largest_claim_score": 0.897704397731781,
         "mean_floor": 0.0,
-        "mean_lift": 0.01585347231832657,
-        "mean_total": 0.01585347231832657,
-        "scored_events": 179
+        "mean_lift": 0.01739216179805241,
+        "mean_total": 0.01739216179805241,
+        "scored_events": 180
       },
       "predictor_id": "gemini-baseline",
-      "set_aside": 24,
+      "set_aside": 27,
       "stratum": "forward"
     }
   ]
