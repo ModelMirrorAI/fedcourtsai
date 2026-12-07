@@ -5848,6 +5848,7 @@ def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) ->
         "1234 Maple Street, N.E., Lot 52, Cedar Hollow, VT. 05999",
         "P.O. Box 4417, Cedar Hollow, VT 05999",
         "1234 Maple Street, 12th Floor, Cedar Hollow, VT 05999",
+        "P.O. BOX 4417, CAPITOL STATION, CEDAR HOLLOW, VERMONT 05999",
         # A state as initials behind a quadrant, and a city opening on a
         # compass letter.
         "1234 Maple Ave., N.W., Washington, D. C. 20530-0001",

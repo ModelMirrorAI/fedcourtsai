@@ -1338,7 +1338,16 @@ between the lines of its block, so the city line (and a unit line) is read
 past one or two blank lines, and no further: a line of anything else between
 the two, or a third blank line, ends the block, and a unit line reading
 `No. 12` is one only with no blank line on either side of it, since a
-caption's docket number is set that way. The city line's state is read as a two-letter
+caption's docket number is set that way. Where the address is written on one
+line, the rest of it behind the withheld street address or box is withheld in
+the same placeholder: an optional unit (a unit word and its designator, any
+one word with a designator carrying a digit such as `Lot 52`, `#` and a
+designator, a numbered floor, or a named postal station), then the city, state and ZIP code, with a
+compass quadrant and punctuation read between. That tail can end
+mid-sentence, so its state is a postal code, initials or a name and never any
+two capitals, its `+4` is set off by a hyphen (or the mark a scan reads one
+as) or by a dot with no blank beside it, and what follows the ZIP code on the
+line is left. The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
 or both between the state and the ZIP code, a `+4` whose hyphen has a blank
@@ -1375,7 +1384,10 @@ ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
 below a withheld line (or below a unit line under one), directly or past one
 or two blank lines of the scrubbed text, that the scrub's own city-line shape
-does not read,
+does not read, a state and a ZIP code after a placeholder on the same line
+(the rest of an address written on one line, whichever detail the placeholder
+stands for; a state continuing a dotted abbreviation, as in a code section, is
+not one),
 `box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
@@ -1454,7 +1466,15 @@ than two blank lines below a withheld street address or box, a city line below
 a withheld one whose spelling the city-line shape does not read (a word after
 its ZIP code or a city in lower case, which the residual detector counts on
 the opening and closing; a state code in lower case or a `+4` set off by a
-blank alone, which it does not), or an incarcerated filer's register number beside an
+blank alone, which it does not), the city, state and ZIP code behind a
+withheld detail on the same line where words stand between the two, the city
+is in lower case, the state is two capitals that are no postal code, or the
+detail is a telephone number or an email (the detector counts each on the
+opening and closing where the state is one it reads), a one-line address
+whose street ends on `Dr`, `Ct` or `Pl` or is set in capitals past the
+opening, whose state code is in lower case, whose ZIP code the line break
+took, or whose unit is in words the unit list does not hold with the city on
+the line below (none of which the detector counts), or an incarcerated filer's register number beside an
 institution name, which has no shape at all.
 
 **The staged snapshot gets the same withholding, by key rather than by shape.**

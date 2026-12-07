@@ -3697,8 +3697,9 @@ _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 # city, a state and a ZIP code. The unit is a unit word with its designator
 # (`Apt B`), any one word with a designator carrying a digit (`Lot 52`,
 # `Space 14`: a filer names the unit in more words than the list holds, and
-# the digit is what keeps a city's first word out), `#` and a designator, or
-# a numbered floor (`12th Floor`). The tail can end mid-sentence, so it is
+# the digit is what keeps a city's first word out), `#` and a designator, a
+# numbered floor (`12th Floor`), or a named postal station (`Capitol
+# Station`, which a box at a state capital's courts carries). The tail can end mid-sentence, so it is
 # read more narrowly than the city line, which owns its whole line: the state
 # is a postal code, initials or a name, never any two capitals (`Appeal No.
 # CA 12345` set after a street is still a state code's shape, and is taken),
@@ -3710,6 +3711,7 @@ _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 _TAIL_UNIT = (
     rf"(?:(?:{_UNIT_WORDS})\b\.?[ \t]*+#?[ \t]*+[\w-]{{1,8}}"
     r"|\d{1,3}(?:st|nd|rd|th)[ \t]++(?:Floor|Fl|FLOOR)\b\.?"
+    r"|[A-Z][A-Za-z]{1,20}[ \t]++(?:Station|STATION)\b"
     r"|[A-Za-z]{1,12}\b\.?[ \t]*+#?[ \t]*+(?=[\w-]{0,7}\d)[\w-]{1,8}"
     r"|#[ \t]*+[\w-]{1,8})"
 )
@@ -4351,7 +4353,8 @@ def scrub_contact_details(
     in lower case or the state is two capitals that are no postal code, each
     of which the residual detector counts where the state is one it reads;
     a one-line address whose street ends on `Dr`, `Ct` or `Pl` or is set in
-    capitals past the opening, whose ZIP code the line break took, or whose
+    capitals past the opening, whose state code is in lower case, whose ZIP
+    code the line break took, or whose
     unit is in words the unit list does not hold with the city on the line
     below, none of which it counts; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
