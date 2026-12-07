@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000547",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "CourtListener opinion search and search_document"],
+  "helpful": ["Exact docket lookup confirmed the grant in Kian.", "CourtListener surfaced the Florida decision applying the opening-brief rule to the same jury-size challenge."],
+  "gaps": ["The statpack has no separate grant rate for petitions that drew a response request after waiver."],
+  "notes": "The web search tool required approval. The petition appendix, corpus and CourtListener supplied the material used."
+}

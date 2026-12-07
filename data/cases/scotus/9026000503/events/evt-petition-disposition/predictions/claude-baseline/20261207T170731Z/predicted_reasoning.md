@@ -1,0 +1,10 @@
+# Forecast: Hodges v. Gloria, No. 26-503
+
+**State forecast from:** one distribution on the docket (conference of 12/4/2026), overtaken by a call for a response on Nov. 12 after the Mayor waived; the response is now due January 13, 2027. No CVSG, no amicus briefs.
+
+- **Further distribution:** Yes, almost certainly. Once the brief in opposition is filed (mid-January 2027) the petition will be redistributed, most likely for a February 2027 conference. I expect it to be decided at that conference or after at most one true relist; a string of relists is unlikely.
+- **CVSG:** No. The dispute is between a private citizen and a municipal officer; no federal programme or statute is implicated.
+- **Disposition:** Denial of certiorari is the most likely outcome (about 92%). The decision below is an unpublished Ninth Circuit memorandum applying circuit precedent (*Lathus*), it rests partly on an alternative ground (no authority extending the right to *reappointment*, which is discretionary under the municipal code), and the free-exercise claim was held forfeited because it was first raised on reconsideration — so QP2 is a poor vehicle and QP1 is not cleanly outcome-determinative.
+- **Question, if granted:** The Court would take QP1 (whether the Elrod-Branti policymaker exception displaces Pickering balancing for speech-based adverse action), probably limited to that question, leaving the Torcaso / religious-test question (QP2) behind.
+- **Route, if granted:** Plenary review is likelier than a summary disposition (about 80/20). No pending merits case obviously controls, so a GVR would need an intervening decision; a summary reversal is conceivable only if the Court saw the categorical no-balancing rule as flatly contrary to *Kennedy v. Bremerton*, which is not how it has treated the long-standing circuit disagreement.
+- **Separate writing on a denial:** Unlikely (about 8%). If anyone writes, it would be Justice Thomas, Alito or Gorsuch, noting the tension Judge Barker's concurrence identified between a categorical policymaker exception and claim-specific First Amendment analysis of religious speech.

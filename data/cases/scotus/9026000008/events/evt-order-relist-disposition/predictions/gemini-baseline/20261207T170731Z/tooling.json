@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000008",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned full text of petition, BIO, cert reply, and published CA4 majority/dissent opinions",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json alongside metrics/statpack.md relist buckets",
+    "fedcourts query --docket-number lookup of Foote v. Ludlow School Committee (No. 25-77, 13 distributions, denied 2026-04-20)",
+    "CourtListener RECAP docket-entries lookup on D. Md. No. 8:24-cv-01487 confirming stayed Title VII claim",
+    "websearch verification of Mirabelli v. Bonta (2026) denying interim relief as to teacher subclasses with only Thomas and Alito voting to grant in full"
+  ],
+  "gaps": [
+    "CourtListener opinion text body was unavailable via read_document for recent 2026 SCOTUS per curiam Mirabelli v. Bonta (opinion IDs 11554598-11554600), requiring websearch fallback",
+    "A distribution_count filter on fedcourts query (e.g. --min-distributions 4) would streamline retrieving multi-relist SCOTUS cert comparators directly from the corpus"
+  ],
+  "notes": "All seven provisioned document files in record/documents/ were clean, complete, and high-signal."
+}

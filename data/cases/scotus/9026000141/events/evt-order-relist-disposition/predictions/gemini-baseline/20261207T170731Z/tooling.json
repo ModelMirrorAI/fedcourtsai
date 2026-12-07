@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000141",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener:search",
+    "courtlistener:read_document"
+  ],
+  "helpful": [
+    "record/related/26-142.json staging of the companion United States certiorari petition",
+    "provisioned full text of petition.txt, brief-in-opposition.txt, and cert-reply.txt",
+    "record/context.json frozen cert_anchor and cert_amicus_line conditioning",
+    "metrics/statpack.md paid-segment relist, federal-band, and salience-band tables",
+    "fedcourts query --docket-number lookup for companion petition 26-142"
+  ],
+  "gaps": [
+    "CourtListener read_document returned no full text for recently ingested 2025-2026 Westlaw F.4th Second Circuit opinions (148 F.4th 110, 175 F.4th 100) whose html_with_citations field was unpopulated",
+    "petition.txt hit the 250,000-character truncation ceiling inside the appendix before Appendices B and C completed, though the briefs quoted the omitted portions thoroughly",
+    "No structured party-name or companion-petition filter flag on fedcourts query beyond exact --docket-number"
+  ],
+  "notes": "Staging related/26-142.json directly under record/related/ was decisive here, as 26-141's private caption places it in the elevated band while its VIDED companion 26-142 is a formal United States petition."
+}

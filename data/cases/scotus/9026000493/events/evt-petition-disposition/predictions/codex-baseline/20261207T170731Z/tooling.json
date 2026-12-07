@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000493",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack",
+    "CourtListener MCP",
+    "websearch (refused)",
+    "Supreme Court docket",
+    "fedcourts pdf-text"
+  ],
+  "helpful": [
+    "The dated docket entries showed that the response request came after distribution.",
+    "The linked docket number led to the conditional cross-petition and its question presented."
+  ],
+  "gaps": [
+    "The district docket supplied a label but no text for the November oral order."
+  ]
+}

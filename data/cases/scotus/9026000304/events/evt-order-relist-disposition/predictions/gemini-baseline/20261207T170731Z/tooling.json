@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000304",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "mcp:courtlistener",
+    "mcp:websearch"
+  ],
+  "helpful": [
+    "Provisioned full-text petition, BIO, cert reply, and Ninth Circuit opinion below",
+    "record/same-question.json + fedcourts query --docket-number 26-348 showing companion petition relisted on same conference cycle",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "CourtListener search_document on Second Circuit companion opinion (Judge Park dissent and forfeiture posture)"
+  ],
+  "gaps": [
+    "Staging the companion docket snapshot/filings from same-question.json when similarity score is 1.0 (currently staged only for formal Vide/vided-amicus links)"
+  ],
+  "notes": "All provisioned filings extracted cleanly with zero truncation or OCR artifacts."
+}

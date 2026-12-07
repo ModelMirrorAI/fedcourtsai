@@ -1,0 +1,11 @@
+# Forecast: United States v. Talbott, No. 26-272
+
+The docket shows two distributions: the conference of December 4, 2026, and, after the Court took no action there, a redistribution on December 7 for the conference of December 11. This is the petition's first relist.
+
+- **Disposition.** The Court will grant the Solicitor General's petition. The most likely form is a plain grant of certiorari on the question as the government wrote it (whether the Hegseth policy disqualifying people with gender dysphoria from military service violates the equal-protection component of the Fifth Amendment), announced after the December 11 conference or the first January conferences, with argument in the spring of 2027.
+- **Further relists.** More likely than not there is no further distribution: the single relist is the Court's ordinary pre-grant check, and a grant follows the December 11 conference. About one chance in three that the petition is distributed again, which would point toward a summary disposition being written or a separate writing in preparation.
+- **CVSG.** None. The United States is the petitioner.
+- **Question presented.** Taken as written. The Court will not add a mootness question, though the respondents' point that a January 2027 trial and final judgment could overtake the preliminary injunction may be taken up at the merits.
+- **Summary disposition.** Less likely than plenary review, roughly one in five given a grant. If it comes, it is a per curiam summary reversal or vacatur resting on rational-basis deference to military judgment, Trump v. Hawaii, Skrmetti and B.P.J., with Justices Sotomayor and Jackson (and possibly Kagan) dissenting. A bare GVR is unlikely because the D.C. Circuit panel already had B.P.J. before it.
+- **If denied.** A denial would be a surprise and would most plausibly rest on the interlocutory posture and the impending trial. It would very probably draw a noted dissent or statement, most likely from Justice Alito or Justice Thomas.
+- **If granted on plenary review (conditional).** The likely ground is that the policy is subject to, and satisfies, deferential rational-basis review, and that the animus rationale of the judgment below cannot stand where the policy has plausible military justifications.

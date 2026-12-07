@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000109",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents", "record/related"],
+  "helpful": ["Staged Vide companion docket (SG petition 26-96)", "cert_anchor and cert_amicus_line in context.json", "statpack relist-count cut"],
+  "gaps": ["No base rate for petitions with a companion SG petition from the same judgment", "No cut separating true relists from pre-conference reschedules"],
+  "notes": "One corpus query failed on an invalid --era token and was not retried."
+}

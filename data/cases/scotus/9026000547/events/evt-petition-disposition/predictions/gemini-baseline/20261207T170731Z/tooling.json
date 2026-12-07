@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000547",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_websearch_web_search",
+    "mcp_courtlistener_search"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number --include-open (directly confirmed Kian v. Florida No. 25-6623 and multiple held sibling Florida petitions such as Nos. 25-7483, 25-7608, and 26-5346)",
+    "record/context.json pre-pooled cert_anchor and cert_amicus_line rates",
+    "mcp_websearch_web_search on supremecourt.gov PDFs (verified Kian January 13, 2027 argument date, Florida's hold BIOs, and the April 27, 2020 Ramos GVR order list)"
+  ],
+  "gaps": [
+    "same-question.json missed single-issue Kian-hold petitions because multi-question petitions dilute full-QP cosine similarity below 0.5; per-question QP matching or cross-referenced docket-number extraction from QP text (e.g. 'No. 25-6623') would surface companion/lead merits dockets automatically"
+  ],
+  "notes": "Provisioned petition text and snapshot were complete and clean."
+}

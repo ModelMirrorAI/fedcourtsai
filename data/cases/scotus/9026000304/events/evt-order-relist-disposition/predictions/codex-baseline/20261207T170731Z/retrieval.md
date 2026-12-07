@@ -1,0 +1,7 @@
+- `uv run fedcourts paths --court scotus --docket 9026000304 --event evt-order-relist-disposition --role predictor` resolved the event and case paths.
+- Consulted `metrics/statpack.md` for modern cert, Ninth Circuit, federal-petitioner, relist, CVSG and amicus base rates, and `metrics/statpack.json` for exact relist bucket counts.
+- `uv run fedcourts query --help` returned the corpus query options.
+- `uv run fedcourts query --court scotus --docket-number 26-348` returned the pending Second Circuit petition in *United States v. Office of the New York State Attorney General*, with two distributions and a December 11 conference. Transfer report was `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --citation '580 U.S. 288' --decided-before 2026 --limit 2` sought the historical *SW General* case. The service returned no rows and noted sparse reporter-citation coverage. Transfer report was `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- Web search for `site:congress.gov/nomination/119th-congress Kelesis Nevada latest action nomination United States Attorney` required approval, which was unavailable in this run. No search results were returned.
+- `uv run fedcourts query --court scotus --docket-number 15-1251` returned a historical docket row with a filing date and no recorded caption, disposition or opinion. It added no substantive evidence on *SW General*. Transfer report was `ranged corpus reads: 747 GET(s), 195756032 byte(s)`.

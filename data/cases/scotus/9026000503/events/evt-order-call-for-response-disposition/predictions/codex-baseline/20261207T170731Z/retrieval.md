@@ -1,0 +1,8 @@
+- `uv run fedcourts paths --court scotus --docket 9026000503 --event evt-order-call-for-response-disposition --role predictor` resolved the event path. `uv run fedcourts query --help` supplied the corpus filters.
+- Read `metrics/statpack.md`, including the modern cert disposition, originating circuit, relist, CVSG, amicus, and prior-Term salience tables. Used the frozen prior-Term band and amicus references from the provisioned context.
+- `uv run fedcourts query --court scotus --citation '445 U.S. 507' --limit 2` returned no rows for *Branti*. The service reported sparse reporter-citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 21-418 --limit 1` returned the record for *Kennedy v. Bremerton School District*. The petition and Judge Barker’s concurrence supplied its doctrinal relevance. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- CourtListener `search` for “Curinga v. City of Clairton”, court `ca3`, collection `o`, limit 1, returned the Third Circuit opinion of February 4, 2004 (opinion 3014530).
+- CourtListener `search` for “Borzilleri v. Mosby”, court `ca4`, collection `o`, limit 1, returned the Fourth Circuit opinion of October 17, 2017 (opinion 4212244).
+- CourtListener `search_document` for “balance” in opinions 3014530 and 4212244 returned three and four matches, respectively. The Fourth Circuit explained why policymaker status generally favors the government in the speech balance.
+- CourtListener `search_document` for “outweigh” in opinion 3014530 returned seven matches, including the Third Circuit’s conclusion that the city’s management interest prevailed under *Pickering*.

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000413",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned petition.txt, decision-below.txt, context.json (cert_anchor and cert_amicus_line), and same-question.json immediately surfaced both the statistical base rates and the multi-petition cluster structure.",
+    "fedcourts query --docket-number quickly verified corpus distribution counts and dispositions across companion petitions (25-1383, 25-1427, 26-2, 26-53, 26-507).",
+    "CourtListener read_document retrieved the full Fifth Circuit lead opinion in Town of Vinton (161 F.4th 282) to compare vehicle defects."
+  ],
+  "gaps": [
+    "same-question.json caught 25-1427 (cosine 0.6573) but did not list pending sister petitions 25-1383, 26-53, or 26-507 (likely because their QP text was not yet indexed or fell below threshold); indexing QP text across all pending OT2025/OT2026 paid petitions would make cluster detection even more reliable.",
+    "CourtListener's extracted PDF text for Seventh Circuit opinion Kim v. Jump Trading (opinion_id 11414970) had garbled font encoding."
+  ],
+  "notes": "Clean forward cert cell with well-provisioned primary filings and clear cluster synchronization across four pending petitions."
+}

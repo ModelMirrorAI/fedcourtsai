@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000489",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, read_document)",
+    "websearch MCP (web_search)",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned petition.txt, decision-below.txt, context.json (cert_anchor and cert_amicus_line), and metrics/statpack.md",
+    "courtlistener MCP search surfacing Norton II (168 F.4th 897, 6th Cir. Mar. 2026), which Petitioners omitted from the cert petition",
+    "websearch MCP retrieving official 6th Cir. and 3d Cir. opinion snippets for Norton II and Camp Hill when CourtListener html_with_citations was unpopulated",
+    "web_fetch on supremecourt.gov/RSS/Cases/JSON/26-489.json verifying live docket status in forward mode"
+  ],
+  "gaps": [
+    "CourtListener read_document returned 'No text is available for this document' on recent 2024-2026 F.4th clusters (9495192, 9500798, 10803791) where html_with_citations was empty despite search index snippets existing; falling back to plain_text or xml_harvard inside read_document would make full-text circuit-split verification seamless",
+    "A committed statpack table conditioning cert grant rates on Call-for-Response (response_requested) status across bands would sharpen moment: response-requested calibration"
+  ],
+  "notes": "All provisioned documents and base-rate artifacts were clean and complete."
+}

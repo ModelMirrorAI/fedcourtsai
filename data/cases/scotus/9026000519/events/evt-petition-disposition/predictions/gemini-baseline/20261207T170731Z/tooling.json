@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000519",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Full untruncated petition.txt and appendix.txt alongside frozen cert_anchor and cert_amicus_line in context.json made vehicle analysis immediate.",
+    "same-question.json confirmed zero pending companion petitions across 16,033 indexed filings.",
+    "CourtListener search_document and read_document verified the November 13, 2026 Sixth Circuit opinion in John Doe A v. Whitmer (No. 25-1414), which had been pending when the petition was filed."
+  ],
+  "gaps": [
+    "CourtListener lacked opinion text for Doe v. Burlew, 165 F.4th 525 (6th Cir. 2026) (opinion_id 11571510), requiring a websearch fallback to read the W.D. Ky. remand summary.",
+    "An attorney or party filter on fedcourts query (e.g., --attorney or --party) would make checking counsel-specific SCOTUS cert track records directly off corpus.db easier."
+  ],
+  "notes": "Forward-mode cell with response requested November 17, 2026 and extended to January 19, 2027."
+}

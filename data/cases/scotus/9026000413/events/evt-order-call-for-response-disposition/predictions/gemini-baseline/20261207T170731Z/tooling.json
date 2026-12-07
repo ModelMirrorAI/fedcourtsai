@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000413",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number quickly verified both same-question.json (No. 25-1427, dismissed Oct 20, 2026) and companion dockets (Nos. 25-1383, 26-53, 26-507, 26-228) including counsel, amici, and distribution counts.",
+    "record/context.json froze both cert_anchor and cert_amicus_line cleanly alongside record/same-question.json.",
+    "CourtListener read_document retrieved the full Fifth Circuit published opinion in Town of Vinton (No. 24-30035) to verify the dismissed-foreign-insurers vehicle distinction.",
+    "Scoped site:supremecourt.gov websearch queries surfaced the Nov 3, 2026 reschedule of No. 25-1383 and the synchronized Dec 14, 2026 BIO deadline in No. 26-507 (Jump Trading) with zero third-party forecast-exposure risk."
+  ],
+  "gaps": [
+    "A statpack base-rate cut conditioning directly on response-requested cert petitions (both standalone and multi-petition hold clusters) would sharpen calibration off the baseline/elevated band rates.",
+    "CourtListener's extracted plain text for Seventh Circuit opinion 11414970 (Kim v. Jump Trading) had garbled PDF font encoding, though supremecourt.gov cert filings covered the holding."
+  ],
+  "notes": "Provisioned inputs (snapshot, petition.txt, decision-below.txt, questions-presented.txt, lower-court-docket.txt, context.json, same-question.json) were complete and clean."
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000335",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "fedcourts paths",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned related/ snapshots (26-199, 26-201, 26-332, 26-430) immediately revealed that the December 7 relist swept across all five Fifth Circuit HISA petitions simultaneously ahead of an agreed enforcement grant.",
+    "Full untruncated provisioning of both respondents' oppositions (Federal Respondents' Memorandum and HISA's consolidated BIO), Texas's petition and reply, and the Fifth Circuit's June 11, 2026 opinion made the post-Consumers' Research posture clear without extra PDF fetching.",
+    "fedcourts query --docket-number surfaced both the parallel Sixth Circuit petition (No. 25-1325, also at distribution_count=2 for Dec. 11) and the OT2023/OT2024 predecessor dockets (No. 23-402's six-relist denial and Nos. 24-429/24-465's clean-up conference distribution pattern)."
+  ],
+  "gaps": [
+    "Cross-circuit related petitions argued in the same consolidated BIOs (such as No. 25-1325, Oklahoma v. United States, which was not vided with 26-335 because it arose from the Sixth Circuit) are not staged in record/related/, requiring a corpus/docket lookup to verify whether they were relisted on the same schedule.",
+    "Provisioning vided cert-stage amicus briefs' cover or summary metadata (or filer side) in documents.json would save a lookup to confirm which side a single vided amicus supported."
+  ],
+  "notes": "Clean, complete forward-mode relist cell with zero provisioning defects."
+}

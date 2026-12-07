@@ -1,0 +1,164 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a4056073439ce5bd",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat .github/prompts/predict.md; ls -R data/cases/scotus/9026000430 | head -50",
+      "result_capture": "captured",
+      "result_digest": "b0567be74bebc8d9",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:05:45.443Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3179027761f8c64b",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/9e207436-e213-4d37-bce1-e8fd83389ae3/tool-results/bf3ha0bzt.txt\", \"allow_large\": true}",
+      "result_capture": "captured",
+      "result_digest": "7c40358c8d3e461c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:05:47.535Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e9c824691c8bbf9c",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000430; cat schemas/prediction.schema.json | head -c 6000; echo; cat $D/events/evt-order-relist-disposition/event.yaml; cat $D/record/context.json; cat $D/record/snapshots/2026-12-07.json | head -c 9000; echo; cat $D/record/documents/documents.json | head -c 3000; cat $D/record/documents/questions-presented.txt; cat $D/record/related/related.json; cat $D/record/same-question.json | head -c 3000; cat $D/record/documents/lower-c",
+      "result_capture": "captured",
+      "result_digest": "96abd8b1748b5bee",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:05:51.057Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "22ae091fec4558ab",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000430/record; python3 -I -c \"\nimport json,sys\nfor n in ['26-199','26-201','26-332','26-335']:\n    d=json.load(open('$D/related/'+n+'.json'))\n    print('==',n,d.get('PetitionerTitle'),'|',d.get('RespondentTitle'),'|',d.get('LowerCourt'),d.get('DocketedDate'))\n    for e in d['ProceedingsandOrder']: print('  ',e['Date'],e['Text'][:230])\nd=json.load(open('$D/snapshots/2026-12-07.json'))\nprint(d.get('RelatedCaseNumber'),d.get('Res",
+      "result_capture": "captured",
+      "result_digest": "6e16cc4126d05d1b",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:05:56.626Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "871b4761f02cf92f",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; grep -n -i -A12 \"relist count\\|Segment base rate by salience band\" metrics/statpack.md | head -120",
+      "result_capture": "captured",
+      "result_digest": "936aa1029a0960e0",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:05:57.628Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "0b98698cd3a8afc1",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000430/record/documents; grep -n -i \"oklahoma\\|25-1325\\|hold\\b\\|held pending\\|conditional\" $D/brief-in-opposition.txt $D/cert-reply.txt $D/petition.txt | head -60; uv run fedcourts query --help | head -40",
+      "result_capture": "captured",
+      "result_digest": "04ef75ade3fa80d2",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:06:20.878Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "fa74369a3cecbda6",
+      "query": "Oklahoma v. United States 25-1325 Horseracing Integrity and Safety Act certiorari Supreme Court",
+      "result_capture": "captured",
+      "result_digest": "08809246fc582cb5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:06:21.405Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "50c1d5ed0619babc",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000430/record/documents; sed -n 455,545p $D/cert-reply.txt; uv run fedcourts query --docket-number 25-1325 2>&1 | cut -c1-1500; uv run fedcourts query --court scotus --disposition granted --era roberts 2>&1 | cut -c1-400 | head -12",
+      "result_capture": "captured",
+      "result_digest": "72291c980c236a92",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:06:25.056Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "0e1d6cd3a1c78521",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --docket-number 25-1325 --include-open 2>&1 | cut -c1-2500; echo ----; uv run fedcourts query --court scotus --disposition gvr --era 2020s --limit 4 2>&1 | cut -c1-500",
+      "result_capture": "captured",
+      "result_digest": "bb5b96f6c267f57a",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-05-29",
+      "timestamp": "2026-12-07T19:06:30.096Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b51bfd9bfbe7dbcd",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000430/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z; mkdir -p $O; cd $O\ncat > prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000430\",\n  \"event_id\": \"evt-order-relist-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261207T170731Z\",\n  \"created_at\": \"2026-12-07T17:30:00Z\",\n  \"input_snapshot\"",
+      "result_capture": "captured",
+      "result_digest": "72d45a2c04d13a52",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:07:23.301Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "65351bd1951b8da3",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000430/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z; sed -i 's/\"notes\": \\[\\]/\"notes\": \"Corpus query usage errors were clear and easy to recover from.\"/' $O/tooling.json; uv run fedcourts validate data --cell $O 2>&1 | tail -5; ls $O",
+      "result_capture": "captured",
+      "result_digest": "513dee39772e7a82",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:07:38.387Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000430",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 2,
+    "queries_ok": 2
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==3.4.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

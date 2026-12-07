@@ -1,0 +1,7 @@
+- Read the committed `metrics/statpack.md`, including the modern cert disposition, circuit, Term, salience, relist, CVSG and amicus tables.
+- `uv run fedcourts query --help` returned the available filters and usage.
+- `uv run fedcourts query --court scotus --citation '445 U.S. 507' --limit 1` returned no row for *Branti* and reported sparse reporter citation coverage. Transfer was `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- CourtListener `search` for Fourth Circuit opinions named `Borzilleri v. Mosby` filed before January 1, 2018 returned the published affirmance, opinion ID 4212244. CourtListener `search_document` for `balance` in that opinion returned four matches, including the court’s assessment of the government’s interest and its reason for upholding the dismissal.
+- Web search for `site:supremecourt.gov "Lathus" "Huntington Beach" petition before:2025-01-01` was refused because the tool required approval and the cell could not grant it. No results returned.
+- `uv run fedcourts query --court scotus --docket-number 18-12 --limit 1` returned the earlier *Kennedy v. Bremerton School District* petition, denied January 22, 2019 after multiple distributions. The row had no opinion text. Transfer was `ranged corpus reads: 20 GET(s), 5242880 byte(s)`.
+- CourtListener `search` for Supreme Court opinions named `Kennedy v. Bremerton` on docket 18-12 filed before February 1, 2019 returned zero results.

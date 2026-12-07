@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000304",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["frozen cert_anchor in context.json", "same-question.json pointing to the companion", "docket-number lookup for the companion's distribution state"],
+  "gaps": ["a relist-count cut restricted to the federal band would be the right cross-check for an SG petition", "record/related/ did not stage the same-question companion's docket"],
+  "notes": "One query failed on an invalid era token."
+}
