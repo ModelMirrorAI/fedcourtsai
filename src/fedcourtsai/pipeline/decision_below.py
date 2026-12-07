@@ -105,6 +105,9 @@ judgment date and before the SCOTUS docketing — its own ``description`` and
 those of its documents, since upstream fills one or the other — with every
 entry that drove it cited by number and date. A motion about the *time* to
 petition is not a petition, and its grant is not a grant of rehearing. A
+grant word the text negates is a denial: a poll order recites that the court
+voted against granting rehearing. Where the entries read as a grant and the
+SCOTUS docket states a rehearing denial, the docket record says both. A
 positive reading is a fact about the entries read; a negative one is reported
 only when the read was complete — every row, every page — and is ``None``
 otherwise. Upstream holds a circuit docket only as far as someone last
@@ -250,13 +253,29 @@ _UNMAPPED_CLASSES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 
 # The rehearing patterns, over a docket entry's filed text. "Rehearing en banc"
-# is upstream's own phrase in every circuit's entries, and the order words are
-# the ones a clerk dockets a disposition with.
-_EN_BANC_RE: Final = re.compile(r"\brehearing\s+en\s+banc\b|\ben\s+banc\s+rehearing\b", re.I)
+# is upstream's own phrase in most circuits' entries, and the order words are
+# the ones a clerk dockets a disposition with. A court can put a few words
+# between the two ("rehearing by the panel and the Court en banc", "reheard by
+# the Court sitting en banc"), so the phrase may span a short gap inside one
+# clause.
+_EN_BANC_RE: Final = re.compile(
+    r"\brehear(?:ing|d)\b[^.;]{0,60}?\ben\s+banc\b|\ben\s+banc\s+rehearing\b", re.I
+)
 _PETITION_RE: Final = re.compile(r"\bpetition\b|\bmotion\b", re.I)
 _ORDER_RE: Final = re.compile(r"\border\b", re.I)
 _DENIED_RE: Final = re.compile(r"\bden(?:y|ied|ies|ying)\b", re.I)
 _GRANTED_RE: Final = re.compile(r"\bgrant(?:ed|s|ing)?\b|\bordered\b", re.I)
+# A grant word the text negates, which states a denial: a poll order recites
+# that the court "voted against granting" rehearing and that the appeal "will
+# not be reheard", an order that a majority "not having voted for" it, and a
+# note that a judge "would grant" or "would have granted" it.
+_NOT_GRANTED_RE: Final = re.compile(
+    r"\b(?:against|not|declin\w*\s+to|refus\w*\s+to)\s+(?:\w+\s+)?grant(?:ed|s|ing)?\b"
+    + r"|\bwould\s+(?:have\s+)?grant(?:ed)?\b"
+    + r"|\bnot\s+(?:be\s+)?reheard\b"
+    + r"|\bnot\s+(?:having\s+)?vot\w+\s+(?:for|to|in\s+favor)\b",
+    re.I,
+)
 # "Rehearing en banc denied" / "en banc is ordered": the disposition stated on
 # the phrase itself, which reads as one even beside a petition word (a mandate
 # entry recites the petition it follows).
@@ -690,6 +709,11 @@ class _EntryReading:
     dissent: bool = False
 
 
+def _states_denial(text: str) -> bool:
+    """Whether the text carries a denial word or a negated grant."""
+    return bool(_DENIED_RE.search(text) or _NOT_GRANTED_RE.search(text))
+
+
 def read_entry(text: str) -> _EntryReading:
     """What one docket entry's text says about rehearing en banc.
 
@@ -698,13 +722,14 @@ def read_entry(text: str) -> _EntryReading:
     granting rehearing. Otherwise an entry is a disposition when the phrase
     states one (``rehearing en banc denied``, ``en banc is ordered``), when it
     reads as an order, or when it carries a disposition word without a petition
-    word; a petition otherwise. A dissent counts only on a disposition, where it
-    is a dissent from the order.
+    word; a petition otherwise. A negated grant (``voted against granting``,
+    ``will not be reheard``) is a denial, not a grant. A dissent counts only on
+    a disposition, where it is a dissent from the order.
     """
     if not _EN_BANC_RE.search(text) or _TIME_MOTION_RE.search(text):
         return _EntryReading()
-    denied = bool(_DENIED_RE.search(text))
-    granted = bool(_GRANTED_RE.search(text)) and not denied
+    denied = _states_denial(text)
+    granted = bool(_GRANTED_RE.search(_NOT_GRANTED_RE.sub(" ", text))) and not denied
     is_order = (
         bool(_DIRECT_DISPOSITION_RE.search(text))
         or bool(_ORDER_RE.search(text))
@@ -733,7 +758,7 @@ def _records_rehearing_denial(text: str) -> bool:
     """
     if not _REHEARING_RE.search(text) or _TIME_MOTION_RE.search(text):
         return False
-    if not _DENIED_RE.search(text):
+    if not _states_denial(text):
         return False
     return bool(_ORDER_RE.search(text)) or not _PETITION_RE.search(text)
 
@@ -1884,6 +1909,14 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
                 + "record of the cluster does not say which, so no absence of a dissent is "
                 + "reported: read the writing itself, in the decision below under the heading "
                 + "with its filing date where its text is held, or in the petition's appendix."
+            )
+        if reading.disposition == "granted" and facts.rehearing_denied is not None:
+            lines.append(
+                "  The entries read as a grant of rehearing en banc, and the SCOTUS docket "
+                + f"states rehearing was denied on {facts.rehearing_denied}. The two can both "
+                + "be true (the docket does not say which rehearing was denied), or the entry "
+                + "text was misread: check the order itself, in the petition's appendix, "
+                + "before relying on the grant."
             )
         for cite in reading.cites:
             lines.append(

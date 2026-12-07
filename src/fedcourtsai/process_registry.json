@@ -1717,6 +1717,14 @@
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true
+    },
+    {
+      "name": "lower-court-en-banc-denial-forms",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
+      "gradual": true
     }
   ]
 }
