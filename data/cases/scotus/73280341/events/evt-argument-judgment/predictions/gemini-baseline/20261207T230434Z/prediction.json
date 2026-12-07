@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "High-salience national dispute over parental Article III standing to challenge state runaway-shelter and minor behavioral-health laws involving youth gender transition (20 cert-stage amicus briefs and U.S. oral-argument participation), tempered by its threshold jurisdictional posture.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/73280341",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.08,
+        "Barrett": 0.185,
+        "Gorsuch": 0.105,
+        "Jackson": 0.035,
+        "Kagan": 0.065,
+        "Kavanaugh": 0.225,
+        "Roberts": 0.155,
+        "Sotomayor": 0.04,
+        "Thomas": 0.085,
+        "per-curiam": 0.025
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.36,
+        "Barrett": 0.18,
+        "Gorsuch": 0.24,
+        "Jackson": 0.52,
+        "Kagan": 0.14,
+        "Kavanaugh": 0.15,
+        "Roberts": 0.05,
+        "Sotomayor": 0.34,
+        "Thomas": 0.35
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.78
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 20,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-08",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 3,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-07",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-07T23:33:44.622612Z",
+  "engine": "gemini",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-07.json",
+  "judgment": "vacated",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.78,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
+    "label": "proc-v25",
+    "pipeline_sha": "a0674bf20eab46fc7e1489a19307d64fc4794fb4",
+    "stamped_at": "2026-12-07T23:33:44.622612Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261207T230434Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority rejects Petitioners' categorical 'object-of-the-law' standing theory under Diamond Alternative Energy and Mirabelli as well as the United States' present-authority 'power dynamic' theory, and instead holds under Susan B. Anthony List v. Driehaus and Monsanto Co. v. Geertson Seed Farms that the Ninth Circuit erred by requiring future injury to be literally 'certainly impending' without evaluating whether Washington's runaway-shelter referral scheme creates a 'substantial risk' of interfering with parental decision-making or prompts objectively reasonable protective measures."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority confines its holding narrowly to the live pleading-stage record of Parents 2A and 2B\u2014whose older child transitioned and left home and whose minor teenager 2D secretly socially transitioned and threatened to leave home\u2014remanding for application of the substantial-risk and reasonable-mitigation standard and mootness sorting as to the remaining plaintiffs, rather than announcing a categorical rule conferring pre-enforcement standing on all objecting Washington parents of minor children."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}
