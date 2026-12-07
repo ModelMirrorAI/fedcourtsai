@@ -3699,7 +3699,8 @@ _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 # `Space 14`: a filer names the unit in more words than the list holds, and
 # the digit is what keeps a city's first word out), `#` and a designator, a
 # numbered floor (`12th Floor`), or a named postal station (`Capitol
-# Station`, which a box at a state capital's courts carries). The tail can end mid-sentence, so it is
+# Station`, which a box at a state capital's courts carries). The tail can
+# end mid-sentence, so it is
 # read more narrowly than the city line, which owns its whole line: the state
 # is a postal code, initials or a name, never any two capitals (`Appeal No.
 # CA 12345` set after a street is still a state code's shape, and is taken),
