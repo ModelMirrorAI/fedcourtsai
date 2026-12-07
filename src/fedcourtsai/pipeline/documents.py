@@ -3632,9 +3632,9 @@ _OHIO_REPORTER = (
 # withheld street address or box, directly or past the few blank lines a
 # double-spaced filing sets between the two (`_city_line_spans`), and directly
 # below one it is what makes a street line ending on `Dr`, `Ct` or `Pl` an
-# address (`_SHORT_SUFFIX_STREET_RE`). The city, state and ZIP code themselves
-# (`_CITY_STATE_ZIP`) are read the same way behind a withheld street address
-# or box on its own line (`_ADDRESS_TAIL_RE`).
+# address (`_SHORT_SUFFIX_STREET_RE`). A city, state and ZIP code behind a
+# withheld street address or box on the same line are read by a shape of
+# their own (`_ADDRESS_TAIL_RE`).
 # Every gap is `[ \t]`, so the line never reaches past its own line break.
 _STATE_NAMES = (
     "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|"
@@ -3645,17 +3645,22 @@ _STATE_NAMES = (
     "Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|"
     "Washington|West Virginia|Wisconsin|Wyoming"
 )
+_STATE_CODES = (
+    "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
+    "NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY"
+)
 _ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*.][ \t]?\d{4})?"
 _CITY_LINE_TAIL = r"(?:[ \t]*+(?:[^\w\s]|_)){0,3}+[ \t]*+\r?$"
 # Every blank run is possessive, so a line of blanks that is not a city line
 # fails in one pass rather than retrying each way of splitting the run.
-_CITY_STATE_ZIP = (
-    r"[A-Z][A-Za-z'\u2019.-]{0,30}+(?:[ \t]++[A-Za-z][A-Za-z'\u2019.-]{0,30}+){0,3}"
-    r"[ \t]*+,?[ \t]*+"
-    rf"(?:[A-Z]{{2}}|[A-Z]\.[ \t]?[A-Z]\.|(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))[.,]{{0,2}}+"
-    rf"[ \t]++{_ZIP_CODE}"
+_CITY_WORDS = r"[A-Z][A-Za-z'\u2019.-]{0,30}+(?:[ \t]++[A-Za-z][A-Za-z'\u2019.-]{0,30}+){0,3}"
+_STATE_INITIALS_OR_NAME = rf"[A-Z]\.[ \t]?[A-Z]\.|(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')})"
+_CITY_LINE = (
+    r"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,2}+"
+    rf"{_CITY_WORDS}[ \t]*+,?[ \t]*+"
+    rf"(?:[A-Z]{{2}}|{_STATE_INITIALS_OR_NAME})[.,]{{0,2}}+"
+    rf"[ \t]++{_ZIP_CODE}{_CITY_LINE_TAIL}"
 )
-_CITY_LINE = rf"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){{0,2}}+{_CITY_STATE_ZIP}{_CITY_LINE_TAIL}"
 _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 
 # What may sit on a street line after the withheld street address before its
@@ -3687,23 +3692,34 @@ _NUMBER_UNIT_LINE_RE = re.compile(r"[ \t]*+No\b")
 _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
 
 # An address written on one line: what follows a withheld street address or
-# box on its own line and is withheld with it (`_address_tail_spans`). Behind
+# box on the same line and is withheld with it (`_address_tail_spans`). Behind
 # punctuation and a compass quadrant (`N.E.`), an optional unit and then a
-# city, a state and a ZIP code as the city line reads them. The unit is a unit
-# word with its designator (`Apt B`), any one word with a designator carrying
-# a digit (`Lot 52`, `Space 14`: a filer names the unit in more words than the
-# list holds, and the digit is what keeps a city's first word out), or `#` and
-# a designator. The ZIP code must end its token; what follows it on the line
-# is left, so a sentence that goes on past an address keeps its words.
+# city, a state and a ZIP code. The unit is a unit word with its designator
+# (`Apt B`), any one word with a designator carrying a digit (`Lot 52`,
+# `Space 14`: a filer names the unit in more words than the list holds, and
+# the digit is what keeps a city's first word out), `#` and a designator, or
+# a numbered floor (`12th Floor`). The tail can end mid-sentence, so it is
+# read more narrowly than the city line, which owns its whole line: the state
+# is a postal code, initials or a name, never any two capitals (`Appeal No.
+# CA 12345` set after a street is still a state code's shape, and is taken),
+# and a `+4` is set off by a hyphen or the mark a scan reads one as, or by a
+# dot with no blank beside it, so a sentence ending on the ZIP code keeps the
+# number that opens the next. The ZIP code must end its token; what follows
+# it on the line is left, so a sentence that goes on past an address keeps
+# its words.
 _TAIL_UNIT = (
     rf"(?:(?:{_UNIT_WORDS})\b\.?[ \t]*+#?[ \t]*+[\w-]{{1,8}}"
+    r"|\d{1,3}(?:st|nd|rd|th)[ \t]++(?:Floor|Fl|FLOOR)\b\.?"
     r"|[A-Za-z]{1,12}\b\.?[ \t]*+#?[ \t]*+(?=[\w-]{0,7}\d)[\w-]{1,8}"
     r"|#[ \t]*+[\w-]{1,8})"
 )
+_TAIL_ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*][ \t]?\d{4}|\.\d{4})?"
 _ADDRESS_TAIL_RE = re.compile(
     r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?"
     rf"(?:{_TAIL_UNIT}(?![\w-])[ \t]*+[.,]?[ \t]*+)?"
-    rf"{_CITY_STATE_ZIP}(?![\w-])"
+    rf"{_CITY_WORDS}[ \t]*+,?[ \t]*+"
+    rf"(?:(?:{_STATE_CODES})|{_STATE_INITIALS_OR_NAME})[.,]{{0,2}}+"
+    rf"[ \t]++{_TAIL_ZIP_CODE}(?![\w-])"
 )
 
 # What follows a street line for it to open a mailing block: a "City, State
@@ -4074,10 +4090,6 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
 # telephone number or email, where the scrub leaves it on purpose. The
 # placeholder does not say which detail it stands for, so the line below a
 # withheld telephone number or email is read too.
-_STATE_CODES = (
-    "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
-    "NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY"
-)
 _RESIDUAL_STATE = (
     rf"(?:(?<![A-Za-z])(?:{_STATE_CODES})|[A-Z]\.[ \t]?[A-Z]\."
     rf"|(?<![A-Za-z])(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))"
@@ -4092,14 +4104,17 @@ _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{_ZIP_CODE}(?![\w-])[^\n]{{0,40}}+$",
     re.MULTILINE,
 )
-# A state and a ZIP code left after a placeholder on the placeholder's own
-# line: the rest of an address written on one line (a unit, a city, a state
-# and a ZIP code behind the withheld street) where the scrub's one-line tail
-# (`_ADDRESS_TAIL_RE`) did not read it. A line holding two placeholders
-# before the state is counted once.
+# A state and a ZIP code left after a placeholder on the same line (no line
+# feed between them): the rest of an address written on one line (a unit, a
+# city, a state and a ZIP code behind the withheld street) where the scrub's
+# one-line tail (`_ADDRESS_TAIL_RE`) did not read it. The state does not
+# continue a dotted abbreviation, so a code section cited after a withheld
+# detail (`42 U.S.C. 12101`) is not one. A line holding two placeholders
+# before the state is counted once; a postal code on a line that also sits
+# below a withheld line is counted by both city-line shapes.
 _RESIDUAL_LINE_TAIL_RE = re.compile(
     rf"{re.escape(CONTACT_PLACEHOLDER)}"
-    rf"[^\n]{{0,80}}?{_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++{_ZIP_CODE}(?![\w-])"
+    rf"[^\n]{{0,80}}?(?<![A-Za-z.]){_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++{_ZIP_CODE}(?![\w-])"
 )
 _RESIDUAL_BOX_RE = re.compile(r"\bbox[ \t]*#?[ \t]*\d+", re.IGNORECASE)
 _RESIDUAL_EMAIL_RE = re.compile(
@@ -4332,10 +4347,13 @@ def scrub_contact_details(
     withheld street address or box;
     a city line below a withheld one with a word after its ZIP code or its
     city in lower case, and the city, state and ZIP code behind a withheld
-    detail on its own line where words stand between the two or the city is
-    in lower case, both of which the residual detector counts; a unit in
-    words the unit list does not hold set after the street with the city on
-    the line below, which it does not; a city line whose
+    detail on the same line where words stand between the two, the city is
+    in lower case or the state is two capitals that are no postal code, each
+    of which the residual detector counts where the state is one it reads;
+    a one-line address whose street ends on `Dr`, `Ct` or `Pl` or is set in
+    capitals past the opening, whose ZIP code the line break took, or whose
+    unit is in words the unit list does not hold with the city on the line
+    below, none of which it counts; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
     which it does not;
     and an incarcerated filer's register number beside an institution name,

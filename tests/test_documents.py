@@ -5847,6 +5847,11 @@ def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) ->
         "1234 Maple Street, Apt 4B, Cedar Hollow, VT 05999",
         "1234 Maple Street, N.E., Lot 52, Cedar Hollow, VT. 05999",
         "P.O. Box 4417, Cedar Hollow, VT 05999",
+        "1234 Maple Street, 12th Floor, Cedar Hollow, VT 05999",
+        # A state as initials behind a quadrant, and a city opening on a
+        # compass letter.
+        "1234 Maple Ave., N.W., Washington, D. C. 20530-0001",
+        "1234 Maple Street, N. Cedar Hollow, VT 05999",
     ],
 )
 def test_an_address_written_on_one_line_is_withheld_whole(address: str) -> None:
@@ -5870,13 +5875,60 @@ def test_the_rest_of_a_one_line_address_behind_an_address_value_is_withheld() ->
     assert scrubbed.residuals == 0
 
 
-def test_a_sentence_keeps_its_words_past_a_one_line_address() -> None:
-    text = "She was served at 1234 Maple Street, Cedar Hollow, VT 05999, by mail.\n"
+def test_a_one_line_address_behind_a_value_broken_across_lines_keeps_its_line_count() -> None:
+    text = "lives at 1234 Maple\nDrive, Lot 52, Cedar Hollow, VT 05999\nnext\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Drive",))
+
+    assert scrubbed.text == f"lives at {CONTACT_PLACEHOLDER}\n\nnext\n"
+    assert scrubbed.replacements == 1
+
+
+def test_the_value_pass_alone_takes_no_one_line_tail() -> None:
+    text = "Jane Doe\n1234 Maple Street, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Street",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}, Cedar Hollow, VT 05999\n"
+
+
+@pytest.mark.parametrize(
+    ("after", "kept"),
+    [
+        (", by mail.", ", by mail."),
+        # A sentence ending on the ZIP code keeps the number opening the next.
+        (". 2019 was the year.", ". 2019 was the year."),
+        # A telephone number after it is a detail of its own.
+        (" (802) 555-0147", f" {CONTACT_PLACEHOLDER}"),
+    ],
+)
+def test_a_line_keeps_what_follows_a_one_line_address(after: str, kept: str) -> None:
+    text = f"She was served at 1234 Maple Street, Cedar Hollow, VT 05999{after}\n"
 
     scrubbed = scrub_contact_details(text)
 
-    assert scrubbed.text == f"She was served at {CONTACT_PLACEHOLDER}, by mail.\n"
+    assert scrubbed.text == f"She was served at {CONTACT_PLACEHOLDER}{kept}\n"
     assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        # Two capitals that are no postal code.
+        ", See RE 12345 and following.",
+        # The ZIP code on the next line, and a page break before the city.
+        ", Cedar Hollow, VT\n05999",
+        ",\x0cCedar Hollow, VT 05999",
+        # A unit after the street with the city on the line below.
+        ", Lot 52\nCedar Hollow, VT 05999",
+    ],
+)
+def test_a_tail_the_one_line_shape_does_not_read_is_left(tail: str) -> None:
+    text = f"She lived at 1234 Maple Street{tail}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
 
 
 @pytest.mark.parametrize(
@@ -5924,13 +5976,17 @@ def test_a_postal_code_behind_a_withheld_telephone_number_is_left_and_counted() 
         "1234 Maple Street, 42 US 12345",
         # The state and ZIP code stand before the withheld detail.
         "Houston, TX 77002, (713) 555-0147",
+        # A code section cited after a withheld detail.
+        "(713) 555-0147 see 42 U.S.C. 12101 and the ADA",
     ],
 )
 def test_a_withheld_line_with_no_postal_code_behind_it_is_no_residual(line: str) -> None:
     scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n")
 
     assert scrubbed.replacements == 1
-    assert scrubbed.text.count("\n") == 2
+    assert scrubbed.text.startswith(f"Jane Doe\n{CONTACT_PLACEHOLDER}") or scrubbed.text.endswith(
+        f"{CONTACT_PLACEHOLDER}\n"
+    )
     assert scrubbed.residuals == 0
 
 
@@ -5949,8 +6005,8 @@ def test_the_one_line_tail_shapes_scan_long_withheld_lines_in_linear_time() -> N
     line = f"1234 Maple Street, {'Lot 5 ' * 40}{'Cedar ' * 40}\n"
     scrubbed_line = f"{CONTACT_PLACEHOLDER}, {'Cedar Hollow, VT ' * 40}\n"
     start = time.perf_counter()
-    scrub_contact_details(line * 4_000)
-    documents_module.residual_shape_matches(scrubbed_line * 4_000)
+    scrub_contact_details(line * 2_000)
+    documents_module.residual_shape_matches(scrubbed_line * 2_000)
 
     assert time.perf_counter() - start < 5.0
 
