@@ -3223,7 +3223,8 @@ class DocketPollRecord(_Strict):
 
     polled_at: datetime = Field(description="When the poll's fetch began, in UTC")
     docket_number: str = Field(
-        description="The docket number polled, as the provisioned snapshot names it"
+        description="The docket number polled: the provisioned snapshot's, without the "
+        "Court's capital-case marking"
     )
     state: Literal["open", "decided", "unavailable"] = Field(
         description="open: the docket JSON as served carried no disposition the forward "
