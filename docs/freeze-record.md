@@ -35492,7 +35492,7 @@ freeze commit is recorded here.
     and do not say their entries stop short of it. For each, the entries of
     its CourtListener dockets filed from two days before the stated denial
     to ten days after were read with the reader before and after the change
-    (159 dockets, 157 of them answered, 191 entries).
+    (159 dockets, 158 of them answered, 168 entries).
   - 5 cases hold an entry the two readers read differently. All 3 stored
     grants are Eleventh Circuit poll denials, each stated as a denial by the
     SCOTUS docket on the order's date: `scotus/72485121` and
