@@ -236,10 +236,9 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
     ),
     MomentSpec(
         # Declared and switched off. Where the Court asked for the response,
-        # the application already carries a response-requested forecast and a
-        # second one after the filing scored no better; where the response
-        # came uninvited, the application was usually decided before a cell
-        # could run. The event still opens and resolves, so the moment's
+        # the application already carries a response-requested forecast; where
+        # the response came uninvited, the moment rarely yielded a cell scored
+        # as forward. The event still opens and resolves, so the moment's
         # population stays measurable.
         event_id=ids.event_id(EventKind.brief.value, "response-disposition"),
         kind=EventKind.brief,

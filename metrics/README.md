@@ -2044,9 +2044,6 @@ carrying the selection caveats registered in
 [`docs/salience.md`](../docs/salience.md) — notably that the pool is the whole
 substantive slice while the scored cells are reserve-selected on the escalation
 ladder, so an interim skill number is not by itself evidence of forecast skill.
-The `interim@response-filed` block is closed to new events: the moment is
-declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
-the cells minted while it was on and gains gradings only as those resolve.
 An interim block at a later moment (`interim@response-requested`,
 `interim@response-filed`) carries a **second, reference skill line** for that
 reason: `population_moment_skill_score` is the same ratio of sums with the
@@ -2175,6 +2172,10 @@ only the cert segment has a salience band whose realized rate the pack
 publishes. The post-hoc in-sample benchmark is null there too, with
 `in_sample_grant_rate` null and both its counts zero: only a cert cell carries
 the outcome facts it reads.
+
+The `interim@response-filed` block is closed to new events: the moment is
+declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
+the cells already committed and gains gradings only as their events resolve.
 
 A merits **skill** number exists only where the pack can support it: the
 merits section publishes only once a corpus row carries a parsed judgment

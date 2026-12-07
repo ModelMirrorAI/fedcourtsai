@@ -23,7 +23,7 @@ from fedcourtsai import casestore, corpus, process_version
 from fedcourtsai.cli import app
 from fedcourtsai.matrix import CaseRequest, predict_matrix
 from fedcourtsai.paths import CasePaths
-from fedcourtsai.pipeline import pull
+from fedcourtsai.pipeline import moments, pull
 from fedcourtsai.pipeline.pull import (
     BACKLOG_MAX_POLL_AGE_DAYS,
     REPREDICT_MOMENTS,
@@ -1596,6 +1596,11 @@ def test_the_moment_allow_list_holds_merits_out_and_is_one_edit_from_taking_them
         (Stage.interim, Moment.arrival),
         (Stage.interim, Moment.response_requested),
     } == REPREDICT_MOMENTS
+    # A switched-off moment mints no cell, so there is nothing to re-owe at it.
+    switched_on = {
+        (spec.stage, spec.moment) for spec in moments.DECLARED_MOMENTS if spec.forecastable
+    }
+    assert switched_on >= REPREDICT_MOMENTS
 
     db = corpus.corpus_db_path(tmp_path / "corpus")
     data = tmp_path / "data"

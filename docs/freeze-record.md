@@ -35382,7 +35382,7 @@ freeze commit is recorded here.
   process-digest --all` prints over the tree that also carries the interim
   edit: `register-process` refuses a label already registered, and no other
   field of the pending rows is edited. The table and the windows below quote
-  the replaced digests.
+  the replacement digests.
 
   | Actor | Before | `proc-v26` |
   | --- | --- | --- |
@@ -35405,7 +35405,7 @@ freeze commit is recorded here.
   **Step 0.** At the same commit, the count of committed files under
   `data/cases` naming `sha256:<digest>` is **0** for each of the six newly
   blessed digests, and **4994** files there carry a `process_version` stamp.
-  For the three replaced predictor digests the count is **0** at
+  For the three replacement predictor digests the count is **0** at
   `origin/main` `94225f6dd` (`2026-12-07T17:05:53Z`).
 
   **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
@@ -35755,7 +35755,11 @@ freeze commit is recorded here.
   events with counted cells, at least 3 of them with no response-requested
   event on the case, and a re-measured horizon (discharged 2026-09-11). The
   gate was read as met on 2026-12-07, and the maintainer chose that day to
-  switch the moment off.
+  switch the moment off. The check first stated for the moment was forward
+  yield "below roughly half"; pooled, the yield reads above that line (8 of
+  13 events, 24 of 39 cells), and only the cut with no response-requested
+  event falls below it. The choice rests on that cut and on the overlap with
+  the response-requested moment, both read with the outcomes in view.
 
   **The evidence**, read from the committed ledger at `origin/main`
   `480f3a8e0` (`2026-12-07T15:07:50Z`) and `metrics/leaderboard.json` as
@@ -35765,17 +35769,24 @@ freeze commit is recorded here.
   `integrity.classify_stratum(cell_clock(prediction), resolved_at)`.
   - 14 events carry counted cells (three each), and 13 of them have
     resolved. Of the 13, 8 are forward and scored, 4 are set aside as
-    `interim-decision-day`, and 1 is retrospective and scored. The
+    `interim-decision-day` (`428`, `477`, `753`, `762`), and 1 is
+    retrospective and scored (`785`). The
     leaderboard block reads the same: 9 events scored, 72 forward gradings
     over 8 events and 9 retrospective over 1.
   - Forward yield is 8 of 13 events. On the 7 whose case also carries
     `evt-order-response-requested-disposition` it is 6 of 7; on the 6 whose
     case does not, 2 of 6.
   - Of the 13 response-filed events with no response-requested event on the
-    case that resolved on or after `2026-09-05`, 7 got no cell, 3 got cells
-    that are set aside, 1 got retrospective cells, and 2 got forward cells
-    (`scotus/9526000623`, `scotus/9526000686`). Both were denials each
-    predictor put at 0.03 or lower.
+    case that resolved on or after the freeze instant `2026-09-05`, 7 got no
+    cell at the moment, 3 got cells that are set aside, 1 got retrospective
+    cells, and 2 got forward cells (`scotus/9526000623`,
+    `scotus/9526000686`). Both were denials each predictor put at 0.03 or
+    lower. Of the 7 with no cell, 5 (`305`, `306`, `405`, `415`, `476`)
+    carry no committed prediction at any interim moment, `273` carries
+    arrival cells and stayed pending 25 days after its response, and `634`
+    carries arrival cells and resolved the day after its response. Why the
+    5 were never forecast, and why `273` got no cell here, was not
+    established.
   - Six events are forward and scored at both moments
     (`scotus/9526000370`, `416`, `446`, `499`, `512`, `560`). Mean Brier
     over those six, from each committed `prediction.json` `probability`
@@ -35788,10 +35799,15 @@ freeze commit is recorded here.
     | `codex-baseline` | 0.189 | 0.180 |
     | `gemini-baseline` | 0.340 | 0.210 |
 
+    On two of the six (`370`, `512`) the cells at both moments were minted
+    on one day, so four pairs are a forecast before the response against
+    one after it.
+
   **What the evidence does and does not show.** It shows where the moment's
   cells went: on an invited response the application already had a
-  response-requested forecast, and on an uninvited one it was usually
-  decided before a cell could be scored as forward. It does not show that a
+  response-requested forecast, and on an uninvited one the moment yielded a
+  forward cell on 2 of the 6 events that got cells. It does not show why
+  the other uninvited events got none, and it does not show that a
   forecast after the response is worse or no better than one before it: six
   paired events cannot separate the two, and the two columns were not all
   made under one process label. The choice is a funding decision on that
@@ -35804,6 +35820,11 @@ freeze commit is recorded here.
     mints no cell.
   - `pull.REPREDICT_MOMENTS` drops the pair, so a de-counted cell at the
     moment is not re-owed.
+  - The missed-forecast monitor (`pipeline/missed.py`) reads the same
+    switch, which carries no date: a response-filed event that resolved
+    with no forecast inside its lookback, while the moment was on, reads
+    from the carrying merge as declined (`non_forecastable_moment`) and not
+    as a miss.
   - `.github/prompts/predict.md`: the interim section lists two moments,
     drops the sentence on how little time a filed response leaves, and says
     a cell may hold `application-response.txt` where a response was filed
