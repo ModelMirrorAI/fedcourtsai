@@ -1595,7 +1595,6 @@ def test_the_moment_allow_list_holds_merits_out_and_is_one_edit_from_taking_them
         (Stage.cert, Moment.cvsg),
         (Stage.interim, Moment.arrival),
         (Stage.interim, Moment.response_requested),
-        (Stage.interim, Moment.response_filed),
     } == REPREDICT_MOMENTS
 
     db = corpus.corpus_db_path(tmp_path / "corpus")

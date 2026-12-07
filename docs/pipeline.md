@@ -3116,7 +3116,8 @@ event forecast only as de-counted cells reads as covered, resolves, is graded, a
 result is dropped from the frozen partition. So it is re-owed a cell while it
 is still genuinely forward (nothing in the ledger or the corpus records its
 stage decided) and its declared moment is still open (`REPREDICT_MOMENTS` —
-cert distribution and CVSG plus the interim moments; cert arrival and the
+cert distribution and CVSG plus the interim arrival and response-requested
+moments; cert arrival and the
 merits moments are held out, and a distribution is refused once the conference
 it was distributed for has considered the petition — the first-time fan-out's
 own bound, `store.distribution_conference_considered`, so the two paths refuse

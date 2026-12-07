@@ -599,7 +599,7 @@ resolves them against what later accrues.
 
 ### Stage: interim (a stay or injunction application)
 
-**Three interim cells, three moments.** `event.yaml`'s `moment` says which:
+**Two interim cells, two moments.** `event.yaml`'s `moment` says which:
 
 - `moment: arrival` — event `evt-motion-disposition`, opened at the
   application's **own submission entry** (`Application (…) … submitted to
@@ -610,19 +610,16 @@ resolves them against what later accrues.
   `evt-order-response-requested-disposition`, opened when the Court or a
   Circuit Justice **asked** for a response. The strongest rung of the
   escalation ladder: an affirmative act of attention.
-- `moment: response-filed` — event `evt-brief-response-disposition`, opened
-  when a response was **filed**. A different event from the request — a
-  respondent may answer uninvited, and a requested response may never arrive.
 
-Scored separately, never pooled. Be aware the later two often leave very little
-time: a filed response precedes the disposition by a median of two days. Forecast
-from this moment's record and commit; do not wait for more.
+Scored separately, never pooled. Forecast from this moment's record and
+commit; do not wait for more.
 
 Read `record/documents/application.txt` where it was provisioned: it is the
 filing you are forecasting on, and what relief it asks for, on what grounds
-and against which order below is the core of the forecast. A response-filed
-cell may also hold `application-response.txt`, and later the applicant's
-reply, cut by the same moment rule. Summarize rather than quote, and where no
+and against which order below is the core of the forecast. Where a response
+was filed before your moment the cell may also hold
+`application-response.txt`, and after it the applicant's reply, cut by the
+same moment rule. Summarize rather than quote, and where no
 application text was provisioned, say so and forecast from the docket.
 
 An interim cell predicts a substantive application — a stay, an injunction, a
@@ -1283,9 +1280,9 @@ Write to `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/predictions/$PREDICTO
     you. The declaration is
     keyed on the event's declared moment, never on a rule of thumb about its
     kind — every cert moment (the petition, the CVSG order, the arrival event,
-    the SG's invited brief and the first relist) declares `cert-v3`, all
-    three interim moments (arrival, the requested response, the filed
-    response) declare `interim-v3`, and all three merits moments (the
+    the SG's invited brief and the first relist) declares `cert-v3`, both
+    interim moments (arrival and the requested response) declare
+    `interim-v3`, and all three merits moments (the
     judgment order, the respondent-brief re-predict and the post-argument
     re-predict) declare `merits-v2`. A **petition-kind event that is not one
     of those moments** — an entry-pinned filing, a legacy id — falls back to `cert-v1`'s

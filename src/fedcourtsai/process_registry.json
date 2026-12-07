@@ -166,7 +166,7 @@
   ],
   "blessings": [
     {
-      "digest": "sha256:996044d831255c9b21bb742d35e9183db7735b45e4881a4f40fd4449a1dcfea9",
+      "digest": "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
       "role": "predictor",
       "actor_id": "claude-baseline",
       "label": "proc-v26",
@@ -177,7 +177,7 @@
       }
     },
     {
-      "digest": "sha256:da0845c7b3243b06689251546e84fb8b52473642880bc15ed2ad9bdb26472920",
+      "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
       "role": "predictor",
       "actor_id": "codex-baseline",
       "label": "proc-v26",
@@ -188,7 +188,7 @@
       }
     },
     {
-      "digest": "sha256:b51d5393edc1e071e39ff9d7101c07cd8182fce8760899252e021ddf9e230891",
+      "digest": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
       "role": "predictor",
       "actor_id": "gemini-baseline",
       "label": "proc-v26",
@@ -1105,7 +1105,7 @@
     },
     {
       "label": "proc-v26",
-      "digest": "sha256:996044d831255c9b21bb742d35e9183db7735b45e4881a4f40fd4449a1dcfea9",
+      "digest": "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
       "predictor_id": "claude-baseline",
       "opens": {
         "at": null,
@@ -1117,7 +1117,7 @@
     },
     {
       "label": "proc-v26",
-      "digest": "sha256:da0845c7b3243b06689251546e84fb8b52473642880bc15ed2ad9bdb26472920",
+      "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
       "predictor_id": "codex-baseline",
       "opens": {
         "at": null,
@@ -1129,7 +1129,7 @@
     },
     {
       "label": "proc-v26",
-      "digest": "sha256:b51d5393edc1e071e39ff9d7101c07cd8182fce8760899252e021ddf9e230891",
+      "digest": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
       "predictor_id": "gemini-baseline",
       "opens": {
         "at": null,

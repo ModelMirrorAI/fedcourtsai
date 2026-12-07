@@ -235,6 +235,12 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         claim_set_version=CLAIM_SET_INTERIM_V3,
     ),
     MomentSpec(
+        # Declared and switched off. Where the Court asked for the response,
+        # the application already carries a response-requested forecast and a
+        # second one after the filing scored no better; where the response
+        # came uninvited, the application was usually decided before a cell
+        # could run. The event still opens and resolves, so the moment's
+        # population stays measurable.
         event_id=ids.event_id(EventKind.brief.value, "response-disposition"),
         kind=EventKind.brief,
         stage=Stage.interim,
@@ -243,6 +249,7 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         decision_target="disposition",
         description=("Disposition of the application, forecast once a response has been filed."),
         claim_set_version=CLAIM_SET_INTERIM_V3,
+        forecastable=False,
     ),
     MomentSpec(
         event_id=ids.event_id(EventKind.order.value, "judgment"),

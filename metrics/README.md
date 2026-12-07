@@ -2044,6 +2044,9 @@ carrying the selection caveats registered in
 [`docs/salience.md`](../docs/salience.md) — notably that the pool is the whole
 substantive slice while the scored cells are reserve-selected on the escalation
 ladder, so an interim skill number is not by itself evidence of forecast skill.
+The `interim@response-filed` block is closed to new events: the moment is
+declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
+the cells minted while it was on and gains gradings only as those resolve.
 An interim block at a later moment (`interim@response-requested`,
 `interim@response-filed`) carries a **second, reference skill line** for that
 reason: `population_moment_skill_score` is the same ratio of sums with the
@@ -3801,7 +3804,8 @@ the rendered table) and
   one whose reads all predate the freeze can never be refilled into scope — a
   case first predicted after the freeze stays in scope through its own
   resolution. The re-predict rule (`REPREDICT_MOMENTS` in `pipeline/pull.py`)
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert **arrival**, **sg-brief**, **relist** or
   **response-requested** moment, or
   at any **merits** moment, is never refilled however long it waits. Those are a floor rather than the whole
