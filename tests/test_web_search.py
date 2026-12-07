@@ -34,7 +34,7 @@ from fedcourtsai.web_search import (
 
 _SERVER = McpServerConfig(
     id="websearch",
-    package="fastmcp==3.4.0",
+    package="fastmcp==3.4.10",
     command="fedcourtsai.web_search",
     token_env="WEB_SEARCH_API_KEY",
     tools=["web_search"],

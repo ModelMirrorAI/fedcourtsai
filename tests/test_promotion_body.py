@@ -143,24 +143,25 @@ def test_a_clean_gate_says_to_merge_with_a_merge_commit() -> None:
 
 
 def test_the_contexts_verdict_is_shown_and_never_blocks() -> None:
-    """Due names what makes it so; a clean gate still says merge; unread says nothing."""
+    """The line names the paths and calls the stage optional; unread says nothing."""
     clean = [GateCheck(name="quiescence", ok=True), GateCheck(name="freshness", ok=True)]
     due = render(
         _batch(gate=clean, contexts_due=[f".github/workflows/w{i}.yml" for i in range(6)]),
         drafted_at="t",
     )
-    assert "contexts (admin read, run by hand): **due**" in due
+    assert "contexts (admin read, optional, never owed): the batch changes" in due
+    assert "**due**" not in due and "Run `scripts/promotion-gate.sh contexts`" not in due
     assert "`.github/workflows/w0.yml`" in due and "(+1 more)" in due
     assert "scripts/promotion-gate.sh contexts" in due
     assert "merge with a **merge commit**" in due
     not_due = render(_batch(gate=clean, contexts_due=[]), drafted_at="t")
-    assert "contexts (admin read, run by hand): **not due**" in not_due
+    assert "contexts (admin read, optional, never owed): nothing it judges changed" in not_due
     unread = render(_batch(gate=clean), drafted_at="t")
     assert "contexts (admin read" not in unread
 
 
 @pytest.mark.parametrize("head_ref", ["staging", "promote/2026-10-18"])
-def test_the_contexts_line_appears_once_and_says_when_to_run(head_ref: str) -> None:
+def test_the_contexts_line_appears_once_and_says_when_a_run_would_read(head_ref: str) -> None:
     """Before the merge for what the stage reads from the checkout; after it for workflows."""
     block = render(
         _batch(
@@ -170,13 +171,13 @@ def test_the_contexts_line_appears_once_and_says_when_to_run(head_ref: str) -> N
         drafted_at="t",
     )
     assert block.count("contexts (admin read") == 1
-    assert "before merging" in block
-    assert "`scripts/promotion-gate.sh contexts` again once this merges" in block
+    assert "from the checkout, before merging." in block
+    assert "the workflow changes once this merges" in block
     workflows_only = render(
         _batch(head_ref=head_ref, contexts_due=[".github/workflows/ci.yml"]), drafted_at="t"
     )
-    assert "before merging." not in workflows_only
-    assert "`scripts/promotion-gate.sh contexts` again once this merges" in workflows_only
+    assert "from the checkout, before merging." not in workflows_only
+    assert "the workflow changes once this merges" in workflows_only
 
 
 # --- splicing into an edited body --------------------------------------------
