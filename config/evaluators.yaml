@@ -48,7 +48,7 @@ mcp_servers:
     # the full rationale; keep the two entries in lockstep). A judge holds
     # the outcome it grades against, so its sidecar serves with no date
     # bound. Listed on the SCOTUS judges only, as on the SCOTUS predictors.
-    package: "fastmcp==3.4.0"
+    package: "fastmcp==3.4.10"
     command: fedcourtsai.web_search
     token_env: WEB_SEARCH_API_KEY
     tools:
