@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Parental-rights standing in the gender-transition context; 20 cert-stage and ~35 merits-stage amicus briefs, the United States arguing as amicus, with consequences for many pending parental-rights suits.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/73280341",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.1,
+        "Barrett": 0.14,
+        "Gorsuch": 0.12,
+        "Jackson": 0.01,
+        "Kagan": 0.06,
+        "Kavanaugh": 0.27,
+        "Roberts": 0.2,
+        "Sotomayor": 0.02,
+        "Thomas": 0.06,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.42,
+        "Barrett": 0.3,
+        "Gorsuch": 0.3,
+        "Jackson": 0.7,
+        "Kagan": 0.3,
+        "Kavanaugh": 0.25,
+        "Roberts": 0.05,
+        "Sotomayor": 0.5,
+        "Thomas": 0.35
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.84
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 20,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-08",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 3,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-07",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-07T23:18:49.234140Z",
+  "engine": "claude-code",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-07.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.84,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+    "label": "proc-v25",
+    "pipeline_sha": "a0674bf20eab46fc7e1489a19307d64fc4794fb4",
+    "stamped_at": "2026-12-07T23:18:49.234140Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261207T230434Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that the parents of the still-minor child (Parents 2A and 2B) adequately pleaded Article III injury under the ordinary Lujan/Clapper future-injury framework because their specific allegations (a gender-questioning child who has threatened to run away, an adult sibling offering to take her somewhere supportive) show a 'substantial risk' that the challenged Washington laws will be applied to their family, and that the Ninth Circuit erred by demanding a 'certainly impending' injury; the Court does not adopt the Solicitor General's theory that any objecting parent suffers a present injury from the mere shift of decision-making authority to the child, and does not rest on an 'object of the law' theory."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority's stated ground is narrow and fact-bound: it rests on the particular pleaded facts of one family (Parents 2A and 2B and child 2D) at the motion-to-dismiss stage and leaves mootness of the other plaintiffs, the meaning of the Washington 'referral' provision and the merits for remand, rather than announcing a categorical rule that parents whose children are covered by a law displacing parental control over medical care have standing to challenge it."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}
