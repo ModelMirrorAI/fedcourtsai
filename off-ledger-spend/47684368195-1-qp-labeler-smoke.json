@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "staging",
+  "estimated_cost_usd": 0.3847236,
+  "lane": "qp-labeler-smoke",
+  "leg": "qp-labeler-smoke",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 61771,
+      "cache_read_input_tokens": 239403,
+      "engine": "claude-code",
+      "estimated_cost_usd": 0.3847236,
+      "input_tokens": 12,
+      "model": "claude-opus-5-5",
+      "output_tokens": 1397,
+      "priced_as": null,
+      "records": null,
+      "source": "claude-execution-file"
+    }
+  ],
+  "recorded_at": "2026-12-06T18:19:12.866655Z",
+  "ref": "staging",
+  "run_attempt": 1,
+  "run_id": "47684368195",
+  "schema_version": "1.0",
+  "selection": "qp-labeler-smoke",
+  "workflow": "integration-test"
+}
