@@ -35330,6 +35330,10 @@ freeze commit is recorded here.
     lockfile's `sidecar` group and in the `websearch` entry of
     `config/predictors.yaml` and `config/evaluators.yaml`. The server's
     code, its one tool and what a search returns are unchanged.
+  - *The interim section of `.github/prompts/predict.md`.* It names two
+    interim moments where it named three. The entry headed *The interim
+    response-filed moment is switched off* below records that change, which
+    this label carries.
 
   **What the wording may move.** It is aimed at one predictor's behaviour
   and is the same text for all three, so it may raise the other two's use of
@@ -35373,13 +35377,18 @@ freeze commit is recorded here.
 
   **The registration** (`uv run fedcourts register-process --label
   proc-v26`, run 2026-12-07 over `staging` at `9b5323b92` with `proc-v25`
-  stamped). Six digests move.
+  stamped). Six digests move. The three predictor digests in the pending
+  rows were replaced the same day, by hand, with those `uv run fedcourts
+  process-digest --all` prints over the tree that also carries the interim
+  edit: `register-process` refuses a label already registered, and no other
+  field of the pending rows is edited. The table and the windows below quote
+  the replacement digests.
 
   | Actor | Before | `proc-v26` |
   | --- | --- | --- |
-  | `claude-baseline` | `sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf` (`proc-v25`) | `sha256:996044d831255c9b21bb742d35e9183db7735b45e4881a4f40fd4449a1dcfea9` (new) |
-  | `codex-baseline` | `sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa` (`proc-v25`) | `sha256:da0845c7b3243b06689251546e84fb8b52473642880bc15ed2ad9bdb26472920` (new) |
-  | `gemini-baseline` | `sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346` (`proc-v25`) | `sha256:b51d5393edc1e071e39ff9d7101c07cd8182fce8760899252e021ddf9e230891` (new) |
+  | `claude-baseline` | `sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf` (`proc-v25`) | `sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619` (new) |
+  | `codex-baseline` | `sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa` (`proc-v25`) | `sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0` (new) |
+  | `gemini-baseline` | `sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346` (`proc-v25`) | `sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb` (new) |
   | `claude-judge` | `sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507` (`proc-v25`) | `sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3` (new) |
   | `codex-judge` | `sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98` (`proc-v25`) | `sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295` (new) |
   | `gemini-judge` | `sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e` (`proc-v25`) | `sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d` (new) |
@@ -35396,6 +35405,8 @@ freeze commit is recorded here.
   **Step 0.** At the same commit, the count of committed files under
   `data/cases` naming `sha256:<digest>` is **0** for each of the six newly
   blessed digests, and **4994** files there carry a `process_version` stamp.
+  For the three replacement predictor digests the count is **0** at
+  `origin/main` `94225f6dd` (`2026-12-07T17:05:53Z`).
 
   **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
 
@@ -35404,9 +35415,9 @@ freeze commit is recorded here.
   | `claude-baseline` (`acd6b5f1…`) | `proc-v25` | `2026-12-07T02:08:24Z` | this label's instant (was open) |
   | `codex-baseline` (`994ad491…`) | `proc-v25` | `2026-12-07T02:08:24Z` | this label's instant (was open) |
   | `gemini-baseline` (`bc24c739…`) | `proc-v25` | `2026-12-07T02:08:24Z` | this label's instant (was open) |
-  | `claude-baseline` (`996044d8…`) | `proc-v26` | this label's instant | open (new) |
-  | `codex-baseline` (`da0845c7…`) | `proc-v26` | this label's instant | open (new) |
-  | `gemini-baseline` (`b51d5393…`) | `proc-v26` | this label's instant | open (new) |
+  | `claude-baseline` (`18ec4503…`) | `proc-v26` | this label's instant | open (new) |
+  | `codex-baseline` (`55ec224e…`) | `proc-v26` | this label's instant | open (new) |
+  | `gemini-baseline` (`e99894c6…`) | `proc-v26` | this label's instant | open (new) |
 
   Earlier windows keep the closes earlier labels gave them, and the registry
   holds 54 windows where it held 51, three of them the `ai-watchlist` slice's.
@@ -35810,3 +35821,130 @@ freeze commit is recorded here.
     commits a `usage.json` whose `pre_mint_poll.docket_number` is the plain
     number with state `open`, or leaves that docket a row with gate `poll`
     under *Forward-gate refusals* in the run PR.
+- **The interim response-filed moment is switched off, in `proc-v26`;
+  recorded 2026-12-07.** A **fan-out** change: which events are forecast, not
+  what a cell reads. The predict prompt stops naming the moment, which moves
+  the three SCOTUS predictor digests, so the change rides the pending
+  `proc-v26` label and the label is its boundary. No harness boundary is
+  registered. No committed prediction or grading is de-counted or re-stamped,
+  and no scored value is recomputed.
+
+  **Why.** Whether `interim@response-filed`
+  (`evt-brief-response-disposition`) earns its cells was left to a gate
+  stated on 2026-09-02, before any counted cell existed at the moment (#1061):
+  a non-empty leaderboard block under the frozen scope, at least 10 resolved
+  events with counted cells, at least 3 of them with no response-requested
+  event on the case, and a re-measured horizon (discharged 2026-09-11). The
+  gate was read as met on 2026-12-07, and the maintainer chose that day to
+  switch the moment off. The check first stated for the moment was forward
+  yield "below roughly half"; pooled, the yield reads above that line (8 of
+  13 events, 24 of 39 cells), and only the cut with no response-requested
+  event falls below it. The choice rests on that cut and on the overlap with
+  the response-requested moment, both read with the outcomes in view.
+
+  **The evidence**, read from the committed ledger at `origin/main`
+  `480f3a8e0` (`2026-12-07T15:07:50Z`) and `metrics/leaderboard.json` as
+  refreshed at `89bb251c8`; no file under an `evt-brief-response-disposition`
+  event and no leaderboard figure differs at `94225f6dd`. Counted means
+  `process_version.is_frozen`, and the stratum is
+  `integrity.classify_stratum(cell_clock(prediction), resolved_at)`.
+  - 14 events carry counted cells (three each), and 13 of them have
+    resolved. Of the 13, 8 are forward and scored, 4 are set aside as
+    `interim-decision-day` (`428`, `477`, `753`, `762`), and 1 is
+    retrospective and scored (`785`). The
+    leaderboard block reads the same: 9 events scored, 72 forward gradings
+    over 8 events and 9 retrospective over 1.
+  - Forward yield is 8 of 13 events. On the 7 whose case also carries
+    `evt-order-response-requested-disposition` it is 6 of 7; on the 6 whose
+    case does not, 2 of 6.
+  - Of the 13 response-filed events with no response-requested event on the
+    case that resolved on or after the freeze instant `2026-09-05`, 7 got no
+    cell at the moment, 3 got cells that are set aside, 1 got retrospective
+    cells, and 2 got forward cells (`scotus/9526000623`,
+    `scotus/9526000686`). Both were denials each predictor put at 0.03 or
+    lower. Of the 7 with no cell, 5 (`305`, `306`, `405`, `415`, `476`)
+    carry no committed prediction at any interim moment, `273` carries
+    arrival cells and stayed pending 25 days after its response, and `634`
+    carries arrival cells and resolved the day after its response. Why the
+    5 were never forecast, and why `273` got no cell here, was not
+    established.
+  - Six events are forward and scored at both moments
+    (`scotus/9526000370`, `416`, `446`, `499`, `512`, `560`). Mean Brier
+    over those six, from each committed `prediction.json` `probability`
+    against `outcome.json` `actual_granted` (arithmetic done for this entry,
+    not a leaderboard figure):
+
+    | Predictor | At response-filed | At response-requested |
+    | --- | --- | --- |
+    | `claude-baseline` | 0.167 | 0.164 |
+    | `codex-baseline` | 0.189 | 0.180 |
+    | `gemini-baseline` | 0.340 | 0.210 |
+
+    On two of the six (`370`, `512`) the cells at both moments were minted
+    on one day, so four pairs are a forecast before the response against
+    one after it.
+
+  **What the evidence does and does not show.** It shows where the moment's
+  cells went: on an invited response the application already had a
+  response-requested forecast, and on an uninvited one the moment yielded a
+  forward cell on 2 of the 6 events that got cells. It does not show why
+  the other uninvited events got none, and it does not show that a
+  forecast after the response is worse or no better than one before it: six
+  paired events cannot separate the two, and the two columns were not all
+  made under one process label. The choice is a funding decision on that
+  record, not a finding about skill. It was taken with the scored outcomes
+  in view, as the gate asked.
+
+  **What changes.**
+  - `pipeline/moments.py` sets `forecastable=False` on the moment, so
+    `store.forecastable_event_ids` admits no event at it and the fan-out
+    mints no cell.
+  - `pull.REPREDICT_MOMENTS` drops the pair, so a de-counted cell at the
+    moment is not re-owed.
+  - The missed-forecast monitor (`pipeline/missed.py`) reads the same
+    switch, which carries no date: a response-filed event that resolved
+    with no forecast inside its lookback, while the moment was on, reads
+    from the carrying merge as declined (`non_forecastable_moment`) and not
+    as a miss.
+  - `.github/prompts/predict.md`: the interim section lists two moments,
+    drops the sentence on how little time a filed response leaves, and says
+    a cell may hold `application-response.txt` where a response was filed
+    before its moment; the claim-set paragraph names two interim moments.
+    A moment is named by the prompt exactly when it is switched on
+    (`tests/test_moments.py`), which is why the two travel together.
+
+  **What does not change.** The moment stays declared: its event still opens
+  when a response is filed and still resolves, so its population stays
+  measurable and switching it on again needs no schema change. The cells
+  already committed stay counted in their windows, and the
+  `interim@response-filed` block stays on the leaderboard, closed to new
+  events. One event with counted cells is still open
+  (`scotus/9526000458`); its cells are graded when it resolves. What a
+  document manifest stages, the per-moment base-rate pool
+  (`moment_response_filed_*`), the `interim-v3` claim set and the evaluate
+  prompt are not edited. Switching the moment on again is a prompt edit and
+  so a new label.
+
+  **What may not be read from the closed block.** Its scored events are the
+  whole record of the moment, selected by which applications were still
+  pending when a cell ran. It is not pooled with, or differenced against,
+  the `interim@response-requested` block, which runs over different events.
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries the switch.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run python -c "from fedcourtsai.pipeline.moments import spec_for;
+    print(spec_for('evt-brief-response-disposition').forecastable)"` prints
+    `False`;
+  - `uv run pytest tests/test_store.py tests/test_moments.py -k
+    "requested_response_and_not_the_filed or named_by_the_predict_prompt"`
+    is green;
+  - on `main`, seven days of predict runs after the carrying merge, `git
+    ls-files 'data/cases/scotus/*/events/evt-brief-response-disposition/predictions/*/*/prediction.json'`
+    lists no run id later than the carrying merge, while at least one
+    `evt-brief-response-disposition/event.yaml` has an `opened_at` after it
+    (if none has, the read is repeated a week later).

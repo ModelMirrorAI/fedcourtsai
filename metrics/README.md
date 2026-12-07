@@ -2173,6 +2173,10 @@ publishes. The post-hoc in-sample benchmark is null there too, with
 `in_sample_grant_rate` null and both its counts zero: only a cert cell carries
 the outcome facts it reads.
 
+The `interim@response-filed` block is closed to new events: the moment is
+declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
+the cells already committed and gains gradings only as their events resolve.
+
 A merits **skill** number exists only where the pack can support it: the
 merits section publishes only once a corpus row carries a parsed judgment
 (the guarded cohort above), the pooled prior-Term sample must clear the
@@ -3806,7 +3810,8 @@ the rendered table) and
   one whose reads all predate the freeze can never be refilled into scope — a
   case first predicted after the freeze stays in scope through its own
   resolution. The re-predict rule (`REPREDICT_MOMENTS` in `pipeline/pull.py`)
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert **arrival**, **sg-brief**, **relist** or
   **response-requested** moment, or
   at any **merits** moment, is never refilled however long it waits. Those are a floor rather than the whole

@@ -13,7 +13,7 @@ The pipeline runs end to end at the **bootstrapping** level
 ([budget.md](budget.md)): three predictors (Anthropic, OpenAI, Google), each
 cross-evaluated by three judges, forecasting a salience-ranked slice of the
 paid SCOTUS cert docket and every interim and merits event downstream of it,
-at twelve declared moments across the cert, interim and merits stages
+at eleven moments across the cert, interim and merits stages
 ([budget.md](budget.md), *What is forecast*, lists them). Milestone 1 below is
 reached apart from its late-Term moment; milestone 2's watchlist is followed
 and published as a feed, and its district-stage moments are forecast. Measured

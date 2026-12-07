@@ -3896,7 +3896,8 @@ def _big_case_version_scope(process_scope: str, cases_out_of_scope: int) -> str:
     frozen partition does not thin the board evenly. It removes every case whose
     reads all predate the freeze, and the re-predict rule
     (:data:`fedcourtsai.pipeline.pull.REPREDICT_MOMENTS`) re-owes only the cert
-    distribution, the CVSG and the three interim moments — so the cert *arrival*,
+    distribution, the CVSG and the interim arrival and response-requested
+    moments — so the cert *arrival*,
     *sg-brief* and *relist* moments and every *merits* moment are never
     refilled, and a resolved case
     never is at all. A reader handed the frozen board without that sentence would
@@ -4052,7 +4053,8 @@ def _big_case_population(process_scope: str, cases_out_of_scope: int) -> str:
             "never re-predicted, so one whose reads predate the freeze can never be "
             "refilled into scope, and the re-predict "
             "rule (`pipeline/pull.py`) re-owes only the cert distribution, the CVSG and the "
-            "three interim moments — so a case sitting at the cert **arrival**, **sg-brief** "
+            "interim arrival and response-requested moments — so a case sitting at the cert "
+            "**arrival**, **sg-brief** "
             "or **relist** moment, or at any **merits** moment, is never refilled either, "
             "however long it waits. "
             "Those are a floor rather than the whole of it: a **pending** case at a moment "
