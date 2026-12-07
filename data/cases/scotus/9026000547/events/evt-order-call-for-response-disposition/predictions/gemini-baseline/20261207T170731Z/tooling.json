@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000547",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp:courtlistener:search",
+    "mcp:courtlistener:read_document",
+    "mcp:courtlistener:analyze_citations",
+    "mcp:websearch:web_search"
+  ],
+  "helpful": [
+    "Provisioned petition.txt with lower-court orders and hearing transcript",
+    "fedcourts query --docket-number for Kian (25-6623), Granier (23-6661), and 4th DCA Kian holds",
+    "courtlistener read_document and analyze_citations for post-Ramos GVR orders and citation verification",
+    "websearch for Kian Jan 13, 2027 argument schedule and Florida AG hold responses"
+  ],
+  "gaps": [
+    "same-question.json missed linking QP2 to Kian v. Florida (25-6623) because combining two unrelated questions in questions-presented.txt diluted single-vector similarity below the 0.5 threshold"
+  ],
+  "notes": "Combining corpus docket lookups (25-6623, 26-5496, 26-5849, 23-6661) with CourtListener text of the April 27, 2020 post-Ramos GVR orders (Nagi v. Louisiana) and Rogers v. State (6D2025-0883) clarified why Florida waived response here while consenting to holds in preserved 4th DCA Kian trailers."
+}
