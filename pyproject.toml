@@ -39,6 +39,15 @@ dev = [
     # Offline S3 stand-in for the ranged corpus backend's transport tests.
     "moto>=5.0",
 ]
+# The web search MCP sidecar's server library (`fedcourtsai.web_search`): the
+# one thing that process needs beyond the runtime dependencies. Its own group,
+# so the cells launch the sidecar with `uv run --locked --group sidecar` and
+# the library with everything beneath it resolves from uv.lock, hashes and
+# all, in the process that holds the search provider's key. The pin is the
+# `websearch` manifest entry's `package`, and a test holds the two equal.
+sidecar = [
+    "fastmcp==3.4.0",
+]
 [tool.uv]
 # Install `dev` on a bare `uv sync`, so the gate commands work locally without
 # a `--group` flag. Runtime-only installs opt out via `--no-default-groups`.

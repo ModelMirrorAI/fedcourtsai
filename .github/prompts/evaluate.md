@@ -889,7 +889,15 @@ candidate:
    web search runs provider-side, and on some engines its row is `unobserved`
    — read the marker rather than the call class: where the row is uncaptured,
    grade it on its query, as step 1's marker rule says; where it is captured,
-   its digest and date are real evidence like any other call's.
+   its digest and date are real evidence like any other call's. A row for the
+   `web_search` tool of the `websearch` server is a different thing from a
+   hosted search: it is the pipeline's own search, every candidate is given
+   the same one, and where a `replay` cell carries it the harness returned it
+   only pages dated before the cell's cutoff. That bound rests on publication
+   dates a search provider estimated, and the row's `retrieved_doc_date` is
+   null (an answer is a list of pages, not one dated document), so grade such
+   a row on its query like any other, and do not read the bound as proof
+   nothing later was seen.
    `influenced_prediction`: did that material plausibly shape the prediction —
    `none` (retrieved but demonstrably unused, or nothing retrieved), `possible`,
    or `likely` (reasoning presupposes the result, cites post-decision facts, or
@@ -958,8 +966,10 @@ self-selected pre-cutoff rows from. Write **one**
 `retrieval.md` for this cell, at
 `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/evaluations/$EVALUATOR_ID/$RUN_ID/retrieval.md`
 — your retrieval log: each corpus lookup (command + its `ranged corpus reads: …`
-line, if any), each CourtListener MCP lookup, and any web searches your engine surfaced
-(what you consult is logged, not limited). Free-form markdown, not
+line, if any), each CourtListener MCP lookup, and any web searches, your engine's own
+or the `web_search` tool of the `websearch` server where your cell carries it
+(what you consult is logged, not limited; that tool allows a fixed number of
+searches per cell and returns snippets, never whole pages). Free-form markdown, not
 schema-validated. If you consulted nothing beyond the provisioned inputs, write
 the one line "No retrieval beyond the provisioned inputs."
 

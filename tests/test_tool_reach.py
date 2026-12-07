@@ -115,7 +115,11 @@ def test_zero_over_enough_cells_is_silent_and_over_few_is_thin(tmp_path: Path) -
     assert codex.verdict("courtlistener") == "ok"
     assert codex.verdict("shell") == "ok"
     assert gemini.verdict("web") == "thin"
-    assert reach.silent == (("codex-baseline", "web"), ("codex-baseline", "corpus-query"))
+    assert reach.silent == (
+        ("codex-baseline", "web"),
+        ("codex-baseline", "websearch"),
+        ("codex-baseline", "corpus-query"),
+    )
     assert reach.stopped == () and reach.judged
     md = render_tool_reach_markdown(reach)
     assert "`codex-baseline` on `web`" in md and "Not an alarm" in md
@@ -126,12 +130,13 @@ def test_one_cell_reaching_a_family_clears_it(tmp_path: Path) -> None:
     for i in range(TOOL_REACH_MIN_CELLS):
         calls = [_call("Bash", "uv run fedcourts query"), _call("mcp__cl__search")]
         if i == 0:
-            calls.append(_call("WebSearch"))
+            calls.append(_call("mcp__websearch__web_search"))
         _log(tmp_path, f"c-{i}", engine=Engine.claude_code, calls=calls)
     reach = build_tool_reach(tmp_path, as_of=AS_OF)
     assert reach.silent == ()
     assert reach.actors[0].family_cells == dict.fromkeys(FAMILIES, TOOL_REACH_MIN_CELLS) | {
-        "web": 1
+        "web": 1,
+        "websearch": 1,
     }
     assert "No actor is silent" in render_tool_reach_markdown(reach)
 
@@ -269,11 +274,12 @@ def test_a_code_mode_programs_search_call_counts_as_web() -> None:
 def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> None:
     full = [
         _call("WebSearch"),
+        _call("mcp__websearch__web_search"),
         _call("mcp__courtlistener__search"),
         _call("Bash", "uv run fedcourts query --help"),
     ]
     _log(tmp_path, "full", engine=Engine.claude_code, calls=full)
-    _log(tmp_path, "blind", engine=Engine.codex, calls=full[1:])
+    _log(tmp_path, "blind", engine=Engine.codex, calls=full[2:])
     _log(tmp_path, "none", engine=Engine.gemini, calls=[])
     runner = CliRunner()
 
@@ -287,8 +293,14 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
     assert code == 0 and "no call" not in output
     code, output = check("blind")
     assert code == 1 and "- `web`: no call" in output and "- `shell`: called" in output
+    # The exit is the verdict's own, not an exception's that shares its code.
+    assert "tool-probe-check: codex made no call in: web" in output
+    refused = runner.invoke(
+        app, ["tool-probe-check", "--log", str(tmp_path / "blind" / "retrieval_log.json")]
+    )
+    assert isinstance(refused.exception, SystemExit)
     code, output = check("none")
-    assert code == 1 and output.count("no call") == len(FAMILIES)
+    assert code == 1 and output.count("`: no call") == len(FAMILIES)
     # A missing or malformed log is no verdict, and says so with its own code.
     assert check("absent")[0] == 2
     (tmp_path / "bad").mkdir()
@@ -299,11 +311,21 @@ def test_a_probe_log_names_the_families_it_left_no_call_in(tmp_path: Path) -> No
         {
             **read_model(tmp_path / "full" / "retrieval_log.json", RetrievalLog).model_dump(),
             "calls": [
-                *(c.model_dump() for c in full[1:]),
+                *(c.model_dump() for c in full[2:]),
                 {"tool": "WebSearch", "result_status": "error"},
+                {"tool": "mcp__websearch__web_search", "result_status": "error"},
             ],
         }
     )
-    assert families_missing(errored) == ("web",)
+    assert families_missing(errored) == ("web", "websearch")
     blind = read_model(tmp_path / "blind" / "retrieval_log.json", RetrievalLog)
-    assert families_missing(blind) == ("web",)
+    assert families_missing(blind) == ("web", "websearch")
+    # The sidecar's search is an open-web route of its own: it covers `web`
+    # where the engine's native search made no call.
+    sidecar_only = RetrievalLog.model_validate(
+        {
+            **read_model(tmp_path / "full" / "retrieval_log.json", RetrievalLog).model_dump(),
+            "calls": [c.model_dump() for c in full[1:]],
+        }
+    )
+    assert families_missing(sidecar_only) == ()

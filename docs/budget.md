@@ -15,6 +15,17 @@ per token on each provider's on-demand API. Everything else (CourtListener
 membership, AWS storage, development tooling) is small by comparison and close
 to flat.
 
+One retrieval cost sits beside the model spend and outside `usage.json`: the
+web search sidecar the SCOTUS predictors and judges carry bills each search to
+a search provider's account, at about $0.008 a search on its pay-as-you-go
+rate as quoted in December 2026 (`web_search_spend.USD_PER_SEARCH`). A cell
+may make at most 20 (`web_search.WEB_SEARCH_MAX_CALLS`), so one cell's ceiling
+is about $0.16. The month has no ceiling: the account carries no hard limit,
+and the daily ops run warns, with one issue for the month, once the estimate
+from the committed retrieval logs passes $50
+(`fedcourts web-search-spend`). No committed artifact records what was
+billed; the provider's own dashboard is the record.
+
 Model spend is `events × cost per event`, and two dials set it:
 
 - **`N` — how many events are forecast.** An event is one case at one
@@ -117,7 +128,8 @@ are the feeds' whole model spend.
 headless Claude Code session labels a batch of up to 1,200 questions-presented
 texts, weekly per frame (petitions and applications) behind the `review` hold
 or its budgeted auto-release, and standing down on a week with nothing new to
-label. Measured basis: a full 1,200-row petitions batch at the default
+label; the docket-only petition frame runs on dispatch alone, priced on the
+same per-row table and not yet measured. Measured basis: a full 1,200-row petitions batch at the default
 `claude-opus-5-5` has run at $8.87, $9.00 and $9.09 on the spend record (and
 at $10.01 before the record began), an application batch of 668 to 1,068 rows
 at $6.12 to $7.48; at `claude-fable-5` two full batches ran at $37.48 and

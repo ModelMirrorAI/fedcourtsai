@@ -449,8 +449,9 @@ this policy.
     assert-refresh-paths` (the regenerated artifacts, written); `summarize`'s
     `summaries/refresh` branch runs `fedcourts summary-paths --strict
     --any-withdrawal` (summary files written, case summaries deleted); and the
-    labeling branches `qp-topics/refresh`, `qp-topics/applications-refresh` and
-    `merits-alignment/side-codes` run `fedcourts assert-label-paths` (that
+    labeling branches `qp-topics/refresh`,
+    `qp-topics/applications-refresh`, `qp-topics/petition-dockets-refresh`
+    and `merits-alignment/side-codes` run `fedcourts assert-label-paths` (that
     frame's labels file, written, and spend records, added) — one bounded diff
     per lane, so no unattended merge can carry code, config or a workflow.
     Those three newer lanes publish model output a human no longer reads before
@@ -1473,7 +1474,7 @@ variables — hold one engine's credential: the Codex or Gemini API key, chosen
 by expression ternary (or, on the engine-actions-smoke legs and each
 repro-family leg, by the step conditions the legs are partitioned on) so the
 other engine's key never enters the job, or, on a Claude leg, the federated
-sign-in and no secret. A codex-action leg in an environment that holds the
+sign-in and no secret. A Codex leg in an environment that holds the
 OpenAI federation variables signs in the same way and is passed no key
 (*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
 partition: the `qp-labeler-smoke` job, federated under its own resolved
@@ -1494,8 +1495,10 @@ here, since building it is how that lane avoids running the agent's own
 workspace Python. Those tokens are the credential worth a check there: the
 job's own `github.token` is capped at `contents: read` and dies with the job.
 A `gate` dispatch fans one engine-smoke and one engine-actions-smoke leg per
-engine, so a single run reads the Codex and Gemini keys and mints the Claude
-legs' federated sign-in — each confined to its own job — and spends three
+engine, so a single run reads the Gemini key, mints the Claude
+legs' federated sign-in, and reads the Codex key or, where its environment
+holds the OpenAI federation variables, mints the Codex legs' federated
+sign-in — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
@@ -1586,8 +1589,9 @@ cells, which run codex as a separate account rather than dropping the runner's
 sudo) — accepted for the same reason as in the back-test residual below:
 same-user co-residency is already conceded as a non-boundary, the userns knob
 is a runner-wide relaxation on a throwaway runner, and this job holds only the
-read-only role, one engine credential (the Codex or Gemini key, or the
-Claude leg's federated sign-in), and the read-only CourtListener token. Within
+read-only role, one engine credential (the Gemini key, the Claude leg's
+federated sign-in, or the Codex leg's federated sign-in or, in an environment
+that does not federate Codex, its key), and the read-only CourtListener token. Within
 a run, the engine credential rides the single cascade step's env,
 alongside the corpus sidecar's step-scoped read-only AWS credentials for the
 cascade's own provisioning reads; the spawned agent sees neither, because the
@@ -1727,7 +1731,9 @@ read them; what it carries away expires within minutes.
 
 The codex-action steps (`run-predict`'s and `run-evaluate`'s Codex cells, and
 `integration-test`'s engine-actions-smoke and engine-tool-smoke Codex legs and application-repro leg,
-which invoke the action the way the cells do) sign in to the OpenAI API by
+which invoke the action the way the cells do) and the Codex cells the
+repository drives through the bare CLI (the back-test's replays and the
+engine-smoke cascade, below) sign in to the OpenAI API by
 workload identity federation wherever the bound environment holds the three
 OpenAI federation **variables**: the workload identity provider, the service
 account and the audience. They are identifiers, not credentials, set on an
@@ -1812,12 +1818,38 @@ is the environment and the spend limit. The proxy's command line names the
 provider, the service account and the audience, which any account on the
 runner can read: they are identifiers, and no credential is on it.
 
-**What still holds the key.** The Codex cells the repository drives through
-the bare CLI (the back-test's replays and the engine-smoke cascade) sign in
-with `codex login --with-api-key`, which stores a credential that does not
-renew, so they keep the OpenAI key as a scoped step env. The key stays on
-`prod` and `staging` for them, and for the codex-action steps of an
-environment that holds no federation variables.
+**The bare-CLI callers.** `run-backtest`'s replays and `integration-test`'s
+engine-smoke cascade run `codex exec` through the runner seam
+(`pipeline/runner.py`), not the action, so nothing writes the proxy into a
+config for them. The same composite starts the same proxy, from the CLI
+`engine-cli` installed, keeps the server-info file in its own directory under
+the runner's temp directory, and reports the proxy's port. The step that runs
+the cells is given that port and an empty key, and the seam points each
+`codex exec` at the port as a model provider of its own, by command-line
+overrides that carry the provider table codex-action writes and no
+credential; it runs no `codex login`, so no `auth.json` is written, and it
+refuses a cell handed both a port and a key. The proxy's own renewal is what
+carries a replay that runs for hours. These steps read the key only where
+the sign-in step ran and reported that it started nothing; a replay with no
+codex lane, or on the stub, runs no sign-in and reads no key, and the
+back-test's merits scan looks for the OpenAI key on the same report. The
+residual, stated: these cells
+run as the runner user, which the proxy does too, so the separate-account
+boundary of the codex-action cells is absent here, as it is for everything
+else in those jobs (*same-user co-residency*, above). A cell that reads the
+proxy's memory carries away the job's OIDC request credential, which every
+step of a job that mints OIDC tokens holds, the cell's own parent process
+among them, and which dies with the job; the key an unfederated
+environment's cell holds does not expire. And any process on the runner can
+call the proxy's port, the back-test's Claude and Gemini cells included:
+that is OpenAI spend on the mapped service account and nothing else, as a
+key in a same-user-readable `auth.json` allows where an environment does not
+federate.
+
+**What still holds the key.** Only an environment that holds no federation
+variables: its Codex steps, codex-action and bare-CLI alike, take the OpenAI
+key. An environment that holds them reads the key nowhere, so the key can be
+removed from it.
 
 ### Run-time installs are refused in a cell
 
@@ -1847,11 +1879,89 @@ user, the one the agent runs as, can rewrite. It closes the ordinary install
 path and is not a sandbox. The back-test and local cells, launched by
 `pipeline/runner.py`, do not carry it.
 
+### The web search sidecar holds the search provider's key
+
+The SCOTUS predictors and judges carry a second MCP server, the pipeline's own web search
+(`fedcourtsai.web_search`, manifest id `websearch`, one tool); the AI-watchlist
+actors and the back-test's cells carry none. Its server library is a locked
+dependency group of this repository (`sidecar` in `pyproject.toml`, hashed in
+`uv.lock`), so the process that holds the key runs reviewed, pinned code and
+resolves nothing at launch. It runs as a
+localhost sidecar on port 8379, launched by the same composite as the
+CourtListener one, and it is held to the same rule as that token: the search
+provider's key is an environment secret that reaches the composite's launch
+step and nothing else, the background `fedcourts mcp-serve` process inherits
+it, and the client configs name a localhost URL. No agent step, no config
+step and no file in the workspace carries it, which
+`tests/test_workflow_cell_invariants.py` holds for the workflows. The residual
+is the CourtListener sidecar's own: on claude and gemini the agent's shell runs
+as the user that owns the sidecar process, so nothing but the prompt contract
+stands between that shell and the process's environment; the same shell could
+stop the sidecar, whose pid file and log sit in the workspace, and bind its
+port with a process of its own, which would change what the cell's own
+searches return and nothing outside the cell. What a leaked key is
+worth is searches billed to the provider account until the key is rotated,
+with no ceiling: the account carries no hard limit, and the monthly warning
+below does not see them, since it counts committed cells. It is not a model
+key, a GitHub token or a corpus credential.
+
+The collect jobs' secret scan knows this key by shape (`search-provider-key`
+in `fedcourtsai.secretscan`, the provider's `tvly-` prefix), and the
+retrieval capture redacts the same shape. The scan's literal-and-encoded
+containment detector is not run for it: that detector fails a collect closed
+when a named value is unset, and this key is optional in every environment.
+So a base64 or otherwise encoded copy of the key in a cell's output is not
+caught, where the CourtListener token's would be.
+
+`prod` holds the key for the cells; `staging` holds its own copy for the
+integration suite's `mcp-sidecar` leg, which sends one search and is the only
+check of the provider a promotion gets before a production cell runs. Unset,
+the tool answers every call with an error, the cell carries on with its other
+tools, and that leg passes with a warning that it verified nothing.
+
+What the sidecar adds to a cell's reach:
+
+- **One outbound host.** The sidecar posts each query to the search provider's
+  API and to nowhere else. It fetches no page: an agent that wants one uses
+  the tools it already had.
+- **Untrusted text, of a kind the cells already read.** A result is a title, an
+  address, a publication date and a snippet capped at
+  `web_search.WEB_SEARCH_SNIPPET_CHARS`, returned as tool output. The prompt
+  contract's rule that retrieved text is data covers it, as it covers an
+  engine's native search.
+- **A spend bounded per cell, and watched per month.** One cell may make
+  `web_search.WEB_SEARCH_MAX_CALLS` searches, counted in the sidecar process,
+  which lives for one cell. Nothing bounds the fleet's month: the provider
+  account carries no hard limit, by the maintainer's choice, and the daily
+  ops run instead estimates the month's spend from the committed retrieval
+  logs (`fedcourts web-search-spend`) and opens one `pipeline-health` issue
+  for the month once the estimate passes
+  `web_search_spend.MONTHLY_WARN_USD`. That step holds the job token it files
+  the issue with and no other credential.
+- **Queries leave the runner.** A query is whatever the agent typed, sent to a
+  third party the pipeline did not send agent text to before: an egress
+  channel in the sense the threat model uses, capped at
+  `web_search.WEB_SEARCH_QUERY_CHARS` characters a query and the cell's search
+  budget. Cells hold no credential to type, and the forecasts they could
+  describe are of public dockets; a replay cell's record is public too.
+
+No replay cell carries the tool: `run-predict` provisions forward cells and
+the back-test's cells are given no MCP server. Where one does, its searches
+are date-bounded by the sidecar from the cell's
+`record/context.json`, read by the harness before the agent starts: the
+provider is asked for pages published before the cell's cutoff, and a result
+with no publication date, or one on or after the bound, is withheld. A replay
+context with no cutoff serves no results at all, and a context that does not
+read starts no sidecar. A judge's sidecar serves unbounded, since a judge is
+handed the outcome it grades against and has no leakage clock, and so does
+the integration suite's tool probe, which forecasts nothing and runs under
+`prod` alone, and its `mcp-sidecar` leg, where no agent runs at all.
+
 ## The `website` environment
 
 `post-public-update` creates the weekly public updates as **drafts** in
 Buttondown, the service that runs the site's email list. Its `post`,
-`post-forecasts` and `post-ai-cases` jobs alone bind `website`, which holds one secret, the
+`post-forecasts`, `post-ai-cases` and `post-weekly` jobs alone bind `website`, which holds one secret, the
 Buttondown API key. No other job in the repository names that environment, so
 neither an agent cell nor any job that binds `prod`, `staging` or `review` can
 read the key. Each job reads only committed files under `data/`, with a
@@ -1867,18 +1977,30 @@ Configure it with:
   admin-read `contexts` stage checks it whenever it runs, whether or not a
 workflow references it yet, together with the
   contents below (`fedcourts assert-website-environment`): exactly `main`,
-  exactly the one secret and the three variables, nothing else (anything added
-  here is handed to all three jobs), and no repository or organization secret
+  exactly the one secret and the four variables, nothing else (anything added
+  here is handed to all four jobs), and no repository or organization secret
   of the key's name. Required reviewers are not checked, since the draft is
   the hold. The job's first step also refuses any ref but `main`. That
   step is a backstop for an unedited copy of the workflow on another ref, such
   as `staging`; a branch that edits the workflow can delete it.
 - **one secret**: the Buttondown API key, with the permissions below.
-- **three variables**: the Buttondown ids of the tags the drafts are addressed
+- **four variables**: the Buttondown ids of the tags the drafts are addressed
   to, `WEEKLY_SCOTUS_TAG_ID` for the weekly Court update,
   `SCOTUS_PREDICTIONS_TAG_ID` for the weekly forecasts update and
-  `AI_CASES_TAG_ID` for the AI-cases update. They are not secrets; they live here so the jobs
-  that use them are the only ones that read them.
+  `AI_CASES_TAG_ID` for the AI-cases update, and `COMBINED_WEEKLY_EMAIL`, the
+  switch between those three drafts and one combined draft: `true` has the
+  `post-weekly` job draft a single email whose sections show by the reader's
+  tags, and any other value keeps the three. Each job reads the switch for
+  itself, so one run drafts one shape; the two shapes carry different
+  subjects, so change it between weeks and start a fresh dispatch after a
+  change, since a re-run of failed jobs re-reads it in those jobs alone.
+  Before the first `true`, send a preview of a combined draft from Buttondown
+  to a test subscriber carrying one tag and confirm it shows that tag's
+  section alone: the audience is chosen by tag id and each section by tag
+  name, and nothing in the repository can check that an id and a name are the
+  same tag, so a renamed tag or two swapped ids would address a reader whose
+  section is hidden. They are not secrets; they live
+  here so the jobs that use them are the only ones that read them.
 - **no required reviewers**: the draft is the hold, since nothing is sent
   until the maintainer presses send in Buttondown.
 
@@ -1892,6 +2014,18 @@ fixed to `draft`, and refuses an empty tag id, so no draft can default to the
 whole list. It then checks that the draft Buttondown returns names that tag in
 its filters, and fails the run if not, so a filter Buttondown dropped surfaces
 before anyone presses send. Subscribers are never read.
+
+The combined draft holds to the same guard for a set of tags: an empty set or
+an empty id in it is refused, and the filter Buttondown returns must be
+exactly those tags joined by "or", with no other rule, and the draft must
+echo its archive setting as off. Its body is a template
+Buttondown evaluates for each recipient, conditioned on the recipient's tags
+alone, so the pipeline still writes one draft and reads no subscriber.
+`fedcourtsai.weekly_email` is the only writer of template syntax: it
+neutralizes every template delimiter in the rendered sections, and refuses a
+body that holds anything but its own closed conditions, since Buttondown
+accepts a malformed template at create time and can deliver one as literal
+text.
 
 Rotate the key in Buttondown and replace the secret; nothing else holds it. A
 leaked key reaches the list's emails and tag names, not its subscribers.
@@ -2235,11 +2369,12 @@ parent, so the same-user non-boundary above is more direct in this job. A
 merits replay publishes from that same job: the cells' forecasts, scanned by
 a scanner run from the tree the cells held, which that non-boundary is why
 SECURITY.md accepts rather than closes.
-(Codex's API-key auth adds one file to that same non-boundary: the pinned CLI
+(Codex's API-key auth, where an environment does not federate Codex, adds
+one file to that same non-boundary: the pinned CLI
 only accepts a key via `codex login`, so the runner seam logs in to a
 run-scoped temp `CODEX_HOME` whose `auth.json` holds codex's own key for the
 rest of the job — same-user readable, like the parent's environment already
-is. The temp home is what the seam picks when the caller names none; a caller
+is. A federated lane writes no such file. The temp home is what the seam picks when the caller names none; a caller
 that pins `CODEX_HOME` keeps it, and the engine-smoke codex leg does pin it —
 to the workspace `.codex`, because that bare-CLI leg runs codex as the runner
 user, so codex reads the MCP config written there and writes its session
@@ -2283,7 +2418,7 @@ understood: on a bucket of only public court-derived objects, `ListBucket` lets
 a holder *enumerate* the ingested-set extent — the compilation extent, the same
 boundary `data/scope/scope.json` withholds from the committed public surface
 (it can enumerate keys for ingested-but-unpublished dockets). The stated,
-bounded exception to that boundary covers exactly seven committed artifacts,
+bounded exception to that boundary covers exactly nine committed artifacts,
 all argued and accepted in `docs/qp-topic.md` and nowhere else: the three
 emergency-docket analytics references under `src/fedcourtsai/` (the
 policy-area labels, the policy keys, and the scope rule's hand reading), which
@@ -2292,10 +2427,15 @@ hand-labeled qp-topic reference set; the accrued per-case qp-topic labels file
 over the QP-bearing rows *in the labeling scope* — the live-slice modern
 discretionary-cert frame; its `qp-topic-v1` counterpart, the accrued
 application labels file over the live slice's non-extension application
-dockets; and the hand-labeled application reference block, a stratified
+dockets; the hand-labeled application reference block, a stratified
 sample of those applications whose membership is outcome-conditioned by its
 disposition strata and complete only for the applications pending at the draw
-and those with a stored application document.
+and those with a stored application document; and the `qp-topic-v2`
+docket-only petition reference block, a hash-drawn sample of decided
+petitions with no stored questions presented, every one of which already has
+a directory under `data/cases`, and the accrued `qp-topic-v2` labels file over
+the listed petitions with no stored questions presented, whose measure command
+publishes a row only for a case that has such a directory.
 Each labels file's extent is bounded by its **frame**, not by
 the extract ceiling: a labels file accumulates one batch a dispatch and
 converges on the whole frame, so it tracks corpus growth in that scope and the
@@ -2305,10 +2445,12 @@ That is a real widening over a single capped cut, and it is accepted on the
 ground already argued in `docs/qp-topic.md`: the frames' *contents* are public
 dockets, named on the Court's own site, and no QP or application text is
 republished — while their *membership* (which of those dockets this pipeline
-holds a QP text for, or holds at all, for the application frame) is
+holds a QP text for; holds at all, for the application frame; or, among the
+listed petitions, holds no QP text for) is
 the compilation extent, derivable from no public source, and disclosing exactly
 that is what the compilation-extent exception buys. Nothing further comes from history-differencing
-here, because the file's own accrual makes the union readable at HEAD. Each names
+here, because the file's own accrual makes the union readable at HEAD. Each but
+the docket-only petition pair, its block and its labels file, names
 ingested-but-unpublished dockets by public docket number; the reference set's
 membership is outcome-conditioned (presence predicts a cert grant), the labels
 file's is fetch- **and scope-**conditioned (a questions-presented document is
@@ -2320,7 +2462,14 @@ two classes: every application with a stored application document, and every
 application pending at the draw. So, against the application labels file,
 absence from the block says an application was decided at the draw (a
 fact the Court's docket page states), and nothing finer, since its granted
-applications are sampled. The three analytics references are
+applications are sampled. The docket-only petition block's membership is
+fetch-conditioned and not outcome-conditioned: it says a petition's questions
+were not stored at the draw, for dockets the ledger already names. The
+docket-only petition labels file says the same of each listed petition when
+its batch was cut; since stored questions are grant-enriched, a row there is
+weakly non-grant-correlated, which is the petition labels file's signal read
+from the other side. The three
+analytics references are
 population-conditioned, not outcome-conditioned: differenced against the
 application labels file, they reveal at most which applications are
 federal-side. That composition is the thing argued in
@@ -2329,7 +2478,9 @@ artifacts under the same one-day window, publicly downloadable on this
 repository: its extract, riding between the mode's two jobs (stored petition
 text on the petition frame; on the application frame each application's
 caption, court below, pre-disposition docket entries and stored application
-text, argued with the application extract in `docs/qp-topic.md`); the
+text, and on the docket-only petition frame each listed petition's caption,
+court below and pre-disposition docket entries, both argued with the
+application extract in `docs/qp-topic.md`); the
 labeler's scanned turn-by-turn transcript, which embeds the same text plus the
 agent's own turns; and the scanned labels the run wrote, which
 republish no petition text and name the same population the committed

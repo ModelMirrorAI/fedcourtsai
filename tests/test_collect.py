@@ -318,6 +318,15 @@ def test_label_jail_admits_the_frames_labels_file_and_added_spend_records() -> N
         ),
         branch="merits-alignment/side-codes",
     )
+    assert_labels_within_jail(
+        parse_name_status("A\tdata/qp-topics/qp-topics-petition-dockets.json\n"),
+        branch="qp-topics/petition-dockets-refresh",
+    )
+    with pytest.raises(PathJailError):
+        assert_labels_within_jail(
+            parse_name_status("M\tdata/qp-topics/qp-topics.json\n"),
+            branch="qp-topics/petition-dockets-refresh",
+        )
     # A spend-record PR carries the record alone.
     assert_labels_within_jail(
         parse_name_status("A\tdata/qp-topics/spend/41869898663-1.json\n"),

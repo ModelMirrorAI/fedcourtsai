@@ -42,9 +42,13 @@ runbook, [docs/security.md](docs/security.md).
   workload identity federation* in [docs/security.md](docs/security.md)). The
   Claude cells this repo drives through the bare CLI — the back-test's
   replays and the integration suite's engine-smoke cascade — federate the same
-  way, from a token file the `claude-federation` composite keeps fresh. The
-  engines this repo drives directly — Gemini everywhere, and Codex and Gemini
-  in the back-test and the integration suite's engine smoke — are the
+  way, from a token file the `claude-federation` composite keeps fresh, and
+  its bare-CLI Codex cells sign in through the same federated proxy as the
+  codex-action cells wherever the environment federates Codex, holding the
+  key only where it does not. The
+  engines this repo drives directly — Gemini everywhere, and Codex
+  in the back-test and the integration suite's engine smoke in an environment
+  that does not federate it — are the
   exception: their key is a scoped step env on the agent
   step, so the control there is the Gemini
   CLI's own sanitizer, which strips every env var it has not been asked to
@@ -77,7 +81,16 @@ runbook, [docs/security.md](docs/security.md).
   while an engine processes adversarial docket text.
   Residual blast radius if the token leaked despite this: it spends pull's
   quota and forces a rotation that touches pull — it is not a model key or a
-  GitHub token.
+  GitHub token. The **search provider's key**, which the cells' web
+  search sidecar spends, is held the same way and in one kind of place only:
+  the same composite's launch step for that sidecar, in the predict and
+  evaluate cells and the integration suite's tool probe and sidecar check. No
+  agent step and no client config carries it; leaked, it bills searches to
+  the provider account, which carries no hard limit, until it is rotated. The
+  collect scan looks for it by the provider's key shape, not by its live
+  value: the scan's containment detector is handed the CourtListener token
+  alone, so an encoded copy of this key in a cell's output would pass it (`docs/security.md`, *The web search sidecar holds
+  the search provider's key*).
   **The remaining residual is process-level, and the output channel is
   gated.** On-runner step-scoping is not hard isolation for the unsandboxed
   engines: on a claude or gemini cell the sidecar runs as the same user as the
@@ -728,11 +741,12 @@ runbook, [docs/security.md](docs/security.md).
   promotion candidates and holds the read-only
   role, its own engine keys for the pre-promotion integration runs, the
   staging read-write role. A `website` environment, restricted to `main`,
-  holds one third-party key, the email list's Buttondown key, for the three
-  `post-public-update` jobs that draft the weekly Court, forecasts and AI-cases updates
+  holds one third-party key, the email list's Buttondown key, for the four
+  `post-public-update` jobs that draft the weekly Court, forecasts and AI-cases updates,
+  separately or as one combined email
   (`docs/security.md`); the promotion gate's admin-read stage refuses while it
-  admits anything but `main`, holds anything but that key and the drafts'
-  tag ids, or the key's name is also a
+  admits anything but `main`, holds anything but that key, the drafts'
+  tag ids and the combined-email switch, or the key's name is also a
   repository or organization secret. Another, `review`, holds no secret and no role and admits
   `main` and `staging`; beyond that its content is a required-reviewer rule,
   and it exists only as the audit-logged hold

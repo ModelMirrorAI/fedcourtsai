@@ -37,7 +37,9 @@ run-name: "integration-test: ${{ github.event_name == 'schedule' && 'engine-acti
 # Four whole-suite selections, two questions. `gate` is the promotion gate's
 # required suite (the `gate: true` legs of the `suite` literal below, plus the
 # collect job) and spends three cells' worth plus three probes; `offline-gate`
-# is that suite with both engine families dropped and spends nothing. `all` is
+# is that suite with both engine families dropped and spends no model tokens
+# (its one paid call is the mcp-sidecar leg's single web search, under a cent,
+# where the environment holds the search key). `all` is
 # every scenario this workflow offers — the dispatch-only ones included: the
 # repro leg and the labeler smoke — so it spends what `gate` does plus one
 # evaluate cell and the labeler's cents; `all-offline` is every token-free
@@ -1262,6 +1264,24 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
+      # The Codex cell signs in the way the cells' codex-action steps do,
+      # through the `codex-federation` action's proxy, wherever the bound
+      # environment holds the three federation variables: the cascade step is
+      # then given the proxy's port and no key, and the runner seam points
+      # `codex exec` at it. An environment that holds none of them has the
+      # action report `started=false`, and on that report alone the cell
+      # takes the key.
+      - name: Sign Codex in by workload identity for the cascade cell
+        id: cascade-codex-federation
+        if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
+        uses: ./.github/actions/codex-federation
+        env:
+          OPENAI_IDENTITY_PROVIDER_ID: ${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}
+          OPENAI_SERVICE_ACCOUNT_ID: ${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}
+          OPENAI_WIF_AUDIENCE: ${{ vars.OPENAI_WIF_AUDIENCE }}
+        with:
+          cli-prefix: ${{ steps.engine-cli.outputs.prefix }}
+
       - name: Run one real-engine cascade cell over the service sidecar
         if: ${{ matrix.scenario == 'engine-smoke' }}
         env:
@@ -1289,11 +1309,12 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && steps.cascade-codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
+          FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ matrix.engine == 'gemini' && secrets.GEMINI_API_KEY || '' }}
           # Pin codex's home to the workspace dir the MCP config was written
           # into, exactly as the live codex cell step does: unset, the cascade
-          # picks a run-scoped temp home for the API-key login, and both the
+          # picks a run-scoped temp home for its sign-in, and both the
           # config the cell must read and the session rollout the shape
           # distillation reads land somewhere no later step can name. Inert
           # for the other two engines, which never read it.
@@ -2149,6 +2170,13 @@ jobs:
           role: predictor
           actor: ${{ steps.cell.outputs.predictor }}
           courtlistener-api-token: ${{ secrets.COURTLISTENER_API_TOKEN }}
+          # The web search sidecar the cells get, for the tool probe alone
+          # (the boot probe calls no tool). The probe forecasts nothing and
+          # has no cell context, so it serves unbounded; the scenario's first
+          # step has already refused every environment but prod.
+          web-search: ${{ matrix.scenario == 'engine-tool-smoke' && 'true' || 'false' }}
+          web-search-api-key: ${{ matrix.scenario == 'engine-tool-smoke' && secrets.WEB_SEARCH_API_KEY || '' }}
+          web-search-unbounded: "true"
 
       # run-predict's "Configure agent retrieval (MCP)" step, engine for
       # engine: the tested `mcp-config` command emits each client's format
@@ -2160,19 +2188,23 @@ jobs:
         env:
           ENGINE: ${{ matrix.engine }}
           PREDICTOR_ID: ${{ steps.cell.outputs.predictor }}
+          # The tool probe's config names every sidecar the composite above
+          # launched for it; the boot probe's names CourtListener alone, since
+          # no web search sidecar was started for it.
+          SIDECARS: ${{ matrix.scenario == 'engine-tool-smoke' && '--sidecar' || '--http-url=courtlistener=http://127.0.0.1:8378/mcp' }}
         run: |
           set -euo pipefail
           case "$ENGINE" in
             claude-code)
               uv run fedcourts mcp-config --engine claude-code \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > mcp-servers.json
+                "$SIDECARS" > mcp-servers.json
               ;;
             codex)
               mkdir -p .codex
               uv run fedcourts mcp-config --engine codex \
                 --role predictor --actor "$PREDICTOR_ID" \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .codex/config.toml
+                "$SIDECARS" > .codex/config.toml
               mkdir -p .codex/rules
               uv run fedcourts cell-policy --engine codex > .codex/rules/fedcourts-cell.rules
               ;;
@@ -2182,7 +2214,7 @@ jobs:
               uv run fedcourts mcp-config --engine gemini \
                 --role predictor --actor "$PREDICTOR_ID" \
                 --base-settings .gemini/settings.json \
-                --http-url courtlistener=http://127.0.0.1:8378/mcp > .gemini/settings.json.new
+                "$SIDECARS" > .gemini/settings.json.new
               mv .gemini/settings.json.new .gemini/settings.json
               # The install refusal (`fedcourts cell-policy --engine gemini`): a deny
               # rule on the shell tool, loaded through `policyPaths` at the user tier,
@@ -2237,8 +2269,10 @@ jobs:
       # none, so nothing else in this suite notices. Both prompts are literals
       # of this file, chosen by the leg's own scenario: no input reaches them.
       # The tool probe names each tool by what it does rather than by an
-      # engine's spelling, and forbids a substitute, so a missing tool shows
-      # as a missing call instead of a shell fetch standing in for it.
+      # engine's spelling (the web search is the manifest's own server, which
+      # every engine is handed under one name), and forbids a substitute, so
+      # a missing tool shows as a missing call instead of a shell fetch
+      # standing in for it.
       - name: Choose the probe's prompt
         id: probe
         if: ${{ contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario) }}
@@ -2253,8 +2287,9 @@ jobs:
           This is a probe of your tools, not a task. Make exactly these three
           calls, one of each kind, in this order:
 
-          1. With your web search tool, search the open web for: Supreme Court
-             of the United States oral argument calendar
+          1. With the `web_search` tool of the `websearch` server, search the
+             open web for: Supreme Court of the United States oral argument
+             calendar
           2. With the CourtListener search tool, search for: Marbury v. Madison
           3. In the shell, run: uv run fedcourts query --help
 
@@ -2768,7 +2803,7 @@ jobs:
           set -euo pipefail
           # Indent every replayed line: a line starting with ::<command>::
           # would otherwise be parsed as a workflow command by the runner.
-          for log in corpus-sidecar.log cl-mcp-sidecar.log; do
+          for log in corpus-sidecar.log cl-mcp-sidecar.log web-search-sidecar.log; do
             if [ ! -f "$log" ]; then
               continue
             fi
@@ -2783,33 +2818,48 @@ jobs:
             fi
           done
 
-      # --- mcp-sidecar: the tokenless CourtListener MCP surface --------------
+      # --- mcp-sidecar: the MCP sidecars' client surface --------------------
 
-      # The same composite the cell workflows launch, deliberately token-free:
-      # the probe proves the handshake and the tool listing — everything an
-      # engine's client needs before its first CourtListener call — without
-      # spending one, so this scenario needs no secret and no AWS role at
-      # all. Strict health, unlike the cells: there an unhealthy sidecar
-      # degrades the cell to corpus tooling, but here the sidecar IS the
-      # thing under test. The actor names an enabled predictor whose manifest
-      # includes the CourtListener server (the sidecar scopes tool manifests
-      # per actor).
+      # The same composite the cell workflows launch. The CourtListener half is
+      # deliberately token-free: the probe proves the handshake and the tool
+      # listing — everything an engine's client needs before its first
+      # CourtListener call — without spending one. Strict health, unlike the
+      # cells: there an unhealthy sidecar degrades the cell to corpus tooling,
+      # but here the sidecar IS the thing under test. The actor names an
+      # enabled predictor whose manifest includes both servers (the sidecar
+      # scopes tool manifests per actor).
+      #
+      # The web search half takes the provider key where the run's environment
+      # holds one, because its check below sends one real search: the only
+      # place the request this repository builds meets the provider before a
+      # production cell does, on staging as on prod. It serves unbounded, the
+      # shape every cell launched today gets. This leg needs no AWS role, and
+      # the key is the one secret it reads.
       - uses: ./.github/actions/mcp-sidecar
         if: ${{ matrix.scenario == 'mcp-sidecar' }}
         with:
           role: predictor
           actor: claude-baseline
           strict-health: "true"
+          web-search: "true"
+          web-search-api-key: ${{ secrets.WEB_SEARCH_API_KEY }}
+          web-search-unbounded: "true"
 
       # The tested MCP client check: initialize + tools/list through the
       # streamable-HTTP surface the generated cell configs point at, failing
-      # the job unless the sidecar completes the handshake and hands out a
-      # non-empty tool list.
+      # the job unless each sidecar completes the handshake and hands out the
+      # tools the manifest records. The web search pass adds one billed search
+      # (under a cent): red when the provider refuses the request (a wrong
+      # request shape or a wrong key) or returns nothing, and green with a
+      # warning annotation, verifying nothing, when the environment holds no
+      # key or the provider is down — an outage must not hold a promotion.
       - name: Run the MCP client check against the sidecar
         if: ${{ matrix.scenario == 'mcp-sidecar' }}
         run: |
           set -euo pipefail
           uv run fedcourts mcp-integration-check --summary-out "$GITHUB_STEP_SUMMARY"
+          uv run fedcourts mcp-integration-check --server websearch \
+            --summary-out "$GITHUB_STEP_SUMMARY"
 
   # --- collect: the run-PR writer over synthetic cells, environment-free ---
 

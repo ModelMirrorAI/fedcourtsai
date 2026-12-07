@@ -1079,6 +1079,15 @@ def test_corpus_readonly_call_sites_carry_the_pointer_only_on_the_rehearsable_la
 # written where the CLI does not read it, the codex step names a profile no
 # config defines and the cell dies at startup instead of degrading.
 CODEX_MCP_HTTP_URL = "--http-url courtlistener=http://127.0.0.1:8378/mcp"
+# The spellings that point a client at the sidecars: the CourtListener URL by
+# name; `--sidecar`, which emits every resolved server at its own sidecar URL
+# (`mcp.sidecar_urls`); and the probe leg's variable, which is one or the other
+# by scenario.
+CODEX_MCP_SIDECAR_SPELLINGS = (CODEX_MCP_HTTP_URL, "--sidecar", '"$SIDECARS"')
+PROBE_SIDECARS_EXPRESSION = (
+    "${{ matrix.scenario == 'engine-tool-smoke' && '--sidecar' || "
+    "'--http-url=courtlistener=http://127.0.0.1:8378/mcp' }}"
+)
 CODEX_MCP_CONFIG_REDIRECT = "> .codex/config.toml"
 CODEX_HOME_EXPRESSION = "${{ github.workspace }}/.codex"
 CODEX_MCP_WORKFLOWS = ("run-predict.yml", "run-evaluate.yml", "integration-test.yml")
@@ -1155,15 +1164,71 @@ def test_the_codex_mcp_wiring_agrees_across_the_cells_and_the_smoke() -> None:
         blocks = [b for b in _joined_run_blocks(name) if "mcp-config --engine codex" in b]
         assert blocks, f"{name}: no codex mcp-config invocation found"
         for block in blocks:
-            assert CODEX_MCP_HTTP_URL in block, (
-                f"{name}: codex mcp-config must name the sidecar as "
-                f"{CODEX_MCP_HTTP_URL!r}; a drifted port or server id "
+            assert any(spelling in block for spelling in CODEX_MCP_SIDECAR_SPELLINGS), (
+                f"{name}: codex mcp-config must name the sidecar as one of "
+                f"{CODEX_MCP_SIDECAR_SPELLINGS!r}; a drifted port or server id "
                 f"silently falls back to a stdio spawn or fails the step"
             )
             assert CODEX_MCP_CONFIG_REDIRECT in block, (
                 f"{name}: codex mcp-config must write {CODEX_MCP_CONFIG_REDIRECT!r} "
                 f"— the CODEX_HOME the cell runs under"
             )
+
+
+def test_the_probe_names_the_web_search_sidecar_only_where_one_was_launched() -> None:
+    """The boot probe launches no web search sidecar, so its config must not
+    name one: the probe leg's variable is `--sidecar` for the tool probe alone."""
+    text = (WORKFLOWS / "integration-test.yml").read_text(encoding="utf-8")
+    assert f"SIDECARS: {PROBE_SIDECARS_EXPRESSION}" in text
+    assert "web-search: ${{ matrix.scenario == 'engine-tool-smoke' && 'true' || 'false' }}" in text
+
+
+def test_only_the_sidecar_launch_step_names_the_search_provider_key() -> None:
+    """The provider key reaches the composite's launch input and nothing else:
+    no agent step, config step or other job carries it, in any workflow."""
+    carriers = set()
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if "WEB_SEARCH_API_KEY" in line:
+                assert line.strip().startswith("web-search-api-key:"), f"{path.name}: {line}"
+                carriers.add(path.name)
+    assert carriers == {"run-predict.yml", "run-evaluate.yml", "integration-test.yml"}
+    action = (ACTIONS / "mcp-sidecar" / "action.yml").read_text(encoding="utf-8")
+    # The env binding, the emptiness test and the unset: no other step reads it.
+    assert action.count("WEB_SEARCH_API_KEY") == 3
+    assert action.count("WEB_SEARCH_API_KEY: ${{ inputs.web-search-api-key }}") == 1
+
+
+def test_a_predict_cell_is_bounded_by_its_own_context_and_never_unbounded() -> None:
+    """The date bound is the leakage control on a predict cell's searches, so
+    run-predict hands the sidecar the cell's context and never the unbounded
+    switch; a judge and the probes, which forecast nothing, serve unbounded."""
+    predict = (WORKFLOWS / "run-predict.yml").read_text(encoding="utf-8")
+    assert "web-search-unbounded" not in predict
+    assert (
+        "web-search-context: data/cases/${{ matrix.court }}/${{ matrix.docket }}"
+        + "/record/context.json"
+    ) in predict
+    for name in ("run-evaluate.yml", "integration-test.yml"):
+        text = (WORKFLOWS / name).read_text(encoding="utf-8")
+        assert "web-search-context" not in text, name
+        assert text.count('web-search-unbounded: "true"') == text.count("web-search:"), name
+
+
+def test_the_sidecar_launch_lets_the_command_refuse_a_double_or_missing_bound() -> None:
+    """The composite passes both bound flags as given, so `mcp-serve` is what
+    refuses a launch naming both or neither; and its quiet exit keys on the
+    words `mcp-serve` prints for an actor without the server."""
+    action = (ACTIONS / "mcp-sidecar" / "action.yml").read_text(encoding="utf-8")
+    assert "bound+=(--unbounded)" in action and 'bound+=(--context "$WEB_SEARCH_CONTEXT")' in action
+    assert "elif" not in action
+    assert 'grep -q "has no manifest server" web-search-sidecar.log' in action
+    cli = (REPO_ROOT / "src" / "fedcourtsai" / "cli.py").read_text(encoding="utf-8")
+    assert "has no manifest server" in cli
+    # Both sidecars are launched before either health wait.
+    assert action.index("Launch the web search sidecar") < action.index(
+        "Wait for the CourtListener MCP sidecar"
+    )
 
 
 # A credential-shaped env name on an `mcp-config` step is the one input that
@@ -2079,6 +2144,7 @@ SOURCING_OPS_STEPS = (
     "Escalate a failing AI watchlist check",
     "Escalate a discovery frontier that is behind",
     "Escalate an actor that stopped reaching a tool",
+    "Warn when the month's web search spend passes its level",
     "Sweep the off-ledger spend records",
 )
 # `(workflow, job, step name)` for the record-keeping writes that source the
@@ -2904,12 +2970,17 @@ def test_every_codex_step_keeps_its_uv_cache_where_the_sandbox_can_write() -> No
     assert '"$home/.cache/uv"' not in setup
 
 
-def test_the_codex_invocation_surface_agrees_across_cells_smoke_and_runner() -> None:
+def test_the_codex_invocation_surface_agrees_across_cells_smoke_and_runner(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """One codex invocation, every surface that makes it: both cell steps and
     every action-path leg of the integration suite share the action pin and its
     inputs; the profile they select is the one the emitted config.toml
     declares; the runner reaches the same network posture through the mapping
     below; the npm installs pin the CLI version the action pins."""
+    # The runner adds its sign-in proxy's provider where the environment
+    # names one; the surface compared here is the one without it.
+    monkeypatch.delenv("FEDCOURTS_CODEX_PROXY_PORT", raising=False)
     predict, evaluate = (_codex_action_step(name) for name in CODEX_ACTION_CELL_WORKFLOWS)
     # Every action-path leg the integration suite runs, not just the boot
     # probe: a repro-family leg reproduces a defect against the cells'
@@ -3965,6 +4036,88 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
                 }, where
                 assert "OPENAI_API_KEY" not in (step.get("env") or {}), where
     assert seen == 4, f"expected four codex-action steps, found {seen}"
+
+
+def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> None:
+    """A step that runs codex through the runner seam takes its sign-in from
+    the federation action too.
+
+    The back-test's replay steps and the engine-smoke cascade hand the seam
+    `OPENAI_API_KEY`. Each is preceded by one `codex-federation` step that
+    names no codex account and starts the proxy from the CLI `engine-cli`
+    installed; the step gets the proxy's port, and the key only on the
+    sign-in's own report that it started nothing (`started == 'false'`), so
+    an environment that holds the federation variables never sends one and a
+    run whose sign-in step was skipped, which reports nothing, reads none.
+    The merits scan looks for the key on the same report: a lane that held
+    none leaves none to find, and the scan refuses to run on a key name that
+    is unset.
+    """
+    lanes = {
+        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", "", 3),
+        "integration-test.yml": (
+            "scenario",
+            "cascade-codex-federation",
+            "engine-cli",
+            "matrix.engine == 'codex' && ",
+            1,
+        ),
+    }
+    for name, (job_name, sign_in_id, cli_id, guard, expected) in lanes.items():
+        job = _load(name)["jobs"][job_name]
+        steps = job["steps"]
+        assert job["permissions"].get("id-token") == "write", name
+        [(at, sign_in)] = [
+            (index, step) for index, step in enumerate(steps) if step.get("id") == sign_in_id
+        ]
+        assert sign_in["uses"] == "./.github/actions/codex-federation", name
+        assert sign_in.get("env") == CODEX_FEDERATION_ENV, name
+        assert sign_in["with"] == {"cli-prefix": f"${{{{ steps.{cli_id}.outputs.prefix }}}}"}, name
+        assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
+        [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
+        assert install < at, f"{name}: the proxy starts from a CLI not yet installed"
+        key = (
+            f"${{{{ {guard}steps.{sign_in_id}.outputs.started == 'false' "
+            "&& secrets.OPENAI_API_KEY || '' }}"
+        )
+        port = f"${{{{ steps.{sign_in_id}.outputs.port }}}}"
+        keyed = [
+            (index, step)
+            for index, step in enumerate(steps)
+            if "OPENAI_API_KEY" in (step.get("env") or {})
+        ]
+        cells = [(index, step) for index, step in keyed if step.get("id") != "forecasts"]
+        assert len(cells) == expected, f"{name}: {len(cells)} keyed codex step(s)"
+        for index, step in keyed:
+            where = f"{name}:{step.get('name')}"
+            assert at < index, where
+            assert step["env"]["OPENAI_API_KEY"] == key, where
+        for _index, step in cells:
+            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, f"{name}:{step.get('name')}"
+    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
+    [scan] = [step for step in steps if step.get("id") == "forecasts"]
+    keyed_report = "${{ steps.codex-federation.outputs.started == 'false' }}"
+    assert scan["env"]["CODEX_KEYED"] == keyed_report
+    run = str(scan["run"])
+    assert 'if [ "$CODEX_KEYED" = true ]; then' in run
+    assert run.index('"$CODEX_KEYED" = true') < run.index("--known-secret-env OPENAI_API_KEY")
+    assert '"${known[@]}"' in run
+
+
+def test_no_workflow_names_the_openai_key_outside_a_federation_gate() -> None:
+    """Every place a workflow reads the OpenAI key is one a federated sign-in
+    switches off, so the key can leave an environment that federates."""
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        for line in path.read_text().splitlines():
+            if "secrets.OPENAI_API_KEY" not in line:
+                continue
+            gated = (
+                "federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || ''" in line
+                or "federation.outputs.started == 'true' && 'workload-identity' "
+                "|| secrets.OPENAI_API_KEY"
+                in line
+            )
+            assert gated, f"{path.name}: {line.strip()}"
 
 
 RUNNER_FEDERATION_ENV = {
@@ -5999,8 +6152,8 @@ def test_the_application_labeling_mode_reads_its_frame_off_the_mode_alone() -> N
     crons = _schedule("run-analytics.yml")
     run = next(s for s in resolve["steps"] if s.get("id") == "resolve")["run"]
     for cron, mode in (
-        ("8 9 * * 2", "qp-topic-label"),
-        ("4 9 * * 3", "qp-topic-label-applications"),
+        ("8 9 * * 6", "qp-topic-label"),
+        ("4 9 * * 0", "qp-topic-label-applications"),
     ):
         assert cron in crons
         assert f"startsWith(github.event.schedule, '{cron.split()[0]} ')" in gate
@@ -6025,6 +6178,41 @@ def test_the_application_labeling_mode_reads_its_frame_off_the_mode_alone() -> N
     branch = _norm(publish["env"]["BRANCH"])
     assert "'qp-topics/applications-refresh'" in branch and "'qp-topics/refresh'" in branch
     assert "needs.qp-topic-resolve.outputs.frame == 'applications'" in branch
+
+
+def test_the_docket_only_petition_mode_is_a_third_frame_of_the_labeling_lane() -> None:
+    """`qp-topic-label-petition-dockets` reuses the lane and differs only by frame.
+
+    The resolve job maps the mode to the `petition-dockets` frame and its own
+    labels file, with no cron; the measure composite admits the frame; and the
+    extract's pending-batch read and the publish job name the frame's own fixed
+    branch, which the labels jail and the `paths` and `main-base` selectors know.
+    """
+    wf = _load("run-analytics.yml")
+    triggers = wf.get("on") or wf.get(True) or {}
+    mode = "qp-topic-label-petition-dockets"
+    assert mode in triggers["workflow_dispatch"]["inputs"]["mode"]["options"]
+    resolve = wf["jobs"]["qp-topic-resolve"]
+    assert f"inputs.mode == '{mode}'" in _norm(resolve["if"])
+    run = next(s for s in resolve["steps"] if s.get("id") == "resolve")["run"]
+    assert f"{mode}) frame=petition-dockets; labels=qp-topics-petition-dockets.json ;;" in run
+    assert f"mode={mode}; scheduled=true" not in run
+    branch_name = "qp-topics/petition-dockets-refresh"
+    carry = next(s for s in wf["jobs"]["qp-topic-extract"]["steps"] if s.get("id") == "carry")
+    publish = next(
+        s
+        for s in wf["jobs"]["qp-topic-publish"]["steps"]
+        if s.get("name") == "Open or update the labels PR, and merge it once green"
+    )
+    clause = f"needs.qp-topic-resolve.outputs.frame == 'petition-dockets' && '{branch_name}'"
+    for step in (carry, publish):
+        assert clause in _norm(step["env"]["BRANCH"])
+    assert LABEL_BRANCHES[branch_name] == "data/qp-topics/qp-topics-petition-dockets.json"
+    ci = (REPO_ROOT / ".github/workflows/ci.yml").read_text()
+    assert f"|{branch_name}|" in ci
+    assert f"github.head_ref == '{branch_name}'" in ci
+    action = (REPO_ROOT / ".github/actions/qp-topic-measure/action.yml").read_text()
+    assert "petitions|applications|petition-dockets) ;;" in action
 
 
 def test_a_replicate_mode_labels_the_reference_alone_and_publishes_no_labels() -> None:

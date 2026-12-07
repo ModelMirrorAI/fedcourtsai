@@ -85,6 +85,9 @@ from ..schemas import (
     QpTopicLabelAgreement,
     QpTopicLabelEntry,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
+    QpTopicPetitionDocketPublishedEntry,
+    QpTopicPetitionDocketReference,
     QpTopicPublishedEntry,
     QpTopicReference,
     QpTopicReplicate,
@@ -169,6 +172,9 @@ BATCH_ORDER_SEED: Final = "qp-topic-v0:batch-order"
 # The application frame's draw seed, on the same terms. Its own string, so the
 # application frame's order is not a re-use of the petition frame's.
 APPLICATION_BATCH_ORDER_SEED: Final = "qp-topic-v1:application-batch-order"
+
+#: The docket-only petition frame's batch-order seed, its own for the same reason.
+PETITION_DOCKET_BATCH_ORDER_SEED: Final = "qp-topic-v2:petition-docket-batch-order"
 
 # The stratum an unparsable docket number falls into. Empty over the labeling
 # frame by construction — it is modern-cert-scoped, so every number parses — and
@@ -267,6 +273,20 @@ def application_reference_path(data_root: Path) -> Path:
     apart from the petition gate's.
     """
     return data_root / "qp-topics" / "qp-topic-reference-applications.json"
+
+
+def petition_docket_reference_path(data_root: Path) -> Path:
+    """Where the docket-only petition reference block lives under a data root.
+
+    A file of its own for the reason the application block is one: the other
+    two reference files stay byte-identical, and this frame's gate binds apart.
+    """
+    return data_root / "qp-topics" / "qp-topic-reference-petition-dockets.json"
+
+
+def petition_docket_labels_path(data_root: Path) -> Path:
+    """Where the docket-only petition frame's labels artifact lives under a data root."""
+    return data_root / "qp-topics" / "qp-topics-petition-dockets.json"
 
 
 def labels_path(data_root: Path) -> Path:
@@ -483,6 +503,27 @@ def _apportion(sizes: Mapping[str, int], quota: int) -> dict[str, int]:
     return base
 
 
+def _apportion_newest_first(sizes: Mapping[str, int], quota: int) -> dict[str, int]:
+    """Spend ``quota`` on the newest Term's strata first, then each Term back in turn.
+
+    A stratum key's Term is the text before its first ``/``; a key that carries
+    none (:data:`UNPARSED_STRATUM`) is filled last. Inside one Term the seats
+    are split across its strata by :func:`_apportion`, so a Term the quota covers
+    is taken whole and the one it runs out in keeps its own proportions.
+    """
+    terms: dict[str, dict[str, int]] = {}
+    for key, size in sizes.items():
+        term = key.split("/", 1)[0] if "/" in key else ""
+        terms.setdefault(term, {})[key] = size
+    allocation = dict.fromkeys(sizes, 0)
+    left = quota
+    for term in sorted(terms, reverse=True):
+        take = min(left, sum(terms[term].values()))
+        allocation.update(_apportion(terms[term], take))
+        left -= take
+    return allocation
+
+
 def derive_label_batch(
     *,
     frame: Sequence[tuple[str, str]],
@@ -492,6 +533,7 @@ def derive_label_batch(
     stratum: Callable[[str], str] = petition_stratum_key,
     seed: str = BATCH_ORDER_SEED,
     reference_only: bool = False,
+    newest_first: bool = False,
 ) -> QpTopicBatch:
     """Choose the rows one labeling dispatch labels, from committed state alone.
 
@@ -541,6 +583,15 @@ def derive_label_batch(
     spread is the labeler's run-to-run variation. The pool and strata are still
     counted, so the arithmetic printed beside a replicate names the frame it was
     cut from.
+
+    ``newest_first`` changes clause 2's allocation and nothing else: the fill
+    goes to the newest Term's unlabeled rows until that Term is exhausted, then
+    the next Term back, split across a Term's own strata in proportion. The
+    docket-only petition frame cuts its batches this way, because its labels
+    serve a weekly reader of the current Term and its back Terms are several
+    batches deep. A batch cut this way is not a sample of the frame's Term mix,
+    and says so in its strata; agreement is unaffected, since it is measured on
+    the reference rows every batch carries whole.
     """
     # Resolved here rather than as a default argument, which would bind the
     # module value once at import and ignore any later reading of it.
@@ -571,10 +622,9 @@ def derive_label_batch(
         buckets.setdefault(stratum(numbers[case_id]), []).append(case_id)
     for rows in buckets.values():
         rows.sort(key=lambda case_id: _batch_order_key(case_id, seed))
-    allocation = _apportion(
-        {key: len(rows) for key, rows in buckets.items()},
-        0 if reference_only else budget - len(in_reference),
-    )
+    sizes = {key: len(rows) for key, rows in buckets.items()}
+    quota = 0 if reference_only else budget - len(in_reference)
+    allocation = _apportion_newest_first(sizes, quota) if newest_first else _apportion(sizes, quota)
     drawn = [case_id for key in sorted(buckets) for case_id in buckets[key][: allocation[key]]]
     return QpTopicBatch(
         case_ids=tuple(sorted([*in_reference, *drawn])),
@@ -635,7 +685,13 @@ def batch_metadata(
     }
 
 
-def render_batch(batch: QpTopicBatch) -> str:
+def render_batch(
+    batch: QpTopicBatch,
+    *,
+    seed: str = BATCH_ORDER_SEED,
+    strata: str = "Term x fee class",
+    newest_first: bool = False,
+) -> str:
     """The batch block a labeling dispatch's extract job prints for the run log."""
     lines = [
         f"  frame:     {batch.frame} scoped row(s), {batch.labeled} already labeled",
@@ -644,8 +700,8 @@ def render_batch(batch: QpTopicBatch) -> str:
         f"  measured:  {batch.reference_rows} of {batch.reference_total} reference case(s) "
         + f"({batch.reference_covered:.1%}) against a {COVERAGE_FLOOR:.0%} coverage floor",
         f"  remaining: {batch.remaining} unlabeled row(s) for later batches",
-        f"  order:     seeded hash of case_id (seed {BATCH_ORDER_SEED!r}), "
-        + "stratified by Term x fee class:",
+        f"  order:     seeded hash of case_id (seed {seed!r}), "
+        + (f"newest Term first, by {strata}:" if newest_first else f"stratified by {strata}:"),
     ]
     lines += [f"    {row.key:16s} {row.selected} of {row.pool} unlabeled" for row in batch.strata]
     return "\n".join(lines)
@@ -1052,6 +1108,47 @@ def build_application_labels(
     )
 
 
+def build_petition_docket_labels(
+    *,
+    entries: Sequence[QpTopicLabelEntry],
+    texts: Mapping[str, QpText],
+    reference: QpTopicPetitionDocketReference,
+    labeler: str,
+    prior: QpTopicPetitionDocketLabels | None = None,
+    frame_rows: int | None = None,
+) -> QpTopicPetitionDocketLabels:
+    """Assemble the docket-only petition labels artifact, by :func:`build_labels`'s rules.
+
+    The same two publication rules, measured against the docket-only petition
+    reference block. Every row of this frame is ``docket-only``, so the stamp is
+    the row type's own and ``texts`` carries each row's empty text: the shadow
+    rules read a petition's questions and have nothing to fire on here.
+    """
+    accrued = _accrue(
+        entries=entries,
+        texts=texts,
+        reference=reference,
+        labeler=labeler,
+        prior_entries=prior.entries if prior is not None else (),
+        prior_batches=prior.batches if prior is not None else (),
+        frame_rows=frame_rows,
+        publish=lambda row: QpTopicPetitionDocketPublishedEntry(**row),
+    )
+    rows: list[QpTopicPetitionDocketPublishedEntry] = []
+    for entry in accrued.entries:
+        if not isinstance(entry, QpTopicPetitionDocketPublishedEntry):
+            raise QpTopicError(f"{entry.case_id} is not a docket-only petition row")
+        rows.append(entry)
+    return QpTopicPetitionDocketLabels(
+        labeler=labeler,
+        cases=len(rows),
+        agreement=accrued.agreement,
+        shadow=accrued.shadow,
+        batches=accrued.batches,
+        entries=rows,
+    )
+
+
 @dataclass(frozen=True)
 class _Accrued:
     """One batch measured and accrued onto its artifact's standing rows."""
@@ -1073,7 +1170,7 @@ def _accrue(
     frame_rows: int | None,
     publish: Callable[[dict[str, object]], QpTopicPublishedEntry],
 ) -> _Accrued:
-    """The measurement and accrual both labels artifacts share (see :func:`build_labels`).
+    """The measurement and accrual every labels artifact shares (see :func:`build_labels`).
 
     ``publish`` builds a published row from its fields, so each artifact stamps
     its own row type.

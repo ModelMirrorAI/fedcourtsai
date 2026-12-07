@@ -24,7 +24,7 @@ from pydantic import (
     model_validator,
 )
 
-from .ids import CASE_ID_PATTERN, EVENT_ID_PATTERN
+from .ids import CASE_ID_PATTERN, EVENT_ID_PATTERN, WEB_SEARCH_SERVER_ID
 
 SCHEMA_VERSION: Final = "1.0"
 
@@ -3597,6 +3597,21 @@ _MCP_CALL = re.compile(
 )
 
 
+def throttle_subject(tool: str) -> bool:
+    """Whether a call's result can show the CourtListener quota's throttle.
+
+    A manifest call to any server but the pipeline's own web search. That
+    server's results are snippets of arbitrary web pages, where the strings the
+    throttle predicate quotes from the CourtListener server can occur as
+    ordinary text, and its upstream is a different one with a different quota:
+    counting its calls would mint false throttles and dilute the rate of real
+    ones. One predicate for the same three layers :func:`normalize_call`
+    serves.
+    """
+    name = normalize_call(tool)
+    return name is not None and name.partition(".")[0] != WEB_SEARCH_SERVER_ID
+
+
 def normalize_call(tool: str) -> str | None:
     """An MCP call name as ``<server>.<tool>``, or ``None`` if it is not one.
 
@@ -3841,9 +3856,11 @@ def observed_mcp_conditions(calls: Sequence[RetrievalCall]) -> list[RetrievalCal
     The one denominator behind every throttle figure — this log's own
     ``throttled_calls``, the collect job's per-run note, and the corpus rollup's
     per-engine rate — so the three cannot mean different things by the same
-    word. Two exclusions, and each drops calls that could never have shown a
+    word. Three exclusions, and each drops calls that could never have shown a
     throttle: a **builtin**, because only a manifest tool talks to the upstream
-    whose quota this is, and an **unobserved** result, because a condition
+    whose quota this is; a call to the manifest's own **web search** server,
+    which talks to a different upstream (:func:`throttle_subject`); and an
+    **unobserved** result, because a condition
     nobody captured cannot be read. A call predating the marker is excluded on
     the same ground as the second.
     """
@@ -3852,7 +3869,7 @@ def observed_mcp_conditions(calls: Sequence[RetrievalCall]) -> list[RetrievalCal
         for call in calls
         if call.result_status is not None
         and call.result_status != "unobserved"
-        and normalize_call(call.tool) is not None
+        and throttle_subject(call.tool)
     ]
 
 
@@ -10638,6 +10655,68 @@ class QpTopicApplicationReference(_Strict):
         return self
 
 
+class QpTopicPetitionDocketReferenceEntry(_Strict):
+    """One hand-labeled petition with no stored questions: a case and its primary topic.
+
+    Labeled under ``qp-topic-v2`` from the ``petition-docket-extract-v1`` row a
+    labeler reads (``docs/qp-topic.md``, *Petitions with no stored questions*),
+    so a labeler can be scored against it on identical input.
+    """
+
+    case_id: str = Field(
+        description="Canonical ``<court>/<docket>`` id — joins the corpus row and the extract"
+    )
+    docket_number: str = Field(
+        description="The petition's docket number (e.g. ``25-52``) — the second half of "
+        "the key pair the reference join is checked on"
+    )
+    input_kind: Literal["docket-only"] = Field(
+        default="docket-only",
+        description="The extract shape the label was read from: the caption, court below "
+        "and docket entries alone",
+    )
+    label: QpTopicLabel = Field(description="The adjudicated primary label")
+
+
+class QpTopicPetitionDocketReference(_Strict):
+    """``data/qp-topics/qp-topic-reference-petition-dockets.json`` — the docket-only petition block.
+
+    The measurement baseline for a ``qp-topic-v2`` labeler on petitions whose
+    questions presented are not stored, kept apart from the petition reference
+    set and the application block so each stays byte-identical and each gate's
+    floors bind apart. Every member is a decided petition with a committed
+    event directory, drawn across Terms, so the block names no case the ledger
+    does not; the cell prompts still forbid predict/evaluate cells from reading
+    anything under ``data/qp-topics/``. Nothing frozen depends on it.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    vocabulary: Literal["qp-topic-v2"] = Field(
+        default="qp-topic-v2",
+        description="The label vocabulary every entry draws from",
+    )
+    extract_rule: Literal["petition-docket-extract-v1"] = Field(
+        default="petition-docket-extract-v1",
+        description="The extract rule whose rows the labels were read from",
+    )
+    cases: int = Field(
+        default=0, ge=0, description="Number of hand-labeled petitions (== len(entries))"
+    )
+    entries: list[QpTopicPetitionDocketReferenceEntry] = Field(
+        default_factory=list,
+        description="One entry per hand-labeled petition, in case_id order",
+    )
+
+    @model_validator(mode="after")
+    def _canonical(self) -> QpTopicPetitionDocketReference:
+        if self.cases != len(self.entries):
+            raise ValueError("cases must equal len(entries)")
+        ids = [entry.case_id for entry in self.entries]
+        if ids != sorted(ids) or len(set(ids)) != len(ids):
+            raise ValueError("entries must be sorted by case_id and unique")
+        return self
+
+
 class AlignmentSide(StrEnum):
     """Which party argues the conservative position in a granted merits case."""
 
@@ -11329,6 +11408,81 @@ class QpTopicApplicationPublishedEntry(QpTopicPublishedEntry):
         return self
 
 
+class QpTopicPetitionDocketPublishedEntry(QpTopicPublishedEntry):
+    """One row of the accumulating docket-only petition labels artifact.
+
+    A published label plus the extract shape it was read from, stamped by the
+    builder and never by the labeler, so a reader that pools this file with the
+    petition labels file can tell a label read from a docket from one read from
+    the petition's own questions (``docs/qp-topic.md``, *Petitions with no
+    stored questions*).
+    """
+
+    input_kind: Literal["docket-only"] = Field(
+        default="docket-only",
+        description="The extract shape the label was read from: the caption, court below "
+        "and docket entries alone",
+    )
+
+
+class QpTopicPetitionDocketLabels(_Strict):
+    """``data/qp-topics/qp-topics-petition-dockets.json`` — the ``qp-topic-v2`` docket-read labels.
+
+    The primary label for every petition labeled so far from its docket because
+    no questions presented were stored for it. A file of its own, so the
+    petition labels file and every reader of it are untouched and this frame's
+    gate binds apart. It accrues batch by batch as the other two labels files
+    do, and a reference member publishes the docket-only petition block's hand
+    label, not the labeler's. ``agreement`` and ``shadow`` describe the most
+    recent run only; ``batches`` keeps every run's figures.
+
+    A case can be in this file and, once its questions are stored and labeled,
+    in the petition labels file too: a reader takes the label read from the
+    questions where both exist. Written only when this frame's gate passes.
+    Labels here are a corpus description, not a prediction claim, and nothing
+    frozen reads them.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    vocabulary: Literal["qp-topic-v2"] = Field(
+        default="qp-topic-v2",
+        description="The label vocabulary every entry draws from",
+    )
+    extract_rule: Literal["petition-docket-extract-v1"] = Field(
+        default="petition-docket-extract-v1",
+        description="The extract rule whose rows every label was read from",
+    )
+    labeler: str = Field(
+        min_length=1,
+        description="Who assigned the most recent batch's labels — engine and model. Earlier "
+        "batches carry their own labeler in `batches`",
+    )
+    cases: int = Field(
+        default=0, ge=0, description="Labeled petitions across every batch (== len(entries))"
+    )
+    agreement: QpTopicAgreement = Field(
+        description="The most recent run's measured agreement with the docket-only petition "
+        "reference block"
+    )
+    shadow: QpTopicShadow = Field(
+        description="The most recent run's shadow-rule counts; a docket-only row carries no "
+        "text, so no rule fires"
+    )
+    batches: list[QpTopicBatchEntry] = Field(
+        default_factory=list,
+        description="One row per labeling run that contributed, in batch order",
+    )
+    entries: list[QpTopicPetitionDocketPublishedEntry] = Field(
+        default_factory=list,
+        description="One entry per labeled petition, in case_id order, across every batch",
+    )
+
+    @model_validator(mode="after")
+    def _canonical(self) -> QpTopicPetitionDocketLabels:
+        _check_labels_accrual(self.cases, self.entries, self.batches)
+        return self
+
+
 class QpTopicPolicyAreaShare(_Strict):
     """One hand-labeled policy area's agreement between the labeler and the hand labels."""
 
@@ -11688,7 +11842,7 @@ class AiCaseActivity(_Strict):
         return self
 
 
-QpTopicFrame = Literal["petitions", "applications", "alignment-sides"]
+QpTopicFrame = Literal["petitions", "applications", "petition-dockets", "alignment-sides"]
 QpTopicRunOutcome = Literal["published", "refused", "incomplete", "replicate"]
 
 
@@ -16953,7 +17107,10 @@ class McpServerConfig(_Strict):
     OAuth flow does not fit headless CI. The transport is a deployment
     concern, not a manifest property: the same pinned package runs over stdio
     (local runs) or as the cells' tokenless localhost HTTP sidecar
-    (``fedcourts mcp-serve`` + ``mcp-config --http-url``).
+    (``fedcourts mcp-serve`` + ``mcp-config --http-url``). One entry is the
+    exception to the launch shape: the pipeline's own web search server
+    (``websearch``) is a module of this package, runs as a sidecar only, and
+    its ``package`` pins the server library its dependency group installs.
     """
 
     id: str = Field(
@@ -16965,9 +17122,15 @@ class McpServerConfig(_Strict):
     )
     package: str = Field(
         description="Pinned installable, e.g. `courtlistener-api-client[mcp]==1.1.0` — "
-        "launched via `uvx --from <package> <command>` so no separate install step runs"
+        "launched via `uvx --from <package> <command>` so no separate install step runs. "
+        "For the pipeline's own `websearch` server, the pinned MCP server library its "
+        "sidecar runs with, held equal to the `sidecar` dependency group's pin"
     )
-    command: str = Field(description="The stdio server entrypoint, e.g. `courtlistener-mcp`")
+    command: str = Field(
+        description="The stdio server entrypoint, e.g. `courtlistener-mcp`; for the "
+        "pipeline's own `websearch` server, the module the sidecar runs "
+        "(`fedcourtsai.web_search`), which has no stdio form"
+    )
     token_env: str | None = Field(
         default=None,
         description="Environment variable carrying the server's API token. Unset/empty "
@@ -18114,8 +18277,10 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "term-calendar.json": TermCalendar,
     "qp-topic-reference.json": QpTopicReference,
     "qp-topic-reference-applications.json": QpTopicApplicationReference,
+    "qp-topic-reference-petition-dockets.json": QpTopicPetitionDocketReference,
     "qp-topics.json": QpTopicLabels,
     "qp-topics-applications.json": QpTopicApplicationLabels,
+    "qp-topics-petition-dockets.json": QpTopicPetitionDocketLabels,
     "alignment-side-codes.json": AlignmentSideCodes,
     "alignment-fits.json": AlignmentFits,
 }
@@ -18168,8 +18333,10 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "blinding_record": BlindingRecord,
     "qp_topic_reference": QpTopicReference,
     "qp_topic_application_reference": QpTopicApplicationReference,
+    "qp_topic_petition_docket_reference": QpTopicPetitionDocketReference,
     "qp_topics": QpTopicLabels,
     "qp_topics_applications": QpTopicApplicationLabels,
+    "qp_topics_petition_dockets": QpTopicPetitionDocketLabels,
     "qp_topic_run_spend": QpTopicRunSpend,
     "off_ledger_spend": OffLedgerSpend,
     "alignment_side_codes": AlignmentSideCodes,

@@ -317,6 +317,7 @@ SUMMARIES_BRANCH = "summaries/refresh"
 LABEL_BRANCHES: dict[str, str] = {
     "qp-topics/refresh": "data/qp-topics/qp-topics.json",
     "qp-topics/applications-refresh": "data/qp-topics/qp-topics-applications.json",
+    "qp-topics/petition-dockets-refresh": "data/qp-topics/qp-topics-petition-dockets.json",
     "merits-alignment/side-codes": "data/merits-alignment/alignment-side-codes.json",
 }
 

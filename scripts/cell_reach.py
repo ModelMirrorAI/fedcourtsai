@@ -122,6 +122,7 @@ INERT_SOURCE = frozenset(
         "ruleset_checks",
         "schedule_delivery",
         "site_status",
+        "weekly_email",
     }
 )
 SOURCE_DIR = "src/fedcourtsai/"

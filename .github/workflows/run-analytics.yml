@@ -49,8 +49,8 @@ run-name: "run-analytics: ${{ github.event_name == 'workflow_dispatch' && inputs
 #   - qp-topic-label:  run the `qp-topic-v0` topic labeler over the next batch
 #                      of the questions-presented frame the pulled corpus
 #                      carries (`docs/qp-topic.md`) and land the measured
-#                      per-case labels file as a **reviewed** PR — never
-#                      auto-merged. Also a weekly cron's job. The only mode that
+#                      per-case labels file as a PR the publish job merges
+#                      once its required checks pass. Also a weekly cron's job. The only mode that
 #                      runs an agent, so it is split into jobs: `qp-topic-extract`
 #                      holds the S3 role, produces the extract and prices the
 #                      round; the round then waits on the `review` hold
@@ -71,7 +71,15 @@ run-name: "run-analytics: ${{ github.event_name == 'workflow_dispatch' && inputs
 #                      the cap, with a weekly cron of its own. The
 #                      `qp-topic-resolve` job reads the mode (or the cron) once,
 #                      and its frame and labels-name outputs are the only places
-#                      the two frames differ.
+#                      the frames differ.
+#   - qp-topic-label-petition-dockets: the same jobs over the docket-only
+#                      petition frame under `qp-topic-v2` (`qp-corpus --frame
+#                      petition-dockets`): the listed petitions with no stored
+#                      questions presented, read from caption and docket,
+#                      measured against the docket-only petition reference
+#                      block and landed as
+#                      `data/qp-topics/qp-topics-petition-dockets.json` on a
+#                      fixed branch of its own. Dispatch only, no cron.
 #   - qp-topic-replicate / qp-topic-replicate-applications: a reference-only
 #                      replicate of the petition or application labeler
 #                      (`docs/qp-topic.md`). Dispatch only, no cron. The same
@@ -269,10 +277,13 @@ on:
     # render the same `main`; its own minute keeps the two off one runner
     # queue tick, and a dropped tick is caught up the next Monday.
     - cron: "59 12 * * 1"
-    # Weekly topic labeling, one cron per frame: the petition frame Tue 09:08
-    # UTC and the application frame Wed 09:04 UTC, the day after the Monday
-    # metrics refresh and clear of every pull window (08:47 live, 10:47 live)
-    # and of run-predict's 14:12. Each is its own minute on the repo's grid.
+    # Weekly topic labeling, one cron per frame: the petition frame Sat 09:08
+    # UTC and the application frame Sun 09:04 UTC, so a batch that
+    # auto-releases and merges unattended has the week's new filings labeled
+    # when the Monday metrics refresh and the Monday email drafts read `main`
+    # (one held for a maintainer lands when it is released), and clear of
+    # every pull window (08:47 live, 10:47 live) and of run-predict's 14:12.
+    # Each is its own minute on the repo's grid.
     # A run prices its batch and waits on the review hold unless it
     # auto-releases (`config/review-hold.yaml`), and a frame with nothing new
     # to label stands down at the extract, as does one whose open labels PR
@@ -282,8 +293,8 @@ on:
     # largely the same rows scored the same way, and it waits on a maintainer
     # while the frame's last gated run stands refused — releasing it calls for
     # a stated change.
-    - cron: "8 9 * * 2"
-    - cron: "4 9 * * 3"
+    - cron: "8 9 * * 6"
+    - cron: "4 9 * * 0"
     # Weekly merits side coding (Thu 09:14 UTC), the labeling lane's third
     # frame (`docs/merits-alignment-baseline.md`): each week's new merits grants
     # are coded within days of the grant, inside the clean check's lag, so the
@@ -335,6 +346,7 @@ on:
           - tool-usage
           - qp-topic-label
           - qp-topic-label-applications
+          - qp-topic-label-petition-dockets
           - qp-topic-replicate
           - qp-topic-replicate-applications
           - alignment-side-code
@@ -349,7 +361,7 @@ on:
           - alignment-fit
         default: corpus-stats
       label_model:
-        description: "Labeling modes only (qp-topic-label, qp-topic-label-applications, the two qp-topic-replicate modes, alignment-side-code): the agent's model."
+        description: "Labeling modes only (the three qp-topic-label modes, the two qp-topic-replicate modes, alignment-side-code): the agent's model."
         # The scheduled runs use this default too, through `qp-topic-resolve`,
         # which carries the same literal and refuses any other value.
         # A choice, not a free string: the value is spliced into the agent's own
@@ -1294,6 +1306,7 @@ jobs:
       ${{ ((github.event_name == 'schedule' && (startsWith(github.event.schedule, '8 ')
       || startsWith(github.event.schedule, '4 ') || startsWith(github.event.schedule, '14 ')))
       || inputs.mode == 'qp-topic-label' || inputs.mode == 'qp-topic-label-applications'
+      || inputs.mode == 'qp-topic-label-petition-dockets'
       || inputs.mode == 'qp-topic-replicate' || inputs.mode == 'qp-topic-replicate-applications'
       || inputs.mode == 'alignment-side-code')
       && needs.authorize.result == 'success'
@@ -1329,8 +1342,8 @@ jobs:
           scheduled=false
           replicate=false
           case "${EVENT_NAME}:${SCHEDULE}" in
-            "schedule:8 9 * * 2") mode=qp-topic-label; scheduled=true ;;
-            "schedule:4 9 * * 3") mode=qp-topic-label-applications; scheduled=true ;;
+            "schedule:8 9 * * 6") mode=qp-topic-label; scheduled=true ;;
+            "schedule:4 9 * * 0") mode=qp-topic-label-applications; scheduled=true ;;
             "schedule:14 9 * * 4") mode=alignment-side-code; scheduled=true ;;
             workflow_dispatch:*) mode="$MODE" ;;
             *) echo "::error::no labeling mode for a ${EVENT_NAME} event"; exit 1 ;;
@@ -1338,6 +1351,7 @@ jobs:
           case "$mode" in
             qp-topic-label) frame=petitions; labels=qp-topics.json ;;
             qp-topic-label-applications) frame=applications; labels=qp-topics-applications.json ;;
+            qp-topic-label-petition-dockets) frame=petition-dockets; labels=qp-topics-petition-dockets.json ;;
             qp-topic-replicate) frame=petitions; labels=qp-topics.json; replicate=true ;;
             qp-topic-replicate-applications) frame=applications; labels=qp-topics-applications.json; replicate=true ;;
             alignment-side-code) frame=alignment-sides; labels=alignment-side-codes.json ;;
@@ -1473,7 +1487,9 @@ jobs:
             ${{ needs.qp-topic-resolve.outputs.frame == 'alignment-sides'
             && 'merits-alignment/side-codes'
             || needs.qp-topic-resolve.outputs.frame == 'applications'
-            && 'qp-topics/applications-refresh' || 'qp-topics/refresh' }}
+            && 'qp-topics/applications-refresh'
+            || needs.qp-topic-resolve.outputs.frame == 'petition-dockets'
+            && 'qp-topics/petition-dockets-refresh' || 'qp-topics/refresh' }}
         run: |
           set -euo pipefail
           : > "$RUNNER_TEMP/carried-spend.txt"
@@ -2086,7 +2102,8 @@ jobs:
             not wait for a reply.
           # No `--mcp-config`: on every frame the extract is the agent's
           # entire evidentiary input (`qp-topic-v0` is text-only, and a
-          # `qp-topic-v1` application row is read from its row alone).
+          # `qp-topic-v1` application row or a `qp-topic-v2` docket-only
+          # petition row is read from its row alone).
           # Withholding the config closes the MCP half of that; the built-in
           # retrieval tools are closed on the denial flag below, since a grant
           # list leaves them reachable.
@@ -2622,6 +2639,29 @@ jobs:
             "published nothing. The qp-labels artifact holds the rows it did write."
           exit 1
 
+      # The measure step joins the labeler's lines to the extract's keys, and
+      # the extract sits in the one directory the labeler could write. So the
+      # file is held to the digest the extract job took before any agent ran:
+      # a row swapped at a constant count would otherwise carry a key the
+      # extract job never cut into a labels file that merges unattended. The
+      # absolute path keeps a `$GITHUB_PATH` shim from passing any file here.
+      - name: Hold the extract to the one the extract job cut
+        id: extract_digest
+        if: >-
+          ${{ !cancelled() && steps.pristine.outcome == 'success'
+          && env.QP_FRAME != 'alignment-sides'
+          && steps.label_lines.outputs.lines != ''
+          && steps.label_lines.outputs.lines == needs.qp-topic-extract.outputs.batch-rows }}
+        env:
+          EXTRACT_SHA256: ${{ needs.qp-topic-extract.outputs.extract-sha256 }}
+        run: |
+          set -euo pipefail
+          if [ -z "$EXTRACT_SHA256" ] || ! echo "${EXTRACT_SHA256}  ${RUNNER_TEMP}/qp-io/qp-texts.json" \
+              | /usr/bin/sha256sum --check --status; then
+            echo "::error::the extract is not the one the extract job cut; refusing to measure labels against it"
+            exit 1
+          fi
+
       # The post-label half — assert the labeler wrote its declared output,
       # measure against the reference set, publish-or-refuse, re-validate —
       # lives in the shared composite so the token-free `qp-topic`
@@ -2656,6 +2696,7 @@ jobs:
         # the file is empty and no non-zero batch size can equal zero.
         if: >-
           ${{ !cancelled() && steps.pristine.outcome == 'success'
+          && steps.extract_digest.outcome == 'success'
           && env.QP_FRAME != 'alignment-sides'
           && steps.label_lines.outputs.lines != ''
           && steps.label_lines.outputs.lines == needs.qp-topic-extract.outputs.batch-rows }}
@@ -3195,7 +3236,9 @@ jobs:
             ${{ needs.qp-topic-resolve.outputs.frame == 'alignment-sides'
             && 'merits-alignment/side-codes'
             || needs.qp-topic-resolve.outputs.frame == 'applications'
-            && 'qp-topics/applications-refresh' || 'qp-topics/refresh' }}
+            && 'qp-topics/applications-refresh'
+            || needs.qp-topic-resolve.outputs.frame == 'petition-dockets'
+            && 'qp-topics/petition-dockets-refresh' || 'qp-topics/refresh' }}
           # The sanitized measured block, as the label job staged it from the
           # measure composite's declared output.
           MEASURED_FILE: ${{ runner.temp }}/qp-publish/measured.txt
@@ -3274,6 +3317,7 @@ jobs:
           if [ "$LABELS" != true ]; then
             case "$QP_FRAME" in
               applications) frame_word=application ;;
+              petition-dockets) frame_word="docket-only petition" ;;
               alignment-sides) frame_word=side-coding ;;
               *) frame_word=petition ;;
             esac
@@ -3382,8 +3426,8 @@ jobs:
             rows_q='[.entries[] | select(.source == "labeler") | del(.policy_area, .policy_source, .policy_batch)]'
             extends='. as [$a, $b] | ($b[:($a | length)] == $a) and (($b | length) > ($a | length))'
           fi
-          # Empty on both sides for the petition and alignment-sides frames,
-          # whose rows carry no policy area.
+          # Empty on both sides for every frame but applications: no other
+          # frame's rows carry a policy area.
           areas_q='[.entries[] | select(.policy_area != null) | {case_id, policy_area, policy_source, policy_batch}]'
           if git cat-file -e "origin/main:${LABELS_DIR}/${LABELS_NAME}" 2>/dev/null; then
             git show "origin/main:${LABELS_DIR}/${LABELS_NAME}" > "$RUNNER_TEMP/landed.json"
@@ -3514,6 +3558,10 @@ jobs:
               title="data(qp-topics): application batch ${batch} — ${labeled} new qp-topic-v1 label(s) by ${LABELER} (${cases} total) (run ${GITHUB_RUN_ID})${mark}"
               lead="Batch ${batch} of the \`qp-topic-v1\` application frame, by \`${LABELER}\` from the \`application-extract-v1\` rows (caption, court below, pre-disposition docket entries, and the stored application text where there is one): ${labeled} new label(s), bringing the application artifact to ${cases}."
               meaning="The figures are agreement with the application reference block's adjudicated labels, **not** accuracy, and they are in-sample: the labeler applies register rules that were fitted to this same block, and the block's labels are the majority of three blind raters that are instances of the labeler's own model, so their errors and the labeler's are correlated. Do not quote them as an agreement rate until an independent rater has checked them. The pooled rate over-weights \`application-text\` rows against the frame, so the block above splits it by \`input_kind\`. The *Applications* section of \`docs/qp-topic.md\` has the rest."
+            elif [ "$QP_FRAME" = petition-dockets ]; then
+              title="data(qp-topics): docket-only petition batch ${batch} — ${labeled} new qp-topic-v2 label(s) by ${LABELER} (${cases} total) (run ${GITHUB_RUN_ID})${mark}"
+              lead="Batch ${batch} of the \`qp-topic-v2\` docket-only petition frame, by \`${LABELER}\` from the \`petition-docket-extract-v1\` rows (caption, court below and pre-disposition docket entries of a listed petition with no stored questions presented): ${labeled} new label(s), bringing the docket-only petition artifact to ${cases}."
+              meaning="The figures are agreement with the docket-only petition reference block's majority labels, **not** accuracy: the block's labels are the majority of three blind raters that are instances of the labeler's own model, so their errors and the labeler's are correlated. Do not quote them as an agreement rate until an independent rater has checked them. A label read from a docket is coarser than one read from the questions, and a row here yields to the petition's \`qp-topics.json\` label once its questions are stored. The *Petitions with no stored questions* section of \`docs/qp-topic.md\` has the rest."
             else
               title="data(qp-topics): batch ${batch} — ${labeled} new qp-topic-v0 label(s) by ${LABELER} (${cases} total) (run ${GITHUB_RUN_ID})${mark}"
               lead="Batch ${batch} of the \`qp-topic-v0\` labeling frame, by \`${LABELER}\` from the stored questions-presented text alone: ${labeled} new label(s), bringing the artifact to ${cases}."

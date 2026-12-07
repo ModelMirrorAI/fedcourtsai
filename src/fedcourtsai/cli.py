@@ -97,6 +97,8 @@ from . import (
     term_calendar,
     tool_reach,
     tool_usage,
+    web_search,
+    web_search_spend,
     window_records,
     write_confinement,
 )
@@ -129,7 +131,13 @@ from .backtest import (
     run_backtest,
     select_backtest_set,
 )
-from .buttondown import API_KEY_ENV, ButtondownError, make_client, post_draft
+from .buttondown import (
+    API_KEY_ENV,
+    ButtondownError,
+    make_client,
+    post_draft,
+    post_draft_for_tags,
+)
 from .cell_access import AccessHit, AccessKind, audit_cell_access
 from .cert_backtest import (
     CERT_BACKTEST_SCOPES,
@@ -323,7 +331,7 @@ from .ops import (
     summarize_substance,
     summarize_trigger_issues,
 )
-from .paths import CasePaths, EventPaths
+from .paths import CasePaths, EventPaths, court_cases_dir
 from .pipeline import (
     ai_candidates,
     ai_follow_ons,
@@ -522,6 +530,11 @@ from .pipeline.party import (
     party_census,
 )
 from .pipeline.party_rates import DEFAULT_RATES_RULE, party_rates
+from .pipeline.petition_docket_topics import (
+    PETITION_DOCKET_EXTRACT_RULE,
+    PetitionDocketRow,
+    petition_docket_extract,
+)
 from .pipeline.policy_area import policy_areas, policy_source
 from .pipeline.pull import (
     BACKLOG_MAX_POLL_AGE_DAYS,
@@ -687,6 +700,8 @@ from .schemas import (
     QpTopicFrame,
     QpTopicLabelEntry,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
+    QpTopicPetitionDocketReference,
     QpTopicReference,
     QpTopicReplicate,
     QpTopicRunOutcome,
@@ -794,6 +809,17 @@ from .vote_writer import (
     stamp_order_votes,
     vote_docket_numbers,
     vote_plan,
+)
+from .weekly_email import (
+    AI_CASES_TAG,
+    COURT_TAG,
+    FORECASTS_TAG,
+    WeeklyEmail,
+    build_weekly_email,
+    render_for,
+    render_personas,
+    render_weekly_email,
+    weekly_email_subject,
 )
 from .withheld_alarm import post_withheld_alarm
 
@@ -9287,7 +9313,7 @@ def _work_tree_root() -> Path | None:
 
 
 def _policy_batch(
-    frame: Sequence[QpExtractRow | ApplicationExtractRow],
+    frame: Sequence[QpExtractRow | ApplicationExtractRow | PetitionDocketRow],
     topic_batch: Sequence[str],
     artifact: QpTopicApplicationLabels | None,
 ) -> PolicyBatch:
@@ -9329,13 +9355,14 @@ def _with_policy(
     return [replace(row, policy_row=False) for row in batch]
 
 
-def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR0912, PLR0915 - one refusal per state
+def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow, PetitionDocketRow)](  # noqa: PLR0912, PLR0915 - one refusal per state
     frame: Sequence[Row],
     *,
     data_root: Path,
     out: Path,
     scope: str,
     applications: bool = False,
+    petition_dockets: bool = False,
     converged_ok: bool = False,
     reference_only: bool = False,
 ) -> list[Row] | None:
@@ -9360,7 +9387,10 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
 
     ``applications`` cuts the application frame's batch by the same rule, from
     the application reference block and the application labels artifact,
-    stratified on Term alone.
+    stratified on Term alone. ``petition_dockets`` cuts the docket-only petition
+    frame's, from its reference block and its labels artifact, on the petition
+    frame's strata but filled newest Term first, which its sidecar records as
+    ``order``.
 
     ``reference_only`` cuts a replicate batch instead: the in-frame reference
     rows alone, with no fill. Neither stand-down applies to it — a replicate
@@ -9371,6 +9401,8 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
     reference_file = (
         qp_topics.application_reference_path(data_root)
         if applications
+        else qp_topics.petition_docket_reference_path(data_root)
+        if petition_dockets
         else qp_topics.reference_path(data_root)
     )
     if not reference_file.is_file():
@@ -9382,7 +9414,7 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             err=True,
         )
         raise typer.Exit(code=1)
-    reference: QpTopicReference | QpTopicApplicationReference
+    reference: QpTopicReference | QpTopicApplicationReference | QpTopicPetitionDocketReference
     labeled: set[str] = set()
     application_labels: QpTopicApplicationLabels | None = None
     if applications:
@@ -9392,6 +9424,17 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             application_labels = read_model(labels_file, QpTopicApplicationLabels)
             labeled = {e.case_id for e in application_labels.entries}
         stratum, seed = qp_topics.application_stratum_key, qp_topics.APPLICATION_BATCH_ORDER_SEED
+    elif petition_dockets:
+        reference = read_model(reference_file, QpTopicPetitionDocketReference)
+        labels_file = qp_topics.petition_docket_labels_path(data_root)
+        if labels_file.is_file():
+            labeled = {
+                e.case_id for e in read_model(labels_file, QpTopicPetitionDocketLabels).entries
+            }
+        stratum, seed = (
+            qp_topics.petition_stratum_key,
+            qp_topics.PETITION_DOCKET_BATCH_ORDER_SEED,
+        )
     else:
         reference = read_model(reference_file, QpTopicReference)
         labels_file = qp_topics.labels_path(data_root)
@@ -9406,6 +9449,7 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             stratum=stratum,
             seed=seed,
             reference_only=reference_only,
+            newest_first=petition_dockets,
         )
     except qp_topics.QpTopicError as exc:
         typer.echo(f"qp-corpus: {exc}", err=True)
@@ -9428,6 +9472,19 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             "a labeling run over this frame would be refused at the gate whatever it "
             "labeled. Nothing was written. A reference application leaves the frame when "
             "the live slice drops it or its ask is re-read as an extension.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    if batch.reference_covered < qp_topics.COVERAGE_FLOOR and petition_dockets:
+        typer.echo(
+            f"qp-corpus: only {batch.reference_rows} of {batch.reference_total} docket-only "
+            f"petition reference case(s) are in the frame ({batch.reference_covered:.1%}), "
+            f"under the {qp_topics.COVERAGE_FLOOR:.0%} coverage floor `fedcourts qp-topics` "
+            "enforces — a labeling run over this frame would be refused at the gate whatever "
+            "it labeled. Nothing was written. A reference petition leaves this frame when its "
+            "questions presented are stored or its case directory is no longer under the "
+            "data root; the block then "
+            "needs a reviewed redraw.",
             err=True,
         )
         raise typer.Exit(code=1)
@@ -9485,6 +9542,8 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
     selected = set(batch.case_ids)
     rows = [row for row in frame if row.case_id in selected]
     metadata = qp_topics.batch_metadata(batch, seed=seed)
+    if petition_dockets:
+        metadata["order"] = "newest-term-first"
     if policy is not None:
         rows = cast(Any, _with_policy(rows, frame, policy))
         # `rows` is the whole extract, the count the label step holds the
@@ -9508,7 +9567,15 @@ def _labeling_batch[Row: (QpExtractRow, ApplicationExtractRow)](  # noqa: PLR091
             "row(s) alone, no fill; the run measures the labeler and publishes nothing",
             err=True,
         )
-    typer.echo(qp_topics.render_batch(batch), err=True)
+    typer.echo(
+        qp_topics.render_batch(
+            batch,
+            seed=seed,
+            strata="Term" if applications else "Term x fee class",
+            newest_first=petition_dockets,
+        ),
+        err=True,
+    )
     if policy is not None and policy.held is not None:
         typer.echo(
             f"qp-corpus: policy areas owed on {policy.owed} row(s) but none asked for: "
@@ -9849,11 +9916,13 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
         ),
     ] = False,
     frame: Annotated[
-        Literal["petitions", "applications"],
+        Literal["petitions", "applications", "petition-dockets"],
         typer.Option(
             help="`petitions`: the questions-presented frame (qp-topic-v0). "
             "`applications`: the live slice's non-extension application dockets "
-            "(qp-topic-v1), pre-disposition text only. Both are batched.",
+            "(qp-topic-v1), pre-disposition text only. `petition-dockets`: the "
+            "petitions with a committed case directory and no stored questions "
+            "(qp-topic-v2), read from the docket. All are batched.",
         ),
     ] = "petitions",
     converged_ok: Annotated[
@@ -9946,7 +10015,18 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
     two states, and prints its coverage by Term, ask and input kind to stderr.
     ``--all`` does not combine with it.
 
-    **``--reference-only``** cuts a **replicate** batch on either frame: the
+    **``--frame petition-dockets``** extracts the docket-only petition frame a
+    ``qp-topic-v2`` labeler reads
+    (:mod:`~fedcourtsai.pipeline.petition_docket_topics`): the petitions with a
+    committed case directory under the data root whose questions presented
+    are not stored, each row carrying the caption, the court below and the
+    docket entries dated before the Court's answer. It is batched by the same
+    rule against the docket-only petition reference block and its own labels
+    artifact, stratified on Term and fee class, and refuses the same two
+    states. Neither ``--all`` nor ``--reference-only`` combines with it.
+
+    **``--reference-only``** cuts a **replicate** batch on the petition or the
+    application frame: the
     reference rows the frame holds and nothing else, for the reference-only
     replicate mode that measures how far one labeler's agreement moves between
     runs on identical inputs (``docs/qp-topic.md``). The coverage floor still
@@ -9982,6 +10062,15 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
             converged_ok=converged_ok,
             reference_only=reference_only,
         )
+        return
+    if frame == "petition-dockets":
+        if all_texts or reference_only:
+            typer.echo(
+                "qp-corpus: neither --all nor --reference-only cuts the petition-dockets frame",
+                err=True,
+            )
+            raise typer.Exit(code=2)
+        _qp_corpus_petition_dockets(settings, corpus_db, out, converged_ok=converged_ok)
         return
     db_path = corpus_db if corpus_db is not None else corpus.corpus_db_path(settings.corpus_root)
     if not db_path.is_file():
@@ -10063,6 +10152,63 @@ def qp_corpus(  # noqa: PLR0912 - a CLI entrypoint; each exit is one documented 
             err=True,
         )
     typer.echo(f"qp-corpus: {len(rows)} question(s) presented ({scope}) -> {out}")
+
+
+def _qp_corpus_petition_dockets(
+    settings: Settings, corpus_db: Path | None, out: Path, *, converged_ok: bool = False
+) -> None:
+    """``qp-corpus --frame petition-dockets``: the docket-only petition extract, batched."""
+    db_path = corpus_db if corpus_db is not None else corpus.corpus_db_path(settings.corpus_root)
+    backend = "local" if corpus_db is not None else settings.corpus_backend
+    if backend != "ranged" and not db_path.is_file():
+        typer.echo(f"qp-corpus: no corpus at {db_path} (run `fedcourts corpus-pull`)", err=True)
+        raise typer.Exit(code=1)
+    # The frame is held to the petitions a published surface lists: the ones
+    # with a committed event directory.
+    listed_root = court_cases_dir(settings.data_root, "scotus")
+    listed = (
+        {f"scotus/{entry.name}" for entry in listed_root.iterdir() if entry.is_dir()}
+        if listed_root.is_dir()
+        else set()
+    )
+    try:
+        with corpus.connect_readonly(db_path, backend=backend) as conn:
+            extract = petition_docket_extract(conn, case_ids=listed)
+    except Exception as exc:
+        # Broad for the reason the petition frame's read is: a content-store
+        # transport failure surfaces as whatever the client raises.
+        typer.echo(f"qp-corpus: cannot read stored payloads for {db_path}: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if not extract.rows:
+        typer.echo(
+            f"qp-corpus: no listed petition without stored questions in {db_path} "
+            f"({len(listed)} listed case(s), {extract.with_questions} with stored questions)",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    typer.echo(
+        f"qp-corpus: {PETITION_DOCKET_EXTRACT_RULE}; {len(extract.rows)} docket-only row(s) of "
+        f"{len(listed)} listed case(s); {extract.with_questions} with stored questions and "
+        f"{extract.duplicate_rows} duplicate row(s) left out; {extract.decided_unread} decided "
+        f"row(s) with no disposition read on the docket; {extract.caption_only} with no entry "
+        "to read",
+        err=True,
+    )
+    for term, count in sorted(extract.coverage.items(), key=lambda item: item[0] or 0):
+        typer.echo(f"  OT{term if term is not None else '?'}: {count}", err=True)
+    rows = _labeling_batch(
+        extract.rows,
+        data_root=settings.data_root,
+        out=out,
+        scope="listed petitions with no stored questions presented",
+        petition_dockets=True,
+        converged_ok=converged_ok,
+    )
+    if rows is None:
+        typer.echo("qp-corpus: nothing owed in this frame; standing down (--converged-ok)")
+        return
+    write_raw_json(out, [row.as_json() for row in rows])
+    typer.echo(f"qp-corpus: {len(rows)} petition(s) -> {out}")
 
 
 def _qp_corpus_applications(
@@ -10156,11 +10302,13 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         ),
     ] = None,
     frame: Annotated[
-        Literal["petitions", "applications"],
+        Literal["petitions", "applications", "petition-dockets"],
         typer.Option(
             help="Which frame the extract labels: `petitions` measures against the "
             "reference set and accrues qp-topics.json; `applications` measures against "
-            "the application reference block and accrues qp-topics-applications.json.",
+            "the application reference block and accrues qp-topics-applications.json; "
+            "`petition-dockets` measures against the docket-only petition block and "
+            "accrues qp-topics-petition-dockets.json.",
         ),
     ] = "petitions",
     agreement_out: Annotated[
@@ -10254,6 +10402,9 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
     """
     settings = get_settings()
     if replicate_out is not None:
+        if frame == "petition-dockets":
+            typer.echo("qp-topics: the petition-dockets frame has no replicate mode", err=True)
+            raise typer.Exit(code=2)
         if prompt_file is None:
             typer.echo("qp-topics: --replicate-out needs --prompt-file", err=True)
             raise typer.Exit(code=2)
@@ -10269,6 +10420,11 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         return
     if frame == "applications":
         _qp_topics_applications(settings, labels, texts, labeler, out, frame_rows, agreement_out)
+        return
+    if frame == "petition-dockets":
+        _qp_topics_petition_dockets(
+            settings, labels, texts, labeler, out, frame_rows, agreement_out
+        )
         return
     reference_path = qp_topics.reference_path(settings.data_root)
     if not reference_path.is_file():
@@ -10295,6 +10451,75 @@ def qp_topics_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
         write_json(agreement_out, artifact.agreement)
     _report_labels_run(artifact, reference_name="the reference set")
     destination = out if out is not None else qp_topics.labels_path(settings.data_root)
+    write_json(destination, artifact)
+    typer.echo(f"qp-topics: gate passed -> {destination}")
+
+
+def _listed_petition(listed: Path, case_id: str, docket_number: str) -> bool:
+    """Whether an extract row names a SCOTUS case directory and a readable docket number."""
+    court, _, docket_id = case_id.partition("/")
+    if court != "scotus" or not docket_id.isascii() or not docket_id.isdigit():
+        return False
+    if parse_scotus_docket_number(corpus.strip_docket_annotation(docket_number)) is None:
+        return False
+    return (listed / docket_id).is_dir()
+
+
+def _qp_topics_petition_dockets(
+    settings: Settings,
+    labels: Path,
+    texts: Path,
+    labeler: str,
+    out: Path | None,
+    frame_rows: int | None,
+    agreement_out: Path | None = None,
+) -> None:
+    """``qp-topics --frame petition-dockets``: measure a docket-only batch and accrue it."""
+    reference_path = qp_topics.petition_docket_reference_path(settings.data_root)
+    if not reference_path.is_file():
+        typer.echo(f"qp-topics: no docket-only petition block at {reference_path}", err=True)
+        raise typer.Exit(code=1)
+    prior_path = qp_topics.petition_docket_labels_path(settings.data_root)
+    prior = read_model(prior_path, QpTopicPetitionDocketLabels) if prior_path.is_file() else None
+    try:
+        # Every row of this frame is docket-only; a row of any other shape is
+        # the wrong extract for this command.
+        kinds = set(qp_topics.read_input_kinds(texts).values())
+        if kinds - {"docket-only"}:
+            raise qp_topics.QpTopicError(
+                f"{texts}: not a petition-dockets extract (input kinds {sorted(kinds)})"
+            )
+        extract = qp_topics.read_texts(texts)
+        # The frame is the listed petitions, and the extract is a file the
+        # labeler could have rewritten: a row is published only where its
+        # case has a directory under the data root and its docket number
+        # reads as one, so the labels file names nothing the tree does not.
+        listed = court_cases_dir(settings.data_root, "scotus")
+        unlisted = sorted(
+            case_id
+            for case_id, row in extract.items()
+            if not _listed_petition(listed, case_id, row.docket_number)
+        )
+        if unlisted:
+            raise qp_topics.QpTopicError(
+                f"{texts}: {len(unlisted)} row(s) name no listed petition "
+                f"(first: {unlisted[0][:80]!r})"
+            )
+        artifact = qp_topics.build_petition_docket_labels(
+            entries=qp_topics.read_label_lines(labels),
+            texts=extract,
+            reference=read_model(reference_path, QpTopicPetitionDocketReference),
+            labeler=labeler,
+            prior=prior,
+            frame_rows=frame_rows,
+        )
+    except qp_topics.QpTopicError as exc:
+        typer.echo(f"qp-topics: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if agreement_out is not None:
+        write_json(agreement_out, artifact.agreement)
+    _report_labels_run(artifact, reference_name="the docket-only petition block")
+    destination = out if out is not None else prior_path
     write_json(destination, artifact)
     typer.echo(f"qp-topics: gate passed -> {destination}")
 
@@ -10446,7 +10671,9 @@ def _qp_topics_replicate(
 
 
 def _report_labels_run(
-    artifact: QpTopicLabels | QpTopicApplicationLabels, *, reference_name: str
+    artifact: QpTopicLabels | QpTopicApplicationLabels | QpTopicPetitionDocketLabels,
+    *,
+    reference_name: str,
 ) -> None:
     """Print one labeling run's measured block, and exit non-zero below the gate."""
     batch = artifact.batches[-1]
@@ -10466,7 +10693,7 @@ def _report_labels_run(
             artifact.agreement,
             against="the v0 reference rater"
             if isinstance(artifact, QpTopicLabels)
-            else "the application reference block",
+            else reference_name,
         )
     )
     typer.echo(
@@ -13023,6 +13250,46 @@ def tool_reach_command(
         raise typer.Exit(3)
 
 
+@app.command("web-search-spend")
+def web_search_spend_command(
+    month: Annotated[
+        str | None,
+        typer.Option(help="The calendar month to count, YYYY-MM (UTC). Default: this month."),
+    ] = None,
+    warn_usd: Annotated[
+        float, typer.Option(help="The month's estimated spend that counts as over.")
+    ] = web_search_spend.MONTHLY_WARN_USD,
+    markdown_out: Annotated[
+        Path | None, typer.Option(help="Also write the Markdown report to this file.")
+    ] = None,
+    check: Annotated[
+        bool, typer.Option("--check", help="Exit 1 when the estimate passes --warn-usd.")
+    ] = False,
+) -> None:
+    """Estimate one month's web search sidecar spend from the committed logs.
+
+    Counts the sidecar searches in every committed ``retrieval_log.json``
+    whose run id falls in the month, predictor and evaluator cells alike, and
+    prices them at ``web_search_spend.USD_PER_SEARCH``. The level is a
+    warning: nothing limits a search for passing it, and the search provider's
+    dashboard is the bill. Reads ``data/`` only, so it runs offline.
+    """
+    chosen = month or datetime.now(UTC).strftime("%Y-%m")
+    try:
+        spend = web_search_spend.build_web_search_spend(
+            get_settings().data_root, chosen, warn_usd=warn_usd
+        )
+    except ValueError as exc:
+        typer.echo(f"web-search-spend: {exc}", err=True)
+        raise typer.Exit(2) from None
+    markdown = web_search_spend.render_web_search_spend(spend)
+    if markdown_out is not None:
+        write_text(markdown_out, markdown)
+    typer.echo(markdown)
+    if check and spend.over:
+        raise typer.Exit(1)
+
+
 @app.command("tool-probe-check")
 def tool_probe_check_command(
     log: Annotated[
@@ -13047,8 +13314,10 @@ def tool_probe_check_command(
     for family in tool_reach.FAMILIES:
         typer.echo(f"- `{family}`: {'no call' if family in missing else 'called'}")
     if missing:
+        # `str()`, not `.value`: the models use `use_enum_values`, so a parsed
+        # log carries the engine as a plain string.
         typer.echo(
-            f"tool-probe-check: {parsed.engine.value} made no call in: {', '.join(missing)}",
+            f"tool-probe-check: {parsed.engine!s} made no call in: {', '.join(missing)}",
             err=True,
         )
         raise typer.Exit(1)
@@ -19261,6 +19530,154 @@ def post_ai_cases_update_cmd(
     typer.echo(f"post-ai-cases-update: {start} to {end}: {verb} {draft.email_id}{where}")
 
 
+def _weekly_email(week: str, command: str) -> tuple[str, WeeklyEmail]:
+    """The chosen week's combined email, or a usage exit on a week that does not parse."""
+    settings = get_settings()
+    chosen = week or last_complete_week(datetime.now(UTC))
+    try:
+        week_bounds(chosen)
+    except ValueError as exc:
+        typer.echo(f"{command}: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    watchlist = _ai_cases_watchlist(settings.config_root)
+    return chosen, build_weekly_email(settings.data_root, chosen, watchlist)
+
+
+@app.command("weekly-email")
+def weekly_email_cmd(
+    *,
+    week: Annotated[
+        str,
+        typer.Option(
+            help="ISO week to render, as YYYY-Www; defaults to the last complete week (UTC)."
+        ),
+    ] = "",
+    tags: Annotated[
+        str,
+        typer.Option(
+            help="Render what a subscriber carrying these tags receives, as a comma-separated "
+            "list of tag names; omit to print the template Buttondown is given."
+        ),
+    ] = "",
+    personas: Annotated[
+        bool,
+        typer.Option(
+            "--personas",
+            help="Print what each kind of subscriber receives, each section's tag alone "
+            "and all of them, one collapsed block per persona.",
+        ),
+    ] = False,
+) -> None:
+    """Render the combined weekly email, whose sections show by the reader's tags.
+
+    Read-only and deterministic: the same tree and week render the same bytes.
+    Without an option it prints the template; ``--tags`` and ``--personas``
+    print what readers receive from it. Exits 3 on a week no feed reported on.
+    """
+    if tags.strip() and personas:
+        typer.echo("weekly-email: give at most one of --tags and --personas.", err=True)
+        raise typer.Exit(code=2)
+    chosen, email = _weekly_email(week, "weekly-email")
+    if email.empty:
+        typer.echo(f"weekly-email: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    if personas:
+        typer.echo(render_personas(email), nl=False)
+        return
+    body = render_weekly_email(email)
+    if tags.strip():
+        carried = {name.strip() for name in tags.split(",") if name.strip()}
+        typer.echo(render_for(body, carried), nl=False)
+        return
+    typer.echo(body, nl=False)
+
+
+@app.command("post-weekly-email")
+def post_weekly_email_cmd(
+    *,
+    court_tag_id: Annotated[
+        str,
+        typer.Option("--court-tag-id", help=f"Buttondown id of the `{COURT_TAG}` tag."),
+    ] = "",
+    forecasts_tag_id: Annotated[
+        str,
+        typer.Option("--forecasts-tag-id", help=f"Buttondown id of the `{FORECASTS_TAG}` tag."),
+    ] = "",
+    ai_cases_tag_id: Annotated[
+        str,
+        typer.Option("--ai-cases-tag-id", help=f"Buttondown id of the `{AI_CASES_TAG}` tag."),
+    ] = "",
+    week: Annotated[
+        str,
+        typer.Option(
+            help="ISO week to post, as YYYY-Www; defaults to the last complete week (UTC)."
+        ),
+    ] = "",
+    dry_run: Annotated[
+        bool,
+        typer.Option(
+            "--dry-run", help="Render the subject and body and print them; contact nothing."
+        ),
+    ] = False,
+) -> None:
+    """Create the week's combined email as one Buttondown draft for the three tags' subscribers.
+
+    One draft whose sections show by the reader's tags, addressed to the
+    subscribers carrying the tag of any section the week has. Draft only: a
+    person reads it and presses send in Buttondown. Idempotent per week. Exits 3
+    on a week no feed reported on, 2 on a bad week, a missing key or a missing
+    tag id for a section the week has, 1 when Buttondown refuses. The key is
+    read from the environment and never printed.
+    """
+    chosen, email = _weekly_email(week, "post-weekly-email")
+    if email.empty:
+        typer.echo(f"post-weekly-email: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    given = {
+        COURT_TAG: court_tag_id.strip(),
+        FORECASTS_TAG: forecasts_tag_id.strip(),
+        AI_CASES_TAG: ai_cases_tag_id.strip(),
+    }
+    missing = [tag for tag in email.tags if not given[tag]]
+    if missing and not dry_run:
+        typer.echo(
+            f"post-weekly-email: no tag id given for {', '.join(missing)}; "
+            "refusing a draft some of its readers would not be addressed by.",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    subject = weekly_email_subject(email)
+    try:
+        body = render_weekly_email(email)
+    except ValueError as exc:
+        typer.echo(f"post-weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if dry_run:
+        typer.echo(f"Subject: {subject}\nTags: {', '.join(email.tags)}\n\n{body}", nl=False)
+        return
+    api_key = os.environ.get(API_KEY_ENV, "")
+    if not api_key.strip():
+        typer.echo(f"post-weekly-email: the {API_KEY_ENV} environment variable is unset.", err=True)
+        raise typer.Exit(code=2)
+    try:
+        with make_client(api_key) as client:
+            draft = post_draft_for_tags(
+                client,
+                subject=subject,
+                body=body,
+                tag_ids=[given[tag] for tag in email.tags],
+            )
+    except ButtondownError as exc:
+        typer.echo(f"post-weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    verb = "created draft" if draft.created else f"already present ({draft.status})"
+    where = f" {draft.url}" if draft.url else ""
+    sections = ", ".join(email.tags)
+    typer.echo(
+        f"post-weekly-email: {chosen}: {verb} {draft.email_id}{where} (sections: {sections})"
+    )
+
+
 @app.command("daily-digest")
 def daily_digest(
     *,
@@ -19428,6 +19845,15 @@ def mcp_config_cmd(
             "holds it)."
         ),
     ] = None,
+    sidecar: Annotated[
+        bool,
+        typer.Option(
+            "--sidecar",
+            help="Emit every resolved server that runs as a localhost sidecar at "
+            "its own sidecar URL, so the caller names no server: what the cell "
+            "workflows pass. An --http-url for the same id wins.",
+        ),
+    ] = False,
 ) -> None:
     """Emit one engine's MCP client config from the versioned tool manifest.
 
@@ -19476,6 +19902,8 @@ def mcp_config_cmd(
     if unknown:
         typer.echo(f"--http-url names no resolved manifest server: {', '.join(unknown)}", err=True)
         raise typer.Exit(code=2)
+    if sidecar:
+        http_urls = {**mcp.sidecar_urls(servers), **http_urls}
     if engine == "claude-code":
         typer.echo(mcp.claude_mcp_config(servers, http_urls=http_urls), nl=False)
     elif engine == "codex":
@@ -19499,10 +19927,34 @@ def mcp_serve(
         str, typer.Option(help="Manifest id of the server to run.")
     ] = "courtlistener",
     port: Annotated[
-        int, typer.Option(help="Loopback port to serve on.")
-    ] = mcp.MCP_SIDECAR_DEFAULT_PORT,
+        int | None,
+        typer.Option(help="Loopback port to serve on. Default: the server's own sidecar port."),
+    ] = None,
+    context: Annotated[
+        Path | None,
+        typer.Option(
+            help="The cell's record/context.json. Read by the web search server "
+            "alone, which takes its date bound from the cell's mode and cutoff."
+        ),
+    ] = None,
+    unbounded: Annotated[
+        bool,
+        typer.Option(
+            "--unbounded",
+            help="Web search server only: serve with no date bound and no cell "
+            "context, for a judge or a probe, neither of which forecasts.",
+        ),
+    ] = False,
 ) -> None:
     """Run one manifest server as the tokenless HTTP sidecar (foreground).
+
+    The web search server (``--server websearch``) is this package's own and
+    needs to know what its cell may see: ``--context`` names the cell's
+    ``record/context.json``, from which a replay cell's searches are bounded to
+    pages published before its cutoff, and a context that cannot be read is
+    refused rather than served unbounded. ``--unbounded`` is for a judge,
+    which holds the outcome it grades against, and for a probe with no cell
+    behind it.
 
     The write side of ``mcp-config --http-url``: the cell workflows launch
     this as a background step whose env holds the server's API token, so the
@@ -19534,8 +19986,27 @@ def mcp_serve(
     if entry is None:
         typer.echo(f"{role} '{actor}' has no manifest server '{server}'", err=True)
         raise typer.Exit(code=2)
+    if port is None:
+        port = mcp.SIDECAR_PORTS.get(entry.id, mcp.MCP_SIDECAR_DEFAULT_PORT)
+    is_web_search = entry.id == ids.WEB_SEARCH_SERVER_ID
+    if not is_web_search and (context is not None or unbounded):
+        typer.echo("--context and --unbounded apply to the web search server only", err=True)
+        raise typer.Exit(code=2)
     try:
-        command, args, env = mcp.http_sidecar_launch(entry, port=port)
+        if is_web_search:
+            if (context is None) == (not unbounded):
+                typer.echo(
+                    "the web search server needs exactly one of --context, --unbounded", err=True
+                )
+                raise typer.Exit(code=2)
+            bound = (
+                web_search.FORWARD
+                if context is None
+                else web_search.bound_from_context_file(context)
+            )
+            command, args, env = mcp.web_search_sidecar_launch(entry, bound, port=port)
+        else:
+            command, args, env = mcp.http_sidecar_launch(entry, port=port)
     except ValueError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
@@ -26263,9 +26734,18 @@ def corpus_integration_case(
 @app.command("mcp-integration-check")
 def mcp_integration_check(
     url: Annotated[
+        str | None,
+        typer.Option(
+            help="The MCP endpoint to probe. Default: the localhost URL of --server's sidecar."
+        ),
+    ] = None,
+    server: Annotated[
         str,
-        typer.Option(help="The MCP endpoint to probe (the tokenless sidecar's localhost URL)."),
-    ] = f"http://127.0.0.1:{mcp.MCP_SIDECAR_DEFAULT_PORT}/mcp",
+        typer.Option(
+            help="The manifest server the endpoint serves; its recorded tools are the "
+            "ones compared. The web search server is also sent one search."
+        ),
+    ] = "courtlistener",
     budget_seconds: Annotated[
         float, typer.Option(help="Wall-clock budget for the whole probe.")
     ] = 120.0,
@@ -26277,7 +26757,7 @@ def mcp_integration_check(
         ),
     ] = None,
 ) -> None:
-    """Probe the CourtListener MCP sidecar; fail unless it hands out tools.
+    """Probe one MCP sidecar; fail unless it hands out its recorded tools.
 
     The integration-test workflow's mcp-sidecar scenario: a minimal MCP client
     completes the streamable-HTTP handshake (``initialize`` +
@@ -26292,21 +26772,55 @@ def mcp_integration_check(
     snapshots and is captured by hand at pin time, so this is what stops a
     version bump from leaving it silently wrong.
 
-    Exits 2 when the endpoint cannot be probed at all (a setup problem), 1
-    when the protocol disappoints (no server name, no tools), the manifest has
-    drifted from the server, or the budget blows.
+    ``--server websearch`` probes the web search sidecar instead and adds one
+    billed search through it, which is the only step that reaches the search
+    provider: it fails when the provider refuses the request (an HTTP 4xx: a
+    wrong request shape or a wrong key) or no result comes back, and passes
+    with a ``NOT VERIFIED`` detail and a workflow warning when the sidecar
+    holds no key or the provider is down, since that proves nothing either
+    way. The summary carries counts, never result text.
+
+    Exits 2 when the endpoint cannot be probed at all or ``--server`` names no
+    sidecar (a setup problem), 1 when the protocol disappoints (no server
+    name, no tools), the manifest has drifted from the server, the search
+    fails, or the budget blows.
     """
+    if server not in mcp.SIDECAR_PORTS:
+        typer.echo(f"--server {server!r} is not one of {sorted(mcp.SIDECAR_PORTS)}", err=True)
+        raise typer.Exit(code=2)
     expected: list[str] = []
     registry = get_settings().config_root / "predictors.yaml"
     if registry.exists():
-        expected = sorted({tool for server in load_mcp_servers(registry) for tool in server.tools})
+        expected = sorted(
+            {
+                tool
+                for entry in load_mcp_servers(registry)
+                if entry.id == server
+                for tool in entry.tools
+            }
+        )
+    call = None
+    if server == ids.WEB_SEARCH_SERVER_ID:
+        call = integration_check.McpToolCall(
+            tool=web_search.WEB_SEARCH_TOOL,
+            arguments={"query": web_search.PROBE_QUERY, "max_results": 3},
+            grade=web_search.grade_probe_answer,
+        )
     try:
         report = integration_check.run_mcp_check(
-            mcp_url=url, budget_seconds=budget_seconds, expected_tools=expected
+            mcp_url=url or f"http://127.0.0.1:{mcp.SIDECAR_PORTS[server]}/mcp",
+            budget_seconds=budget_seconds,
+            expected_tools=expected,
+            call=call,
         )
     except integration_check.McpProbeError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
+    for step in report.steps:
+        if step.ok and step.detail.startswith(web_search.PROBE_UNVERIFIED):
+            # A workflow command: a green probe that reached no provider must
+            # not read as a verified one.
+            typer.echo(f"::warning::web search probe: {step.detail}", err=True)
     _finish_integration_report(report, summary_out)
 
 
@@ -26432,7 +26946,8 @@ def local_cascade(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map 1:1
     real headless agents against the same env-var + prompt contract the workflows use;
     auth is inherited from the environment (``ANTHROPIC_API_KEY`` or the subscription
     ``CLAUDE_CODE_OAUTH_TOKEN`` from ``claude setup-token`` for Claude,
-    ``OPENAI_API_KEY`` for Codex, ``GEMINI_API_KEY`` for Gemini). Writes derived
+    ``OPENAI_API_KEY`` or a workflow's federated sign-in proxy for Codex,
+    ``GEMINI_API_KEY`` for Gemini). Writes derived
     artifacts under ``data/`` exactly as a real run would — review and discard them
     rather than committing a local cascade's output. See ``docs/cli.md``.
     """

@@ -795,6 +795,21 @@ Two layers of rights apply, and they are different:
 Attribution is given in the README *Data & attribution* section and the top-level
 [`NOTICE`](../NOTICE), and is required wherever CourtListener content is surfaced.
 
+### Web search: a paid search API, read by cells and not stored
+
+The SCOTUS predictors and judges can search the open web through the pipeline's own MCP
+sidecar (`fedcourtsai.web_search`), which sends each query to
+[Tavily](https://tavily.com/)'s search API under the project's paid account.
+It is a retrieval tool, not an ingestion channel: the harness stores nothing
+it returns, in the corpus or under `data/`. A cell's `retrieval_log.json`
+keeps the query it typed and a digest of the answer, never the result text.
+What can reach a committed file is what a cell writes in its own prose: a
+cell may cite a page it found or quote a line of a snippet, as it may from
+its engine's native search. The provider's terms of use have not been
+reviewed for this project, so nothing here is a reading of them; that review
+is the maintainer's, and it is owed before result text is used for anything
+beyond a cell's own reading.
+
 ### State trial courts: read by hand
 
 The AI-case watchlist admits one state trial court, the Superior Court of
@@ -843,9 +858,9 @@ what governs is the content, not where it happens to sit.
 
 What does go to **public git** under `data/` is only our **own work product**: the
 model-generated predictions, outcomes, and evaluations, keyed by case id, plus the
-reasoning text that explains them — and the four qp-topic artifacts
-(`docs/qp-topic.md`), the hand-labeled reference set, its application block
-and the two accrued per-case labels files: subject-matter judgments keyed by case id and public-record
+reasoning text that explains them — and the six qp-topic artifacts
+(`docs/qp-topic.md`), the hand-labeled reference set, its application block,
+its docket-only petition block and the three accrued per-case labels files: subject-matter judgments keyed by case id and public-record
 docket number, republishing no source text — and the plain-language case
 summaries (`docs/case-summaries.md`), model-written restatements of a case's
 record. Those are written only from records whose snapshot is the Court's own
