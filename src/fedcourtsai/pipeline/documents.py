@@ -3632,7 +3632,9 @@ _OHIO_REPORTER = (
 # withheld street address or box, directly or past the few blank lines a
 # double-spaced filing sets between the two (`_city_line_spans`), and directly
 # below one it is what makes a street line ending on `Dr`, `Ct` or `Pl` an
-# address (`_SHORT_SUFFIX_STREET_RE`).
+# address (`_SHORT_SUFFIX_STREET_RE`). The city, state and ZIP code themselves
+# (`_CITY_STATE_ZIP`) are read the same way behind a withheld street address
+# or box on its own line (`_ADDRESS_TAIL_RE`).
 # Every gap is `[ \t]`, so the line never reaches past its own line break.
 _STATE_NAMES = (
     "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|"
@@ -3647,13 +3649,13 @@ _ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*.][ \t]?\d{4})?"
 _CITY_LINE_TAIL = r"(?:[ \t]*+(?:[^\w\s]|_)){0,3}+[ \t]*+\r?$"
 # Every blank run is possessive, so a line of blanks that is not a city line
 # fails in one pass rather than retrying each way of splitting the run.
-_CITY_LINE = (
-    r"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,2}+"
+_CITY_STATE_ZIP = (
     r"[A-Z][A-Za-z'\u2019.-]{0,30}+(?:[ \t]++[A-Za-z][A-Za-z'\u2019.-]{0,30}+){0,3}"
     r"[ \t]*+,?[ \t]*+"
     rf"(?:[A-Z]{{2}}|[A-Z]\.[ \t]?[A-Z]\.|(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))[.,]{{0,2}}+"
-    rf"[ \t]++{_ZIP_CODE}{_CITY_LINE_TAIL}"
+    rf"[ \t]++{_ZIP_CODE}"
 )
+_CITY_LINE = rf"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){{0,2}}+{_CITY_STATE_ZIP}{_CITY_LINE_TAIL}"
 _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 
 # What may sit on a street line after the withheld street address before its
@@ -3683,6 +3685,26 @@ _UNIT_LINE_RE = re.compile(rf"{_UNIT_LINE}\r?\Z")
 MAILING_BLOCK_BLANK_LINES = 2
 _NUMBER_UNIT_LINE_RE = re.compile(r"[ \t]*+No\b")
 _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
+
+# An address written on one line: what follows a withheld street address or
+# box on its own line and is withheld with it (`_address_tail_spans`). Behind
+# punctuation and a compass quadrant (`N.E.`), an optional unit and then a
+# city, a state and a ZIP code as the city line reads them. The unit is a unit
+# word with its designator (`Apt B`), any one word with a designator carrying
+# a digit (`Lot 52`, `Space 14`: a filer names the unit in more words than the
+# list holds, and the digit is what keeps a city's first word out), or `#` and
+# a designator. The ZIP code must end its token; what follows it on the line
+# is left, so a sentence that goes on past an address keeps its words.
+_TAIL_UNIT = (
+    rf"(?:(?:{_UNIT_WORDS})\b\.?[ \t]*+#?[ \t]*+[\w-]{{1,8}}"
+    r"|[A-Za-z]{1,12}\b\.?[ \t]*+#?[ \t]*+(?=[\w-]{0,7}\d)[\w-]{1,8}"
+    r"|#[ \t]*+[\w-]{1,8})"
+)
+_ADDRESS_TAIL_RE = re.compile(
+    r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?"
+    rf"(?:{_TAIL_UNIT}(?![\w-])[ \t]*+[.,]?[ \t]*+)?"
+    rf"{_CITY_STATE_ZIP}(?![\w-])"
+)
 
 # What follows a street line for it to open a mailing block: a "City, State
 # ZIP" line directly below it, or below a unit line directly below it, with
@@ -4002,7 +4024,9 @@ class ScrubbedText:
 # withheld line, directly or past the blank lines of a double-spaced block,
 # that the scrub's city-line shape does not read (a word
 # after the ZIP code, a city in lower case), which below a withheld street or
-# box is a mailing block's second line the scrub took the first of;
+# box is a mailing block's second line the scrub took the first of; a state
+# and a ZIP code after a placeholder on the placeholder's own line, which is
+# the rest of an address written on one line;
 # `box` and a number in any case; and an `@` with two letters or digits on
 # one side of it and two letters on the other, a blank allowed on one side
 # only (OCR noise sets a lone `@` between single characters), or opening a
@@ -4068,6 +4092,15 @@ _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{_ZIP_CODE}(?![\w-])[^\n]{{0,40}}+$",
     re.MULTILINE,
 )
+# A state and a ZIP code left after a placeholder on the placeholder's own
+# line: the rest of an address written on one line (a unit, a city, a state
+# and a ZIP code behind the withheld street) where the scrub's one-line tail
+# (`_ADDRESS_TAIL_RE`) did not read it. A line holding two placeholders
+# before the state is counted once.
+_RESIDUAL_LINE_TAIL_RE = re.compile(
+    rf"{re.escape(CONTACT_PLACEHOLDER)}"
+    rf"[^\n]{{0,80}}?{_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++{_ZIP_CODE}(?![\w-])"
+)
 _RESIDUAL_BOX_RE = re.compile(r"\bbox[ \t]*#?[ \t]*\d+", re.IGNORECASE)
 _RESIDUAL_EMAIL_RE = re.compile(
     r"[A-Za-z0-9]{2}[ \t]?@[A-Za-z]{2}|[A-Za-z0-9]{2}@[ \t]?[A-Za-z]{2}"
@@ -4079,6 +4112,7 @@ RESIDUAL_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("street", _RESIDUAL_STREET_RE),
     ("street", _RESIDUAL_SHORT_SUFFIX_STREET_RE),
     ("city-line", _RESIDUAL_CITY_LINE_RE),
+    ("city-line", _RESIDUAL_LINE_TAIL_RE),
     ("box", _RESIDUAL_BOX_RE),
     ("email", _RESIDUAL_EMAIL_RE),
 )
@@ -4207,6 +4241,23 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
     return found
 
 
+def _address_tail_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The rest of an address written on one line, behind each of ``spans``.
+
+    ``spans`` are the withheld street addresses and boxes. Where the filing
+    sets the whole address on one line, what follows the street on that line
+    (an optional unit, then the city, state and ZIP code: `_ADDRESS_TAIL_RE`)
+    is withheld with it. Each is returned as one span from the street's start
+    to the ZIP code's end, so the line keeps a single placeholder.
+    """
+    found: list[tuple[int, int]] = []
+    for start, end in spans:
+        tail = _ADDRESS_TAIL_RE.match(text, end)
+        if tail is not None:
+            found.append((start, tail.end()))
+    return found
+
+
 def scrub_contact_details(
     text: str, values: tuple[str, ...] = (), *, shape: bool = True
 ) -> ScrubbedText:
@@ -4240,7 +4291,10 @@ def scrub_contact_details(
     box, or below a unit line (`Suite 12`) below one, which is then
     withheld too, each read directly below or past the one or two blank lines
     of a double-spaced block — each withheld as a span of its own, so each
-    line keeps its placeholder.
+    line keeps its placeholder. Where the address is written on one line, the
+    rest of it behind the withheld street address or box (an optional unit,
+    then the city, state and ZIP code) is withheld in the same span
+    (`_address_tail_spans`).
     Nothing else is a target — a
     docket number, a date, a pin cite and a reporter citation all lack the
     shapes above, which is why the patterns are anchored on what a contact
@@ -4277,7 +4331,11 @@ def scrub_contact_details(
     a city line more than `MAILING_BLOCK_BLANK_LINES` blank lines below a
     withheld street address or box;
     a city line below a withheld one with a word after its ZIP code or its
-    city in lower case, which the residual detector counts, and one whose
+    city in lower case, and the city, state and ZIP code behind a withheld
+    detail on its own line where words stand between the two or the city is
+    in lower case, both of which the residual detector counts; a unit in
+    words the unit list does not hold set after the street with the city on
+    the line below, which it does not; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
     which it does not;
     and an incarcerated filer's register number beside an institution name,
@@ -4319,7 +4377,9 @@ def scrub_contact_details(
     ]
     withheld = [span for _, span in matched]
     if shape:
-        withheld += _city_line_spans(text, [span for p, span in matched if p in addresses])
+        streets = [span for p, span in matched if p in addresses]
+        withheld += _city_line_spans(text, streets)
+        withheld += _address_tail_spans(text, streets)
     spans = _merged_spans(withheld)
     parts: list[str] = []
     cursor = 0

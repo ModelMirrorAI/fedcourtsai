@@ -5835,6 +5835,126 @@ def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) ->
     assert scrubbed.residuals == 0
 
 
+@pytest.mark.parametrize(
+    "address",
+    [
+        "1234 Maple Street, Cedar Hollow, VT 05999",
+        # A unit in words the unit list does not hold, named by its number.
+        "1234 Maple Street, Lot 52, Cedar Hollow, VT 05999",
+        "1234 Maple Street Space 14 Cedar Hollow VT 05999",
+        "1234 Maple Street, #52, Cedar Hollow, Vermont 05999-0001",
+        # A unit the street shape takes itself, and a compass quadrant.
+        "1234 Maple Street, Apt 4B, Cedar Hollow, VT 05999",
+        "1234 Maple Street, N.E., Lot 52, Cedar Hollow, VT. 05999",
+        "P.O. Box 4417, Cedar Hollow, VT 05999",
+    ],
+)
+def test_an_address_written_on_one_line_is_withheld_whole(address: str) -> None:
+    text = f"Jane Doe\n{address}\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n\nQUESTION PRESENTED\n"
+    assert scrubbed.replacements == 1
+    assert scrubbed.residuals == 0
+
+
+def test_the_rest_of_a_one_line_address_behind_an_address_value_is_withheld() -> None:
+    # The docket's value holds the street alone, in a spelling the shape pass
+    # does not read; the filing sets the unit, city, state and ZIP after it.
+    text = "Jane Doe\n1234 maple dr, Lot 52, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Drive",))
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n"
+    assert scrubbed.residuals == 0
+
+
+def test_a_sentence_keeps_its_words_past_a_one_line_address() -> None:
+    text = "She was served at 1234 Maple Street, Cedar Hollow, VT 05999, by mail.\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"She was served at {CONTACT_PLACEHOLDER}, by mail.\n"
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        # Words between the street and the city.
+        ", in the town of Cedar Hollow, VT 05999",
+        # A city in lower case.
+        ", Lot 52, cedar hollow, Vermont 05999",
+        # A second unit.
+        ", Lot 52, Bldg 3, Cedar Hollow, VT 05999",
+    ],
+)
+def test_a_postal_code_left_on_a_withheld_line_is_a_residual(tail: str) -> None:
+    text = f"Jane Doe\n1234 Maple Street{tail}\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "city-line"
+    ]
+    assert scrubbed.residuals == 1
+
+
+def test_a_postal_code_behind_a_withheld_telephone_number_is_left_and_counted() -> None:
+    # The tail is withheld behind a street address or box alone; the
+    # placeholder does not say which detail it stands for, so the detector
+    # counts a state and ZIP code behind any of them.
+    text = "Jane Doe\n(713) 555-0147, Houston, TX 77002\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}, Houston, TX 77002\n"
+    assert scrubbed.residuals == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No state and ZIP code behind the withheld street.
+        "1234 Maple Street, Lot 52",
+        "1234 Maple Street was sold for 12345 dollars",
+        # Two capitals that are no state, as a reporter is cited.
+        "1234 Maple Street, 42 US 12345",
+        # The state and ZIP code stand before the withheld detail.
+        "Houston, TX 77002, (713) 555-0147",
+    ],
+)
+def test_a_withheld_line_with_no_postal_code_behind_it_is_no_residual(line: str) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n")
+
+    assert scrubbed.replacements == 1
+    assert scrubbed.text.count("\n") == 2
+    assert scrubbed.residuals == 0
+
+
+def test_two_withheld_details_before_one_postal_code_count_once() -> None:
+    text = "1234 Maple Street; (713) 555-0147; cedar hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"{CONTACT_PLACEHOLDER}; {CONTACT_PLACEHOLDER}; cedar hollow, VT 05999\n"
+    )
+    assert scrubbed.residuals == 1
+
+
+def test_the_one_line_tail_shapes_scan_long_withheld_lines_in_linear_time() -> None:
+    line = f"1234 Maple Street, {'Lot 5 ' * 40}{'Cedar ' * 40}\n"
+    scrubbed_line = f"{CONTACT_PLACEHOLDER}, {'Cedar Hollow, VT ' * 40}\n"
+    start = time.perf_counter()
+    scrub_contact_details(line * 4_000)
+    documents_module.residual_shape_matches(scrubbed_line * 4_000)
+
+    assert time.perf_counter() - start < 5.0
+
+
 def test_the_blank_gap_shapes_scan_runs_of_blank_lines_in_linear_time() -> None:
     blanks = (" " * 40 + "\n") * 3
     text = (f"{CONTACT_PLACEHOLDER}\n{blanks}Cedar Hollow, VT 05999\n{blanks}") * 4_000
