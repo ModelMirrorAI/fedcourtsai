@@ -35729,3 +35729,84 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('scrub-one-line-address' in {b.name for b in H})"` prints
     `True`.
+- **The pre-mint poll reads a capital docket at its number, 2026-12-07.** A
+  **provisioning and membership correction**. It moves no digest, no label,
+  no constant, no set-aside reason and no harness boundary: `uv run fedcourts
+  process-digest --all` prints the same label and digests, what a minted cell
+  reads is unchanged, and the rule text of `interim-decision-day` is
+  unchanged.
+
+  **What the record said and what ran.** The entry *A forward predict cell is
+  refused when a pre-mint poll finds its event already decided* (2026-10-15)
+  says the poll
+  applies to every forward cell and treats `unavailable` as a best-effort
+  failure. On a capital case it never ran. Provisioning passes the stored
+  payload's docket number to the poll, the Court serves that number with its
+  `*** CAPITAL CASE ***` marking appended, and the poll parsed the whole
+  string, so it fetched nothing and read `unavailable` with the reason
+  "docket number has no live spelling". The post-run poll reads its number
+  from the pre-mint record and failed the same way. The poll now reads the
+  number with the marking removed (`corpus.strip_docket_annotation`) and
+  records the number it polled. The rule as registered is what now runs, so
+  this is a correction and not a re-definition.
+
+  **The census.** From the committed ledger at `staging` `5453e3370`
+  (2026-12-07), a ledger count and not a corpus read: 1,087 cells
+  carry a pre-mint poll, 67 of them `unavailable`, and 66 of those 67 carry
+  this reason, every one on a marked number (the other is one connection
+  error). No cell on a marked number has a usable poll. The 66 are:
+  - **interim**: 45 cells on 14 events across 9 applications (26A623, 26A634,
+    26A661, 26A686, 26A716, 26A753, 26A762, 26A785, 26A800), every event
+    resolved `denied`. 30 cells on 9 events ran before the decision day in
+    Court time. 15 cells on 5 events ran on it and are set aside as
+    `interim-decision-day`: `evt-motion-disposition` on 26A716 and 26A800,
+    `evt-brief-response-disposition` on 26A753, and both events on 26A762;
+  - **cert**: 18 cells on 5 events (26-76, 26-78, 26-279, 26-353, and the
+    relist moment of 25-1246), unresolved;
+  - **merits**: 3 cells on 1 event (25-1003), unresolved.
+
+  **What it selects.** A capital stay application is decided fast and, in
+  this ledger, denied on every event. From the carrying merge two things
+  begin for capital dockets, both denial-weighted:
+  - a forward cell whose docket already shows its outcome at mint is
+    **refused**, on every stage the poll reaches, where before it ran;
+  - a forward interim cell that ran on its decision day with an `open`
+    pre-mint poll **enters the retrospective stratum of the interim stage
+    blocks** where before it was set aside by class.
+  The same cells begin to carry `signals`, so the increment-claim timing rule
+  reads their pre-mint and post-run polls instead of the docket date.
+
+  **What does not move.** No forward figure: a docket decided at mint puts
+  the cell's harness clock on or after `resolved_at`, so the refused cell was
+  never a forward-stratum cell, and an `open` poll does not move a
+  decision-day cell into the forward stratum. Nothing committed is re-scored
+  or re-stamped: the 66 cells keep their recorded reading and the 15 stay set
+  aside. The amendment debt is unchanged.
+
+  **Not comparable across the carrying merge.** The retrospective interim
+  figures, the `interim-decision-day` set-aside count and the per-engine
+  pre-mint refusal roll-up are not comparable across it for capital dockets:
+  before it, capital refusals are zero and capital decision-day set-asides are
+  total, both by construction. Under the 2026-10-11 pooled rule the default
+  figure spans the merge, with no side of it. The sensitivity reading that counts the
+  set-aside cells back in holds the 15 as cells the record cannot order; a
+  working poll would have refused some and kept others, and that split is not
+  recoverable. No boundary is registered, and none is needed for a per-side
+  `n`: a cell's recorded `pre_mint_poll.docket_number` carries the marking
+  before the merge and the plain number after it, so the committed ledger
+  partitions the cells itself.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_pre_mint.py tests/test_cli_pre_mint.py -k
+    capital` is green;
+  - `uv run fedcourts poll-docket --court scotus --docket-number "26A785 ***
+    CAPITAL CASE ***" --event evt-motion-disposition --out /tmp/poll.json`
+    prints a line beginning `scotus 26A785 evt-motion-disposition: decided`,
+    and `jq -r .docket_number /tmp/poll.json` prints `26A785`;
+  - the first forward round after the merge that reaches a capital docket
+    commits a `usage.json` whose `pre_mint_poll.docket_number` is the plain
+    number with state `open`, or leaves that docket a row with gate `poll`
+    under *Forward-gate refusals* in the run PR.
