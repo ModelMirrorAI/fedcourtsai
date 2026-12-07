@@ -694,37 +694,6 @@
       "stale_reason": "conference_passed"
     },
     {
-      "argument": {
-        "set_for": "2026-12-07",
-        "stale_reason": null,
-        "upcoming": "2026-12-07"
-      },
-      "case_id": "scotus/73280341",
-      "conferences": [
-        {
-          "conference": "2026-03-20",
-          "distributed": "2026-02-25",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-06-18",
-          "distributed": "2026-06-02",
-          "transition": "reschedule"
-        },
-        {
-          "conference": "2026-06-25",
-          "distributed": "2026-06-22",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-07",
-      "next_conference": null,
-      "relists": 1,
-      "response_due": null,
-      "stale_reason": null
-    },
-    {
       "argument": null,
       "case_id": "scotus/73280995",
       "conferences": [
@@ -2888,7 +2857,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-05",
+      "last_live_polled": "2026-12-07",
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": null,
@@ -3964,7 +3933,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-05",
+      "last_live_polled": "2026-12-07",
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
@@ -4289,7 +4258,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-05",
+      "last_live_polled": "2026-12-07",
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
@@ -4409,7 +4378,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-05",
+      "last_live_polled": "2026-12-07",
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
@@ -4430,7 +4399,7 @@
         }
       ],
       "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-05",
+      "last_live_polled": "2026-12-07",
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
