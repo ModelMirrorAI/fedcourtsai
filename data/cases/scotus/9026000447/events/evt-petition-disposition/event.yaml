@@ -1,0 +1,12 @@
+case_id: scotus/9026000447
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-petition-disposition
+kind: petition
+moment: distribution
+opened_at: '2026-10-02'
+resolved: true
+schema_version: '1.0'
+stage: cert
+title: Do No Harm, a Virginia Nonprofit Corporation v. William Lee, Governor of Tennessee
