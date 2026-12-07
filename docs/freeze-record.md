@@ -35227,3 +35227,35 @@ freeze commit is recorded here.
   the registry, and a dated follow-up entry quotes it before any `proc-v24`
   window figure is quoted outside the committed board. No provisional run is
   quoted here.
+- **Readings the `proc-v25` entry owes, recorded 2026-12-07.** No rule moves
+  here. The `proc-v25` entry (dated 2026-12-04), carried to `main` by
+  `promotion/2026-12-07` (merge `faea49f11`, registry stamped by
+  `7afda7fcd`) and tagged `prereg/proc-v25`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of a `proc-v24` window is quoted
+  outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `64d8efbb1` (`2026-12-07T03:05:48Z`).
+
+  **`proc-v25` closes `proc-v24`.** `uv run fedcourts successor-disclosures
+  --closed proc-v24 --successor proc-v25` prints:
+
+  ```
+  successor proc-v25 closes proc-v24 at 2026-12-07T02:08:24+00:00
+    closed proc-v24 claude-baseline: 74 counted event(s) — 12 resolved, 62 pending at close
+    closed proc-v24 codex-baseline: 74 counted event(s) — 12 resolved, 62 pending at close
+    closed proc-v24 gemini-baseline: 74 counted event(s) — 12 resolved, 62 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5: 36 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022: 36 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf: 36 grading(s), 0 at or after the instant
+  ```
+
+  At the stamped instant, `2026-12-07T02:08:24Z`, each of the three
+  `proc-v24` predictor windows holds 74 counted events, 12 of them resolved
+  at the close and 62 pending. No split event prints, and no
+  successor-counted line prints because no prediction under a `proc-v25`
+  digest is on `main` at this read. The three `graded by` lines each count 36
+  gradings, one for each predictor's cell on the 12 resolved events, all made
+  before the instant.
