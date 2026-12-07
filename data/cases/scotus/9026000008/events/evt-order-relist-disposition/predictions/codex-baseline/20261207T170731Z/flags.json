@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000008",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-order-relist-disposition",
+      "message": "The event labels December 7 the first relist. The November 6 conference was explicitly rescheduled, but the docket then shows distribution for November 13, redistribution on November 30 for December 4, and redistribution on December 7 for December 11. November 30 appears to be the first post-conference relist. The forecast uses the frozen December 7 snapshot and measures further distributions from its recorded count of four."
+    }
+  ]
+}

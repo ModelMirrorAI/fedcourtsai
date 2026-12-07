@@ -1,0 +1,19 @@
+{
+  "case_id": "scotus/9026000461",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack",
+    "CourtListener MCP search and search_document"
+  ],
+  "helpful": [
+    "The frozen amicus-conditioned rate supplied a comparison for this relisted petition. The opinion search showed why the Fourth Circuit precedent arose on different facts."
+  ],
+  "gaps": [
+    "The corpus docket lookup for an older press-privilege petition lacked a disposition, and the historical reporter citation lookup returned no rows."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "scotus/9026000461",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {"category": "data-quality", "severity": "info", "event_id": "evt-order-relist-disposition",
+     "message": "context.json distribution_count is 2 but the 2026-12-07 snapshot shows three DISTRIBUTED entries (Sep 02 for 9/28, Nov 17 for 12/4, Dec 07 for 12/11); the first predates docketing while sealing motion 26M17 was pending. relist-increment was forecast as a distribution after the Dec 07 entry."}
+  ]
+}

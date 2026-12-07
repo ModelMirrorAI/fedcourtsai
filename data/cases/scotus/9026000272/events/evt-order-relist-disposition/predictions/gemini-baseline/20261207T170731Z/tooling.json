@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000272",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned full-text filings (petition.txt, brief-in-opposition.txt, cert-reply.txt, decision-below.txt) and precomputed cert_anchor / cert_amicus_line rates in context.json",
+    "CourtListener docket-entries endpoint for D.D.C. (69583866), D.C. Cir. (69800554), and 9th Cir. (69811434) to verify mandate status, class certification, and trial/argument schedules",
+    "fedcourts query ranged corpus lookups showing recent OT 2026 Solicitor General cert grants after a single relist"
+  ],
+  "gaps": [
+    "CourtListener opinion text was unavailable for recent June 2026 SCOTUS decision Mullin v. Doe (cluster 10880242)"
+  ],
+  "notes": null
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000503",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, read_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Provisioned petition.txt including full District Court dismissal and reconsideration appendices (Pet. App. B and C), which exposed the reconsideration forfeiture of QP 2",
+    "Provisioned context.json with cert_anchor and cert_amicus_line pre-pooled under sal-v10",
+    "Provisioned lower-court-docket.txt and same-question.json confirming no en banc dissent and no companion petition",
+    "CourtListener and websearch MCPs for locating Justice Thomas's June 2025 statement respecting denial in MacRae v. Mattos (145 S. Ct. 2617)"
+  ],
+  "gaps": [
+    "A statpack cut or context field giving the strictly-prior grant rate conditioned on a Call for Response (CFR) within each salience band and amicus arm",
+    "Full text availability on CourtListener for recent Supreme Court statements respecting denial (opinion_id 11811086 had metadata/snippet only)"
+  ],
+  "notes": "All provisioned record files were complete and readable."
+}

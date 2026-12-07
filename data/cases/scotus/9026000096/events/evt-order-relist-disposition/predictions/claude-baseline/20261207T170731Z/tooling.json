@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000096",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["context.json cert_anchor", "staged cert reply", "related/ Vide docket", "web search for pending legislation"],
+  "gaps": ["relist forward-hazard cut conditioned on federal petitioner", "era vocabulary not obvious from the prompt (tried 'modern')"],
+  "notes": "Corpus priors added little for this cell; the frozen anchor and the reply brief carried it."
+}

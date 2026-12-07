@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000493",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener",
+    "mcp_websearch",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "Full staged petition.txt including Fifth Circuit en banc dissents and district court mediation order",
+    "Staged related/26-644.json pointing to the Vide cross-petition",
+    "CourtListener RECAP docket-entries on SDTX No. 7:20-cv-00033 and full text of Geo Group v. Menocal and Bouchard"
+  ],
+  "gaps": [
+    "An --originating-court filter on fedcourts query would streamline pulling circuit-specific SCOTUS cert priors",
+    "Staging the petition PDF text for Vide related dockets in record/related/ when already filed before the snapshot cutoff would save an external supremecourt.gov fetch"
+  ],
+  "notes": "All provisioned documents, base-rate anchors, and MCP tools worked cleanly."
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000205",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "courtlistener mcp (search, read_document)"
+  ],
+  "helpful": [
+    "record/context.json sal-v10 high-band anchor and amicus-line-v2 reference",
+    "metrics/statpack.md relist-bucket counts for forward relist hazard",
+    "fedcourts query --docket-number to verify mandatory direct-appeal disposition mapping",
+    "CourtListener RECAP read_document to read Judge Merryday's dissent omitted by the 150k char cap"
+  ],
+  "gaps": [
+    "An --originating-court or direct-appeal filter on fedcourts query would speed up retrieving three-judge district court direct-appeal comparators"
+  ],
+  "notes": "Provisioned snapshot and staged filings were clean; CourtListener RECAP seamlessly supplied the appendix pages of the M.D. Florida three-judge opinion omitted by the 150,000-character pipeline cap."
+}

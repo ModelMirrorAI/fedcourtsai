@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "websearch web_search"
+  ],
+  "helpful": [
+    "Staged companion docket under record/related",
+    "cert_anchor and relist-count cut",
+    "cert reply text"
+  ],
+  "gaps": [
+    "A relist-count cut conditioned on the federal band",
+    "Era vocabulary shown in the short help output"
+  ],
+  "notes": "Did not use the CourtListener MCP; the staged decision-below and lower-court docket were enough."
+}

@@ -1,0 +1,12 @@
+case_id: scotus/9026000489
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-petition-disposition
+kind: petition
+moment: distribution
+opened_at: '2026-10-13'
+resolved: false
+schema_version: '1.0'
+stage: cert
+title: Geoffrey Anderson, et al. v. City of Atlanta, Georgia

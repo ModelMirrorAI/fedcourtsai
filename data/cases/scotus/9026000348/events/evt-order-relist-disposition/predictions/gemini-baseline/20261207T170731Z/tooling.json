@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_item, read_document)",
+    "web_fetch (supremecourt.gov docket pages)"
+  ],
+  "helpful": [
+    "record/same-question.json immediately surfaced the companion lead petition (No. 26-304, score 1.0), and `fedcourts query --court scotus --docket-number 26-304` returned its live conference and relist state (`distribution_count: 2`, `distributed_for_conference: 2026-12-11`).",
+    "Full staged text of petition.txt, brief-in-opposition.txt, cert-reply.txt, and decision-below.txt with zero truncation allowed exact verification of the Solicitor General's hold request and the Second Circuit's alternative subpoena and forfeiture holdings.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md.",
+    "CourtListener MCP made it easy to inspect the Ninth Circuit's consolidated opinion below in Jackson/Salazar Del Real and the Third Circuit's panel in Giraud."
+  ],
+  "gaps": [
+    "A statpack cut separating Solicitor General lead plenary petitions from Solicitor General hold petitions within the `federal` salience band would provide an informative descriptive reference, since lead petitions resolve as granted on plenary grant regardless of merits outcome while hold petitions resolve as GVR only when the government also wins the lead case on the merits."
+  ],
+  "notes": "Provisioned record and corpus sidecar worked smoothly."
+}

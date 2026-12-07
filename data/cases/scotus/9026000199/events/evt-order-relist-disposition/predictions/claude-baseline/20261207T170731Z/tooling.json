@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000199",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch.web_search"],
+  "helpful": ["record/related/ companion snapshots", "query --docket-number for the sister petition's status"],
+  "gaps": ["related/ did not stage the pending Sixth Circuit petition on the same question (No. 25-1325)"],
+  "notes": "Provisioned documents and companion snapshots were sufficient; one web search and two corpus lookups beyond them."
+}
