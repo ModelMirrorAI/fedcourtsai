@@ -4434,6 +4434,21 @@ def stamp_decision_below_attempt(
         )
 
 
+def clear_decision_below_attempts(conn: sqlite3.Connection, case_ids: Iterable[str]) -> None:
+    """Clear the decision-below fill's stamp on each case, in one transaction.
+
+    The re-read pass's sole write (``pipeline.decision_below_reread``): a case
+    with no stamp reads as never attempted, so the fill's rotation walks it at
+    its next window. A direct ``UPDATE``, for the reason
+    :func:`stamp_decision_below_attempt` gives.
+    """
+    with conn:
+        conn.executemany(
+            "UPDATE cases SET decision_below_attempted_at = NULL WHERE case_id = ?",
+            [(case_id,) for case_id in case_ids],
+        )
+
+
 def stamp_predict_queued(conn: sqlite3.Connection, case_ids: Iterable[str], day: date) -> None:
     """Record that a channel routed each case at the predict seam on ``day``.
 

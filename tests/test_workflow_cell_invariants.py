@@ -2324,6 +2324,7 @@ REPAIR_PASS_STEPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("repair", "Converge disposition labels", ()),
     ("repair", "Record the lost outcomes", ()),
     ("repair", "Back-fill the committed event definitions", ()),
+    ("repair", "Clear the decision-below fill stamps", ()),
     ("regrade", "Re-grade named cells", ()),
     ("regrade", "Remove named refused attempts", ()),
     ("handoff-projection", "Write the application back-fill projection", ()),

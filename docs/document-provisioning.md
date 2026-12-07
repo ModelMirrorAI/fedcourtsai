@@ -227,8 +227,9 @@ Each of these is stated, with its reason, where the code makes the choice:
   of the cluster does not say whether it holds an amended opinion, a dissent,
   a concurrence or a statement. Nor is an absence reported where a cluster
   list ran past one page, since such a cluster may sit unseen. A stored case is walked again once its stamp is 30 days
-  old and the rotation reaches it, until cert is denied or the merits are
-  decided; `run-pull`'s live job runs it on six petitions each full
+  old and the rotation reaches it, or sooner where `run-repair`'s
+  `decision-below-reread` pass clears its stamp, until cert is denied or the
+  merits are decided; `run-pull`'s live job runs it on six petitions each full
   window, four windows a day, and the predict backlog holds a cert arrival
   cell until the fill has attempted its petition (`held_decision_below`,
   `pipeline/pull.py`). The en banc reading is matched from entry text filed

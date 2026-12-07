@@ -13,6 +13,7 @@ its step of record is `tests/test_workflow_cell_invariants.py`'s.
 from __future__ import annotations
 
 import ast
+import json
 import os
 import re
 import subprocess
@@ -187,6 +188,42 @@ def test_the_recut_takes_an_optional_case_list() -> None:
         "repair=recut with cases in repair_target takes no all-live option — the named "
         "cases' rows are the class. Clear one of the two and re-dispatch.",
     )
+
+
+def test_the_decision_below_reread_needs_a_case_list() -> None:
+    name = "decision-below-reread"
+    assert validate(name, mode="dry-run", target="scotus/1\n scotus/22\r\n").accepted
+    assert validate(name, mode="apply", bound="2", target="scotus/1 scotus/22").accepted
+    assert not validate(name, mode="apply", target="scotus/1").accepted
+    for empty in ("", " \n "):
+        assert validate(name, mode="dry-run", target=empty).errors == (
+            "repair=decision-below-reread names no cases — set repair_target.",
+        )
+    assert validate(name, mode="dry-run", target="scotus/1 25-183 scotus/1").errors == (
+        "malformed case (want scotus/<docket id>, e.g. scotus/9026000654): 25-183",
+        "case named twice: scotus/1",
+        repair_passes.CASE_LIST_REFUSED,
+    )
+    many = " ".join(f"scotus/{n}" for n in range(51))
+    assert validate(name, mode="dry-run", target=many).errors == (
+        "repair=decision-below-reread takes at most 50 cases in repair_target — split the "
+        "list across dispatches.",
+    )
+    assert not validate(name, mode="dry-run", target="scotus/1", options="all-live").accepted
+
+
+def test_the_decision_below_reread_steps_case_grammar_and_ceiling_are_the_tables() -> None:
+    step = next(
+        s
+        for s in _workflow()["jobs"]["repair"]["steps"]
+        if s.get("name") == "Clear the decision-below fill stamps"
+    )
+    run = str(step["run"])
+    (pattern,) = re.findall(r"case_grammar='([^']+)'", run)
+    assert pattern == f"^{repair_passes.RECUT_CASE.pattern}$"
+    assert f'"${{#case_args[@]}}" -gt {2 * repair_passes.MAX_RECUT_CASES} ]' in run
+    # The job holds no CourtListener token for this pass: the fill re-reads.
+    assert "COURTLISTENER" not in json.dumps(step.get("env", {}))
 
 
 def test_the_recut_steps_case_grammar_and_ceiling_are_the_tables() -> None:

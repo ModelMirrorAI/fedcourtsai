@@ -1988,6 +1988,24 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
     )
 
 
+def _fill_serial(row: corpus.CorpusRow) -> tuple[int, int] | None:
+    """The row's Term and serial where the fill's rotation takes it, else ``None``."""
+    serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
+    if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
+        return None
+    return serial if joins_lower_court(row) else None
+
+
+def walked_by_fill(row: corpus.CorpusRow) -> bool:
+    """Whether the fill's rotation takes this row once its stamp allows.
+
+    A cert-form SCOTUS row from a joined circuit whose petition was not denied
+    and whose case is not decided on the merits: :func:`fill_candidates`'s
+    population, before the retry window and the case cap.
+    """
+    return row.case_id.startswith("scotus/") and _fill_serial(row) is not None
+
+
 def fill_candidates(
     conn: corpus.ReadConnection,
     *,
@@ -2007,16 +2025,16 @@ def fill_candidates(
     is already stored is walked again once its stamp is stale, behind every
     never-attempted row of its tier: upstream can receive a circuit docket's
     later entries, an amended opinion or an order on rehearing after the first
-    walk, so a stored row is a reading as of its stamp, not a settled one. A
+    walk, so a stored row is a reading as of its stamp, not a settled one. The
+    re-read pass (``pipeline.decision_below_reread``) clears a named case's
+    stamp, which puts it among the never-attempted rows. A
     dismissed petition is not told apart from a pending one, and costs its
     walk once a cycle.
     """
     picked: list[tuple[tuple[int, int, date, int, int], corpus.CorpusRow]] = []
     for row in corpus.iter_rows(conn, court="scotus"):
-        serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
-        if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
-            continue
-        if not joins_lower_court(row):
+        serial = _fill_serial(row)
+        if serial is None:
             continue
         attempted = row.decision_below_attempted_at
         if attempted is not None and (today - attempted).days < retry_days:
