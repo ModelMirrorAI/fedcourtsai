@@ -115,6 +115,26 @@ def test_a_forward_cell_the_live_docket_shows_decided_is_refused(
     assert not CasePaths(granted_pending.data_root, "scotus", 305).cell_context.exists()
 
 
+def test_a_decided_capital_docket_is_refused_at_its_number(
+    fixture_corpus: FixtureCorpus, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # A capital case's stored number carries the Court's marking; the poll still
+    # addresses the docket, refuses the decided event and records the plain number.
+    marked = {**_GRANTED_PENDING_PAYLOAD, "docket_number": "24-12 *** CAPITAL CASE ***"}
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        corpus.upsert_snapshot(conn, "scotus/305", date(2026, 7, 20), marked)
+    live = _with_live_docket(monkeypatch, _LIVE_DECIDED)
+    out = tmp_path / "poll.json"
+
+    result = _provision("--pre-mint-poll", "--pre-mint-poll-out", str(out))
+
+    assert result.exit_code == 3, result.output
+    assert live.fetched == [(24, 12, "cert")]
+    poll = json.loads(out.read_text())
+    assert poll["state"] == "decided"
+    assert poll["docket_number"] == "24-12"
+
+
 def test_a_forward_cell_the_live_docket_shows_open_records_its_poll(
     granted_pending: FixtureCorpus, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

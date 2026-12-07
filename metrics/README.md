@@ -3157,6 +3157,11 @@ the rendered table) and
   roll-up by (event, engine) before reading it as cells removed. Read any
   per-engine figure beside that engine's refusal count; only a paired
   comparison over events every engine produced absorbs the difference.
+  On a capital docket the poll answers only for a cell whose recorded
+  `pre_mint_poll.docket_number` is the plain number; a cell recorded under the
+  number with the Court's capital-case marking reads `unavailable`, so a
+  refusal count or a decision-day set-aside count over capital dockets is read
+  with that split beside it.
   And read the rate over `scope_pending_rows`, the in-scope undisposed-of slice
   the forward lane actually mints cells for; `pending_rows` pools in the
   out-of-scope kinds the matrix drops (`scope_rows` and `kind_counts` carry
