@@ -1,15 +1,15 @@
 {
   "by_band": {
     "(none)": {
-      "cells": 108,
+      "cells": 117,
       "missed": 22
     },
     "sal-v4/baseline": {
-      "cells": 354,
-      "missed": 12
+      "cells": 360,
+      "missed": 18
     },
     "sal-v4/elevated": {
-      "cells": 147,
+      "cells": 144,
       "missed": 14
     },
     "sal-v4/federal": {
@@ -47,44 +47,44 @@
   },
   "by_predictor": {
     "claude-baseline": {
-      "cells": 231,
-      "missed": 15
-    },
-    "codex-baseline": {
-      "cells": 231,
+      "cells": 235,
       "missed": 17
     },
+    "codex-baseline": {
+      "cells": 235,
+      "missed": 19
+    },
     "gemini-baseline": {
-      "cells": 231,
-      "missed": 25
+      "cells": 235,
+      "missed": 27
     }
   },
   "by_self_provisioning": {
     "fetched": {
-      "cells": 8,
-      "missed": 2
+      "cells": 9,
+      "missed": 3
     },
     "none": {
-      "cells": 358,
-      "missed": 35
+      "cells": 372,
+      "missed": 40
     },
     "unlogged": {
-      "cells": 327,
+      "cells": 324,
       "missed": 20
     }
   },
   "by_snapshot_provenance": {
     "as-stored": {
       "cells": 513,
-      "missed": 30
+      "missed": 33
     },
     "dated": {
-      "cells": 69,
+      "cells": 72,
       "missed": 19
     },
     "truncated": {
-      "cells": 111,
-      "missed": 8
+      "cells": 120,
+      "missed": 11
     }
   },
   "by_stage": {
@@ -100,8 +100,8 @@
     },
     "cert@distribution": {
       "events": 171,
-      "missed": 15,
-      "shared": 6
+      "missed": 16,
+      "shared": 7
     },
     "cert@relist": {
       "events": 3,
@@ -109,9 +109,9 @@
       "shared": 0
     },
     "cert@response-requested": {
-      "events": 8,
-      "missed": 1,
-      "shared": 0
+      "events": 9,
+      "missed": 2,
+      "shared": 1
     },
     "cert@sg-brief": {
       "events": 2,
@@ -119,7 +119,7 @@
       "shared": 0
     },
     "interim@arrival": {
-      "events": 20,
+      "events": 23,
       "missed": 4,
       "shared": 1
     },
@@ -135,15 +135,145 @@
     }
   },
   "cells": {
-    "cells": 693,
-    "missed": 57
+    "cells": 705,
+    "missed": 63
   },
   "events": {
-    "events": 231,
-    "missed": 28,
-    "shared": 11
+    "events": 235,
+    "missed": 30,
+    "shared": 13
   },
   "missed_events": [
+    {
+      "actual_granted": 1,
+      "calls": [
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.7744,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.23,
+          "mean_reasoning_quality": 0.5533,
+          "prediction_run_id": "20261029T142045Z",
+          "predictor_id": "claude-baseline",
+          "probability": 0.12,
+          "process_window": "proc-v14",
+          "retrieval_calls": 31,
+          "self_provisioned_fetches": 1,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        },
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.49,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.27,
+          "mean_reasoning_quality": 0.77,
+          "prediction_run_id": "20261029T142045Z",
+          "predictor_id": "codex-baseline",
+          "probability": 0.3,
+          "process_window": "proc-v14",
+          "retrieval_calls": 55,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        },
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.5625,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.24,
+          "mean_reasoning_quality": 0.4967,
+          "prediction_run_id": "20261029T142045Z",
+          "predictor_id": "gemini-baseline",
+          "probability": 0.25,
+          "process_window": "proc-v14",
+          "retrieval_calls": 50,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "truncated",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        }
+      ],
+      "case_id": "scotus/73272488",
+      "event_id": "evt-order-call-for-response-disposition",
+      "outcome": "granted",
+      "resolved_at": "2026-12-04",
+      "shared": true,
+      "stage": "cert@response-requested"
+    },
+    {
+      "actual_granted": 1,
+      "calls": [
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.49,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.3667,
+          "mean_reasoning_quality": 0.79,
+          "prediction_run_id": "20261017T142059Z",
+          "predictor_id": "claude-baseline",
+          "probability": 0.3,
+          "process_window": "proc-v9",
+          "retrieval_calls": 17,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "as-stored",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        },
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.5776,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.2567,
+          "mean_reasoning_quality": 0.7633,
+          "prediction_run_id": "20261017T142059Z",
+          "predictor_id": "codex-baseline",
+          "probability": 0.24,
+          "process_window": "proc-v8",
+          "retrieval_calls": 29,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "as-stored",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        },
+        {
+          "band": "sal-v4/baseline",
+          "brier_score": 0.7225,
+          "call": "denied",
+          "gradings": 3,
+          "mean_predicted_reasoning_quality": 0.4667,
+          "mean_reasoning_quality": 0.4433,
+          "prediction_run_id": "20261017T173457Z",
+          "predictor_id": "gemini-baseline",
+          "probability": 0.15,
+          "process_window": "proc-v8",
+          "retrieval_calls": 28,
+          "self_provisioned_fetches": 0,
+          "snapshot_provenance": "as-stored",
+          "snapshot_uptake": "read",
+          "wrong_call": true,
+          "wrong_side": true
+        }
+      ],
+      "case_id": "scotus/73272488",
+      "event_id": "evt-petition-disposition",
+      "outcome": "granted",
+      "resolved_at": "2026-12-04",
+      "shared": true,
+      "stage": "cert@distribution"
+    },
     {
       "actual_granted": 1,
       "calls": [
