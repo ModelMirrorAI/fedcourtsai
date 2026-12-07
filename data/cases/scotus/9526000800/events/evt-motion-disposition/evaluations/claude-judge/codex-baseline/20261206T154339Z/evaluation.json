@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Stay application on the day of the scheduled execution of the Fort Hood shooter, which would be the first U.S. military execution in decades, raising the scope of civilian habeas review of courts-martial under Burns v. Wilson. High public and historical visibility; doctrinal footprint is small because the Court disposed of the application and the linked petition in an unexplained one-line order the same day, a day after denying a first application."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000800",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.004,
+          "Gorsuch": 0.008,
+          "Jackson": 0.055,
+          "Kagan": 0.015,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-06T15:47:22.281549Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; the event resolved the same day (2026-12-05) the prediction was written. Checked the log and prose for this application's own disposition surfacing as already decided: none found. Log (27% result capture; uncaptured calls graded on their queries) shows the corpus row and supremecourt.gov docket page for the earlier, separate application No. 26A785 (decided 2026-12-04, legitimate prior signal) and the appendix PDF linked from this docket's arrival entry; no query for the 26A800 docket page or its order. No read of data/qp-topics.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "Justice Gorsuch will refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' outcome.json resolved_at 2026-12-05; no writing or noted dissent appears in the order or the outcome.",
+        "claim": "The Court will deny the stay in a short order on December 5, within hours of submission, without a separate opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "The government will respond on the abbreviated schedule, probably on its own initiative rather than on a formal call.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "No additional amicus briefs will be filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order is unexplained; the staged record gives no ground for the denial.",
+        "claim": "Enough Justices will find too little prospect of overturning the lower-court ruling, given the district court's ruling on all five grounds and the Tenth Circuit's account of the military court's review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T173438Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "103a4aa272f21ac0b62a47a85c3a8ab4c320356e",
+    "stamped_at": "2026-12-06T15:47:22.281549Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261206T154339Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

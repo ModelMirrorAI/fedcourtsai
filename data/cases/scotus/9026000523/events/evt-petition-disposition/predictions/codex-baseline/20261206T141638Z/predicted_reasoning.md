@@ -1,0 +1,3 @@
+The docket shows one distribution, for January 8, 2027. I expect the Court to deny the petition after that conference, with zero further distributions, no call for the Solicitor General’s views and no noted dissent or statement respecting denial.
+
+If the Court grants review, I expect it to take the first question alone and hear argument on whether the Fourteenth Amendment requires a court to consider the combined effect of restrictions on a civil litigant’s ability to present a claim. The second question would require deciding what the jury instructions and verdict form allowed under California harassment law. With no intervening ruling identified, a summary remand or reversal is unlikely even conditional on a grant.

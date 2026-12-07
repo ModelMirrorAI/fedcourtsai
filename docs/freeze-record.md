@@ -35039,8 +35039,8 @@ freeze commit is recorded here.
 
 - **`proc-v25`, the SCOTUS predictors and judges are given one web search
   tool, served by the pipeline; recorded 2026-12-04.** Carried to `main` by
-  the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`), to be tagged
+  the promotion tagged `promotion/2026-12-07` (merge
+  commit `faea49f11d6553807fac3e271a9cd31040710d40`, merged `2026-12-07T02:08:24Z`), to be tagged
   **`prereg/proc-v25`**. Registered under the merge-stamped rule, so its
   counting instant, its six bless moments and every window edge it moves are
   the carrying merge's committer time. The tool manifest of all six SCOTUS

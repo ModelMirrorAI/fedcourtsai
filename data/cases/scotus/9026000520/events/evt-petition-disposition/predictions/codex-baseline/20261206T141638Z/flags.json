@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000520",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The markdown statpack renders sal-v9 while context.json freezes sal-v10. The private baseline pools coincide in the machine-readable rows (656 grants in 12,668 prior-Term petitions), so this did not change the anchor."
+    },
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The extracted questions-presented file continues into the party list and procedural history. I used the opening three questions and assigned no weight to the empty similarity list."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "actor_id": "claude-baseline",
+  "cache_creation_input_tokens": 63419,
+  "cache_read_input_tokens": 454655,
+  "case_id": "scotus/9026000520",
+  "created_at": "2026-12-06T14:16:38Z",
+  "engine": "claude-code",
+  "engine_version": "2.1.333",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 0.931657,
+  "event_id": "evt-petition-disposition",
+  "input_tokens": 12,
+  "model": "claude-fable-5-2",
+  "output_tokens": 5161,
+  "pipeline_sha": "01e34741597ca69e7212b41a3fde04a619848013",
+  "post_run_poll": {
+    "docket_number": "26-520",
+    "polled_at": "2026-12-06T14:28:41.179999Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26-520",
+    "polled_at": "2026-12-06T14:26:21.650174Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261206T141638Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "claude-fable-5-2"
+  ]
+}

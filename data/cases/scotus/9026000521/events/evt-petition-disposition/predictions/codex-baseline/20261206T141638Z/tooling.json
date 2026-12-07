@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000521",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener MCP search and read_document",
+    "committed statpack"
+  ],
+  "helpful": [
+    "The filed state order and cert reply exposed the difference between the second question and the appellate court's reasoning.",
+    "The docket-number query confirmed the procedural history of Audi."
+  ],
+  "gaps": [
+    "CourtListener found the reported McBride decision by citation but could not return its opinion text."
+  ]
+}

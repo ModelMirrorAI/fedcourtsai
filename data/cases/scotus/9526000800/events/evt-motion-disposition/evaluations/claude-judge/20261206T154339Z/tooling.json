@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000800",
+  "run_id": "20261206T154339Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged snapshot with the disposing order text and outcome.json interim_signals settled every forecast claim without retrieval."
+  ],
+  "gaps": [
+    "Two candidates' logs carried few or no call results (27% and 0% capture), so the forward leakage check rested on queries and prose.",
+    "The order's time of day is not in the record, so the same-day ordering of prediction and disposition cannot be confirmed from the staged inputs."
+  ],
+  "notes": "Interim cell; baseline and skill left to the harness."
+}

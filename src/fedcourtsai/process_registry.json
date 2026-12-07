@@ -150,8 +150,8 @@
     {
       "label": "proc-v25",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     }
@@ -163,8 +163,8 @@
       "actor_id": "claude-baseline",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -174,8 +174,8 @@
       "actor_id": "codex-baseline",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -185,8 +185,8 @@
       "actor_id": "gemini-baseline",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -196,8 +196,8 @@
       "actor_id": "claude-judge",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -207,8 +207,8 @@
       "actor_id": "codex-judge",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -218,8 +218,8 @@
       "actor_id": "gemini-judge",
       "label": "proc-v25",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
     },
@@ -973,8 +973,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "revoked_at": null
@@ -989,8 +989,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "revoked_at": null
@@ -1005,8 +1005,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "revoked_at": null
@@ -1052,8 +1052,8 @@
       "digest": "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
       "predictor_id": "claude-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "closes": null,
@@ -1064,8 +1064,8 @@
       "digest": "sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
       "predictor_id": "codex-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "closes": null,
@@ -1076,8 +1076,8 @@
       "digest": "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
       "predictor_id": "gemini-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-07T02:08:24Z",
+        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
       "closes": null,
