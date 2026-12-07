@@ -214,7 +214,13 @@ Each of these is stated, with its reason, where the code makes the choice:
   documents', whichever upstream fills; where an entry carries neither, or the
   entries reach the stated denial and none records an order denying
   rehearing, the record says the answer could not be read and reports no
-  absence. Where the court published an opinion cluster on the day rehearing
+  absence. An entry is about rehearing en banc where only joining words
+  stand between "rehearing" and "en banc" ("by the panel and the Court"). An
+  order whose text negates the grant and states no other (a poll order
+  reciting that the court voted against granting rehearing) is read as a
+  denial. Where the entries read as a grant and the SCOTUS docket states a
+  rehearing denial, the record states both and says to check the order.
+  Where the court published an opinion cluster on the day rehearing
   was disposed of and no entry names a dissent, the record names the cluster
   and reports no absence of one either: a court can docket an order with its
   writings attached as an order and nothing more, and CourtListener's record

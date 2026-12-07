@@ -154,72 +154,80 @@
         "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       }
+    },
+    {
+      "label": "proc-v26",
+      "since": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      }
     }
   ],
   "blessings": [
     {
-      "digest": "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+      "digest": "sha256:996044d831255c9b21bb742d35e9183db7735b45e4881a4f40fd4449a1dcfea9",
       "role": "predictor",
       "actor_id": "claude-baseline",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
+      "digest": "sha256:da0845c7b3243b06689251546e84fb8b52473642880bc15ed2ad9bdb26472920",
       "role": "predictor",
       "actor_id": "codex-baseline",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
+      "digest": "sha256:b51d5393edc1e071e39ff9d7101c07cd8182fce8760899252e021ddf9e230891",
       "role": "predictor",
       "actor_id": "gemini-baseline",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507",
+      "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
       "role": "evaluator",
       "actor_id": "claude-judge",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98",
+      "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
       "role": "evaluator",
       "actor_id": "codex-judge",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e",
+      "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
       "role": "evaluator",
       "actor_id": "gemini-judge",
-      "label": "proc-v25",
+      "label": "proc-v26",
       "blessed": {
-        "at": "2026-12-07T02:08:24Z",
-        "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -1056,7 +1064,11 @@
         "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1068,7 +1080,11 @@
         "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1078,6 +1094,46 @@
       "opens": {
         "at": "2026-12-07T02:08:24Z",
         "merge": "faea49f11d6553807fac3e271a9cd31040710d40",
+        "source": "merge"
+      },
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v26",
+      "digest": "sha256:996044d831255c9b21bb742d35e9183db7735b45e4881a4f40fd4449a1dcfea9",
+      "predictor_id": "claude-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v26",
+      "digest": "sha256:da0845c7b3243b06689251546e84fb8b52473642880bc15ed2ad9bdb26472920",
+      "predictor_id": "codex-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v26",
+      "digest": "sha256:b51d5393edc1e071e39ff9d7101c07cd8182fce8760899252e021ddf9e230891",
+      "predictor_id": "gemini-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
         "source": "merge"
       },
       "closes": null,
@@ -1215,6 +1271,15 @@
     ],
     "sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e": [
       "proc-v25"
+    ],
+    "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3": [
+      "proc-v26"
+    ],
+    "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295": [
+      "proc-v26"
+    ],
+    "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d": [
+      "proc-v26"
     ]
   },
   "harness_boundaries": [
@@ -1716,6 +1781,14 @@
       "at": "2026-12-04T23:38:07Z",
       "predictors": null,
       "reach": "granted dockets",
+      "gradual": true
+    },
+    {
+      "name": "lower-court-en-banc-denial-forms",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
       "gradual": true
     },
     {

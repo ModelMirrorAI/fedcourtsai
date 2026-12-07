@@ -2575,22 +2575,23 @@ The mechanics:
   refuses any other name).
   Re-run that check right before merging — quiescence is point-in-time (the
   train re-fires it by a body edit when it alone stands red). `all` then
-  prints whether the batch owes the admin-read `contexts` stage, an advisory
-  verdict that never fails it (next).
-- **When a promotion owes the admin-read `contexts` stage.** `contexts`
+  prints what the batch changes for the optional admin-read `contexts` stage,
+  an informational line that never fails it (next).
+- **The admin-read `contexts` stage is optional, always.** `contexts`
   (*Adding a required status check*, below) needs an admin-read token no CI
-  job holds, so it runs by hand rather than on every promotion. What it guards
-  drifts when a setting is changed by hand — run it after any settings change
-  — or when a batch changes what the settings are judged against: a workflow
+  job holds, so it runs by hand, as a one-off read when the maintainer wants
+  one. No promotion requires it, no owed list carries it, and no promotion
+  waits on its result; the one-time setup procedures that name it still do.
+  What it guards drifts when a setting is changed by hand, which is when a
+  one-off read is most useful, or when a batch changes what the settings are judged against: a workflow
   (the required jobs, and every environment a job names, which GitHub creates
   unprotected), the gate script, `required_checks.py`, `ruleset_checks.py`,
   `environment_checks.py`, or the corpus-check approver it checks against
   (`config/corpus-check.yaml` and `corpus_check.py`, which parses it).
-  `promotion-gate.sh all` ends with a `contexts-due` verdict naming any such
+  `promotion-gate.sh all` ends with a `contexts-due` line naming any such
   path (`fedcourts contexts-due`), and the promotion PR's generated block
-  repeats it as *due* or *not due*. It never fails the gate, and running the
-  stage is optional: *due* is a path match, not a finding. Most batches touch
-  a workflow, so most come out *due*, and a workflow edit that changes only
+  repeats it. The line is a path match, not a finding, and asks for no run:
+  most batches touch a workflow, and a workflow edit that changes only
   steps moves nothing the stage judges. In a workflow file it judges two
   things. The first is the contexts `main` requires: on a workflow that
   produces one, a change that renames, deletes or fails to parse the file,
@@ -2600,12 +2601,10 @@ The mechanics:
   unattended collect PRs first). The second is the first reference on `main`
   to the `review` or `review-auto` environment, which the stage checks only
   once a workflow names it; the other environments it judges are checked on
-  every run, and an environment it does not know is not judged at all. Skip
-  the stage when a batch's workflow diffs do none of that and it changes none
-  of the other paths above; otherwise run
-  `scripts/promotion-gate.sh contexts` with your own token — before merging
-  for what it reads from the checkout, and again once the promotion merges
-  for workflow changes, since it reads `main`'s own workflows; the verdict
+  every run, and an environment it does not know is not judged at all. A
+  one-off run is `scripts/promotion-gate.sh contexts` with your own token: before a merge
+  for what it reads from the checkout, and once the promotion has merged
+  for workflow changes, since it reads `main`'s own workflows; the line
   says which applies.
 - **The engine-smoke skip, and how far it reaches.** Waiving the six
   token-spending engine runs costs every piece of evidence that real engines
@@ -2824,8 +2823,8 @@ The full path of a change, operator's view:
    quiescence, provenance and freshness. The body already lists the batch's
    **stated effect checks** — what should be true once it is live and the
    command that shows it — gathered from the feature PRs' handover notes
-   (AGENTS.md asks each for one), and names any PR that left none, and says
-   whether the batch owes the admin-read `contexts` stage and when to run it;
+   (AGENTS.md asks each for one), and names any PR that left none, and names
+   what the batch changes for the optional admin-read `contexts` stage;
    write the missing checks, and any narrative, outside the generated block. On a hand
    promotion, edit the body once after the integration run is green to
    re-fire `promotion-gate`, re-run the check right before merging, and merge

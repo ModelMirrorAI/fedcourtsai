@@ -52,19 +52,18 @@
 #       as ready or not-yet, never fatally. Needs a token with repository
 #       administration read, which `GITHUB_TOKEN` cannot hold at all — hence
 #       not part of `promotion-gate.sh all`, and the maintainer's to run.
+#       Optional on every promotion: a one-off read, never a step one owes.
 #
 #   scripts/promotion-gate.sh contexts-due <sha>
-#       Whether this batch owes the `contexts` stage above: due when it changes
-#       anything that stage judges settings against — a workflow, this script,
+#       What this batch changes that the optional `contexts` stage above
+#       judges settings against — a workflow, this script,
 #       the required-check, ruleset or environment judgments, or the
 #       corpus-check approver they check against (`fedcourts contexts-due`,
-#       src/fedcourtsai/contexts_due.py). The verdict says when to run it:
-#       `contexts` reads main's own workflows, so a workflow change is checked
-#       once the promotion merges, and the rest before.
-#       It prints the verdict and never fails the gate: `contexts` needs an
-#       admin-read token no CI job holds, so the verdict tells the maintainer
-#       which promotions to run it for, and a setting changed by hand needs it
-#       with no batch at all. Reads git alone; the caller fetches main first.
+#       src/fedcourtsai/contexts_due.py). The line says when a one-off run would
+#       read them: `contexts` reads main's own workflows, so a workflow change
+#       is read once the promotion merges, and the rest before.
+#       It prints the line and never fails the gate, and it asks for no run.
+#       Reads git alone; the caller fetches main first.
 #
 #   scripts/promotion-gate.sh registry <sha>
 #       Step 0 of a process move, checked on every batch: the process registry
@@ -96,7 +95,7 @@
 #
 #   scripts/promotion-gate.sh all <sha> [<head-ref>]
 #       The quiesce, provenance, freshness and registry stages, in order, then
-#       the contexts-due verdict, which reports and never fails.
+#       the contexts-due line, which reports and never fails.
 #
 # quiesce and freshness need `gh` with Actions read (GH_TOKEN in CI); contexts
 # additionally needs repository administration read (see above); registry
@@ -735,12 +734,12 @@ registry() {
 contexts_due() {
   local sha="$1"
   if ! git rev-parse --verify -q "origin/main^{commit}" >/dev/null; then
-    echo "::warning::contexts-due: origin/main is not fetched, so whether this batch owes the contexts stage was not read"
+    echo "::warning::contexts-due: origin/main is not fetched, so what this batch changes for the optional contexts stage was not read"
     return
   fi
   # Advisory: a failed read is a warning, never a gate failure.
   if ! uv run fedcourts contexts-due --at "$sha" --main-ref origin/main; then
-    echo "::warning::contexts-due: the batch's paths could not be read; run the contexts stage if unsure"
+    echo "::warning::contexts-due: the batch's paths could not be read, so the optional contexts stage's paths are not named"
   fi
 }
 
