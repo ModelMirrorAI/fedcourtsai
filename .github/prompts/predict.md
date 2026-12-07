@@ -291,10 +291,18 @@ the output directory you will write to.
 
 **Retrieval — the leakage doctrine: timing is the control.** Your cell is
 configured with the official **CourtListener MCP server** (search, endpoint
-access, citation tools). It is for lower-court records and opinions: its
-Supreme Court docket coverage is thin, and a SCOTUS docket query there often
-returns nothing. This docket's own state comes from your provisioned snapshot,
-and in `forward` mode also from the Court's own docket page on
+access, citation tools); its tools are in your tool list. It holds the
+opinions of the federal and state courts, this Court's own included, and the
+lower courts' dockets with the filings the RECAP archive has for them. Use it
+where the record leaves a question a lookup can answer: the text of a
+precedent the petition or the decision below turns on, read there rather than
+recalled; a decision below or a lower-court docket that `record/documents/`
+does not carry; and how other courts have ruled on the same question, which
+is the evidence for or against a claimed split. A forecast that rests on what
+an opinion or a lower-court record says should rest on a reading of it. The
+one thing it is thin on is this Court's dockets: a SCOTUS docket query there
+often returns nothing, so this docket's own state comes from your provisioned
+snapshot, and in `forward` mode also from the Court's own docket page on
 supremecourt.gov. Your cell may also carry a **web search MCP server**
 (`websearch`, one tool: `web_search`); your tool list shows whether it does.
 Every predictor that gets one gets the same one, beside
