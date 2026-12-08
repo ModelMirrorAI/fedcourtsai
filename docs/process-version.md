@@ -963,7 +963,8 @@ published:
   resolves against nothing, so there is no performance claim for a partition to
   protect. The default stays all-versions because scoping it does not thin the
   board evenly: a resolved case is never re-predicted, and the re-predict rule
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert arrival, sg-brief or relist moment, or at any
   merits moment, is never refilled either. The frozen build is therefore a live-cert-and-interim slice of
   a selected population rather than a smaller copy of the whole, which is a

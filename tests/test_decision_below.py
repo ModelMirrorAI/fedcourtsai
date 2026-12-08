@@ -221,6 +221,112 @@ def test_read_entry_reads_a_disposition_stated_on_the_phrase() -> None:
     assert ordered.granted and not ordered.denied
 
 
+# A poll order in the Eleventh Circuit's form: the only grant word is negated,
+# and no denial verb appears.
+_POLL_DENIAL = (
+    "PUBLISHED ORDER: A judge of this Court having requested a poll on whether this "
+    + "appeal should be reheard by the Court sitting en banc, and a majority of the judges "
+    + "in active service on this Court having voted against granting rehearing en banc, "
+    + "the Court sua sponte ORDERS that this appeal will not be reheard en banc. Judge Doe, "
+    + "respecting the denial of the rehearing en banc; Judge Roe dissenting."
+)
+# A denial in the Third Circuit's form: words stand between "rehearing" and
+# "en banc", and the judges who voted for rehearing are named.
+_SPACED_DENIAL = (
+    "ORDER (DOE, Chief Judge, ROE and POE, Circuit Judges) The petition for rehearing "
+    + "filed by the Appellant having been submitted to the judges who participated in the "
+    + "decision of this Court and to all the other available circuit judges of the circuit "
+    + "in regular active service, and no judge who concurred in the decision having asked "
+    + "for rehearing, and a majority of the judges of the circuit in regular service not "
+    + "having voted for rehearing, the petition for rehearing by the panel and the Court "
+    + "en banc, is DENIED. Judges Roe and Poe would have granted rehearing. Judge Roe "
+    + "files the attached dissent sur denial of rehearing."
+)
+
+
+def test_read_entry_reads_a_poll_order_against_rehearing_as_a_denial() -> None:
+    poll = read_entry(_POLL_DENIAL)
+    assert poll.denied and poll.dissent and not (poll.granted or poll.petition)
+
+
+def test_read_entry_sees_en_banc_across_a_short_gap() -> None:
+    spaced = read_entry(_SPACED_DENIAL)
+    assert spaced.denied and spaced.dissent and not (spaced.granted or spaced.petition)
+    # Only joining words span the gap: a panel ruling docketed beside some
+    # other en banc matter is still a panel ruling.
+    for panel_only in (
+        "ORDER denying petition for panel rehearing. En banc brief stricken.",
+        "ORDER: panel rehearing is denied, and the petition for en banc review remains pending.",
+        "ORDER denying petition for panel rehearing and motion of amici to file en banc brief.",
+        "ORDER denying motion for rehearing of the order denying initial hearing en banc.",
+    ):
+        apart = read_entry(panel_only)
+        assert not (apart.petition or apart.denied or apart.granted), panel_only
+    # A motion about the time to petition is still set aside.
+    time_motion = read_entry(
+        "ORDER granting motion to extend time to file petition for rehearing by the panel "
+        + "and the Court en banc."
+    )
+    assert not (time_motion.petition or time_motion.denied or time_motion.granted)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ORDER: the Court declines to grant rehearing en banc.",
+        "ORDER: rehearing en banc is not granted.",
+        "ORDER: the judges did not vote to rehear; the appeal will not be reheard en banc.",
+        "ORDER: the Court refuses to grant rehearing en banc.",
+        "ORDER: a majority having voted against granting rehearing en banc, it is ORDERED "
+        + "that this case will not be reheard en banc.",
+        "ORDER: rehearing en banc has not yet been granted; the mandate is stayed.",
+        "MANDATE ISSUED. Rehearing by the court en banc not having been granted.",
+    ],
+)
+def test_read_entry_reads_a_negated_grant_as_a_denial(text: str) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+
+
+def test_read_entry_still_reads_a_plain_grant() -> None:
+    reheard = read_entry("It is ORDERED that this appeal be reheard by the Court en banc.")
+    assert reheard.granted and not reheard.denied
+    vote = read_entry("ORDER: a majority having voted to grant it, rehearing en banc is GRANTED.")
+    assert vote.granted and not vote.denied
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # A recital on a grant order is not the court's denial.
+        "ORDER: rehearing en banc GRANTED as to Part II. Judge Roe would grant in full.",
+        "ORDER: Rehearing en banc GRANTED. Judge Poe, not having voted for rehearing, dissents.",
+        "ORDER granting rehearing en banc. Judge Poe did not vote to grant.",
+        "ORDER filed: rehearing en banc granted. The motion to expedite is not granted.",
+        "ORDER granting petition for rehearing en banc in the appeal against Grant County.",
+    ],
+)
+def test_read_entry_keeps_a_grant_beside_a_negated_recital(text: str) -> None:
+    found = read_entry(text)
+    assert found.granted and not found.denied
+
+
+def test_read_entry_takes_a_judges_would_grant_as_neither() -> None:
+    noted = read_entry("ORDER on petition for rehearing en banc. Judge Roe would grant it.")
+    assert not (noted.granted or noted.denied)
+
+
+def test_read_rehearing_reads_both_circuit_forms_as_denied_with_a_dissent() -> None:
+    for order in (_POLL_DENIAL, _SPACED_DENIAL):
+        reading = read_rehearing(
+            [_dated(47, "2025-04-08", order)], rehearing_denied=date(2025, 4, 8)
+        )
+        assert reading.disposition == "denied"
+        assert reading.dissent_noted is True
+        assert reading.petition_filed is True
+        assert not reading.denial_unrecorded
+
+
 def _entries(*descriptions: str) -> list[tuple[int, Mapping[str, Any]]]:
     return [
         (11, {"entry_number": 40 + n, "date_filed": "2025-04-20", "description": d})
@@ -522,6 +628,31 @@ def test_the_docket_row_says_what_could_not_be_read() -> None:
     assert unread is not None
     assert "petition filed: could not be read" in unread.text
     assert "1 of the entries read carries no text on CourtListener" in unread.text
+
+
+def test_the_docket_row_says_when_a_grant_stands_beside_a_stated_denial() -> None:
+    granted = {
+        "entry_number": 70,
+        "date_filed": "2025-06-02",
+        "description": "ORDER granting rehearing en banc.",
+    }
+    upstream = _matched_upstream(
+        entries={
+            11: [{"entry_number": 52, "date_filed": "2025-04-09", "description": "Op."}, granted]
+        }
+    )
+    with _client(upstream) as client:
+        found = match_case(
+            client, _facts(LowerCourtRehearingDenied="June 2, 2025"), case_id="scotus/1"
+        )
+    document = docket_document(found, today=_TODAY)
+    assert document is not None
+    assert "disposition: granted" in document.text
+    assert "the SCOTUS docket states rehearing was denied on 2025-06-02" in document.text
+    with _client(upstream) as client:
+        plain = docket_document(match_case(client, _facts(), case_id="scotus/1"), today=_TODAY)
+    assert plain is not None and "disposition: granted" in plain.text
+    assert "states rehearing was denied" not in plain.text
 
 
 def test_the_docket_row_says_when_its_entries_stop_short() -> None:

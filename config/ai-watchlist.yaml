@@ -212,18 +212,26 @@ cases:
       - {court: flnd, docket_id: 74707084, docket_number: "4:26-cv-00416", relation: companion}
       - {court: flnd, docket_id: 74806746, docket_number: "4:26-cv-00459", relation: companion}
 
-  - name: Doe 1 v. X.AI (W.D. Ark. Grok image suits)
+  - name: In re X.AI Litigation (W.D. Ark. Grok image suits)
     court: arwd
-    docket_id: 74767532
-    docket_number: "5:26-cv-05231"
+    docket_id: 73729630
+    docket_number: "5:26-cv-05193"
     category: product-liability
-    why: Claims that Grok generated sexually explicit images of minors from their photographs, the first of four such suits in one district.
+    why: Claims that Grok generated sexually explicit images of minors from their photographs, twelve suits consolidated for pretrial proceedings in one district.
     developers: [xAI]
     added: 2026-11-29
     related:
-      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: companion}
-      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: companion}
-      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: companion}
+      - {court: arwd, docket_id: 74645075, docket_number: "5:26-cv-05204", relation: member}
+      - {court: arwd, docket_id: 74698973, docket_number: "5:26-cv-05218", relation: member}
+      - {court: arwd, docket_id: 74747910, docket_number: "5:26-cv-05226", relation: member}
+      - {court: arwd, docket_id: 74767532, docket_number: "5:26-cv-05231", relation: member}
+      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: member}
+      - {court: arwd, docket_id: 74805322, docket_number: "5:26-cv-05241", relation: member}
+      - {court: arwd, docket_id: 74805320, docket_number: "5:26-cv-05242", relation: member}
+      - {court: arwd, docket_id: 74955216, docket_number: "5:26-cv-05291", relation: member}
+      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: member}
+      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: member}
+      - {court: arwd, docket_id: 75278852, docket_number: "5:26-cv-05340", relation: member}
 
   - name: M.L. v. Altman (Tumbler Ridge shooting suits)
     court: cand
@@ -244,6 +252,16 @@ cases:
     why: A minor's design-defect and failure-to-warn claims against Google, with a claim under California's Companion Chatbot Law.
     developers: [Google]
     added: 2026-11-30
+    related: []
+
+  - name: Sophia v. Google
+    court: txed
+    docket_id: 75274491
+    docket_number: "2:26-cv-01076"
+    category: product-liability
+    why: A parents' class action claiming Google made Gemini part of the school software children must use, with constitutional and state-law claims over its deployment to minors.
+    developers: [Google]
+    added: 2026-12-07
     related: []
 
   - name: Buist v. Anthropic

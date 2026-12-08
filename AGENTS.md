@@ -177,8 +177,8 @@ before the first command rather than mid-task:
   whether a promotion owes the engine smokes, `scripts/cell_reach.py` and
   `tests/test_cell_reach.py`, and the ruleset and environment checks
   its admin-read stage runs, `src/fedcourtsai/ruleset_checks.py`,
-  `src/fedcourtsai/environment_checks.py`, with the verdict on when that stage
-  is due, `src/fedcourtsai/contexts_due.py`, and their tests; and the process
+  `src/fedcourtsai/environment_checks.py`, with the line naming what that
+  optional stage would read, `src/fedcourtsai/contexts_due.py`, and their tests; and the process
   registry the gate's Step 0 reads and a promotion merge stamps:
   `src/fedcourtsai/process_registry.json`,
   `src/fedcourtsai/registry_gate.py`, `src/fedcourtsai/promotion_record.py`,

@@ -1018,12 +1018,15 @@ def _response_events(case_id: str) -> list[corpus.CorpusEvent]:
     ]
 
 
-def test_forecastable_events_fans_out_the_interim_response_moments(tmp_path: Path) -> None:
-    """The interim admission carries the later response moments too: the
-    order-kind requested event and the brief-kind filed event ride the same
-    `_interim_forecastable` arm as the motion baseline, because the arm reads
-    the register's kind/stage pair rather than hard-coding the motion kind —
-    so a substantive application fans out every declared interim moment."""
+def test_forecastable_events_fans_out_the_requested_response_and_not_the_filed_one(
+    tmp_path: Path,
+) -> None:
+    """The interim admission carries the response-requested moment: the
+    order-kind event rides the same `_interim_forecastable` arm as the motion
+    baseline, because the arm reads the register's kind/stage pair rather than
+    hard-coding the motion kind. The brief-kind response-filed event is
+    declared and switched off, so a substantive application earns no cell at
+    it while its ground truth stays tracked."""
     db = corpus.corpus_db_path(tmp_path)
     case_id = "scotus/9525000005"
     with corpus.connect(db) as conn:
@@ -1041,6 +1044,10 @@ def test_forecastable_events_fans_out_the_interim_response_moments(tmp_path: Pat
         corpus.upsert_events(conn, [_application_event(case_id), *_response_events(case_id)])
 
     assert set(forecastable_events(db, "scotus", 9525000005)) == {
+        "evt-motion-disposition",
+        "evt-order-response-requested-disposition",
+    }
+    assert set(open_events(db, "scotus", 9525000005)) == {
         "evt-motion-disposition",
         "evt-order-response-requested-disposition",
         "evt-brief-response-disposition",

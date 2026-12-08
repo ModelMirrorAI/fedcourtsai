@@ -89,8 +89,8 @@ BOUND_NOT_TAKEN = (
 TARGET_NOT_TAKEN = (
     "repair=${REPAIR} takes no repair_target — only the distribution re-derivation "
     "(a parse label), the re-grade and the refused-attempt removal (cell lists), "
-    "the application back-fill (a Term) and the re-cut (a case list) name a subject. "
-    "Clear the field and re-dispatch."
+    "the application back-fill (a Term), and the re-cut and the decision-below re-read "
+    "(case lists) name a subject. Clear the field and re-dispatch."
 )
 BOUND_NEEDED_ON_APPLY = (
     "repair=${REPAIR} with repair_mode=apply needs repair_bound set to a positive "
@@ -136,6 +136,7 @@ CASE_LIST_REFUSED = "refusing the whole case list — correct the lines above an
 TOO_MANY_CASES = (
     "repair=${REPAIR} takes at most 50 cases in repair_target — split the list across dispatches."
 )
+NO_CASES = "repair=${REPAIR} names no cases — set repair_target."
 NAMED_CASES_TAKE_NO_ALL_LIVE = (
     "repair=${REPAIR} with cases in repair_target takes no all-live option — the named "
     "cases' rows are the class. Clear one of the two and re-dispatch."
@@ -164,6 +165,7 @@ REFUSALS = frozenset(
         REPEATED_CASE,
         CASE_LIST_REFUSED,
         TOO_MANY_CASES,
+        NO_CASES,
         NAMED_CASES_TAKE_NO_ALL_LIVE,
     }
 )
@@ -187,8 +189,9 @@ class RepairPass:
     ``bound_flag`` is the CLI flag ``repair_bound`` reaches, or empty for a pass
     that takes none. ``target_kind`` is how ``repair_target`` is read — a parse
     label, a cell list (``cells`` for the re-grade, ``attempts`` for the
-    refused-attempt removal), a Term, or the re-cut's optional case list
-    (``cases``) — or empty for a pass that names no subject.
+    refused-attempt removal), a Term, the re-cut's optional case list
+    (``cases``), or the decision-below re-read's required one
+    (``named-cases``) — or empty for a pass that names no subject.
     ``options`` is the pass's closed vocabulary for ``repair_options``.
     ``jobs`` are the workflow jobs a dispatch of the pass runs.
     """
@@ -258,6 +261,7 @@ PASSES: Mapping[str, RepairPass] = {
         _bounded("cert-amicus-rederive", "--max-changes"),
         _bounded("salience-cert-backfill", "--max-fills"),
         _bounded("application-reread", "--max-changes"),
+        _bounded("decision-below-reread", "--max-changes", target_kind="named-cases"),
         _bounded("live-snapshot-restore", "--max-restores"),
         RepairPass("regrade-stale", ("regrade",), target_kind="cells"),
         RepairPass("refused-attempt-removal", ("regrade",), target_kind="attempts"),
@@ -395,6 +399,11 @@ PERSIST: Mapping[str, Persist] = {
         label="application-reread pointer",
         unchanged="Interim readings and asks already filled; nothing to persist.",
     ),
+    "decision-below-reread": Persist(
+        message="repair: clear decision-below fill stamps for a re-read",
+        label="decision-below-reread pointer",
+        unchanged="No fill stamp left to clear on the named cases; nothing to persist.",
+    ),
     "live-snapshot-restore": Persist(
         message="repair: restore replaced live snapshots",
         label="live-snapshot-restore pointer",
@@ -467,10 +476,11 @@ _CELL_LISTS: Mapping[str, tuple[str, str]] = {
 
 
 def _case_refusals(selected: RepairPass, target: str, chosen: list[str]) -> tuple[str, ...]:
-    """The refusals of the re-cut's case list, which may be empty.
+    """The refusals of a case list: the re-cut's, which may be empty, or a required one.
 
     Every malformed or repeated case is named before the one refusal of the
-    whole list; then the ceiling, then the scope option a named list replaces.
+    whole list; then the ceiling, then an empty list where the pass needs one,
+    then the scope option a named list replaces.
     """
     seen: set[str] = set()
     bad: list[str] = []
@@ -485,6 +495,8 @@ def _case_refusals(selected: RepairPass, target: str, chosen: list[str]) -> tupl
         return (*bad, CASE_LIST_REFUSED)
     if len(seen) > MAX_RECUT_CASES:
         return (_render(TOO_MANY_CASES, repair=selected.name),)
+    if not seen and selected.target_kind == "named-cases":
+        return (_render(NO_CASES, repair=selected.name),)
     if seen and ALL_LIVE in chosen:
         return (_render(NAMED_CASES_TAKE_NO_ALL_LIVE, repair=selected.name),)
     return ()
@@ -493,10 +505,10 @@ def _case_refusals(selected: RepairPass, target: str, chosen: list[str]) -> tupl
 def _subject_refusals(selected: RepairPass, target: str, chosen: list[str]) -> tuple[str, ...]:
     """The refusals of a target that does not name the pass's subject.
 
-    Each grammar but the re-cut's optional case list rejects the empty string,
+    Each grammar but the re-cut's optional case list rejects an empty target,
     so a missing target is refused in the words of the pass that wanted it.
     """
-    if selected.target_kind == "cases":
+    if selected.target_kind in ("cases", "named-cases"):
         return _case_refusals(selected, target, chosen)
     if selected.target_kind == "parse" and _PARSE_LABEL.fullmatch(target) is None:
         return (PARSE_LABEL_NEEDED,)

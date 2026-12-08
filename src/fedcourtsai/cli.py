@@ -418,6 +418,7 @@ from .pipeline.counsel import COUNSEL_RULES
 from .pipeline.coverage_verdict import CoverageVerdict, coverage_verdict, load_acknowledged
 from .pipeline.coverage_verdict import latch as latch_coverage_alarm
 from .pipeline.coverage_verdict import render_markdown as render_coverage_markdown
+from .pipeline.decision_below_reread import reread_decision_below
 from .pipeline.decision_dates import converge_decision_dates
 from .pipeline.decision_record import backfill_decision_record, decision_census
 from .pipeline.discover import discover_cases
@@ -18126,13 +18127,14 @@ def contexts_due_cmd(
         bool, typer.Option("--json", help="Print the due paths as a JSON list instead.")
     ] = False,
 ) -> None:
-    """Say whether a promotion owes the gate's admin-read ``contexts`` stage.
+    """Name what a promotion changes that the optional ``contexts`` stage judges against.
 
-    Due when the batch (the three-dot diff of ``--at`` over ``--main-ref``)
-    changes anything the stage judges settings against: a workflow, the gate
-    script, the required-check, ruleset or environment judgments, or the configs
-    they read (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Advisory and
-    never failing: it prints the verdict and exits 0, and exits 1 only when git
+    The stage is never owed. The paths named are those in the batch (the
+    three-dot diff of ``--at`` over ``--main-ref``) that change anything the
+    stage judges settings against: a workflow, the gate script, the
+    required-check, ruleset or environment judgments, or the configs they read
+    (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Informational and
+    never failing: it prints the line and exits 0, and exits 1 only when git
     cannot read the diff. Reads git alone, so the caller fetches ``--main-ref``
     first.
     """
@@ -20941,6 +20943,103 @@ def enrich_decision_below_command(
         typer.echo(
             f"  stopped: {report.stopped} ({len(report.deferred)} case(s) deferred)", err=True
         )
+
+
+@app.command("reread-decision-below")
+def reread_decision_below_command(
+    case: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--case",
+            help="A corpus case id (scotus/<docket_id>) whose stored decision below the "
+            "fill should read again; repeat for more.",
+        ),
+    ] = None,
+    apply: Annotated[
+        bool,
+        typer.Option("--apply", help="Clear the stamps; omit for a dry-run plan."),
+    ] = False,
+    max_changes: Annotated[
+        int | None,
+        typer.Option(
+            "--max-changes",
+            help="Blast-radius bound: refuse to clear more stamps than this. "
+            "Required with --apply.",
+        ),
+        # No default: the dry run is where the number comes from.
+    ] = None,
+) -> None:
+    """Clear the decision-below fill's stamp on named cases, so the fill walks them again.
+
+    A stored `decision-below` or `lower-court-docket` row is a reading as of
+    the case's `decision_below_attempted_at` stamp, and the fill
+    (`enrich-decision-below`) walks a stamped case again only once the stamp is
+    30 days old. Where the reader has changed and a stored reading is known to
+    be wrong, this pass clears the stamp of each named case, and the fill
+    takes it as never attempted: a forecast or salience-selected case within
+    a window or two, any other when the rotation reaches it. The walk stores
+    what the reader now produces and removes no row. It makes no CourtListener
+    request and writes no document (`pipeline.decision_below_reread`).
+
+    Prints one line a named case with its state — `clear` (its stamp is
+    cleared), `unstamped` (nothing to clear), `not_walked` (the rotation no
+    longer takes it: cert denied, merits decided, or a court the fill does not
+    join; left as it is) or `missing` (no such row) — then the
+    `DecisionBelowRereadResult` as JSON. `--apply` requires an explicit
+    `--max-changes` and refuses above it. Idempotent until the fill stamps a
+    case again: a dry run straight after an apply reports `total_changes = 0`.
+    Run where the corpus is pulled (`run-repair`'s `decision-below-reread`
+    pass in production; a dev checkout serves the dry run). Exits 1 when the
+    corpus is absent, the apply is refused, or the case list is malformed or
+    empty.
+    """
+    settings = get_settings()
+    wanted = [value.strip() for value in case or [] if value.strip()]
+    if not wanted:
+        typer.echo("reread-decision-below: name at least one case with --case", err=True)
+        raise typer.Exit(code=1)
+    try:
+        case_ids = corpus_seed.parse_case_ids(wanted)
+    except corpus_seed.SeedSliceError as exc:
+        typer.echo(f"reread-decision-below: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if apply and max_changes is None:
+        typer.echo(
+            "reread-decision-below: --apply requires an explicit --max-changes. "
+            "Read the dry run first and pass the total_changes you are approving.",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    db_path = corpus.corpus_db_path(settings.corpus_root)
+    if not db_path.exists():
+        typer.echo(
+            f"the corpus database is missing at {db_path}; provision it (fedcourts corpus-pull) "
+            "before clearing fill stamps.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    with corpus.connect_maintenance(db_path, apply=apply) as conn:
+        result = reread_decision_below(conn, case_ids, apply=apply, max_changes=max_changes)
+    verb = "refused to clear" if result.refused else ("cleared" if apply else "would clear")
+    typer.echo(
+        f"reread-decision-below ({'applied' if apply else 'dry-run'}): {len(result.cases)} "
+        f"named case(s); {verb} {result.total_changes} stamp(s)"
+    )
+    for named in result.cases:
+        typer.echo(
+            f"  {named.state} {named.case_id} ({named.docket_number or 'no row'}), "
+            f"stamp {named.attempted_at or 'none'}"
+        )
+    typer.echo(result.model_dump_json())
+    if result.refused:
+        typer.echo(
+            f"reread-decision-below: refusing to clear {result.total_changes} stamp(s) "
+            f"(--max-changes {max_changes}). Nothing was written.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    if apply:
+        _ensure_corpus_layout(db_path)
 
 
 @app.command("enrich-sg-briefs")

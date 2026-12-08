@@ -105,6 +105,11 @@ judgment date and before the SCOTUS docketing — its own ``description`` and
 those of its documents, since upstream fills one or the other — with every
 entry that drove it cited by number and date. A motion about the *time* to
 petition is not a petition, and its grant is not a grant of rehearing. A
+grant word the text negates is a denial where the text states no other
+grant: a poll order recites that the court voted against granting rehearing.
+A judge's note that he or she would grant is neither a grant nor a denial.
+Where the entries read as a grant and the
+SCOTUS docket states a rehearing denial, the docket record says both. A
 positive reading is a fact about the entries read; a negative one is reported
 only when the read was complete — every row, every page — and is ``None``
 otherwise. Upstream holds a circuit docket only as far as someone last
@@ -250,13 +255,39 @@ _UNMAPPED_CLASSES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 
 # The rehearing patterns, over a docket entry's filed text. "Rehearing en banc"
-# is upstream's own phrase in every circuit's entries, and the order words are
-# the ones a clerk dockets a disposition with.
-_EN_BANC_RE: Final = re.compile(r"\brehearing\s+en\s+banc\b|\ben\s+banc\s+rehearing\b", re.I)
+# is upstream's own phrase in most circuits' entries, and the order words are
+# the ones a clerk dockets a disposition with. A court can put a few words
+# between the two ("rehearing by the panel and the Court en banc", "reheard by
+# the Court sitting en banc"), so the phrase may span a run of those joining
+# words and no others: a panel ruling docketed beside some other en banc
+# matter is not a ruling on rehearing en banc.
+_EN_BANC_RE: Final = re.compile(
+    r"\brehear(?:ing|d)\s+(?:(?:by|of|before|and|or|in|the|panel|court|full|sitting)\s+){0,6}"
+    + r"en\s+banc\b|\ben\s+banc\s+rehearing\b",
+    re.I,
+)
 _PETITION_RE: Final = re.compile(r"\bpetition\b|\bmotion\b", re.I)
 _ORDER_RE: Final = re.compile(r"\border\b", re.I)
 _DENIED_RE: Final = re.compile(r"\bden(?:y|ied|ies|ying)\b", re.I)
 _GRANTED_RE: Final = re.compile(r"\bgrant(?:ed|s|ing)?\b|\bordered\b", re.I)
+# A grant the text negates: a poll order recites that the court "voted
+# against granting" rehearing and that the appeal "will not be reheard", an
+# order that a majority did "not" vote for it or that rehearing is "not
+# granted", and a clerk that the court "declines" or "refuses to grant" it.
+# Only helping words may stand between the negation and the grant word. "It
+# is ORDERED that this case will not be reheard" is one negation, order word
+# included, since "ordered" otherwise reads as a grant.
+_NOT_GRANTED_RE: Final = re.compile(
+    r"\bagainst\s+(?:the\s+)?granting\b"
+    + r"|\b(?:not|declin\w*|refus\w*)\s+(?:(?:to|be|been|being|having|yet|hereby)\s+){0,3}"
+    + r"grant(?:ed|ing)?\b"
+    + r"|\b(?:ordered\s+that\b[^.;]*?\b)?not\s+(?:be\s+)?reheard\b"
+    + r"|\bnot\s+(?:having\s+)?vot\w+\s+(?:for|to|in\s+favor)\b",
+    re.I,
+)
+# A judge's note that he or she "would grant" rehearing: not the court's
+# grant, and not by itself the court's denial.
+_WOULD_GRANT_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b", re.I)
 # "Rehearing en banc denied" / "en banc is ordered": the disposition stated on
 # the phrase itself, which reads as one even beside a petition word (a mandate
 # entry recites the petition it follows).
@@ -690,6 +721,26 @@ class _EntryReading:
     dissent: bool = False
 
 
+def _states_grant(text: str) -> bool:
+    """Whether the text carries a grant word that is the court's own grant.
+
+    A negated grant and a judge's note that he or she would grant are set
+    aside first; what is left is a grant the text states.
+    """
+    return bool(_GRANTED_RE.search(_WOULD_GRANT_RE.sub(" ", _NOT_GRANTED_RE.sub(" ", text))))
+
+
+def _states_denial(text: str) -> bool:
+    """Whether the text carries a denial word, or a negated grant and no other.
+
+    A negated grant beside a grant the text states is a recital on a grant
+    order (a judge who did not vote for rehearing), not a denial.
+    """
+    if _DENIED_RE.search(text):
+        return True
+    return bool(_NOT_GRANTED_RE.search(text)) and not _states_grant(text)
+
+
 def read_entry(text: str) -> _EntryReading:
     """What one docket entry's text says about rehearing en banc.
 
@@ -698,13 +749,15 @@ def read_entry(text: str) -> _EntryReading:
     granting rehearing. Otherwise an entry is a disposition when the phrase
     states one (``rehearing en banc denied``, ``en banc is ordered``), when it
     reads as an order, or when it carries a disposition word without a petition
-    word; a petition otherwise. A dissent counts only on a disposition, where it
-    is a dissent from the order.
+    word; a petition otherwise. A negated grant (``voted against granting``,
+    ``will not be reheard``) is a denial where the text states no other grant,
+    and a judge's note that he or she would grant is neither. A dissent counts
+    only on a disposition, where it is a dissent from the order.
     """
     if not _EN_BANC_RE.search(text) or _TIME_MOTION_RE.search(text):
         return _EntryReading()
-    denied = bool(_DENIED_RE.search(text))
-    granted = bool(_GRANTED_RE.search(text)) and not denied
+    denied = _states_denial(text)
+    granted = _states_grant(text) and not denied
     is_order = (
         bool(_DIRECT_DISPOSITION_RE.search(text))
         or bool(_ORDER_RE.search(text))
@@ -733,7 +786,7 @@ def _records_rehearing_denial(text: str) -> bool:
     """
     if not _REHEARING_RE.search(text) or _TIME_MOTION_RE.search(text):
         return False
-    if not _DENIED_RE.search(text):
+    if not _states_denial(text):
         return False
     return bool(_ORDER_RE.search(text)) or not _PETITION_RE.search(text)
 
@@ -1885,6 +1938,14 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
                 + "reported: read the writing itself, in the decision below under the heading "
                 + "with its filing date where its text is held, or in the petition's appendix."
             )
+        if reading.disposition == "granted" and facts.rehearing_denied is not None:
+            lines.append(
+                "  The entries read as a grant of rehearing en banc, and the SCOTUS docket "
+                + f"states rehearing was denied on {facts.rehearing_denied}. The two can both "
+                + "be true (the docket does not say which rehearing was denied), or the entry "
+                + "text was misread: check the order itself, in the petition's appendix, "
+                + "before relying on the grant."
+            )
         for cite in reading.cites:
             lines.append(
                 f"  entry {cite.entry_number if cite.entry_number is not None else '(unnumbered)'}"
@@ -1927,6 +1988,24 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
     )
 
 
+def _fill_serial(row: corpus.CorpusRow) -> tuple[int, int] | None:
+    """The row's Term and serial where the fill's rotation takes it, else ``None``."""
+    serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
+    if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
+        return None
+    return serial if joins_lower_court(row) else None
+
+
+def walked_by_fill(row: corpus.CorpusRow) -> bool:
+    """Whether the fill's rotation takes this row once its stamp allows.
+
+    A cert-form SCOTUS row from a joined circuit whose petition was not denied
+    and whose case is not decided on the merits: :func:`fill_candidates`'s
+    population, before the retry window and the case cap.
+    """
+    return row.court == "scotus" and _fill_serial(row) is not None
+
+
 def fill_candidates(
     conn: corpus.ReadConnection,
     *,
@@ -1946,16 +2025,16 @@ def fill_candidates(
     is already stored is walked again once its stamp is stale, behind every
     never-attempted row of its tier: upstream can receive a circuit docket's
     later entries, an amended opinion or an order on rehearing after the first
-    walk, so a stored row is a reading as of its stamp, not a settled one. A
+    walk, so a stored row is a reading as of its stamp, not a settled one. The
+    re-read pass (``pipeline.decision_below_reread``) clears a named case's
+    stamp, which puts it among the never-attempted rows. A
     dismissed petition is not told apart from a pending one, and costs its
     walk once a cycle.
     """
     picked: list[tuple[tuple[int, int, date, int, int], corpus.CorpusRow]] = []
     for row in corpus.iter_rows(conn, court="scotus"):
-        serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
-        if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
-            continue
-        if not joins_lower_court(row):
+        serial = _fill_serial(row)
+        if serial is None:
             continue
         attempted = row.decision_below_attempted_at
         if attempted is not None and (today - attempted).days < retry_days:

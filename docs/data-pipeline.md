@@ -1082,7 +1082,11 @@ upstream answered about, so a docket CourtListener has not ingested is asked
 again after 30 days rather than every run. A case whose opinion is stored is
 walked again on the same 30-day stamp, behind the never-attempted rows of its
 tier, because upstream can receive a circuit docket's later entries, an amended
-opinion or an order on rehearing after the first walk;
+opinion or an order on rehearing after the first walk. Where the reader has
+changed and a stored reading is known to be wrong, run-repair's
+`decision-below-reread` pass clears the stamp of the cases it is named
+(`fedcourts reread-decision-below`), and the fill takes each as never
+attempted at its next window;
 the window's case cap bounds the spend either way. The ledger's predicted cases and the salience selection
 go first, because those are the cells the input is for. The `run-pull` live job
 runs it as `enrich-decision-below --apply --max-cases 6` on the same four full
@@ -1965,6 +1969,7 @@ passes, commits from the same record.
 | `cert-amicus-rederive` | `rederive-cert-amicus-briefs` | `--max-changes` (rows written: the dry run's `total_changes`, fills plus raises) | — | — |
 | `salience-cert-backfill` | `backfill-salience-cert-columns` | `--max-fills` (column fills across the three columns: the dry run's `total_fills`, not rows) | — | — |
 | `application-reread` | `reread-applications` | `--max-changes` (column values written: the dry run's `total_changes`, fills plus moves over both columns) | — | — |
+| `decision-below-reread` | `reread-decision-below` | `--max-changes` (fill stamps cleared: the dry run's `total_changes`) | required: the cases whose stored decision below the fill should read again, whitespace-separated `scotus/<docket id>`, at most 50 | — |
 | `live-snapshot-restore` | `restore-replaced-live-snapshots` | `--max-restores` (case-days restored: the dry run's `total_restores`) | — | — |
 | `regrade-stale` | `stamp-cell --regrade` | — | cell list, **required in both modes** | — |
 | `refused-attempt-removal` | `remove-refused-attempts` | — | cell list (predict cells, one per line), **required in both modes** | — |
@@ -2591,6 +2596,24 @@ gh workflow run run-repair.yml --ref main \
   -f repair=application-reread -f repair_mode=dry-run
 gh workflow run run-repair.yml --ref main \
   -f repair=application-reread -f repair_mode=apply -f repair_bound=<the ledger's total_changes>
+
+# The decision-below re-read clears the fill's stamp on the cases `repair_target`
+# names, so run-pull's fill takes each as never attempted (a forecast or
+# salience-selected case within a window or two, any other when the rotation
+# reaches it) and stores what the reader now produces, removing no row. It asks
+# CourtListener nothing and writes no document. Each named case prints as `clear`, `unstamped`, `not_walked` (cert
+# denied, merits decided, or a court the fill does not join: left as it is) or
+# `missing`. The bound is the ledger's `total_changes`. Re-dispatching in
+# `dry-run` straight after the apply, before the fill stamps the cases again,
+# is the control: it must report `total_changes = 0`. Name a case once per comparison: after the fill has
+# walked it, it carries a fresh stamp, and naming it again clears that one too.
+gh workflow run run-repair.yml --ref main \
+  -f repair=decision-below-reread -f repair_mode=dry-run \
+  -f repair_target='scotus/<docket id> scotus/<docket id>'
+gh workflow run run-repair.yml --ref main \
+  -f repair=decision-below-reread -f repair_mode=apply \
+  -f repair_target='scotus/<docket id> scotus/<docket id>' \
+  -f repair_bound=<the ledger's total_changes>
 
 # The live-snapshot restore writes the content store alone: for each case-day
 # whose key a same-day refresh stored over, it puts the newest live-shaped

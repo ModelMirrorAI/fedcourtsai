@@ -291,10 +291,19 @@ the output directory you will write to.
 
 **Retrieval — the leakage doctrine: timing is the control.** Your cell is
 configured with the official **CourtListener MCP server** (search, endpoint
-access, citation tools). It is for lower-court records and opinions: its
-Supreme Court docket coverage is thin, and a SCOTUS docket query there often
-returns nothing. This docket's own state comes from your provisioned snapshot,
-and in `forward` mode also from the Court's own docket page on
+access, citation tools); its tools are in your tool list. It holds the
+opinions of the federal and state courts, this Court's own included, and the
+federal lower courts' dockets with the filings the RECAP archive has for
+them. Use it where the record leaves a question a lookup can answer: the text
+of a precedent the petition or the decision below turns on, read there rather
+than recalled; a decision below or a lower-court docket that `record/documents/`
+does not carry; and how other courts have ruled on the same question, which
+is the evidence for or against a claimed split. A forecast that rests on what
+an opinion or a lower-court record says should rest on a reading of it. In
+`replay` mode the rules below bound what you may look up about this case. The
+one thing it is thin on is this Court's dockets: a SCOTUS docket query there
+often returns nothing, so this docket's own state comes from your provisioned
+snapshot, and in `forward` mode also from the Court's own docket page on
 supremecourt.gov. Your cell may also carry a **web search MCP server**
 (`websearch`, one tool: `web_search`); your tool list shows whether it does.
 Every predictor that gets one gets the same one, beside
@@ -590,7 +599,7 @@ resolves them against what later accrues.
 
 ### Stage: interim (a stay or injunction application)
 
-**Three interim cells, three moments.** `event.yaml`'s `moment` says which:
+**Two interim cells, two moments.** `event.yaml`'s `moment` says which:
 
 - `moment: arrival` — event `evt-motion-disposition`, opened at the
   application's **own submission entry** (`Application (…) … submitted to
@@ -601,19 +610,16 @@ resolves them against what later accrues.
   `evt-order-response-requested-disposition`, opened when the Court or a
   Circuit Justice **asked** for a response. The strongest rung of the
   escalation ladder: an affirmative act of attention.
-- `moment: response-filed` — event `evt-brief-response-disposition`, opened
-  when a response was **filed**. A different event from the request — a
-  respondent may answer uninvited, and a requested response may never arrive.
 
-Scored separately, never pooled. Be aware the later two often leave very little
-time: a filed response precedes the disposition by a median of two days. Forecast
-from this moment's record and commit; do not wait for more.
+Scored separately, never pooled. Forecast from this moment's record and
+commit; do not wait for more.
 
 Read `record/documents/application.txt` where it was provisioned: it is the
 filing you are forecasting on, and what relief it asks for, on what grounds
-and against which order below is the core of the forecast. A response-filed
-cell may also hold `application-response.txt`, and later the applicant's
-reply, cut by the same moment rule. Summarize rather than quote, and where no
+and against which order below is the core of the forecast. Where a response
+was filed before your moment the cell may also hold
+`application-response.txt`, and after it the applicant's reply, cut by the
+same moment rule. Summarize rather than quote, and where no
 application text was provisioned, say so and forecast from the docket.
 
 An interim cell predicts a substantive application — a stay, an injunction, a
@@ -1274,9 +1280,9 @@ Write to `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/predictions/$PREDICTO
     you. The declaration is
     keyed on the event's declared moment, never on a rule of thumb about its
     kind — every cert moment (the petition, the CVSG order, the arrival event,
-    the SG's invited brief and the first relist) declares `cert-v3`, all
-    three interim moments (arrival, the requested response, the filed
-    response) declare `interim-v3`, and all three merits moments (the
+    the SG's invited brief and the first relist) declares `cert-v3`, both
+    interim moments (arrival and the requested response) declare
+    `interim-v3`, and all three merits moments (the
     judgment order, the respondent-brief re-predict and the post-argument
     re-predict) declare `merits-v2`. A **petition-kind event that is not one
     of those moments** — an entry-pinned filing, a legacy id — falls back to `cert-v1`'s

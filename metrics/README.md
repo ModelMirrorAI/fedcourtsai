@@ -2173,6 +2173,10 @@ publishes. The post-hoc in-sample benchmark is null there too, with
 `in_sample_grant_rate` null and both its counts zero: only a cert cell carries
 the outcome facts it reads.
 
+The `interim@response-filed` block is closed to new events: the moment is
+declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
+the cells already committed and gains gradings only as their events resolve.
+
 A merits **skill** number exists only where the pack can support it: the
 merits section publishes only once a corpus row carries a parsed judgment
 (the guarded cohort above), the pooled prior-Term sample must clear the
@@ -3153,6 +3157,11 @@ the rendered table) and
   roll-up by (event, engine) before reading it as cells removed. Read any
   per-engine figure beside that engine's refusal count; only a paired
   comparison over events every engine produced absorbs the difference.
+  On a capital docket the poll answers only for a cell whose recorded
+  `pre_mint_poll.docket_number` is the plain number; a cell recorded under the
+  number with the Court's capital-case marking reads `unavailable`, so a
+  refusal count or a decision-day set-aside count over capital dockets is read
+  with that split beside it.
   And read the rate over `scope_pending_rows`, the in-scope undisposed-of slice
   the forward lane actually mints cells for; `pending_rows` pools in the
   out-of-scope kinds the matrix drops (`scope_rows` and `kind_counts` carry
@@ -3801,7 +3810,8 @@ the rendered table) and
   one whose reads all predate the freeze can never be refilled into scope — a
   case first predicted after the freeze stays in scope through its own
   resolution. The re-predict rule (`REPREDICT_MOMENTS` in `pipeline/pull.py`)
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert **arrival**, **sg-brief**, **relist** or
   **response-requested** moment, or
   at any **merits** moment, is never refilled however long it waits. Those are a floor rather than the whole
