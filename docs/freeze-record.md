@@ -35262,8 +35262,8 @@ freeze commit is recorded here.
 - **`proc-v26`, the predict prompt says what the CourtListener server holds
   and when to use it, and the web search server's library moves to a patched
   release; recorded 2026-12-07.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/proc-v26`**. Registered under
+  `promotion/2026-12-08` (merge commit `57635dfb6302fd2262e54b1e895918ba0bf64cfb`, merged
+  `2026-12-08T00:43:44Z`), to be tagged **`prereg/proc-v26`**. Registered under
   the merge-stamped rule, so its counting instant, its six bless moments and
   every window edge it moves are the carrying merge's committer time. The
   predict prompt changes, which moves the three SCOTUS predictor digests, and
@@ -35535,8 +35535,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-08` (merge
+  commit `57635dfb6302fd2262e54b1e895918ba0bf64cfb`, merged `2026-12-08T00:43:44Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_decision_below.py -k "read_entry or
@@ -35723,8 +35723,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-08` (merge
+  commit `57635dfb6302fd2262e54b1e895918ba0bf64cfb`, merged `2026-12-08T00:43:44Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_documents.py -k "one_line or postal_code or
@@ -35807,8 +35807,8 @@ freeze commit is recorded here.
   before the merge and the plain number after it, so the committed ledger
   partitions the cells itself.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-08` (merge
+  commit `57635dfb6302fd2262e54b1e895918ba0bf64cfb`, merged `2026-12-08T00:43:44Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_pre_mint.py tests/test_cli_pre_mint.py -k
@@ -35933,8 +35933,8 @@ freeze commit is recorded here.
   **The amendment debt.** It is unchanged. The prompt edit lands in the
   label that carries the switch.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-08` (merge
+  commit `57635dfb6302fd2262e54b1e895918ba0bf64cfb`, merged `2026-12-08T00:43:44Z`).
 
   The runnable effect check once it is live:
   - `uv run python -c "from fedcourtsai.pipeline.moments import spec_for;

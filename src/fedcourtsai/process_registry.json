@@ -158,8 +158,8 @@
     {
       "label": "proc-v26",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     }
@@ -171,8 +171,8 @@
       "actor_id": "claude-baseline",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -182,8 +182,8 @@
       "actor_id": "codex-baseline",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -193,8 +193,8 @@
       "actor_id": "gemini-baseline",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -204,8 +204,8 @@
       "actor_id": "claude-judge",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -215,8 +215,8 @@
       "actor_id": "codex-judge",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -226,8 +226,8 @@
       "actor_id": "gemini-judge",
       "label": "proc-v26",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       }
     },
@@ -1065,8 +1065,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "revoked_at": null
@@ -1081,8 +1081,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "revoked_at": null
@@ -1097,8 +1097,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "revoked_at": null
@@ -1108,8 +1108,8 @@
       "digest": "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
       "predictor_id": "claude-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "closes": null,
@@ -1120,8 +1120,8 @@
       "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
       "predictor_id": "codex-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "closes": null,
@@ -1132,8 +1132,8 @@
       "digest": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
       "predictor_id": "gemini-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-08T00:43:44Z",
+        "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "source": "merge"
       },
       "closes": null,
@@ -1785,16 +1785,16 @@
     },
     {
       "name": "lower-court-en-banc-denial-forms",
-      "merge": null,
-      "at": null,
+      "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
+      "at": "2026-12-08T00:43:44Z",
       "predictors": null,
       "reach": "all",
       "gradual": true
     },
     {
       "name": "scrub-one-line-address",
-      "merge": null,
-      "at": null,
+      "merge": "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
+      "at": "2026-12-08T00:43:44Z",
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
