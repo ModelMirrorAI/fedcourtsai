@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "arwd/73729630",
+  "run_id": "20261208T014323Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "read_file",
+    "run_shell_command (python3 snapshot extraction)",
+    "mcp_courtlistener (throttled HTTP 429)",
+    "google_web_search",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Provisioned snapshot 2026-12-08.json contained full plain_text for Complaint (#2), Exhibit A 35-State-AG warning letter (#2-1), Motion to Stay and Brief (#15, #16), and Consolidation Orders (#33, #35)",
+    "record/trial.json cleanly identified the 11 consolidated W.D. Ark. member dockets and presiding Chief Judge Timothy L. Brooks",
+    "Forward-mode google_web_search supplied factual status of JPML MDL No. 3205 (Dec. 3, 2026 oral argument), Nov. 23 Initial Scheduling Order dates, parallel N.D. Cal. forum-selection ruling, and Arkansas Act 827 of 2025 statutory text"
+  ],
+  "gaps": [
+    "CourtListener MCP server returned HTTP 429 daily rate-limit errors (1400/day quota exhausted, ~11,300s retry window), preventing direct retrieval of opinion cluster 11244803 (Nov. 10 Order on Motion to Stay) and companion docket filings",
+    "Provisioned snapshot lacked plain_text for First Amended Complaint (#11), Stay Opposition/Reply (#17, #20), Nov. 10 Stay Order, Joint Motion for Case Coordination (#29), and Initial Scheduling Order (#34)"
+  ],
+  "notes": "Degraded gracefully after CourtListener MCP returned HTTP 429 daily quota errors, relying on the provisioned snapshot filings and forward-mode legal/procedural web searches."
+}
