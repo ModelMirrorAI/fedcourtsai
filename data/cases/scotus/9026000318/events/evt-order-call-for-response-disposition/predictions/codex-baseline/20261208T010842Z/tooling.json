@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000318",
+  "run_id": "20261208T010842Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "CourtListener MCP"],
+  "helpful": ["Docket-number lookups identified the outcomes of two analogous petitions and the federal invitation in Lake."],
+  "gaps": ["A prior-Term grant rate for paid petitions after a response request would help calibrate this moment."]
+}
