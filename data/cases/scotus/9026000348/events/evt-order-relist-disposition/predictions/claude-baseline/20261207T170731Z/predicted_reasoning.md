@@ -1,0 +1,10 @@
+# Forecast: United States v. Office of the New York State Attorney General, No. 26-348
+
+The docket shows two distributions: the conference of 12/4/2026 and, after that conference took no action, the conference of 12/11/2026. This is the petition's first relist. The government's lead petition on the identical FVRA questions, United States v. Jackson, No. 26-304 (CA9), was relisted in lockstep.
+
+- **What the Court does.** The Court will grant certiorari in Jackson, most likely off the 12/11 conference. This petition will most likely then be **held** for Jackson, as the Solicitor General asked, rather than granted and consolidated as the New York Attorney General asked (roughly 70/30). A held petition resolves when Jackson is decided, around June 2027: a GVR if the government prevails on either question (or the case is vacated for mootness), a denial if the Ninth Circuit is affirmed across the board. An outright denial of both petitions now is unlikely (under one in ten).
+- **Further distributions.** Yes, more likely than not (about 0.68): a held petition is redistributed for the clean-up conference after the lead decision, and a second relist before the Jackson grant is also possible. The exception is a grant-and-consolidate or outright denial on the 12/11 order list, which would end distributions.
+- **CVSG.** None; the United States is the petitioner.
+- **Question presented.** If this petition itself is granted for plenary review, the Court takes both questions as the government wrote them (post-vacancy first assistants under 5 U.S.C. 3345(a)(1); wholesale delegation under 3347(a)), consolidated with Jackson; it might add a mootness question given the subpoena posture.
+- **Summary route.** Conditional on a grant of this petition, a GVR in light of Jackson is slightly likelier (about 0.55) than plenary review alongside it.
+- **Separate writing.** If the petition is denied after a hold, expect no separate writing. If both petitions were denied outright now, a dissent from denial (Thomas, Alito or Gorsuch most plausibly) would be likely. Overall about 0.14 conditional on denial.

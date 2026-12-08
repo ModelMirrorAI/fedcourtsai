@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500226",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-order-relist-disposition",
+      "message": "A general web search for companion Fifth Circuit petitions ('\"26-199\" \"26-201\" \"Horseracing Integrity\"') returned a short snippet from supremecourtcasetracker.com/cases/26-199/horseracing-authority-enforcement-power. That snippet concerned companion docket 26-199 (not 25-1325) and contained only a plain factual summary ('Petition Pending. Awaiting an order on the petition.') with no probability, prediction, or forecast. The page was never opened, the domain was avoided in subsequent searches, and it had zero effect on this prediction."
+    }
+  ]
+}

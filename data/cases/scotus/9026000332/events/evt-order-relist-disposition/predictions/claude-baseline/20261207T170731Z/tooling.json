@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000332",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query --docket-number", "metrics/statpack.md", "websearch web_search", "record/related snapshots"],
+  "helpful": ["related/ snapshots showing all companion petitions relisted together", "--docket-number lookup for the earlier round's cross-petition and an analogous cross-petition"],
+  "gaps": ["No base rate for cross-petitions or companion petitions that share a lead petition's relist", "The related list did not include No. 25-1325, the Sixth Circuit petition on the same statute"],
+  "notes": "--era rejects 'modern'; the help text names decade tokens only."
+}

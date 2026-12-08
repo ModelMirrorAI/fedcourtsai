@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000519",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "courtlistener MCP (search, search_document, read_document)",
+    "websearch MCP (web_search)",
+    "web_fetch (supremecourt.gov docket JSON)"
+  ],
+  "helpful": [
+    "context.json frozen cert_anchor and cert_amicus_line rates",
+    "full provisioned petition.txt and appendix.txt",
+    "courtlistener MCP for checking Sixth Circuit appeal in Doe v. Whitmer (decided Nov 13, 2026) and Doe v. Burlew",
+    "supremecourt.gov JSON feed confirming extension to Jan 19, 2027 and zero amicus filings"
+  ],
+  "gaps": [
+    "CourtListener opinion text body missing for newly published 165 F.4th 525 (opinion_id 11571510), though snippet and W.D. Ky. remand summary filled the gap",
+    "A statpack cut conditioning cert grant rates on called-for-response petitions after waiver would complement the relist and amicus cuts"
+  ],
+  "notes": "All provisioned files were clean, untruncated, and complete; corpus service and both MCP servers responded promptly."
+}

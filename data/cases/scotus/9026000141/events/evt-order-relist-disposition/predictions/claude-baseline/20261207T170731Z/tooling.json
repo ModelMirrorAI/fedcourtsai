@@ -1,0 +1,23 @@
+{
+  "case_id": "scotus/9026000141",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "statpack",
+    "websearch"
+  ],
+  "helpful": [
+    "record/related companion docket",
+    "cert_anchor and cert_amicus_line in context.json",
+    "web search for the sister petition's disposition"
+  ],
+  "gaps": [
+    "A base-rate cut for petitions with a federal-petitioner companion",
+    "A relist cut that separates true relists from reschedules"
+  ],
+  "notes": "fedcourts query has no --era flag despite the prompt naming one; first two queries were usage errors."
+}

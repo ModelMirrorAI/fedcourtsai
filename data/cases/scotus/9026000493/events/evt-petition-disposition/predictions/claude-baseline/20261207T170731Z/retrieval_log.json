@@ -1,0 +1,142 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c9cecb52b52e676e",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat .github/prompts/predict.md; ls -R data/cases/scotus/9026000493 | head -50",
+      "result_capture": "captured",
+      "result_digest": "f6bc222905b5366c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:16.906Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "afbfbf6cae9a590c",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/316af28a-c276-4179-9912-8996bd6c9dcc/tool-results/b3ia2op8d.txt\", \"allow_large\": true}",
+      "result_capture": "captured",
+      "result_digest": "bb73d278152128e5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:18.685Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6e20b3d0fe6c0e2d",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat schemas/prediction.schema.json | head -c 6000; echo; cat schemas/agent_tooling.schema.json | head -c 2500; echo; D=data/cases/scotus/9026000493; cat $D/events/evt-petition-disposition/event.yaml; cat $D/record/context.json; cat $D/record/snapshots/*.json | head -c 6000; echo; cat $D/record/documents/documents.json | head -c 3000; cat $D/record/documents/questions-presented.txt; cat $D/record/same-question.json | head -c 2000; cat $D/record/relate",
+      "result_capture": "captured",
+      "result_digest": "46d7662e724b4cb3",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:21.953Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "618aa8cd3acde612",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000493/record; wc -c $D/documents/*; cat $D/documents/decision-below.txt | head -c 30000; echo ======; python3 -I -c \"\nimport json;d=json.load(open('$D/related/26-644.json'))\nprint(d.get('PetitionerTitle'),d.get('RespondentTitle'),d.get('LowerCourt'),d.get('LowerCourtCaseNumbers'),d.get('sJsonCaseType'))\nfor e in d['ProceedingsandOrder']:print(e['Date'],e['Text'])\nprint(d.get('Petitioner'),d.get('Respondent'))\"",
+      "result_capture": "captured",
+      "result_digest": "261e0b9537246376",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:25.889Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c56508cfee1b7100",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000493/record; grep -n -i -E \"en banc|dissent|split|conflict|circuit[s]? (have|has)|summar\" $D/documents/petition.txt | head -60; sed -n 1,400p $D/documents/petition.txt | head -c 14000",
+      "result_capture": "captured",
+      "result_digest": "8fa09fb736fc5aab",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:30.838Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e399cbca83982a89",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --help 2>&1 | head -40; grep -n -i -E \"^#+ \" metrics/statpack.md | head -40",
+      "result_capture": "captured",
+      "result_digest": "55c3201983cce164",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:38.282Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c9cb3a65ea4db3c7",
+      "query": "Lopez v. Ramirez Fifth Circuit qualified immunity mediation order collateral order rehearing en banc denied Smith Ho dissent",
+      "result_capture": "captured",
+      "result_digest": "90248e476fbf17f9",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:40:38.868Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b2c25a276905e744",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; sed -n 67,77p metrics/statpack.md; sed -n 110,135p metrics/statpack.md; sed -n 205,226p metrics/statpack.md; uv run fedcourts query --court scotus --disposition granted --era roberts --limit 5 2>&1 | cut -c1-400 | tail -8; uv run fedcourts query --court scotus --docket-number 26-644 2>&1 | cut -c1-600 | tail -4; ls schemas | head -30",
+      "result_capture": "captured",
+      "result_digest": "243673ee122a759b",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-11-17",
+      "timestamp": "2026-12-07T19:40:45.784Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f6cc6c866ddbbb84",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000493/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z; mkdir -p $O; cd $O\ncat > prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000493\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261207T170731Z\",\n  \"created_at\": \"2026-12-07T17:30:00Z\",\n  \"input_snapshot\": \"2026-",
+      "result_capture": "captured",
+      "result_digest": "334bb04581c63a91",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T19:41:29.071Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000493",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 1,
+    "queries_ok": 1
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==3.4.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

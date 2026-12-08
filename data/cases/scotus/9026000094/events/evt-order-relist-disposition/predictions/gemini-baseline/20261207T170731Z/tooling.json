@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000094",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Complete, untruncated cert-stage party filings in record/documents/ including the November 30, 2026 supplemental brief addressing King v. Villegas en banc",
+    "Frozen cert_anchor and cert_amicus_line objects in record/context.json paired with per-Term tables in metrics/statpack.md and metrics/amicus-line.json",
+    "CourtListener search and websearch MCP tools for confirming the holding of the intervening November 24, 2026 en banc decision in King v. Villegas"
+  ],
+  "gaps": [
+    "CourtListener read_document returned 'No text is available for this document' on recently filed 2025-2026 opinions (e.g., King v. Villegas en banc opinion_id 11538855 and Margolin opinion_id 11547571) even when search snippets existed",
+    "Cert-stage amicus briefs (here, the August 20, 2026 IMLA and League of California Cities brief) are counted in cert_amicus_briefs but not provisioned as text in record/documents/"
+  ],
+  "notes": "All seven provisioned party and lower-court text files were clean and complete; distinguishing pre-conference reschedulings from true post-conference relists on the 2026-12-07 snapshot was central to calibrating away from the raw 5-distribution count."
+}

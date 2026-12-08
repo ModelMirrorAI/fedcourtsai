@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/75274491",
+  "run_id": "20261208T014323Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "fedcourts validate"],
+  "helpful": ["Complaint text was present in the snapshot."],
+  "gaps": ["The contract does not say how a transfer to another district or a jurisdictional (standing) dismissal resolves the trial-judgment event."],
+  "notes": "Docket is one week old; no defence filings exist yet."
+}

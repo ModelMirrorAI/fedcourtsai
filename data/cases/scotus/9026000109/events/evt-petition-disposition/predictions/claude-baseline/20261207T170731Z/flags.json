@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000109",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The staged related snapshot record/related/26-96.json (snapshot_date 2026-12-07) shows one distribution (conference 12/4/2026), while the corpus row for 26-96 returned by `fedcourts query --docket-number 26-96` shows distribution_count 2 and conference 2026-12-11, matching this docket's own Dec 7 redistribution. I used the corpus row. Also, the frozen band `elevated` reads this docket's private caption; the companion 26-96 is a Solicitor General petition on the identical question, so the band anchor understates this petition's position."
+    }
+  ]
+}

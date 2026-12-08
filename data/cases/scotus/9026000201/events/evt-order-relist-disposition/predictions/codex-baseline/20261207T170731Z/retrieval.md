@@ -1,0 +1,5 @@
+- Read `metrics/statpack.md` for modern petition outcomes, the Fifth Circuit, paid-petition relist, amicus and Solicitor General invitation counts, and the prior-Term federal band.
+- `uv run fedcourts query --help` returned the available filters and the exact-docket lookup syntax.
+- `uv run fedcourts query --court scotus --docket-number 24-429 --limit 1` returned the FTC’s earlier petition from Fifth Circuit No. 23-10520. The Court granted, vacated and remanded on June 30, 2025. Transfer report: `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 25-1325 --limit 1` returned the pending *Oklahoma v. United States* petition from the Sixth Circuit. The row showed two distributions and no disposition. Transfer report: `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- CourtListener opinion search for case name `Walmsley` in `ca8`, filed after June 30, 2025 and before December 8, 2026, returned zero results. I used the documented Fifth–Sixth Circuit conflict without assuming a new Eighth Circuit holding.

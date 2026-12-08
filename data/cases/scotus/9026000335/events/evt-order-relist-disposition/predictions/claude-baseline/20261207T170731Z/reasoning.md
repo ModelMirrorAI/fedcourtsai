@@ -1,0 +1,17 @@
+# Reasoning for my numbers
+
+**P(any grant) = 0.28; label `denied`.**
+
+Inputs read: snapshot `2026-12-07.json`, `context.json` (band `state`, distribution_count 2, forward mode), the questions presented, the petition (skimmed), the combined opposition (Federal Respondents' memorandum and the Authority's brief), Texas's reply (opening), the head of `decision-below.txt` (Fifth Circuit, Duncan, J., on remand from the 2025 GVR; it matches the judgment the petition describes), `lower-court-docket.txt` (no en banc petition), and the four related dockets under `record/related/` (26-332 and 26-430 as `vided-party`; 26-199 and 26-201 as `vided-amicus`, which on reading are true companions: the Authority's and FTC's petitions from the same judgment).
+
+**Anchors.** `cert_anchor.rate` is 0.235 for the `state` band; `cert_amicus_line.rate` is 0.343 (arm `some`, 201 resolved). Statpack relist cut, pooling buckets 1, 2 and 3+ (n resolved 2530 / 498 / 485), gives a grant family (granted + gvr) of about 21%; the 2-distribution bucket alone is about 42% (n=498), but it buckets by terminal count.
+
+**Adjustments.**
+- Down: this is the splitless half of the dispute. The Fifth Circuit (twice), the Sixth and the Eighth all upheld the amended rulemaking scheme; the Authority's opposition leads with the absence of a conflict, and the federal respondents oppose too. Consumers' Research (2025) recently addressed private delegation, and five of the six Justices in that majority would have to see reason to revisit a closely related question. The relist itself is weak evidence for this petition specifically: all five petitions moved together, and the relist is most naturally explained by the government's petition on an invalidated federal statute, which the Court almost always relists once before granting.
+- Up: a State petitioner; the Court will very likely be hearing the same statute and the same doctrine in 26-199/26-201, so adding the rulemaking question is cheap and gives it the whole Act; three Justices dissented in Consumers' Research and are natural votes to grant; and the corpus shows that in the prior round (24-465 Texas v. Black, with 24-433, 24-429, 24-472, 24-489) the Court treated all five petitions as one package and GVR'd every one, cross-petitions included. A hold followed by a GVR also counts as a grant here.
+
+Rough decomposition: outright grant and consolidation about 0.21, hold then GVR about 0.07, denial about 0.70, other about 0.02. I land slightly above the band anchor and below the amicus line.
+
+**Other claims.** `relist-increment` 0.35: about 0.22 for a second relist of the package plus about 0.13 for a hold followed by a later redistribution. `cvsg-increment` 0.01: the United States is a party. `summary-disposition-route` 0.25 conditional on a grant: only the hold-then-GVR path. `dissent-from-denial` 0.12: a noted vote to grant from Gorsuch or Thomas is plausible but uncommon when the Court is taking the companion case.
+
+**Where to discount me.** I did not read the petition or the opposition in full, and I did not read the responses filed in 26-199/26-201, so I do not know for certain whether the challengers acquiesced in review there. My estimate that the lead petitions will be granted rests on general practice, not on anything in this record. The split between "grant the package" and "grant the lead only" is judgement; no committed table conditions on a cross-petition posture. No web search was used and I know of no outcome for this case.

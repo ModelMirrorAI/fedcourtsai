@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "Government-wide rule on who may serve as an acting officer under the FVRA, with immediate effect on roughly a dozen U.S. Attorney's Offices and on every presidential transition; politically salient but a statutory, not constitutional, question.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/9026000304",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.035,
+        "Barrett": 0.005,
+        "Gorsuch": 0.025,
+        "Jackson": 0.015,
+        "Kagan": 0.005,
+        "Kavanaugh": 0.025,
+        "Roberts": 0.005,
+        "Sotomayor": 0.01,
+        "Thomas": 0.03
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.86
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.24
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.01
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.06
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.45
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": {
+      "arm": "none",
+      "arm_resolved": 151,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.6887417218543046,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.7311320754716981,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-08",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-07",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-07T18:34:18.229975Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-relist-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-07.json",
+  "judgment": null,
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.86,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+    "label": "proc-v25",
+    "pipeline_sha": "94225f6dda5476f1af007525e0884c971947c3bb",
+    "stamped_at": "2026-12-07T18:34:18.229975Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

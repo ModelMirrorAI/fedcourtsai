@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000630",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "websearch web_search", "metrics/statpack.md"],
+  "helpful": ["--docket-number lookup of the lead and sibling dockets", "decision-below.txt on a paper-only docket"],
+  "gaps": ["The government's petition was not staged from the Solicitor General's posted copy, so the questions presented were unknown", "No link from this docket to the granted lead case on the same question (no same-question.json on this cell)"],
+  "notes": "Forecast turns on the pending lead case Rhoney v. Barbosa da Cunha; found by web search only."
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000493",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_read_document",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Provisioned petition.txt included the full appendix (May 27, 2026 unpublished panel opinion, March 31, 2025 district court mediation order, and July 9, 2026 published en banc dissents by Judges Smith and Ho), providing complete lower-court legal context.",
+    "fedcourts query --docket-number 26-644 surfaced the corpus row, filing metadata, counsel (Paul Whitfield Hughes III), and salience score for the Vide cross-petition.",
+    "CourtListener MCP citation/text search surfaced Howe v. City of Enterprise, 861 F.3d 1300 (11th Cir. 2017) (extending Bouchard to qualified immunity, uncited in the petition) and confirmed on SDTX RECAP docket 7:20-cv-00033 that no post-remand immunity ruling had mooted the appeal.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md relist, amicus, and salience-band tables."
+  ],
+  "gaps": [
+    "For staged Vide/companion dockets in record/related/ (here 26-644.json), provisioning the related docket's questions-presented or opening petition text when available on supremecourt.gov would remove guesswork about whether a cross-petition acquiesces in jurisdiction or is purely conditional."
+  ],
+  "notes": "Forward-mode cert distribution cell; avoided open-web searches for the case title/docket to prevent inadvertent exposure to external or project forecasts while verifying all lower-court dockets and precedent via CourtListener MCP and fedcourts query."
+}

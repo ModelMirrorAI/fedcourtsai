@@ -1,0 +1,8 @@
+- Read `metrics/statpack.md` for modern cert dispositions, Ninth Circuit cases, the paid-petition relist, CVSG and amicus tables, and prior-Term sal-v10 reached-band rates.
+- Ran `uv run fedcourts query --help` to check the citation and docket-number filters.
+- Ran `uv run fedcourts query --court scotus --citation '519 U.S. 278' --limit 1` for *General Motors Corp. v. Tracy*. No row matched. The service reported sparse citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- Ran `uv run fedcourts query --court scotus --docket-number 22-601 --limit 1`. The *Lake v. NextEra* row recorded three distributions, a March 6, 2023 call for the Solicitor General's views and a December 11, 2023 denial. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- Ran `uv run fedcourts query --court scotus --docket-number 24-1027 --limit 1`. The *Invenergy Thermal v. Sixkiller* row recorded two distributions and an October 6, 2025 denial. `ranged corpus reads: 1 GET(s), 262144 byte(s)`
+- CourtListener MCP `search` for *General Motors Corp. v. Tracy* (`type=o`, `court=scotus`, `citation=519 U.S. 278`, `num_results=2`) timed out after 300 seconds and returned no opinion.
+- CourtListener MCP `search` for *NextEra Energy Capital Holdings, Inc. v. Lake* (`type=o`, `court=ca5`, `citation=48 F.4th 306`, `num_results=2`) timed out after 300 seconds and returned no opinion.
+- CourtListener MCP `search` for *Energy Michigan, Inc. v. Michigan Public Service Commission* (`type=o`, `court=ca6`, `citation=126 F.4th 476`, `num_results=2`) timed out after 300 seconds and returned no opinion.

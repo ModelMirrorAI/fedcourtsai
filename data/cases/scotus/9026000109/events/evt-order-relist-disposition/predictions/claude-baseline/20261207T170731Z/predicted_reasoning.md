@@ -1,0 +1,11 @@
+# Forecast: No. 26-109, J.R. Simplot Co. v. Shoshone-Bannock Tribes
+
+The docket shows two distributions: for the conference of December 4, 2026, and, after that conference, again for December 11, 2026. This is a true first relist, and it moved in step with the Solicitor General's companion petition, No. 26-96, which presents the same question from the same Ninth Circuit judgment.
+
+- **Disposition.** The Court will grant certiorari in No. 26-96 and in this petition, and consolidate the two for argument. The most likely date is the order list following the December 11 conference (or a same-day miscellaneous order), so that the case can be argued this Term. The less likely grant-side alternative is that the Court grants only the government's petition and holds this one, disposing of it after the decision in 26-96.
+- **Further relists.** More likely than not none: one relist followed by a grant is the Court's ordinary practice. About a one-in-three chance of a further distribution, which would point to a separate writing in preparation or to this petition being held behind 26-96.
+- **CVSG.** None. The United States is a party and has already petitioned.
+- **Question presented.** If granted, the Court takes the question as the petitioners frame it: whether BLM may use FLPMA's exchange authority for lands whose disposal the 1900 Act limited to listed methods. No reformulation is expected; the interlocutory (§ 1292(b)) posture will not lead the Court to add a question.
+- **Summary disposition.** Unlikely. No intervening decision supports a GVR, and a statutory conflict with a divided panel and en banc dissents is plenary-review material. The only realistic cert-order route for this docket is a later GVR after being held for 26-96.
+- **If denied.** A denial after a relist would have a meaningful chance (roughly one in three) of a noted dissent or statement, most plausibly from Justice Thomas, Alito or Kavanaugh; Justice Gorsuch is the Justice most likely to write in the Tribes' favor on either outcome.
+- **Conditional merits view.** If granted, the likelier result is reversal on the ground that FLPMA's general exchange authority supplements, without repealing, the 1900 Act's disposal methods, with the Indian-canon and implied-repeal arguments drawing a dissent.

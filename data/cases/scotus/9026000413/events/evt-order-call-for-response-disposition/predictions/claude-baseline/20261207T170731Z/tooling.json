@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000413",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search", "WebFetch supremecourt.gov dockets"],
+  "helpful": ["same-question.json", "--docket-number lookup of the lead petition", "live docket pages of the related petitions"],
+  "gaps": ["The lead petition (25-1383) named in the petition was not staged under record/related/ because the Court's docket has no Vide link; a petition-cited 'hold for' docket would be worth staging", "No base rate conditioned on a called-for response"],
+  "notes": "same-question.json listed only the dismissed 25-1427, not the pending lead 25-1383 or 26-53."
+}

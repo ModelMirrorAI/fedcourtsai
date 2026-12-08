@@ -1,0 +1,14 @@
+case_id: scotus/9026000073
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-petition-disposition
+kind: petition
+moment: distribution
+opened_at: '2026-07-16'
+resolved: true
+schema_version: '1.0'
+stage: cert
+title: Intel Corporation, et al. v. John A. Squires, Under Secretary of Commerce for
+  Intellectual Property and Director, United States Patent and Trademark Office, et
+  al.

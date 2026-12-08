@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000109",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["record/related Vide docket", "fedcourts query --docket-number for the companion's current state", "web search for the pending legislation's status"],
+  "gaps": ["The companion petition's own text (the SG petition) is not staged", "No band or anchor adjustment for a private petition travelling with a federal co-petition"],
+  "notes": "`--era modern` is rejected; the prompt's wording suggests era is a period name rather than a decade token."
+}

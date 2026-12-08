@@ -1,0 +1,6 @@
+- Read the modern cert, originating-circuit, paid-segment relist, CVSG, amicus and prior-Term salience tables in `metrics/statpack.md`. Used `metrics/statpack.json` for the exact pooled relist counts.
+- `uv run fedcourts query --help` displayed the corpus filters and docket-number lookup syntax.
+- `uv run fedcourts query --court scotus --docket-number 24-429` returned the FTC’s earlier petition from the Fifth Circuit and its June 30, 2025 grant, vacatur and remand. Transfer report was `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 25-1325` returned the open Sixth Circuit petition in *Oklahoma v. United States*, with two distributions recorded and December 4 as its listed conference. Transfer report was `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 24-489` returned Gulf Coast’s petition from the previous judgment and its June 30, 2025 grant, vacatur and remand. Transfer report was `ranged corpus reads: 0 GET(s), 0 byte(s)`.
+- CourtListener opinion search for `Walmsley` in `ca8`, filed after June 30, 2025 and before December 8, 2026, returned zero results. The account of the vacated Eighth Circuit ruling comes from the staged filings.
