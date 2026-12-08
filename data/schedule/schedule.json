@@ -3966,9 +3966,9 @@
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
-        "set_for": "2027-01-04",
+        "set_for": "2027-02-03",
         "stale_reason": null,
-        "upcoming": "2027-01-04"
+        "upcoming": "2027-02-03"
       },
       "stale_reason": null
     },
@@ -4391,9 +4391,9 @@
       "next_conference": "2026-12-11",
       "relists": 0,
       "response_due": {
-        "set_for": "2026-12-31",
+        "set_for": "2027-02-01",
         "stale_reason": null,
-        "upcoming": "2026-12-31"
+        "upcoming": "2027-02-01"
       },
       "stale_reason": null
     },
