@@ -823,32 +823,6 @@
       "stale_reason": "conference_passed"
     },
     {
-      "argument": {
-        "set_for": "2026-12-08",
-        "stale_reason": null,
-        "upcoming": "2026-12-08"
-      },
-      "case_id": "scotus/73281056",
-      "conferences": [
-        {
-          "conference": "2026-06-18",
-          "distributed": "2026-06-02",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-06-25",
-          "distributed": "2026-06-22",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-07",
-      "next_conference": null,
-      "relists": 1,
-      "response_due": null,
-      "stale_reason": null
-    },
-    {
       "argument": null,
       "case_id": "scotus/73281057",
       "conferences": [
