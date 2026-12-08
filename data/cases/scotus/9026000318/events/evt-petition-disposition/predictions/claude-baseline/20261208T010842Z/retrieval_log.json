@@ -1,0 +1,175 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "40b373483299cc4d",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat .github/prompts/predict.md; ls -R data/cases/scotus/9026000318 | head -50",
+      "result_capture": "captured",
+      "result_digest": "6d798a4473c01abd",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:10.232Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "1c4a42a296ed8484",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/9ebd23ac-c29e-46c2-b68c-34b3832cea32/tool-results/b8mklv0n9.txt\", \"allow_large\": true}",
+      "result_capture": "captured",
+      "result_digest": "a33c3959bdd20ec2",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:12.215Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "28d0ff893f83da55",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000318; cat schemas/prediction.schema.json | head -c 6000; echo; cat $D/events/evt-petition-disposition/event.yaml; cat $D/record/context.json; cat $D/record/same-question.json | head -c 3000; cat $D/record/documents/documents.json; cat $D/record/snapshots/2026-12-08.json | head -c 6000; echo; cat $D/record/documents/questions-presented.txt; wc -c $D/record/documents/*",
+      "result_capture": "captured",
+      "result_digest": "050f53042ccd044e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:15.292Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "62c1750ec6a2be04",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat schemas/agent_tooling.schema.json schemas/agent_flags.schema.json | head -c 5000; grep -n \"salience band\" -A 40 metrics/statpack.md | head -120",
+      "result_capture": "captured",
+      "result_digest": "cfd61a4ce74df084",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:16.451Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b352feacb2fcd4c4",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000318/record/documents; sed -n '1,400p' $D/petition.txt | cut -c1-400 | head -c 45000",
+      "result_capture": "captured",
+      "result_digest": "a9dd3e2514c5f290",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:19.479Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "cf9d393e70f3beee",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --help 2>&1 | head -60; grep -n \"response\\|Response\" metrics/statpack.md | head -20; grep -n \"by relist count (paid\" -A 14 metrics/statpack.md | cut -c1-400",
+      "result_capture": "captured",
+      "result_digest": "c2f05e725ae80592",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:20.901Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "37544e46ea5b8006",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000318/record/documents; python3 -I - <<'E'\nt=open('data/cases/scotus/9026000318/record/documents/petition.txt').read()\ni=t.find('C. Proceedings Below')\nj=t.find('I. THE DECISION BELOW CONFLICTS')\nprint(t[i:j][:7000])\nk=t.rfind('II. THE DECISION BELOW CREATES')\nprint(t[k:k+16000])\nE",
+      "result_capture": "captured",
+      "result_digest": "04544287ea716636",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:26.487Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "48e55e2107d87be9",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I - <<'E'\nt=open('data/cases/scotus/9026000318/record/documents/appendix.txt').read()\nprint(t[:26000])\nE",
+      "result_capture": "captured",
+      "result_digest": "2a6397a06547c294",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:27.543Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4d54e9b7977d23bb",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --docket-number 22-601 2>&1 | cut -c1-1500; uv run fedcourts query --court scotus --docket-number 24-1027 2>&1 | cut -c1-1500; uv run fedcourts query --court scotus --docket-number 26-318 2>&1 | cut -c1-1200",
+      "result_capture": "captured",
+      "result_digest": "0a01cf1c47b92732",
+      "result_status": "ok",
+      "retrieved_doc_date": "2023-12-11",
+      "timestamp": "2026-12-08T01:18:37.413Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4390f87b078d1bc0",
+      "query": "PacifiCorp v. Sixkiller Supreme Court certiorari Tracy dormant Commerce Clause Climate Commitment Act",
+      "result_capture": "captured",
+      "result_digest": "2bef2d91b435c5f5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:38.098Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "45bdf46436376507",
+      "query": "Energy Michigan v. Michigan Public Service Commission Sixth Circuit Tracy certiorari petition Supreme Court",
+      "result_capture": "captured",
+      "result_digest": "6434263840b6fd65",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:18:38.626Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "1328190f7e4f62e5",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000318/events/evt-petition-disposition/predictions/claude-baseline/20261208T010842Z; mkdir -p $O; cd $O\ncat > prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000318\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261208T010842Z\",\n  \"created_at\": \"2026-12-08T01:30:00Z\",\n  \"input_snapshot\": \"2026-",
+      "result_capture": "captured",
+      "result_digest": "9e76d534fd5cf7f9",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-08T01:19:31.359Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000318",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 3,
+    "queries_ok": 3
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==3.4.10"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261208T010842Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}
