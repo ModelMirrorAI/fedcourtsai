@@ -1,0 +1,3 @@
+- CourtListener MCP `read_document` for RECAP document 490306294, the first amended complaint (ECF 11). The server returned HTTP 429 at the daily rate limit and supplied no text.
+- CourtListener MCP `read_document` for RECAP document 502479269, the initial scheduling order (ECF 34). The server returned HTTP 429 and supplied no text.
+- CourtListener MCP `search` of RECAP for “Grok” in Judicial Panel on Multidistrict Litigation docket 3205, the proposed transfer proceeding identified in ECF 15–16. The server returned HTTP 429 and supplied no results.
