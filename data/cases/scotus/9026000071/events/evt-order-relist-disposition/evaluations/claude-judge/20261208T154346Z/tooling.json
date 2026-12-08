@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000071",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Blinded staging with reasoning, forecast and retrieval log side by side",
+    "The decided snapshot's docket entries, which settled the relist and CVSG claims"
+  ],
+  "gaps": [
+    "The record carries nothing on the companion petition (No. 25-828), so forecasts keyed to joint action with it could only be marked unresolved"
+  ],
+  "notes": "Graded from the staged record alone; no candidate's base-rate figures were disputed, so no statpack rebuild was run."
+}

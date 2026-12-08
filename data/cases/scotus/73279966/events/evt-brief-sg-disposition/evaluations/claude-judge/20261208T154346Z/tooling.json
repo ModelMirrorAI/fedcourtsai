@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73279966",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots made the post-SG distribution history and the bare denial directly checkable.",
+    "result_capture markers in the staged retrieval logs."
+  ],
+  "gaps": [
+    "No committed table splits CVSG outcomes by the SG's recommendation, so the candidates' central adjustment could not be checked against a base rate."
+  ],
+  "notes": "All three candidates forecast a grant after an SG grant recommendation; the petition was denied. Graded from the staged record alone."
+}

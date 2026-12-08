@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "Substantial financial and institutional stakes: an approximately $37 million judgment against a major federal detention contractor, suspension of the Voluntary Work Program at the Northwest ICE Processing Center, a divided Ninth Circuit with seven en banc dissenters, a Supreme Court CVSG, and a Solicitor General brief supporting certiorari on Supremacy Clause intergovernmental-immunity and preemption grounds. At the same time, its prospective national reach was bounded by ICE's June 2026 revision of National Detention Standards (Standard 5.6), contract-specific state-law compliance terms, the Washington Supreme Court's certified interpretation of the state wage law, and the Court's unremarked cert denial following Hencely v. Fluor Corp., 146 S. Ct. 1086 (2026)."
+  },
+  "brier_score": 0.42250000000000004,
+  "brier_skill_score": -2.363027092894135,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.65,
+        "score": -0.2968691358024692
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.25,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.2968691358024692,
+    "total": -0.2968691358024692
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:57:35.044730Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-cvsg-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction generated on 2026-09-18 while the petition remained open until 2026-12-07. All 21 logged calls carry result_capture: unobserved (an engine telemetry property); inspection of the logged queries shows local reads of context.json, 2026-05-19.json, questions-presented.txt, and metrics/statpack.md, a CourtListener search for GEO Group v. Menocal, and one general web search on the dispute. No outcome existed at run time, and the predictor did not even surface the September 15, 2026 SG brief.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.1,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "sg-invited-brief.txt and 2026-12-07.json show the United States filed its invited amicus brief on September 15, 2026 recommending a grant on intergovernmental-immunity and preemption grounds.",
+        "claim": "The Solicitor General will file an invited brief recommending a grant of certiorari to protect federal immigration detention policies.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and 2026-12-07.json record that certiorari was denied on December 7, 2026 (actual_disposition: denied, actual_granted: 0).",
+        "claim": "Following the Solicitor General's brief, the Court will grant certiorari to resolve the tension between state labor laws and federal contractor immunity.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "2026-12-07.json and outcome.json show three post-CVSG conference distributions\u2014for Nov. 6, Nov. 13, and Dec. 4, 2026 (total distribution_count: 4)\u2014reflecting two post-CVSG relists before denial.",
+        "claim": "Once redistributed after the Solicitor General's brief, the Court will dispose of the petition at that first subsequent conference without further relists.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Conditional on a grant of certiorari; untested because the petition was denied on December 7, 2026.",
+        "claim": "If granted, the Court will take the single question presented for plenary review rather than issuing a summary disposition such as a GVR.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial: false, and 2026-12-07.json shows an unexplained denial order on December 7, 2026 with no noted dissent.",
+        "claim": "Should the Court deny the petition, Justice Alito or Justice Thomas will dissent from the denial of certiorari.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260918T174135Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:57:35.044730Z"
+  },
+  "reasoning_quality": 0.28,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

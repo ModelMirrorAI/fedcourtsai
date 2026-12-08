@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "Pro se \u00a7 1983 malicious-prosecution suit dismissed at pre-service screening and affirmed in an unpublished Fifth Circuit per curiam; no response, no amicus, one distribution, denied without comment. Stakes do not reach beyond the parties."
+  },
+  "brier_score": 6.4e-05,
+  "brier_skill_score": 0.9758817194474764,
+  "case_id": "scotus/9026000378",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.008,
+        "score": 0.0026253422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.005,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026253422009496724,
+    "total": 0.0026253422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:37:41.857119Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-08 on a petition distributed for the 12/4/2026 conference and denied 2026-12-07; the log shows no own-case docket or disposition lookup and the prose reads only the pre-conference posture. All calls captured: provisioned-file reads, statpack reads and one generic corpus query for denied SCOTUS rows that returned three unrelated petitions. No web or CourtListener calls.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Dec 07 2026 Petition DENIED', the order list following the 12/4 conference; outcome.json actual_disposition denied.",
+        "claim": "The petition will be denied at the first (December 4, 2026) conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.distribution_count is 1; a single distribution entry (Nov 04 2026) precedes the denial.",
+        "claim": "It will not be relisted and the Court will not call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null; no CVSG entry on the docket.",
+        "claim": "There will be no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial is false; the docket entry is a bare denial.",
+        "claim": "The denial will carry no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; the record cannot settle it.",
+        "claim": "If the Court took the case it would take a narrowed QP2 and leave QP1 and QP3 behind.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:37:41.857119Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

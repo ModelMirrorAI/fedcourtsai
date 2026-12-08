@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "Single-question IDEA petition on how 'additional evidence' under 20 U.S.C. 1415(i)(2)(C) interacts with Rowley 'due weight'. Recurring issue for school districts (one amicus brief from school associations), but a fact-bound placement dispute about one child with a waiver problem noted below; denied without noted dissent after one post-response conference. Low-to-modest stakes."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.486633951862433,
+  "case_id": "scotus/9026000171",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.01177544000085664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.004,
+          "Gorsuch": 0.008,
+          "Jackson": 0.007,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.006,
+          "Thomas": 0.007
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.01177544000085664,
+    "total": -0.01177544000085664
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:17:41.193435Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-29; the petition was denied 2026-12-07. Log and prose show no disposition of this petition surfacing; no retrieved_doc_date on or after resolution; no read under data/qp-topics. Capture coverage 0.94; one corpus grant query carries retrieved_doc_date 2026-03-20 (an unrelated grant, before resolution). Two web-search rows are unobserved and graded on their queries: both target the statute text at law.cornell.edu, not this case. The candidate states it did not look up the live docket.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: reply filed Nov 16, 'Dec 07 2026 Petition DENIED'; outcome.json denied.",
+        "claim": "The Court will most likely deny the petition after the response-and-reply process.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial is unexplained; the staged brief in opposition does press waiver and the fact-bound record, but the record cannot show why the Court denied.",
+        "claim": "The admission-related preservation problem and individualized placement findings favor leaving the judgment undisturbed.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Docket: one further distribution (Nov 17 for 12/4/2026), denied Dec 7; distribution_count 2.",
+        "claim": "At least one additional distribution, with no more than one further conference consideration beyond it; disposition November 2026 through January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null.",
+        "claim": "No CVSG (6%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false.",
+        "claim": "No noted dissent or statement on denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:17:41.193435Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

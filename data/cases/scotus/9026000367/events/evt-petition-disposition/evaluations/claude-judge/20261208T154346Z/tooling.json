@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000367",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged retrieval logs with result_capture markers",
+    "The decided-docket snapshot, which settled every forecast claim"
+  ],
+  "gaps": [],
+  "notes": "Straightforward first-conference denial; the outcome and three docket entries were enough to grade all three candidates."
+}

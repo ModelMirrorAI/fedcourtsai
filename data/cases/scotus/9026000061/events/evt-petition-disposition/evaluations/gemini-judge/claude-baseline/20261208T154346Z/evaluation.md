@@ -1,0 +1,31 @@
+# Evaluation of `claude-baseline`
+
+## Quantitative summary
+
+- **Stage & outcome:** Cert-stage `distribution` event (`scotus/9026000061`, *Shosh Yonay, et al. v. Paramount Pictures Corporation*, No. 26-61), resolved `2026-12-07` with `actual_disposition = "denied"` (`actual_granted = 0`), `distribution_count = 2`, `cvsg_date = null`, and `noted_dissent_from_denial = false`.
+- **Disposition & Brier score:** `claude-baseline` predicted `denied` (`correct = 1`) with `probability = 0.20`, yielding `brier_score = 0.04` — well-calibrated given the pre-BIO posture (affirmative call for response after waiver plus three cert-stage amici), appropriately sitting above the stamped segment base rate while keeping denial clearly modal.
+- **Statpack provenance check:** `claude-baseline` ran on `2026-10-08` (`run_id = 20261008T143010Z`) under `sal-v4`, prior to the currently committed `sal-v10` statpack refresh. Reconstructing the prediction-time statpack via `uv run fedcourts statpack-at` (`--ref origin/main`) resolved build `1c4f550b7b75` (`sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`), against which every per-Term OT2017–OT2025 `baseline` reached figure and terminal relist/CVSG cut tabulated in `claude-baseline/reasoning.md` matches row-for-row. The authoritative baseline and skill figures on the evaluation record itself are left to the stamped segment base rate.
+
+## Reasoning quality (`0.88`)
+
+`claude-baseline/reasoning.md` is thorough, well-structured, and doctrinally perceptive:
+
+1. **Base-rate and primary-source verification:** `claude-baseline` tabulated all nine strictly-prior OT2017–OT2025 `sal-v4` `baseline` reached rows from build `1c4f550b7b75` without touching OT2026, properly distinguished terminal relist/CVSG slices and the IFP-diluted Ninth Circuit rate, and used CourtListener MCP (`cluster 10768252` / `opinion 11234837`) to pull and read the published Ninth Circuit opinion below (*Yonay v. Paramount Pictures Corp.*, 163 F.4th 685 (9th Cir. Jan. 2, 2026), Miller, J., joined by Hurwitz and Sung, JJ.) even before `appendix.txt` was provisioned. That let `claude-baseline` verify both how the panel applied the extrinsic test (including selection-and-arrangement analysis) and what ancillary issues (expert exclusion and breach of contract) accompanied the copyright claim.
+2. **Prescient anticipation of Paramount's unfiled BIO:** Writing eight days before Paramount's BIO was due, `claude-baseline` anticipated nearly every major argument Paramount actually made: (a) that the Second/Ninth Circuit split is largely verbal because every circuit filters unprotectable elements and the Second Circuit's "more discerning observer" test performs the same work where works combine protected and unprotected material; (b) that because Ehud Yonay's 1983 "Top Guns" was a nonfiction magazine article about a real Navy training program, the shared elements with *Top Gun: Maverick* were heavily factual and would fail under any circuit's formulation; and (c) that the Court has repeatedly declined to take up Ninth Circuit substantial-similarity petitions for decades (citing the 2020 *Led Zeppelin* denial and the Court's preference for statutory copyright questions over fact-bound infringement methodology).
+3. **Minor omission relative to the full record:** Unlike `codex-baseline`, `claude-baseline` did not flag the Ninth Circuit's pending en banc review of substantial similarity in *Sedlik v. Von Drachenberg* (mentioned in the petition and featured on page i of Paramount's BIO as an independent institutional reason to deny review), and its upward bullet briefly described the case as a "clean, published vehicle" before its downward section rightly recognized the fact-bound nonfiction overlap problem. Those minor points explain the slight edge between `0.88` and `0.90`.
+
+## Predicted reasoning (`0.82`)
+
+`claude-baseline/predicted_reasoning.md` committed to four clear, specific claims tested by the denial record (plus conditional grant-scope and merits-vacatur claims left `unresolved` by the denial):
+
+1. **Disposition (`borne-out`):** Clearly led with a call that certiorari would be denied (`P(any grant) = 0.20`).
+2. **Redistribution, conference timing, and relist trajectory (`borne-out`):** Specifically forecast that after the October 16 BIO and reply arrived, the petition would be redistributed for **a conference in late November or December 2026** (`P ≈ 0.97`) and unconditionally resolved **at or within one relist of its first post-response conference**. In fact, after the October 16 BIO and November 3 reply, the petition was redistributed on November 4 for the **December 4, 2026** conference (`distribution_count = 2`) and denied immediately out of that first post-response conference on December 7, 2026 (zero post-response relists).
+3. **No CVSG (`borne-out`):** Correctly forecast no CVSG (`P ≈ 0.12`), noting the lack of a federal party or Executive-administered statutory scheme (`cvsg_date = null`).
+4. **No separate writing on denial (`borne-out`):** Correctly forecast an unexplained denial with no separate statement or dissent (`P ≈ 0.08`; `noted_dissent_from_denial = false`).
+
+Every tested central claim held up cleanly, with sharp timing specificity on the December conference and rapid post-response resolution, meriting `0.82`.
+
+## Leakage and big-case notes
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** Forward prediction executed on `2026-10-08` while the petition was genuinely unresolved (`resolved_at = 2026-12-07`). `retrieval_log.json` (`result_capture_coverage = 1.0`) shows only a `fedcourts query` lookup, CourtListener MCP retrieval of the January 2, 2026 Ninth Circuit opinion below, and a check of the live `supremecourt.gov` docket page on October 8 (which carried entries only through August 20, 2026).
+- **Big-case read (`0.35`):** High commercial visibility (*Top Gun: Maverick*), elite Supreme Court bar counsel on both sides, three cert-stage amici, a call for response, and a recurring Second/Ninth Circuit copyright question lift the case well above routine cert petitions, while the immediate post-BIO denial without relist or dissent in light of *Sedlik* en banc and the fact-bound nonfiction posture keeps its realized significance moderate.

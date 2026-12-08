@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000464",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "courtlistener.search"
+  ],
+  "helpful": [
+    "fedcourts statpack-at rebuilt build 7381fa229bc8 (sal-v8) cleanly so prediction-time cohort counts could be verified accurately after main refreshed to sal-v10",
+    "staged retrieval_log.json and full appendix/petition text allowed direct verification of forfeiture and substantial-evidence holdings",
+    "courtlistener.search quickly verified historical Supreme Court references to the Armed Services Board of Contract Appeals"
+  ],
+  "gaps": [],
+  "notes": "Clean forward-mode cert evaluation across three blinded candidates; uv required UV_CACHE_DIR=/tmp/uv-cache because the default cache path was read-only."
+}

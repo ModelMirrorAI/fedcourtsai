@@ -1,0 +1,31 @@
+# Evaluation of `codex-baseline` — *Broadcast Music, Inc. v. North American Concert Promoters Association* (`scotus/9026000238`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+- **Stage:** `cert` (`kind: petition`, `moment: distribution`)
+- **Outcome (`2026-12-07`):** `denied` (`actual_granted: 0`), `disposition_basis: standard`, `noted_dissent_from_denial: false`, `signals.distribution_count: 2`, `signals.cvsg_date: null`.
+- **Prediction (`2026-10-06`):** `predicted_disposition: "denied"`, `granted: 0`, `probability: 0.18` (`correct: 1`, `brier_score: 0.0324`). `segment_base_rate`, `brier_skill_score`, and `base_rate_basis` are left null for harness stamping.
+- **Historical statpack verification:** Graded against the statpack build in force when `codex-baseline` ran (`1c4f550b7b758c0f5dbb4d505b8159cd8e93fee5`, digest `sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`, reconstructed via `fedcourts statpack-at`), rather than the later committed pack.
+
+## Reasoning Quality (`reasoning_quality`: `0.91`)
+
+`codex-baseline` produced the sharpest, best-calibrated, and most methodologically disciplined cert-stage analysis in `reasoning.md`:
+
+1. **Exact quantitative pooling and proper conditioning discipline:** `codex-baseline` pooled the exact unrounded 2017–2025 `sal-v4` `baseline` `reached` fields from `metrics/statpack.json` in build `1c4f550b7b75` (`638 / 12,720 = 5.016%`), explicitly distinguishing the private-petitioner risk-set prior from terminal-band and whole-segment base rates. Every supporting terminal cut it cited—relist buckets (`1.7%`, `13.3%`, `40.9%`, `36.8%`) and CVSG status (`6.3%` vs. `34.9%`)—matches build `1c4f550b7b75` to the tenth of a percent. Crucially, `codex-baseline` explicitly avoided treating terminal relist buckets as forward transition rates, explaining that its `0.92` `relist-increment` forecast followed from the outstanding Court-requested opposition rather than a post-conference substantive relist.
+2. **Accurate legal and vehicle diagnosis ahead of the BIO and appendix:** Working on `2026-10-06` without the appendix (`fetched_at: 2026-10-14`), without NACPA's Brief in Opposition (`filed: 2026-11-02`), and after an HTTP-429 refusal from CourtListener on *Lakeridge* (`583 U.S. 387`), `codex-baseline` extracted the decisive fault lines directly from `petition.txt`:
+   - It demonstrated that BMI's asserted nine-circuit split spanned distinct statutory and doctrinal settings (administrative Copyright Royalty Board rates, takings valuations, patent licensing, tax; Pet. 15–22), making the conflict analogical rather than square.
+   - It noted from Pet. 17–18 that BMI itself acknowledged the Second Circuit reviews ultimate rate determinations for reasonableness while separating out legal components, concluding that *"the genuine dispute may therefore be how a settled mixed-question framework applies to a particular record, not a clean conflict over the governing rule."* Judge Menashi's opinion (Pet. App. 20a–23a) and NACPA's BIO (pp. 16–28) turned on that exact distinction.
+   - It weighted the remand for further rate-setting proceedings appropriately as a practical interlocutory vehicle discount without mischaracterizing it as a jurisdictional bar.
+3. **Disciplined restraint on the *RiseandShine* hold theory:** Unlike an over-optimistic hold reading, `codex-baseline` noted BMI's *RiseandShine* hold request (Pet. 33–34) as a plausible GVR mechanism (`0.35` conditional on grant) while refusing to assume unverified doctrinal overlap or a favorable outcome—keeping its overall grant probability well calibrated at `0.18`. A minor limitation is that it did not check *RiseandShine*'s public grant status via repo records or corpus query, though its epistemic caution paid off when the Court denied review without holding.
+
+## Predicted reasoning (`predicted_reasoning_quality`: `0.88`)
+
+Grading `predicted_reasoning.md` strictly on its own commitments against the staged record:
+
+- **Central claims assessed:** (1) ordinary denial of certiorari (`18%` grant probability) in December 2026 or January 2027 after receiving the requested opposition and returning the petition to conference (`borne-out`—denied December 7, 2026); (2) `92%` likelihood of at least one additional distribution, most likely **one** further distribution with a second possible, upon returning to conference after opposition briefing (`borne-out`—exactly one additional distribution on November 17 for the December 4 conference, `distribution_count: 2`); (3) no CVSG (`10%` probability, `borne-out`); (4) conditional grant route favoring plenary review (`65%`) over a *RiseandShine* hold/GVR (`35%`) and narrowing plenary review to whether benchmark selection and weighing are factual determinations while preserving de novo review of legal constraints (`unresolved` given denial); and (5) no separate writing or dissent from denial (`3.5%` probability, `borne-out`).
+- **What drove the grade:** Every testable forecast in `predicted_reasoning.md` was specific, unhedged, and completely borne out—calling the modal path down to **one further distribution** after the November 2 opposition, **ordinary denial in December 2026 or January 2027** (resolved December 7, 2026), **no CVSG**, and **no noted dissent**. Because an unexplained cert denial leaves the document's conditional doctrinal-framing paragraph untested (`unresolved`), the grade stops just short of `1.0` at `0.88`.
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected: false`):** Forward prediction placed `2026-10-06`, two months before the `2026-12-07` denial (`result_capture_coverage: 0.926` across 27 calls). Retrieval touched only provisioned pre-BIO case files, `metrics/statpack.{md,json}`, one HTTP-429 CourtListener lookup for `583 U.S. 387`, and two unobserved web searches targeting *U.S. Bank v. Village at Lakeridge* (2018) and Rule 10.
+- **Big-case read (`0.45`):** High economic stakes across the U.S. live-concert music-licensing ecosystem under the BMI/ASCAP consent decrees and non-trivial cross-context Rule 52 valuation implications if decided, balanced against a technical appellate-review framing and modest general public salience.

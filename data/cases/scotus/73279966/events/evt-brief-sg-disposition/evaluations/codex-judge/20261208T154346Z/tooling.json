@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73279966",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "jq",
+    "fedcourts statpack-at",
+    "git show"
+  ],
+  "helpful": [
+    "The snapshot distinguishes the first conference after the invited brief from the two subsequent relists.",
+    "statpack-at identified the historical build used for all three base-rate checks."
+  ]
+}

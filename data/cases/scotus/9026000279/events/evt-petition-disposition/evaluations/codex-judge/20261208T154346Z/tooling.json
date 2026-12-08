@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000279",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "local statpack tables",
+    "staged docket, appendix, briefs and retrieval logs",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated docket establishes the timing and text of the denial.",
+    "The statpack build lookup resolves the different table headings seen on the same forecast date."
+  ]
+}

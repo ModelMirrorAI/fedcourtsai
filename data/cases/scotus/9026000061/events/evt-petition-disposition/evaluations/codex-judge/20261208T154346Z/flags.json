@@ -1,0 +1,21 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000061",
+  "flags": [
+    {
+      "category": "other",
+      "event_id": "evt-petition-disposition",
+      "message": "gemini-baseline\u2019s retrieval note omits an attempted subject-matter corpus query limited to decisions before October 8. Its result is unobserved. The omission affects reconstruction of retrieval and supplies no evidence of outcome exposure.",
+      "severity": "info"
+    },
+    {
+      "category": "scope",
+      "event_id": "evt-petition-disposition",
+      "message": "claude-baseline\u2019s October 8 log includes two commands that searched prediction directories across cases and attempted to read the first matching prediction.json. The logged commands do not identify the selected dockets. The petition was then pending, and there is no evidence that either command revealed its outcome.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0"
+}

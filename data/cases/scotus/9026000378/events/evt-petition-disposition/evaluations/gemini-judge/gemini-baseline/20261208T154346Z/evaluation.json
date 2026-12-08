@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Pro se paid cert petition seeking review of an unpublished Fifth Circuit per curiam affirmance of a 28 U.S.C. \u00a7 1915(e)(2)(B)(ii) pre-service screening dismissal in a local \u00a7 1983 malicious-prosecution suit. No response was filed or requested, zero amicus briefs were filed, the Fifth Circuit decision applied settled circuit precedent (McLin v. Ard) to case-specific pleading deficiencies rather than announcing a rule conflict, and certiorari was summarily denied on first conference without noted dissent."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9905787966591705,
+  "case_id": "scotus/9026000378",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0003,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.0005,
+          "Jackson": 0.0008,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0002,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0008,
+          "Thomas": 0.0005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:45:25.829412Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-11-08, nearly one month before the 2026-12-04 conference and 2026-12-07 denial order. All tool calls in retrieval_log.json carry outcome_only result capture; inspection of every query confirms the candidate read only prompt/schema files, metrics/statpack.md, the provisioned 2026-11-08 record, and two generic 2020s SCOTUS corpus queries, with no access to data/qp-topics/ and no post-decision or own-outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records signals.distribution_count = 1 and resolved_at = 2026-12-07; record/snapshots/2026-12-07.json shows no call for a response and no further distribution after the November 4, 2026 distribution for the December 4, 2026 conference.",
+        "claim": "The petition will receive zero further distributions and be resolved on the December 4, 2026 conference order list without a call for a response or relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and record/snapshots/2026-12-07.json contains no invitation to the Solicitor General.",
+        "claim": "The Court will not issue a Call for the Views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and actual_granted = 0 on 2026-12-07.",
+        "claim": "Certiorari will be denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-07, so conditional grant scope and plenary-versus-summary route were never reached.",
+        "claim": "Conditional on a grant, the Court would restrict review to a narrowed version of Question Presented 2 regarding pleading grand-jury taint and favor plenary review (65%) over summary vacatur or remand (35%).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and writing_roles = null; record/snapshots/2026-12-07.json shows a bare 'Petition DENIED.' entry with no separate statement or dissent.",
+        "claim": "There will be no separate writing or noted dissent from the denial of certiorari.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:45:25.829412Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

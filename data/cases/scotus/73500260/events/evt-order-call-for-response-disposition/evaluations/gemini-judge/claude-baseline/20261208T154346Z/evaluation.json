@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Paid horizontal-federalism and Younger-abstention petition supported by one sovereign state amicus (South Carolina) and a call for response in a $47M state usury enforcement dispute, but arising from a nonprecedential Third Circuit affirmance entangled with prior published merits precedent establishing in-state Pennsylvania contacts (Weissmann) and resolved by routine first-conference denial without dissent."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.3076836279110555,
+  "case_id": "scotus/73500260",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011686952085034615
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.02,
+          "Barrett": 0.005,
+          "Gorsuch": 0.025,
+          "Jackson": 0.005,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.005,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011686952085034615,
+    "total": -0.011686952085034615
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:23:56.571246Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-10-29 while the petition was open and unresolved (39 days before the Dec 7, 2026 denial and 4 days before the Nov 2, 2026 BIO). retrieval_log.json (result_capture_coverage = 1.0) confirms no access to data/qp-topics/ and no post-resolution material. claude-baseline read and candidly disclosed summaries/2026-10-25.md (noting response extensions to Nov 2, 2026 while pending), which is legitimate pre-resolution forward context under the forward leakage rule.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' (actual_granted = 0) on 2026-12-07, matching the Dec 7, 2026 docket entry 'Petition DENIED.'",
+        "claim": "The Court will deny the petition for a writ of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-07.json and outcome.json (signals.distribution_count = 2) show the BIO filed Nov 2, 2026, reply filed Nov 16, 2026, redistribution on Nov 17, 2026 for the Dec 4, 2026 conference, and denial on Dec 7, 2026 at that first post-response conference.",
+        "claim": "Once Pennsylvania's brief in opposition and reply time run, the petition will be redistributed for a conference in late November or December 2026 and decided at that first post-response conference or after at most one relist, without multi-conference relisting or a companion-case hold.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null and 2026-12-07.json contains no CVSG entry.",
+        "claim": "The Court will not invite the Solicitor General to file a brief (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied outright on 2026-12-07, leaving conditional grant scope and plenary-versus-summary route untested.",
+        "claim": "If granted, the Court would take the single question presented for plenary review (likely alongside or holding the Fifth Circuit TMX FCS petition) rather than summary disposition.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and votes = [], and 2026-12-07.json shows a bare 'Petition DENIED.' entry.",
+        "claim": "The denial order will most likely carry no dissent from the denial of certiorari.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:23:56.571246Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

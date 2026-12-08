@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.07,
+    "notes": "Pro se nonparty trustee's petition from a three-page unpublished Fourth Circuit per curiam (intervention refusal affirmed; rest dismissed for lack of nonparty appellate standing) in the Sanctuary Belize FTC receivership. The due-process and Section 13(b) questions matter to the affected lot purchasers (one amicus brief from co-purchasers), but the questions were not reached below, no circuit conflict is developed, no response was filed or requested, and the petition was denied at its first conference without any noted writing. Low stakes beyond the parties."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9906575232212576,
+  "case_id": "scotus/9026000424",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.0005,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:53:46.775276Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-11-16 against the 2026-11-16 snapshot; the petition was denied 2026-12-07. Checked the log and prose for this case's own disposition surfacing as already decided and found none. All calls are outcome_only (results not captured), so graded on queries: CourtListener searches target the underlying Fourth Circuit and D. Md. Sanctuary Belize litigation (Pukke, Yu Lin, No. 26-1130 docket entries, 1:18-cv-03309 entries), all pre-existing lower-court material and legitimate forward signal; no query for the Supreme Court docket's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket snapshot 2026-12-07 / outcome.json: single distribution (Nov 10 for the 12/4 conference); 'Petition DENIED.' entered Dec 07 2026; actual_disposition denied, distribution_count 1.",
+        "claim": "The Court will deny certiorari on the first distribution after the December 4, 2026 conference, in a standard unsigned order on the December 7, 2026 order list.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows no response request, no second distribution and no CVSG between distribution and denial; outcome signals cvsg_date null, distribution_count 1.",
+        "claim": "No call for a response, no relist or redistribution, and no CVSG will precede the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; docket entry is a bare 'Petition DENIED.'",
+        "claim": "No Justice will note a dissent from, or file a statement respecting, the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If (remotely) granted, a summary GVR on the threshold nonparty-participation question is more likely than plenary review of Question 2.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261116T143731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:53:46.775276Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

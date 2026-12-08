@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000424",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "provisioned petition.txt and appendix.txt",
+    "blinded retrieval_log.json transcripts"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly rebuilt build 7ea07eba62d3 (sal-v8) so every candidate's quoted statpack numbers could be verified against the exact build in force during run 20261116T143731Z rather than the newer sal-v10 committed pack. Note that Gemini read_file restricts paths to the workspace and project temp directory (/home/runner/.gemini/tmp/fedcourtsai), so directing statpack-at --out-dir into the project temp directory allowed direct read_file inspection."
+}

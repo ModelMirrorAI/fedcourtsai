@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The choice of traceability standard could affect federal suits well beyond firearms marketing when injury depends on a third party's conduct. The school-shooting claims and the participation of 22 states give the dispute national significance. The petition reached the Court at the pleading stage, with a statutory defense still open on remand. The denial left those merits issues open."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -17.441186338204286,
+  "case_id": "scotus/9026000060",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.045775440000856635
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.045775440000856635,
+    "total": -0.045775440000856635
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:51:26.592166Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on October 5\u20136. The two unobserved web calls targeted the 2024 FDA v. Alliance for Hippocratic Medicine opinion. The captured citation and text lookups and the retrieval note identify the same historical precedent. The rationale treats Lowy's opposition as forthcoming. The docket places the denial on December 7.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Respondents filed their opposition October 26. The December 7 docket entry says \u201cPetition DENIED.\u201d No separate writing is recorded.",
+        "claim": "The Court would most likely deny certiorari without a separate writing after receiving the requested opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists the petition on August 19 and again on November 10 for the December 4 conference. The latter followed the opposition and coincided with the reply. The final distribution count was two.",
+        "claim": "The petition would most likely receive one additional distribution once the parties briefed it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The opposition arrived on its October 26 deadline and the Court denied the petition on December 7.",
+        "claim": "Disposition was likely between late November 2026 and January 2027 if the opposition arrived by its deadline.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the outcome records no CVSG date.",
+        "claim": "The Court would proceed without calling for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There was no grant, argument or merits ruling.",
+        "claim": "A grant would most likely lead to plenary review focused on the sufficiency of the pleaded causal link.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261005T231540Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:51:26.592166Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

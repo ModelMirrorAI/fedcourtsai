@@ -1,0 +1,31 @@
+# Evaluation of `gemini-baseline`
+
+## Quantitative summary
+
+- **Stage & outcome:** Cert-stage `distribution` event (`scotus/9026000061`, *Shosh Yonay, et al. v. Paramount Pictures Corporation*, No. 26-61), resolved `2026-12-07` with `actual_disposition = "denied"` (`actual_granted = 0`), `distribution_count = 2`, `cvsg_date = null`, and `noted_dissent_from_denial = false`.
+- **Disposition & Brier score:** `gemini-baseline` predicted `denied` (`correct = 1`) with `probability = 0.25`, yielding `brier_score = 0.0625` — correct on the disposition label, but the highest grant probability and largest Brier loss of the three candidates on this cell, sitting further above the stamped segment base rate than the vehicle warranted.
+- **Statpack provenance check:** `gemini-baseline` ran on `2026-10-08` (`run_id = 20261008T143010Z`) under `sal-v4`. Reconstructing the prediction-time statpack via `uv run fedcourts statpack-at` (`--ref origin/main`) resolved build `1c4f550b7b75` (`sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`), which supports `gemini-baseline`'s approximate paid-baseline anchor reference (~5%), though `gemini-baseline` quoted only a rounded approximation rather than showing its prior-Term pooling explicitly. The authoritative baseline and skill figures on the evaluation record are left to the stamped segment base rate.
+
+## Reasoning quality (`0.52`)
+
+`gemini-baseline/reasoning.md` is a single brief paragraph (~155 words) that captures the surface-level positive signals on the cert docket while skipping deeper doctrinal and institutional scrutiny:
+
+1. **What it got right:** It started from the appropriate `sal-v4` paid `baseline` prior-Term anchor neighborhood (checked against build `1c4f550b7b75`), correctly identified the three cert-stage amicus briefs, the affirmative August 17 call for a response following respondent's waiver, and elite Supreme Court counsel (Jeffrey Lamken), and ended by flagging the right high-level uncertainty — whether the *Top Gun* sequel dispute would prove a poor vehicle if the outcome would be identical under either circuit's test.
+2. **Where it fell short:** `gemini-baseline` accepted the petition's characterization of "a clear 1-5 circuit split" and "exactly the kind of deep doctrinal split the Court takes to resolve" completely at face value. Because no BIO had yet been filed on October 8, testing the petitioner's advocacy required examining how the circuits actually filter unprotectable material and reading the petition closely for institutional headwinds. Had `gemini-baseline` done so, it would have noticed: (a) that the Second Circuit's "more discerning observer" test also filters unprotectable elements and permits threshold judicial judgment as a matter of law, making the asserted split largely verbal on works mixing facts and expression; (b) that Ehud Yonay's 1983 source work was a nonfiction journalism piece whose shared elements with *Top Gun: Maverick* were overwhelmingly unprotectable facts under *Feist*; (c) that the Ninth Circuit was already reconsidering substantial similarity en banc in *Sedlik v. Von Drachenberg* (disclosed in the petition itself); and (d) that the Court has repeatedly denied similar Ninth Circuit substantial-similarity petitions for decades. Uncritically adopting the petition's split framing drove `gemini-baseline`'s upward adjustment to `0.25`.
+
+## Predicted reasoning (`0.42`)
+
+`gemini-baseline/predicted_reasoning.md` sits slightly below the `0.50` generic/mixed anchor for two structural reasons:
+
+1. **No explicit headline disposition commitment in the document itself:** Graded strictly on `predicted_reasoning.md` alone (apart from `prediction.json`), the document never actually states whether the Court will grant or deny certiorari — it discusses procedural steps and then branches purely conditionally into *"If granted, the Court will take the single question presented..."* and *"Should the Court deny, expect no separate writing."*
+2. **Mixed performance on the procedural claims it did commit to:**
+   - **Post-BIO redistribution (`borne-out`):** Correctly noted that because the Court requested a response due in October after waiver, the petition would be redistributed at least once after the BIO arrived (redistributed November 4 for the December 4 conference).
+   - **Substantive relists weighing the split (`not-borne-out`):** Went on to predict *"one to two further distributions (relists) as the Court weighs the deep circuit split."* In fact, the Court denied certiorari immediately out of its first post-BIO conference on December 4 (`distribution_count = 2`, zero post-BIO relists), reflecting how decisively Paramount's BIO dismantled the split and vehicle claims.
+   - **No CVSG (`borne-out`):** Correctly forecast that the Solicitor General would not be called for views in this private copyright dispute (`cvsg_date = null`).
+   - **No separate writing on denial (`borne-out`):** Correctly forecast no dissent or statement respecting denial should the Court deny (`noted_dissent_from_denial = false`).
+   - **Conditional grant scope and plenary route (`unresolved`):** Untested given the denial.
+
+## Leakage and big-case notes
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** Forward prediction made `2026-10-08` while the petition was genuinely open (`resolved_at = 2026-12-07`). `retrieval_log.json` (`result_capture_coverage = 0.0`, standing unobserved shape for that engine) shows only local file/statpack reads and one pre-cutoff corpus CLI call (`uv run fedcourts query --court scotus --decided-before 2026-10-08 "copyright 'substantial similarity'"`), which appears to have failed CLI flag parsing and was omitted from `gemini-baseline/retrieval.md`, with no external queries or post-event material.
+- **Big-case read (`0.35`):** High commercial visibility (*Top Gun: Maverick*), elite Supreme Court bar counsel, three cert-stage amici, a call for response, and a recurring copyright methodology question elevate the case above routine cert petitions, while the immediate post-BIO denial without relist or dissent alongside *Sedlik* en banc and the fact-bound nonfiction posture keeps realized significance moderate.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000071",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "fedcourts query"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact 2026-11-09 sal-v8 statpack build (ca0c9e1a49e2) each candidate read, confirming all three candidates' base-rate citations were exact despite subsequent refreshes to metrics/statpack.md.",
+    "Full Appendix A and Appendix B text inside provisioned petition.txt allowed direct verification of the Ninth Circuit panel authorship and remanded statutory sections.",
+    "fedcourts query --court scotus --docket-number 25-828 provided companion-case context cleanly in one call."
+  ],
+  "gaps": [],
+  "notes": "Provisioned record, blinded candidate artifacts, and historical statpack reconstruction were complete and worked smoothly."
+}
