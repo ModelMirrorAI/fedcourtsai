@@ -35948,3 +35948,40 @@ freeze commit is recorded here.
     lists no run id later than the carrying merge, while at least one
     `evt-brief-response-disposition/event.yaml` has an `opened_at` after it
     (if none has, the read is repeated a week later).
+- **Readings the `proc-v26` entry owes, recorded 2026-12-08.** No rule moves
+  here. The `proc-v26` entry (dated 2026-12-07), carried to `main` by
+  `promotion/2026-12-08` (merge `57635dfb6`, registry stamped by
+  `f65b1a7f4`) and tagged `prereg/proc-v26`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of a `proc-v25` window is quoted
+  outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `805a67f67` (`2026-12-08T03:06:03Z`).
+
+  **`proc-v26` closes `proc-v25`.** `uv run fedcourts successor-disclosures
+  --closed proc-v25 --successor proc-v26` prints:
+
+  ```
+  successor proc-v26 closes proc-v25 at 2026-12-08T00:43:44+00:00
+    closed proc-v25 codex-baseline: 39 counted event(s) — 0 resolved, 39 pending at close
+    closed proc-v25 claude-baseline: 39 counted event(s) — 0 resolved, 39 pending at close
+    closed proc-v25 gemini-baseline: 39 counted event(s) — 0 resolved, 39 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    claude-baseline: 3 successor-counted event(s); earlier window proc-v25: 0 failed, 0 uncounted cell, 0 missing, 3 not reached before the close
+    codex-baseline: 3 successor-counted event(s); earlier window proc-v25: 0 failed, 0 uncounted cell, 0 missing, 3 not reached before the close
+    gemini-baseline: 3 successor-counted event(s); earlier window proc-v25: 0 failed, 0 uncounted cell, 0 missing, 3 not reached before the close
+  ```
+
+  At the stamped instant, `2026-12-08T00:43:44Z`, each of the three
+  `proc-v25` predictor windows holds 39 counted events, none of them
+  resolved at the close and all 39 pending. The window was open for under a
+  day, from `2026-12-07T02:08:24Z`. No split event prints. No `graded by`
+  line prints, and no counted event of the window had resolved. Each
+  predictor has 3 successor-counted events, the same 3 for each, forecast
+  under its `proc-v26` digest by the one SCOTUS predict round on `main` at
+  this read (run id `20261208T010842Z`); for all 3 the earlier window holds
+  no failed, uncounted or missing cell, and each was not reached before the
+  close. The other round on `main` since the merge (run id
+  `20261208T014323Z`) is the `ai-watchlist-v1` trial slice's and is outside
+  these lines.
