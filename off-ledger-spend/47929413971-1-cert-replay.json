@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "prod",
+  "estimated_cost_usd": 2.2840504,
+  "lane": "cert-replay",
+  "leg": "cert-replay",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 1223526,
+      "engine": "codex",
+      "estimated_cost_usd": 2.2840504,
+      "input_tokens": 172160,
+      "model": "gpt-6.2-astra",
+      "output_tokens": 10434,
+      "priced_as": null,
+      "records": null,
+      "source": "codex-sessions"
+    }
+  ],
+  "recorded_at": "2026-12-07T22:10:46.143195Z",
+  "ref": "main",
+  "run_attempt": 1,
+  "run_id": "47929413971",
+  "schema_version": "1.0",
+  "selection": "cert",
+  "workflow": "run-backtest"
+}

@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "prod",
+  "estimated_cost_usd": 0.161422,
+  "lane": "engine-tool-smoke",
+  "leg": "engine-tool-smoke-codex",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 29415,
+      "engine": "codex",
+      "estimated_cost_usd": 0.161422,
+      "input_tokens": 17562,
+      "model": "gpt-6.2-astra",
+      "output_tokens": 229,
+      "priced_as": null,
+      "records": null,
+      "source": "codex-sessions"
+    }
+  ],
+  "recorded_at": "2026-12-07T22:04:45.253061Z",
+  "ref": "main",
+  "run_attempt": 1,
+  "run_id": "47929499074",
+  "schema_version": "1.0",
+  "selection": "engine-tool-smoke",
+  "workflow": "integration-test"
+}
