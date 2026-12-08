@@ -9,15 +9,15 @@
       "problems": []
     },
     {
-      "checked": 2154587,
-      "detail": "2154587 rows vs baseline 2154566",
+      "checked": 2154599,
+      "detail": "2154599 rows vs baseline 2154587",
       "failures": 0,
       "name": "row_count_monotonic",
       "passed": true,
       "problems": []
     },
     {
-      "checked": 4312703,
+      "checked": 4312721,
       "detail": "",
       "failures": 0,
       "name": "required_columns_non_empty",
@@ -25,7 +25,7 @@
       "problems": []
     },
     {
-      "checked": 2154587,
+      "checked": 2154599,
       "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
       "failures": 0,
       "name": "docket_numbers_carry_no_capital_marking",
@@ -33,7 +33,7 @@
       "problems": []
     },
     {
-      "checked": 2154587,
+      "checked": 2154599,
       "detail": "every stored weight is 1 or unset",
       "failures": 0,
       "name": "sample_weights_are_unit",
@@ -42,7 +42,7 @@
     },
     {
       "checked": 3073,
-      "detail": "as of 2026-12-07",
+      "detail": "as of 2026-12-08",
       "failures": 0,
       "name": "snapshot_not_future_dated",
       "passed": true,
@@ -50,15 +50,15 @@
     },
     {
       "checked": 643,
-      "detail": "granted before 2024-12-07 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
+      "detail": "granted before 2024-12-08 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
       "failures": 0,
       "name": "no_stale_unparsed_grants",
       "passed": true,
       "problems": []
     },
     {
-      "checked": 2154587,
-      "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-07); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
+      "checked": 2154599,
+      "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-08); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
       "failures": 75,
       "name": "case_dates_ordered",
       "passed": true,
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "checked": 4309630,
+      "checked": 4309648,
       "detail": "",
       "failures": 0,
       "name": "domain_values_valid",
@@ -94,7 +94,7 @@
       "problems": []
     },
     {
-      "checked": 4312703,
+      "checked": 4312721,
       "detail": "",
       "failures": 0,
       "name": "no_duplicate_cases_or_events",
@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 19964,
+      "checked": 19984,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -110,7 +110,7 @@
       "problems": []
     },
     {
-      "checked": 434,
+      "checked": 435,
       "detail": "",
       "failures": 0,
       "name": "minted_moments_defined_in_ledger",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30470,
+      "checked": 30481,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 5116,
+      "checked": 5154,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2353,
+      "checked": 2372,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
@@ -158,7 +158,7 @@
       "problems": []
     },
     {
-      "checked": 246,
+      "checked": 249,
       "detail": "",
       "failures": 0,
       "name": "prediction_semantic_claims_conform",
@@ -182,7 +182,7 @@
       "problems": []
     },
     {
-      "checked": 240,
+      "checked": 243,
       "detail": "",
       "failures": 0,
       "name": "merits_predictions_carry_judgment",
@@ -198,7 +198,7 @@
       "problems": []
     },
     {
-      "checked": 14450,
+      "checked": 14451,
       "detail": "",
       "failures": 0,
       "name": "outcome_votes_await_a_registered_source",
@@ -214,7 +214,7 @@
       "problems": []
     },
     {
-      "checked": 14442,
+      "checked": 14443,
       "detail": "",
       "failures": 0,
       "name": "judgment_only_on_merits_outcomes",
@@ -222,8 +222,8 @@
       "problems": []
     }
   ],
-  "corpus_events": 2155043,
-  "corpus_rows": 2154587,
+  "corpus_events": 2155049,
+  "corpus_rows": 2154599,
   "ok": true,
   "schema_version": "1.0",
   "skipped": false
