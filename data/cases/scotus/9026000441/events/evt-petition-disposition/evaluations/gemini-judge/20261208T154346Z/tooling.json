@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000441",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact prediction-time statpack build (aa0dd85ea573) so candidate base-rate citations could be checked accurately after subsequent statpack refreshes",
+    "Full petition text provisioned with Appendices A-C included the unpublished Fifth Circuit opinion, district court Rule 29/33 order, and en banc rehearing denial"
+  ],
+  "gaps": [],
+  "notes": "All three forward predictions, their retrieval logs, and the decided docket snapshot were complete and unambiguous; no external retrieval was required."
+}

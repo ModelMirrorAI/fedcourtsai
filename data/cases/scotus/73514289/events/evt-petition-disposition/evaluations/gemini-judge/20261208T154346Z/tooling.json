@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73514289",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts finalize-validates",
+    "fedcourts cell-outputs",
+    "courtlistener.search_document"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact prediction-time statpack build (a14b36a1e190) so candidate base-rate citations could be audited without false mismatches against newer statpack commits.",
+    "courtlistener.search_document verified the Davis v. Monroe County Board of Education (526 U.S. at 648-649, opinion ID 9433803) motion-to-dismiss deliberate-indifference standard cited in the record.",
+    "fedcourts finalize-validates and cell-outputs verified schema compliance and exact output paths."
+  ],
+  "gaps": [],
+  "notes": "Clean forward-mode cert evaluation across three blinded candidates; no corpus database query or web search was required."
+}

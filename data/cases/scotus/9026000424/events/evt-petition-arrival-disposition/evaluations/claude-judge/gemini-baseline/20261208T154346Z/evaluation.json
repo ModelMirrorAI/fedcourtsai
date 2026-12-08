@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.06,
+    "notes": "Pro se cert petition from an unpublished Fourth Circuit per curiam (No. 26-1130) arising out of the FTC's Sanctuary Belize receivership; the questions presented (due process for a nonparty property owner; scope of FTC Act s. 13(b) redress orders) are framed broadly and drew one amicus brief from other lot purchasers, but the vehicle is a single claimant's grievance, no response was filed, and the petition was denied at its first conference without any noted writing."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9984759350133715,
+  "case_id": "scotus/9026000424",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.0026205599991433607
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.0,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0026205599991433607,
+    "total": 0.0026205599991433607
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:48:55.350943Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell. Log (18 calls, all unobserved, which is this log's standing capture shape rather than a defect) shows only local shell, file-read and file-write calls by query; no web or CourtListener call and nothing addressed to this petition's later docket. The disposition did not exist until 2026-12-07 and nothing in the reasoning presupposes it.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.55,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "'Petition DENIED.' on Dec 7, 2026.",
+        "claim": "The Court will treat the petition as a routine denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Single distribution Nov 10, 2026 for the Dec 4 conference; distribution_count 1.",
+        "claim": "No relists past the initial conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null.",
+        "claim": "A CVSG is effectively impossible because the Solicitor General already represents the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false.",
+        "claim": "On denial there will be no separate writings or dissents.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260928T223631Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:48:55.350943Z"
+  },
+  "reasoning_quality": 0.45,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

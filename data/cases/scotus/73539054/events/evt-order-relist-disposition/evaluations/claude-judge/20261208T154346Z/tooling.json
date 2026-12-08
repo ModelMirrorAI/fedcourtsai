@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73539054",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged brief in opposition and docket snapshot were enough to check candidates' record claims (Verizon rehearing denial, which question carried the forfeiture finding, the count of circuits).",
+    "outcome.json signals (distribution_count, noted_dissent_from_denial) settled the procedural forecast claims directly."
+  ],
+  "gaps": [
+    "decision-below.txt and lower-court-docket.txt were provisioned to the predictors but are not in the evaluator record, so claims about the lower opinion were checked only through the parties' briefs."
+  ],
+  "notes": "Did not rebuild candidates' statpack; no base-rate figure was marked wrong."
+}

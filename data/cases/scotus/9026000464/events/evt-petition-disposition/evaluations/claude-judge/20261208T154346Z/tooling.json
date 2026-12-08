@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000464",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots made every forecast-document claim checkable without retrieval.",
+    "result_capture markers on the staged retrieval logs."
+  ],
+  "gaps": [
+    "The staged record for this evaluation lacks decision-below.txt and lower-court-docket.txt, which the candidates were given; statements about the opinion below could be checked only against the petition and appendix."
+  ],
+  "notes": "Straightforward cert denial; all three candidates forward, no leakage question of substance."
+}

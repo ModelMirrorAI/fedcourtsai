@@ -1,0 +1,28 @@
+# Evaluation of `gemini-baseline` — *Broadcast Music, Inc. v. North American Concert Promoters Association* (`scotus/9026000238`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+- **Stage:** `cert` (`kind: petition`, `moment: distribution`)
+- **Outcome (`2026-12-07`):** `denied` (`actual_granted: 0`), `disposition_basis: standard`, `noted_dissent_from_denial: false`, `signals.distribution_count: 2`, `signals.cvsg_date: null`.
+- **Prediction (`2026-10-06`):** `predicted_disposition: "denied"`, `granted: 0`, `probability: 0.18` (`correct: 1`, `brier_score: 0.0324`). `segment_base_rate`, `brier_skill_score`, and `base_rate_basis` are left null for harness stamping.
+- **Historical statpack verification:** Checked against the statpack build in force when `gemini-baseline` ran (`1c4f550b7b758c0f5dbb4d505b8159cd8e93fee5`, digest `sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`, reconstructed via `fedcourts statpack-at`).
+
+## Reasoning Quality (`reasoning_quality`: `0.46`)
+
+`gemini-baseline` produced a well-calibrated headline probability (`0.18`, `denied`) and rightly noted three real cert-stage signals in `reasoning.md`: the `baseline` salience band starting point, the Court's September 10 affirmative Response Request after respondent's waiver, and support from prominent Supreme Court counsel (Lisa Blatt) alongside ASCAP's cert-stage amicus brief. However, `reasoning.md` is a single brief paragraph that suffers from substantial analytical omissions and an internal inconsistency:
+
+1. **Uncritical acceptance of the Question Presented without reading `petition.txt`:** As reflected in both the prose and the staged `retrieval_log.json`, `gemini-baseline` read `questions-presented.txt` and `2026-10-06.json` but never read `petition.txt`. As a result, it asserted flatly that the petition *"implicates a mature circuit split."* Even before NACPA's November 2 Brief in Opposition was filed, `petition.txt` itself revealed that BMI's nine-circuit split stitched together disparate valuation regimes (tax, takings, Copyright Royalty Board administrative deference, patent RAND royalties, bankruptcy) rather than rate-court benchmark decisions, and acknowledged that the Second Circuit reviews ultimate fair-market-value findings deferentially while isolating legal errors in benchmark methodology.
+2. **Missed procedural posture and hold theory:** Because it did not inspect `petition.txt`, `gemini-baseline` missed both the interlocutory vacate-and-remand posture (a major vehicle headwind) and BMI's Part IV request to hold the petition for *RiseandShine Corp. v. PepsiCo*.
+3. **Loose base-rate reference and prose/probability contradiction:** Rather than pooling the `sal-v4` `baseline` `reached` rows for 2017–2025 from build `1c4f550b7b75` (`5.02%`), `gemini-baseline` cited only a rough `"around 4-6%"` range. Worse, `reasoning.md` stated that seeking the Solicitor General's views *"seems likely given the consent decree context"*—contradicting its own `0.25` `cvsg-increment` probability in `prediction.json` and misjudging the Court's appetite for a CVSG on an appellate standard-of-review issue.
+
+## Predicted reasoning (`predicted_reasoning_quality`: `0.28`)
+
+Grading `predicted_reasoning.md` strictly on its own prose commitments against the staged record:
+
+- **Central claims assessed:** (1) definite redistribution producing at least one further distribution once the requested response is filed (`borne-out`—`distribution_count` rose from 1 to 2); (2) affirmative expectation that the Court will call for the views of the Solicitor General (CVSG) before deciding (`not-borne-out`—`signals.cvsg_date: null`, denied December 7 without a CVSG); (3) conditional forecast that if granted, the Court would take the single question as written for plenary review rather than summary disposition (`unresolved` given denial); and (4) conditional forecast that upon denial there is a *"moderate chance of a dissent from denial noting the deep split"* (`not-borne-out`—`noted_dissent_from_denial: false`).
+- **What drove the grade:** Remarkably, `predicted_reasoning.md` never states a bottom-line unconditional disposition forecast (treating both *"If granted..."* and *"Should the Court deny..."* conditionally). Its boldest unconditional procedural call—*"I expect the Court to call for the views of the Solicitor General (CVSG) before deciding"*—failed outright, and its denial caveat leaned toward dissent risk on an asserted *"deep split"* where the Court denied review silently at the first post-briefing conference. Its sole borne-out commitment was the nearly mechanical redistribution after an already-ordered Brief in Opposition, placing the document near the `0.25` anchor (*"A central claim failed, with the rest generic or mixed"*).
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected: false`):** Forward prediction placed `2026-10-06`, two months prior to the `2026-12-07` denial. Tool result capture is `unobserved` (`result_capture_coverage: 0.0` across 23 calls, the engine's standing capture shape), but every logged query read only provisioned pre-BIO case files, `metrics/statpack.md`, or `fedcourts query --court scotus --decided-before 2026-10-06`, with no web or CourtListener calls.
+- **Big-case read (`0.45`):** High economic stakes across the U.S. live-concert music-licensing ecosystem under the BMI/ASCAP consent decrees and non-trivial cross-context Rule 52 valuation implications if decided, balanced against a technical appellate-review framing and modest general public salience.

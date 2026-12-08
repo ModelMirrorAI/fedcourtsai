@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73539054",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Staged docket, briefs and appendix",
+    "Blinded predictions and retrieval logs",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated conference entries settle the relist forecasts. The panel opinion in the appendix identifies which statutory argument was forfeited."
+  ]
+}

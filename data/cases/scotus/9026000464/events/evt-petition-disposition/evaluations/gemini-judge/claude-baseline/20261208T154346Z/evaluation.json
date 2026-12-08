@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:ee2644959f1b1c8b09295bb1139e97ba360028d975e5741c04ade0e4edff8469",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Fact-bound ~$3.95M Contract Disputes Act / FAR 52.236-2 Type I differing-site-conditions dispute over a single Army Corps canal project in Louisiana, appealed from the Federal Circuit's exclusive ASBCA jurisdiction with multiple forfeitures and deferential substantial-evidence findings; drew an SG waiver, zero amicus briefs, no response request, and a routine first-conference summary denial without noted dissent."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940208148616048,
+  "case_id": "scotus/9026000464",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.002,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:25:02.595106Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuine forward-mode run on 2026-11-15 (11 logged calls, 100% result capture coverage), three weeks before the 2026-12-07 denial; consulted only staged case documents, statpack tables, and six granted 2020s SCOTUS priors via fedcourts query.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted = 0, resolved_at '2026-12-07'), and snapshot 2026-12-07.json confirms the petition was denied on December 7, 2026 with no call for a response.",
+        "claim": "The Court will deny certiorari on the order list following the December 4, 2026 conference (expected December 7, 2026), without calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals record distribution_count = 1, and snapshot 2026-12-07.json records only the November 10, 2026 distribution for the December 4, 2026 conference prior to the December 7 denial.",
+        "claim": "No further distribution or relist will occur; the petition will be decided at its first conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals record cvsg_date = null, and snapshot 2026-12-07.json shows no CVSG entry.",
+        "claim": "No CVSG will issue because the United States is the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; certiorari was denied on December 7, 2026.",
+        "claim": "Conditional on a grant, review would narrow to Question 2 (leaving behind Questions 1 and 3 due to the forfeited drawings argument) and no GVR is expected.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, and snapshot 2026-12-07.json records a bare 'Petition DENIED.' entry with no noted dissent or statement.",
+        "claim": "The denial will be unaccompanied by any dissent or separate statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261115T141636Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:25:02.595106Z"
+  },
+  "reasoning_quality": 0.83,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

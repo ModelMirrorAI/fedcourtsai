@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.52,
+    "notes": "The petition posed a significant Commerce Clause Category 2 and criminal-federalism question \u2014 whether personal automobiles are per se instrumentalities of interstate commerce under 18 U.S.C. \u00a7 1201(a)(1) \u2014 drawing clinic representation, Cato and Randy Barnett amicus briefs, four conference distributions, and a Statement of Justice Gorsuch respecting the denial of certiorari. Its immediate systemic impact is tempered by the denial of certiorari, the narrow volume of purely intrastate federal kidnapping prosecutions, and overlapping state murder/kidnapping jurisdiction."
+  },
+  "brier_score": 0.16809999999999997,
+  "brier_skill_score": -0.40817777777777753,
+  "case_id": "scotus/73500244",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.3455056179775281,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.41,
+        "score": -0.04872586794596638
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.58,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 1,
+        "probability": 0.23,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.025,
+          "Barrett": 0.008,
+          "Gorsuch": 0.045,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.003,
+          "Sotomayor": 0.004,
+          "Thomas": 0.07
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.04872586794596638,
+    "total": -0.04872586794596638
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:13:30.926047Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "Forward run executed on 2026-11-09 (run_id 20261109T212928Z), nearly four weeks before the 2026-12-07 denial order and three weeks before the 2026-11-30 fourth distribution. In retrieval_log.json (result_capture_coverage = 0.8857 over 35 calls), 31 captured calls read provisioned files, metrics/statpack.md, pre-2025 fedcourts query grants (--decided-before 2025), and CourtListener excerpts of United States v. Chavarria (retrieved_doc_date 2025-06-16); the 4 unobserved hosted web-search calls sought the Tenth Circuit's June 2025 Chavarria PDF (010111250704.pdf / No. 23-2102). No reads of data/qp-topics/ or published project forecasts occurred.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.66,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted = 0) on 2026-12-07.",
+        "claim": "The Court will deny the petition (41% grant, 59% denial).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 7, 2026 docket snapshot records exactly one additional distribution on November 30, 2026 for the December 4, 2026 conference (distribution_count rose from 3 to 4), followed immediately by denial on December 7, 2026.",
+        "claim": "There will be one further distribution beyond the three already recorded (most recently November 13, 2026), followed by disposition rather than a long hold (58% probability of at least one further distribution).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and no CVSG entry appears on the docket.",
+        "claim": "The Court will not call for the Solicitor General's views (0.5% probability) because the United States has already responded as party respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so conditional grant-stage forecasts were never tested.",
+        "claim": "If review is granted, the Court will take the single statutory Question Presented substantially as written for full briefing and argument rather than summary disposition (8% conditional).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = true, and the December 7, 2026 docket entry records 'Statement of Justice Gorsuch respecting the denial of certiorari' rather than an unexplained denial (with Gorsuch rather than Thomas as author; the detached statement's body and any joinders are not staged in the record).",
+        "claim": "The central forecast is an unsigned denial with no separate statement or explanation (23% conditional chance of a dissent or statement, with Justice Thomas as leading candidate ahead of Justice Gorsuch).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T212928Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:13:30.926047Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3455056179775281,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

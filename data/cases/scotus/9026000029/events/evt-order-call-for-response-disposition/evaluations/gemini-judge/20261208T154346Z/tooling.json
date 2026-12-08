@@ -1,0 +1,19 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000029",
+  "gaps": [],
+  "helpful": [
+    "provisioned appendix.txt and brief-in-opposition.txt for verifying record claims",
+    "fedcourts statpack-at for reconstructing the sal-v4 pack in force on 2026-10-29",
+    "harness-captured retrieval_log.json for each blinded candidate"
+  ],
+  "notes": "Provisioned case documents (especially appendix.txt and the 2026-12-07 docket snapshot) and fedcourts statpack-at were sufficient to verify all candidate factual claims, base-rate discipline, and cert-stage procedural forecasts without external retrieval.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

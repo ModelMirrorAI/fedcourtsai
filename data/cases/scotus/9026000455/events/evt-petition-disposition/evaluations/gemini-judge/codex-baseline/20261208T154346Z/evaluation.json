@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Paid pro se cert petition challenging an unpublished Eighth Circuit Rule 47B summary affirmance of a jurisdictional dismissal (Younger abstention and Rooker-Feldman, sealed district court order) in an individual parent's section 1983 suit over a warrantless child removal. Although federal-forum availability for pre-proceeding child-removal damages claims is a real doctrinal question in the abstract, this vehicle carried no reasoned appellate opinion, no genuine circuit split on the questions presented, zero amicus participation, respondent waivers across the board, and a routine first-conference denial without noted dissent."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.761864845839304,
+  "case_id": "scotus/9026000455",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.0019995599991433606
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0019995599991433606,
+    "total": 0.0019995599991433606
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:20:18.980017Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-06, two months before the 2026-12-07 cert denial, with 0.93 result capture coverage (25/27 calls captured; 2 unobserved web-open attempts on the snapshot's pre-decision petition PDF URL). Retrieval was strictly limited to local inputs, committed statpack, the snapshot-linked petition and public appendix PDFs, and a throttled pre-petition CourtListener search for CA8 No. 25-2049; data/qp-topics/ was excluded via find -not -path without opening files there.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = denied and noted_dissent_from_denial = false on December 7, 2026.",
+        "claim": "The Court will deny certiorari without any separate writing or noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket snapshot shows the petition's first and only distribution on November 17, 2026 (after the November 4 deadline) for the December 4, 2026 conference, signals.distribution_count = 1, and denial on December 7, 2026.",
+        "claim": "Distinguishing the prior motion 26M8 distribution, the petition will receive a single conference distribution after the November 4, 2026 response deadline and be denied without a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and no CVSG appears on the docket.",
+        "claim": "The Court will not call for the views of the Solicitor General (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant; certiorari was denied (actual_disposition = denied), so conditional grant questions and route were never reached.",
+        "claim": "If granted, review would likely focus on a narrowed Rooker-Feldman pre-judgment damages question and lean slightly toward plenary review over summary disposition.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261006T142731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:20:18.980017Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

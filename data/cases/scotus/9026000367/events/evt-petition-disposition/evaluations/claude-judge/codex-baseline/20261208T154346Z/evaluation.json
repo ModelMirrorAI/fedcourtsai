@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Self-represented petitioner's Texas-law negligence claim against a bank over roughly $68,000 lost to scammers; diversity case, unpublished Fifth Circuit summary-calendar affirmance, no split alleged, no response, no amici, denied at first conference without comment. The underlying fraud problem is nationally real but this petition carried no doctrinal stakes."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9939704298618691,
+  "case_id": "scotus/9026000367",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0004,
+          "Gorsuch": 0.001,
+          "Jackson": 0.0006,
+          "Kagan": 0.0003,
+          "Kavanaugh": 0.0004,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0008,
+          "Thomas": 0.0013
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:34:25.275093Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-11-08 against a snapshot of that date; petition denied 2026-12-07. Log (42 calls, coverage 0.83): provisioned record, statpack, two corpus queries for generic prior denials (one legible doc date 2026-04-29, before resolution), and seven web calls aimed at the Court's rules pages, all unobserved and graded on their queries, none of which names this case. Nothing shows this petition's disposition surfacing; reasoning states the outcome was unknown.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, resolved 2026-12-07; docket entry 'Petition DENIED.' dated Dec 07 2026, the order list after the Dec 4 conference.",
+        "claim": "The Court will deny the petition by an unsigned order following the December 4, 2026 conference, during December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 1; the docket shows only the Nov 4 distribution before the denial.",
+        "claim": "There will be zero further distributions (4% chance of another).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome noted_dissent_from_denial false; the docket entry is a bare denial.",
+        "claim": "No Justice will note a dissent or write a statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If review is granted, the question would be narrowed to the customer-relationship duty issue and proceed to plenary review (90%).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:34:25.275093Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

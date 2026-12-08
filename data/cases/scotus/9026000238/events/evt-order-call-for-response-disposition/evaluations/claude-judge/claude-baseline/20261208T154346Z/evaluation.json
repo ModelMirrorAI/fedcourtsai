@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Private commercial rate-court dispute under the BMI antitrust consent decree. The question (de novo vs clear-error review of fair-market-value benchmarking) has real money behind it for the live-music industry and some cross-cutting doctrinal interest, and it drew three cert-stage amici and a called-for response. But it is technical, interlocutory, confined in practice to one circuit, and was denied without comment or noted dissent."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -17.441186338204286,
+  "case_id": "scotus/9026000238",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.045775440000856635
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.045775440000856635,
+    "total": -0.045775440000856635
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:27:52.293912Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-29; the petition was denied 2026-12-07. The log shows a web-fetch of this case's supremecourt.gov docket page, which the candidate discloses: it returned post-cutoff entries (response extension to Nov 2, two Oct 13 amicus briefs) and no disposition, since none existed. That is ordinary forward signal. Corpus queries were for the companion RiseandShine (24-1016) and generic GVR priors. No retrieved_doc_date on or after resolution, no read of data/qp-topics, no summaries read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.45,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: after the 11/2 brief in opposition and 11/16 reply the petition was distributed once more (11/17, for the 12/4/2026 conference) and 'Petition DENIED' was entered 12/7/2026; outcome.json records denied, distribution_count 2, no CVSG, no noted dissent.",
+        "claim": "The most likely outcome is a denial (about 78%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was denied outright on 12/7/2026 after the first post-response conference (12/4/2026); no hold.",
+        "claim": "At the post-response conference the Court will hold the petition for RiseandShine v. PepsiCo rather than deny it outright, so final disposition comes only in spring or June 2027.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: 'DISTRIBUTED for Conference of 12/4/2026' entered 11/17/2026.",
+        "claim": "A further distribution is near certain once the brief in opposition is filed, with conference in late November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null; no invitation on the docket.",
+        "claim": "A CVSG is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; the order reads only 'Petition DENIED.'",
+        "claim": "On a denial there will be no dissent or statement respecting the denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:27:52.293912Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

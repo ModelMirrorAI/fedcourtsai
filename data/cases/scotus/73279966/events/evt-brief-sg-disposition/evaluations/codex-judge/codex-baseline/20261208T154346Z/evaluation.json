@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "The injunction affected the operation of the Tacoma work program, and the awards included more than $17 million in back pay to detainees. Other states and federal detention contractors have an interest in who sets pay at private facilities. The denial leaves the Ninth Circuit judgment in place and supplies no nationwide rule on contractor immunity."
+  },
+  "brier_score": 0.7395999999999999,
+  "brier_skill_score": -4.887088373738465,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.86,
+        "score": -0.613969135802469
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.613969135802469,
+    "total": -0.613969135802469
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:50:29.250901Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-sg-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 23 forward log shows CourtListener queries for United States v. Washington, 596 U.S. 832, and the CoreCivic citation. The two unobserved web calls target the 2022 Washington opinion, docket 21-404. The rationale uses that precedent to analyze discrimination and relies on the September filings for this petition. The December 7 denial was still in the future.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 order denied the petition.",
+        "claim": "The Court will grant plenary review of the application of Washington\u2019s wage law to GEO\u2019s detainee work program.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Redistribution occurred as anticipated, but the docket records three post-SG distributions, for November 6, November 13 and December 4.",
+        "claim": "There will be roughly one to two post-SG distributions, with two the most likely count.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court acted December 7, 2026, following its December 4 conference.",
+        "claim": "The Court will dispose of the petition in fall 2026 or early 2027 without an extended hold.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. The order announces no ground concerning discriminatory treatment or contractor immunity.",
+        "claim": "If the Court reaches the merits, discriminatory treatment will be the likely ground for relief, with no categorical exemption for federal contractors.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket records only \u201cPetition DENIED.\u201d The outcome also records no noted dissent.",
+        "claim": "If the Court denies review, expect no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261023T104223Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:50:29.250901Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

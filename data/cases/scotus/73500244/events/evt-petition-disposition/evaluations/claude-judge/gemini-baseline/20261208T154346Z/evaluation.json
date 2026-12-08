@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.4,
+    "notes": "A real federalism question (whether every automobile is per se an instrumentality of interstate commerce, which fixes the reach of the federal kidnapping statute and bears on other statutes with the same jurisdictional language), backed by two amicus briefs and four conference distributions, and it drew a separate statement on denial. But review was denied, the decision below is unpublished, and the immediate consequence is one defendant's conviction; the question stays open for a later vehicle."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": 0.8793708506841166,
+  "case_id": "scotus/73500244",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.3455056179775281,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.1049741320540336
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 1,
+        "probability": 0.28,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.02,
+          "Barrett": 0.01,
+          "Gorsuch": 0.08,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.22
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1049741320540336,
+    "total": 0.1049741320540336
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:05:53.126775Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: predicted 2026-11-09, event resolved 2026-12-07. No retrieved_doc_date on or after the resolution; nothing in the log or prose shows this petition's disposition. Every marker-carrying call is outcome_only (coverage 0.0), so the calls are graded on their queries: corpus lookups for No. 25-7371 and this docket's own pre-decision row, and CourtListener reads of the Tenth and Eleventh Circuit opinions (2025). None reaches past the event date. The McMichael denial of 10/19 predates the prediction and is legitimate forward signal, disclosed in the prose.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket entry Dec 07 2026 'Petition DENIED'. The Court's reasons are not stated in the order.",
+        "claim": "The Court will deny the petition (88%), because it had just denied McMichael on the same question and Chavarria leaves no square conflict.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: exactly one further distribution (Nov 30 for the 12/4 conference), then denial on Dec 07 with a statement respecting the denial. The document's own number for a further relist was 0.35.",
+        "claim": "At most one additional relist while a chamber finalizes a statement respecting denial or a dissent, followed by an order denying certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry Dec 07 2026: a statement was issued, by Justice Gorsuch alone on the docket's wording; outcome.json noted_dissent_from_denial true. The document put the writing at under one in three and named Thomas as the author.",
+        "claim": "A separate writing on denial has a meaningful but minority likelihood (about 28%), from Justice Thomas, potentially joined by or alongside Justice Gorsuch.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; entailed by the posture, so it earns little.",
+        "claim": "No CVSG, because the United States is the respondent and has filed its opposition.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T212928Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:05:53.126775Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3455056179775281,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

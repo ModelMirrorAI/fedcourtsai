@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.51,
+    "notes": "The orders put over $92 million at stake. The definition of protected mobile-location data and the unit for counting continuing violations affect other carriers and future FCC enforcement. The requested remand concerned the language of particular orders, and the parties had ended the location-sharing programs at issue. The bare denial leaves those broader questions without a Supreme Court holding in this case."
+  },
+  "brier_score": 0.0324,
+  "brier_skill_score": -10.942288162799876,
+  "case_id": "scotus/73539054",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": -0.029686952085034614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.28,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.83,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.029686952085034614,
+    "total": -0.029686952085034614
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:29:30.085986Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 19 forward log shows reads of the October snapshot and the parties\u2019 briefs. Its three unobserved web calls concern Rule 10 and the Court\u2019s 2023 rules PDF. Their queries do not target Sprint\u2019s disposition. The cited rehearing denial concerned Verizon in August. Sprint\u2019s own denial came on December 7.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry reads \u201cPetition DENIED.\u201d It lists no writing, and the outcome records no noted dissent.",
+        "claim": "The Court would deny the petition without an explanatory opinion or separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket and outcome give December 7, 2026 as the disposition date.",
+        "claim": "The Court would dispose of the petition in November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After the October 14 distribution, the docket records two more, on November 9 and November 30. This fits only the fallback.",
+        "claim": "The Court would ordinarily act without another distribution, with one or two more the likely course if consideration continued.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The federal respondents had filed their opposition on September 25. The docket records no invitation, and the outcome has no CVSG date.",
+        "claim": "The Court was unlikely to call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial left the conditional route and choice of question untested.",
+        "claim": "If the Court granted relief, it would most likely vacate and remand on question one in light of AT&T.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261019T142611Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:29:30.085986Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

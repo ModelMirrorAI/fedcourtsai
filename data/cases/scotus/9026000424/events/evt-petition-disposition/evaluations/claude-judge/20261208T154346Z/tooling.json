@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000424",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged petition and appendix text made it possible to spot-check candidates' record citations.",
+    "The blinded retrieval logs with result_capture markers."
+  ],
+  "gaps": [
+    "The decision-below and lower-court-docket documents the candidates cite were not in the evaluator's record/documents, so citations to them could be checked only through the petition appendix."
+  ],
+  "notes": "Straightforward first-conference denial; all three candidates forward and clean. No flags raised."
+}

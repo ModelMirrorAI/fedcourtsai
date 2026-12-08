@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.43,
+    "notes": "The choice of a federal forum matters to businesses facing cross-border state enforcement and could affect other civil enforcement proceedings under Younger. This petition arose from parallel suits within a single Pennsylvania lending dispute. The denial left the governing law in place."
+  },
+  "brier_score": 0.019600000000000003,
+  "brier_skill_score": -6.467918434479423,
+  "case_id": "scotus/9026000023",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": -0.016975440000856643
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.008,
+          "Gorsuch": 0.035,
+          "Jackson": 0.002,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.002,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.016975440000856643,
+    "total": -0.016975440000856643
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:31:09.957669Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward run preceded the December 7 denial. The captured corpus query concerned other grants, and the Harper citation lookup was throttled. The three web-search results were unobserved, but their queries concern Sprint and Harper. The reasoning uses the August snapshot and petition and shows no sign that the disposition surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket records the November 2 opposition, the November 17 distribution and the December 7 denial.",
+        "claim": "The Court would deny certiorari after receiving the response and returning the petition to conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The August 12 and November 17 entries account for both distributions in the outcome.",
+        "claim": "One further distribution was most likely, with another possible if the Court deferred consideration.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs through denial with no invitation, and the outcome records a null CVSG date.",
+        "claim": "The Court would probably proceed without inviting the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition, so it chose neither a question for review nor a route for granting relief.",
+        "claim": "On a grant, plenary review of the state-interest question was more likely than a summary disposition.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 entry records a bare denial. The outcome expressly records no noted dissent.",
+        "claim": "The denial would most likely draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:31:09.957669Z"
+  },
+  "reasoning_quality": 0.92,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

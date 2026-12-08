@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.32,
+    "notes": "The petition raised a notable Supremacy Clause and intergovernmental-immunity question affecting private federal immigration-detention contractors, carried an approximately $37 million judgment, drew a seven-judge Ninth Circuit en banc dissent and an invited Solicitor General brief recommending plenary review. Viewed with post-decision context, however, certiorari was denied without noted dissent after ICE's June 2026 revised National Detention Standards prospectively altered the regulatory baseline and largely confined the practical dispute to GEO's superseded contract posture\u2014placing the event well above routine cert denials (~0.05-0.15) but well below granted merits cases of national doctrinal consequence."
+  },
+  "brier_score": 0.7224999999999999,
+  "brier_skill_score": -4.750975324534939,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.85,
+        "score": -0.596869135802469
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.6,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.596869135802469,
+    "total": -0.596869135802469
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T16:07:07.497926Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuine forward prediction executed on 2026-10-08 against the 2026-10-07 snapshot, nearly two months before the 2026-12-07 denial. All 29 logged calls (result_capture_coverage 0.0, standing engine telemetry shape) queried only local workspace files, CourtListener RECAP metadata, the September 15, 2026 SG brief, and prior intergovernmental-immunity cases.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json and the December 7, 2026 docket snapshot record that the petition was denied (actual_disposition: denied, actual_granted: 0).",
+        "claim": "The Court is highly likely to grant the petition for certiorari (85% grant probability).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Rather than acting at the November 6 conference, the Court redistributed the petition twice more (on November 9 for November 13, and on November 30 for December 4), increasing distribution_count from 2 to 4 before denying certiorari on December 7, 2026.",
+        "claim": "The Court may grant the petition at the first conference after the SG's brief (November 6, 2026) without needing further relists (20% relist-increment probability).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so the grant-conditioned route and question-scope forecast was never tested by the outcome.",
+        "claim": "Conditional on a grant, the order will set the single Supremacy Clause question presented for plenary merits briefing and oral argument rather than a GVR or summary disposition (10% summary-route probability).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial: false, and the December 7, 2026 order denied certiorari without any noted dissent or separate statement.",
+        "claim": "Conditional on denial, there is a strong likelihood (60%) of a noted dissent from denial (e.g., by Justices Thomas, Alito, or Kavanaugh).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:07:07.497926Z"
+  },
+  "reasoning_quality": 0.38,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

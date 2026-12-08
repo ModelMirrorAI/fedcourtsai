@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Private commercial rate-court dispute under the BMI antitrust consent decree. The question (de novo vs clear-error review of fair-market-value benchmarking) has real money behind it for the live-music industry and some cross-cutting doctrinal interest, and it drew three cert-stage amici and a called-for response. But it is technical, interlocutory, confined in practice to one circuit, and was denied without comment or noted dissent."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -20.94653580744973,
+  "case_id": "scotus/9026000238",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.054975440000856635
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.002,
+          "Gorsuch": 0.008,
+          "Jackson": 0.005,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.005,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.054975440000856635,
+    "total": -0.054975440000856635
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:27:52.293912Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-29; the petition was denied 2026-12-07. Corpus queries: a citation lookup for 583 U.S. 387 (no rows), generic granted priors, and the companion RiseandShine (24-1016) row. One CourtListener search was throttled. Three hosted web-search rows are unobserved; graded on their queries, they target Lakeridge and the companion's docket page, not this petition. The reasoning states this petition's live docket was not retrieved and nothing in the prose reflects post-snapshot facts. No read of data/qp-topics.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: after the 11/2 brief in opposition and 11/16 reply the petition was distributed once more (11/17, for the 12/4/2026 conference) and 'Petition DENIED' was entered 12/7/2026; outcome.json records denied, distribution_count 2, no CVSG, no noted dissent.",
+        "claim": "The Court will most likely deny the petition after receiving the requested response, in an order with no explanation.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Exactly one further distribution (11/17 for the 12/4 conference), denial 12/7/2026, no hold.",
+        "claim": "On the most likely prompt-denial path there is one additional distribution, with disposition in late 2026 or early 2027; a hold for the related case is the alternative, not the expectation.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null.",
+        "claim": "The Court probably will not invite the Solicitor General's views (0.08).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; bare denial order.",
+        "claim": "There will be no separate writing on denial; no individual Justice is likely to write.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; the record cannot settle it.",
+        "claim": "Conditional on any grant, a summary route (hold then GVR in light of RiseandShine) is more likely than plenary review (0.65).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:27:52.293912Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

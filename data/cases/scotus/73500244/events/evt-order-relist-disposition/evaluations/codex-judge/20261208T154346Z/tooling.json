@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500244",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "statpack-at",
+    "staged docket and filings",
+    "blinded retrieval logs",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated docket gives the final conference and names the statement writer.",
+    "The appendix allows direct verification of the quoted vehicle objection."
+  ]
+}

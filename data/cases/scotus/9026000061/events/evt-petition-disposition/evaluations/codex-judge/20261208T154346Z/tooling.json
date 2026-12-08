@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000061",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "git show (statpack only)",
+    "jq",
+    "jsonschema"
+  ],
+  "helpful": [
+    "The dated docket entries establish exactly when the petition returned to conference.",
+    "The historical statpack identifies the relist bucket available to the forecasters."
+  ]
+}

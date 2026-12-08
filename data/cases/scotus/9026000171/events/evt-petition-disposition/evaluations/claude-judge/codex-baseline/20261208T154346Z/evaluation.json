@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.25,
+    "notes": "IDEA judicial-review question (Rowley 'due weight' when a district court hears post-hearing evidence under 20 U.S.C. \u00a7 1415(i)(2)(C)(ii)) recurs in special-education litigation and drew one cert-stage amicus brief from school-attorney groups, but the vehicle was an unpublished Seventh Circuit affirmance of one student's placement, and the Court denied without noted dissent after a called-for response. Modest doctrinal stakes, low public salience."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.486633951862433,
+  "case_id": "scotus/9026000171",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.01177544000085664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.01177544000085664,
+    "total": -0.01177544000085664
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:19:26.383030Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-14; the petition was denied 2026-12-07. Captured calls are local reads of the prompt, provisioned record, petition/appendix and statpack. Three web-search rows are result-unobserved and graded on their queries: a Rule 10 search and two opens of the Supreme Court's rules PDF, all general, none case-specific. No data/qp-topics read; the prose expressly declines to infer a disposition from the passed conference date.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "BIO filed Nov 2; 'Petition DENIED.' Dec 7, 2026.",
+        "claim": "The Court will most likely deny certiorari after obtaining the requested response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Single redistribution Nov 17 for the 12/4/2026 conference; denied Dec 7; distribution_count 2. (The hedge that extensions could push disposition into early 2027 did not materialise, though an extension was in fact granted.)",
+        "claim": "One further distribution after briefing and then denial, most likely during November or December 2026, without multiple substantive relists.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null; no invitation on the docket.",
+        "claim": "No call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false; the docket entry is an unexplained denial.",
+        "claim": "A bare denial with no noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261014T142540Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:19:26.383030Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

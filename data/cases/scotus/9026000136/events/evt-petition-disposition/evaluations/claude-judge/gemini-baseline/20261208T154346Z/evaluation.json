@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v6",
+  "base_rate_statpack_digest": "sha256:25e503d614f67cd9f396993ea846302b54a24c202e68287b7c893383385e55e2",
+  "big_case": {
+    "evaluator_score": 0.45,
+    "notes": "Reviewability of PTO discretionary (time-to-trial / Fintiv-type) IPR non-institution matters a great deal to patent practice and drew industry amici, with several parallel petitions pending; but it is a technical statutory question, this vehicle was a nonprecedential mandamus denial opposed by the SG, and the Court denied without comment or noted dissent."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": 0.9416472560351163,
+  "case_id": "scotus/9026000136",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2511255627813907,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.059464048282270206
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.002,
+          "Gorsuch": 0.015,
+          "Jackson": 0.003,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.004,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.059464048282270206,
+    "total": 0.059464048282270206
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:14:00.029110Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-11-04; petition resolved 2026-12-07. Log is outcome_only throughout (results not captured), so graded on queries: provisioned inputs, statpack, and fedcourts queries for companion dockets 25-1230, 26-73, 26-198 plus a generic era query. The disclosed 2026-10-19 denial of companion No. 25-1230 is legitimate forward signal. No logged call or prose shows this petition's own disposition; no data/qp-topics read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, resolved 2026-12-07; docket 'Dec 07 2026 Petition DENIED'.",
+        "claim": "The Court will deny the petition on the order list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 2; no distribution entry after Nov 04 2026.",
+        "claim": "Expect no further relists or distributions past the December 4, 2026 conference (about 12% otherwise).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "The Court will not issue a CVSG, the federal respondent having already filed a brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; votes empty.",
+        "claim": "The denial order will issue without any noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; earns neither credit nor penalty.",
+        "claim": "If granted, plenary review is likelier than a GVR and the Court would likely affirm on section 314(d) grounds.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261104T204911Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:14:00.029110Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.24838227974116475,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
