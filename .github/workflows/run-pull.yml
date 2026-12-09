@@ -329,7 +329,7 @@ jobs:
       # `corpus-write` environment, the only one the role's trust names
       # (docs/security.md, *`corpus-write` holds the production read-write role*).
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -708,7 +708,7 @@ jobs:
       # Same read-write (append-only) role as `pull`: the live poller adds
       # snapshots and rows to the corpus blob but can never wipe remote objects.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -1142,7 +1142,7 @@ jobs:
           restore-cache: "false"
 
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
