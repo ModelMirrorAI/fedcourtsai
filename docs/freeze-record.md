@@ -36003,20 +36003,30 @@ freeze commit is recorded here.
   respondents Arizona, et al. in partial support of petitioner filed."
   (Aug 28 2026), which the 2026-10-11 change refuses. Its snapshots from
   `2026-11-21` on carry the same day's entry as "… in partial support of
-  reversal filed.", which nothing refused. At the read below the row's
-  `merits_brief_filed` and its open `evt-brief-judgment`'s `opened_at` are
-  both `2026-08-28`, and the three respondent groups defending the judgment
-  filed on `2026-10-13`. Whether the stored date read `2026-10-13` between
-  those snapshots was not read.
+  reversal filed.", which nothing refused. The three respondent groups
+  defending the judgment filed on `2026-10-13`. The committed
+  `evt-brief-judgment/event.yaml` records both movements: its `opened_at`
+  moved from `2026-08-28` to `2026-10-13` in `66e016f01` (the live refresh of
+  2026-10-20), and back to `2026-08-28` in `dd36dd893` (the live refresh of
+  2026-11-21). So the 2026-10-11 change held on this docket for a month, and
+  the re-spelled entry then moved the date **earlier** under unchanged code
+  and digests. At the read below the row's `merits_brief_filed` and the open
+  event's `opened_at` are both `2026-08-28`. No cell was committed on the
+  event between those two commits.
 
   **What moved.** Only `merits_signals._CONFESSION_OF_ERROR_RE`, which now
   reads "in partial support of" before reversal or vacatur as it reads "in
   support of". "Partially supporting reversal" and "supporting reversal in
-  part" were already refused, and fixtures now pin them. Two predicates read
+  part" were already refused, and fixtures now pin them. **A residual stays
+  unread**: a spelling that puts another word between the support phrase and
+  the relief ("in support of partial reversal", "supporting partial
+  vacatur", "supporting affirmance in part and reversal in part") still dates
+  the moment, and a fixture pins that too. Two predicates read
   the pattern, `is_respondent_merits_brief` and
   `is_appointed_amicus_merits_brief`, and through them
   `respondent_brief_date` and the consolidated member's borrow
-  (`member_respondent_brief_date`). What stays: all four merits arms of the
+  (`member_respondent_brief_date`), whose `merits_brief_on_lead` movement
+  was not measured here. What stays: all four merits arms of the
   selector and the `document-backfill` gap floor. The exclusion is
   moment-only, as the 2026-10-22 entry made it, so a brief in partial support
   of reversal is still stored and provisioned as `merits-brief-respondent`,
@@ -36055,8 +36065,10 @@ freeze commit is recorded here.
   **How a stored date moves.** As the `merits-brief-partial-support` entry
   states it: the live poll re-derives `merits_brief_filed` on a pending
   docket, a fresh non-null parse overwrites it, and the events upsert takes
-  the new `opened_at` on an open event. The change can move a date only
-  later or leave it unset, never earlier.
+  the new `opened_at` on an open event. The change can derive a date only
+  later than the old reading's, or none, never an earlier one. Where it
+  derives none, the stored date stays, as that entry states. The stored date
+  can still move earlier by an entry's re-spelling, as it did here.
 
   **The population.** Measured read-only on 2026-12-09 over the pulled blob,
   with the script in the carrying PR's description. The blob is
@@ -36066,9 +36078,13 @@ freeze commit is recorded here.
   2026-07-13. The content store is in split mode, and each docket's latest
   snapshot was read from the per-case store: all 1,288 granted live-slice
   SCOTUS rows had one.
-  - **Entries.** One post-grant entry on one docket spells a part before
-    reversal or vacatur: the 25-1017 entry above. It is read by the
-    selector's respondent-brief predicate and by no other.
+  - **Entries.** The scan read every post-grant entry for "partial" or
+    "partially" within 60 characters before reversal or vacatur, for
+    reversal or vacatur "in part", and for "in part" within 40 characters
+    before either, which covers the residual spellings above. One entry on
+    one docket matches: the 25-1017 entry above. It is read by the
+    selector's respondent-brief predicate and by no other. No entry carries
+    a residual spelling.
   - **A stored date that moves.** `respondent_brief_date` moves on that one
     docket, from `2026-08-28` to `2026-10-13`, and on no other. The docket is
     pending (argued `2026-12-08`), with a latest snapshot of `2026-12-08` and
@@ -36091,6 +36107,12 @@ freeze commit is recorded here.
   adverse co-respondents, and what becomes of the cells already run, are
   not decided by this entry.
 
+  **What a post-change cell reads.** On the measured population, nothing
+  different: no predictor is re-planned on 25-1017's briefed event, so the
+  after-side `n` that reads the moved date is 0 until a new docket of this
+  shape is granted. On such a docket a briefed cell is placed after the
+  brief that defends the judgment.
+
   **What does not move.** No base rate re-prices and no membership rule
   moves. Which dockets carry a briefed moment does not change: the one
   affected docket keeps its moment at a later date. No scored figure moves.
@@ -36107,13 +36129,17 @@ freeze commit is recorded here.
     import is_respondent_merits_brief as f; print(f('Brief of respondents
     Arizona, et al. in partial support of reversal filed.'))"` prints
     `False`;
-  - `uv run fedcourts process-digest --all` prints the same label and digests
-    at the carrying merge as at its first parent;
+  - `uv run fedcourts process-digest --all` still prints `proc-v26` and the
+    digests above, unless the same promotion carries a registered digest
+    move;
+  - after the first post-promotion live refresh, `git show
+    origin/main:data/cases/scotus/73281056/events/evt-brief-judgment/event.yaml`
+    shows `opened_at: '2026-10-13'`;
   - after the first post-promotion poll of the docket, over a fresh
     `fedcourts corpus-pull` with no replay clock set, `uv run fedcourts query
     --court scotus --docket-number 25-1017` shows `merits_brief_filed`
     `2026-10-13`, quoted beside the `fedcourts corpus-info` vintage;
-  - on `main` once the promotion has merged, `uv run python -c "from
-    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('merits-brief-partial-confession-of-error' in {b.name for b in
     H})"` prints `True`.

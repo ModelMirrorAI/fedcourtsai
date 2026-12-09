@@ -175,6 +175,23 @@ def test_a_partial_confession_is_dated_by_the_adverse_co_respondent() -> None:
     assert respondent_brief_date(payload, granted_on=GRANT) == date(2025, 7, 8)
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Brief of respondent United States in support of partial reversal filed.",
+        "Brief of respondent United States supporting partial vacatur filed.",
+        "Brief of respondent United States supporting affirmance in part and reversal "
+        + "in part filed.",
+    ],
+)
+def test_a_partial_confession_spelled_apart_from_the_relief_still_dates_the_moment(
+    text: str,
+) -> None:
+    # The stated residual: the pattern reads the support phrase only where it
+    # runs straight into the relief.
+    assert is_respondent_merits_brief(text)
+
+
 def test_an_appointed_amicus_partly_confessing_error_does_not_date_the_moment() -> None:
     text = "Brief of Court-appointed amicus curiae in partial support of reversal filed."
     assert not is_appointed_amicus_merits_brief(text)

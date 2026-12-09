@@ -194,10 +194,13 @@ _NOT_THE_RESPONDENT_SIDE_RE = re.compile(
 # merits signal a docket carries, and its stored description is the entry's own
 # text, which says which way the respondent argues. Respondent-only, because a
 # petitioner's brief asks for reversal or vacatur by definition. A partial
-# confession is refused with the rest, however the entry spells the part: "in
-# partial support of reversal", "partially supporting vacatur", "supporting
-# reversal in part and affirmance in part". An accepted residual: the opposing
-# argument it leaves is partial.
+# confession is refused with the rest where the support phrase runs straight
+# into the relief: "in partial support of reversal", "partially supporting
+# vacatur", "supporting reversal in part and affirmance in part". An accepted
+# residual: the opposing argument it leaves is partial. A spelling that puts
+# another word between them ("in support of partial reversal", "supporting
+# affirmance in part and reversal in part") is not read, and still dates the
+# moment.
 _CONFESSION_OF_ERROR_RE = re.compile(
     r"\b(?:in\s+(?:partial\s+)?support\s+of|supporting)\s+(?:the\s+)?(?:reversal|vacatur)\b", re.I
 )
@@ -233,9 +236,10 @@ def is_respondent_merits_brief(text: str) -> bool:
     callers do — :func:`respondent_brief_date` scans post-grant entries, and the
     document selector keys its ``merits-brief-respondent`` arm on the same bound.
 
-    A respondent confessing error (:data:`_CONFESSION_OF_ERROR_RE`), in whole
-    or in part, is refused here, because this reading dates the briefed moment
-    and that brief leaves the opposing argument unfiled.
+    A respondent confessing error (:data:`_CONFESSION_OF_ERROR_RE`), or
+    confessing it in part in the spellings that pattern reads, is refused
+    here, because this reading dates the briefed moment and that brief leaves
+    the opposing argument unfiled.
     """
     return (
         bool(_RESPONDENT_BRIEF_RE.search(text))
