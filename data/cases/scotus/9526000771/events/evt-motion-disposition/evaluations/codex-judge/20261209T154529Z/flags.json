@@ -1,0 +1,14 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9526000771",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-motion-disposition",
+      "message": "gemini-baseline relied on a 19-day delay from a purported November 6 Third Circuit denial and a November 9 revocation date. The application at pp. 11\u201313 and App. 1a dates those events November 17 and 18. The cited panel, briefing schedule, Federal Register citation and identification of NCLA as applicant\u2019s counsel also conflict with or lack support in the staged materials. These discrepancies materially affected the reasoning grade.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261209T154529Z"
+}

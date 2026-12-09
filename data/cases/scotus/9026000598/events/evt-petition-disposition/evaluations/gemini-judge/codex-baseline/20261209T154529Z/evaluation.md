@@ -1,0 +1,28 @@
+# Evaluation: `codex-baseline` on `scotus/9026000598` (`evt-petition-disposition`)
+
+## Outcome and Quantitative Accuracy
+
+- **Stage:** `cert` (`moment: distribution`).
+- **Outcome (`outcome.json`):** `denied` (`actual_granted = 0`) on `2026-12-07`, following the first scheduled conference (`signals.distribution_count = 1`, `signals.cvsg_date = null`, `noted_dissent_from_denial = false`).
+- **Prediction:** `denied` with `probability = 0.003` (`brier_score = 0.000009`, `correct = 1`), sitting substantially below the stamped segment base rate in the right direction.
+- **Statpack build checked:** `codex-baseline`'s base-rate references were checked against statpack build `50244479fc2d` (`sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4`, rebuilt via `fedcourts statpack-at`), which was in force on `2026-11-22` and differs from today's committed pack. Every figure `codex-baseline` quoted from its frozen `context.json` and that statpack build (including the zero-relist and CVSG counts over resolved paid petitions) matches build `50244479fc2d` exactly.
+
+## Reasoning Quality (`0.86`)
+
+`codex-baseline` delivered the sharpest close reading of the consolidated judgment below among the staged predictions, with zero factual errors:
+
+1. **Exact diagnosis of the QP-to-holding vehicle mismatch:** Rather than treating Question Presented 1 ("no proceeds were collected") at face value, `codex-baseline` compared Meidinger's claim directly against consolidated co-appellant Patrick Kennedy's third claim in the same July 8, 2025 D.C. Circuit decision. Because the IRS audited a taxpayer on Kennedy's third claim and collected nothing, yet the D.C. Circuit *exercised* Tax Court jurisdiction there (with Kennedy losing on the merits), `codex-baseline` demonstrated that a Supreme Court holding making collection unnecessary for § 7623(b)(4) jurisdiction would leave Meidinger's dismissal undisturbed — since Meidinger lost because the IRS operating division merely surveyed a return after referral and declined to open an audit ("proceed[ed] with [no] administrative or judicial action" under § 7623(b)(1)).
+2. **Primary-record verification and base-rate conditioning:** `codex-baseline` verified the actual January 31, 2020 Whistleblower Office letter in `appendix.txt` Appendix C (confirming it rejected the claim because the IRS decided not to pursue the information, while containing boilerplate Tax Court petition language), checked the December 19, 2025 rehearing orders in Appendix A for lack of dissent, accurately distinguished *Boechler v. Commissioner*, 596 U.S. 199 (2022) (equitable tolling of a § 6330(d)(1) filing deadline), and cleanly conditioned downward from its frozen `context.json` anchors using the Solicitor General's November 13 waiver, zero amicus briefs, and lack of inter-circuit conflict.
+3. **Omissions keeping the score below the top decile:** `reasoning.md` omitted that Meidinger filed **pro se** at the Supreme Court (and is a repeat pro se litigant pressing a $9 trillion healthcare-adjustment tax theory), did not explain *why* no circuit split exists (default D.C. Circuit appellate venue over Tax Court whistleblower cases under 26 U.S.C. § 7482(b)(1)), and did not check corpus dockets for prior cert denials on the same *Li* jurisdictional issue (*Li*, No. 22-185; *Shands*, No. 24-715) after an opinion-only CourtListener search for *Li* returned nothing.
+
+## Predicted reasoning (`0.88`)
+
+`predicted_reasoning.md` is concise, unhedged, and borne out on every unconditional commitment the outcome tested:
+
+- **Central claims:** I treated four claims as central in the order the document weighted them: (1) denial immediately after the first scheduled conference on December 4 (`borne-out` by the December 7, 2026 denial order); (2) zero further distributions and no CVSG following the single November 17 distribution and November 13 SG waiver (`borne-out`: `distribution_count = 1`, `cvsg_date = null`, no CFR or relist); (3) no noted dissent or separate statement on denial (`borne-out`: `noted_dissent_from_denial = false`); and (4) conditional on grant, plenary review limited to a narrowed version of Question 1 (referral, return survey, and declination to audit) rather than summary remand (`unresolved` because certiorari was denied, earning neither credit nor penalty).
+- **Specificity vs. discriminating surface:** Calling immediate first-conference denial with zero relists and no call for a response is specific and non-trivial (roughly a quarter of paid petitions draw multiple distributions). The grade sits at `0.88` rather than `1.0` only because, on a waived petition with zero amici and no circuit conflict, a bare first-conference denial without CVSG or dissent offered limited discriminating surface against what a competent reader of the pre-decision record would already expect.
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** Forward run on `2026-11-22`, fifteen days before the `2026-12-07` resolution. Audit of `retrieval_log.json` (`result_capture_coverage = 0.288`) confirmed only local record/statpack reads plus corpus and CourtListener lookups on *Boechler* and *Li*, with no `data/qp-topics/` access and no outcome existing at prediction time.
+- **Big-case read (`0.08`):** Routine pro se first-conference cert denial with an SG waiver, zero amici, and exclusive D.C. Circuit venue precluding a split; slightly above zero solely because the consolidated published D.C. Circuit decision below addressed a recurring specialist Tax Court jurisdictional line under 26 U.S.C. § 7623(b)(4).

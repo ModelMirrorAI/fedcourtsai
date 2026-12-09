@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Single-defendant Arizona state prosecution; counselled paid petition asking for a novel post-verdict, pre-sentence double-jeopardy remedy, framed as a 28 U.S.C. 2241 question on direct review under 1257. Respondent waived, no amicus, no response requested, one distribution, denied without noted dissent. Negligible stakes beyond the parties."
+  },
+  "brier_score": 3.6e-05,
+  "brier_skill_score": 0.9864728495317876,
+  "case_id": "scotus/9026000512",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": 0.002653342200949672
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002653342200949672,
+    "total": 0.002653342200949672
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:49:56.909493Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, context.cutoff null, run 2026-11-10; event resolved 2026-12-07). Scanned the log and prose for this petition's own disposition surfacing as decided: none. All calls captured (coverage 1.0): reads of the prompt, the provisioned record and the statpack, and corpus queries for generic denied priors. No CourtListener or web calls; no retrieved document dated on or after resolution; prose does not presuppose the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry 'Dec 07 2026 Petition DENIED.' (the Monday after the Dec 4 conference); outcome resolved_at 2026-12-07.",
+        "claim": "Denied at the December 4, 2026 conference, its first, most likely on the following Monday's order list.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome distribution_count 1; no response-request or relist entry on the docket.",
+        "claim": "No relist and no call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date null.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial false.",
+        "claim": "No dissent from, or statement respecting, the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; neither credit nor penalty.",
+        "claim": "If any question were taken it would be a reformulated QP1 without the section 2241 framing; summary disposition unlikely.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:49:56.909493Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

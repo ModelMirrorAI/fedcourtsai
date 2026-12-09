@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Paid petition by a single state criminal defendant (convicted, unsentenced) asking for a post-verdict, presentence route to raise an Ashe collateral-estoppel claim, framed partly as a sec. 2241 question on direct review from a state court. No split alleged, no amici, State waived response, denied at first conference without noted dissent. Negligible reach beyond the parties."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9904745938335722,
+  "case_id": "scotus/9026000512",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.002599559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002599559999143361,
+    "total": 0.002599559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:49:27.759414Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-10-17 (context.cutoff 2026-10-17); event resolved 2026-12-07. Log (fully captured) shows only the provisioned snapshot, petition text, schemas and the committed statpack; no web or CourtListener call. No retrieved_doc_date on or after resolution, no cited disposing order, and the reasoning treats the outcome as unknown; the case was genuinely open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Staged docket (snapshot 2026-12-07): Arizona waived response Oct 21 2026; DISTRIBUTED Nov 4 for Conference of 12/4/2026; 'Petition DENIED' Dec 7 2026. outcome.json: denied, distribution_count 1, no CVSG, noted_dissent_from_denial false.",
+        "claim": "The Court will deny certiorari at the petition's first conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: 'Waiver of right of respondent State of Arizona to respond filed' Oct 21 2026; no response was requested.",
+        "claim": "Denial will come after the State waives or files a short brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Distributed Nov 4 for the Conference of 12/4/2026; denied Dec 7; distribution_count 1.",
+        "claim": "Distributed once for conference, roughly late November or December 2026, and not relisted.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No CVSG entry; outcome signals cvsg_date null.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Order text 'Petition DENIED.'; noted_dissent_from_denial false.",
+        "claim": "No noted dissent and no statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:49:27.759414Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

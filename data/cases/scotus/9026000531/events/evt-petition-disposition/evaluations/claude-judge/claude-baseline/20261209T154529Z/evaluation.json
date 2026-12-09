@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v7",
+  "base_rate_statpack_digest": "sha256:17f38fd88c014731f55c236faa1e9878525fc40e69898293166611c0ffb59f25",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Counseled but self-described 'very narrow' res nova question: whether the 28 U.S.C. 2255(f)(1) clock waits for a co-defendant's separately filed certiorari petition. No circuit split alleged, review sought of an unpublished single-judge COA denial, United States waived response, no amici, denied at first conference without noted dissent. Stakes are essentially confined to one petitioner."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9623151866366818,
+  "case_id": "scotus/9026000531",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.0025893422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0025893422009496724,
+    "total": 0.0025893422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:09:11.731099Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-11-06 on the 2026-11-06 snapshot; event resolved 2026-12-07. Log (14 calls, all captured) shows only shell/file reads of the prompt, the provisioned record and the statpack, plus two generic corpus queries (one usage error, one returning unrelated rows the candidate says it did not use). No web or CourtListener calls, no retrieved_doc_date on or after resolution, no query for this docket's disposition, no data/qp-topics read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition 'denied', resolved 2026-12-07; docket entry 'Dec 07 2026 Petition DENIED.'",
+        "claim": "The Court will deny the petition following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.distribution_count is 1; the docket shows a single distribution (Nov 4 for the Dec 4 conference) and no response request between the waiver and the denial.",
+        "claim": "No further distribution: no call for a response, relist or reschedule before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null; no CVSG entry on the docket. Low discrimination: the United States is the respondent.",
+        "claim": "No call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial is false and votes is empty; the docket entry is a bare 'Petition DENIED.'",
+        "claim": "No dissent from or statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json resolved_at is 2026-12-07; docket entry dated Dec 07 2026.",
+        "claim": "The denial will appear on the order list expected Monday, 7 December 2026.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261106T030335Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:09:11.731099Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
