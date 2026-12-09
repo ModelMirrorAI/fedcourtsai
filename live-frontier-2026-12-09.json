@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 64
+      "petitions": 74
     }
   ],
   "discovery": {
@@ -784,5 +784,5 @@
   "next_conference_petitions": 159,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 758
+  "watchlist": 768
 }
