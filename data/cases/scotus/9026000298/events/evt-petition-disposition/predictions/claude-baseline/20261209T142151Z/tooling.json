@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000298",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch.web_search"],
+  "helpful": ["Staged petition, BIOs, cert reply and related Vide docket", "cert_anchor and cert_amicus_line in context.json"],
+  "gaps": ["A respondent's brief in support of certiorari (here the Solicitor General's) is not staged as a document kind", "No base-rate cut for petitions the federal government supports as respondent"],
+  "notes": "Corpus query has no way to find similar SG-acquiescence petitions; the returned priors were generic."
+}

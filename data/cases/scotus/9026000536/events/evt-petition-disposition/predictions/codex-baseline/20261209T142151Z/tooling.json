@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000536",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener MCP",
+    "websearch MCP (attempted)"
+  ],
+  "helpful": [
+    "The separate appendix preserved the recorded rehearing votes. The frozen state-petitioner and amicus rates provided relevant comparisons."
+  ],
+  "gaps": [
+    "The two Texas opinion records searched had no document text through the CourtListener text tool. Web search required interactive approval."
+  ]
+}

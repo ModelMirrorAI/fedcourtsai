@@ -1,0 +1,21 @@
+- Read the modern-cert, originating-circuit, paid relist, CVSG, amicus and prior-Term salience tables in `metrics/statpack.md`.
+- Ran `uv run fedcourts paths --court scotus --docket 9026000536 --event evt-petition-disposition --role predictor` to resolve the event path and `uv run fedcourts query --help` for query syntax.
+- Ran `uv run fedcourts query --court scotus --docket-number 22-30 --limit 1`. It returned *Ritter v. Migliori*, GVR on October 11, 2022. Transfer report: `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- CourtListener opinion search, CA5, citation `89 F.4th 459`, returned *Vote.Org v. Paxton* (cited in the petition as *Vote.org v. Callanen*), cluster 9452782, majority and dissent.
+- CourtListener RECAP search, W.D. Ark., `5:24-cv-05121`, returned *Get Loud Arkansas v. Thurston*, docket 68831574, with no termination date in the index. The requested URL field was unavailable.
+- CourtListener `search_document` for “solemn weight” in Texas majority opinion 11651655 returned no document text.
+- CourtListener opinion search, CA11, docket `23-13727`, returned zero opinions.
+- CourtListener `get_endpoint_schema` for `docket-entries` supplied entry, date and document fields.
+- CourtListener `call_endpoint` for the eight latest entries on Arkansas district docket 68831574 returned dates and entry numbers with empty descriptions.
+- CourtListener opinion search, CA5, December 14–17, 2023, for `"solemn weight" AND "Vote.org"` returned the same Texas cluster and a short introductory excerpt.
+- CourtListener RECAP search, CA11, `23-13727`, returned *Disability Rights Florida v. Secretary, State of Florida*, docket 68005296, with no indexed termination date.
+- CourtListener `get_endpoint_item` on cluster 9452782 listed a third Texas opinion record, 9910607, and docket 66961635.
+- CourtListener document search on W.D. Ark. `5:24-cv-05121` for entries after June 1, 2026, returned only the docket ID and a field warning. A separate document search on CA11 `23-13727` returned one row without the requested document fields.
+- CourtListener `search_document` for “solemn weight” in Texas opinion 9910607 also returned no text.
+- CourtListener `call_endpoint` on Arkansas district docket 68831574, seven latest entries with nested RECAP documents, identified entry 94 as the appellate mandate, 96 as an extension order and 99 as notice of the cert petition.
+- CourtListener `call_endpoint` on Florida appeal docket 68005296, three latest entries with nested RECAP documents, returned April 2026 dates and document IDs with blank document descriptions.
+- CourtListener `read_document` on Arkansas district entry 96, document 483774571, returned no text. I drew no inference about the terms of the extension.
+- Web search for `site:ca5.uscourts.gov "solemn weight" Vote.org December 2023 wet signature 22-50536` was cancelled because interactive approval was unavailable. No results.
+- Web search for `"23-13727" Eleventh Circuit "signature" 2026 Disability Rights Florida oral argument opinion` was cancelled for the same reason. No results.
+- CourtListener `call_endpoint` for December 15, 2023 entries on Texas docket 66961635 returned no entries.
+- CourtListener `call_endpoint` on Florida appeal docket 68005296, six latest entries with entry descriptions, showed an April 2, 2026 supplemental-authority filing and three responses through April 11. I used the appeal as evidence of litigation over the same requirement. The returned entries contained no appellate ruling.
