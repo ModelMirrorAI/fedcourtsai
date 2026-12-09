@@ -1,0 +1,37 @@
+# Evaluation — `claude-baseline` (`scotus/73279966`, `evt-brief-sg-disposition`)
+
+## Outcome and Quantitative Summary
+
+- **Prediction:** `predicted_disposition = "granted"`, `granted = 1`, `probability = 0.80` (`confidence = 0.70`).
+- **Realized Outcome:** `actual_disposition = "denied"`, `actual_granted = 0`, `resolved_at = "2026-12-07"`, `noted_dissent_from_denial = false`, `signals.distribution_count = 4` (`cvsg_date = "2026-05-18"`).
+- **Scores:** `correct = 0`, `brier_score = 0.64`. Skill against the naive cohort anchor is evaluated via the stamped segment base rate.
+
+Following the Solicitor General's September 15, 2026 invited brief recommending a grant, respondents filed supplemental briefs on September 29, 2026 highlighting OT 2025 federal-contractor precedents (*Hencely v. Fluor Corp.* and *GEO Group, Inc. v. Menocal*), contractual terms requiring GEO to comply with state labor laws, Washington's inclusion of state-contracted private facilities under the Minimum Wage Act, and ICE's June 2026 Revised National Detention Standards barring contractor payments above the $1/day congressional cap going forward. The petition was distributed for the November 6, November 13, and December 4, 2026 conferences (`distribution_count: 4`) and denied on December 7, 2026 without noted dissent.
+
+## Reasoning Quality (`0.65`)
+
+`claude-baseline` produced a concise, well-structured `reasoning.md` from the September 15, 2026 baseline (`cutoff: 2026-09-16`, prior to the September 29 supplemental briefs). Rebuilding the statpack in force for prediction run `20261023T104223Z` via `fedcourts statpack-at` (`eb6830084a187953fd58b91cb3c9125fc6775a7b`, `sha256:f6c3af155898c161beb3ba174781949a02784094085267d79a074680a859b1ba`, landed `2026-10-19`) confirms that `claude-baseline` accurately reported the historical CVSG and `sal-v4` figures from the pack it read rather than misquoting the current `sal-v10` committed statpack. It also transparently distinguished committed empirical anchors from its subjective upward adjustment for an explicit Solicitor General grant recommendation, accurately summarized the SG's merits and vehicle case, noted the pending companion petition (*GEO Group v. Inslee*, No. 26-71), and flagged the opposition's distinction of *CoreCivic, Inc. v. Governor of New Jersey*, 145 F.4th 315 (3d Cir. 2025) (a flat ban on detention contracting versus a generally applicable wage law).
+
+However, `claude-baseline`'s substantive engagement with the vulnerabilities already present in its provisioned record was noticeably thin:
+
+1. **Missed OT 2025 Supreme Court contractor decisions in the record:** Although the September 29 supplemental briefs lay past the baseline cutoff, both *GEO Group, Inc. v. Menocal* (2026) and *Hencely v. Fluor Corp.* (Apr. 22, 2026) were already debated in the provisioned briefs in opposition and April 27, 2026 cert reply. `claude-baseline` did not address either decision or notice that the SG's invited brief omitted *Hencely* altogether despite GEO's reliance on a "distinctly federal function" contractor-immunity theory.
+2. **Overlooked contractual and statutory preemption limits:** `claude-baseline` did not grapple with the record facts that GEO's ICE contract expressly required compliance with state and local labor laws, that `8 U.S.C. § 1555(d)` caps federal reimbursement rather than contractor outlays, and that the SG itself conceded literal compliance with both federal and state requirements was possible—weaknesses that made conflict preemption and vehicle durability far more fragile than the SG's headline recommendation suggested.
+3. **Uncritical acceptance of the public-vs.-private comparator framing and loose secondary calibration:** `claude-baseline` treated Washington's exemption of public detention facilities as straightforward intergovernmental discrimination without examining the Washington Supreme Court's certified holding applying the Minimum Wage Act neutrally to private detention contractors. On secondary claims, it assigned `0.02` to `cvsg-increment` while calling the claim vacuous (since the CVSG was already on the docket) and set `dissent-from-denial` at an uninformative `0.50`.
+
+Given how persuasive an unqualified SG grant recommendation is ex ante at the `sg-brief` moment, predicting a grant was reasonable, and `claude-baseline`'s clean empirical hygiene earns credit; the `0.65` grade reflects the superficial doctrinal scrutiny of the countervailing preemption, contract, and comparator problems already visible in the April–September filings.
+
+## Predicted reasoning
+
+`predicted_reasoning_quality = 0.10`. Graded strictly on `predicted_reasoning.md` against the staged record (`outcome.json` and `snapshots/2026-12-07.json`):
+
+1. **Plenary grant (`not-borne-out`):** The document's central commitment—that the Court grants plenary review (`P ≈ 0.80`)—failed when the Court denied certiorari on December 7, 2026.
+2. **Post-SG conference redistribution (`borne-out`):** The forecast that the petition would be redistributed after the post-SG supplemental-brief window for an October or early-November 2026 conference, with one or two relists plausible, matched the October 7 distribution for the November 6 conference and subsequent November 13 and December 4 relists (`distribution_count: 4`), though its modal call of a first-conference grant did not hold.
+3. **Conditional grant scope, plenary route, and anti-discrimination merits ground (`unresolved`):** Because certiorari was denied, the conditional forecasts of plenary argument and an intergovernmental-immunity anti-discrimination holding were never tested and earn neither credit nor penalty.
+4. **Conditional denial branch — written dissent expected (`not-borne-out`):** Unlike a hedge or prediction of silence on denial, `claude-baseline` explicitly committed on the minority branch ("Should it deny ... expect a written dissent from denial — most plausibly from Justices Alito, Thomas, and/or Gorsuch"). The December 7, 2026 denial carried no noted dissent or separate writing (`noted_dissent_from_denial: false`).
+
+Because both the primary disposition direction and the explicit conditional-denial dissent prediction failed, with only the routine post-SG conference redistribution timing borne out, the forecast document sits near the bottom of the anchored scale at `0.10`.
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** `claude-baseline` ran in `forward` mode on `2026-10-23`, six weeks before the December 7, 2026 denial order existed. All 13 calls in `retrieval_log.json` have `result_capture: "captured"` (`coverage: 1.0`) and consist solely of local reads of the prompt, the provisioned `2026-09-15` snapshot and documents, and `metrics/statpack.md`, with no `data/qp-topics/` reads and no external retrieval.
+- **Big-case read (`evaluator_score = 0.42`):** Formed independently from the case record and post-decision posture. Certiorari was denied without noted dissent after OT 2025 contractor precedents (*Hencely*; *Menocal*) and ICE's June 2026 detention-standards revision reduced prospective regulatory conflict, so the case produced no Supreme Court precedent. Even so, a denial over an explicit SG grant recommendation after a CVSG, two post-CVSG relists, seven Ninth Circuit en banc dissenters, and an ~$23–37M judgment halting a federal immigration-detention work program gives the case substantial cert-stage salience well above an ordinary denial.

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000424",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot and outcome.json signals settled every forecast claim except the response waiver.",
+    "record/documents/questions-presented.txt let me check candidates' characterization of the petition."
+  ],
+  "gaps": [
+    "The staged docket does not show whether the respondent waived a response, so a waiver forecast could only be graded unresolved."
+  ],
+  "notes": "Straightforward cert denial; all three candidates called it. No corpus or statpack consultation was needed."
+}

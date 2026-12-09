@@ -1,0 +1,32 @@
+# Evaluation of `gemini-baseline` — `scotus/73514289` (`evt-petition-disposition`)
+
+## Outcome & Quantitative Summary
+
+- **Case:** *StandWithUs Center for Legal Justice, et al. v. Massachusetts Institute of Technology*, No. 25-1404 (`scotus/73514289`)
+- **Realized outcome (`2026-12-07`):** Petition **denied** (`actual_granted = 0`, `disposition_basis = "standard"`), after 6 distinct conference distributions (`distribution_count = 6`, up from 3 at prediction time), no CVSG (`cvsg_date = null`), and no noted dissent or separate writing (`noted_dissent_from_denial = false`).
+- **Primary forecast:** `predicted_disposition = "denied"`, `probability = 0.45` (`granted = 0`) → **`correct = 1`**, **`brier_score = 0.2025`**. Because `0.45` sits above the stamped segment base rate for this `high`-band cell, its Brier error on the realized denial underperforms that naive baseline even though the binary call landed on the right side of `0.50`.
+- **Statpack build checked for base-rate audit:** Prediction-time statpack build `a14b36a1e190` (`landed_at: 2026-10-12T17:55:06-04:00`), reconstructed via `fedcourts statpack-at`.
+
+## Critique of `reasoning.md` (`reasoning_quality = 0.58`)
+
+### What held up well
+1. **Core vehicle diagnosis:** `gemini-baseline` promptly identified the decisive obstacle to plenary review emphasized in MIT's brief in opposition — that the First Circuit supplied an independent, alternative holding (`Pet. App. 35a-39a`) concluding MIT was not deliberately indifferent even assuming actionable harassment, which Petitioners omitted from their Questions Presented and attempted to sweep in only as "intertwined."
+2. **Directional restraint:** Recognizing that procedural defect kept `gemini-baseline` below `0.50` despite heavy cultural salience and repeated conference consideration.
+
+### Factual, statistical, and legal shortcomings
+1. **Amicus count error (`~19` vs. `8`):** `reasoning.md` asserts that the petition "accumulated ~19 amicus curiae entries." As the docket (`cert_amicus_briefs = 8`, `"Other"` party block, and Petitioners' own cert reply at p. 2) confirms, exactly **eight** amicus curiae briefs were filed (ACLJ on July 20, plus Manhattan Institute, Center for Jewish Legal Studies, Senators Ted Cruz and Rick Scott / NJAC, Brandeis Center / AJC, ISGAP, Prof. David Bernstein, and Hillel / ADL on July 22). `retrieval_log.json` shows this error came from running `grep -i "amicus" ... | wc -l` on the snapshot JSON, which counted multiple JSON fields (`DocumentUrl`, `File`, and `Text`) per brief rather than distinct docket entries.
+2. **Conflation of 3 distributions with `3+` relists:** At prediction time `context.distribution_count` was `3` (the 9/28 Long Conference plus the 10/9 and 10/16 conferences), which represents **2 relists** (`distribution_count - 1 = 2`). While the percentages `gemini-baseline` quoted (`22.5%` grant and `14.3%` GVR, `36.8%` combined) accurately match the `3+` relist row of prediction-time statpack build `a14b36a1e190`, `gemini-baseline` looked up the wrong relist bucket (`3+` relists instead of `2` relists) and treated that pack-wide terminal marginal as a direct forward prior without recognizing either that terminal relist counts pool across all Terms or that existing relists are already absorbed into the `sal-v4` `high` band.
+3. **Uncritical split analysis and upward calibration drift:** `reasoning.md` treats the petition's alleged "clear 5-3-4 and 3-1 circuit splits" as established without engaging MIT's substantial counterarguments in the BIO — namely, that Petitioners' first split conflates Title VII workplace agency/negligence standards with Title VI/IX Spending Clause liability under *Davis v. Monroe County Board of Education*, 526 U.S. 629 (1999), and that the second Question Presented suffers from a serious waiver/oral-argument concession problem below. Moreover, after citing a band base rate cautiously and flagging a major unchallenged independent ground below, `gemini-baseline` still landed at `P(grant) = 0.45` — materially above the high-band base rate in build `a14b36a1e190` rather than adjusting downward from it for the vehicle defect. Finally, `reasoning.md` offers no calibration support for its auxiliary probabilities (most notably its `0.75` probability of a dissent from denial).
+
+## Critique of `predicted_reasoning.md` (`predicted_reasoning_quality = 0.52`)
+
+Graded strictly against the realized outcome on `predicted_reasoning.md` alone:
+- **Primary disposition & CVSG (`borne-out`):** Correctly forecast denial as the more likely disposition (framed around vehicle problems) and correctly forecast that no CVSG would issue.
+- **Relist trajectory (`not-borne-out` on point count, directionally right on increment):** Anticipated further relisting past three distributions, but committed to "one further relist before a decision," whereas the Court distributed the petition **three** more times (11/6, 11/13, and 12/4/2026, reaching `distribution_count = 6`) before denying review on December 7.
+- **Conditional grant scope (`unresolved`):** Its forecast that a grant would take both Questions Presented as written rather than a GVR went untested upon denial.
+- **Accompanying writing on denial (`not-borne-out`):** `gemini-baseline` made an unhedged affirmative commitment on denial — *"Should the Court deny review (the slightly more likely outcome due to vehicle problems), expect a strong dissent from denial by Justices Alito and/or Thomas"* — which failed cleanly when the Court issued a silent, unexplained denial with no noted dissent or statement. Because this was one of the forecast document's signature affirmative predictions on the realized denial branch, the document sits just above the `0.50` rubric anchor ("right framing on one main point and off on another").
+
+## Leakage Audit
+
+- **Mode:** `forward` (`run_id = 20261013T174813Z`, placed nearly eight weeks before the `2026-12-07` denial while the petition remained actively scheduled for conference).
+- **Capture coverage & verification:** `retrieval_log.json` shows `result_capture_coverage = 0.0` (`unobserved` outputs across 30 local tool calls), which limits direct result inspection, but every logged command/file path strictly targeted provisioned cell inputs, local schemas/prompts, and `metrics/statpack.md`, with zero web, MCP, or corpus queries and no hint of post-snapshot information (`retrieved_outcome_material = false`, `influenced_prediction = "not_applicable"`, `leakage_suspected = false`).

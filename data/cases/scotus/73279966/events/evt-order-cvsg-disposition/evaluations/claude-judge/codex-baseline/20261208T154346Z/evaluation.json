@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Supremacy Clause challenge (intergovernmental immunity and preemption) to applying Washington's minimum wage to detainee workers at a contractor-run federal immigration detention facility; roughly $37 million in judgments, a suspended work program, seven judges dissenting from denial of rehearing en banc, and the United States recommending a grant. Real programmatic stakes for private immigration detention, but one State's statute and one facility, and the Court denied review without a noted dissent, so the case leaves no national precedent."
+  },
+  "brier_score": 0.3364,
+  "brier_skill_score": -1.677685950413223,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.58,
+        "score": -0.21076913580246912
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.21076913580246912,
+    "total": -0.21076913580246912
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:48:15.918676Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-cvsg-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (prediction context.mode and log mode both forward; prediction made 2026-09-18, petition denied 2026-12-07). Log shows provisioned inputs, the committed statpack, two uncaptured web calls whose queries target the Court's rules (not this petition), and CourtListener lookups for the Third Circuit's 2025 CoreCivic opinion. No retrieved_doc_date on or after resolution, no query for this docket's disposition, and the reasoning treats the case as pending. Nothing outcome-revealing surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.3,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, 2026-12-07; docket entry 'Petition DENIED.'",
+        "claim": "The Court will grant certiorari for plenary consideration (P 0.58), not resolve the case summarily.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: 'Sep 15 2026 Brief amicus curiae of United States filed'; staged sg-invited-brief.txt states the petition 'should be granted.'",
+        "claim": "The United States will support review in its invited brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows three post-CVSG distributions (conferences of 11/6, 11/13 and 12/4/2026); the at-least-one floor held, the stated one-or-two range did not.",
+        "claim": "One or two additional conference distributions will precede disposition (at least one with P 0.96).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Petition denied December 7, 2026.",
+        "claim": "Disposition will come in late 2026 or the first half of 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; docket entry reads only 'Petition DENIED.'",
+        "claim": "If denied, the modal order is an unexplained denial with no separate writing (P 0.20 of a noted dissent or statement).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260918T174135Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:48:15.918676Z"
+  },
+  "reasoning_quality": 0.6,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

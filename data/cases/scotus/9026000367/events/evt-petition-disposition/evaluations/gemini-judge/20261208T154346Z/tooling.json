@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000367",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the prediction-time sal-v8 statpack build (f0a8cabd41e6) cleanly so every candidate's cited base-rate cuts and denominators could be checked verbatim after the committed pack advanced to sal-v10",
+    "Complete blinded staging with petition.txt, appendix.txt, and harness-captured retrieval_log.json enabled direct cross-checking of each candidate's claims about what it read"
+  ],
+  "gaps": [],
+  "notes": "Provisioned case documents and statpack-at reconstruction were completely sufficient to evaluate all three forward cert-stage predictions without external corpus or CourtListener queries."
+}

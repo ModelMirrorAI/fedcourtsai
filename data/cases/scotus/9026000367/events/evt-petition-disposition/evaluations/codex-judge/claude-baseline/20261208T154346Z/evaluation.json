@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "Fraud victims who send money into third-party accounts have a practical stake in receiving banks\u2019 duties. This petition concerned Texas law and the allegations of one depositor. The unpublished ruling identified no competing rule on a federal question, and the denial left the law in place."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9939704298618691,
+  "case_id": "scotus/9026000367",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:35:32.568037Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 8 forward log captures the read of the November snapshot and a general corpus query for denied cases. The query did not target this docket. The rationale treats the December 4 conference as forthcoming and cites no event resolving this petition. The denial was entered on December 7.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 4 distribution set the case for December 4, and the next docket entry is the December 7 denial.",
+        "claim": "The petition would be denied on the order list following the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final docket has no response request and ends after a single distribution, as confirmed by outcome.json.",
+        "claim": "The Court would neither call for a response from the bank nor distribute the petition again.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes directly from distribution to denial, and outcome.json records a null cvsg_date.",
+        "claim": "The Court would proceed without seeking the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court granted review of no question, so the hypothetical reformulation cannot be checked.",
+        "claim": "If the Court took the case, it would have to recast the question about Texas tort duties.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The entire December 7 entry reads \u201cPetition DENIED.\u201d It names no Justice or separate writing, and outcome.json records no noted dissent.",
+        "claim": "The order would be a one-line denial with no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:35:32.568037Z"
+  },
+  "reasoning_quality": 0.73,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

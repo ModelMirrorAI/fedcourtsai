@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "The question affects when copyright owners can get a jury to compare two works as a whole. It recurs across creative industries. The factual source material and the panel\u2019s separate analysis of expressive arrangement limit how much this suit could settle. The denial left the circuit standards in place."
+  },
+  "brier_score": 0.0324,
+  "brier_skill_score": -11.344926391690473,
+  "case_id": "scotus/9026000061",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": -0.029775440000856638
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.004,
+          "Gorsuch": 0.011,
+          "Jackson": 0.006,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.005,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.029775440000856638,
+    "total": -0.029775440000856638
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:57:26.483391Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 run preceded the December 7 denial. The August snapshot and staged appendix underpin the rationale. The corpus queries concerned other cases. The three web rows have unobserved results, but their queries identify older authorities. The captured Tanksley search was throttled. Nothing in the log or prose identifies the Yonay disposition as known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Paramount filed its opposition on October 16, the Yonays replied on November 3, and the December 7 entry reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court will deny certiorari after adversarial briefing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 4 distribution for December 4 followed the reply. The denial appeared on the following Monday. The outcome counts two distributions in all, one more than at forecast time.",
+        "claim": "One further distribution will put the fully briefed petition before the Court, with denial at the first such consideration.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the response request through the parties\u2019 briefs to disposition. The outcome records a null CVSG date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was denied on December 7, 2026, immediately after the scheduled post-briefing conference.",
+        "claim": "Absent an invitation or extended hold, the disposition will come in late 2026 or early 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records a bare denial and identifies no separate writing. The outcome expressly records no noted dissent.",
+        "claim": "The denial will carry no public dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:57:26.483391Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

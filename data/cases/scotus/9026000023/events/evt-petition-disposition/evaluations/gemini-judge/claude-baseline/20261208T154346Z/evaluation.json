@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Procedural Younger abstention dispute arising out of Pennsylvania's administrative usury enforcement against out-of-state auto title lending affiliates. While the extraterritorial state-interest framing touches interstate regulatory friction and drew a response request, this docket involved a single back-office affiliate on an unpublished seven-page Fifth Circuit opinion, drew zero cert-stage amici, saw uniform abstention across the Third, Fourth, and Fifth Circuits, and ended in a routine denial without dissent on first post-briefing consideration."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.8669796086198558,
+  "case_id": "scotus/9026000023",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.00227544000085664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.00227544000085664,
+    "total": -0.00227544000085664
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:45:52.545484Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell executed 2026-10-05T23:57Z to 2026-10-06T00:02Z (two months before the 2026-12-07 denial), with full result capture across all 40 calls. External lookups retrieved pre-snapshot public records (companion SCOTUS docket 25-1359, Suncor docket 25-170, and the Fourth Circuit's 2026-08-05 opinion in TitleMax of South Carolina v. Spicher), all legitimate forward signals predating resolution and fully disclosed in retrieval.md.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The petition was denied on December 7, 2026 with no noted dissent or separate writing (actual_disposition = denied, noted_dissent_from_denial = false).",
+        "claim": "The Court will deny the petition without a noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After the November 2, 2026 brief in opposition and November 16, 2026 reply, the Clerk redistributed the petition on November 17, 2026 for the December 4, 2026 conference, and the Court denied review on December 7, 2026.",
+        "claim": "Disposition will most likely occur at a January 2027 conference following redistribution for the January 9 or January 16, 2027 conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket recorded exactly one post-briefing distribution (November 17, 2026 for the December 4 conference, outcome.signals.distribution_count = 2) and zero subsequent conference relists before denial.",
+        "claim": "At least one further distribution after briefing is near-certain, followed by at most one relist rather than a long relist chain in light of the Fourth Circuit's intervening decision.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No CVSG was entered on the docket (outcome.signals.cvsg_date is null).",
+        "claim": "The Court will not issue a CVSG because there is no federal party, federal statute, or federally administered program at stake.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, leaving grant-conditioned vehicle and question-framing claims untested.",
+        "claim": "If granted, the Court would reformulate the argumentative Question Presented or hold and GVR this petition behind companion No. 25-1359 rather than taking the question as written.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261005T231540Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:45:52.545484Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

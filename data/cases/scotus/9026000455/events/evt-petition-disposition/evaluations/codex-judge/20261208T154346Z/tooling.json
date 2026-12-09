@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000455",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Local staged records",
+    "fedcourts statpack-at",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated docket entries distinguish motion and petition distributions.",
+    "The historical statpack preserves the sal-v4 table the forecasts used."
+  ]
+}

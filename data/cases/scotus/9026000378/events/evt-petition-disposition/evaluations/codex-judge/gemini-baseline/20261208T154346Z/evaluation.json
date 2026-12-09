@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.16,
+    "notes": "When a civil-rights plaintiff can obtain discovery into what police told a grand jury matters beyond this suit. The unpublished panel accepted that pleaded facts could support an inference of taint, found the allegations insufficient, and identified a separate immunity ground for the prosecutor. The denial leaves those case-specific rulings in place."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9905787966591705,
+  "case_id": "scotus/9026000378",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0003,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.0005,
+          "Jackson": 0.0008,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0002,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0008,
+          "Thomas": 0.0005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:42:30.304329Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on November 8, before the December 7 denial. The logged inputs include the November 8 snapshot, the petition and appendix, and two general 2020s corpus queries. The log records call outcomes only. The queries and the rationale show a pending petition scheduled for conference, with no indication of retrieval of its disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 4 distribution for the December 4 conference is followed directly by the December 7 denial. The outcome counts one distribution. There is no intervening response request.",
+        "claim": "The petition would go through its first conference without a response request or another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG date, and the docket contains no invitation.",
+        "claim": "The Court would proceed without inviting the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records \u201cPetition DENIED.\u201d on December 7, following the scheduled conference.",
+        "claim": "The orders list for the December 4 conference would deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. It never selected a question for review or chose a merits procedure.",
+        "claim": "A grant would focus on pleading grand-jury taint under a narrowed second question, with plenary review more likely than summary action.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The entire December 7 entry reads \u201cPetition DENIED.\u201d The outcome records no noted dissent, and the docket identifies no separate writing.",
+        "claim": "There would be no public dissent or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:42:30.304329Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

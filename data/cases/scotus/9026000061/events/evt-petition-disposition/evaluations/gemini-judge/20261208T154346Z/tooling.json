@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000061",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v4 statpack build (1c4f550b7b75) from origin/main so candidates' prior-Term baseline figures could be verified accurately despite the later sal-v10 refresh.",
+    "Provisioned full-text cert filings (petition, BIO, reply, appendix) and complete harness-captured retrieval logs made doctrinal and leakage verification straightforward without external retrieval."
+  ],
+  "gaps": [],
+  "notes": "Evaluated three blinded forward cert-stage candidates on scotus/9026000061/evt-petition-disposition."
+}

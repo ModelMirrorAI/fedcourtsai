@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73514289",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Blinded retrieval logs",
+    "fedcourts statpack-at",
+    "Local JSON and text inspection"
+  ],
+  "helpful": [
+    "Distinct conference dates in the staged docket settled the relist forecasts.",
+    "The historical statpack recovered the sal-v4 tables available to all three candidates."
+  ]
+}

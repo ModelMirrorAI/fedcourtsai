@@ -1,0 +1,19 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000279",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reconstructed exact prediction-time statpack builds (00ea7cdbd898 and a0d62ae61654), confirming why two candidates saw a sal-v8 markdown table heading alongside a sal-v9 context.json",
+    "Complete appendix.txt staging enabled direct verification of Fifth Circuit majority/dissent citations, witness counts, and the 2008 TCCA habeas order"
+  ],
+  "notes": "No corpus query or external legal lookup was needed because appendix.txt and the cert briefs provided full primary text for every contested record and doctrinal claim.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

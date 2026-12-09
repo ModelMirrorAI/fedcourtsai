@@ -1,0 +1,3 @@
+The case facts come from the provisioned outcome, docket snapshot, filings and blinded candidate records.
+
+I checked the committed statpack and recovered the November 9 placement build with `UV_CACHE_DIR=/tmp/uv-cache uv run --no-sync fedcourts statpack-at data/cases/scotus/73279966/record/blinded/gemini-baseline/ --ref origin/main --out-dir /tmp/statpack-at/gemini-baseline`. Build `ca0c9e1a49e292692bdc5b092cd9f868561169b8` matched the statpack digest frozen by all three candidates. I checked the relist and CVSG tables in that build. The lookup used local statpack history. There were no corpus queries, CourtListener lookups or web searches.

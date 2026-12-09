@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "High-stakes national dispute at the intersection of Title VI hostile-environment liability and First Amendment protections for campus protest following October 7. A merits decision defining whether nonparty student harassers' subjective animus is required and how protected political speech figures into Title VI harassment claims under Davis v. Monroe County Board of Education would govern dozens of recurring federal university lawsuits nationwide and reshape higher-education protest and disciplinary policies. Eight amicus briefs (including two U.S. Senators and major civil-rights organizations), a Court-requested response, and six conference distributions underscore substantial national and institutional significance, short only of a generational structural constitutional watershed."
+  },
+  "brier_score": 0.1024,
+  "brier_skill_score": 0.184913670266605,
+  "case_id": "scotus/73514289",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.32,
+        "score": 0.023230864197530857
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.38,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.023230864197530857,
+    "total": 0.023230864197530857
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:35:30.611121Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-10-13T17:48:13Z, nearly two months before the 2026-12-07 denial while the petition was genuinely open. result_capture_coverage is 0.943 (33/35 calls captured); the two unobserved calls were unsuccessful general-precedent web fetches for Davis v. Monroe County Board of Education, 526 U.S. 629 (1999), which the candidate then verified via CourtListener MCP (opinion ID 9433803) with filed_before filtering. Zero case-outcome or post-snapshot material was sought or retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' (actual_granted=0) on 2026-12-07 with no merits opinion; as the document noted, an unexplained denial order does not disclose which internal concern prevailed.",
+        "claim": "The Court will most likely deny certiorari (32% grant probability), leaving the First Circuit's judgment in place without a merits opinion, with the alternative deliberate-indifference holding as the central barrier.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Directionally borne out on further relisting and absence of a full-Term hold, but the point count and window slipped slightly: the petition had three further distributions (11/6, 11/13, and 12/4/2026, reaching distribution_count=6) and resolved on 2026-12-07, one week past November.",
+        "claim": "At least one additional distribution beyond the 10/16/2026 conference will occur (55%), specifically a point forecast of one further distribution with resolution in late October or November 2026 rather than a prolonged hold.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and the 2026-12-07 docket snapshot records no invitation to the Solicitor General.",
+        "claim": "The Court will not call for the Solicitor General's views (8% CVSG probability).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant; untested because certiorari was denied on 2026-12-07.",
+        "claim": "If review is granted, the Court will order plenary briefing and argument rather than summary disposition (15% conditional summary route), focusing on a narrowed version of QP 1.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false and the 2026-12-07 order reads simply 'Petition DENIED.' with no dissent or separate statement.",
+        "claim": "If review is denied, no separate writing (neither a dissent from nor a statement respecting denial) is the more likely result (38% probability of any separate writing).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261013T174813Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:35:30.611121Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
