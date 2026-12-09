@@ -2827,36 +2827,36 @@
       "asking_declined": null,
       "asking_party": "Republican National Committee",
       "caption": "Republican National Committee v. Mi Familia Vota, et al.",
-      "caption_event_id": "evt-brief-judgment",
+      "caption_event_id": "evt-argument-judgment",
       "case_id": "scotus/73281056",
       "court_id": "scotus",
       "current_reads": [
         {
-          "big_case_rationale": "Whether States may demand documentary proof of citizenship on their own registration forms and purge noncitizens inside the 90-day window reaches every State's registration regime, sits at the center of the national election-integrity debate, and follows two emergency-docket interventions; the consent-decree question adds a federalism holding of its own.",
-          "big_case_score": 0.85,
-          "event_id": "evt-brief-judgment",
+          "big_case_rationale": "Whether the NVRA bars state documentary-proof-of-citizenship requirements and pre-election noncitizen roll removals; national election-administration stakes, RNC v. DNC-aligned parties, United States switching sides.",
+          "big_case_score": 0.88,
+          "event_id": "evt-argument-judgment",
           "leakage_suspected": false,
           "predictor_id": "claude-baseline",
           "process_window": null,
-          "run_id": "20261004T201824Z"
+          "run_id": "20261208T230655Z"
         },
         {
-          "big_case_rationale": "The two questions concern documentary citizenship requirements for federal-election registration and the timing of systematic voter-roll removals, with consequences beyond Arizona for election administration and access to voting.",
-          "big_case_score": 0.9,
-          "event_id": "evt-brief-judgment",
+          "big_case_rationale": "The decision will govern what proof states can demand from citizens registering for federal elections and when states can use citizenship checks to remove people from the rolls.",
+          "big_case_score": 0.91,
+          "event_id": "evt-argument-judgment",
           "leakage_suspected": false,
           "predictor_id": "codex-baseline",
           "process_window": null,
-          "run_id": "20261004T201824Z"
+          "run_id": "20261208T230655Z"
         },
         {
-          "big_case_rationale": "High-profile case concerning state authority to demand documentary proof of citizenship for voter registration, with significant implications for federal election administration and NVRA interpretation.",
-          "big_case_score": 0.9,
-          "event_id": "evt-brief-judgment",
+          "big_case_rationale": "Nationwide NVRA precedent governing state-form documentary proof of citizenship, 90-day pre-election noncitizen list-maintenance removals, and collateral injunctions enforcing prior state officials' election consent decrees.",
+          "big_case_score": 0.86,
+          "event_id": "evt-argument-judgment",
           "leakage_suspected": false,
           "predictor_id": "gemini-baseline",
           "process_window": null,
-          "run_id": "20261004T201824Z"
+          "run_id": "20261208T230655Z"
         }
       ],
       "docket_id": 73281056,
@@ -2864,6 +2864,56 @@
       "docket_number_source": "qp-topics",
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1017.html",
       "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-argument-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Whether the NVRA bars state documentary-proof-of-citizenship requirements and pre-election noncitizen roll removals; national election-administration stakes, RNC v. DNC-aligned parties, United States switching sides.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/73281056/events/evt-argument-judgment/predictions/claude-baseline/20261208T230655Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281056/events/evt-argument-judgment/predictions/claude-baseline/20261208T230655Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.93,
+              "run_id": "20261208T230655Z"
+            },
+            {
+              "big_case_rationale": "The decision will govern what proof states can demand from citizens registering for federal elections and when states can use citizenship checks to remove people from the rolls.",
+              "big_case_score": 0.91,
+              "cell_path": "data/cases/scotus/73281056/events/evt-argument-judgment/predictions/codex-baseline/20261208T230655Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281056/events/evt-argument-judgment/predictions/codex-baseline/20261208T230655Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.94,
+              "run_id": "20261208T230655Z"
+            },
+            {
+              "big_case_rationale": "Nationwide NVRA precedent governing state-form documentary proof of citizenship, 90-day pre-election noncitizen list-maintenance removals, and collateral injunctions enforcing prior state officials' election consent decrees.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/73281056/events/evt-argument-judgment/predictions/gemini-baseline/20261208T230655Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281056/events/evt-argument-judgment/predictions/gemini-baseline/20261208T230655Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.92,
+              "run_id": "20261208T230655Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Republican National Committee v. Mi Familia Vota, et al."
+        },
         {
           "actual_disposition": null,
           "event_id": "evt-brief-judgment",
@@ -2967,8 +3017,8 @@
       ],
       "leakage_suspected": false,
       "mean_big_case_score": 0.8833,
-      "moment": "evt-brief-judgment",
-      "moment_opened_at": "2026-08-28",
+      "moment": "evt-argument-judgment",
+      "moment_opened_at": "2026-12-08",
       "n": 3,
       "other_party": "Mi Familia Vota",
       "outcome_lines": [
@@ -2988,15 +3038,10 @@
           "side": "disturbed"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-08",
-          "kind": "argument"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
-      "score_max": 0.9,
-      "score_min": 0.85,
+      "score_max": 0.91,
+      "score_min": 0.86,
       "score_range": 0.05,
       "short_caption": "Republican National Committee v. Mi Familia Vota",
       "status": "pending"
@@ -12856,12 +12901,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-08",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.85,
       "score_min": 0.6,
@@ -16118,12 +16158,7 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-08",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.76,
       "score_min": 0.62,
@@ -31741,7 +31776,7 @@
           "kind": "conference"
         },
         {
-          "date": "2026-12-31",
+          "date": "2027-02-01",
           "kind": "response_due"
         }
       ],
@@ -33501,8 +33536,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.6,
       "score_min": 0.35,
       "score_range": 0.25,
@@ -36169,12 +36212,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-08",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.65,
       "score_min": 0.38,
@@ -50875,12 +50913,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-08",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.43,
       "score_min": 0.22,

@@ -37,7 +37,7 @@ Which cases the predictors think matter, and where they disagree. One row per pr
 | 11 | `scotus/9026000141` | Donald J. Trump v. E. Jean Carroll | `evt-order-relist-disposition` | 0.897 | 3 | 0.090 | 0.90 | 0.94 | 0.85 | pending | — |
 | 12 | `scotus/9026000272` | United States, et al. v. Nicolas Talbott, et al. | `evt-order-relist-disposition` | 0.897 | 3 | 0.090 | 0.85 | 0.94 | 0.90 | pending | — |
 | 13 | `scotus/9526000139` | Alabama, et al. v. California, et al. | `evt-brief-response-disposition` | 0.890 | 2 | 0.020 | 0.90 | 0.88 | — | resolved | — |
-| 14 | `scotus/73281056` | Republican National Committee v. Mi Familia Vota, et al. | `evt-brief-judgment` | 0.883 | 3 | 0.050 | 0.85 | 0.90 | 0.90 | pending | — |
+| 14 | `scotus/73281056` | Republican National Committee v. Mi Familia Vota, et al. | `evt-argument-judgment` | 0.883 | 3 | 0.050 | 0.88 | 0.91 | 0.86 | pending | — |
 | 15 | `scotus/73500235` | Walid bin ‘Atash v. United States | `evt-petition-disposition` | 0.877 | 3 | 0.170 | 0.78 | 0.90 | 0.95 | resolved | — |
 | 16 | `scotus/9026000049` | Brenna Bird, Attorney General of Iowa v. Iowa Migrant Movement for Justice, et al. | `evt-order-cvsg-disposition` | 0.877 | 3 | 0.150 | 0.80 | 0.88 | 0.95 | pending | — |
 | 17 | `scotus/9026000426` | Department of Homeland Security, et al. v. D. V. D., et al. | `evt-brief-judgment` | 0.873 | 3 | 0.060 | 0.85 | 0.91 | 0.86 | pending | — |
