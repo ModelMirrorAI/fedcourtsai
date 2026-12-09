@@ -1,13 +1,13 @@
 {
   "cost": {
     "actions_cost_usd": 0.0,
-    "actions_minutes": 1650.0,
+    "actions_minutes": 1330.2,
     "actions_monthly_usd": 0.0,
-    "estimated_monthly_usd": 1527.49,
+    "estimated_monthly_usd": 1589.91,
     "fixed_monthly_usd": 115.0,
-    "model_cost_usd": 6934.167957,
-    "model_monthly_usd": 1412.49,
-    "window_days": 1.0
+    "model_cost_usd": 7284.389062,
+    "model_monthly_usd": 1474.91,
+    "window_days": 1.3
   },
   "data_health": {
     "corpus": {
@@ -21,15 +21,15 @@
           "problems": []
         },
         {
-          "checked": 2154599,
-          "detail": "2154599 rows vs baseline 2154599",
+          "checked": 2154637,
+          "detail": "2154637 rows vs baseline 2154637",
           "failures": 0,
           "name": "row_count_monotonic",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 4312721,
+          "checked": 4312798,
           "detail": "",
           "failures": 0,
           "name": "required_columns_non_empty",
@@ -37,7 +37,7 @@
           "problems": []
         },
         {
-          "checked": 2154599,
+          "checked": 2154637,
           "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
           "failures": 0,
           "name": "docket_numbers_carry_no_capital_marking",
@@ -45,7 +45,7 @@
           "problems": []
         },
         {
-          "checked": 2154599,
+          "checked": 2154637,
           "detail": "every stored weight is 1 or unset",
           "failures": 0,
           "name": "sample_weights_are_unit",
@@ -54,7 +54,7 @@
         },
         {
           "checked": 3073,
-          "detail": "as of 2026-12-08",
+          "detail": "as of 2026-12-09",
           "failures": 0,
           "name": "snapshot_not_future_dated",
           "passed": true,
@@ -62,15 +62,15 @@
         },
         {
           "checked": 643,
-          "detail": "granted before 2024-12-08 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
+          "detail": "granted before 2024-12-09 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
           "failures": 0,
           "name": "no_stale_unparsed_grants",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 2154599,
-          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-08); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
+          "checked": 2154637,
+          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-09); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
           "failures": 75,
           "name": "case_dates_ordered",
           "passed": true,
@@ -98,7 +98,7 @@
           ]
         },
         {
-          "checked": 4309648,
+          "checked": 4309725,
           "detail": "",
           "failures": 0,
           "name": "domain_values_valid",
@@ -106,7 +106,7 @@
           "problems": []
         },
         {
-          "checked": 4312721,
+          "checked": 4312798,
           "detail": "",
           "failures": 0,
           "name": "no_duplicate_cases_or_events",
@@ -114,7 +114,7 @@
           "problems": []
         },
         {
-          "checked": 19999,
+          "checked": 20371,
           "detail": "",
           "failures": 0,
           "name": "ledger_references_exist",
@@ -122,7 +122,7 @@
           "problems": []
         },
         {
-          "checked": 435,
+          "checked": 436,
           "detail": "",
           "failures": 0,
           "name": "minted_moments_defined_in_ledger",
@@ -130,7 +130,7 @@
           "problems": []
         },
         {
-          "checked": 30488,
+          "checked": 30531,
           "detail": "",
           "failures": 0,
           "name": "event_dirs_hold_only_ledger_entries",
@@ -138,7 +138,7 @@
           "problems": []
         },
         {
-          "checked": 2751,
+          "checked": 3120,
           "detail": "",
           "failures": 0,
           "name": "evaluation_targets_prediction",
@@ -146,7 +146,7 @@
           "problems": []
         },
         {
-          "checked": 1941,
+          "checked": 2310,
           "detail": "",
           "failures": 0,
           "name": "base_rate_basis_carries_version",
@@ -154,7 +154,7 @@
           "problems": []
         },
         {
-          "checked": 5184,
+          "checked": 5190,
           "detail": "",
           "failures": 0,
           "name": "prediction_docs_exist",
@@ -162,7 +162,7 @@
           "problems": []
         },
         {
-          "checked": 2387,
+          "checked": 2390,
           "detail": "",
           "failures": 0,
           "name": "prediction_claims_scoreable",
@@ -170,7 +170,7 @@
           "problems": []
         },
         {
-          "checked": 249,
+          "checked": 252,
           "detail": "",
           "failures": 0,
           "name": "prediction_semantic_claims_conform",
@@ -186,7 +186,7 @@
           "problems": []
         },
         {
-          "checked": 2751,
+          "checked": 3120,
           "detail": "",
           "failures": 0,
           "name": "predicted_reasoning_grade_only_under_a_prompt_that_asks",
@@ -194,7 +194,7 @@
           "problems": []
         },
         {
-          "checked": 243,
+          "checked": 246,
           "detail": "",
           "failures": 0,
           "name": "merits_predictions_carry_judgment",
@@ -202,7 +202,7 @@
           "problems": []
         },
         {
-          "checked": 2751,
+          "checked": 3120,
           "detail": "",
           "failures": 0,
           "name": "vote_accuracy_only_on_merits_events",
@@ -218,7 +218,7 @@
           "problems": []
         },
         {
-          "checked": 896,
+          "checked": 1019,
           "detail": "",
           "failures": 0,
           "name": "evaluation_correct_agrees",
@@ -234,14 +234,14 @@
           "problems": []
         }
       ],
-      "corpus_events": 2155049,
-      "corpus_rows": 2154599,
+      "corpus_events": 2155088,
+      "corpus_rows": 2154637,
       "ok": true,
       "schema_version": "1.0",
       "skipped": false
     },
     "ledger": {
-      "checked": 49483,
+      "checked": 50385,
       "invalid": 0,
       "ok": true,
       "problems": []
@@ -249,13 +249,256 @@
     "ok": true
   },
   "flags": {
-    "archived": 1173,
+    "archived": 1193,
     "blockers": 0,
-    "cells": 108,
-    "harness": 5,
-    "infos": 107,
+    "cells": 104,
+    "harness": 6,
+    "infos": 96,
     "normalised_cells": 0,
     "recent": [
+      {
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/73281056",
+        "flags": [
+          {
+            "category": "provisioning",
+            "event_id": "evt-argument-judgment",
+            "issue": null,
+            "message": "On this Rule 12.6 docket, merits-brief-respondent.txt (Aug 28, 2026) and merits-reply-respondent.txt (Nov 12, 2026) staged Respondent State of Arizona's briefs in partial support of reversal rather than the opposing plaintiff-respondents' Oct 13, 2026 merits briefs (DNC, AZ AANHPI for Equity, Mi Familia Vota), and Respondent United States' Aug 28, 2026 brief supporting petitioner was not staged under merits-amicus-united-states.txt because the United States was a party respondent rather than amicus. Full oral argument by both SG Mooppan and opposing respondents' counsel Ms. Lang, plus the three combined BIOs and petitioner's reply brief, remained available in record/documents/.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261208T230655Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000492",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "gemini-baseline\u2019s rationale cites 2025 IL App (1st) 241362-U and roughly 540 plaintiffs. The appealed order in Appendix A is 2026 IL App (1st) 250614-U and concerns 180 plaintiffs. The rationale uses an unsupported post-divestiture percentage and a different packager to justify its vehicle assessment. These discrepancies affect the rationale grade. The disposition and Brier scores use the staged prediction as filed.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "claude-judge",
+        "case_id": "scotus/9026000492",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "gemini-baseline's reasoning.md states case facts the staged record contradicts or does not contain: ~540 plaintiffs (record: 180); decision below cited as 2025 IL App (1st) 241362-U, 'December 2025' (record: 2026 IL App (1st) 250614-U, Feb 20 2026); waivers dated Oct 26/28 (docket: both Oct 19); docketed Oct 2 (docket: Oct 14); Sanofi counsel given as Mayer Brown / Jones Day (docket: Arnold & Porter); and six cases attributed to the petition's split argument that do not appear in the staged petition text. Direction of the forecast unaffected; reflected in reasoning_quality only. No score changes.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000464",
+        "flags": [
+          {
+            "category": "scope",
+            "event_id": "evt-petition-arrival-disposition",
+            "issue": null,
+            "message": "claude-baseline\u2019s October 8 shell call 13 searched across SCOTUS dockets for an existing arrival prediction and requested fields including its probability and disposition. The staged log records a digest but does not identify which case, if any, was returned. This does not establish exposure to a forecast for this petition or to its December 7 disposition.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000455",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "The event is labeled distribution, but every October 6 forecast froze zero petition distributions. The July 22 distribution concerned only sealing motion 26M8. The petition was first distributed November 17. From the frozen count, an increase of one represents an initial listing, which matters when comparing this cell with forecasts made after a first distribution.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000386",
+        "flags": [
+          {
+            "category": "scope",
+            "event_id": "evt-petition-arrival-disposition",
+            "issue": null,
+            "message": "The claude-baseline transcript records a shell command that selected a prediction directory with a wildcard across SCOTUS dockets and attempted to read its prediction, flags, tooling and retrieval note. The staged log leaves the selected docket and file contents unknown. There is no indication that the later Supreme Court disposition was disclosed. The forward leakage grade is unaffected.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9026000061",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-order-call-for-response-disposition",
+            "issue": null,
+            "message": "Harness check: the judge-level retrieval.md is missing: this cell wrote no retrieval.md in evaluations/gemini-judge/20261208T154346Z/ or under any candidate, and the contract asks for one every run.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "harness"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000061",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "gemini-baseline\u2019s retrieval note omits an attempted subject-matter corpus query limited to decisions before October 8. Its result is unobserved. The omission affects reconstruction of retrieval and supplies no evidence of outcome exposure.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          },
+          {
+            "category": "scope",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "claude-baseline\u2019s October 8 log includes two commands that searched prediction directories across cases and attempted to read the first matching prediction.json. The logged commands do not identify the selected dockets. The petition was then pending, and there is no evidence that either command revealed its outcome.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000029",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "gemini-baseline describes an October 9 response waiver and an October 28 distribution for November 13. The resolved docket shows an August 19 distribution, a September 1 response request, and a November 17 redistribution for December 4. This conflicts with a central premise of the candidate\u2019s rationale. Its October 30 snapshot read has outcome-only capture, so the record here cannot distinguish an input discrepancy from a misreading.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "claude-judge",
+        "case_id": "scotus/9026000029",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "gemini-baseline's reasoning.md and predicted_reasoning.md describe a docket state (respondents' waiver on Oct 9, first distribution Oct 28 for a Nov 13 conference, no call for a response) that contradicts the docket's entries dated before its 2026-10-30 snapshot (distributed Aug 19 for the 9/28 conference; Response Requested Sep 1; extension to Oct 30). Its own snapshot is not staged, so I cannot tell a misread from a mis-provisioned snapshot; graded as the candidate's error in reasoning_quality and predicted_reasoning_quality. A maintainer may want to confirm the 2026-10-30 snapshot's contents.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/73514289",
+        "flags": [
+          {
+            "category": "scope",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "claude-baseline\u2019s captured transcript includes commands to select and read a prediction.json across dockets and to locate prediction and tooling files via git ls-files. The staged result metadata do not identify a returned prediction for this petition. The commands warrant scope review. There is no evidence they disclosed the later denial.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/73500244",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-order-relist-disposition",
+            "issue": null,
+            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
+            "normalised": false,
+            "severity": "info",
+            "source": "harness"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/73500244",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-order-relist-disposition",
+            "issue": null,
+            "message": "codex-baseline and gemini-baseline both report that their provisioned lower-court docket summary indicated no en banc petition. Appendix C, p. 20a, records denial of panel and en banc rehearing on February 24, 2026. The final docket snapshot confirms the date. The predictor-side summary is unavailable in the evaluator record, so its wording could not be independently checked.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0"
+      },
       {
         "actor_id": "codex-baseline",
         "case_id": "scotus/9026000318",
@@ -390,299 +633,20 @@
         "role": "predictor",
         "run_id": "20261206T141638Z",
         "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000662",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The rendered statpack labels its salience table sal-v9, while this cell freezes sal-v10. The private-petitioner floor for the prior Terms is identical under both versions in statpack.json and reproduces the frozen 5.1784% anchor.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "claude-baseline",
-        "case_id": "scotus/9026000662",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "metrics/statpack.md's 'Segment base rate by salience band' table is headed sal-v9 while record/context.json carries salience_version sal-v10. I anchored on the frozen cert_anchor.rate (0.0518) rather than the rendered table; the baseline class floor is about the same figure.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-baseline",
-        "case_id": "scotus/9026000523",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "record/context.json freezes salience_version 'sal-v10' (with a non-null cert_anchor.rate of 0.05178402273444901), while the checked-out metrics/statpack.md renders its segment table under heading '(sal-v9)' and stores 'sal-v10' in metrics/statpack.json alt_segments. For a private petitioner in 'baseline', both sal-v10 and the sal-v9 private caption-class floor pool to the exact same reached rate over OT2017-OT2025 (656/12668 = 0.05178402273444901), so anchoring is unaffected.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000523",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The printed statpack salience table is labeled sal-v9 while the cell uses sal-v10. The sal-v10 rows in statpack.json reproduce the frozen 5.1784% private baseline rate used here.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000521",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The markdown statpack displays sal-v9 while the cell freezes sal-v10. The JSON pack supplies sal-v10 rows and their pooled prior-Term private baseline agrees with the frozen 5.18% anchor.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          },
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The snapshot gives June 24, 2026 for discretionary state review. The signed California Supreme Court order in the petition appendix (S296173, p. 1a) records June 17, 2026. The difference does not affect the forecast.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-baseline",
-        "case_id": "scotus/9026000520",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "Salience-version mismatch between record/context.json (salience_version 'sal-v10', band 'baseline', cert_anchor.rate = 0.05178402273444901) and metrics/statpack.md ('Segment base rate by salience band (sal-v9)'). Per the predict prompt contract, anchored on context.json's frozen cert_anchor alongside the private caption-class floor ('baseline' bracketed reached rate pooled across strictly-prior rendered Terms OT2017-OT2025, n=12,668, ~5.18%), which coincide.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000520",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The markdown statpack renders sal-v9 while context.json freezes sal-v10. The private baseline pools coincide in the machine-readable rows (656 grants in 12,668 prior-Term petitions), so this did not change the anchor.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          },
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The extracted questions-presented file continues into the party list and procedural history. I used the opening three questions and assigned no weight to the empty similarity list.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261206T141638Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9526000795",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-motion-disposition",
-            "issue": null,
-            "message": "The staged OCR application retains part of the self-represented applicant\u2019s mailing address after a withholding placeholder on the cover and signature block. The document manifest reports zero residuals. Please check the redaction pass.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "agent"
-          },
-          {
-            "category": "data-quality",
-            "event_id": "evt-motion-disposition",
-            "issue": null,
-            "message": "The event and snapshot spell the respondent\u2019s name \u201cSterling Rach Development Corporation.\u201d The application and the state court order in Appendix A both say \u201cSterling Ranch Development Corporation.\u201d The state docket number matches.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T141636Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-baseline",
-        "case_id": "scotus/73281009",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-brief-sg-disposition",
-            "issue": null,
-            "message": "record/context.json carries salience_version 'sal-v10' (with frozen cert_anchor.rate 0.345506), whereas metrics/statpack.md renders its salience-band table heading under '(sal-v9)' (sal-v10 sits in metrics/statpack.json alt_segments with identical OT2017-OT2024 high-band reached rate 246/712 = 34.55% and state floor 89/390 = 22.82%).",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          },
-          {
-            "category": "capture-gap",
-            "event_id": "evt-brief-sg-disposition",
-            "issue": null,
-            "message": "lower-court-docket.txt reports 'disposition: not found' and 'dissent noted: not found' for the Third Circuit en banc rehearing petition on CourtListener docket 69840084 (whereas appendix.txt Pet. App. 63a-94a reproduces the Oct. 14, 2025 order denying rehearing en banc over six noted dissents and two written dissenting opinions); additionally, the first combined entry in party-letter.txt (Delaware County Board of Elections' June 1, 2026 letter) extracted blank text without setting ocr_derived or a page-image pipeline note.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T030343Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/73281009",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-brief-sg-disposition",
-            "issue": null,
-            "message": "The rendered statpack labels its band table sal-v9. The cell freezes sal-v10. The sal-v10 alternative rows in statpack.json reproduce the frozen high-band anchor (246/712).",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          },
-          {
-            "category": "data-quality",
-            "event_id": "evt-brief-sg-disposition",
-            "issue": null,
-            "message": "The frozen amicus count is three. The snapshot has three direct brief entries plus the Morley brief submitted by motion on March 16 and granted leave on June 29. Counting that brief once gives four. Both counts fall in the same amicus comparison groups.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T030343Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/73281002",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-brief-sg-disposition",
-            "issue": null,
-            "message": "The committed metrics/statpack.md salience table is labeled sal-v9. The frozen context specifies sal-v10 and supplies its own reached-high rate (34.55%). I used the frozen figure and the recommendation-independent CVSG cut, and read only the private caption floor from the printed band table.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T030343Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000584",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "The rendered statpack band table is labeled sal-v9 and this cell freezes sal-v10. The sal-v10 state rows in the JSON statpack reproduce the frozen anchor (99/421), which was used for the prediction.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T010909Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "claude-baseline",
-        "case_id": "scotus/9026000584",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "Salience version mismatch: record/context.json carries salience_version sal-v10 (band state) but the committed metrics/statpack.md segment table is headed sal-v9. Per the prompt I anchored on the state caption-class floor (reached rate pooled OT2017-OT2025 = 99/421 = 23.5%), which equals the frozen cert_anchor.rate, so the forecast is unaffected.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261205T010909Z",
-        "schema_version": "1.0"
       }
     ],
-    "total": 126,
-    "warnings": 19,
+    "total": 120,
+    "warnings": 24,
     "window_days": 14
   },
-  "generated_at": "2026-12-08T08:08:56.716738+00:00",
+  "generated_at": "2026-12-09T08:10:50.846607+00:00",
   "health": [
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-07T15:44:45Z",
-      "median_seconds": 136,
-      "p95_seconds": 136,
+      "last_run_at": "2026-12-08T15:43:05Z",
+      "median_seconds": 85,
+      "p95_seconds": 85,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -691,42 +655,31 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T00:43:51Z",
-      "median_seconds": 72,
-      "p95_seconds": 72,
-      "runs_considered": 1,
+      "last_run_at": "2026-12-09T07:28:30Z",
+      "median_seconds": 105,
+      "p95_seconds": 579,
+      "runs_considered": 44,
       "success_rate": 1.0,
-      "successes": 1,
-      "workflow": "Dependency Graph"
-    },
-    {
-      "failures": 10,
-      "last_conclusion": null,
-      "last_run_at": "2026-12-08T08:07:03Z",
-      "median_seconds": 118,
-      "p95_seconds": 586,
-      "runs_considered": 56,
-      "success_rate": 0.8148148148148148,
       "successes": 44,
       "workflow": "ci"
     },
     {
-      "failures": 4,
-      "last_conclusion": null,
-      "last_run_at": "2026-12-08T08:07:03Z",
-      "median_seconds": 315,
+      "failures": 1,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-09T07:28:31Z",
+      "median_seconds": 312,
       "p95_seconds": 362,
-      "runs_considered": 57,
-      "success_rate": 0.9272727272727272,
-      "successes": 51,
+      "runs_considered": 48,
+      "success_rate": 0.9791666666666666,
+      "successes": 47,
       "workflow": "codeql"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T07:50:38Z",
-      "median_seconds": 34,
-      "p95_seconds": 47,
+      "last_run_at": "2026-12-09T07:50:58Z",
+      "median_seconds": 33,
+      "p95_seconds": 41,
       "runs_considered": 48,
       "success_rate": 1.0,
       "successes": 48,
@@ -735,75 +688,53 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-07T22:29:21Z",
-      "median_seconds": 187,
-      "p95_seconds": 328,
-      "runs_considered": 3,
+      "last_run_at": "2026-12-08T11:53:54Z",
+      "median_seconds": 152,
+      "p95_seconds": 152,
+      "runs_considered": 1,
       "success_rate": 1.0,
-      "successes": 3,
+      "successes": 1,
       "workflow": "integration-test"
-    },
-    {
-      "failures": 1,
-      "last_conclusion": "success",
-      "last_run_at": "2026-12-08T00:43:50Z",
-      "median_seconds": 25,
-      "p95_seconds": 26,
-      "runs_considered": 5,
-      "success_rate": 0.75,
-      "successes": 3,
-      "workflow": "lint-actions"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T07:29:20Z",
-      "median_seconds": 53,
-      "p95_seconds": 97,
-      "runs_considered": 20,
+      "last_run_at": "2026-12-09T07:34:07Z",
+      "median_seconds": 51,
+      "p95_seconds": 61,
+      "runs_considered": 30,
       "success_rate": 1.0,
-      "successes": 20,
+      "successes": 30,
       "workflow": "promotion-prep"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T08:07:03Z",
+      "last_run_at": "2026-12-09T07:28:31Z",
       "median_seconds": 19,
-      "p95_seconds": 25,
-      "runs_considered": 26,
+      "p95_seconds": 26,
+      "runs_considered": 34,
       "success_rate": 1.0,
-      "successes": 26,
+      "successes": 34,
       "workflow": "promotion-record"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T04:37:01Z",
-      "median_seconds": 99,
-      "p95_seconds": 523,
-      "runs_considered": 3,
+      "last_run_at": "2026-12-09T04:42:47Z",
+      "median_seconds": 423,
+      "p95_seconds": 654,
+      "runs_considered": 5,
       "success_rate": 1.0,
-      "successes": 3,
+      "successes": 5,
       "workflow": "run-analytics"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-07T22:01:20Z",
-      "median_seconds": 628,
-      "p95_seconds": 628,
-      "runs_considered": 1,
-      "success_rate": 1.0,
-      "successes": 1,
-      "workflow": "run-backtest"
-    },
-    {
-      "failures": 0,
-      "last_conclusion": "success",
-      "last_run_at": "2026-12-07T15:42:58Z",
-      "median_seconds": 65,
-      "p95_seconds": 65,
+      "last_run_at": "2026-12-08T15:43:05Z",
+      "median_seconds": 10483,
+      "p95_seconds": 10483,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -812,85 +743,96 @@
     {
       "failures": 0,
       "last_conclusion": null,
-      "last_run_at": "2026-12-08T08:07:38Z",
-      "median_seconds": null,
-      "p95_seconds": null,
-      "runs_considered": 1,
-      "success_rate": null,
-      "successes": 0,
+      "last_run_at": "2026-12-09T08:09:27Z",
+      "median_seconds": 137,
+      "p95_seconds": 137,
+      "runs_considered": 2,
+      "success_rate": 1.0,
+      "successes": 1,
       "workflow": "run-ops"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T01:37:52Z",
-      "median_seconds": 2292,
-      "p95_seconds": 12276,
-      "runs_considered": 7,
+      "last_run_at": "2026-12-08T23:05:45Z",
+      "median_seconds": 219,
+      "p95_seconds": 1607,
+      "runs_considered": 3,
       "success_rate": 1.0,
-      "successes": 7,
+      "successes": 3,
       "workflow": "run-predict"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T07:20:53Z",
+      "last_run_at": "2026-12-09T07:24:56Z",
       "median_seconds": 903,
-      "p95_seconds": 1123,
-      "runs_considered": 13,
+      "p95_seconds": 1153,
+      "runs_considered": 20,
       "success_rate": 1.0,
-      "successes": 13,
+      "successes": 20,
       "workflow": "run-pull"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T02:35:44Z",
-      "median_seconds": 814,
-      "p95_seconds": 1010,
-      "runs_considered": 3,
+      "last_run_at": "2026-12-08T15:58:06Z",
+      "median_seconds": 97,
+      "p95_seconds": 214,
+      "runs_considered": 2,
       "success_rate": 1.0,
-      "successes": 3,
+      "successes": 2,
+      "workflow": "run-repair"
+    },
+    {
+      "failures": 0,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-09T02:37:14Z",
+      "median_seconds": 874,
+      "p95_seconds": 971,
+      "runs_considered": 5,
+      "success_rate": 1.0,
+      "successes": 5,
       "workflow": "run-seed"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T03:44:18Z",
-      "median_seconds": 15771,
+      "last_run_at": "2026-12-09T03:48:52Z",
+      "median_seconds": 1192,
       "p95_seconds": 15771,
-      "runs_considered": 1,
+      "runs_considered": 2,
       "success_rate": 1.0,
-      "successes": 1,
+      "successes": 2,
       "workflow": "summarize"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-08T03:19:49Z",
-      "median_seconds": 660,
+      "last_run_at": "2026-12-09T03:24:21Z",
+      "median_seconds": 628,
       "p95_seconds": 660,
-      "runs_considered": 1,
+      "runs_considered": 2,
       "success_rate": 1.0,
-      "successes": 1,
+      "successes": 2,
       "workflow": "sync-staging"
     }
   ],
   "leakage": {
-    "assessed": 99,
+    "assessed": 468,
     "flagged": [],
     "likely": 0,
-    "none": 0,
-    "not_applicable": 99,
+    "none": 3,
+    "not_applicable": 465,
     "possible": 0,
     "window_days": 14
   },
   "measured_spend": {
-    "cells": 986,
-    "cells_usd": 1717.128731,
+    "cells": 1103,
+    "cells_usd": 2060.192716,
     "labeler_usd": 65.698815,
-    "summaries_usd": 94.805764,
-    "total_usd": 1877.63331,
+    "summaries_usd": 98.095014,
+    "total_usd": 2223.986545,
     "window_days": 30
   },
   "open_triggers": [],
@@ -926,21 +868,21 @@
           "19,49 * * * *"
         ],
         "day": {
-          "delivered": 47,
-          "dropped": 1,
+          "delivered": 48,
+          "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 23,
+          "lateness_max_min": 21,
           "lateness_p50_min": 2,
           "slots": 48
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T07:50:38Z",
+        "last_scheduled_at": "2026-12-09T07:50:58Z",
         "week": {
-          "delivered": 332,
-          "dropped": 4,
+          "delivered": 333,
+          "dropped": 3,
           "hours": 168,
           "lateness_max_min": 24,
-          "lateness_p50_min": 3,
+          "lateness_p50_min": 2,
           "slots": 336
         },
         "workflow": "corpus-check"
@@ -953,12 +895,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 1,
-          "lateness_p50_min": 1,
+          "lateness_max_min": 0,
+          "lateness_p50_min": 0,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-07T11:54:10Z",
+        "last_scheduled_at": "2026-12-08T11:53:54Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -974,12 +916,12 @@
           "57 12 * * 1"
         ],
         "day": {
-          "delivered": 1,
+          "delivered": 0,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 3,
-          "lateness_p50_min": 3,
-          "slots": 1
+          "lateness_max_min": null,
+          "lateness_p50_min": null,
+          "slots": 0
         },
         "flags": [],
         "last_scheduled_at": "2026-12-07T13:00:00Z",
@@ -1001,18 +943,18 @@
           "delivered": 24,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 22,
-          "lateness_p50_min": 3,
+          "lateness_max_min": 19,
+          "lateness_p50_min": 2,
           "slots": 24
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T07:29:20Z",
+        "last_scheduled_at": "2026-12-09T07:34:07Z",
         "week": {
           "delivered": 168,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 49,
-          "lateness_p50_min": 5,
+          "lateness_p50_min": 4,
           "slots": 168
         },
         "workflow": "promotion-prep"
@@ -1035,12 +977,12 @@
           "delivered": 4,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 7,
-          "lateness_p50_min": 3,
+          "lateness_max_min": 8,
+          "lateness_p50_min": 4,
           "slots": 4
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T04:37:01Z",
+        "last_scheduled_at": "2026-12-09T04:42:47Z",
         "week": {
           "delivered": 27,
           "dropped": 2,
@@ -1083,12 +1025,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 3,
-          "lateness_p50_min": 3,
+          "lateness_max_min": 4,
+          "lateness_p50_min": 4,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-07T15:42:58Z",
+        "last_scheduled_at": "2026-12-08T15:43:05Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1107,18 +1049,18 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 8,
-          "lateness_p50_min": 8,
+          "lateness_max_min": 7,
+          "lateness_p50_min": 7,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T08:07:38Z",
+        "last_scheduled_at": "2026-12-09T08:09:27Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 10,
-          "lateness_p50_min": 8,
+          "lateness_p50_min": 7,
           "slots": 7
         },
         "workflow": "run-ops"
@@ -1132,18 +1074,18 @@
           "delivered": 2,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 6,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 5,
+          "lateness_p50_min": 3,
           "slots": 2
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-07T17:34:07Z",
+        "last_scheduled_at": "2026-12-08T17:34:12Z",
         "week": {
           "delivered": 14,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 12,
-          "lateness_p50_min": 5,
+          "lateness_p50_min": 4,
           "slots": 14
         },
         "workflow": "run-predict"
@@ -1155,15 +1097,15 @@
           "47 0,2,6,8,12,14,18,20 * * *"
         ],
         "day": {
-          "delivered": 15,
-          "dropped": 1,
+          "delivered": 16,
+          "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 14,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 9,
+          "lateness_p50_min": 3,
           "slots": 16
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T07:20:53Z",
+        "last_scheduled_at": "2026-12-09T07:24:56Z",
         "week": {
           "delivered": 110,
           "dropped": 2,
@@ -1185,12 +1127,12 @@
           "delivered": 4,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 7,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 6,
+          "lateness_p50_min": 5,
           "slots": 4
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T02:35:44Z",
+        "last_scheduled_at": "2026-12-09T02:37:14Z",
         "week": {
           "delivered": 28,
           "dropped": 0,
@@ -1209,12 +1151,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 1,
-          "lateness_p50_min": 1,
+          "lateness_max_min": 5,
+          "lateness_p50_min": 5,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T03:44:18Z",
+        "last_scheduled_at": "2026-12-09T03:48:52Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1233,12 +1175,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 6,
-          "lateness_p50_min": 6,
+          "lateness_max_min": 11,
+          "lateness_p50_min": 11,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-08T03:19:49Z",
+        "last_scheduled_at": "2026-12-09T03:24:21Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1253,11 +1195,11 @@
   },
   "schema_version": "1.0",
   "spend": {
-    "estimated_cost_usd": 6934.167957,
-    "mean_cost_usd_per_run": 1.864525,
-    "runs": 3719,
-    "total_tokens": 6025651689,
-    "window_days": 147.27502314814814
+    "estimated_cost_usd": 7284.389062,
+    "mean_cost_usd_per_run": 1.89451,
+    "runs": 3845,
+    "total_tokens": 6242441051,
+    "window_days": 148.16636574074073
   },
   "substance": {
     "calibration": {
@@ -1315,15 +1257,15 @@
       ]
     },
     "cells": {
-      "evaluations_forward": 2115,
-      "evaluations_forward_delta": 36,
+      "evaluations_forward": 2475,
+      "evaluations_forward_delta": 405,
       "evaluations_retrospective": 51,
       "evaluations_retrospective_delta": 9,
-      "events_predicted": 760,
+      "events_predicted": 761,
       "predicted_resolved": 353,
-      "predicted_resolved_delta": 62,
-      "predictions": 2731,
-      "predictions_delta": 228
+      "predicted_resolved_delta": 59,
+      "predictions": 2734,
+      "predictions_delta": 222
     },
     "forward_claim": {
       "by_predictor": {
@@ -1331,12 +1273,12 @@
         "codex-baseline": 3,
         "gemini-baseline": 3
       },
-      "claimed_forward": 2370,
+      "claimed_forward": 2739,
       "excluded": 9,
       "policy": "exclude"
     },
     "leakage_exclusion": {
-      "assessed": 2370,
+      "assessed": 2739,
       "by_predictor": {
         "gemini-baseline": 4
       },
@@ -2054,7 +1996,7 @@
         },
         {
           "conference": "2026-12-04",
-          "petitions": 25
+          "petitions": 27
         },
         {
           "conference": "2026-12-11",
@@ -2062,7 +2004,7 @@
         },
         {
           "conference": "2027-01-08",
-          "petitions": 59
+          "petitions": 74
         }
       ],
       "discovery": {
@@ -2070,14 +2012,14 @@
         "streams": [
           {
             "alarms": [],
-            "checked_on": "2026-12-08",
-            "cursor": 720,
-            "frontier": 720,
+            "checked_on": "2026-12-09",
+            "cursor": 725,
+            "frontier": 725,
             "holes": 0,
             "holes_reprobed": 0,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-07",
+            "newest_filed": "2026-12-08",
             "outside_serial": 611,
             "outside_source": "order-list 2026-12-07",
             "problems": [],
@@ -2087,14 +2029,14 @@
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-08",
-            "cursor": 6337,
-            "frontier": 6337,
+            "checked_on": "2026-12-09",
+            "cursor": 6353,
+            "frontier": 6353,
             "holes": 0,
-            "holes_reprobed": 0,
+            "holes_reprobed": 2,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-07",
+            "newest_filed": "2026-12-08",
             "outside_serial": 6325,
             "outside_source": "miscellaneous-order 2026-12-05",
             "problems": [],
@@ -2104,14 +2046,14 @@
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-08",
-            "cursor": 804,
-            "frontier": 804,
+            "checked_on": "2026-12-09",
+            "cursor": 821,
+            "frontier": 821,
             "holes": 2,
-            "holes_reprobed": 3,
+            "holes_reprobed": 2,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-07",
+            "newest_filed": "2026-12-08",
             "outside_serial": 800,
             "outside_source": "miscellaneous-order 2026-12-05",
             "problems": [],
@@ -2122,19 +2064,19 @@
         ],
         "term": 26
       },
-      "documents_provisioned": 172,
-      "generated_on": "2026-12-08",
+      "documents_provisioned": 176,
+      "generated_on": "2026-12-09",
       "next_conference": "2026-12-11",
       "next_conference_petitions": 159,
       "schema_version": "1.0",
       "skipped": false,
-      "watchlist": 751
+      "watchlist": 768
     },
     "predictor_scores": [
       {
-        "accuracy": 0.9253,
-        "accuracy_scored": 723,
-        "evaluations": 723,
+        "accuracy": 0.9181,
+        "accuracy_scored": 843,
+        "evaluations": 843,
         "median": 0.84,
         "p25": 0.78,
         "p75": 0.88,
@@ -2152,6 +2094,11 @@
             "n": 52
           },
           {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
             "n": 7
@@ -2217,6 +2164,11 @@
             "n": 38
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 34
@@ -2265,21 +2217,26 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 40
           }
         ],
         "windows": [
           {
-            "n": 474,
+            "n": 501,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
           {
-            "n": 78,
+            "n": 90,
             "opens": "2026-10-11T12:00:00Z",
             "process_window": "proc-v9"
           },
           {
-            "n": 12,
+            "n": 18,
             "opens": "2026-10-23T02:37:11Z",
             "process_window": "proc-v11"
           },
@@ -2289,7 +2246,7 @@
             "process_window": "proc-v12"
           },
           {
-            "n": 48,
+            "n": 72,
             "opens": "2026-10-29T14:16:26Z",
             "process_window": "proc-v14"
           },
@@ -2304,12 +2261,22 @@
             "process_window": "proc-v16"
           },
           {
-            "n": 18,
+            "n": 21,
             "opens": "2026-11-02T17:51:42Z",
             "process_window": "proc-v17"
           },
           {
-            "n": 21,
+            "n": 6,
+            "opens": "2026-11-06T17:45:46Z",
+            "process_window": "proc-v18"
+          },
+          {
+            "n": 9,
+            "opens": "2026-11-07T15:59:33Z",
+            "process_window": "proc-v19"
+          },
+          {
+            "n": 36,
             "opens": "2026-11-08T18:17:04Z",
             "process_window": "proc-v20"
           },
@@ -2319,23 +2286,23 @@
             "process_window": "proc-v21"
           },
           {
-            "n": 9,
+            "n": 24,
             "opens": "2026-11-14T15:51:37Z",
             "process_window": "proc-v23"
           },
           {
-            "n": 21,
+            "n": 24,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           }
         ]
       },
       {
-        "accuracy": 0.9167,
-        "accuracy_scored": 720,
-        "evaluations": 720,
+        "accuracy": 0.9107,
+        "accuracy_scored": 840,
+        "evaluations": 840,
         "median": 0.88,
-        "p25": 0.81,
+        "p25": 0.8,
         "p75": 0.92,
         "predictor_id": "codex-baseline",
         "process_window": null,
@@ -2351,6 +2318,11 @@
             "n": 52
           },
           {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
             "n": 7
@@ -2416,6 +2388,11 @@
             "n": 37
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 34
@@ -2464,11 +2441,16 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 40
           }
         ],
         "windows": [
           {
-            "n": 528,
+            "n": 567,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
@@ -2478,7 +2460,7 @@
             "process_window": "proc-v10"
           },
           {
-            "n": 12,
+            "n": 18,
             "opens": "2026-10-23T02:37:11Z",
             "process_window": "proc-v11"
           },
@@ -2488,7 +2470,7 @@
             "process_window": "proc-v12"
           },
           {
-            "n": 48,
+            "n": 72,
             "opens": "2026-10-29T14:16:26Z",
             "process_window": "proc-v14"
           },
@@ -2503,12 +2485,22 @@
             "process_window": "proc-v16"
           },
           {
-            "n": 18,
+            "n": 21,
             "opens": "2026-11-02T17:51:42Z",
             "process_window": "proc-v17"
           },
           {
-            "n": 21,
+            "n": 6,
+            "opens": "2026-11-06T17:45:46Z",
+            "process_window": "proc-v18"
+          },
+          {
+            "n": 9,
+            "opens": "2026-11-07T15:59:33Z",
+            "process_window": "proc-v19"
+          },
+          {
+            "n": 36,
             "opens": "2026-11-08T18:17:04Z",
             "process_window": "proc-v20"
           },
@@ -2518,24 +2510,24 @@
             "process_window": "proc-v21"
           },
           {
-            "n": 6,
+            "n": 21,
             "opens": "2026-11-14T15:51:37Z",
             "process_window": "proc-v23"
           },
           {
-            "n": 21,
+            "n": 24,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           }
         ]
       },
       {
-        "accuracy": 0.8838,
-        "accuracy_scored": 723,
-        "evaluations": 723,
+        "accuracy": 0.8861,
+        "accuracy_scored": 843,
+        "evaluations": 843,
         "median": 0.6,
         "p25": 0.5,
-        "p75": 0.79,
+        "p75": 0.8,
         "predictor_id": "gemini-baseline",
         "process_window": null,
         "rubrics": [
@@ -2550,6 +2542,11 @@
             "n": 52
           },
           {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
             "n": 7
@@ -2615,6 +2612,11 @@
             "n": 38
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 40
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 34
@@ -2663,11 +2665,16 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 40
           }
         ],
         "windows": [
           {
-            "n": 528,
+            "n": 567,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
@@ -2677,7 +2684,7 @@
             "process_window": "proc-v10"
           },
           {
-            "n": 12,
+            "n": 18,
             "opens": "2026-10-23T02:37:11Z",
             "process_window": "proc-v11"
           },
@@ -2687,7 +2694,7 @@
             "process_window": "proc-v12"
           },
           {
-            "n": 48,
+            "n": 72,
             "opens": "2026-10-29T14:16:26Z",
             "process_window": "proc-v14"
           },
@@ -2702,12 +2709,22 @@
             "process_window": "proc-v16"
           },
           {
-            "n": 18,
+            "n": 21,
             "opens": "2026-11-02T17:51:42Z",
             "process_window": "proc-v17"
           },
           {
-            "n": 21,
+            "n": 6,
+            "opens": "2026-11-06T17:45:46Z",
+            "process_window": "proc-v18"
+          },
+          {
+            "n": 9,
+            "opens": "2026-11-07T15:59:33Z",
+            "process_window": "proc-v19"
+          },
+          {
+            "n": 36,
             "opens": "2026-11-08T18:17:04Z",
             "process_window": "proc-v20"
           },
@@ -2717,12 +2734,12 @@
             "process_window": "proc-v21"
           },
           {
-            "n": 9,
+            "n": 24,
             "opens": "2026-11-14T15:51:37Z",
             "process_window": "proc-v23"
           },
           {
-            "n": 21,
+            "n": 24,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           }
@@ -2731,9 +2748,9 @@
     ],
     "predictor_scores_by_protocol": [
       {
-        "accuracy": 0.9304,
-        "accuracy_scored": 474,
-        "evaluations": 474,
+        "accuracy": 0.9222,
+        "accuracy_scored": 501,
+        "evaluations": 501,
         "median": 0.85,
         "p25": 0.82,
         "p75": 0.9,
@@ -2751,6 +2768,11 @@
             "n": 44
           },
           {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 9
+          },
+          {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
             "n": 5
@@ -2791,6 +2813,11 @@
             "n": 5
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 9
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 10
@@ -2824,13 +2851,18 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 9
           }
         ]
       },
       {
-        "accuracy": 0.8462,
-        "accuracy_scored": 78,
-        "evaluations": 78,
+        "accuracy": 0.8667,
+        "accuracy_scored": 90,
+        "evaluations": 90,
         "median": 0.8,
         "p25": 0.75,
         "p75": 0.85,
@@ -2841,6 +2873,11 @@
             "digest": "sha256:167b7d71693168778880bf001df7e3a46c6d61d57061d8e66ecf6801d88ebd12",
             "evaluator_id": "claude-judge",
             "n": 8
+          },
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 4
           },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
@@ -2873,6 +2910,11 @@
             "n": 4
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 4
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 13
@@ -2896,19 +2938,29 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 13
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 4
           }
         ]
       },
       {
-        "accuracy": 1.0,
-        "accuracy_scored": 12,
-        "evaluations": 12,
-        "median": 0.8,
-        "p25": 0.78,
-        "p75": 0.84,
+        "accuracy": 0.8333,
+        "accuracy_scored": 18,
+        "evaluations": 18,
+        "median": 0.78,
+        "p25": 0.73,
+        "p75": 0.82,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v11",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -2925,6 +2977,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -2938,6 +2995,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
           }
         ]
       },
@@ -2969,15 +3031,20 @@
         ]
       },
       {
-        "accuracy": 0.9375,
-        "accuracy_scored": 48,
-        "evaluations": 48,
+        "accuracy": 0.9583,
+        "accuracy_scored": 72,
+        "evaluations": 72,
         "median": 0.76,
         "p25": 0.72,
         "p75": 0.8,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v14",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 8
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3004,6 +3071,11 @@
             "n": 11
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 8
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 4
@@ -3022,6 +3094,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 4
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 8
           }
         ]
       },
@@ -3111,14 +3188,19 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 18,
-        "evaluations": 18,
+        "accuracy_scored": 21,
+        "evaluations": 21,
         "median": 0.78,
-        "p25": 0.72,
-        "p75": 0.8,
+        "p25": 0.75,
+        "p75": 0.84,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v17",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
           {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
@@ -3140,6 +3222,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 1
@@ -3148,19 +3235,83 @@
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 5
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           }
         ]
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.76,
+        "accuracy_scored": 6,
+        "evaluations": 6,
+        "median": 0.78,
+        "p25": 0.78,
+        "p75": 0.8,
+        "predictor_id": "claude-baseline",
+        "process_window": "proc-v18",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "accuracy": 1.0,
+        "accuracy_scored": 9,
+        "evaluations": 9,
+        "median": 0.72,
         "p25": 0.72,
+        "p75": 0.76,
+        "predictor_id": "claude-baseline",
+        "process_window": "proc-v19",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 3
+          }
+        ]
+      },
+      {
+        "accuracy": 0.8333,
+        "accuracy_scored": 36,
+        "evaluations": 36,
+        "median": 0.76,
+        "p25": 0.7,
         "p75": 0.79,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v20",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3177,6 +3328,11 @@
             "n": 4
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -3190,6 +3346,11 @@
             "digest": "sha256:93dfd6b52d95a78cbc7ce722aa2230f0e8ce09716d6219c95036ca071419fee9",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 5
           }
         ]
       },
@@ -3222,14 +3383,19 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 9,
-        "evaluations": 9,
-        "median": 0.82,
-        "p25": 0.8,
-        "p75": 0.84,
+        "accuracy_scored": 24,
+        "evaluations": 24,
+        "median": 0.81,
+        "p25": 0.78,
+        "p75": 0.83,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v23",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3251,6 +3417,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 1
@@ -3259,19 +3430,29 @@
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
             "n": 2
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 5
           }
         ]
       },
       {
-        "accuracy": 0.8571,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.76,
+        "accuracy": 0.875,
+        "accuracy_scored": 24,
+        "evaluations": 24,
+        "median": 0.77,
         "p25": 0.74,
         "p75": 0.81,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v24",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
           {
             "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
             "evaluator_id": "claude-judge",
@@ -3283,18 +3464,28 @@
             "n": 7
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
             "n": 7
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           }
         ]
       },
       {
-        "accuracy": 0.9091,
-        "accuracy_scored": 528,
-        "evaluations": 528,
+        "accuracy": 0.9048,
+        "accuracy_scored": 567,
+        "evaluations": 567,
         "median": 0.88,
-        "p25": 0.84,
+        "p25": 0.82,
         "p75": 0.92,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v8",
@@ -3308,6 +3499,11 @@
             "digest": "sha256:167b7d71693168778880bf001df7e3a46c6d61d57061d8e66ecf6801d88ebd12",
             "evaluator_id": "claude-judge",
             "n": 47
+          },
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 13
           },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
@@ -3360,6 +3556,11 @@
             "n": 8
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 13
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 21
@@ -3398,6 +3599,11 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 13
           }
         ]
       },
@@ -3459,15 +3665,20 @@
         ]
       },
       {
-        "accuracy": 1.0,
-        "accuracy_scored": 12,
-        "evaluations": 12,
-        "median": 0.91,
-        "p25": 0.85,
+        "accuracy": 0.8333,
+        "accuracy_scored": 18,
+        "evaluations": 18,
+        "median": 0.85,
+        "p25": 0.76,
         "p75": 0.92,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v11",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3484,6 +3695,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -3497,6 +3713,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
           }
         ]
       },
@@ -3528,15 +3749,20 @@
         ]
       },
       {
-        "accuracy": 0.9375,
-        "accuracy_scored": 48,
-        "evaluations": 48,
+        "accuracy": 0.9583,
+        "accuracy_scored": 72,
+        "evaluations": 72,
         "median": 0.88,
-        "p25": 0.8,
+        "p25": 0.78,
         "p75": 0.92,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v14",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 8
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3563,6 +3789,11 @@
             "n": 11
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 8
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 4
@@ -3581,6 +3812,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 4
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 8
           }
         ]
       },
@@ -3670,14 +3906,19 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 18,
-        "evaluations": 18,
+        "accuracy_scored": 21,
+        "evaluations": 21,
         "median": 0.85,
-        "p25": 0.78,
+        "p25": 0.75,
         "p75": 0.9,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v17",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
           {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
@@ -3699,6 +3940,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 1
@@ -3707,19 +3953,83 @@
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 5
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           }
         ]
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.84,
+        "accuracy_scored": 6,
+        "evaluations": 6,
+        "median": 0.91,
+        "p25": 0.85,
+        "p75": 0.95,
+        "predictor_id": "codex-baseline",
+        "process_window": "proc-v18",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "accuracy": 1.0,
+        "accuracy_scored": 9,
+        "evaluations": 9,
+        "median": 0.94,
+        "p25": 0.88,
+        "p75": 0.96,
+        "predictor_id": "codex-baseline",
+        "process_window": "proc-v19",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 3
+          }
+        ]
+      },
+      {
+        "accuracy": 0.8333,
+        "accuracy_scored": 36,
+        "evaluations": 36,
+        "median": 0.82,
         "p25": 0.68,
         "p75": 0.9,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v20",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -3736,6 +4046,11 @@
             "n": 4
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -3749,6 +4064,11 @@
             "digest": "sha256:93dfd6b52d95a78cbc7ce722aa2230f0e8ce09716d6219c95036ca071419fee9",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 5
           }
         ]
       },
@@ -3781,15 +4101,20 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 6,
-        "evaluations": 6,
-        "median": 0.82,
+        "accuracy_scored": 21,
+        "evaluations": 21,
+        "median": 0.88,
         "p25": 0.82,
-        "p75": 0.91,
+        "p75": 0.94,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v23",
         "rubrics": [
           {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
             "evaluator_id": "claude-judge",
             "n": 2
@@ -3800,46 +4125,71 @@
             "n": 2
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
             "n": 2
-          }
-        ]
-      },
-      {
-        "accuracy": 0.8571,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.78,
-        "p25": 0.7,
-        "p75": 0.92,
-        "predictor_id": "codex-baseline",
-        "process_window": "proc-v24",
-        "rubrics": [
-          {
-            "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
-            "evaluator_id": "claude-judge",
-            "n": 7
           },
           {
-            "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
-            "evaluator_id": "codex-judge",
-            "n": 7
-          },
-          {
-            "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
             "evaluator_id": "gemini-judge",
-            "n": 7
+            "n": 5
           }
         ]
       },
       {
         "accuracy": 0.875,
-        "accuracy_scored": 528,
-        "evaluations": 528,
-        "median": 0.58,
-        "p25": 0.48,
-        "p75": 0.67,
+        "accuracy_scored": 24,
+        "evaluations": 24,
+        "median": 0.79,
+        "p25": 0.72,
+        "p75": 0.92,
+        "predictor_id": "codex-baseline",
+        "process_window": "proc-v24",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
+          {
+            "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+            "evaluator_id": "claude-judge",
+            "n": 7
+          },
+          {
+            "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+            "evaluator_id": "codex-judge",
+            "n": 7
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
+            "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
+            "evaluator_id": "gemini-judge",
+            "n": 7
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
+          }
+        ]
+      },
+      {
+        "accuracy": 0.873,
+        "accuracy_scored": 567,
+        "evaluations": 567,
+        "median": 0.55,
+        "p25": 0.47,
+        "p75": 0.65,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v8",
         "rubrics": [
@@ -3852,6 +4202,11 @@
             "digest": "sha256:167b7d71693168778880bf001df7e3a46c6d61d57061d8e66ecf6801d88ebd12",
             "evaluator_id": "claude-judge",
             "n": 47
+          },
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 13
           },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
@@ -3904,6 +4259,11 @@
             "n": 8
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 13
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 21
@@ -3942,6 +4302,11 @@
             "digest": "sha256:dbdc90647bc81eec9b4de523188f1e46c5dcb64b5717a30da16b8886e4a6d4fe",
             "evaluator_id": "gemini-judge",
             "n": 98
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 13
           }
         ]
       },
@@ -4003,15 +4368,20 @@
         ]
       },
       {
-        "accuracy": 1.0,
-        "accuracy_scored": 12,
-        "evaluations": 12,
-        "median": 0.82,
-        "p25": 0.78,
+        "accuracy": 0.8333,
+        "accuracy_scored": 18,
+        "evaluations": 18,
+        "median": 0.8,
+        "p25": 0.72,
         "p75": 0.86,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v11",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -4028,6 +4398,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -4041,6 +4416,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
           }
         ]
       },
@@ -4072,15 +4452,20 @@
         ]
       },
       {
-        "accuracy": 0.875,
-        "accuracy_scored": 48,
-        "evaluations": 48,
-        "median": 0.62,
-        "p25": 0.5,
+        "accuracy": 0.9167,
+        "accuracy_scored": 72,
+        "evaluations": 72,
+        "median": 0.64,
+        "p25": 0.55,
         "p75": 0.82,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v14",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 8
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -4107,6 +4492,11 @@
             "n": 11
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 8
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 4
@@ -4125,6 +4515,11 @@
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 4
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 8
           }
         ]
       },
@@ -4214,14 +4609,19 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 18,
-        "evaluations": 18,
-        "median": 0.82,
-        "p25": 0.66,
-        "p75": 0.94,
+        "accuracy_scored": 21,
+        "evaluations": 21,
+        "median": 0.85,
+        "p25": 0.75,
+        "p75": 0.93,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v17",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
           {
             "digest": "sha256:3b78d93b3ba83aae257bfba9067e0f3dc8871b5d7e093e4a511e931bed59f8bf",
             "evaluator_id": "claude-judge",
@@ -4243,6 +4643,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 1
@@ -4251,19 +4656,83 @@
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 5
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           }
         ]
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.8,
-        "p25": 0.68,
+        "accuracy_scored": 6,
+        "evaluations": 6,
+        "median": 0.76,
+        "p25": 0.75,
+        "p75": 0.83,
+        "predictor_id": "gemini-baseline",
+        "process_window": "proc-v18",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 2
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 2
+          }
+        ]
+      },
+      {
+        "accuracy": 1.0,
+        "accuracy_scored": 9,
+        "evaluations": 9,
+        "median": 0.86,
+        "p25": 0.85,
+        "p75": 0.91,
+        "predictor_id": "gemini-baseline",
+        "process_window": "proc-v19",
+        "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 3
+          }
+        ]
+      },
+      {
+        "accuracy": 0.9167,
+        "accuracy_scored": 36,
+        "evaluations": 36,
+        "median": 0.72,
+        "p25": 0.58,
         "p75": 0.82,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v20",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -4280,6 +4749,11 @@
             "n": 4
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:ce1c037ed0770c6bddf0c712206246832b212a62d537fc7e3ead95e6c67c0a8c",
             "evaluator_id": "codex-judge",
             "n": 3
@@ -4293,6 +4767,11 @@
             "digest": "sha256:93dfd6b52d95a78cbc7ce722aa2230f0e8ce09716d6219c95036ca071419fee9",
             "evaluator_id": "gemini-judge",
             "n": 3
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 5
           }
         ]
       },
@@ -4325,14 +4804,19 @@
       },
       {
         "accuracy": 1.0,
-        "accuracy_scored": 9,
-        "evaluations": 9,
-        "median": 0.82,
+        "accuracy_scored": 24,
+        "evaluations": 24,
+        "median": 0.84,
         "p25": 0.63,
-        "p75": 0.9,
+        "p75": 0.89,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v23",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 5
+          },
           {
             "digest": "sha256:6d65018d24d8a3c1abbe1b600a2ec623704edc1c290e4617c1d229497badde08",
             "evaluator_id": "claude-judge",
@@ -4354,6 +4838,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 5
+          },
+          {
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 1
@@ -4362,19 +4851,29 @@
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
             "n": 2
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 5
           }
         ]
       },
       {
-        "accuracy": 0.8571,
-        "accuracy_scored": 21,
-        "evaluations": 21,
-        "median": 0.85,
-        "p25": 0.82,
-        "p75": 0.92,
+        "accuracy": 0.875,
+        "accuracy_scored": 24,
+        "evaluations": 24,
+        "median": 0.84,
+        "p25": 0.8,
+        "p75": 0.88,
         "predictor_id": "gemini-baseline",
         "process_window": "proc-v24",
         "rubrics": [
+          {
+            "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
           {
             "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
             "evaluator_id": "claude-judge",
@@ -4386,9 +4885,19 @@
             "n": 7
           },
           {
+            "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
             "evaluator_id": "gemini-judge",
             "n": 7
+          },
+          {
+            "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           }
         ]
       }
@@ -4396,13 +4905,14 @@
     "process_scope": "frozen",
     "set_aside": {
       "by_predictor": {
-        "claude-baseline": 66,
-        "codex-baseline": 66,
-        "gemini-baseline": 60
+        "claude-baseline": 69,
+        "codex-baseline": 69,
+        "gemini-baseline": 63
       },
       "by_reason": {
         "interim-decision-day": 111,
         "post-conference-first-forecast": 72,
+        "pre-distribution-mint": 9,
         "pre-docketing-distribution-count": 9
       },
       "events": [
@@ -4414,6 +4924,7 @@
         "scotus/9026000121 evt-petition-disposition post-conference-first-forecast",
         "scotus/9026000173 evt-petition-disposition pre-docketing-distribution-count",
         "scotus/9026000183 evt-petition-disposition post-conference-first-forecast",
+        "scotus/9026000455 evt-petition-disposition pre-distribution-mint",
         "scotus/9026000462 evt-petition-disposition post-conference-first-forecast",
         "scotus/9526000428 evt-brief-response-disposition interim-decision-day",
         "scotus/9526000428 evt-motion-disposition interim-decision-day",
@@ -4429,12 +4940,12 @@
         "scotus/9526000762 evt-motion-disposition interim-decision-day",
         "scotus/9526000800 evt-motion-disposition interim-decision-day"
       ],
-      "excluded": 192
+      "excluded": 201
     }
   },
   "tooling": {
-    "base_rate_uses": 331,
-    "corpus_query_uses": 306,
+    "base_rate_uses": 399,
+    "corpus_query_uses": 292,
     "gaps": [
       {
         "count": 2,
@@ -4479,16 +4990,12 @@
     ],
     "helpful": [
       {
-        "count": 14,
+        "count": 13,
         "label": "cert_anchor in context.json"
       },
       {
-        "count": 12,
-        "label": "Frozen cert_anchor and cert_amicus_line in record/context.json"
-      },
-      {
         "count": 11,
-        "label": "cert_anchor and cert_amicus_line in context.json"
+        "label": "Frozen cert_anchor and cert_amicus_line in record/context.json"
       },
       {
         "count": 11,
@@ -4496,10 +5003,18 @@
       },
       {
         "count": 10,
+        "label": "cert_anchor and cert_amicus_line in context.json"
+      },
+      {
+        "count": 10,
         "label": "decision-below.txt"
       },
       {
-        "count": 8,
+        "count": 10,
+        "label": "fedcourts statpack-at"
+      },
+      {
+        "count": 7,
         "label": "frozen cert_anchor and cert_amicus_line in context.json"
       },
       {
@@ -4508,174 +5023,30 @@
       },
       {
         "count": 6,
-        "label": "provisioned petition text"
-      },
-      {
-        "count": 6,
         "label": "statpack relist-count cut"
       },
       {
         "count": 5,
-        "label": "Frozen cert_anchor and cert_amicus_line in context.json"
+        "label": "Blinded staging with retrieval_log.json per candidate"
       }
     ],
     "recent": [
       {
-        "actor_id": "gemini-trial",
-        "case_id": "txed/75274491",
-        "gaps": [
-          "CourtListener MCP server returned HTTP 429 daily rate-limit exhaustion (1400/day) on the first lookup"
-        ],
-        "helpful": [
-          "Full extracted plain_text of the 146-page Complaint in record/snapshots/2026-12-08.json",
-          "google_web_search for Fifth Circuit Section 1404(a) transfer precedent (In re Google, No. 25-40788) and related AI-minor litigation"
-        ],
-        "notes": "Because the action was filed December 1, 2026 and carries only the Complaint (Dkt. 1) and summons entry (Dkt. 2), the provisioned snapshot held the entire factual and pleading record needed for forecasting.",
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "fedcourts paths",
-          "mcp__courtlistener__call_endpoint",
-          "google_web_search"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "codex-trial",
-        "case_id": "txed/75274491",
-        "gaps": [
-          "CourtListener's daily rate limit prevented all three precedent searches."
-        ],
-        "helpful": [
-          "The archived complaint includes the proposed classes, the reservation of damages claims and the requested alternatives to removing Gemini."
-        ],
-        "notes": null,
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "fedcourts paths",
-          "Python snapshot inspection",
-          "CourtListener MCP opinion search",
-          "fedcourts validate"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "claude-trial",
-        "case_id": "txed/75274491",
-        "gaps": [
-          "The contract does not say how a transfer to another district or a jurisdictional (standing) dismissal resolves the trial-judgment event."
-        ],
-        "helpful": [
-          "Complaint text was present in the snapshot."
-        ],
-        "notes": "Docket is one week old; no defence filings exist yet.",
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "jq",
-          "fedcourts validate"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "gemini-trial",
-        "case_id": "arwd/73729630",
-        "gaps": [
-          "CourtListener MCP server returned HTTP 429 daily rate-limit errors (1400/day quota exhausted, ~11,300s retry window), preventing direct retrieval of opinion cluster 11244803 (Nov. 10 Order on Motion to Stay) and companion docket filings",
-          "Provisioned snapshot lacked plain_text for First Amended Complaint (#11), Stay Opposition/Reply (#17, #20), Nov. 10 Stay Order, Joint Motion for Case Coordination (#29), and Initial Scheduling Order (#34)"
-        ],
-        "helpful": [
-          "Provisioned snapshot 2026-12-08.json contained full plain_text for Complaint (#2), Exhibit A 35-State-AG warning letter (#2-1), Motion to Stay and Brief (#15, #16), and Consolidation Orders (#33, #35)",
-          "record/trial.json cleanly identified the 11 consolidated W.D. Ark. member dockets and presiding Chief Judge Timothy L. Brooks",
-          "Forward-mode google_web_search supplied factual status of JPML MDL No. 3205 (Dec. 3, 2026 oral argument), Nov. 23 Initial Scheduling Order dates, parallel N.D. Cal. forum-selection ruling, and Arkansas Act 827 of 2025 statutory text"
-        ],
-        "notes": "Degraded gracefully after CourtListener MCP returned HTTP 429 daily quota errors, relying on the provisioned snapshot filings and forward-mode legal/procedural web searches.",
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": [
-          "courtlistener"
-        ],
-        "tools_used": [
-          "fedcourts paths",
-          "read_file",
-          "run_shell_command (python3 snapshot extraction)",
-          "mcp_courtlistener (throttled HTTP 429)",
-          "google_web_search",
-          "fedcourts validate"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "codex-trial",
-        "case_id": "arwd/73729630",
-        "gaps": [
-          "The snapshot lacks the text of the amended complaint and initial scheduling order. CourtListener\u2019s daily rate limit prevented supplemental retrieval."
-        ],
-        "helpful": [
-          "The full consolidation orders specify the scope of shared discovery and identify the lead docket."
-        ],
-        "notes": null,
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "Provisioned RECAP snapshot",
-          "CourtListener MCP",
-          "fedcourts paths",
-          "fedcourts validate"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
-        "actor_id": "claude-trial",
-        "case_id": "arwd/73729630",
-        "gaps": [
-          "No text for the amended complaint (entry 11) or the initial scheduling order (entry 34)",
-          "JPML MDL No. 3205 status not in the record"
-        ],
-        "helpful": [
-          "Snapshot plain_text for the complaint and consolidation orders"
-        ],
-        "notes": "Forecast made from the provisioned snapshot only.",
-        "role": "predictor",
-        "run_id": "20261208T014323Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "jq",
-          "fedcourts validate"
-        ],
-        "used_base_rates": false,
-        "used_corpus_query": false
-      },
-      {
         "actor_id": "gemini-baseline",
-        "case_id": "scotus/9026000533",
+        "case_id": "scotus/73281056",
         "gaps": [
-          "An --originating-court filter on fedcourts query would allow pulling SCOTUS cert priors from a specific circuit directly without post-filtering"
+          "In multi-respondent Rule 12.6 dockets where nominal respondents (here, the State of Arizona and the United States) file merits briefs supporting reversal in whole or in part on the petitioner's briefing schedule, the single-slot merits-brief-respondent/merits-reply-respondent selector captures the respondent-supporting-reversal briefs and omits the opposing plaintiff-respondents' later merits briefs (Oct. 13, 2026) as well as the United States' party-respondent merits brief (which does not match merits-amicus-united-states.txt).",
+          "CourtListener shadow-docket cluster 11116720 (24A164, 145 S. Ct. 108) carries an empty lead-opinion text stub and 24A407 (Beals) was unindexed in opinion search, requiring open-web search to verify the noted dissents on the two 2024 interim stay orders."
         ],
         "helpful": [
-          "Full cleanly extracted text of petition.txt and appendix.txt (including both the Third Circuit per curiam opinion and District Court dismissal opinion) in record/documents/",
-          "Pre-computed cert_anchor and cert_amicus_line (arm: none, n=10,350) in record/context.json alongside metrics/statpack.md cuts",
-          "CourtListener MCP read_document access to the June 18, 2026 slip opinion in T.M. v. University of Maryland Medical System Corp. (No. 25-197) cited in the petition"
+          "Full 144-page oral argument transcript (argument-transcript.txt) and deterministic turn/word breakdown (argument-features.json) with zero unmatched turns",
+          "Provisioned related companion-petition snapshots (25-1019.json and 25-1022.json) and combined cert-stage briefs in opposition",
+          "statpack.md strictly-prior grant-Term merits table (with pre-guard excluded counts) and per-Justice complete-lineup vote tables",
+          "CourtListener oral-argument search for mapping all six argued cases in the December 2026 sitting"
         ],
-        "notes": "Provisioned inputs and contact-scrub markers were clean and unambiguous.",
+        "notes": "No blockers; oral argument transcript, combined BIOs, and petitioner's reply brief provided complete coverage of the opposing respondents' and Solicitor General's merits arguments despite the Rule 12.6 respondent-slot collision.",
         "role": "predictor",
-        "run_id": "20261208T010842Z",
+        "run_id": "20261208T230655Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
@@ -4683,38 +5054,171 @@
           "fedcourts query",
           "fedcourts validate",
           "mcp_courtlistener_search",
-          "mcp_courtlistener_get_endpoint_item",
-          "mcp_courtlistener_read_document"
+          "mcp_courtlistener_read_document",
+          "mcp_websearch_web_search"
         ],
         "used_base_rates": true,
         "used_corpus_query": true
       },
       {
         "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000533",
+        "case_id": "scotus/73281056",
         "gaps": [
-          "The corpus citation filter did not return Exxon Mobil, and the external searches supplied no opinion text."
+          "The staged respondent merits brief and reply both came from Arizona, which supported reversal in part and addressed only the first question. Staging a brief from a respondent defending the judgment would have supplied both sides of both questions."
         ],
         "helpful": [
-          "The appendix reproduces the Third Circuit\u2019s reasoning and the complaint excerpts on which Yew relies.",
-          "The frozen private-petitioner and no-amicus rates supply directly comparable reference points."
+          "The transcript alignment counts correctly grouped the United States with the petitioner. The docket links made the other parties\u2019 merits briefs directly accessible."
         ],
         "notes": null,
         "role": "predictor",
-        "run_id": "20261208T010842Z",
+        "run_id": "20261208T230655Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts query",
+          "CourtListener MCP search, search_document and read_document",
+          "fedcourts pdf-text",
+          "metrics/statpack.md and metrics/statpack.json",
+          "argument-features.json"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "claude-baseline",
+        "case_id": "scotus/73281056",
+        "gaps": [
+          "Earlier-sitting opinion assignments for the current Term, to inform majority-author",
+          "fedcourts query has no merits-judgment filter"
+        ],
+        "helpful": [
+          "Full argument transcript",
+          "Statpack merits disturbed-rate table"
+        ],
+        "notes": "Forecast rests mainly on the transcript; merits briefs were provisioned but not read in full.",
+        "role": "predictor",
+        "run_id": "20261208T230655Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
           "fedcourts query",
           "metrics/statpack.md",
-          "CourtListener opinion search (attempted)",
-          "web search (attempted)"
+          "provisioned argument transcript",
+          "argument-features.json"
         ],
         "used_base_rates": true,
         "used_corpus_query": true
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9026000492",
+        "gaps": [],
+        "helpful": [
+          "fedcourts statpack-at cleanly rebuilt build 7ea07eba62d3 so every candidate's cited sal-v8 and modern-cert denominators could be verified against the exact prediction-time statpack",
+          "Full provisioned petition.txt and appendix.txt enabled direct verification of every procedural and factual claim against the Appellate Court of Illinois Rule 23 order"
+        ],
+        "notes": "All provisioned record files and blinded candidate directories were complete and consistent.",
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts statpack-at",
+          "fedcourts paths",
+          "metrics/statpack.md"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": false
+      },
+      {
+        "actor_id": "codex-judge",
+        "case_id": "scotus/9026000492",
+        "gaps": [],
+        "helpful": [
+          "The dated docket entries distinguish the sealing motion from the petition.",
+          "Appendix A and the historical statpack permit independent checks of the factual and statistical premises."
+        ],
+        "notes": null,
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts statpack-at",
+          "git show (statpack only)",
+          "jq",
+          "Python jsonschema"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": false
+      },
+      {
+        "actor_id": "claude-judge",
+        "case_id": "scotus/9026000492",
+        "gaps": [
+          "The candidates' own input snapshot (2026-11-18) is not staged, so docket facts were checked against the 2026-12-07 snapshot; fine here since the earlier entries are unchanged history."
+        ],
+        "helpful": [
+          "The staged petition/appendix text and the decided-docket snapshot made it possible to check candidates' factual assertions (dates, counsel, citations, paragraph cites) by grep."
+        ],
+        "notes": "Straightforward cert denial cell; no corpus or web lookups were needed.",
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "shell",
+          "file-read"
+        ],
+        "used_base_rates": false,
+        "used_corpus_query": false
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9026000464",
+        "gaps": [],
+        "helpful": [
+          "fedcourts statpack-at cleanly reconstructed the historical sal-v4 statpack build (1c4f550b7b758c0f5dbb4d505b8159cd8e93fee5) in force when all three forward predictions ran, verifying their exact OT2017-OT2025 baseline reached-rate figures.",
+          "Provisioned appendix.txt containing the full June 30, 2026 Federal Circuit opinion and ASBCA decision allowed direct verification of each candidate's legal and procedural claims without external fetches."
+        ],
+        "notes": "All provisioned artifacts, blinded candidate directories, and retrieval logs were complete and internally consistent.",
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "read_file",
+          "list_directory",
+          "write_file",
+          "fedcourts statpack-at"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": false
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9026000464",
+        "gaps": [],
+        "helpful": [
+          "fedcourts statpack-at rebuilt build 7381fa229bc8 (sal-v8) cleanly so prediction-time cohort counts could be verified accurately after main refreshed to sal-v10",
+          "staged retrieval_log.json and full appendix/petition text allowed direct verification of forfeiture and substantial-evidence holdings",
+          "courtlistener.search quickly verified historical Supreme Court references to the Armed Services Board of Contract Appeals"
+        ],
+        "notes": "Clean forward-mode cert evaluation across three blinded candidates; uv required UV_CACHE_DIR=/tmp/uv-cache because the default cache path was read-only.",
+        "role": "evaluator",
+        "run_id": "20261208T154346Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts statpack-at",
+          "fedcourts paths",
+          "courtlistener.search"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": false
       }
     ],
-    "reports": 399,
+    "reports": 501,
     "window_days": 14
   }
 }
