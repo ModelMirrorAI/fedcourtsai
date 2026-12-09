@@ -334,7 +334,7 @@ jobs:
       # wipe remote objects. The 1h session outlasts the whole run.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
         if: ${{ inputs.repair_mode == 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -353,7 +353,7 @@ jobs:
       # credential steps runs on any dispatch.
       - name: Configure AWS credentials (corpus S3 remote, read-only)
         if: ${{ inputs.repair_mode != 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME_READONLY }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -2958,7 +2958,7 @@ jobs:
       # and rewrites rows and mirrors each snapshot to the content store, and
       # can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3185,7 +3185,7 @@ jobs:
       # index columns and pushes the blob, and can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
         if: ${{ inputs.repair_mode == 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3356,7 +3356,7 @@ jobs:
 
       # Same read-write (append-only) role as the corpus job's.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3703,7 +3703,7 @@ jobs:
       # replaces stored document rows in the content store and the index, and
       # can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
