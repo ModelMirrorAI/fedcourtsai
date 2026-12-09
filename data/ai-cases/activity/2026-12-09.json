@@ -1,0 +1,66 @@
+{
+  "available": [
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-12-07",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "documents": 1,
+      "entry_id": 488229846,
+      "entry_number": 2671,
+      "kind": "unsealed",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/69879510/2671/in-re-openai-inc-copyright-infringement-litigation/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-12-07",
+      "docket_id": 68117049,
+      "docket_number": "1:23-cv-11195",
+      "documents": 1,
+      "entry_id": 488229850,
+      "entry_number": 1925,
+      "kind": "unsealed",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/68117049/1925/the-new-york-times-company-v-microsoft-corporation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-09",
+  "entries": [
+    {
+      "case": "M.L. v. Altman (Tumbler Ridge shooting suits)",
+      "category": "product-liability",
+      "court": "cand",
+      "date_filed": "2026-12-08",
+      "docket_id": 75049497,
+      "docket_number": "3:26-cv-12826",
+      "entry_id": 488308947,
+      "entry_number": 19,
+      "kind": "complaint",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/75049497/19/nk-v-altman/"
+    },
+    {
+      "case": "M.L. v. Altman (Tumbler Ridge shooting suits)",
+      "category": "product-liability",
+      "court": "cand",
+      "date_filed": "2026-12-08",
+      "docket_id": 75048637,
+      "docket_number": "3:26-cv-12820",
+      "entry_id": 488308986,
+      "entry_number": 19,
+      "kind": "complaint",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/75048637/19/ml-v-altman/"
+    }
+  ],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}
