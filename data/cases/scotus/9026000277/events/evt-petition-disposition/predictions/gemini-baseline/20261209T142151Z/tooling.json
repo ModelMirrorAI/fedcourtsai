@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000277",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener",
+    "websearch",
+    "web_fetch"
+  ],
+  "helpful": [
+    "context.json cert_anchor and cert_amicus_line",
+    "staged cert filings and D.C. Circuit opinion",
+    "related Vide docket 26-298.json",
+    "metrics/statpack.md",
+    "CourtListener search_document on Whitman and Michigan v. EPA",
+    "websearch and web_fetch for unstaged OSG brief in support"
+  ],
+  "gaps": [
+    "Document provisioner did not stage the Oct 2, 2026 'Brief of Federal Respondents in support filed' party response (likely because the BIO selector matches 'in opposition' but not respondent briefs 'in support')",
+    "fedcourts query lacks salience-band or originating-court filters for pulling narrow cert-stage reference classes"
+  ],
+  "notes": "Provisioned inputs were comprehensive except for the unstaged Solicitor General party brief in support of certiorari, which was cleanly recoverable from justice.gov/osg in forward mode."
+}
