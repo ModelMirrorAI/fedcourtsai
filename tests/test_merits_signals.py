@@ -115,6 +115,15 @@ def test_partial_support_is_excluded_from_the_arms_of_its_filers_side(text: str)
         "Brief of  Federal Respondent supporting reversal filed.",
         "Brief of respondent State of California in support of vacatur filed.",
         "Brief of respondent United States Supporting Vacatur filed. (Corrected).",
+        # A partial confession, in each spelling of the part. The first is a
+        # real docket phrasing, from 25-1017.
+        "Brief of respondents Arizona, et al. in partial support of reversal filed.",
+        "Brief of respondent State of California in partial support of vacatur filed.",
+        "Brief of respondent United States in partial support of the reversal filed.",
+        "Brief of respondent United States partially supporting reversal filed.",
+        "Brief of respondents Arizona, et al. partially supporting vacatur filed.",
+        "Brief of respondent United States supporting reversal in part and affirmance "
+        + "in part filed.",
     ],
 )
 def test_a_respondent_confessing_error_does_not_date_the_briefed_moment(text: str) -> None:
@@ -148,6 +157,27 @@ def test_a_confession_of_error_is_dated_by_the_adverse_co_respondent() -> None:
         ("Jul 8 2025", "Brief of respondent Moab Partners, L.P. filed. (Distributed)"),
     )
     assert respondent_brief_date(payload, granted_on=GRANT) == date(2025, 7, 8)
+
+
+def test_a_partial_confession_is_dated_by_the_adverse_co_respondent() -> None:
+    # The 25-1017 shape: aligned respondents file on the petitioner's schedule,
+    # one of them "in partial support of reversal", and the respondents
+    # defending the judgment file weeks later.
+    payload = _docket(
+        ("Jun 2 2025", "Brief of petitioner Acme Corp. filed."),
+        ("Jun 2 2025", "Brief of respondent United States in support of petitioner filed."),
+        (
+            "Jun 2 2025",
+            "Brief of respondents Arizona, et al. in partial support of reversal filed.",
+        ),
+        ("Jul 8 2025", "Brief of respondents Mi Familia Vota, et al. filed. (Distributed)"),
+    )
+    assert respondent_brief_date(payload, granted_on=GRANT) == date(2025, 7, 8)
+
+
+def test_an_appointed_amicus_partly_confessing_error_does_not_date_the_moment() -> None:
+    text = "Brief of Court-appointed amicus curiae in partial support of reversal filed."
+    assert not is_appointed_amicus_merits_brief(text)
 
 
 @pytest.mark.parametrize(
@@ -353,6 +383,9 @@ def test_the_confession_of_error_reply_is_still_a_reply() -> None:
     for text in (
         "Reply of respondents in support of reversal filed.",
         "Reply of respondent United States in support of vacatur filed.",
+        # The partial spellings are replies on the same reading.
+        "Reply of respondents Arizona, et al. in partial support of reversal filed.",
+        "Reply of respondent United States partially supporting vacatur filed.",
     ):
         assert is_respondent_merits_reply(text)
 

@@ -35985,3 +35985,135 @@ freeze commit is recorded here.
   close. The other round on `main` since the merge (run id
   `20261208T014323Z`) is the `ai-watchlist-v1` trial slice's and is outside
   these lines.
+- **A respondent's brief in partial support of reversal no longer dates the
+  briefed moment; recorded 2026-12-09.** A **provisioning-cutoff** change
+  with a harness boundary, recorded ahead of the promotion that carries it.
+
+  **Why.** The entry *A respondent's brief confessing error no longer dates
+  the briefed moment* (2026-10-22) refuses a respondent's brief "in support
+  of" or "supporting" reversal or vacatur, and names a partial confession as
+  refused with the rest. Its pattern read the part only where it follows the
+  relief ("supporting reversal in part and affirmance in part"). An entry
+  that puts it first, "in partial support of reversal", matched nothing, so
+  that brief still opened the briefed moment. The `merits-brief-partial-support`
+  entry (2026-10-11) reads "in partial support of" only before a party.
+
+  Observed on 25-1017 (`scotus/73281056`), the docket that entry measured.
+  Its stored snapshots through `2026-11-13` carry the entry "Brief of
+  respondents Arizona, et al. in partial support of petitioner filed."
+  (Aug 28 2026), which the 2026-10-11 change refuses. Its snapshots from
+  `2026-11-21` on carry the same day's entry as "… in partial support of
+  reversal filed.", which nothing refused. At the read below the row's
+  `merits_brief_filed` and its open `evt-brief-judgment`'s `opened_at` are
+  both `2026-08-28`, and the three respondent groups defending the judgment
+  filed on `2026-10-13`. Whether the stored date read `2026-10-13` between
+  those snapshots was not read.
+
+  **What moved.** Only `merits_signals._CONFESSION_OF_ERROR_RE`, which now
+  reads "in partial support of" before reversal or vacatur as it reads "in
+  support of". "Partially supporting reversal" and "supporting reversal in
+  part" were already refused, and fixtures now pin them. Two predicates read
+  the pattern, `is_respondent_merits_brief` and
+  `is_appointed_amicus_merits_brief`, and through them
+  `respondent_brief_date` and the consolidated member's borrow
+  (`member_respondent_brief_date`). What stays: all four merits arms of the
+  selector and the `document-backfill` gap floor. The exclusion is
+  moment-only, as the 2026-10-22 entry made it, so a brief in partial support
+  of reversal is still stored and provisioned as `merits-brief-respondent`,
+  its description the entry's own text. The reply arms do not read the
+  pattern, so "Reply of respondents … in partial support of reversal filed."
+  is still the respondent's merits reply.
+
+  No prompt byte and no registry field other than the boundary row moves, so
+  no digest moves: `uv run fedcourts process-digest --all` prints `proc-v26`
+  with the six digests `18ec4503…` (claude-baseline), `55ec224e…`
+  (codex-baseline), `e99894c6…` (gemini-baseline), `2280693e…`
+  (claude-judge), `cd5c6c02…` (codex-judge) and `ebcdf153…` (gemini-judge),
+  and the six `ai-watchlist-v1` digests, identical with and without the
+  change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  when a predict cell's briefed moment opens under unchanged digests. It is
+  composition, not a cut, as for `merits-brief-confession-of-error`: the
+  pooled default and the paired figure keep both sides and list each engine's
+  `n` before and after. It cuts only a figure that reads its own effect, such
+  as a briefed-moment lead time. A cert-stage cell and the merits grant
+  moment read no merits brief, so neither is affected.
+  - **The registry row** is `merits-brief-partial-confession-of-error`: every
+    predictor, reach `granted dockets`, gradual, since the moved date reaches
+    a docket only through a later poll. It is registered **pending** in the
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration. Its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+
+  **How a stored date moves.** As the `merits-brief-partial-support` entry
+  states it: the live poll re-derives `merits_brief_filed` on a pending
+  docket, a fresh non-null parse overwrites it, and the events upsert takes
+  the new `opened_at` on an open event. The change can move a date only
+  later or leave it unset, never earlier.
+
+  **The population.** Measured read-only on 2026-12-09 over the pulled blob,
+  with the script in the carrying PR's description. The blob is
+  `origin/main`'s pointer at `29b805b10`, sha256
+  `5da8814869f64b406387516326b4652e8720bc26d837796ef6585d0a57a5656a`. Its
+  newest pull stamp is 2026-12-09 and its newest stored snapshot row is
+  2026-07-13. The content store is in split mode, and each docket's latest
+  snapshot was read from the per-case store: all 1,288 granted live-slice
+  SCOTUS rows had one.
+  - **Entries.** One post-grant entry on one docket spells a part before
+    reversal or vacatur: the 25-1017 entry above. It is read by the
+    selector's respondent-brief predicate and by no other.
+  - **A stored date that moves.** `respondent_brief_date` moves on that one
+    docket, from `2026-08-28` to `2026-10-13`, and on no other. The docket is
+    pending (argued `2026-12-08`), with a latest snapshot of `2026-12-08` and
+    a last poll of `2026-12-08`, so the first post-change poll moves the
+    column and the open event's `opened_at`.
+  - **No decided docket moves**, so none keeps a stale stored date.
+
+  **The cells already run on 25-1017.** Its `evt-brief-judgment` holds the
+  three counted cells the 2026-10-11 entry names, from run
+  `20261004T201824Z`, one each for `claude-baseline`, `codex-baseline` and
+  `gemini-baseline`, under their `proc-v8` digests with `pipeline_sha`
+  `c92dea4c1` and `context.cutoff` `2026-08-29`. They are before this
+  boundary on the side test, and that entry's paragraph on them stands
+  unchanged: mis-conditioned, not leaked, and re-owed by no current rule.
+  Its `evt-argument-judgment` holds three cells from run `20261208T230655Z`
+  (`proc-v26`, `pipeline_sha` `ff5ff1901`), also before the boundary. They
+  were provisioned with the 2026-08-28 brief as `merits-brief-respondent`,
+  and a cell provisioned after the change is given the same brief, since the
+  selector does not move. Which brief that kind should hold on a docket with
+  adverse co-respondents, and what becomes of the cells already run, are
+  not decided by this entry.
+
+  **What does not move.** No base rate re-prices and no membership rule
+  moves. Which dockets carry a briefed moment does not change: the one
+  affected docket keeps its moment at a later date. No scored figure moves.
+  No skill movement is predicted, and a movement in **either** direction
+  across this boundary may not be read as a model effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.pipeline.merits_signals
+    import is_respondent_merits_brief as f; print(f('Brief of respondents
+    Arizona, et al. in partial support of reversal filed.'))"` prints
+    `False`;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - after the first post-promotion poll of the docket, over a fresh
+    `fedcourts corpus-pull` with no replay clock set, `uv run fedcourts query
+    --court scotus --docket-number 25-1017` shows `merits_brief_filed`
+    `2026-10-13`, quoted beside the `fedcourts corpus-info` vintage;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('merits-brief-partial-confession-of-error' in {b.name for b in
+    H})"` prints `True`.

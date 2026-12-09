@@ -742,7 +742,9 @@ the docket form, so one function serves both lanes:
   questions. The two readings part once more over a respondent **confessing
   error** ("Brief of respondent United States supporting vacatur filed."): the
   selector stores it as the respondent's brief, its description saying which
-  way it argues, but it does not date the briefed moment. That moment opens on
+  way it argues, but it does not date the briefed moment. A partial confession
+  ("in partial support of reversal", "partially supporting vacatur") is read
+  the same way. That moment opens on
   the brief that defends the judgment instead, an adverse co-respondent's or a
   Court-appointed amicus's ("Brief of Court-appointed amicus curiae in support
   of the judgment below filed."), whichever is filed first. An appointed
