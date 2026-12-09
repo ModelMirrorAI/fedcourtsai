@@ -25002,8 +25002,9 @@ freeze commit is recorded here.
   **What was wrong.** The commit `19bb840da` (2026-12-04), a branch commit of
   the change that registered `proc-v25`, took this file from 23,965 lines to
   35,129. Besides its edits to that change's own entry at the bottom, it
-  inserted 11,150 lines in the middle of the `proc-v21` entry (the one recorded 2026-11-11),
-  after that entry's first 64 lines. The inserted lines were:
+  inserted 11,150 lines in the middle of the `proc-v21` entry (the one
+  recorded 2026-11-11), after that entry's first 64 lines. The inserted
+  lines were:
   - 26 lines of a draft of the `proc-v25` entry's paragraph on what is
     verified at registration, which belong to no entry where they stood; and
   - 11,124 lines that repeat, byte for byte, the 11,124 lines that stood
