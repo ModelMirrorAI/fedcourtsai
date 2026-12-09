@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/73281006",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "The September 29 order authorized a respondent sur-reply on the move, and the December 2 docket entry links the filed brief. The document manifest has no corresponding text. I read the linked Supreme Court PDF for the City's final argument on mootness and preservation."
+    }
+  ]
+}

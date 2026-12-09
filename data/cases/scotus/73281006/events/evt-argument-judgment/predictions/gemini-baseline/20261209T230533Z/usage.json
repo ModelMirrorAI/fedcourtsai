@@ -1,0 +1,50 @@
+{
+  "actor_id": "gemini-baseline",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 3382673,
+  "case_id": "scotus/73281006",
+  "created_at": "2026-12-09T23:05:33Z",
+  "engine": "gemini",
+  "engine_version": "0.72.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 10.0826986,
+  "event_id": "evt-argument-judgment",
+  "input_tokens": 2027531,
+  "model": "gemini-4-carbon",
+  "output_tokens": 64802,
+  "pipeline_sha": "516737fd93ca867559c5b32a1126471b77ac454d",
+  "post_run_poll": {
+    "docket_number": "25-965",
+    "polled_at": "2026-12-09T23:23:30.160370Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "25-965",
+    "polled_at": "2026-12-09T23:09:08.548118Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261209T230533Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gemini-4-carbon"
+  ]
+}
