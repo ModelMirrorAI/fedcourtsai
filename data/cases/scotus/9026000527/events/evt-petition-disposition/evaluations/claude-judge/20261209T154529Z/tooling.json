@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000527",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "file reads"
+  ],
+  "helpful": [
+    "statpack-at made it possible to check candidates' quoted base-rate cuts against the build they actually read rather than the committed pack"
+  ],
+  "gaps": [
+    "The snapshot a candidate read (2026-11-05) is not staged, so a candidate's misquoted docket dates can only be checked against the decided-docket snapshot"
+  ],
+  "notes": "Straightforward cert denial; all three candidates called it."
+}

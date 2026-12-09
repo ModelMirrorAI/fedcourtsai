@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "The availability of Tax Court review matters nationwide to whistleblowers whose tips the IRS screens. The judgment concerns the narrow interval between internal referral and an investigation of a taxpayer. The petition identifies no conflicting rule in another circuit, and the denial leaves the D.C. Circuit's rule in place."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000598",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.0015,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:19:56.985627Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All ten calls in the November 22 forward log have captured results. The queries inspect the provisioned filings and docket, then sample recent grants without searching for this petition. The rationale treats the December 4 conference as pending. Neither the log nor the prose shows this petition\u2019s December 7 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 17 distribution set the December 4 conference. The next docket entry, dated December 7, reads \u201cPetition DENIED.\u201d The outcome records one distribution in all.",
+        "claim": "The Court will issue a bare denial on the order list following the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 13 waiver remained the last entry concerning the government's response. The docket proceeds from the first distribution to denial, and outcome.json records no CVSG date. The final distribution count is one.",
+        "claim": "The first distribution will be the only one, with no intervening call for the waived response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 13 waiver remained the last entry concerning the government's response. The docket proceeds from the first distribution to denial, and outcome.json records no CVSG date.",
+        "claim": "The Court will issue no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. It selected no question for review and issued no merits ruling or remand.",
+        "claim": "If granted, review would be limited to the first question as reformulated around referral without action against a taxpayer.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 entry consists solely of \u201cPetition DENIED.\u201d The outcome also records noted_dissent_from_denial as false.",
+        "claim": "There will be no separate writing on denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261122T141632Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:19:56.985627Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

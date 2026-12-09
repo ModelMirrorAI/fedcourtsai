@@ -1,0 +1,1 @@
+No retrieval beyond the provisioned inputs. (Rebuilt historical statpack build `886549a3ac32` via local `uv run fedcourts statpack-at` against `origin/main` into `/tmp/statpack-at/` to verify prediction-time `sal-v4` base-rate references.)
