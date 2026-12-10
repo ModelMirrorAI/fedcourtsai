@@ -6,7 +6,7 @@ event_id: evt-brief-response-disposition
 kind: brief
 moment: response-filed
 opened_at: '2026-12-09'
-resolved: false
+resolved: true
 schema_version: '1.0'
 stage: interim
 title: Willie Seth Crain, Jr. v. Richard Comerford, Secretary, Florida Department
