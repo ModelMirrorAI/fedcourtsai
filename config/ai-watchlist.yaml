@@ -326,6 +326,7 @@ state_cases:
     added: 2026-11-29
     entries:
       - {date: 2026-09-29, kind: complaint}
+      - {date: 2026-11-23, kind: motion, motion: dismiss}
 
   - name: Raine v. OpenAI
     court: ca-super-sf
