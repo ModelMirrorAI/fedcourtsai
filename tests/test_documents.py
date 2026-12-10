@@ -1993,6 +1993,27 @@ def test_a_lead_entry_naming_no_filer_is_not_borrowed() -> None:
     assert KIND_MERITS_BRIEF_PETITIONER not in refs
 
 
+def test_a_member_borrows_its_respondents_sur_reply_from_the_lead() -> None:
+    member = _member_of("25-501", "Brightwater Collective", "Ellery Vance")
+    lead = _lead_with(
+        "Sur-reply of respondent Ellery Vance filed.  VIDED. (Distributed)",
+        "Sur-reply of respondents Northgate Mutual, et al. filed.",
+    )
+    refs = {r.kind: r.url for r in select_documents(member, lead=lead)}
+    assert refs[KIND_MERITS_REPLY_RESPONDENT] == "https://www.supremecourt.gov/lead-0.pdf"
+    # A sur-reply of a party the member does not serve is another docket's.
+    other = _lead_with("Sur-reply of respondents Northgate Mutual, et al. filed.")
+    assert KIND_MERITS_REPLY_RESPONDENT not in {
+        r.kind for r in select_documents(member, lead=other)
+    }
+
+
+def test_the_filer_clause_of_a_sur_reply_is_its_party() -> None:
+    assert documents_module._filer_tokens(
+        "Sur-reply of respondent Ellery Vance filed."
+    ) == documents_module._filer_tokens("Reply of respondent Ellery Vance filed.")
+
+
 # --- extraction -------------------------------------------------------------------
 
 

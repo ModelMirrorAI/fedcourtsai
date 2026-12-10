@@ -338,6 +338,21 @@ def test_the_petitioners_reply_is_read_from_its_entry(text: str) -> None:
     assert not is_respondent_merits_reply(text)
 
 
+@pytest.mark.parametrize(
+    ("text", "respondent"),
+    [
+        # A sur-reply the Court's briefing schedule allowed is that side's reply.
+        ("Sur-reply of respondents City of Springfield, Ohio, et al. filed.  (Distributed)", True),
+        ("Surreply of respondent Coastal Freight Lines filed.", True),
+        ("Sur reply brief for the respondents filed.", True),
+        ("Sur-reply of petitioner Acme Corp. filed.", False),
+    ],
+)
+def test_a_sur_reply_is_read_as_the_sides_reply(text: str, respondent: bool) -> None:
+    assert is_respondent_merits_reply(text) is respondent
+    assert is_petitioner_merits_reply(text) is not respondent
+
+
 def test_the_respondents_reply_is_read_on_the_same_terms() -> None:
     # The rarer side — a cross-petition, or a judgment the Court appointed an
     # amicus to defend — read rather than left out, so neither side is reached
@@ -359,10 +374,14 @@ def test_the_respondents_reply_is_read_on_the_same_terms() -> None:
         "Reply of petitioners in support of motion for divided argument filed.",
         "Reply of respondent in support of motion to expedite consideration filed.",
         "Reply of petitioner in support of application for a stay filed.",
-        # Recorded under counsel's own name rather than a party's — unreachable by
-        # any party-word anchor, and left unfetched rather than guessed at.
+        # Recorded under the filer's name with no side word: unreachable by
+        # any party-word anchor, so the text alone places nothing.
         "Reply of AT&T, Inc. and Verizon Communications Inc. filed (April 13, 2026).",
         "Reply letter (No. 21-1596) filed.",
+        # A sur-reply on collateral practice, in the Clerk's spellings.
+        "Sur-reply in support of suggestion of mootness filed by respondents Washington, et al.",
+        "Sur-reply letter regarding respondents lodging proposal filed by petitioner.",
+        "Sur-reply of respondents in support of motion for divided argument filed.",
         # A party replying in support of its opponent is real advocacy, but not
         # that side's own — excluded on the same reading its brief is.
         "Reply of respondent United States in support of petitioner filed.",
