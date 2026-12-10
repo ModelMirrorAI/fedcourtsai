@@ -370,3 +370,13 @@ state_cases:
       - {date: 2026-10-07, kind: complaint}
       - {date: 2026-11-18, kind: complaint}
       - {date: 2026-12-01, kind: motion, motion: dismiss}
+
+  - name: Wan v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-26-642471"
+    category: product-liability
+    why: Wrongful-death claims over medication advice ChatGPT gave, filed as an add-on to the coordinated ChatGPT cases.
+    developers: [OpenAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-27, kind: complaint}
