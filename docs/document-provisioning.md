@@ -218,7 +218,9 @@ Each of these is stated, with its reason, where the code makes the choice:
   stand between "rehearing" and "en banc" ("by the panel and the Court"). An
   order whose text negates the grant and states no other (a poll order
   reciting that the court voted against granting rehearing) is read as a
-  denial. Where the entries read as a grant and the SCOTUS docket states a
+  denial. A denial order that lists the judges who would grant rehearing en
+  banc is read as a denial with a dissent noted; a judge's note about panel
+  rehearing alone is not one. Where the entries read as a grant and the SCOTUS docket states a
   rehearing denial, the record states both and says to check the order.
   Where the court published an opinion cluster on the day rehearing
   was disposed of and no entry names a dissent, the record names the cluster

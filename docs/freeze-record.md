@@ -25090,3 +25090,112 @@ freeze commit is recorded here.
   git show origin/main:docs/freeze-record.md | grep '^- \*\*' | sort | uniq -d | wc -l
   git show origin/main:docs/freeze-record.md | grep -c '^- \*\*`proc-v21`, a cell forecasts'
   ```
+- **A denial of rehearing en banc that lists the judges who would grant it
+  is read with a dissent noted; recorded 2026-12-10.** A **provisioning**
+  change with a harness boundary, recorded ahead of the promotion that
+  carries it.
+
+  **Why.** A predictor flagged, in predict run `20261209T142151Z`
+  (`scotus/9026000536`), that the petition appendix records five judges who
+  would have granted rehearing en banc while the staged
+  `lower-court-docket.txt` reads "dissent noted: none in the entries read".
+  Read from CourtListener on 2026-12-10: the Eighth Circuit dockets the
+  denial as one order that denies the petition and then lists the judges
+  who "would grant the petition for rehearing en banc", with no dissent
+  word (docket 69136322, entry 465305700). `decision_below.read_entry` read
+  the denial and noted a dissent only on a dissent word.
+
+  **What moved.** In `pipeline.decision_below.read_entry`, on an entry read
+  as a denial of rehearing en banc, a judge's note that he or she `would
+  grant` or `would have granted` is a dissent from the denial where the
+  rest of its clause, up to the next full stop or semicolon, names en banc,
+  or where the clause names neither en banc nor the panel and the entry
+  names no panel. A note whose clause names the panel and not en banc is a
+  vote on panel rehearing and notes nothing, and neither does a bare note
+  on an order that also rules on panel rehearing. The note still states no
+  grant and no denial, and on a grant order it notes no dissent. The stored
+  record's wording is unchanged: such a case reads "dissent noted: yes".
+
+  No request is added. No prompt byte and no field a digest reads moves:
+  `uv run fedcourts process-digest --all` prints `proc-v26` with the
+  Court's six digests and `ai-watchlist-v1` with the six trial digests,
+  byte-equal with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change alters
+  what a cert or merits predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `lower-court-en-banc-would-grant-dissent`. It
+    applies to every predictor, and its reach is `all`, because no narrower
+    registered reach names petitions from the federal courts of appeals. It
+    is **gradual**: a stored row changes only when the fill walks its case,
+    on arrival, once its stamp is 30 days stale, or after `run-repair`'s
+    `decision-below-reread` pass clears the stamp. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`),
+    under the 2026-10-14 merge-stamping declaration, and its `merge` and
+    `at` stay null until the promotion merge that carries it to `main`
+    stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case was walked again still reads the earlier rows, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** Read from blob
+  `a836b90fa281f07948ba18dbf714bad1b6dad2c9ccfef569063ac4856e50a759` (newest
+  pull 2026-12-10, newest stored snapshot row 2026-07-13; `main`'s pointer)
+  and the case store on 2026-12-10.
+  - 760 SCOTUS rows carry a fill stamp, and 699 of them hold a
+    `lower-court-docket` row. The stored disposition is `denied` on 137 and
+    `granted` on none; 284 carry a reading with no disposition, and 278
+    carry no reading.
+  - Of the 137, 35 already note a dissent. The other 102 were compared: for
+    each, the entries of its CourtListener dockets filed between the
+    earliest and the latest entry its stored reading cites were read with
+    the reader before and after the change (101 dockets, all of them
+    answered, 698 entries).
+  - 5 cases hold an entry the two readers read differently, each an Eighth
+    Circuit style order that denies rehearing en banc and names the judges
+    who would grant it in so many words: `scotus/9026000536` (pending), and
+    `scotus/72470872`, `scotus/72479536`, `scotus/72485497` and
+    `scotus/73275194`, each of which the Court has since granted, vacated
+    and remanded. Their stored dissent lines read "none in the entries
+    read" on two, "not found" on two and "no" on one. On each the changed
+    entry reads as a denial with a dissent.
+  - Not compared: rows with no stored denial, which the change cannot move,
+    since it adds a dissent only to an entry already read as a denial; and
+    entries outside the dates a stored reading cites.
+
+  **What the change does not reach.** A case whose rows predate this change
+  keeps them until the fill walks it again. The five cases' stamps are
+  dated 2026-11-10 to 2026-12-09; the `decision-below-reread` pass, run
+  over them by the maintainer after the promotion that carries this change,
+  brings their walks forward, and a dry run of it over this blob reports
+  all five as `clear`. A denied or decided petition is not walked again.
+  The reading remains a pattern match over clerks' text. A vote for
+  rehearing recorded in other words ("voted to rehear", "in favor of
+  rehearing") notes no dissent, and neither does a bare "would grant the
+  petition" on an order that also names panel rehearing.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a
+  movement in **either** direction across this boundary may not be read as a
+  model effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_decision_below.py -k "would_grant"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - reading CourtListener docket 69136322's entry 465305700 through
+    `decision_below.read_entry` gives `denied=True` and `dissent=True`;
+  - once the fill has walked `scotus/9026000536` again after the promotion,
+    its `lower-court-docket` row reads "dissent noted: yes";
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('lower-court-en-banc-would-grant-dissent' in {b.name for b in H})"`
+    prints `True`.

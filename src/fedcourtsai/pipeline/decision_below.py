@@ -107,7 +107,9 @@ entry that drove it cited by number and date. A motion about the *time* to
 petition is not a petition, and its grant is not a grant of rehearing. A
 grant word the text negates is a denial where the text states no other
 grant: a poll order recites that the court voted against granting rehearing.
-A judge's note that he or she would grant is neither a grant nor a denial.
+A judge's note that he or she would grant is neither a grant nor a denial;
+on an order that denies rehearing en banc it is a dissent from the denial,
+unless the note is about panel rehearing alone.
 Where the entries read as a grant and the
 SCOTUS docket states a rehearing denial, the docket record says both. A
 positive reading is a fact about the entries read; a negative one is reported
@@ -288,6 +290,12 @@ _NOT_GRANTED_RE: Final = re.compile(
 # A judge's note that he or she "would grant" rehearing: not the court's
 # grant, and not by itself the court's denial.
 _WOULD_GRANT_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b", re.I)
+# The same note with the rest of its clause, which says what the judge would
+# grant ("would grant the petition for rehearing en banc", "would grant the
+# petition for panel rehearing").
+_WOULD_GRANT_CLAUSE_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b[^.;]*", re.I)
+_EN_BANC_WORDS_RE: Final = re.compile(r"\ben\s*banc\b", re.I)
+_PANEL_RE: Final = re.compile(r"\bpanel\b", re.I)
 # "Rehearing en banc denied" / "en banc is ordered": the disposition stated on
 # the phrase itself, which reads as one even beside a petition word (a mandate
 # entry recites the petition it follows).
@@ -741,6 +749,26 @@ def _states_denial(text: str) -> bool:
     return bool(_NOT_GRANTED_RE.search(text)) and not _states_grant(text)
 
 
+def _would_grant_en_banc(text: str) -> bool:
+    """Whether a judge's note says he or she would grant rehearing en banc.
+
+    A court can record the judges who voted for rehearing in the denial order
+    itself ("Judge Roe and Judge Poe would grant the petition for rehearing
+    en banc"). The note counts where its clause names en banc. A clause that
+    names the panel and not en banc is a vote on panel rehearing. A clause
+    that names neither ("would grant the petition") counts only where the
+    entry names no panel, since an order that denies both petitions does not
+    say which one such a note is about.
+    """
+    panel_named = bool(_PANEL_RE.search(text))
+    for clause in _WOULD_GRANT_CLAUSE_RE.findall(text):
+        if _EN_BANC_WORDS_RE.search(clause):
+            return True
+        if not panel_named:
+            return True
+    return False
+
+
 def read_entry(text: str) -> _EntryReading:
     """What one docket entry's text says about rehearing en banc.
 
@@ -752,7 +780,9 @@ def read_entry(text: str) -> _EntryReading:
     word; a petition otherwise. A negated grant (``voted against granting``,
     ``will not be reheard``) is a denial where the text states no other grant,
     and a judge's note that he or she would grant is neither. A dissent counts
-    only on a disposition, where it is a dissent from the order.
+    only on a disposition, where it is a dissent from the order: a dissent
+    word, or on a denial a judge's note that he or she would grant rehearing
+    en banc.
     """
     if not _EN_BANC_RE.search(text) or _TIME_MOTION_RE.search(text):
         return _EntryReading()
@@ -764,7 +794,8 @@ def read_entry(text: str) -> _EntryReading:
         or ((denied or granted) and not _PETITION_RE.search(text))
     )
     if is_order and (denied or granted):
-        return _EntryReading(denied=denied, granted=granted, dissent=bool(_DISSENT_RE.search(text)))
+        dissent = bool(_DISSENT_RE.search(text)) or (denied and _would_grant_en_banc(text))
+        return _EntryReading(denied=denied, granted=granted, dissent=dissent)
     return _EntryReading(petition=bool(_PETITION_RE.search(text)))
 
 
