@@ -61,6 +61,7 @@ from . import (
     cert_backtest,
     claude_auth,
     cleanup,
+    contest,
     contexts_due,
     corpus,
     corpus_check,
@@ -659,6 +660,7 @@ from .schemas import (
     ClaimScoreBlock,
     ClaimScoreBoard,
     ConferenceBucket,
+    ContestForecast,
     CorpusServiceRequests,
     CorpusValidation,
     CountedConferenceTotal,
@@ -19805,6 +19807,82 @@ def daily_digest(
         write_text(out, body)
     else:
         typer.echo(body, nl=False)
+
+
+@app.command("contest-forecast")
+def contest_forecast(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Output path (default: <data_root>/contest/<contest>/contest-forecast.json)."
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Print the forecast and its changes; write nothing.")
+    ] = False,
+) -> None:
+    """Build a contest's forecast: one probability per mapped, reviewed question.
+
+    A separate product from the canonical ledger (``fedcourtsai.contest``): each
+    number is the unweighted mean, across the SCOTUS predictors holding one, of
+    each predictor's newest committed merits-stage forecast of the mapped case,
+    taken on the question's Yes side (rule ``contest-mean-v1``). A question
+    whose mapping is unreviewed or reviewed as ``match: none``, whose case has a
+    merits outcome, or that fewer than two predictors forecast is listed with
+    its status and no number.
+
+    Ledger-only and offline: it reads ``config/contest.yaml``,
+    ``config/predictors.yaml`` and ``data/cases/``, nothing from the contest
+    site, and stamps no clock, so a rebuild over an unchanged ledger reproduces
+    the file byte for byte. Prints one line per question, with what a reviewer
+    checks before entering it (the match, the inputs' judgment labels, a blend
+    of moments, a disclosed forecast exposure), then one line per number that
+    differs from the file already at the output path, which is the note a
+    refresh carries. Exits 2 on a contest the config does not name and 1 on a
+    reviewed mapping naming a case the ledger does not hold.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(f"contest-forecast: no contest {contest_id!r} in config/contest.yaml.", err=True)
+        raise typer.Exit(code=2)
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    try:
+        forecast = contest.build_contest_forecast(
+            found[0], data_root=settings.data_root, predictors=predictors
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-forecast: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    dest = out or contest.forecast_path(settings.data_root, contest_id)
+    previous = read_model(dest, ContestForecast) if dest.is_file() else None
+    for row in forecast.questions:
+        number = f"{row.percent_yes}% yes" if row.percent_yes is not None else "no entry"
+        checks = [f"match {row.match}"] if row.match is not None else []
+        if row.inputs:
+            checks.append("judgments " + "/".join(str(item.judgment) for item in row.inputs))
+        if row.mixed_moments:
+            checks.append("mixed moments")
+        if any(item.forecast_exposure for item in row.inputs):
+            checks.append("forecast exposure disclosed")
+        typer.echo(
+            f"{row.question_id}: {row.status}, {number}, {len(row.inputs)} predictor(s)"
+            + "".join(f", {check}" for check in checks)
+        )
+    changes = contest.forecast_changes(previous, forecast)
+    typer.echo(f"contest-forecast: {len(changes)} number(s) changed")
+    for line in changes:
+        typer.echo(f"  {line}")
+    if dry_run:
+        return
+    write_json(dest, forecast)
+    typer.echo(f"contest-forecast: wrote {dest}")
 
 
 @app.command("export-schemas")
