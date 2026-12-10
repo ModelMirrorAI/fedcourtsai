@@ -297,7 +297,7 @@ _WOULD_GRANT_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b", re.
 # stop that ends a sentence; the stop of an abbreviation ("U.S.", "Jr.") does
 # not end it.
 _WOULD_GRANT_CLAUSE_RE: Final = re.compile(
-    r"\bwould\s+(?:have\s+)?grant(?:ed)?\b((?:[^.;]|\.(?!\s+(?-i:[A-Z])|\s*$))*)", re.I
+    r"\bwould\s+(?:have\s+)?grant(?:ed)?\b((?:[^.;]|\.(?!\s+(?-i:[A-Z])|\s*\Z))*)", re.I
 )
 # What precedes a note that no judge made ("No judge would grant").
 _NO_JUDGE_RE: Final = re.compile(r"\b(?:no|none\s+of\s+the)\s+(?:\w+\s+){0,2}$", re.I)
