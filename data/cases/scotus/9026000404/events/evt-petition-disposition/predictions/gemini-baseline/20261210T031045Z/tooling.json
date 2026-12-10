@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000404",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "record/context.json",
+    "record/same-question.json",
+    "mcp_courtlistener",
+    "mcp_websearch"
+  ],
+  "helpful": [
+    "Pre-computed cert_anchor and cert_amicus_line in record/context.json gave immediate, verified prior-Term baselines.",
+    "Complete provisioned cert-stage filings (petition, combined PJM and SG/FERC briefs in opposition, reply brief, and D.C. Circuit majority and dissenting opinions in appendix.txt) allowed full assessment of both the Landgraf issue and the fraud/vehicle defects.",
+    "fedcourts query --docket-number over ranged corpus reads made it easy to pull five recent FERC cert petitions and check their distribution counts and dispositions."
+  ],
+  "gaps": [
+    "fedcourts query lacks a --party or --originating-court filter flag, so finding prior FERC cert petitions required locating docket numbers via CourtListener first and then querying each docket number via fedcourts query.",
+    "CourtListener opinion 11587953 (96 F.4th 390) carried search-indexed text snippets but returned empty text on read_document."
+  ],
+  "notes": "Forward-mode cert distribution cell; all provisioned inputs were clean and complete."
+}

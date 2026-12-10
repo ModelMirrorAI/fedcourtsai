@@ -1,0 +1,25 @@
+# Forecast of the Court's Handling and Disposition
+
+## Conference Trajectory and Relist Forecast
+
+The docket currently records **one distribution** (`Dec 09 2026: DISTRIBUTED for Conference of 1/8/2027`) and no prior relists. The Court will likely **relist the petition once** after the January 8, 2027 Conference (redistributing it for the January 15, 2027 Conference, or at most once more for January 22, 2027) before granting plenary certiorari in time for the April 2027 oral argument sitting. Under standard Roberts Court practice, mid-Term grants — including Solicitor General petitions — routinely draw one relist for clerk vehicle verification, and here a one-week relist also allows the Court to coordinate conference action with the companion Third Circuit petition in *Khalil v. Trump*, No. 26-530 (where cert briefing likewise closed in early December 2026). There is a minority chance the Court grants immediately out of the January 8 Conference without relisting to maximize April merits briefing time; conversely, if the Court holds *Suri* pending *Khalil* or *Department of Homeland Security v. D.V.D.*, No. 26-426, redistributing the petition for final disposition after the lead opinion issues will likewise produce at least one additional distribution entry.
+
+## Call for the Views of the Solicitor General (CVSG)
+
+The Court will **not** issue a CVSG. The Solicitor General of the United States is counsel of record for the federal petitioners and has already filed both the petition for a writ of certiorari and the December 8, 2026 reply brief.
+
+## Question Presented and Scope of Grant
+
+The Court will grant certiorari for plenary review on **the petition's single statutory question presented as written**: whether, notwithstanding 8 U.S.C. § 1252 — specifically §§ 1252(a)(5), 1252(b)(9), and 1252(g) — an alien detained pending removal proceedings may challenge that detention in a 28 U.S.C. § 2241 habeas petition based on constitutional claims that also go to the validity of his removal. The Court will either grant *Trump v. Suri* as the standalone vehicle or grant it alongside (consolidated or argued in tandem with) *Khalil v. Trump*, No. 26-530, so that both "removal-termination" and "detention-only" habeas prayers are before the Court together. It will not add the unpetitioned *Rumsfeld v. Padilla* territorial-jurisdiction/venue issue decided below, and if *Suri* is granted alone, respondent's Suspension Clause and First Amendment timing arguments will be litigated as constitutional-avoidance defenses to the statutory reading rather than through a Court-added constitutional question presented.
+
+## Plenary Review vs. Summary Disposition
+
+**Plenary briefing and oral argument** is substantially likelier than a summary disposition in the certiorari order. Summary reversal on the cert papers is ill-suited to an important, recurring statutory channeling issue that fractured this Court 3–2–3 in *Jennings v. Rodriguez*, 583 U.S. 281 (2018), and has produced lengthy published appellate opinions and dissents across the Second, Third, and Fourth Circuits. A summary grant, vacatur, and remand (GVR) is a secondary grant route that would materialize only if the Court declines plenary review in *Suri* in favor of holding it pending either *Khalil v. Trump*, No. 26-530 (granting *Khalil* alone), or *DHS v. D.V.D.*, No. 26-426 (argued December 9, 2026), and subsequently resolves the lead case in the Government's favor on a broad construction of §§ 1252(b)(9) and (g).
+
+## Separate Writings on the Certiorari Order
+
+On a plenary grant order, no Justice will author a separate writing. Should the Court instead deny certiorari — most plausibly out of reluctance to intervene in an interlocutory appeal from a bail order and All Writs Act anti-removal injunction while Board of Immigration Appeals review of the November 28, 2026 removal order remains ongoing — there is a substantial minority chance of a **dissent from the denial of certiorari** (or statement respecting denial), most likely authored by **Justice Thomas** or **Justice Alito** and joined by or co-authored with **Justice Gorsuch**, criticizing the Fourth Circuit's narrowing of § 1252(b)(9) and the ongoing judicial restraint on executive foreign-policy removal authority.
+
+## Conditional Merits Trajectory
+
+If granted, the Court's merits disposition will likely turn on the scope of 8 U.S.C. § 1252(b)(9)'s "arising from any action taken or proceeding brought to remove an alien" zipper clause rather than § 1252(g) alone, resolving the open question reserved by the *Jennings* plurality: whether a habeas petitioner whose challenge to discretionary detention under 8 U.S.C. § 1226(a) depends on the alleged unconstitutionality of the underlying decision to initiate removal under 8 U.S.C. § 1227(a)(4)(C)(i) raises a claim "arising from" removal actions that must be channeled into a court-of-appeals petition for review, or whether constitutional avoidance under the Suspension Clause preserves district-court § 2241 review for immediate punitive-detention claims that an immigration judge cannot adjudicate.

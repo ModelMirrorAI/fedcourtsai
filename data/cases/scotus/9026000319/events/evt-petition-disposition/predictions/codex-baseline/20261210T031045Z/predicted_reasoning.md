@@ -1,0 +1,5 @@
+I expect the Court to deny the Perrys’ petition without a separate writing. The docket shows one distribution, for January 8, 2027. My forecast is zero further distributions and no call for the Solicitor General’s views. The disagreement over which students must appear in person for testing makes a preliminary-injunction appeal a difficult place to settle the constitutional question.
+
+If the Court grants plenary review, I expect it to narrow the first question to whether a state may enforce its vaccination requirement against a religious objector in virtual public school while allowing children who learn at home under other arrangements to go unvaccinated. I expect it to leave the broader question about noncurricular requirements under *Mahmoud* for another case.
+
+Conditional on any grant, I favor a summary disposition (60%). The most likely route is to hold the petition for *St. Mary Catholic Parish v. Roy* and, if that decision changes the test for conditions on public benefits, vacate the Fourth Circuit’s judgment and send the case back for reconsideration. If the Court denies review and a Justice writes, Justice Alito is the likeliest author.

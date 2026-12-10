@@ -1,0 +1,3 @@
+The Court will deny the petition after the January 8 conference. The docket shows one distribution and no relists. I expect zero additional distributions, no request for the Solicitor General’s views, and no published dissent or statement from any Justice.
+
+If the Court grants review, I expect it to take the first question, limited to whether ownership and the traditional right to lease suffice to challenge a rental-duration restriction under the Due Process Clause. I would expect briefing and argument on that question. The separate dispute about the weight of the nuisance evidence is a weaker basis for review, and the record identifies no intervening ruling that calls for sending this case back.

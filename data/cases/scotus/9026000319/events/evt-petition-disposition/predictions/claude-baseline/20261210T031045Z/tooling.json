@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000319",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["Provisioned BIO and cert reply", "cert_amicus_line in context.json", "web search for the status of the related argued case"],
+  "gaps": ["decision-below.txt was not provisioned for this Fourth Circuit case", "no list of petitions currently held for a pending argued case"],
+  "notes": "An --era value of 'roberts' is rejected; the era vocabulary is decade tokens only."
+}
