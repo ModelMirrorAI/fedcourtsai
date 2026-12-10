@@ -1,0 +1,97 @@
+{
+  "big_case_rationale": "The order would directly affect one child's home and contact with his mother. Its wider significance would depend on the Court addressing conflicts between states\u2019 custody and protection orders.",
+  "big_case_score": 0.13,
+  "case_id": "scotus/9526000808",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.0005,
+        "Barrett": 0.0002,
+        "Gorsuch": 0.0004,
+        "Jackson": 0.0004,
+        "Kagan": 0.001,
+        "Kavanaugh": 0.0002,
+        "Roberts": 0.0002,
+        "Sotomayor": 0.0005,
+        "Thomas": 0.0006
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "interim-disposition",
+      "probability": 0.003
+    },
+    {
+      "claim_id": "response-requested-increment",
+      "probability": 0.009
+    },
+    {
+      "claim_id": "referral-increment",
+      "probability": 0.04
+    },
+    {
+      "claim_id": "amicus-increment",
+      "probability": 0.002
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": 0,
+    "band": null,
+    "band_refused": null,
+    "cert_amicus_briefs": null,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": 0,
+    "cut_kind": "arrival-position",
+    "cutoff": "2026-12-01",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 0,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": false,
+    "response_requested": false,
+    "salience_version": null,
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 4,
+      "sides": [
+        "Petitioner"
+      ]
+    },
+    "snapshot_date": "2026-12-01",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-09T15:10:18.747893Z",
+  "engine": "codex",
+  "event_id": "evt-motion-disposition",
+  "granted": 0,
+  "input_snapshot": "2026-12-01.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.003,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "label": "proc-v26",
+    "pipeline_sha": "404686c9a96500ebaad9257c68e361a95372f6a8",
+    "stamped_at": "2026-12-09T15:10:18.747893Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261209T142151Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

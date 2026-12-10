@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000426",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "metrics/statpack.md",
+    "record/argument-features.json",
+    "mcp:courtlistener",
+    "mcp:websearch",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "provisioned argument-transcript.txt and merits briefs",
+    "record/argument-features.json per-Justice turn/word decomposition",
+    "metrics/statpack.md grant-Term merits base rates and per-Justice vote tables",
+    "mcp:courtlistener opinion search and read_document",
+    "mcp:websearch fallback for OT2025 slip opinions lacking CourtListener html_with_citations"
+  ],
+  "gaps": [
+    "Petitioner's Dec. 1, 2026 merits reply brief ('Reply of Department of Homeland Security, et al. filed.') was on the snapshot docket but not staged as merits-reply-petitioner.txt",
+    "Several CourtListener opinion clusters (e.g. Mullin v. Doe 11549205/11347761) had snippets in search results but returned 'No text is available for this document' on read_document"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "notes": "Provisioned case documents were clean, non-truncated, and comprehensive; combining per-Justice counts in argument-features.json with the verbatim transcript was particularly effective because 60% of words spoken during Petitioner's turn came from the three stay-dissenting Justices."
+}

@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "One physician's DEA registration, stay pending an already-pending Third Circuit petition for review; fact-bound hearing-waiver dispute, no split asserted, no amicus, no response called for, denied by the Circuit Justice alone in ten days. Some administrative-law interest in DEA's implied-waiver practice, but low stakes beyond the applicant and his patients."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.8824740959894806,
+  "case_id": "scotus/9526000771",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.012014019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.012,
+          "Barrett": 0.002,
+          "Gorsuch": 0.009,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012014019934335403,
+    "total": 0.012014019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:27:18.666760Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction written 2026-12-02, before the 2026-12-05 resolution. Captured shell calls show provisioned-file reads, statpack reads and two corpus queries (a citation lookup for Hollingsworth and docket 23A349, Ohio v. EPA); the unobserved rows are the inner commands of those same batched shell calls. The 2024-06-27 retrieved_doc_date is the Ohio v. EPA row. No query sought 26A771's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "docket entry of Dec 05 2026 in record/snapshots/2026-12-08.json ('Application (26A771) denied by Justice Alito.'); outcome.json interim_signals",
+        "claim": "Justice Alito will deny the stay in a short order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied Dec 5, ten days after submission.",
+        "claim": "The denial comes within about two weeks of the November 25 submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied 'by Justice Alito'; outcome.json response_requested false and referred_to_court false.",
+        "claim": "Alito will act without calling for a response or referring the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json amicus_briefs 0; one-line docket denial.",
+        "claim": "No additional amicus briefs and no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261202T031011Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:27:18.666760Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

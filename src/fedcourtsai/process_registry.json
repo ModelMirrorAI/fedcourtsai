@@ -1801,8 +1801,8 @@
     },
     {
       "name": "merits-brief-partial-confession-of-error",
-      "merge": null,
-      "at": null,
+      "merge": "36c7e2a91924ab77cd089bfca63f42a5f37d4c2a",
+      "at": "2026-12-09T21:38:25Z",
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true

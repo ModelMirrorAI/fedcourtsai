@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4",
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "Pro se petition on a narrow Tax Court jurisdiction question under 26 U.S.C. 7623(b)(4) (review of IRS whistleblower award rejections where the IRS took no action). No split alleged, no amici, government waived response, denied without comment at first conference. Matters to tax-whistleblower practice; little reach beyond it."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000598",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.75,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0002,
+          "Barrett": 5e-05,
+          "Gorsuch": 0.001,
+          "Jackson": 0.0001,
+          "Kagan": 5e-05,
+          "Kavanaugh": 0.0001,
+          "Roberts": 5e-05,
+          "Sotomayor": 0.0001,
+          "Thomas": 0.0004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:19:10.639354Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, run 2026-11-22, before the 2026-12-07 resolution. Log shows many CourtListener searches, web searches and corpus queries on related cases (Li, Shands, Lissack, Zuch, Kennedy, the 2017 Meidinger petition) plus one search on the petitioner's own name. All rows are outcome_only (coverage 0.0), so results were not seen and this rests on the queries, the run date and the prose: the reasoning treats the petition as pending and cites nothing dated after the run. Earlier cert denials in other cases are legitimate forward signal. No sign the case was provisioned already decided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: distributed once (Nov 17, 2026) for the Dec 4, 2026 conference; 'Petition DENIED' Dec 7, 2026; outcome.json actual_disposition denied, distribution_count 1.",
+        "claim": "The Court will deny certiorari on the order list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.distribution_count = 1; no response-request entry after the Nov 13 waiver.",
+        "claim": "No call for a response, relist or hold; the petition is disposed of at its first conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "signals.cvsg_date null.",
+        "claim": "No CVSG, since the government is already a party.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; bare 'Petition DENIED.'",
+        "claim": "No Justice will note a dissent or file a statement, Justice Gorsuch included.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If granted, a GVR would be about three times likelier than plenary review, on a narrowed question 1 the Court would likely resolve for the Commissioner.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261122T141632Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:19:10.639354Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

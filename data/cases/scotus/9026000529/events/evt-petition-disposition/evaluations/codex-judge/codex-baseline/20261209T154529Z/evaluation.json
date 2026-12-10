@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:86f2abefec9e0321c5007631d1abc7bf17ab2188b12eda8f922d31c9905f9d14",
+  "big_case": {
+    "evaluator_score": 0.18,
+    "notes": "Becker is serving life without parole. The question concerns the exclusion of one exchange about the decedent\u2019s mental health at his court-martial. The petition identifies no competing rule that would govern evidence in other trials, and the denial leaves the governing law in place."
+  },
+  "brier_score": 0.000144,
+  "brier_skill_score": 0.9460311687568387,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": 0.002545342200949672
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.018,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0006,
+          "Barrett": 0.0004,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.005,
+          "Thomas": 0.0015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002545342200949672,
+    "total": 0.002545342200949672
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:03:35.173345Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 14 forward run preceded the December 7 denial. The initial file-name listing is disclosed, and the logged reads identify the November snapshot, earlier denials and Holmes. The uncaptured web queries concern general precedent. Neither the queries nor the rationale indicates access to Becker\u2019s disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry says only \u201cPetition DENIED.\u201d The outcome records a standard denial with no noted dissent.",
+        "claim": "The Court will deny certiorari, most likely without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 5 waiver and November 10 distribution are followed directly by the December 7 denial. The outcome counts one distribution.",
+        "claim": "The Court will act shortly after the December 4 conference with no response call or additional distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the outcome records no CVSG date.",
+        "claim": "The Court will proceed without a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial left both the framing of a granted question and the proposed merits path untested.",
+        "claim": "If review is granted, the Court will likely take the Rule 403 complete-defense question for plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261114T011216Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:03:35.173345Z"
+  },
+  "reasoning_quality": 0.96,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051654687623410474,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

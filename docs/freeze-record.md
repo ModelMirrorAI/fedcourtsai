@@ -24971,8 +24971,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-09` (merge
+  commit `36c7e2a91924ab77cd089bfca63f42a5f37d4c2a`, merged `2026-12-09T21:38:25Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run python -c "from fedcourtsai.pipeline.merits_signals
@@ -25079,8 +25079,8 @@ freeze commit is recorded here.
   entries of this file carry the same heading
   (`tests/test_freeze_record.py`).
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-09` (merge
+  commit `36c7e2a91924ab77cd089bfca63f42a5f37d4c2a`, merged `2026-12-09T21:38:25Z`).
 
   The runnable effect check once it is live. The first command prints `0`
   where it prints `105` before, and the second prints `1` where it prints

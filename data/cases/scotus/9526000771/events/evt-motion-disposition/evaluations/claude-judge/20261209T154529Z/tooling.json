@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000771",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged application text and the 2026-12-08 docket snapshot were enough to check each candidate's stated case facts and procedural forecasts."
+  ],
+  "gaps": [
+    "Candidates' MCP results were not captured in one log (outcome_only), so lower-court material a candidate retrieved could not be confirmed or refuted."
+  ],
+  "notes": "Interim cell, three candidates, all forward. No flags written."
+}

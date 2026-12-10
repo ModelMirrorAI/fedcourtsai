@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000426",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "Snapshot 2026-12-09.json includes a Dec 01 2026 docket entry 'Reply of Department of Homeland Security, et al. filed. (Distributed)' with main document PDF 26-426rb_DHS_v_DVD_reply_final.pdf, but merits-reply-petitioner.txt was not staged in record/documents/ (likely because the docket entry uses 'Reply of <Party> filed.' rather than 'Reply brief of petitioners...'). Impact on this post-argument cell is minimal because the complete Dec 09 2026 oral-argument transcript (including SG Sauer's opening and rebuttal) is provisioned."
+    }
+  ]
+}

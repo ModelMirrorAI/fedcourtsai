@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "Single court-martial murder conviction; fact-bound challenge to a Mil. R. Evid. 403 exclusion of two pages of the decedent's texts under Chambers/Holmes. Unpublished service-court opinion, CAAF denied review, no amici, SG waived response, denied at first conference without comment. Grave for the petitioner, negligible doctrinal or national reach."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.8475935013371546,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.0022245599991433606
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0022245599991433606,
+    "total": 0.0022245599991433606
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:55:13.717574Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, context.cutoff 2026-10-22, prediction created 2026-10-21; event resolved 2026-12-07). No retrieved_doc_date on or after resolution, no query for this case's docket or disposition, and the reasoning treats the petition as undecided with zero distributions. All rows captured. One web search, on the FY2024 NDAA amendment to 28 U.S.C. 1259 (general law, disclosed in retrieval.md); the rest are provisioned files and the committed statpack.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry Dec 07 2026 'Petition DENIED.'; outcome.json actual_disposition denied.",
+        "claim": "The Court will deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket Nov 05 2026: 'Waiver of right of respondent United States to respond filed.'; no response-requested entry.",
+        "claim": "The Solicitor General will most likely file a waiver; no call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "'DISTRIBUTED for Conference of 12/4/2026'; denied Dec 07 2026; distribution_count 1.",
+        "claim": "The petition will be distributed for a conference in roughly late November-December 2026 and denied at its first conference with no relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false.",
+        "claim": "No dissent from or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261021T191329Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:55:13.717574Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

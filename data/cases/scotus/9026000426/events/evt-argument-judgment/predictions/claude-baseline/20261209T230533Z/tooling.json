@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000426",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "courtlistener search"],
+  "helpful": ["argument transcript", "stay order text in the snapshot", "statpack merits table"],
+  "gaps": ["petitioner's merits reply brief was not staged", "no way to look up the sitting's opinion assignments so far"],
+  "notes": "The corpus query has no merits-judgment filter, so it added nothing to a merits cell."
+}

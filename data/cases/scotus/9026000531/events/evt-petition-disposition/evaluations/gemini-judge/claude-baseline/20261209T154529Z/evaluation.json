@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v7",
+  "base_rate_statpack_digest": "sha256:17f38fd88c014731f55c236faa1e9878525fc40e69898293166611c0ffb59f25",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Routine, fact-bound habeas timeliness petition seeking review of an unpublished single-judge Fifth Circuit order denying a certificate of appealability under 28 U.S.C. \u00a7 2255(f)(1) for a petitioner who had already served his custodial sentence. No circuit split exists, the Solicitor General waived a response, no amici filed, and the Court denied certiorari on its first conference without relist or dissent."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9623151866366818,
+  "case_id": "scotus/9026000531",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.0025893422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0025893422009496724,
+    "total": 0.0025893422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:13:39.936710Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-06, 31 days before the 2026-12-07 denial order; case was genuinely open. All 14 logged calls are fully captured (coverage 1.0), consisting solely of local reads of provisioned inputs/statpack and one 3-row 2020s corpus query, with no forbidden path reads or outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', actual_granted = 0, and resolved_at = '2026-12-07'; record/snapshots/2026-12-07.json records 'Dec 07 2026: Petition DENIED.'",
+        "claim": "The petition will be denied at the December 4, 2026 conference on the order list that follows on Monday, December 7, 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1, and record/snapshots/2026-12-07.json shows no entry between the November 4, 2026 distribution and the December 7, 2026 denial.",
+        "claim": "No further distribution, relist, or call for a response from the Government will occur.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no CVSG appears on record/snapshots/2026-12-07.json.",
+        "claim": "No call for the views of the Solicitor General (CVSG) will issue because the United States is the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, votes = [], and writing_roles = null.",
+        "claim": "No separate writings (dissents or statements respecting denial) will accompany the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, leaving the conditional grant question and disposition route untested.",
+        "claim": "Conditional on a grant, the Court would take Question Presented 1 as written with plenary review somewhat likelier than summary vacatur.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261106T030335Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:13:39.936710Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

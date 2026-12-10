@@ -1,0 +1,5 @@
+The Court will grant Kentucky’s petition and consolidate it with the Chamber’s No. 26-298 for briefing and argument. Both petitions have been distributed once, for January 8, 2027. I expect one more distribution before the grant and no call for the Solicitor General’s views. The Solicitor General has already asked for review as counsel for EPA.
+
+I expect the Court to take both questions in substance. The first asks whether EPA must complete a thorough review before revising an air-quality standard between the required five-year reviews. On the second, I expect the Court to confine the cost and feasibility issue to EPA’s choice to undertake an early revision. The parties’ dispute over that choice can be resolved while preserving the health-based test for setting the numerical limit itself.
+
+Full briefing and argument are more likely than a summary order. The D.C. Circuit ruled after EPA changed position, and the states and health groups defending the rule contest both the statutory reading and whether any error affected the result. If the Court denies review, I expect no noted dissent or statement.

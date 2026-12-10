@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000561",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The blinded staging with retrieval logs per candidate",
+    "The staged petition text, which let me spot-check a candidate's record citations"
+  ],
+  "gaps": [],
+  "notes": "Low-information cell: all three candidates predicted a first-conference denial below 1% and the outcome matched. I did not run statpack-at because no candidate's base-rate figure was in question."
+}

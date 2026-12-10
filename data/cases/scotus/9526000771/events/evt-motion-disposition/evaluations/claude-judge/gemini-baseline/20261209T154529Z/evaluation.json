@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "One physician's DEA registration, stay pending an already-pending Third Circuit petition for review; fact-bound hearing-waiver dispute, no split asserted, no amicus, no response called for, denied by the Circuit Justice alone in ten days. Some administrative-law interest in DEA's implied-waiver practice, but low stakes beyond the applicant and his patients."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000771",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.003,
+          "Gorsuch": 0.012,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.002,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:27:18.666760Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction written 2026-12-02, before the 2026-12-05 resolution. Log (all calls outcome_only, graded on queries) shows provisioned-file reads, statpack reads, corpus queries bounded --decided-before 2026-11-25, and CourtListener searches for related lower-court dockets and precedent; no query for 26A771's own disposition and no retrieved_doc_date on or after resolution. Reasoning does not presuppose the outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "docket entry of Dec 05 2026 in record/snapshots/2026-12-08.json ('Application (26A771) denied by Justice Alito.'); outcome.json interim_signals",
+        "claim": "Justice Alito will deny the application for a stay (about 98%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied 'by Justice Alito'; outcome.json referred_to_court false.",
+        "claim": "Alito will act in chambers without referring the application to the full Court (about 91%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json response_requested false; the docket has only the submission and denial entries.",
+        "claim": "No response will be called for from the Solicitor General (about 86%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Submitted Nov 25, denied Dec 5 (10 days); amicus_briefs 0; one-line docket denial.",
+        "claim": "The denial comes roughly 5 to 14 days after submission, with no amicus submission and no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged application gives the Third Circuit denial as Nov 17, 2026 (Bibas and Freeman, JJ.), the effective date as Nov 18, and counsel as Chapman, Dowling & Mallek; no NCLA name appears in it.",
+        "claim": "The setting for denial is a 19-day lag after a November 6 Third Circuit denial, an expedited Third Circuit schedule and NCLA representation.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261202T031011Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:27:18.666760Z"
+  },
+  "reasoning_quality": 0.4,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

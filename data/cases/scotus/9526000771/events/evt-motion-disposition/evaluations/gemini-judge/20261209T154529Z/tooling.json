@@ -1,0 +1,26 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000771",
+  "gaps": [],
+  "helpful": [
+    "staged application.txt with explicit pipeline truncation markers",
+    "harness-captured retrieval_log.json across blinded candidates",
+    "CourtListener MCP docket-entries and attorneys endpoints for citation verification",
+    "fedcourts query --docket-number for verifying cited interim priors"
+  ],
+  "notes": "CourtListener MCP and the staged application.txt made it straightforward to separate gemini-baseline's genuine E.D. Pa. retrieval from its confabulated Supreme Court application specifics (counsel, dates, panel judges, and Federal Register citation).",
+  "role": "evaluator",
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp:courtlistener:call_endpoint"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

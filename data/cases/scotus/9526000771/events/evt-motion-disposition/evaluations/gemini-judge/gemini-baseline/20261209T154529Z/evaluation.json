@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.15,
+    "notes": "Single physician's emergency application to stay DEA's revocation of his individual controlled-substance registration pending Third Circuit review (No. 26-3813), denied in chambers by Circuit Justice Alito ten days after submission with no response requested, no referral to the full Court, zero amicus briefs, and no opinion. DEA's non-default 'implied waiver' hearing-termination rationale under 21 U.S.C. \u00a7 824(c)(4) and 21 C.F.R. \u00a7 1301.43 carries modest administrative-law interest and affects roughly 800 local psychiatric patients, but no statute, nationwide rule, sovereign program, or circuit split was implicated."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000771",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.003,
+          "Gorsuch": 0.012,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.002,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:33:14.342103Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Prediction ran forward on 2026-12-02 (run_id 20261202T031011Z), three days before Justice Alito denied the application on 2026-12-05. All 73 logged calls in retrieval_log.json (result_capture_coverage 0.0) were pre-resolution file reads, statpack checks, fedcourts query calls bounded with --decided-before 2026-11-25, and CourtListener lookups on lower-court dockets and precedent; no call accessed data/qp-topics/ or post-resolution material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json (interim_signals.response_requested: false) and record/snapshots/2026-12-08.json show Justice Alito denied the application without requesting a response from the Solicitor General.",
+        "claim": "Circuit Justice Alito will dispose of the application on the application papers alone without calling for a response from the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json (actual_disposition: denied, interim_granted: 0, referred_to_court: false, resolved_at: 2026-12-05) and record/snapshots/2026-12-08.json ('Dec 05 2026: Application (26A771) denied by Justice Alito.') confirm an in-chambers denial 10 days after the Nov. 25 submission.",
+        "claim": "Justice Alito will deny the stay application in chambers without referring it to the full Court, within roughly 5 to 14 days of submission (early-to-mid December 2026).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json (interim_signals.amicus_briefs: 0, writing_roles: null, noted_dissent_from_denial: null) and record/snapshots/2026-12-08.json record zero amicus filings and a bare denial entry with no separate writing.",
+        "claim": "Amicus participation will remain at zero through disposition and the denial order will carry no separate writing from any Justice.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Contradicted by record/snapshots/2026-12-08.json and record/documents/application.txt (pp. 1, 9a, App. 1a): private firm Chapman, Dowling & Mallek PLLC represents Rifai (not NCLA), the Third Circuit's one-sentence stay denial issued Nov. 17 by Judges Bibas and Freeman (not Nov. 6 with a briefing schedule), and revocation took effect Nov. 18 (an 8-day lag, not 19).",
+        "claim": "The forecast premises its procedural and timing explanations on NCLA representing the applicant, a November 6 Third Circuit stay denial with an expedited briefing order, and a November 9 effective date creating a 19-day filing lag.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on referral and grant, neither of which occurred (referred_to_court: false, actual_disposition: denied).",
+        "claim": "In the unlikely event the application were referred and granted, relief would rest narrowly on preserving the status quo under 21 U.S.C. \u00a7 824(c)(4) pending Third Circuit review rather than the collateral Article II removal challenge.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261202T031011Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:33:14.342103Z"
+  },
+  "reasoning_quality": 0.42,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
