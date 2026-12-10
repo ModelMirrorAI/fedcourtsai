@@ -210,13 +210,14 @@
           "type": "string"
         },
         "status": {
-          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs), `reconciliation-owed` (an `approximate` match where a predictor's newest forecast has no current reconciliation) or `resolved` (a merits outcome is committed)",
+          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs), `reconciliation-owed` (an `approximate` match where a predictor's newest forecast has no current reconciliation), `reconciliation-refused` (one of those forecasts drew a response the harness would not write, which waits for a person) or `resolved` (a merits outcome is committed)",
           "enum": [
             "forecast",
             "unreviewed",
             "unmapped",
             "too-few-forecasts",
             "reconciliation-owed",
+            "reconciliation-refused",
             "resolved"
           ],
           "title": "Status",
@@ -294,6 +295,33 @@
       },
       "title": "Questions",
       "type": "array"
+    },
+    "reconcile_prompt_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "sha256 of the reconciliation prompt those reconciliations were made under, so an entered number names what produced it",
+      "title": "Reconcile Prompt Digest"
+    },
+    "reconciler_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The model id the reconciliations behind `approximate` numbers must carry to be current",
+      "title": "Reconciler Model"
     },
     "rule": {
       "description": "The name of the aggregation rule the numbers were built under",

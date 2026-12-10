@@ -350,7 +350,8 @@ on:
     # follows the day's two predict rounds (14:12 and 17:32) so a new forecast
     # of a contest case reaches the committed number the same day, and the
     # morning slot picks up a round that landed later. It reads the committed
-    # ledger and no corpus, so it waits on no pull window. Its own minute on
+    # ledger and no corpus, so it waits on no pull window; each tick also
+    # makes the model calls its reconciliation owes. Its own minute on
     # the repo's grid. Each run rebuilds from the ledger as it stands, so a
     # dropped tick is caught up by the next one.
     - cron: "24 5,20 * * *"
@@ -1175,11 +1176,18 @@ jobs:
     # token, so nothing it writes can reach a branch; the file leaves as a run
     # artifact and `contest-forecast` re-checks it before using it.
     #
-    # Spend runs unattended and is bounded three ways: a reading is owed only
-    # when its prompt, model, question row or forecast documents changed; a
-    # run makes at most the contest's `reconciler.max_calls` calls; and each
-    # call's output is capped. Every call's usage and estimated cost is
-    # written on its row.
+    # Spend runs unattended, behind no hold, and is bounded in the command:
+    # a request is sent once per prompt, model, question row and forecast,
+    # because a response the harness will not write is recorded as a refusal
+    # rather than asked again; a run makes at most the contest's
+    # `reconciler.max_calls` calls; and each call's two documents and its
+    # output are capped. A call that failed outright is the one thing asked
+    # again, next run. A written row or refusal carries its call's usage and
+    # estimated cost; a failed call's cost, and a rehearsal's, is in this
+    # job's run summary alone, and no budget, backstop or spend record counts
+    # any of it (`docs/budget.md`). While a contest PR stays unmerged the
+    # next run reads `main` without its readings and pays for them again,
+    # inside the same cap.
     if: >-
       ${{ ((github.event_name == 'schedule' && startsWith(github.event.schedule, '24 ')) ||
       inputs.mode == 'contest-forecast')
@@ -1187,7 +1195,8 @@ jobs:
       && (needs.authorize.outputs.attempt == github.run_attempt
       || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor))) }}
     runs-on: ubuntu-26.04
-    # At most the cap's calls at a few seconds each, with bounded retries.
+    # The command stops starting calls at its own budget, which sits under
+    # the step's cap, so a slow run still reaches the hand-off below.
     timeout-minutes: 30
     environment: ${{ format('claude-{0}', github.ref_name == 'main' && 'prod' || github.ref_name) }}
     concurrency:
@@ -1200,6 +1209,7 @@ jobs:
       # Whether a reconciliations file was handed off for the build to use.
       written: ${{ steps.collect.outputs.written }}
     env:
+      # The one contest configured, as `contest-forecast` names it below.
       CONTEST: scotusblog-2026
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1230,8 +1240,9 @@ jobs:
 
       # Federated by the environment's rule (`fedcourtsai.claude_auth`), the
       # run's only sign-in. A run that owes no reading asks for no credential.
-      # The command exits non-zero when any response was not written, after
-      # writing the rest, so the steps below still carry off what it wrote.
+      # The command exits non-zero when a call failed outright, after writing
+      # the rest, and returns at its time budget with the remainder deferred,
+      # so the steps below carry off what it wrote on either path.
       - name: Reconcile the forecasts to the questions' wording
         id: reconcile
         timeout-minutes: 20
@@ -1243,6 +1254,7 @@ jobs:
         run: |
           set -euo pipefail
           uv run fedcourts contest-reconcile --contest "$CONTEST" \
+            --budget-minutes 12 \
             --report "$RUNNER_TEMP/contest-reconcile.md"
 
       - name: Report the result
@@ -1263,6 +1275,8 @@ jobs:
       - name: Jail, validate and scan the reconciliations
         id: collect
         if: ${{ !cancelled() }}
+        env:
+          RECONCILED: ${{ steps.reconcile.outcome }}
         run: |
           set -euo pipefail
           file="data/contest/${CONTEST}/contest-reconciliations.json"
@@ -1271,8 +1285,13 @@ jobs:
             git diff --name-status -- data
           } > "$RUNNER_TEMP/changes.txt"
           if [ ! -s "$RUNNER_TEMP/changes.txt" ]; then
-            echo "The committed reconciliations are current; nothing to hand off." \
-              | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$RECONCILED" = "success" ]; then
+              echo "The committed reconciliations are current; nothing to hand off." \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "The reconcile step wrote nothing (outcome: ${RECONCILED}); nothing to hand off." \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
             echo "written=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -1323,7 +1342,7 @@ jobs:
     # mapping's `reviewed` bit, which reaches `main` through a reviewed
     # promotion, and each reconciliation, which no person reads before it
     # merges: it is two probabilities and a short rationale that the harness
-    # wrote only after checking that the response does not reverse the
+    # wrote only after checking that the response keeps Yes likelier on the
     # reviewed side, and the PR body shows each number beside what the mapped
     # side alone would give. What bounds the diff is
     # the required `paths` check, which runs the tested `assert-contest-paths`
@@ -1353,7 +1372,8 @@ jobs:
       contents: read
       checks: read # the merge lists the contest PR's check runs (GITHUB_TOKEN)
     env:
-      # The one contest configured. A second contest is a second row here.
+      # The one contest configured. A second contest is a second row here and
+      # on `contest-reconcile`.
       CONTEST: scotusblog-2026
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -19936,28 +19936,37 @@ def contest_reconcile_command(
     report: Annotated[
         Path | None, typer.Option(help="Also write the plan or the run's result as Markdown.")
     ] = None,
+    budget_minutes: Annotated[
+        float,
+        typer.Option(help="Stop starting calls after this long and defer the rest (0: no limit)."),
+    ] = 0.0,
 ) -> None:
     """Read each forecast behind a contest's ``approximate`` questions against their wording.
 
     The model half of the contest forecast (``fedcourtsai.contest_reconcile``).
     A reading is owed for each predictor's newest merits forecast of each
     reviewed ``approximate`` question that would carry a number, unless the
-    contest's committed ``contest-reconciliations.json`` already holds one made
-    from the same prompt, model, question row and forecast documents. Each owed
-    reading is one Messages API request with no tools, carrying the prompt
-    (``.github/prompts/contest-reconcile.md``), the question row and that one
-    forecast; the response is P(Yes) given the judgment disturbed and given it
-    undisturbed, with a short rationale. A response is written only if it ended
-    normally, is the JSON object asked for, does not reverse the reviewed side,
+    contest's committed ``contest-reconciliations.json`` already holds a
+    reconciliation or a refusal made from the same prompt, model, question row
+    and forecast documents. Each owed reading is one Messages API request with
+    no tools, carrying the prompt (``.github/prompts/contest-reconcile.md``),
+    the question row and that one forecast; the response is P(Yes) given the
+    judgment disturbed and given it undisturbed, with a short rationale. A
+    response is written as a reconciliation only if it ended normally, is the
+    JSON object asked for, makes Yes strictly likelier on the reviewed side,
     and its rationale is one plain paragraph with no markup or credential
-    shape; anything else is reported and stays owed. A run makes at most the
-    contest's ``reconciler.max_calls`` calls.
+    shape. Any other response is written as a refusal with its reason code, so
+    the request is not repeated until an input changes and its question waits
+    for a person. A call that failed outright is written nowhere and is owed
+    again next run. A run makes at most the contest's ``reconciler.max_calls``
+    calls and starts none after ``--budget-minutes``.
 
-    Rewrites the file with the current readings and the new ones, dropping any
+    Rewrites the file with the current rows and the new ones, dropping any
     that answer no forecast the numbers rest on today. ``contest-forecast``
     then builds the numbers offline. ``--dry-run`` lists what is owed without a
     credential. Exits 2 on an unknown contest, a missing prompt or no
-    credential, and 1 when any call was not written, after writing the rest.
+    credential, and 1 on a reviewed mapping naming a case the ledger does not
+    hold or when any call failed, after writing the rest.
     """
     settings = get_settings()
     found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
@@ -19973,7 +19982,7 @@ def contest_reconcile_command(
     ]
     committed = contest.read_reconciliations(settings.data_root, contest_id)
     try:
-        current, owed = contest_reconcile.owed_requests(
+        current, refused, owed = contest_reconcile.owed_requests(
             found[0],
             data_root=settings.data_root,
             predictors=predictors,
@@ -19984,25 +19993,28 @@ def contest_reconcile_command(
         typer.echo(f"contest-reconcile: {exc}", err=True)
         raise typer.Exit(code=1) from exc
     if dry_run:
-        body = contest_reconcile.render_plan(found[0], len(current), owed)
+        body = contest_reconcile.render_plan(found[0], len(current) + len(refused), owed)
         typer.echo(body, nl=False)
         if report is not None:
             write_text(report, body)
         return
-    credential = None
+    credential: claude_auth.ClaudeCredential = claude_auth.ApiKey("")
     if owed:
+        # Nothing owed makes no call, so only an owing run needs a sign-in.
         try:
-            credential = claude_auth.from_environment()
+            signed_in = claude_auth.from_environment()
         except claude_auth.ClaudeAuthError as exc:
             typer.echo(str(exc), err=True)
             raise typer.Exit(code=2) from exc
-        if credential is None:
+        if signed_in is None:
             typer.echo(
                 f"neither {claude_auth.KEY_ENV} nor {claude_auth.RULE_ENV} is set; "
                 "nothing to call the API with",
                 err=True,
             )
             raise typer.Exit(code=2)
+        credential = signed_in
+    deadline = time.monotonic() + budget_minutes * 60 if budget_minutes > 0 else None
     with httpx.Client(timeout=httpx.Timeout(300.0, connect=10.0)) as client:
         outcome = contest_reconcile.reconcile(
             found[0],
@@ -20011,19 +20023,21 @@ def contest_reconcile_command(
             prompt=prompt,
             committed=committed,
             client=client,
-            credential=credential or claude_auth.ApiKey(""),
+            credential=credential,
+            may_continue=lambda: deadline is None or time.monotonic() < deadline,
         )
     body = contest_reconcile.render_outcome(found[0], outcome)
     typer.echo(body, nl=False)
     if report is not None:
         write_text(report, body)
     dest = contest.reconciliations_path(settings.data_root, contest_id)
-    if outcome.reconciliations != committed and (
-        outcome.reconciliations.reconciliations or committed is not None
-    ):
-        write_json(dest, outcome.reconciliations)
+    result = outcome.reconciliations
+    # No file is created to say there is nothing; one that exists is kept in
+    # step, emptied rather than deleted when every row has gone stale.
+    if result != committed and (result.reconciliations or result.refusals or committed is not None):
+        write_json(dest, result)
         typer.echo(f"contest-reconcile: wrote {dest}")
-    if outcome.rejected:
+    if outcome.failed:
         raise typer.Exit(code=1)
 
 

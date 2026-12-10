@@ -312,8 +312,11 @@ runbook, [docs/security.md](docs/security.md).
   so a planted file is at most an addition the agent could have written into
   its own event directory directly. The stash covers those two trees only:
   `metrics/big-cases.json` and `data/contest/` stay in the checkout and list
-  predictors' probabilities by case, read under each prompt's prohibition and
-  the logged-tool-call audit.
+  predictors' probabilities by case, and `data/contest/` also holds, per
+  predictor, a short model-written rationale of how that predictor's forecast
+  expects a pending case to come out: a derived copy of what the stash hides,
+  and model output over untrusted prose. All of it is read under each
+  prompt's prohibition and the logged-tool-call audit, and nothing else.
 - **The reaper gives a cell one runner-local switch, and it is bounded by what a
   cell already faces.** The watchdog ends a step whose required output files all
   exist, parse, and stop changing — so an agent can end its own step early by
@@ -631,20 +634,27 @@ runbook, [docs/security.md](docs/security.md).
   branch-policied environments, `corpus-check` and `corpus-check-auto`
   admitted for their own workflow alone — so a workflow added later inherits
   the boundary. Behind all of it the `review` hold remains the
-  thing between a plan and any spend, on every round alike — save one bounded
-  carve-out: a predict, evaluate, summarize or topic-label round whose own plan is within
+  thing between a plan and any spend, on every round alike — save two bounded
+  exceptions. The first: a predict, evaluate, summarize or topic-label round whose own plan is within
   the auto-release caps and budget (`config/review-hold.yaml`; any knob at 0
   turns it off) binds the reviewer-less `review-auto` instead. The back-test
-  has no such carve-out. One lane spends with no hold at all and outside
-  those caps and that budget: the contest reconciliation (`run-analytics`'
-  `contest-reconcile` job), twice a day. What bounds it is in its own code
-  and config rather than the hold: a call is made only where a reviewed
-  question's prompt, model, row or forecast documents changed, each call is
-  one tool-less request of one forecast with a capped response, and a run
-  makes at most the contest's `reconciler.max_calls` calls
-  (`config/contest.yaml`). Raising that cap or the model's price raises what
-  runs unattended, and neither file is maintainer-owned by path, so the
-  bound is reviewed at promotion rather than at the PR. The per-round and daily caps bound **estimated**
+  has no such carve-out. A second exception has no hold at all and sits
+  outside those caps and that budget: the contest reconciliation
+  (`run-analytics`' `contest-reconcile` job), twice a day, on the cells'
+  workspace and inside its spend limit. No budget, backstop or spend record
+  counts it. What bounds it is its own code and config: a request is sent
+  once per prompt, model, reviewed question row and forecast, because a
+  response the harness will not write is committed as a refusal rather than
+  asked again, and only a call that failed outright is repeated; each call is
+  one tool-less request of one forecast, with its two documents and its
+  response capped; and a run makes at most the contest's
+  `reconciler.max_calls` calls inside a time budget, so the standing worst
+  case is that cap twice a day. The mapping and its caps
+  (`config/contest.yaml`), the prompt, and the code that enforces the bounds
+  are maintainer-owned (`.github/CODEOWNERS`). A reading's two numbers are
+  bounded in direction by the reviewed side and not in size, so planted text
+  in a forecast document can move a contest number, which nothing scores and
+  a person enters by hand, and can reach no other surface. The per-round and daily caps bound **estimated**
   spend (the planning rates over the round's own minted matrix, or a summary
   or label plan's upper estimate); actual spend can exceed the estimate, since retries
   spend and the rates price some engines low. The trailing budget projects

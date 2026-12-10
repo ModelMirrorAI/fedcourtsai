@@ -33,9 +33,10 @@
     },
     "ContestReconciliation": {
       "additionalProperties": false,
-      "description": "One predictor's forecast read against one contest question's wording.\n\nWritten by the harness from one model response. The two conditionals say\nhow the question resolves on each side of the ledger's merits binary as\nthis forecast describes the case; the predictor's own probability is never\nrestated or changed here.",
+      "description": "One predictor's forecast read against one contest question's wording.\n\nWritten by the harness from one model response. The two conditionals are\nforecasts of the question's resolution on each side of the ledger's merits\nbinary, drawn from the predictor's documents where they speak and from the\nmodel's own reading of the wording where they do not. The predictor's\nprobability sets the weight between them and is never restated here.",
       "properties": {
         "event_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
           "title": "Event Id",
           "type": "string"
         },
@@ -47,24 +48,28 @@
         },
         "model": {
           "description": "The Messages API model id that answered",
+          "pattern": "^[A-Za-z0-9._:-]+$",
           "title": "Model",
           "type": "string"
         },
         "predictor_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
           "title": "Predictor Id",
           "type": "string"
         },
         "question_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
           "title": "Question Id",
           "type": "string"
         },
         "rationale": {
-          "description": "The model's short statement of where the question and the ledger's binary come apart on this forecast: one paragraph of plain prose, with no angle bracket, square bracket or backtick, so it cannot carry markup",
+          "description": "The model's short statement of where the question and the ledger's binary come apart on this forecast: one paragraph of plain prose, with no angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot carry markup or a link",
           "pattern": "^[^\\n<>`\\[\\]]{1,700}$",
           "title": "Rationale",
           "type": "string"
         },
         "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
           "title": "Run Id",
           "type": "string"
         },
@@ -99,12 +104,78 @@
       ],
       "title": "ContestReconciliation",
       "type": "object"
+    },
+    "ContestRefusal": {
+      "additionalProperties": false,
+      "description": "One response the harness would not write as a reconciliation.\n\nKept so the same request is not sent again: a refused digest is not called\nuntil the prompt, the model, the question's row or the forecast changes.\nIts question carries no number meanwhile, which is the signal for a person\nto read the row.",
+      "properties": {
+        "event_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "input_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Input Digest",
+          "type": "string"
+        },
+        "model": {
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "title": "Model",
+          "type": "string"
+        },
+        "predictor_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Predictor Id",
+          "type": "string"
+        },
+        "question_id": {
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "reason": {
+          "description": "Why the response was not written. `against-the-reviewed-side`: it made Yes likelier on the side the reviewer did not place it. `no-dependence-on-the-judgment`: its two conditionals were equal, so the predictor's forecast would not have moved the number at all",
+          "enum": [
+            "did-not-end-normally",
+            "not-the-object-asked-for",
+            "rationale-off-contract",
+            "secret-scan-finding",
+            "against-the-reviewed-side",
+            "no-dependence-on-the-judgment"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "usage": {
+          "$ref": "#/$defs/CaseSummaryUsage",
+          "description": "The call's token usage and estimated cost"
+        }
+      },
+      "required": [
+        "question_id",
+        "predictor_id",
+        "event_id",
+        "run_id",
+        "input_digest",
+        "model",
+        "reason",
+        "usage"
+      ],
+      "title": "ContestRefusal",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "description": "``contest-reconciliations.json`` \u2014 the model readings a contest forecast is built on.\n\nOne row per (question, predictor) whose mapping is `approximate`, kept only\nwhile it answers that predictor's newest forecast. The contest forecast\nreads this file and calls nothing, so it stays a byte-stable function of\ncommitted files.",
   "properties": {
     "contest_id": {
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
       "title": "Contest Id",
       "type": "string"
     },
@@ -114,6 +185,14 @@
         "$ref": "#/$defs/ContestReconciliation"
       },
       "title": "Reconciliations",
+      "type": "array"
+    },
+    "refusals": {
+      "description": "The responses not written, sorted the same way; a pair holds a reconciliation or a refusal, never both",
+      "items": {
+        "$ref": "#/$defs/ContestRefusal"
+      },
+      "title": "Refusals",
       "type": "array"
     },
     "schema_version": {

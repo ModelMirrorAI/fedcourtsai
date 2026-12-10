@@ -18297,19 +18297,25 @@ class ContestInput(_Strict):
     )
 
 
+_CONTEST_ID = r"^[a-z0-9][a-z0-9-]*$"
+_CONTEST_RUN = r"^[A-Za-z0-9][A-Za-z0-9._-]*$"
+_PROSE_MARKUP = re.compile(r"(?:https?|ftp)://|\bwww\.|\*\*|__", re.IGNORECASE)
+
+
 class ContestReconciliation(_Strict):
     """One predictor's forecast read against one contest question's wording.
 
-    Written by the harness from one model response. The two conditionals say
-    how the question resolves on each side of the ledger's merits binary as
-    this forecast describes the case; the predictor's own probability is never
-    restated or changed here.
+    Written by the harness from one model response. The two conditionals are
+    forecasts of the question's resolution on each side of the ledger's merits
+    binary, drawn from the predictor's documents where they speak and from the
+    model's own reading of the wording where they do not. The predictor's
+    probability sets the weight between them and is never restated here.
     """
 
-    question_id: str
-    predictor_id: str
-    event_id: str
-    run_id: str
+    question_id: str = Field(pattern=_CONTEST_ID)
+    predictor_id: str = Field(pattern=_CONTEST_ID)
+    event_id: str = Field(pattern=_CONTEST_ID)
+    run_id: str = Field(pattern=_CONTEST_RUN)
     input_digest: str = Field(
         pattern=_SHA256_DIGEST,
         description="sha256 over the prompt, the model id and the request text (the "
@@ -18317,14 +18323,54 @@ class ContestReconciliation(_Strict):
         "forecast's documents): a reconciliation answers a number only while this "
         "matches the digest of what would be sent today",
     )
-    model: str = Field(description="The Messages API model id that answered")
+    model: str = Field(
+        pattern=_MODEL_ID_PATTERN, description="The Messages API model id that answered"
+    )
     yes_given_disturbed: float = Field(ge=0, le=1)
     yes_given_undisturbed: float = Field(ge=0, le=1)
     rationale: str = Field(
         pattern=r"^[^\n<>`\[\]]{1,700}$",
         description="The model's short statement of where the question and the ledger's "
         "binary come apart on this forecast: one paragraph of plain prose, with no "
-        "angle bracket, square bracket or backtick, so it cannot carry markup",
+        "angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot "
+        "carry markup or a link",
+    )
+    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+
+    @model_validator(mode="after")
+    def _rationale_is_plain(self) -> Self:
+        if _PROSE_MARKUP.search(self.rationale):
+            raise ValueError("rationale carries a URL or an emphasis mark")
+        return self
+
+
+class ContestRefusal(_Strict):
+    """One response the harness would not write as a reconciliation.
+
+    Kept so the same request is not sent again: a refused digest is not called
+    until the prompt, the model, the question's row or the forecast changes.
+    Its question carries no number meanwhile, which is the signal for a person
+    to read the row.
+    """
+
+    question_id: str = Field(pattern=_CONTEST_ID)
+    predictor_id: str = Field(pattern=_CONTEST_ID)
+    event_id: str = Field(pattern=_CONTEST_ID)
+    run_id: str = Field(pattern=_CONTEST_RUN)
+    input_digest: str = Field(pattern=_SHA256_DIGEST)
+    model: str = Field(pattern=_MODEL_ID_PATTERN)
+    reason: Literal[
+        "did-not-end-normally",
+        "not-the-object-asked-for",
+        "rationale-off-contract",
+        "secret-scan-finding",
+        "against-the-reviewed-side",
+        "no-dependence-on-the-judgment",
+    ] = Field(
+        description="Why the response was not written. `against-the-reviewed-side`: it made "
+        "Yes likelier on the side the reviewer did not place it. "
+        "`no-dependence-on-the-judgment`: its two conditionals were equal, so the "
+        "predictor's forecast would not have moved the number at all"
     )
     usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
 
@@ -18339,16 +18385,24 @@ class ContestReconciliations(_Strict):
     """
 
     schema_version: Literal["1.0"] = SCHEMA_VERSION
-    contest_id: str
+    contest_id: str = Field(pattern=_CONTEST_ID)
     reconciliations: list[ContestReconciliation] = Field(
         description="Sorted by question id, then predictor id; one row per pair"
+    )
+    refusals: list[ContestRefusal] = Field(
+        default_factory=list,
+        description="The responses not written, sorted the same way; a pair holds a "
+        "reconciliation or a refusal, never both",
     )
 
     @model_validator(mode="after")
     def _one_row_per_pair_in_order(self) -> Self:
         keys = [(row.question_id, row.predictor_id) for row in self.reconciliations]
-        if keys != sorted(set(keys)):
-            raise ValueError("reconciliations are sorted by question and predictor, one per pair")
+        refused = [(row.question_id, row.predictor_id) for row in self.refusals]
+        if keys != sorted(set(keys)) or refused != sorted(set(refused)):
+            raise ValueError("rows are sorted by question and predictor, one per pair")
+        if set(keys) & set(refused):
+            raise ValueError("a pair holds a reconciliation or a refusal, never both")
         return self
 
 
@@ -18364,13 +18418,16 @@ class ContestQuestionForecast(_Strict):
         "unmapped",
         "too-few-forecasts",
         "reconciliation-owed",
+        "reconciliation-refused",
         "resolved",
     ] = Field(
         description="`forecast` (a number to enter), `unreviewed` (the mapping awaits its "
         "hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` "
         "(fewer predictors hold a merits forecast than the rule needs), "
         "`reconciliation-owed` (an `approximate` match where a predictor's newest forecast "
-        "has no current reconciliation) or `resolved` (a merits outcome is committed)"
+        "has no current reconciliation), `reconciliation-refused` (one of those forecasts "
+        "drew a response the harness would not write, which waits for a person) or "
+        "`resolved` (a merits outcome is committed)"
     )
     yes_when: Literal["disturbed", "undisturbed"] | None = Field(
         description="Which side of the ledger's binary the question's Yes is; null where "
@@ -18430,6 +18487,17 @@ class ContestForecast(_Strict):
     contest_id: str
     rule: str = Field(description="The name of the aggregation rule the numbers were built under")
     predictors: list[str] = Field(description="The predictor ids the rule combined, sorted")
+    reconciler_model: str | None = Field(
+        default=None,
+        description="The model id the reconciliations behind `approximate` numbers must "
+        "carry to be current",
+    )
+    reconcile_prompt_digest: str | None = Field(
+        default=None,
+        pattern=_SHA256_DIGEST,
+        description="sha256 of the reconciliation prompt those reconciliations were made "
+        "under, so an entered number names what produced it",
+    )
     questions: list[ContestQuestionForecast]
 
 

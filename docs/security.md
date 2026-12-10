@@ -779,8 +779,8 @@ on the ruleset that requires them (above), so the checks bind; it bypasses only
 the approval requirement. A bounded diff is what makes merging unattended safe, and the `paths`
 check carries one per lane: the append-only `data/` jail for agent output, and
 `assert-board-paths` — the board's two files, written, nothing else — for the
-big-case board, `assert-contest-paths` — a written contest forecast, nothing
-else — for the contest forecast, and `assert-update-paths` — added week files under
+big-case board, `assert-contest-paths` — a contest's forecast and its
+reconciliations, written, nothing else — for the contest forecast, and `assert-update-paths` — added week files under
 `metrics/updates/`, nothing else — for the weekly update history. The
 reviewed record-fill lane gets the same treatment from `assert-record-fill`:
 in-place fills of the freeze-record placeholders the base already holds,
@@ -1692,7 +1692,7 @@ privileged step is preceded by the `claude-federation` composite's
 `assert-claude-only` mode, which mints a token for a probe audience and fails
 the job unless its `environment` claim is a `claude-` one: an edit that binds
 one of these jobs back to `prod` while it keeps `id-token: write` stops before
-the agent runs. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
+the agent runs or the first model call is made. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
 that they name no secret, and that the tripwire comes first.
 The promotion gate's `contexts` stage checks both environments whenever it
 runs (`fedcourts assert-claude-only-environment`): each exists, its branch
@@ -1702,7 +1702,7 @@ rule and organization identifiers and no variable but the four federation
 identifiers, and no repository or organization secret shares the Anthropic
 key's name. The Console rules are outside its
 read and the maintainer's to keep.
-The summaries call the Messages API directly, so their exchange is the
+The summaries and the contest reconciliation call the Messages API directly, so their exchange is the
 harness's own (`fedcourtsai.claude_auth`): a fresh OIDC token per exchange, an
 access token replaced three minutes before it expires, and each response
 scanned for every access token the run held. The scans over what these jobs

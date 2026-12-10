@@ -1,7 +1,10 @@
 # Contest forecasts: the hand-kept mapping from an outside forecasting
 # contest's questions to ledger cases. `fedcourts contest-forecast` reads it
 # and writes one probability per mapped, reviewed question under
-# data/contest/<id>/ (docs/contest.md).
+# data/contest/<id>/ (docs/contest.md). The file is maintainer-owned: a
+# `reviewed` bit is the maintainer's reading of a question, and with the
+# `reconciler` block it decides which model calls run with no one releasing
+# them.
 #
 # Per contest, `reconciler` sets the model pass that reads each forecast
 # behind an `approximate` question against the question's wording
@@ -10,6 +13,8 @@
 #   max_output_tokens: the output cap of one reading
 #   max_calls:         the most readings one run makes; it bounds what the
 #                      twice-daily run can spend with no one releasing it
+#   max_document_chars (optional): the cap on each of a forecast's two
+#                      documents as sent, 30000 unless set
 #
 # Per question:
 #   id:         a stable slug of our own; names the row in the forecast
@@ -78,14 +83,14 @@ contests:
         case_id: scotus/73275187
         yes_when: disturbed
         match: approximate
-        note: "The court below upheld the forfeiture. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive, and that is a likely way for the judgment to be disturbed."
+        note: "The court below upheld the forfeiture. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive."
       - id: viramontes-cook-county
         title: "Viramontes v. Cook County and/or Grant v. Higgins"
         question: "In Viramontes v. Cook County and/or Grant v. Higgins, will the Supreme Court rule that either the Cook County, IL, ordinance or Connecticut statutes banning or severely restricting the possession of AR-15 platforms and similar semiautomatic rifles violate the Second and 14th Amendments?"
         case_id: scotus/73275179
         yes_when: disturbed
         match: approximate
-        note: "One question over two ledger cases; the number is read from Viramontes, the argued case, and Grant v. Higgins is scotus/73279009. A Yes in either case resolves the question, so one case read alone understates it. A vacatur for the lower court to apply a corrected test, or one on the county's suggestion of mootness, would disturb the judgment without a holding that either law is unconstitutional."
+        note: "One question over two ledger cases; the number is read from Viramontes, the argued case, and Grant v. Higgins is scotus/73279009. A Yes in either case resolves the question, so Yes can also come from the other case whatever happens in this one. A vacatur for the lower court to apply a corrected test, or one on the county's suggestion of mootness, would disturb the judgment without a holding that either law is unconstitutional."
       - id: ipec-ferguson
         title: "International Partners for Ethical Care, Inc. v. Ferguson"
         question: "In International Partners for Ethical Care, Inc. v. Ferguson, will the Supreme Court rule that the petitioners (parents and/or organizations) may have standing to challenge Washington state laws that the parents contend may displace them from making decisions about the raising of their children with regard to \"gender transitions\"?"

@@ -42,11 +42,12 @@ from pathlib import Path
 from typing import Final, Literal, Self
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from .integrity import cell_clock
 from .paths import CasePaths
 from .pipeline import moments as moment_registry
+from .pricing import MODEL_RATES
 from .schemas import (
     AgentFlags,
     ContestForecast,
@@ -54,6 +55,7 @@ from .schemas import (
     ContestQuestionForecast,
     ContestReconciliation,
     ContestReconciliations,
+    ContestRefusal,
     FlagCategory,
     Moment,
     PredictableEvent,
@@ -185,8 +187,16 @@ class ReconcilerConfig(BaseModel):
     # The most calls one run makes. A first run owes one call per predictor per
     # `approximate` question; anything past the cap stays owed for the next run.
     max_calls: int = Field(default=80, ge=1, le=500)
-    # Per-document character cap on the forecast documents sent.
-    max_document_chars: int = Field(default=30_000, ge=1_000)
+    # Per-document character cap on the two forecast documents sent, which
+    # with `max_calls` bounds a run's input; the cut is marked in the text.
+    max_document_chars: int = Field(default=30_000, ge=1_000, le=60_000)
+
+    @field_validator("model")
+    @classmethod
+    def _model_is_priced(cls, value: str) -> str:
+        if value not in MODEL_RATES:
+            raise ValueError(f"{value!r} has no row in pricing.MODEL_RATES")
+        return value
 
 
 class Contest(BaseModel):
@@ -396,18 +406,25 @@ def request_digest(prompt: bytes, model: str, text: str) -> str:
     return f"sha256:{digest.hexdigest()}"
 
 
-def side_problem(yes_when: str | None, disturbed: float, undisturbed: float) -> str:
-    """Why two conditionals contradict the reviewed side; empty when they do not.
+def reading_problem(yes_when: str | None, disturbed: float, undisturbed: float) -> str:
+    """Why two conditionals cannot stand under the reviewed side; empty when they can.
 
-    The reviewer placed Yes on one side of the binary. A reading that makes Yes
-    likelier on the other side has not refined that mapping but reversed it,
-    which is the reviewer's call and never a model's.
+    The reviewer placed Yes on one side of the binary, so a reading must make
+    Yes strictly likelier on that side. One that makes it likelier on the other
+    side has reversed the mapping, and one that makes the two sides equal has
+    taken the predictor's forecast out of the number altogether; either is the
+    reviewer's call and never a model's. The check bounds a reading's direction
+    and not its size. The value is a :class:`ContestRefusal` reason.
     """
-    if yes_when == YesWhen.DISTURBED and disturbed < undisturbed:
-        return "Yes is likelier with the judgment undisturbed, against the reviewed side"
-    if yes_when == YesWhen.UNDISTURBED and undisturbed < disturbed:
-        return "Yes is likelier with the judgment disturbed, against the reviewed side"
-    return ""
+    if yes_when == YesWhen.DISTURBED:
+        gap = disturbed - undisturbed
+    elif yes_when == YesWhen.UNDISTURBED:
+        gap = undisturbed - disturbed
+    else:
+        return "against-the-reviewed-side"
+    if gap < 0:
+        return "against-the-reviewed-side"
+    return "" if gap > 0 else "no-dependence-on-the-judgment"
 
 
 @dataclass(frozen=True)
@@ -422,7 +439,13 @@ class ReconcileRequest:
 
 
 _Status = Literal[
-    "forecast", "unreviewed", "unmapped", "too-few-forecasts", "reconciliation-owed", "resolved"
+    "forecast",
+    "unreviewed",
+    "unmapped",
+    "too-few-forecasts",
+    "reconciliation-owed",
+    "reconciliation-refused",
+    "resolved",
 ]
 
 
@@ -496,7 +519,20 @@ def is_current(row: ContestReconciliation, request: ReconcileRequest) -> bool:
         and row.event_id == request.item.event_id
         and row.run_id == request.item.run_id
         and row.input_digest == request.digest
-        and not side_problem(request.yes_when, row.yes_given_disturbed, row.yes_given_undisturbed)
+        and not reading_problem(
+            request.yes_when, row.yes_given_disturbed, row.yes_given_undisturbed
+        )
+    )
+
+
+def is_refused(row: ContestRefusal, request: ReconcileRequest) -> bool:
+    """Whether a committed refusal is of ``request`` as it stands today."""
+    return (
+        row.question_id == request.question_id
+        and row.predictor_id == request.item.predictor_id
+        and row.event_id == request.item.event_id
+        and row.run_id == request.item.run_id
+        and row.input_digest == request.digest
     )
 
 
@@ -506,6 +542,7 @@ def _question_forecast(
     data_root: Path,
     predictors: set[str],
     current: dict[tuple[str, str], ContestReconciliation],
+    refused: set[tuple[str, str]],
 ) -> ContestQuestionForecast:
     status, inputs, _ = _live_inputs(question, data_root=data_root, predictors=predictors)
 
@@ -523,7 +560,7 @@ def _question_forecast(
             yes_when=question.yes_when,
             match=question.match,
             note=question.note,
-            probability_yes=round(probability, 6) if probability is not None else None,
+            probability_yes=probability,
             percent_yes=percent_to_enter(probability) if probability is not None else None,
             percent_yes_on_the_binary=(
                 percent_to_enter(on_the_binary) if on_the_binary is not None else None
@@ -536,36 +573,30 @@ def _question_forecast(
         return row(status, inputs)
     on_side = (1.0, 0.0) if question.yes_when == YesWhen.DISTURBED else (0.0, 1.0)
     read: list[ContestInput] = []
+    yes = binary = 0.0
     for item in inputs:
         given = on_side
         if question.match == MatchQuality.APPROXIMATE:
             reading = current.get((question.id, item.predictor_id))
             if reading is None:
-                return row("reconciliation-owed", inputs)
+                waits = any((question.id, each.predictor_id) in refused for each in inputs)
+                return row("reconciliation-refused" if waits else "reconciliation-owed", inputs)
             given = (reading.yes_given_disturbed, reading.yes_given_undisturbed)
         p = item.probability_disturbed
+        own = p * given[0] + (1 - p) * given[1]
+        yes += own
+        binary += p * on_side[0] + (1 - p) * on_side[1]
         read.append(
             item.model_copy(
                 update={
                     "yes_given_disturbed": given[0],
                     "yes_given_undisturbed": given[1],
-                    "probability_yes": round(p * given[0] + (1 - p) * given[1], 6),
+                    "probability_yes": round(own, 6),
                 }
             )
         )
-    yes = sum(p * a + (1 - p) * b for p, (a, b) in _conditionals(read)) / len(read)
-    binary = sum(p * on_side[0] + (1 - p) * on_side[1] for p, _ in _conditionals(read)) / len(read)
-    return row("forecast", read, yes, binary)
-
-
-def _conditionals(inputs: list[ContestInput]) -> list[tuple[float, tuple[float, float]]]:
-    return [
-        (
-            item.probability_disturbed,
-            (item.yes_given_disturbed or 0.0, item.yes_given_undisturbed or 0.0),
-        )
-        for item in inputs
-    ]
+    # Rounded once, so the percentage is read off the probability the row shows.
+    return row("forecast", read, round(yes / len(read), 6), round(binary / len(read), 6))
 
 
 def current_reconciliations(
@@ -586,6 +617,29 @@ def current_reconciliations(
     return current
 
 
+def current_refusals(
+    reconciliations: ContestReconciliations | None, requests: list[ReconcileRequest]
+) -> dict[tuple[str, str], ContestRefusal]:
+    """The committed refusals of today's requests, by question and predictor."""
+    rows = (
+        {(row.question_id, row.predictor_id): row for row in reconciliations.refusals}
+        if reconciliations is not None
+        else {}
+    )
+    refused: dict[tuple[str, str], ContestRefusal] = {}
+    for request in requests:
+        key = (request.question_id, request.item.predictor_id)
+        row = rows.get(key)
+        if row is not None and is_refused(row, request):
+            refused[key] = row
+    return refused
+
+
+def prompt_digest(prompt: bytes) -> str:
+    """sha256 of the reconciliation prompt, as a forecast names it."""
+    return f"sha256:{hashlib.sha256(prompt).hexdigest()}"
+
+
 def build_contest_forecast(
     contest: Contest,
     *,
@@ -603,13 +657,20 @@ def build_contest_forecast(
         contest, data_root=data_root, predictors=predictors, prompt=prompt
     )
     current = current_reconciliations(reconciliations, requests)
+    refused = set(current_refusals(reconciliations, requests))
     return ContestForecast(
         contest_id=contest.id,
         rule=CONTEST_RULE,
         predictors=sorted(predictors),
+        reconciler_model=contest.reconciler.model,
+        reconcile_prompt_digest=prompt_digest(prompt) if prompt else None,
         questions=[
             _question_forecast(
-                question, data_root=data_root, predictors=set(predictors), current=current
+                question,
+                data_root=data_root,
+                predictors=set(predictors),
+                current=current,
+                refused=refused,
             )
             for question in contest.questions
         ],
@@ -697,15 +758,17 @@ def refresh_note(
         for row in current.questions
         if row.percent_yes is not None and row.percent_yes != row.percent_yes_on_the_binary
     ]
-    lines.append(f"**Moved by reconciliation to the wording ({len(moved)})**")
+    lines.append(f"**Moved a whole point or more by reconciliation ({len(moved)})**")
     lines.extend(f"- {line}" for line in moved or ["none"])
-    owed_readings = [
-        row.question_id for row in current.questions if row.status == "reconciliation-owed"
-    ]
-    if owed_readings:
-        lines.append("")
-        lines.append(f"**No number until reconciled ({len(owed_readings)})**")
-        lines.extend(f"- {question_id}" for question_id in owed_readings)
+    for status, heading in (
+        ("reconciliation-owed", "No number until reconciled"),
+        ("reconciliation-refused", "No number: a reading was refused and waits for a person"),
+    ):
+        held = [row.question_id for row in current.questions if row.status == status]
+        if held:
+            lines.append("")
+            lines.append(f"**{heading} ({len(held)})**")
+            lines.extend(f"- {question_id}" for question_id in held)
     lines.append("")
     standing = "meets" if entered >= needed else "is below"
     lines.append(

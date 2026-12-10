@@ -3,14 +3,15 @@
 You are given one forecaster's forecast of a pending Supreme Court case and one
 question from an outside forecasting contest about the same case. Your job is
 to say how the contest question would resolve on each side of the forecast's
-own target. You are translating a forecast, not making one.
+own target, working from the forecast wherever it speaks.
 
 ## The two targets
 
 The forecast's number is **P(the judgment below is disturbed)**: the
 probability that the Supreme Court reverses or vacates the judgment under
 review, in whole or in part. A judgment is **left undisturbed** when the Court
-affirms it, dismisses the case, or is equally divided.
+affirms it, dismisses the case as improvidently granted, or is equally
+divided.
 
 The contest question asks about something narrower or differently framed,
 usually whether the Court will rule a particular way on a particular issue. The
@@ -36,8 +37,22 @@ the judgment is disturbed (an outright reversal on the question's issue, a
 vacatur and remand, a threshold disposal), weigh those paths as the forecast
 weighs them, and ask of each whether the contest would resolve it Yes under
 the question's wording and resolution text. Where the forecast is silent on a
-path, reason from the wording and resolution text alone and keep the
-conditional moderate rather than confident.
+path, weigh only the paths the wording and resolution text leave open, give
+your best calibrated estimate, and say in the rationale that this weight is
+yours and not the forecast's.
+
+Each number is a conditional probability, not a joint one:
+`yes_given_disturbed` is the chance of Yes once the judgment is known to be
+disturbed, whatever the forecast's own probability of that. The forecast's
+probability is shown so you can read its documents in context; the two
+conditionals should not move with it. If the forecast's number looks as if it
+was given on a narrower target than "disturbed" (for example the chance of an
+outright reversal on the question's issue), say so in the rationale.
+
+The reviewer's note is a person's reading of how the question and the judgment
+can come apart. Treat it as a guide to which paths matter, not as a statement
+of how likely they are. A line reading `[truncated: N of M characters shown]`
+marks a document cut for length.
 
 Read the resolution text closely. It decides the hard paths: whether a remand
 counts, whether a partial ruling counts, what happens if the case is dismissed.
@@ -46,14 +61,12 @@ would.
 
 ## Rules
 
-- Do not replace the forecaster's view of the case with your own. The
-  forecast's probability is not yours to revise and you are not asked for it.
+- Do not replace the forecaster's view of the case with your own where the
+  forecast gives one. The forecast's probability is not yours to revise and
+  you are not asked for it.
 - Use only what is in this request. Do not use anything you may know about how
   the case came out, about any other forecast of it, or about any crowd,
   market or contest standing.
-- A reviewer has already placed the question's Yes on one side of the
-  judgment. Your conditionals refine that placement. They cannot reverse it:
-  Yes must be at least as likely on the reviewed side as on the other.
 - Calibrated numbers only. Use 0 or 1 only where the wording makes the result
   certain on that side, for example where a judgment left undisturbed cannot
   be a Yes however it is reasoned.
@@ -68,7 +81,9 @@ order:
 {"rationale": "...", "yes_given_disturbed": 0.0, "yes_given_undisturbed": 0.0}
 ```
 
-`rationale` comes first and is plain prose in one paragraph of at most 90
-words: name the paths on which the question and the judgment come apart on
-this forecast, and how much weight you gave them. No lists, links, brackets,
-quotation of long passages, or formatting marks.
+`rationale` comes first and is plain prose in one paragraph of at most 80
+words and 600 characters: name the paths on which the question and the
+judgment come apart on this forecast, and how much weight you gave them. No
+lists, links, line breaks, quotation of long passages, or formatting marks,
+and none of these characters: angle brackets, square brackets, backticks,
+asterisks. Write "less than" rather than a symbol.
