@@ -1,0 +1,8 @@
+- `uv run fedcourts paths --court scotus --docket 9026000404 --event evt-petition-disposition --role predictor` identified the case and event paths. `uv run fedcourts query --help` displayed the available prior filters.
+- `uv run fedcourts query --court scotus --citation '511 U.S. 244' --limit 1` returned no row for *Landgraf*. The service reported limited reporter-citation coverage and printed `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- Consulted `metrics/statpack.md` for the modern discretionary docket, D.C. Circuit, salience band, paid relist, CVSG and amicus tables.
+- CourtListener MCP `search` for Third Circuit docket 23-1778, filed in 2024, returned *PJM Power Providers Group v. FERC*, 96 F.4th 390, with opinion ID 11587953 and an opening excerpt about a pending auction.
+- CourtListener MCP `search_document` on opinion 11587953 for `auction in the future` returned “No text is available for this document.”
+- CourtListener MCP `search_document` on the same opinion for `legal consequence` returned the same error.
+- CourtListener MCP `search` for Third Circuit opinions named *PJM Power Providers Group* containing `"capacity auction in the future"`, filed before January 1, 2025, returned the same opinion and opening excerpt.
+- Retrieved the Third Circuit’s March 12, 2024 opinion directly from the court and extracted text with `uv run fedcourts pdf-text` using an in-memory file. The court enforced the posted auction parameter and limited vacatur to the pending auction. The challengers had made no retroactivity claim about a future auction. [Official opinion](https://www2.ca3.uscourts.gov/opinarch/231778p.pdf)
