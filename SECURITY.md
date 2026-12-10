@@ -309,7 +309,10 @@ runbook, [docs/security.md](docs/security.md).
   never overwrites, and the cell artifact carries only the cell's own event
   directory, which the collect union adds without modifying committed bytes —
   so a planted file is at most an addition the agent could have written into
-  its own event directory directly.
+  its own event directory directly. The stash covers those two trees only:
+  `metrics/big-cases.json` and `data/contest/` stay in the checkout and list
+  predictors' probabilities by case, read under each prompt's prohibition and
+  the logged-tool-call audit.
 - **The reaper gives a cell one runner-local switch, and it is bounded by what a
   cell already faces.** The watchdog ends a step whose required output files all
   exist, parse, and stop changing — so an agent can end its own step early by
@@ -688,7 +691,7 @@ runbook, [docs/security.md](docs/security.md).
   App** that bypasses no required check. `main: require approval` requires
   one approving review, which only the `maintainers` team can give, and
   bypasses it for the dev App's pull requests (what lets its unattended
-  lanes land — the collect runs, the big-case board, the update history, the
+  lanes land — the collect runs, the big-case board, the contest forecast, the update history, the
   metrics refresh, the case summaries and the labeling runs — by the jobs' own merge call — GitHub's auto-merge never
   exercises a bypass, and the call's doing so is unverified until its first
   production run; still bound by the checks), for the data App, and for any pull request an

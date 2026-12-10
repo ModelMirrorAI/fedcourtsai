@@ -109,7 +109,7 @@ import pytest
 import yaml
 from pydantic import AliasChoices
 
-from fedcourtsai import repair_passes
+from fedcourtsai import contest, repair_passes
 from fedcourtsai.agent_feedback import (
     _GH_ATTEMPTS,
     _GH_BACKOFF_SECONDS,
@@ -121,10 +121,13 @@ from fedcourtsai.collect import (
     BOARD_ARTIFACTS,
     BOARD_BRANCH,
     BOARD_JAIL_PATHS,
+    CONTEST_BRANCH,
     LABEL_BRANCHES,
     REFRESH_BRANCH,
     SUMMARIES_BRANCH,
     UPDATES_BRANCH,
+    PathChange,
+    assert_contest_within_jail,
     is_agent_context_path,
 )
 from fedcourtsai.config import Settings
@@ -5095,6 +5098,7 @@ def test_run_analytics_publish_steps_are_fenced_to_the_main_ref() -> None:
     assert set(publishing_jobs) == {
         "metrics-refresh",
         "big-cases",
+        "contest-forecast",
         "public-updates",
         "qp-topic-publish",
         "alignment-fit-publish",
@@ -5222,6 +5226,33 @@ def test_every_run_analytics_mode_is_gated_by_a_job_and_every_job_by_a_mode() ->
         condition = str(job.get("if") or "")
         named = {mode for mode in options if f"inputs.mode == '{mode}'" in condition}
         assert named or own_needs(job), f"{job_id} gates on no declared mode"
+
+
+def test_the_contest_branch_is_spelled_the_same_in_all_three_places() -> None:
+    """The contest-forecast lane auto-merges into `main` behind the same three
+    literals as the board's, and the `paths` jail's non-match path is a pass, so
+    the producer's push, the jail's selector and `main-base`'s allowlist are
+    held to `collect.CONTEST_BRANCH`. The producer must also run the jail
+    itself, on the artifact path the command writes."""
+    analytics_wf = (WORKFLOWS / "run-analytics.yml").read_text()
+    ci = (WORKFLOWS / "ci.yml").read_text()
+    assert f"BRANCH: {CONTEST_BRANCH}" in analytics_wf, "the producer does not push the branch"
+    assert f"\n            {CONTEST_BRANCH}) jail=contest ;;" in ci, (
+        "ci.yml's paths jail does not select the contest branch"
+    )
+    assert f"github.head_ref == '{CONTEST_BRANCH}'" in ci, (
+        "main-base's allowlist does not carry the contest branch"
+    )
+    job = _load("run-analytics.yml")["jobs"]["contest-forecast"]
+    dumped = "\n".join(str(step.get("run") or "") for step in job["steps"])
+    assert "uv run fedcourts contest-forecast --contest" in dumped
+    assert "uv run fedcourts assert-contest-paths --name-status-file" in dumped
+    staged = contest.forecast_path(Path("data"), job["env"]["CONTEST"]).as_posix()
+    assert_contest_within_jail([PathChange("A", staged)])
+    assert 'artifact="data/contest/${CONTEST}/contest-forecast.json"' in dumped
+    assert job["env"]["CONTEST"] in {
+        c.id for c in contest.load_contests(Path(__file__).resolve().parents[1] / "config")
+    }
 
 
 def test_the_big_case_board_branch_is_spelled_the_same_in_all_three_places() -> None:

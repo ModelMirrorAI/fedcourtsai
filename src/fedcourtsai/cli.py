@@ -176,6 +176,7 @@ from .collect import (
     ThrottleRollup,
     assert_board_within_jail,
     assert_cleanup_within_jail,
+    assert_contest_within_jail,
     assert_labels_within_jail,
     assert_refresh_within_jail,
     assert_updates_within_jail,
@@ -19823,6 +19824,13 @@ def contest_forecast(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Print the forecast and its changes; write nothing.")
     ] = False,
+    note_out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Also write the refresh note as Markdown: the numbers that changed, the "
+            "numbers to enter by hand, and participation against the eligibility floor."
+        ),
+    ] = None,
 ) -> None:
     """Build a contest's forecast: one probability per mapped, reviewed question.
 
@@ -19843,6 +19851,12 @@ def contest_forecast(
     differs from the file already at the output path, which is the note a
     refresh carries. Exits 2 on a contest the config does not name and 1 on a
     reviewed mapping naming a case the ledger does not hold.
+
+    ``--note-out`` writes the same changes as Markdown with two more blocks read
+    off the mapping's hand-kept ``entries``: each committed number that is not
+    the one last entered on the contest site, and how many launched questions
+    hold an entry against the 80% an eligible entrant forecasts. It is written
+    under ``--dry-run`` too.
     """
     settings = get_settings()
     found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
@@ -19879,6 +19893,8 @@ def contest_forecast(
     typer.echo(f"contest-forecast: {len(changes)} number(s) changed")
     for line in changes:
         typer.echo(f"  {line}")
+    if note_out is not None:
+        write_text(note_out, contest.refresh_note(found[0], previous, forecast))
     if dry_run:
         return
     write_json(dest, forecast)
@@ -33469,6 +33485,28 @@ def assert_board_paths_cmd(
         typer.echo(f"::error::{exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(f"board jail OK ({len(changes)} change(s))")
+
+
+@app.command("assert-contest-paths")
+def assert_contest_paths_cmd(
+    name_status_file: Annotated[
+        Path, typer.Option(help="File holding `git diff --name-status` output to check.")
+    ],
+) -> None:
+    """Enforce the contest forecast's path jail; exit non-zero on any violation.
+
+    The contest-forecast PR merges unattended, so its diff is bounded instead:
+    `data/contest/<contest>/contest-forecast.json`, written, and nothing else.
+    CI runs this as a required status check on the PR, independently of the
+    workflow that produced the branch.
+    """
+    changes = parse_name_status(name_status_file.read_text())
+    try:
+        assert_contest_within_jail(changes)
+    except PathJailError as exc:
+        typer.echo(f"::error::{exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"contest jail OK ({len(changes)} change(s))")
 
 
 @app.command("assert-update-paths")

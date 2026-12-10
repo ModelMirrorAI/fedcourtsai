@@ -13,6 +13,7 @@ from typer.testing import CliRunner
 
 from fedcourtsai import contest
 from fedcourtsai.cli import app
+from fedcourtsai.collect import PathChange, PathJailError, assert_contest_within_jail
 from fedcourtsai.paths import CasePaths
 from fedcourtsai.schemas import (
     AgentFlag,
@@ -375,3 +376,91 @@ def test_the_committed_mapping_loads_and_names_ledger_shaped_cases() -> None:
     assert [c.id for c in contests] == ["scotusblog-2026"]
     for question in contests[0].questions:
         assert question.case_id is None or question.case_id.startswith("scotus/")
+
+
+def test_a_committed_number_not_yet_entered_is_owed(ledger: Path) -> None:
+    never = _question()
+    stale = _question(id="stale", entries=[{"entered_on": "2026-12-01", "percent_yes": 75}])
+    current = _question(id="current", entries=[{"entered_on": "2026-12-01", "percent_yes": 80}])
+    held = _question(id="held", reviewed=False)
+    mapped = contest.Contest(id="c", title="C", questions=[never, stale, current, held])
+    forecast = contest.build_contest_forecast(mapped, data_root=ledger, predictors=PREDICTORS)
+    assert contest.entries_owed(mapped, forecast) == [
+        "a-v-b: enter 80% (never entered)",
+        "stale: enter 80% (75% entered 2026-12-01)",
+    ]
+    assert contest.participation(mapped) == (2, 4, 4)
+    note = contest.refresh_note(mapped, None, forecast)
+    assert "**To enter by hand (2)**" in note
+    assert "2 of 4 launched question(s) hold an entry, which is below the 4 that 80% needs" in note
+    assert "1 mapping(s) await review" in note
+
+
+def test_participation_rounds_the_floor_up() -> None:
+    questions = [
+        _question(id=f"q{n}", entries=[{"entered_on": "2026-12-01", "percent_yes": 50}])
+        for n in range(12)
+    ] + [_question(id=f"u{n}") for n in range(3)]
+    assert contest.participation(contest.Contest(id="c", title="C", questions=questions)) == (
+        12,
+        15,
+        12,
+    )
+
+
+def test_entries_are_listed_oldest_first() -> None:
+    with pytest.raises(ValidationError, match="oldest first"):
+        _question(
+            entries=[
+                {"entered_on": "2026-12-02", "percent_yes": 80},
+                {"entered_on": "2026-12-01", "percent_yes": 75},
+            ]
+        )
+
+
+def test_the_command_writes_the_refresh_note(
+    ledger: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config_root = tmp_path / "config"
+    _config(config_root, _question())
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(ledger))
+    monkeypatch.setenv("FEDCOURTS_CONFIG_ROOT", str(config_root))
+    note = tmp_path / "note.md"
+    result = CliRunner().invoke(
+        app, ["contest-forecast", "--contest", "c", "--dry-run", "--note-out", str(note)]
+    )
+    assert result.exit_code == 0, result.output
+    assert "- a-v-b: new entry 80% (3 predictor(s))" in note.read_text()
+    assert "- a-v-b: enter 80% (never entered)" in note.read_text()
+
+
+def test_the_contest_jail_admits_a_written_forecast_and_nothing_else() -> None:
+    artifact = "data/contest/scotusblog-2026/contest-forecast.json"
+    assert_contest_within_jail([PathChange("A", artifact), PathChange("M", artifact)])
+    for change in (
+        PathChange("D", artifact),
+        PathChange("M", "config/contest.yaml"),
+        PathChange("A", "data/contest/scotusblog-2026/other.json"),
+        PathChange("A", "data/contest/a/b/contest-forecast.json"),
+        PathChange("M", "data/cases/scotus/1/events/evt-order-judgment/outcome.json"),
+    ):
+        with pytest.raises(PathJailError):
+            assert_contest_within_jail([change])
+
+
+def test_the_jail_command_exits_nonzero_on_a_violation(tmp_path: Path) -> None:
+    changes = tmp_path / "changes.txt"
+    changes.write_text("M\tdata/contest/scotusblog-2026/contest-forecast.json\n")
+    assert (
+        CliRunner()
+        .invoke(app, ["assert-contest-paths", "--name-status-file", str(changes)])
+        .exit_code
+        == 0
+    )
+    changes.write_text("M\tsrc/fedcourtsai/contest.py\n")
+    assert (
+        CliRunner()
+        .invoke(app, ["assert-contest-paths", "--name-status-file", str(changes)])
+        .exit_code
+        == 1
+    )

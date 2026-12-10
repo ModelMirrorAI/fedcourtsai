@@ -746,9 +746,8 @@ queues behind the production run of the same mode. The modes:
   stale one six days in seven. What each figure may and may not be read as is
   [metrics/README.md](../metrics/README.md)'s section for the board; the short
   version is that a stakes read is neither scored nor ranked.
-
-  It is one of the **two PR lanes here that merge unattended** (with
-  `public-updates` below), and the argument is about the
+  It is one of the **PR lanes here that merge unattended** (with
+  `contest-forecast` and `public-updates` below), and the argument is about the
   artifact rather than the cadence. The board is a byte-stable pure function of
   the committed ledger and the committed schedule (whose rows carry no build
   day, so it moves only when a case's date does), so a day that changed
@@ -766,6 +765,19 @@ queues behind the production run of the same mode. The modes:
   waits for an approval. (That the job's own call does exercise it is
   unverified until its first production run; its summary says which.) The job arms it anyway, so where its own merge gives
   up the PR stays open and lands on the maintainer's approval.
+- **`contest-forecast`** (schedule 05:24 and 20:24 UTC, or dispatch) rebuilds
+  the contest forecast, `data/contest/<contest>/contest-forecast.json`
+  ([contest.md](contest.md)), and lands any change as a PR to `main` on the
+  fixed, force-pushed `contest/forecast` branch, whose body is the refresh
+  note: the numbers that moved, the committed numbers not yet entered by hand,
+  and participation against the contest's eligibility floor. The same note
+  goes to the run summary on every run. It reads `config/` and `data/` only,
+  like `big-cases`, and merges unattended on the same argument: a byte-stable
+  function of the committed ledger and the reviewed mapping, bounded by the
+  `paths` check's `assert-contest-paths` jail to a written contest forecast
+  and nothing else. The evening slot follows the day's predict rounds, so a
+  new forecast of a contest case reaches the committed number the same day.
+  Entry on the contest site is by hand and nothing here reaches it.
 - **`public-updates`** (weekly schedule Mon 12:59 UTC, or dispatch) adds each
   missing week's forecasts update to the site's running history,
   `metrics/updates/<YYYY-Www>.md`, with `fedcourts archive-public-updates`, and
@@ -2504,7 +2516,8 @@ The mechanics:
   `merits-alignment/side-codes` PR and the frozen fit's
   `merits-alignment/fits` PR, the case-summary lane's
   `summaries/refresh` PR, the big-case board's
-  `metrics/big-cases` PR and the update history's `metrics/public-updates`
+  `metrics/big-cases` PR, the contest forecast's `contest/forecast` PR and the
+  update history's `metrics/public-updates`
   PR), or a `record-fill/…` PR, which the `paths` jail holds to in-place fills
   of freeze-record placeholders `main` already carries (*Pending
   registrations* in [process-version.md](process-version.md)); on those

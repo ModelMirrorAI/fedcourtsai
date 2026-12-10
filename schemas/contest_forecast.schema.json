@@ -23,14 +23,13 @@
         "judgment": {
           "anyOf": [
             {
-              "type": "string"
+              "$ref": "#/$defs/Judgment"
             },
             {
               "type": "null"
             }
           ],
-          "description": "The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a reviewer can see where the predicted disposition and a question's wording part ways",
-          "title": "Judgment"
+          "description": "The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a reviewer can see where the predicted disposition and a question's wording part ways"
         },
         "predictor_id": {
           "title": "Predictor Id",
@@ -198,6 +197,19 @@
       ],
       "title": "ContestQuestionForecast",
       "type": "object"
+    },
+    "Judgment": {
+      "description": "What the Court did to the judgment below \u2014 the **merits** axis.\n\nDeliberately not members of :class:`Disposition`. A dismissal as improvidently\ngranted has no coherent value on the cert binary: certiorari *was* granted, and\nthe merits event resolved to nothing. Forcing it onto that axis would corrupt\nthe comparability anchor every grant-rate figure in this project rests on.\n\nOn the merits **binary** \u2014 P(disturbed), the axis a merits cell's Brier is\nscored on \u2014 ``dig`` and ``equally_divided`` count as *undisturbed*, because\nboth leave the judgment below standing (a DIG dissolves the writ, an\nequally divided Court affirms by operation of law). They stay in the scored\npool rather than being routed out, because the pooled baseline's\ndenominator (the statpack merits section's ``parsed``) includes them, and a\nscored population that dropped them would face a baseline computed over a\ndifferent one. ``judgment_correct`` keeps them as their own labels, so the\nexact-match axis never confuses a DIG with an affirmance.",
+      "enum": [
+        "affirmed",
+        "reversed",
+        "vacated",
+        "affirmed-in-part-reversed-in-part",
+        "dismissed-as-improvidently-granted",
+        "affirmed-by-an-equally-divided-court"
+      ],
+      "title": "Judgment",
+      "type": "string"
     }
   },
   "additionalProperties": false,

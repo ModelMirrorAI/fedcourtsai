@@ -62,6 +62,11 @@ CONTEST_RULE: Final = "contest-mean-v1"
 #: that predictor's number, not an aggregate.
 MIN_PREDICTORS: Final = 2
 
+#: The share of a contest's launched questions an eligible entrant forecasts.
+#: Every question the contest has launched is a row of the mapping, matched or
+#: not, so the mapping's length is the denominator.
+PARTICIPATION_FLOOR: Final = Decimal("0.8")
+
 CONTEST_FILENAME: Final = "contest.yaml"
 FORECAST_FILENAME: Final = "contest-forecast.json"
 
@@ -87,6 +92,15 @@ class MatchQuality(StrEnum):
     NONE = "none"
 
 
+class ContestEntry(BaseModel):
+    """One number entered by hand on the contest site."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    entered_on: date
+    percent_yes: int = Field(ge=0, le=100)
+
+
 class ContestQuestion(BaseModel):
     """One contest question and its hand-kept mapping to the ledger."""
 
@@ -106,9 +120,16 @@ class ContestQuestion(BaseModel):
     # against the case: until then the row carries a proposal and no number.
     reviewed: bool = False
     note: str | None = None
+    # What was entered on the contest site and when, oldest first, recorded by
+    # hand after each entry so a lag between a committed number and its entry
+    # is visible.
+    entries: list[ContestEntry] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _a_reviewed_row_is_complete(self) -> Self:
+        days = [entry.entered_on for entry in self.entries]
+        if days != sorted(days):
+            raise ValueError(f"{self.id}: entries are listed oldest first")
         if not self.reviewed:
             return self
         if self.question is None or self.resolution is None or self.match is None:
@@ -131,7 +152,9 @@ class Contest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    title: str
+    # One short line of plain words: it heads the refresh note, which becomes
+    # a pull request body, where a mention or a closing keyword would fire.
+    title: str = Field(pattern=r"^[A-Za-z0-9 .,'()-]{1,100}$")
     url: str | None = None
     questions: list[ContestQuestion] = Field(default_factory=list)
 
@@ -349,3 +372,54 @@ def forecast_changes(previous: ContestForecast | None, current: ContestForecast)
         if question_id not in kept and old.percent_yes is not None
     )
     return lines
+
+
+def entries_owed(contest: Contest, forecast: ContestForecast) -> list[str]:
+    """One line per question whose committed number is not the one last entered."""
+    rows = {row.question_id: row for row in forecast.questions}
+    lines: list[str] = []
+    for question in contest.questions:
+        row = rows.get(question.id)
+        if row is None or row.percent_yes is None:
+            continue
+        last = question.entries[-1] if question.entries else None
+        if last is None:
+            lines.append(f"{question.id}: enter {row.percent_yes}% (never entered)")
+        elif last.percent_yes != row.percent_yes:
+            lines.append(
+                f"{question.id}: enter {row.percent_yes}% "
+                f"({last.percent_yes}% entered {last.entered_on.isoformat()})"
+            )
+    return lines
+
+
+def participation(contest: Contest) -> tuple[int, int, int]:
+    """Questions holding an entry, questions launched, and the entries eligibility needs."""
+    launched = len(contest.questions)
+    entered = sum(1 for question in contest.questions if question.entries)
+    needed = int((PARTICIPATION_FLOOR * launched).to_integral_value(rounding="ROUND_CEILING"))
+    return entered, launched, needed
+
+
+def refresh_note(
+    contest: Contest, previous: ContestForecast | None, current: ContestForecast
+) -> str:
+    """The Markdown note a refresh carries: what moved, what to enter, and participation."""
+    changes = forecast_changes(previous, current)
+    owed = entries_owed(contest, current)
+    entered, launched, needed = participation(contest)
+    waiting = sum(1 for row in current.questions if row.status == "unreviewed")
+    lines = [f"### Contest forecast: {contest.title}", ""]
+    lines.append(f"**Numbers changed ({len(changes)})**")
+    lines.extend(f"- {line}" for line in changes or ["none"])
+    lines.append("")
+    lines.append(f"**To enter by hand ({len(owed)})**")
+    lines.extend(f"- {line}" for line in owed or ["none"])
+    lines.append("")
+    standing = "meets" if entered >= needed else "is below"
+    lines.append(
+        f"**Participation**: {entered} of {launched} launched question(s) hold an entry, "
+        f"which {standing} the {needed} that {PARTICIPATION_FLOOR:.0%} needs. "
+        f"{waiting} mapping(s) await review."
+    )
+    return "\n".join(lines) + "\n"
