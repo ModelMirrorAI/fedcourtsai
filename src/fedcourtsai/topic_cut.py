@@ -10,13 +10,19 @@ scope and strata (:func:`fedcourtsai.leaderboard.aggregate_stratum`).
 takes the petition's questions-presented label (``qp-topic-v0``,
 ``data/qp-topics/qp-topics.json``); an interim forecast takes its
 application's label (``qp-topic-v1``, ``data/qp-topics/qp-topics-applications.json``).
-Both are keyed by ``case_id``. A forecast whose case carries no label — the
+Both are keyed by ``case_id``. A cert or merits forecast whose petition holds
+no questions-presented label takes the label read from its docket where one
+exists (``qp-topic-v2``, ``data/qp-topics/qp-topics-petition-dockets.json``),
+and is reported in rows of that frame's own, beside the question-presented
+rows and never added to them: the two labels are read from different inputs.
+A forecast whose case carries no label — the
 case sits outside the labeling frame (a docket newer than the frame's vintage,
 or outside its scope), the frame is not yet fully labeled, or its frame's
 artifact is missing or below the gate — is reported in the :data:`UNLABELED`
 bucket beside every topic, never dropped, so each moment's topic rows sum to
 its whole forecast population, and each moment's labeled share is reported
-beside the rows (:class:`~fedcourtsai.schemas.TopicCutMoment`).
+beside the rows, with the docket-read count apart from it
+(:class:`~fedcourtsai.schemas.TopicCutMoment`).
 
 **Descriptive only.** Nothing is scored on topic and no board conditions on it:
 there is no rank, no paired figure and no topic baseline here, only the
@@ -54,6 +60,7 @@ from .schemas import (
     PredictableEvent,
     QpTopicApplicationLabels,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
     Stage,
     TopicCut,
     TopicCutCell,
@@ -67,15 +74,26 @@ from .store import EvaluationKey, iter_predicted_events, normalized_moment, norm
 #: The bucket a forecast whose case carries no topic label is reported in.
 UNLABELED = "unlabeled"
 
-TopicFrame = Literal["petitions", "applications"]
+TopicFrame = Literal["petitions", "petition-dockets", "applications"]
+
+_Artifact = QpTopicLabels | QpTopicApplicationLabels | QpTopicPetitionDocketLabels
+
+#: Each frame's vocabulary, as its cells and its scope string name it.
+_VOCABULARY: dict[TopicFrame, Literal["qp-topic-v0", "qp-topic-v1", "qp-topic-v2"]] = {
+    "petitions": "qp-topic-v0",
+    "petition-dockets": "qp-topic-v2",
+    "applications": "qp-topic-v1",
+}
 
 
 def frame_for(stage: Stage | None) -> TopicFrame | None:
-    """Which labels frame a forecast of ``stage`` joins: petitions or applications.
+    """Which labels frame a forecast of ``stage`` joins first: petitions or applications.
 
     Cert and merits forecasts are forecasts of a petition, so they take its
     questions-presented label; an interim forecast is a forecast of an
     application. A stage-less forecast has no frame and is always unlabeled.
+    A petition with no questions-presented label falls to the docket-read
+    frame, which :func:`_topic` decides case by case.
     """
     # Compared by value: the record models store the stage as its string.
     if stage in (Stage.cert, Stage.merits):
@@ -96,13 +114,16 @@ class _FrameLabels:
 
 def _scope(
     frame: TopicFrame,
-    artifact: QpTopicLabels | QpTopicApplicationLabels | None,
+    artifact: _Artifact | None,
     why_absent: str,
 ) -> str:
     if artifact is None:
         return (
-            f"No {frame} topic labels are read ({why_absent}), so every forecast joined to "
-            "this frame is unlabeled; no topic share can be stated from it."
+            f"No {frame} topic labels are read ({why_absent}), so no forecast carries a label "
+            "under this frame; no topic share can be stated from it."
+            if frame != "petition-dockets"
+            else f"No docket-read petition topic labels are read ({why_absent}), so no "
+            "forecast is reported under this frame."
         )
     agreement = artifact.agreement
     rate = "n/a" if agreement.overall_rate is None else f"{agreement.overall_rate:.1%}"
@@ -113,43 +134,69 @@ def _scope(
         if newest is not None and newest.frame_rows is not None
         else "a labeling frame the newest batch did not count"
     )
-    vocabulary = "qp-topic-v1 application" if frame == "applications" else "qp-topic-v0 petition"
-    source = (
-        "read from the stored application text where provisioned and from the caption, court "
-        "below and pre-decision docket entries otherwise, so `unclassifiable` measures thin "
-        "dockets as much as subject"
-        if frame == "applications"
-        else "read from the questions presented alone"
+    vocabulary = {
+        "petitions": "qp-topic-v0 petition",
+        "petition-dockets": "qp-topic-v2 docket-read petition",
+        "applications": "qp-topic-v1 application",
+    }[frame]
+    source = {
+        "petitions": "read from the questions presented alone",
+        "petition-dockets": "read from the caption, court below and pre-decision docket "
+        "entries of petitions that hold no stored questions, so `unclassifiable` measures "
+        "thin dockets as much as subject. These rows are reported apart from the "
+        "question-presented rows and are never added to them: the two are read from "
+        "different inputs, nothing measures whether a docket-read label is the label the "
+        "questions would have drawn, and a case labeled both ways is counted under its "
+        "question-presented label alone. The reference block's raters are instances of the "
+        "labeler's own model, so the agreement figure is the publication gate's reading and "
+        "is not quotable. How much a docket holds before the Court acts tracks how the "
+        "petition fared, and a docket-read label can rest on entries later than the forecast, "
+        "so a record on these rows, the `unclassifiable` one above all, reads docket "
+        "thickness as much as the predictor",
+        "applications": "read from the stored application text where provisioned and from "
+        "the caption, court below and pre-decision docket entries otherwise, so "
+        "`unclassifiable` measures thin dockets as much as subject",
+    }[frame]
+    remainder = (
+        "A cert or merits forecast with neither label is in the petition frame's unlabeled "
+        "row, and the labeling frame is filled newest Term first, so which forecasts carry a "
+        "docket-read label is not random either."
+        if frame == "petition-dockets"
+        else "A forecast is unlabeled when its "
+        "case sits outside the labeling frame (a docket newer than the frame's vintage, or "
+        "outside its scope), so the unlabeled row is not a random remainder: the newest "
+        "forecasts are the likeliest to be in it."
     )
+    beside = "docket-read count" if frame == "petition-dockets" else "labeled share"
     return (
         f"{vocabulary} labels: {artifact.cases} labeled case(s) of {frame_rows}, "
         f"{source}. Labels are agreement with the frame's reference block "
         f"({agreement.overall_agree}/{agreement.overall_n}, {rate}, against a "
-        f"{floor} constant-labeler floor), not accuracy. A forecast is unlabeled when its "
-        "case sits outside the labeling frame (a docket newer than the frame's vintage, or "
-        "outside its scope), so the unlabeled row is not a random remainder: the newest "
-        "forecasts are the likeliest to be in it. A topic's share is a share of the labeled "
+        f"{floor} constant-labeler floor), not accuracy. {remainder} "
+        "A topic's share is a share of the labeled "
         "forecasts of this salience-selected ledger, not of the docket; read it beside the "
-        "moment's labeled share. A record's Brier skill is scored against the band's base "
+        f"moment's {beside}. A record's Brier skill is scored against the band's base "
         "rate, not the topic's, so a per-topic skill figure measures the topic's rate as "
         "much as the predictor. Descriptive only: nothing is scored on topic."
     )
 
 
 def _frame(data_root: Path, frame: TopicFrame) -> _FrameLabels:
-    path = (
-        qp_topics.application_labels_path(data_root)
-        if frame == "applications"
-        else qp_topics.labels_path(data_root)
-    )
-    artifact: QpTopicLabels | QpTopicApplicationLabels | None = None
+    path = {
+        "petitions": qp_topics.labels_path,
+        "petition-dockets": qp_topics.petition_docket_labels_path,
+        "applications": qp_topics.application_labels_path,
+    }[frame](data_root)
+    artifact: _Artifact | None = None
     why_absent = "no labels artifact is committed"
     if path.is_file():
-        read: QpTopicLabels | QpTopicApplicationLabels = (
-            read_model(path, QpTopicApplicationLabels)
-            if frame == "applications"
-            else read_model(path, QpTopicLabels)
-        )
+        read: _Artifact
+        if frame == "applications":
+            read = read_model(path, QpTopicApplicationLabels)
+        elif frame == "petition-dockets":
+            read = read_model(path, QpTopicPetitionDocketLabels)
+        else:
+            read = read_model(path, QpTopicLabels)
         # Re-read rather than assumed from the file's existence, as the docket
         # pack does: the artifact records the flag either way.
         if read.agreement.gate_passed:
@@ -162,7 +209,7 @@ def _frame(data_root: Path, frame: TopicFrame) -> _FrameLabels:
         labels=labels,
         record=TopicCutFrame(
             frame=frame,
-            vocabulary="qp-topic-v1" if frame == "applications" else "qp-topic-v0",
+            vocabulary=_VOCABULARY[frame],
             labeler=artifact.labeler if artifact is not None else None,
             labeled_cases=artifact.cases if artifact is not None else 0,
             agreement_agree=artifact.agreement.overall_agree if artifact is not None else None,
@@ -174,22 +221,23 @@ def _frame(data_root: Path, frame: TopicFrame) -> _FrameLabels:
 
 @dataclass
 class _Tally:
-    """One (moment, topic) cell's forecast count, filled before the scored cells join it."""
+    """One (moment, frame, topic) cell's forecast count, filled before the scored cells join."""
 
     events: set[tuple[str, str]]
     cells: int
 
 
-def _forecasts(
-    data_root: Path, frames: dict[TopicFrame, _FrameLabels]
-) -> dict[tuple[str, str], _Tally]:
-    """Every committed forecast's (moment, topic) key, counted by event and by predictor.
+_Key = tuple[str, TopicFrame | None, str]
+
+
+def _forecasts(data_root: Path, frames: dict[TopicFrame, _FrameLabels]) -> dict[_Key, _Tally]:
+    """Every committed forecast's (moment, frame, topic) key, counted by event and predictor.
 
     A forecast cell is one predictor's prediction of one event, however many
     runs it holds; the count is of committed forecasts whatever their process
     version, scored or not.
     """
-    tallies: dict[tuple[str, str], _Tally] = defaultdict(lambda: _Tally(set(), 0))
+    tallies: dict[_Key, _Tally] = defaultdict(lambda: _Tally(set(), 0))
     for ref in iter_predicted_events(data_root):
         court, docket = ref.case_id.split("/", 1)
         event_dir = CasePaths(data_root, court, int(docket)).base / "events" / ref.event_id
@@ -203,8 +251,7 @@ def _forecasts(
         # An event with no event.yaml has no stage: it lands in the stage-less,
         # unlabeled row rather than being dropped from the population.
         key = stage_moment_key(stage, moment)
-        topic = _topic(ref.case_id, stage, frames)
-        tally = tallies[(key, topic)]
+        tally = tallies[(key, *_topic(ref.case_id, stage, frames))]
         tally.events.add((ref.case_id, ref.event_id))
         predictors = event_dir / "predictions"
         # A predictor directory holding only a failed attempt is not a forecast.
@@ -214,11 +261,26 @@ def _forecasts(
     return tallies
 
 
-def _topic(case_id: str, stage: Stage | None, frames: dict[TopicFrame, _FrameLabels]) -> str:
+def _topic(
+    case_id: str, stage: Stage | None, frames: dict[TopicFrame, _FrameLabels]
+) -> tuple[TopicFrame | None, str]:
+    """The frame and topic one forecast is reported under.
+
+    The stage's own frame where it labels the case. A petition it does not
+    label takes its docket-read label under the docket-read frame, so the
+    label read from the questions wins where both exist and a docket-read row
+    never shares a cell with a question-presented one. With neither, the
+    forecast is unlabeled under the stage's own frame.
+    """
     frame = frame_for(stage)
     if frame is None:
-        return UNLABELED
-    return frames[frame].labels.get(case_id, UNLABELED)
+        return None, UNLABELED
+    label = frames[frame].labels.get(case_id)
+    if label is None and frame == "petitions":
+        docket_read = frames["petition-dockets"].labels.get(case_id)
+        if docket_read is not None:
+            return "petition-dockets", docket_read
+    return frame, label if label is not None else UNLABELED
 
 
 def build_topic_cut(
@@ -234,28 +296,31 @@ def build_topic_cut(
 
     ``cells`` and the per-cell maps are the caller's, built exactly as the
     leaderboard builds them for ``process_scope``; this joins topics onto them
-    and re-reads each predictor's record per (moment, topic, stratum). The
+    and re-reads each predictor's record per (moment, frame, topic, stratum). The
     forecast counts read the ledger directly and are scope-free: they count
     every committed forecast, so the scored count beside them says how much of
     the population the scoped record covers.
     """
     frames: dict[TopicFrame, _FrameLabels] = {
         "petitions": _frame(data_root, "petitions"),
+        "petition-dockets": _frame(data_root, "petition-dockets"),
         "applications": _frame(data_root, "applications"),
     }
     tallies = _forecasts(data_root, frames)
-    scored: dict[tuple[str, str], dict[str, dict[str, list[Evaluation]]]] = defaultdict(
+    scored: dict[_Key, dict[str, dict[str, list[Evaluation]]]] = defaultdict(
         lambda: defaultdict(lambda: {FORWARD: [], RETROSPECTIVE: [], PROCEDURAL: []})
     )
     for evaluation, stratum, stage, moment in cells:
-        key = (stage_moment_key(stage, moment), _topic(evaluation.case_id, stage, frames))
+        key = (stage_moment_key(stage, moment), *_topic(evaluation.case_id, stage, frames))
         scored[key][evaluation.predictor_id][stratum].append(evaluation)
     out: list[TopicCutCell] = []
-    for key in sorted(set(tallies) | set(scored)):
-        moment_key, topic = key
+    # A moment's question-presented (or application) rows first, its docket-read
+    # rows after them, each run in topic order.
+    order = {None: 0, "petitions": 0, "applications": 0, "petition-dockets": 1}
+    for key in sorted(set(tallies) | set(scored), key=lambda k: (k[0], order[k[1]], k[2])):
+        moment_key, frame, topic = key
         tally = tallies.get(key, _Tally(set(), 0))
         predictors = scored.get(key, {})
-        frame = frame_for(_stage_of(moment_key))
         records = [
             TopicCutRecord(
                 predictor_id=predictor_id,
@@ -306,24 +371,28 @@ def build_topic_cut(
                 records=records,
             )
         )
-    moments: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    moments: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for cell in out:
         moments[cell.moment][0] += cell.forecast_events
-        if cell.topic != UNLABELED:
+        if cell.frame == "petition-dockets":
+            moments[cell.moment][2] += cell.forecast_events
+        elif cell.topic != UNLABELED:
             moments[cell.moment][1] += cell.forecast_events
     return TopicCut(
         process_scope=process_scope,
-        frames=[frames["petitions"].record, frames["applications"].record],
+        frames=[
+            frames["petitions"].record,
+            frames["petition-dockets"].record,
+            frames["applications"].record,
+        ],
         moments=[
-            TopicCutMoment(moment=key, forecast_events=total, labeled_events=labeled)
-            for key, (total, labeled) in sorted(moments.items())
+            TopicCutMoment(
+                moment=key,
+                forecast_events=total,
+                labeled_events=labeled,
+                docket_read_events=docket_read,
+            )
+            for key, (total, labeled, docket_read) in sorted(moments.items())
         ],
         cells=out,
     )
-
-
-def _stage_of(moment_key: str) -> Stage | None:
-    try:
-        return Stage(moment_key.split("@", 1)[0])
-    except ValueError:
-        return None

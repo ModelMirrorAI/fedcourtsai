@@ -11795,7 +11795,10 @@ def topic_cut_cmd(
     scope), the events scored under the process scope, and each predictor's
     forward, retrospective and procedural record by the board's own aggregate
     (:mod:`fedcourtsai.topic_cut`). A forecast whose case carries no label is
-    reported as ``unlabeled`` beside every topic, never dropped. Every cell
+    reported as ``unlabeled`` beside every topic, never dropped. A cert or
+    merits forecast whose petition carries only a ``qp-topic-v2`` label read
+    from its docket is reported in ``petition-dockets`` rows of their own,
+    apart from the question-presented rows and never added to them. Every cell
     carries its frame's coverage caveat verbatim.
 
     Nothing is scored on topic and no board conditions on it: there is no rank
@@ -11835,14 +11838,17 @@ def topic_cut_cmd(
     for moment in cut.moments:
         typer.echo(
             f"{moment.moment}: {moment.labeled_events}/{moment.forecast_events} "
-            "forecast events labeled"
+            f"forecast events labeled, {moment.docket_read_events} more read from the docket "
+            "(reported apart)"
         )
     typer.echo("")
-    typer.echo(f"{'moment':24s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}")
+    typer.echo(
+        f"{'moment':24s} {'frame':17s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}"
+    )
     for cell in cut.cells:
         typer.echo(
-            f"{cell.moment:24s} {cell.topic:40s} {cell.forecast_events:7d} "
-            f"{cell.forecast_cells:6d} {cell.events_scored:7d}"
+            f"{cell.moment:24s} {cell.frame or '(none)':17s} {cell.topic:40s} "
+            f"{cell.forecast_events:7d} {cell.forecast_cells:6d} {cell.events_scored:7d}"
         )
 
 
@@ -14870,6 +14876,18 @@ def docket(
             "is an error).",
         ),
     ] = None,
+    qp_topics_petition_dockets_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--qp-topics-petition-dockets",
+            exists=True,
+            help="Docket-read petition topic labels artifact backing the topic cut of "
+            "petitions with no stored questions (default: "
+            "<data_root>/qp-topics/qp-topics-petition-dockets.json, silently absent until a "
+            "docket-only petition labeler run lands; naming one that does not exist is an "
+            "error).",
+        ),
+    ] = None,
 ) -> None:
     """Roll the corpus into the court-facing docket pack at ``metrics/docket.{json,md}``.
 
@@ -14891,8 +14909,11 @@ def docket(
     agreement and always carrying the coverage caveat of ``docs/qp-topic.md``;
     with none there, the document names the missing distribution among its gaps
     instead. The emergency-application topic cut renders on the same terms from
-    the ``qp-topic-v1`` application labels artifact, and a stage-by-stage topic
-    mix (cert, merits, interim) summarizes whichever cuts render. The
+    the ``qp-topic-v1`` application labels artifact, and the topic cut of
+    petitions with no stored questions from the ``qp-topic-v2`` docket-read
+    labels artifact, as a cut of its own that shares no row with the
+    question-presented cut. A stage-by-stage topic mix (cert, merits,
+    cert-docket-only, interim) summarizes whichever cuts render. The
     **default** paths are allowed to be absent — that is the standing state until
     a labeler run lands — while a path named on the command line is checked, so a
     typo cannot quietly publish the pack without its cut.
@@ -14907,10 +14928,16 @@ def docket(
         if qp_topics_applications_path is not None
         else qp_topics.application_labels_path(settings.data_root)
     )
+    petition_docket_labels = (
+        qp_topics_petition_dockets_path
+        if qp_topics_petition_dockets_path is not None
+        else qp_topics.petition_docket_labels_path(settings.data_root)
+    )
     pack = analytics.build_docket_pack(
         corpus_db_path=db_path,
         qp_topics_path=labels,
         qp_topics_applications_path=application_labels,
+        qp_topics_petition_dockets_path=petition_docket_labels,
     )
     json_dest = out if out is not None else settings.metrics_root / "docket.json"
     md_dest = markdown_out if markdown_out is not None else settings.metrics_root / "docket.md"
