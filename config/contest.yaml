@@ -16,6 +16,8 @@
 #   reviewed:   true once a person has read the wording and resolution text
 #               against the case. A row is a proposal, with no number, until then
 #   note:       why the match is what it is
+#   entries:    what was entered on the contest site, oldest first, added by
+#               hand after each entry: [{entered_on: 2026-12-11, percent_yes: 88}]
 contests:
   - id: scotusblog-2026
     title: SCOTUSblog 2026-27 Supreme Court Forecasting Challenge

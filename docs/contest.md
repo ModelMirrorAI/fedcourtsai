@@ -33,6 +33,10 @@ is listed on the forecast with no number, never forced onto the binary. An
 `approximate` question does get a number, and its row carries the match and the
 mapping's note so the caveat travels with it.
 
+Every question the contest has launched is a row, matched or not, so the
+file's length is the count the contest's participation rule is measured
+against.
+
 A reviewed row also carries the contest's `resolution` text, since that is
 where the treatment of a vacatur and remand, a dismissal or a partial reversal
 is stated.
@@ -102,11 +106,41 @@ rebuild over an unchanged ledger and mapping reproduces it byte for byte, and
 the commit that lands it is the record of when a number existed. A number is
 committed before it is entered on the contest site, and entry there is by hand.
 
+## The refresh and the entry routine
+
+The `contest-forecast` job of `run-analytics` rebuilds the artifact twice a
+day, after the day's predict rounds and again the next morning, and lands any
+change on `main` as an unattended PR ([pipeline.md](pipeline.md)). So a number
+moves when a predictor commits a new forecast of a mapped case: a new moment
+(briefing, oral argument) or a re-run. The PR body is the refresh note, which
+`--note-out` writes:
+
+- the numbers that changed, each with its move in percentage points;
+- the committed numbers to enter by hand, where the number differs from the
+  one last recorded as entered;
+- participation: how many launched questions hold an entry, against the 80%
+  of launched questions an eligible entrant forecasts.
+
+The note also goes to the job's run summary on every run, changed or not.
+
+Entry is by hand, after the PR merges. The contest site's terms bar robots and
+scripts, so nothing in this repository reads or writes it. After an entry, add
+it to the question's `entries` in `config/contest.yaml` (`entered_on`,
+`percent_yes`, oldest first), so the lag between a committed number and its
+entry is on the record. The mapping reaches `main` through a promotion, so the
+note keeps listing a number as owed until the entry's record is promoted.
+
+A new contest question is a new row in the mapping. It gets a number at the
+first rebuild after its reviewed row reaches `main`.
+
+## Where the file sits
+
 The file sits under `data/`, which a predict or evaluate cell's checkout
 carries, and it lists each predictor's probability for cases that still have
 moments to forecast. A cell forecasts independently of this project's other
 forecasts under its prompt contract; the file is not among the paths the cell
-workflows hide.
+workflows hide, which is also true of `metrics/big-cases.json`, where each
+predictor's probability on every predicted event already sits.
 
 The command also prints one line per number that differs from the file already
 at the output path, with the change in percentage points, which is the note a
