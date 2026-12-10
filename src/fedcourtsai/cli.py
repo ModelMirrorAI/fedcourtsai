@@ -62,6 +62,7 @@ from . import (
     claude_auth,
     cleanup,
     contest,
+    contest_reconcile,
     contexts_due,
     corpus,
     corpus_check,
@@ -19836,17 +19837,23 @@ def contest_forecast(
 
     A separate product from the canonical ledger (``fedcourtsai.contest``): each
     number is the unweighted mean, across the SCOTUS predictors holding one, of
-    each predictor's newest committed merits-stage forecast of the mapped case,
-    taken on the question's Yes side (rule ``contest-mean-v1``). A question
-    whose mapping is unreviewed or reviewed as ``match: none``, whose case has a
-    merits outcome, or that fewer than two predictors forecast is listed with
-    its status and no number.
+    each predictor's P(Yes), which is its newest committed merits-stage
+    forecast of the mapped case carried through P(Yes) on each side of the
+    judgment: 1 and 0 by the mapped side on a ``clean`` match, that forecast's
+    committed reconciliation on an ``approximate`` one (rule
+    ``contest-mean-v2``). A question whose mapping is unreviewed or reviewed as
+    ``match: none``, whose case has a merits outcome, that fewer than two
+    predictors forecast, or whose ``approximate`` match lacks a current
+    reconciliation for any predictor (``contest-reconcile`` writes them) is
+    listed with its status and no number.
 
-    Ledger-only and offline: it reads ``config/contest.yaml``,
-    ``config/predictors.yaml`` and ``data/cases/``, nothing from the contest
-    site, and stamps no clock, so a rebuild over an unchanged ledger reproduces
+    Committed files only and offline: it reads ``config/contest.yaml``,
+    ``config/predictors.yaml``, ``data/cases/``, the contest's committed
+    reconciliations and the reconciliation prompt, nothing from the contest
+    site, and stamps no clock, so a rebuild over unchanged files reproduces
     the file byte for byte. Prints one line per question, with what a reviewer
-    checks before entering it (the match, the inputs' judgment labels, a blend
+    checks before entering it (the match, the number the mapped side alone
+    would give, the inputs' judgment labels, a blend
     of moments, a disclosed forecast exposure), then one line per number that
     differs from the file already at the output path, which is the note a
     refresh carries. Exits 2 on a contest the config does not name and 1 on a
@@ -19869,7 +19876,11 @@ def contest_forecast(
     ]
     try:
         forecast = contest.build_contest_forecast(
-            found[0], data_root=settings.data_root, predictors=predictors
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            reconciliations=contest.read_reconciliations(settings.data_root, contest_id),
+            prompt=_contest_reconcile_prompt("contest-forecast"),
         )
     except contest.ContestMappingError as exc:
         typer.echo(f"contest-forecast: {exc}", err=True)
@@ -19879,6 +19890,8 @@ def contest_forecast(
     for row in forecast.questions:
         number = f"{row.percent_yes}% yes" if row.percent_yes is not None else "no entry"
         checks = [f"match {row.match}"] if row.match is not None else []
+        if row.percent_yes is not None and row.percent_yes != row.percent_yes_on_the_binary:
+            checks.append(f"{row.percent_yes_on_the_binary}% on the mapped side alone")
         if row.inputs:
             checks.append("judgments " + "/".join(str(item.judgment) for item in row.inputs))
         if row.mixed_moments:
@@ -19899,6 +19912,119 @@ def contest_forecast(
         return
     write_json(dest, forecast)
     typer.echo(f"contest-forecast: wrote {dest}")
+
+
+def _contest_reconcile_prompt(command: str) -> bytes:
+    if not contest.RECONCILE_PROMPT_PATH.is_file():
+        typer.echo(
+            f"{command}: prompt {contest.RECONCILE_PROMPT_PATH} not found (run from the repo root)",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    return contest.RECONCILE_PROMPT_PATH.read_bytes()
+
+
+@app.command("contest-reconcile")
+def contest_reconcile_command(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    dry_run: Annotated[
+        bool,
+        typer.Option("--dry-run", help="Print the readings owed; call nothing, write nothing."),
+    ] = False,
+    report: Annotated[
+        Path | None, typer.Option(help="Also write the plan or the run's result as Markdown.")
+    ] = None,
+) -> None:
+    """Read each forecast behind a contest's ``approximate`` questions against their wording.
+
+    The model half of the contest forecast (``fedcourtsai.contest_reconcile``).
+    A reading is owed for each predictor's newest merits forecast of each
+    reviewed ``approximate`` question that would carry a number, unless the
+    contest's committed ``contest-reconciliations.json`` already holds one made
+    from the same prompt, model, question row and forecast documents. Each owed
+    reading is one Messages API request with no tools, carrying the prompt
+    (``.github/prompts/contest-reconcile.md``), the question row and that one
+    forecast; the response is P(Yes) given the judgment disturbed and given it
+    undisturbed, with a short rationale. A response is written only if it ended
+    normally, is the JSON object asked for, does not reverse the reviewed side,
+    and its rationale is one plain paragraph with no markup or credential
+    shape; anything else is reported and stays owed. A run makes at most the
+    contest's ``reconciler.max_calls`` calls.
+
+    Rewrites the file with the current readings and the new ones, dropping any
+    that answer no forecast the numbers rest on today. ``contest-forecast``
+    then builds the numbers offline. ``--dry-run`` lists what is owed without a
+    credential. Exits 2 on an unknown contest, a missing prompt or no
+    credential, and 1 when any call was not written, after writing the rest.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(
+            f"contest-reconcile: no contest {contest_id!r} in config/contest.yaml.", err=True
+        )
+        raise typer.Exit(code=2)
+    prompt = _contest_reconcile_prompt("contest-reconcile")
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    committed = contest.read_reconciliations(settings.data_root, contest_id)
+    try:
+        current, owed = contest_reconcile.owed_requests(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-reconcile: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if dry_run:
+        body = contest_reconcile.render_plan(found[0], len(current), owed)
+        typer.echo(body, nl=False)
+        if report is not None:
+            write_text(report, body)
+        return
+    credential = None
+    if owed:
+        try:
+            credential = claude_auth.from_environment()
+        except claude_auth.ClaudeAuthError as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=2) from exc
+        if credential is None:
+            typer.echo(
+                f"neither {claude_auth.KEY_ENV} nor {claude_auth.RULE_ENV} is set; "
+                "nothing to call the API with",
+                err=True,
+            )
+            raise typer.Exit(code=2)
+    with httpx.Client(timeout=httpx.Timeout(300.0, connect=10.0)) as client:
+        outcome = contest_reconcile.reconcile(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+            client=client,
+            credential=credential or claude_auth.ApiKey(""),
+        )
+    body = contest_reconcile.render_outcome(found[0], outcome)
+    typer.echo(body, nl=False)
+    if report is not None:
+        write_text(report, body)
+    dest = contest.reconciliations_path(settings.data_root, contest_id)
+    if outcome.reconciliations != committed and (
+        outcome.reconciliations.reconciliations or committed is not None
+    ):
+        write_json(dest, outcome.reconciliations)
+        typer.echo(f"contest-reconcile: wrote {dest}")
+    if outcome.rejected:
+        raise typer.Exit(code=1)
 
 
 @app.command("export-schemas")

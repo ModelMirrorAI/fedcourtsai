@@ -771,11 +771,22 @@ queues behind the production run of the same mode. The modes:
   fixed, force-pushed `contest/forecast` branch, whose body is the refresh
   note: the numbers that moved, the committed numbers not yet entered by hand,
   and participation against the contest's eligibility floor. The same note
-  goes to the run summary on every run. It reads `config/` and `data/` only,
-  like `big-cases`, and merges unattended on the same argument: a byte-stable
-  function of the committed ledger and the reviewed mapping, bounded by the
-  `paths` check's `assert-contest-paths` jail to a written contest forecast
-  and nothing else. The evening slot follows the day's predict rounds, so a
+  goes to the run summary on every run. It runs as two jobs.
+  `contest-reconcile` binds the Claude-only environment and makes the
+  readings that are owed (`fedcourts contest-reconcile`): one tool-less model
+  call per predictor's forecast behind an approximately matched question,
+  bounded by a per-run cap, written to
+  `data/contest/<contest>/contest-reconciliations.json` and handed off as a
+  run artifact. `contest-forecast` reads `config/` and `data/` only, like
+  `big-cases`, holds that file to the jail, the schema and the secret scan
+  again, and builds the numbers; it runs whenever the reconcile job did,
+  failed or not, on the committed readings where nothing was handed off. The
+  PR merges unattended: the forecast is a byte-stable function of the
+  committed ledger, the reviewed mapping and the reconciliations, each
+  reconciliation is two probabilities and a short rationale the harness wrote
+  only after checking it does not reverse the reviewed side, and the diff is
+  bounded by the `paths` check's `assert-contest-paths` jail to the two
+  contest files and nothing else. The evening slot follows the day's predict rounds, so a
   new forecast of a contest case reaches the committed number the same day.
   Entry on the contest site is by hand and nothing here reaches it.
 - **`public-updates`** (weekly schedule Mon 12:59 UTC, or dispatch) adds each

@@ -5053,9 +5053,10 @@ def test_run_analytics_environments_resolve_from_the_dispatching_branch() -> Non
             "coverage-verdict-alarm",
         }:
             assert "environment" not in job, f"{job_id} reaches nothing; no environment"
-        elif job_id == "qp-topic-label":
-            # The labeler binds the Claude-only counterpart of the same
-            # resolution (test_workflow_auth_gate.py pins it).
+        elif job_id in {"qp-topic-label", "contest-reconcile"}:
+            # The labeler and the contest reconciliation bind the Claude-only
+            # counterpart of the same resolution (test_workflow_auth_gate.py
+            # pins it).
             assert job.get("environment") == (
                 "${{ format('claude-{0}', "
                 "github.ref_name == 'main' && 'prod' || github.ref_name) }}"

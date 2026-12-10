@@ -253,7 +253,8 @@ runbook, [docs/security.md](docs/security.md).
   that environment's service account: OpenAI API spend on its project. And it
   is the Anthropic federation rule of the job's environment,
   which admits only the workflows that run a Claude cell or its smoke (and,
-  for the Claude-only environments, the labeler and the summaries) and
+  for the Claude-only environments, the labeler, the summaries and the
+  contest reconciliation) and
   yields a short-lived token on the workspace those cells spend, to any job of
   those workflows holding `id-token: write`: Claude API spend behind the
   workspace's spend limit, on a workspace that stores no files or batches.
@@ -433,7 +434,8 @@ runbook, [docs/security.md](docs/security.md).
   fails before its first credential-bearing step if an AWS credential is
   reachable or a token it mints names anything but a `claude-` environment
   (*The Claude-only environments* in [docs/security.md](docs/security.md),
-  where the labeler and its smoke hold the same shape); the staged record
+  where the labeler, its smoke and the contest reconciliation hold the same
+  shape); the staged record
   crosses as a
   one-day run artifact, which on this public repository any signed-in user
   can download while it exists, and which the lane therefore fills only with
@@ -441,7 +443,9 @@ runbook, [docs/security.md](docs/security.md).
   nothing but the record it is sent. The sign-in spends the same Anthropic
   workspace as the cells, held in this lane by the generate job alone and
   sharing the cells' spend limit, so every run spends only behind the `review` hold or
-  the budgeted auto-release that routes a small round past it.
+  the budgeted auto-release that routes a small round past it. The contest
+  reconciliation signs in to the same workspace from the same environments
+  with no hold; its bound is stated with the `review` hold, below.
   `tests/test_workflow_summarize.py` pins the split; the lane's contract is
   [docs/case-summaries.md](docs/case-summaries.md).
 - **One scoped exception: developer corpus access.** Three developer flows,
@@ -631,7 +635,16 @@ runbook, [docs/security.md](docs/security.md).
   carve-out: a predict, evaluate, summarize or topic-label round whose own plan is within
   the auto-release caps and budget (`config/review-hold.yaml`; any knob at 0
   turns it off) binds the reviewer-less `review-auto` instead. The back-test
-  has no such carve-out. The per-round and daily caps bound **estimated**
+  has no such carve-out. One lane spends with no hold at all and outside
+  those caps and that budget: the contest reconciliation (`run-analytics`'
+  `contest-reconcile` job), twice a day. What bounds it is in its own code
+  and config rather than the hold: a call is made only where a reviewed
+  question's prompt, model, row or forecast documents changed, each call is
+  one tool-less request of one forecast with a capped response, and a run
+  makes at most the contest's `reconciler.max_calls` calls
+  (`config/contest.yaml`). Raising that cap or the model's price raises what
+  runs unattended, and neither file is maintainer-owned by path, so the
+  bound is reviewed at promotion rather than at the PR. The per-round and daily caps bound **estimated**
   spend (the planning rates over the round's own minted matrix, or a summary
   or label plan's upper estimate); actual spend can exceed the estimate, since retries
   spend and the rates price some engines low. The trailing budget projects

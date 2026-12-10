@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "CaseSummaryUsage": {
+      "additionalProperties": false,
+      "description": "The token usage of the calls that wrote a case summary.\n\nOne call, or two when the first response was rejected on a mechanical rule\nof the body contract and retried; the figures sum both.",
+      "properties": {
+        "estimated_cost_usd": {
+          "description": "The calls' on-demand cost at `pricing.MODEL_RATES` for `model` \u2014 an estimate at the rate table's snapshot, like every figure it prices",
+          "minimum": 0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "input_tokens": {
+          "description": "Uncached input tokens billed",
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "description": "Output tokens billed",
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "estimated_cost_usd"
+      ],
+      "title": "CaseSummaryUsage",
+      "type": "object"
+    },
+    "ContestReconciliation": {
+      "additionalProperties": false,
+      "description": "One predictor's forecast read against one contest question's wording.\n\nWritten by the harness from one model response. The two conditionals say\nhow the question resolves on each side of the ledger's merits binary as\nthis forecast describes the case; the predictor's own probability is never\nrestated or changed here.",
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "input_digest": {
+          "description": "sha256 over the prompt, the model id and the request text (the question's wording and resolution text, the mapping's side and note, and the forecast's documents): a reconciliation answers a number only while this matches the digest of what would be sent today",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Input Digest",
+          "type": "string"
+        },
+        "model": {
+          "description": "The Messages API model id that answered",
+          "title": "Model",
+          "type": "string"
+        },
+        "predictor_id": {
+          "title": "Predictor Id",
+          "type": "string"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "rationale": {
+          "description": "The model's short statement of where the question and the ledger's binary come apart on this forecast: one paragraph of plain prose, with no angle bracket, square bracket or backtick, so it cannot carry markup",
+          "pattern": "^[^\\n<>`\\[\\]]{1,700}$",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "usage": {
+          "$ref": "#/$defs/CaseSummaryUsage",
+          "description": "The call's token usage and estimated cost"
+        },
+        "yes_given_disturbed": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Yes Given Disturbed",
+          "type": "number"
+        },
+        "yes_given_undisturbed": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Yes Given Undisturbed",
+          "type": "number"
+        }
+      },
+      "required": [
+        "question_id",
+        "predictor_id",
+        "event_id",
+        "run_id",
+        "input_digest",
+        "model",
+        "yes_given_disturbed",
+        "yes_given_undisturbed",
+        "rationale",
+        "usage"
+      ],
+      "title": "ContestReconciliation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``contest-reconciliations.json`` \u2014 the model readings a contest forecast is built on.\n\nOne row per (question, predictor) whose mapping is `approximate`, kept only\nwhile it answers that predictor's newest forecast. The contest forecast\nreads this file and calls nothing, so it stays a byte-stable function of\ncommitted files.",
+  "properties": {
+    "contest_id": {
+      "title": "Contest Id",
+      "type": "string"
+    },
+    "reconciliations": {
+      "description": "Sorted by question id, then predictor id; one row per pair",
+      "items": {
+        "$ref": "#/$defs/ContestReconciliation"
+      },
+      "title": "Reconciliations",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contest_id",
+    "reconciliations"
+  ],
+  "title": "ContestReconciliations",
+  "type": "object"
+}

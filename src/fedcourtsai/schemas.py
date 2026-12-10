@@ -18272,6 +18272,84 @@ class ContestInput(_Strict):
         description="Whether the cell's `flags.json` discloses a `forecast-exposure` note: "
         "someone else's forecast of the case surfaced while it worked"
     )
+    yes_given_disturbed: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="P(the question resolves Yes | the judgment below is disturbed) as this "
+        "forecast was read against the question's wording: 1 or 0 by the mapped side on a "
+        "`clean` match, the reconciliation's figure on an `approximate` one, null where "
+        "the row carries no number",
+    )
+    yes_given_undisturbed: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="P(the question resolves Yes | the judgment below is left undisturbed), "
+        "on the same terms as `yes_given_disturbed`",
+    )
+    probability_yes: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="This predictor's P(Yes): `probability_disturbed` carried through the "
+        "two conditionals; null where the row carries no number",
+    )
+
+
+class ContestReconciliation(_Strict):
+    """One predictor's forecast read against one contest question's wording.
+
+    Written by the harness from one model response. The two conditionals say
+    how the question resolves on each side of the ledger's merits binary as
+    this forecast describes the case; the predictor's own probability is never
+    restated or changed here.
+    """
+
+    question_id: str
+    predictor_id: str
+    event_id: str
+    run_id: str
+    input_digest: str = Field(
+        pattern=_SHA256_DIGEST,
+        description="sha256 over the prompt, the model id and the request text (the "
+        "question's wording and resolution text, the mapping's side and note, and the "
+        "forecast's documents): a reconciliation answers a number only while this "
+        "matches the digest of what would be sent today",
+    )
+    model: str = Field(description="The Messages API model id that answered")
+    yes_given_disturbed: float = Field(ge=0, le=1)
+    yes_given_undisturbed: float = Field(ge=0, le=1)
+    rationale: str = Field(
+        pattern=r"^[^\n<>`\[\]]{1,700}$",
+        description="The model's short statement of where the question and the ledger's "
+        "binary come apart on this forecast: one paragraph of plain prose, with no "
+        "angle bracket, square bracket or backtick, so it cannot carry markup",
+    )
+    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+
+
+class ContestReconciliations(_Strict):
+    """``contest-reconciliations.json`` — the model readings a contest forecast is built on.
+
+    One row per (question, predictor) whose mapping is `approximate`, kept only
+    while it answers that predictor's newest forecast. The contest forecast
+    reads this file and calls nothing, so it stays a byte-stable function of
+    committed files.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    contest_id: str
+    reconciliations: list[ContestReconciliation] = Field(
+        description="Sorted by question id, then predictor id; one row per pair"
+    )
+
+    @model_validator(mode="after")
+    def _one_row_per_pair_in_order(self) -> Self:
+        keys = [(row.question_id, row.predictor_id) for row in self.reconciliations]
+        if keys != sorted(set(keys)):
+            raise ValueError("reconciliations are sorted by question and predictor, one per pair")
+        return self
 
 
 class ContestQuestionForecast(_Strict):
@@ -18280,11 +18358,19 @@ class ContestQuestionForecast(_Strict):
     question_id: str
     title: str
     case_id: str | None = Field(description="The ledger case the question maps to, if any")
-    status: Literal["forecast", "unreviewed", "unmapped", "too-few-forecasts", "resolved"] = Field(
+    status: Literal[
+        "forecast",
+        "unreviewed",
+        "unmapped",
+        "too-few-forecasts",
+        "reconciliation-owed",
+        "resolved",
+    ] = Field(
         description="`forecast` (a number to enter), `unreviewed` (the mapping awaits its "
         "hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` "
-        "(fewer predictors hold a merits forecast than the rule needs) or `resolved` "
-        "(a merits outcome is committed)"
+        "(fewer predictors hold a merits forecast than the rule needs), "
+        "`reconciliation-owed` (an `approximate` match where a predictor's newest forecast "
+        "has no current reconciliation) or `resolved` (a merits outcome is committed)"
     )
     yes_when: Literal["disturbed", "undisturbed"] | None = Field(
         description="Which side of the ledger's binary the question's Yes is; null where "
@@ -18292,7 +18378,8 @@ class ContestQuestionForecast(_Strict):
     )
     match: Literal["clean", "approximate", "none"] | None = Field(
         description="How the question's resolution lines up with the ledger's binary, as "
-        "the mapping records it: an `approximate` number carries the mapping's caveat"
+        "the mapping records it: an `approximate` number is built from each forecast's "
+        "reconciliation to the question's wording"
     )
     note: str | None = Field(description="The mapping's note on why the match is what it is")
     probability_yes: float | None = Field(
@@ -18303,6 +18390,14 @@ class ContestQuestionForecast(_Strict):
         le=99,
         description="`probability_yes` as the whole percentage to enter, rounded half up "
         "and held inside 1-99; null unless `status` is `forecast`",
+    )
+    percent_yes_on_the_binary: int | None = Field(
+        default=None,
+        ge=1,
+        le=99,
+        description="What `percent_yes` would be with the mapped side taken as the whole "
+        "answer and no reconciliation, shown beside it so the size of each reconciliation "
+        "is visible; null unless `status` is `forecast`",
     )
     inputs: list[ContestInput] = Field(
         description="Each predictor's newest merits-stage forecast of the case, by predictor id"
@@ -18369,6 +18464,7 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "alignment-side-codes.json": AlignmentSideCodes,
     "alignment-fits.json": AlignmentFits,
     "contest-forecast.json": ContestForecast,
+    "contest-reconciliations.json": ContestReconciliations,
 }
 
 EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
@@ -18440,4 +18536,5 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "set_aside_events": SetAsideEventsRegistry,
     "release_manifest": ReleaseManifest,
     "contest_forecast": ContestForecast,
+    "contest_reconciliations": ContestReconciliations,
 }
