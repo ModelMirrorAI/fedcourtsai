@@ -51,7 +51,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Final
@@ -512,8 +512,48 @@ def _state_lines(case: StateCaseItems) -> list[str]:
     return [*lines, ""]
 
 
-def render_ai_cases_update(update: AiCasesUpdate, *, title: bool = True) -> str:
-    """The update as Markdown, ready for an email body; ``title=False`` leaves it to the subject."""
+def case_names(update: AiCasesUpdate) -> list[str]:
+    """Every case the update names, once each, in the order a reader meets them."""
+    names: list[str] = []
+    for index in range(len(SECTIONS)):
+        names += [name for name, _, entries in update.cases if section_of(entries) == index]
+    names += [name for name, _, _ in update.available]
+    names += [case.name for case in update.state]
+    return list(dict.fromkeys(names))
+
+
+def capped(update: AiCasesUpdate, limit: int) -> tuple[AiCasesUpdate, int]:
+    """``update`` cut to its first ``limit`` cases, and how many cases were left out.
+
+    The cases kept are the first a reader would meet (:func:`case_names`), so
+    the weightiest items survive the cut, and a kept case keeps every item it
+    has in every section.
+    """
+    names = case_names(update)
+    kept = set(names[:limit])
+    cut = replace(
+        update,
+        cases=tuple(case for case in update.cases if case[0] in kept),
+        available=tuple(case for case in update.available if case[0] in kept),
+        state=tuple(case for case in update.state if case.name in kept),
+    )
+    return cut, len(names) - len(kept)
+
+
+def render_ai_cases_update(
+    update: AiCasesUpdate,
+    *,
+    title: bool = True,
+    counted: AiCasesUpdate | None = None,
+    note: str | None = None,
+) -> str:
+    """The update as Markdown, ready for an email body; ``title=False`` leaves it to the subject.
+
+    ``counted`` is the update the opening count is taken over, for a body that
+    lists a cut of a longer update (:func:`capped`) and still counts all of it.
+    ``note`` is a closing line set above the footer, such as how many cases the
+    cut left out.
+    """
     lines = [f"# {ai_cases_subject(update)}", ""] if title else []
     n = update.followed
     followed = f"{n} federal AI case{'' if n == 1 else 's'}" if n else "federal AI cases"
@@ -522,7 +562,12 @@ def render_ai_cases_update(update: AiCasesUpdate, *, title: bool = True) -> str:
         lines += [_QUIET.format(span=span, cases=followed), ""]
     else:
         intro = _INTRO_WITH_STATE if update.state else _INTRO
-        lines += [intro.format(cases=followed), "", f"**This update:** {tally(update)}", ""]
+        lines += [
+            intro.format(cases=followed),
+            "",
+            f"**This update:** {tally(counted or update)}",
+            "",
+        ]
     for index, (heading, _) in enumerate(SECTIONS):
         cases = [case for case in update.cases if section_of(case[2]) == index]
         if not cases:
@@ -538,5 +583,7 @@ def render_ai_cases_update(update: AiCasesUpdate, *, title: bool = True) -> str:
         lines += ["## State courts", "", _STATE_INTRO, ""]
         for case in update.state:
             lines += _state_lines(case)
+    if note:
+        lines += [note, ""]
     lines += ["---", "", _FOOTER, ""]
     return "\n".join(lines)

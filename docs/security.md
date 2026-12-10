@@ -1994,10 +1994,14 @@ workflow references it yet, together with the
   `AI_CASES_TAG_ID` for the AI-cases update, and `COMBINED_WEEKLY_EMAIL`, the
   switch between those three drafts and one combined draft: `true` has the
   `post-weekly` job draft a single email whose sections show by the reader's
-  tags, and any other value keeps the three. Each job reads the switch for
-  itself, so one run drafts one shape; the two shapes carry different
-  subjects, so change it between weeks and start a fresh dispatch after a
-  change, since a re-run of failed jobs re-reads it in those jobs alone.
+  tags, `choices` has it draft that email narrowed to each reader's stored
+  choices, and any other value keeps the three. Each job reads the switch for
+  itself, so one run drafts one shape; the three drafts and the single one
+  carry different subjects, so change it between weeks and start a fresh
+  dispatch after a change, since a re-run of failed jobs re-reads it in those
+  jobs alone. The two single shapes share a subject, so a week drafted in one
+  is found by the other, never drafted twice: a draft still unsent fails the
+  audience check, and one already sent is reported as present.
   Before the first `true`, send a preview of a combined draft from Buttondown
   to a test subscriber carrying one tag and confirm it shows that tag's
   section alone: the audience is chosen by tag id and each section by tag
@@ -2010,8 +2014,9 @@ workflow references it yet, together with the
 
 The key's Buttondown permission is **emails: write**, and **none** on every
 other category. Emails write is what creating a draft needs. Each draft's
-audience is a tag id from a variable, so the key never lists tags or reads
-subscribers. Buttondown has no draft-only level, so emails write could also
+audience is written into the draft as a filter, over tag ids from variables
+and, for the email narrowed by choice, the names of stored choices, so the key
+never lists tags or reads subscribers. Buttondown has no draft-only level, so emails write could also
 send, schedule or edit an email. The guard is the code:
 `fedcourtsai.buttondown` writes exactly one request, a create with the status
 fixed to `draft`, and refuses an empty tag id, so no draft can default to the
@@ -2025,11 +2030,51 @@ exactly those tags joined by "or", with no other rule, and the draft must
 echo its archive setting as off. Its body is a template
 Buttondown evaluates for each recipient, conditioned on the recipient's tags
 alone, so the pipeline still writes one draft and reads no subscriber.
-`fedcourtsai.weekly_email` is the only writer of template syntax: it
-neutralizes every template delimiter in the rendered sections, and refuses a
-body that holds anything but its own closed conditions, since Buttondown
+`fedcourtsai.weekly_email` is the only writer of that body's template syntax:
+it neutralizes every template delimiter in the rendered sections, and refuses
+a body that holds anything but its own closed conditions, since Buttondown
 accepts a malformed template at create time and can deliver one as literal
 text.
+
+The email narrowed by choice (`choices` on the switch) is one draft under the
+same guard, addressed by a filter tree rather than a set of tags.
+`fedcourtsai.weekly_choices` writes each case as a block inside a flat
+condition on four things Buttondown holds for the recipient: three
+single-valued metadata fields, `cert_level`, `interim_level` and
+`merits_level`, each `everything`, `biggest` or `none`; one multi-valued
+metadata field, `topics`, holding any of the fifteen topic slugs of the labels
+vocabulary; and the forecasts and AI-cases tags. Those names and values are
+the option ids the subscribe form inputs must carry, exactly: a stored level
+that is none of the three shows nothing of its type. A level with nothing
+stored reads as `biggest`, and no topic stored means no narrowing by topic.
+The unset reading holds for every subscriber whatever tags they carry, so
+under `choices` a subscriber with no stored levels is addressed in any week a
+biggest case had news, one who ticked only the AI-cases tag included: store
+every subscriber's levels before the first `choices`. The module neutralizes
+every template delimiter in its rendered blocks, as the combined email does.
+The pipeline never reads a subscriber's choices: it writes the conditions, and
+Buttondown evaluates them. The draft's audience is built from the same
+conditions, one "and" group of rules per alternative joined by "or", so a
+reader shown no block is sent nothing. A tree with a group or rule that tests
+nothing is refused, the tree Buttondown returns must be that tree rule for
+rule, and a block no reviewed persona is shown stops the post. The module
+writes only conditions it can read back: no block inside another, and no
+template syntax but its own six tests joined by "and" and "or".
+
+Before the first `choices`, three things this repository cannot check need a
+preview sent from Buttondown to test subscribers by id, since no other route
+renders for a recipient: that the template engine reads this form of
+condition as written ("and" before "or", an unset field as nothing); that a
+value chosen on the preferences page reaches the template under these field
+names, with a multi-select's choices matched whichever way Buttondown stores
+them; and that the audience filter's rules on an unset field and on a
+multi-valued field select the readers the template shows a block to. A
+mismatch in the last can only withhold an email from a reader who would have
+seen a block or deliver one with nothing in it, and the preview is what tells
+which. Two more are worth reading off the same preview: that a subscriber
+with no tag at all still has an empty tag list for the template to test, and
+that Buttondown accepts and returns a filter tree of the size a busy week
+builds, some dozens of groups.
 
 Rotate the key in Buttondown and replace the secret; nothing else holds it. A
 leaked key reaches the list's emails and tag names, not its subscribers.

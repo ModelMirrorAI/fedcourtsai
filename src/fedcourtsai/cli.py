@@ -137,6 +137,7 @@ from .buttondown import (
     ButtondownError,
     make_client,
     post_draft,
+    post_draft_for_filter,
     post_draft_for_tags,
 )
 from .cell_access import AccessHit, AccessKind, audit_cell_access
@@ -814,6 +815,18 @@ from .vote_writer import (
     vote_docket_numbers,
     vote_plan,
 )
+from .weekly_choices import (
+    ChoicesEmail,
+    audience,
+    audience_filter,
+    build_choices_email,
+    choices_email_subject,
+    parse_reader,
+    render_choices_email,
+    unreached,
+)
+from .weekly_choices import render_for as render_choices_for
+from .weekly_choices import render_personas as render_choices_personas
 from .weekly_email import (
     AI_CASES_TAG,
     COURT_TAG,
@@ -19548,6 +19561,48 @@ def _weekly_email(week: str, command: str) -> tuple[str, WeeklyEmail]:
     return chosen, build_weekly_email(settings.data_root, chosen, watchlist)
 
 
+def _choices_email(week: str, command: str) -> tuple[str, ChoicesEmail]:
+    """The chosen week's email narrowed by choice, or a usage exit on a bad week."""
+    settings = get_settings()
+    chosen = week or last_complete_week(datetime.now(UTC))
+    try:
+        week_bounds(chosen)
+    except ValueError as exc:
+        typer.echo(f"{command}: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    watchlist = _ai_cases_watchlist(settings.config_root)
+    return chosen, build_choices_email(settings.data_root, chosen, watchlist)
+
+
+def _weekly_choices_cmd(week: str, reader: str, *, personas: bool) -> None:
+    """``weekly-email --by-choices``: the template, one reader's email, or every persona's."""
+    chosen, email = _choices_email(week, "weekly-email")
+    if email.empty:
+        typer.echo(f"weekly-email: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    try:
+        body = render_choices_email(email)
+        shown = render_choices_personas(email) if personas else ""
+    except ValueError as exc:
+        typer.echo(f"weekly-email: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if personas:
+        typer.echo(shown, nl=False)
+        return
+    if not reader.strip():
+        typer.echo(body, nl=False)
+        return
+    try:
+        who = parse_reader(reader)
+    except ValueError as exc:
+        typer.echo(f"weekly-email: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    received = render_choices_for(body, who)
+    if not received:
+        typer.echo("weekly-email: this reader is sent no email for the week.", err=True)
+    typer.echo(received, nl=False)
+
+
 @app.command("weekly-email")
 def weekly_email_cmd(
     *,
@@ -19572,16 +19627,42 @@ def weekly_email_cmd(
             "and all of them, one collapsed block per persona.",
         ),
     ] = False,
+    by_choices: Annotated[
+        bool,
+        typer.Option(
+            "--by-choices",
+            help="Render the email narrowed to each reader's choices, a condition per case, "
+            "instead of a section per tag.",
+        ),
+    ] = False,
+    reader: Annotated[
+        str,
+        typer.Option(
+            help="With --by-choices, render what one reader receives, as comma-separated "
+            "choices such as `cert=everything,interim=none,topics=tax+immigration,"
+            "tags=scotus-predictions+ai-cases`; a choice left out is one never stored."
+        ),
+    ] = "",
 ) -> None:
     """Render the combined weekly email, whose sections show by the reader's tags.
 
     Read-only and deterministic: the same tree and week render the same bytes.
     Without an option it prints the template; ``--tags`` and ``--personas``
-    print what readers receive from it. Exits 3 on a week no feed reported on.
+    print what readers receive from it. ``--by-choices`` renders the email
+    narrowed to each reader's choices instead, where ``--reader`` takes the
+    place of ``--tags``. Exits 3 on a week with nothing to send.
     """
-    if tags.strip() and personas:
-        typer.echo("weekly-email: give at most one of --tags and --personas.", err=True)
+    if sum([bool(tags.strip()), personas, bool(reader.strip())]) > 1:
+        typer.echo("weekly-email: give at most one of --tags, --reader and --personas.", err=True)
         raise typer.Exit(code=2)
+    if (by_choices and tags.strip()) or (reader.strip() and not by_choices):
+        typer.echo(
+            "weekly-email: --reader goes with --by-choices, and --tags without it.", err=True
+        )
+        raise typer.Exit(code=2)
+    if by_choices:
+        _weekly_choices_cmd(week, reader, personas=personas)
+        return
     chosen, email = _weekly_email(week, "weekly-email")
     if email.empty:
         typer.echo(f"weekly-email: nothing to send for {chosen}.", err=True)
@@ -19595,6 +19676,59 @@ def weekly_email_cmd(
         typer.echo(render_for(body, carried), nl=False)
         return
     typer.echo(body, nl=False)
+
+
+def _post_choices_email(week: str, tag_ids: Mapping[str, str], *, dry_run: bool) -> None:
+    """``post-weekly-email --by-choices``: one draft, addressed by the blocks' own conditions."""
+    command = "post-weekly-email"
+    chosen, email = _choices_email(week, command)
+    if email.empty:
+        typer.echo(f"{command}: nothing to send for {chosen}.", err=True)
+        raise typer.Exit(code=3)
+    subject = choices_email_subject(email)
+    try:
+        body = render_choices_email(email)
+    except ValueError as exc:
+        typer.echo(f"{command}: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    hidden = unreached(email)
+    if hidden:
+        typer.echo(
+            f"{command}: no persona is shown {len(hidden)} block(s): {'; '.join(hidden)}.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    readers = audience(email)
+    if dry_run:
+        typer.echo(
+            f"Subject: {subject}\nAudience: {len(readers)} alternative(s)\n\n{body}", nl=False
+        )
+        return
+    try:
+        filters = audience_filter(readers, tag_ids)
+    except ValueError as exc:
+        typer.echo(
+            f"{command}: {exc}; refusing a draft some of its readers would not be addressed by.",
+            err=True,
+        )
+        raise typer.Exit(code=2) from exc
+    api_key = os.environ.get(API_KEY_ENV, "")
+    if not api_key.strip():
+        typer.echo(f"{command}: the {API_KEY_ENV} environment variable is unset.", err=True)
+        raise typer.Exit(code=2)
+    try:
+        with make_client(api_key) as client:
+            draft = post_draft_for_filter(client, subject=subject, body=body, filters=filters)
+    except ButtondownError as exc:
+        typer.echo(f"{command}: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    verb = "created draft" if draft.created else f"already present ({draft.status})"
+    where = f" {draft.url}" if draft.url else ""
+    blocks = sum(len(section.blocks) for section in email.types)
+    typer.echo(
+        f"{command}: {chosen}: {verb} {draft.email_id}{where} "
+        f"(narrowed by choice: {blocks} case block(s), {len(readers)} audience alternative(s))"
+    )
 
 
 @app.command("post-weekly-email")
@@ -19624,6 +19758,14 @@ def post_weekly_email_cmd(
             "--dry-run", help="Render the subject and body and print them; contact nothing."
         ),
     ] = False,
+    by_choices: Annotated[
+        bool,
+        typer.Option(
+            "--by-choices",
+            help="Post the email narrowed to each reader's choices, a condition per case, "
+            "addressed to the readers shown at least one block.",
+        ),
+    ] = False,
 ) -> None:
     """Create the week's combined email as one Buttondown draft for the three tags' subscribers.
 
@@ -19633,7 +19775,21 @@ def post_weekly_email_cmd(
     on a week no feed reported on, 2 on a bad week, a missing key or a missing
     tag id for a section the week has, 1 when Buttondown refuses. The key is
     read from the environment and never printed.
+
+    ``--by-choices`` posts the email narrowed to each reader's choices
+    instead: one draft whose case blocks show by the reader's stored levels,
+    topics and tags, addressed by a filter built from the same conditions, so
+    a reader with nothing to see is sent nothing. It needs the forecasts and
+    AI-cases tag ids where the week's conditions name those tags, and exits 1
+    on a block no persona is shown.
     """
+    if by_choices:
+        _post_choices_email(
+            week,
+            {FORECASTS_TAG: forecasts_tag_id.strip(), AI_CASES_TAG: ai_cases_tag_id.strip()},
+            dry_run=dry_run,
+        )
+        return
     chosen, email = _weekly_email(week, "post-weekly-email")
     if email.empty:
         typer.echo(f"post-weekly-email: nothing to send for {chosen}.", err=True)

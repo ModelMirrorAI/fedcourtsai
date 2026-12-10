@@ -14,10 +14,16 @@ name: post-public-update
 # and a single one: set to `true`, the three jobs post nothing and the
 # `post-weekly` job creates one draft (`fedcourts post-weekly-email`) whose
 # body shows each of the three sections only to the subscribers carrying its
-# tag, addressed to the subscribers carrying any of them. Any other value
-# keeps the three drafts, so exactly one of the two shapes is drafted in a
-# run. That holds per run, not per week: the two shapes carry different
-# subjects, so neither finds the other's draft. Change the switch between
+# tag, addressed to the subscribers carrying any of them. Set to `choices`,
+# the single draft is the same week narrowed to each reader's stored choices
+# (`--by-choices`): a condition per case on the reader's level for its docket
+# type, topics and tags, addressed to the readers shown at least one block.
+# Any other value keeps the three drafts, so exactly one shape is drafted in
+# a run. That holds per run, not per week: the three drafts and the single
+# one carry different subjects, so neither finds the other's draft, while the
+# two single shapes share a subject, so a week already drafted in one is
+# found by the other, never drafted twice: a draft still unsent fails the
+# audience check, and one already sent is reported as present. Change the switch between
 # weeks, and after changing it start a fresh dispatch rather than re-running
 # a run's failed jobs, which would re-read the switch in those jobs alone.
 #
@@ -136,12 +142,12 @@ jobs:
           # beyond emails; an unset variable refuses the post.
           TAG_ID: ${{ vars.WEEKLY_SCOTUS_TAG_ID }}
           WEEK: ${{ inputs.week }}
-          # `true` hands the week to the post-weekly job's single draft.
+          # `true` or `choices` hands the week to the post-weekly job's single draft.
           COMBINED: ${{ vars.COMBINED_WEEKLY_EMAIL }}
         run: |
           set -euo pipefail
-          if [ "${COMBINED}" = "true" ]; then
-            echo "The combined weekly email is on; this feed is a section of the post-weekly job's draft." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${COMBINED}" = "true" ] || [ "${COMBINED}" = "choices" ]; then
+            echo "The combined weekly email is on; the post-weekly job drafts this week." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           # Rendering, the tag lookup, the once-a-week check and the bounded
@@ -213,12 +219,12 @@ jobs:
           # website environment, as the weekly tag's is.
           TAG_ID: ${{ vars.SCOTUS_PREDICTIONS_TAG_ID }}
           WEEK: ${{ inputs.week }}
-          # `true` hands the week to the post-weekly job's single draft.
+          # `true` or `choices` hands the week to the post-weekly job's single draft.
           COMBINED: ${{ vars.COMBINED_WEEKLY_EMAIL }}
         run: |
           set -euo pipefail
-          if [ "${COMBINED}" = "true" ]; then
-            echo "The combined weekly email is on; this feed is a section of the post-weekly job's draft." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${COMBINED}" = "true" ] || [ "${COMBINED}" = "choices" ]; then
+            echo "The combined weekly email is on; the post-weekly job drafts this week." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [ -z "${TAG_ID}" ]; then
@@ -286,12 +292,12 @@ jobs:
           # environment, as the weekly tag's is.
           TAG_ID: ${{ vars.AI_CASES_TAG_ID }}
           WEEK: ${{ inputs.week }}
-          # `true` hands the week to the post-weekly job's single draft.
+          # `true` or `choices` hands the week to the post-weekly job's single draft.
           COMBINED: ${{ vars.COMBINED_WEEKLY_EMAIL }}
         run: |
           set -euo pipefail
-          if [ "${COMBINED}" = "true" ]; then
-            echo "The combined weekly email is on; this feed is a section of the post-weekly job's draft." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${COMBINED}" = "true" ] || [ "${COMBINED}" = "choices" ]; then
+            echo "The combined weekly email is on; the post-weekly job drafts this week." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           if [ -z "${TAG_ID}" ]; then
@@ -312,12 +318,14 @@ jobs:
   # The combined weekly email: the same three feeds as one draft, each a
   # section inside a condition on the recipient's tag, so a subscriber gets one
   # email holding the sections they chose (`fedcourts post-weekly-email`). It
-  # posts only while the environment's switch variable is `true`, when the
-  # three jobs above post nothing. The draft is addressed to the subscribers
-  # carrying the tag of any section the week has, a section with nothing to
-  # report is left out, and a week with no section posts nothing. The person
-  # sending reads a template, so the summary also carries what each kind of
-  # subscriber receives from it.
+  # posts only while the environment's switch variable is `true` or `choices`,
+  # when the three jobs above post nothing. Under `true` the draft is addressed
+  # to the subscribers carrying the tag of any section the week has, a section
+  # with nothing to report is left out, and a week with no section posts
+  # nothing. Under `choices` the body is a condition per case on the reader's
+  # stored choices and the draft is addressed to the readers shown at least
+  # one block. The person sending reads a template, so the summary also
+  # carries what each kind of subscriber receives from it.
   post-weekly:
     needs: [authorize]
     if: >-
@@ -354,14 +362,20 @@ jobs:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           COMBINED: ${{ vars.COMBINED_WEEKLY_EMAIL }}
           # The three tags' Buttondown ids, the same variables the per-feed
-          # jobs read. The command refuses a week whose section has no id.
+          # jobs read. The command refuses a week whose section has no id,
+          # and under `choices` a week whose conditions name a tag with none.
           COURT_TAG_ID: ${{ vars.WEEKLY_SCOTUS_TAG_ID }}
           FORECASTS_TAG_ID: ${{ vars.SCOTUS_PREDICTIONS_TAG_ID }}
           AI_CASES_TAG_ID: ${{ vars.AI_CASES_TAG_ID }}
           WEEK: ${{ inputs.week }}
         run: |
           set -euo pipefail
-          if [ "${COMBINED}" != "true" ]; then
+          # `true` drafts a section per tag; `choices` drafts the same week
+          # narrowed to each reader's stored choices, a condition per case.
+          shape=()
+          if [ "${COMBINED}" = "choices" ]; then
+            shape=(--by-choices)
+          elif [ "${COMBINED}" != "true" ]; then
             echo "The combined weekly email is off; the three per-feed jobs draft this week." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
@@ -371,7 +385,7 @@ jobs:
           uv run fedcourts post-weekly-email --week "${WEEK}" \
             --court-tag-id "${COURT_TAG_ID}" \
             --forecasts-tag-id "${FORECASTS_TAG_ID}" \
-            --ai-cases-tag-id "${AI_CASES_TAG_ID}" > post.txt
+            --ai-cases-tag-id "${AI_CASES_TAG_ID}" "${shape[@]}" > post.txt
           status=$?
           set -e
           if [ "$status" -eq 3 ]; then
@@ -385,6 +399,7 @@ jobs:
           cat post.txt >> "$GITHUB_STEP_SUMMARY"
           if grep -q "created draft" post.txt; then
             echo "created=true" >> "$GITHUB_OUTPUT"
+            echo "shape=${shape[*]}" >> "$GITHUB_OUTPUT"
           fi
 
       # What each kind of subscriber receives from the draft, rendered from the
@@ -395,9 +410,16 @@ jobs:
         if: ${{ steps.draft.outputs.created == 'true' }}
         env:
           WEEK: ${{ inputs.week }}
+          # Empty, or the option that names the narrowed shape: the draft
+          # step's own word for which shape it posted.
+          SHAPE: ${{ steps.draft.outputs.shape }}
         run: |
           set -euo pipefail
-          uv run fedcourts weekly-email --week "${WEEK}" --personas >> "$GITHUB_STEP_SUMMARY"
+          if [ "${SHAPE}" = "--by-choices" ]; then
+            uv run fedcourts weekly-email --week "${WEEK}" --personas --by-choices >> "$GITHUB_STEP_SUMMARY"
+          else
+            uv run fedcourts weekly-email --week "${WEEK}" --personas >> "$GITHUB_STEP_SUMMARY"
+          fi
 
   run-gate:
     needs: [authorize, post, post-forecasts, post-ai-cases, post-weekly]
