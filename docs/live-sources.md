@@ -667,11 +667,14 @@ the docket form, so one function serves both lanes:
   in docket order, combined into one row as the opposition is; a lone brief
   is stored as the filing itself, at its own link. "In support" has to be the
   brief's own caption, directly before the verb or with only "of the
-  petition", "of certiorari" or "of the petitioner(s)" between, so a paper in
+  petition" (with or without "for a writ of certiorari"), "of certiorari",
+  "of granting the petition" or "of the petitioner(s)" between, so a paper in
   support of a motion, an application or a rehearing petition, a brief
   supporting another respondent, an amicus's brief, a reply, a supplemental
   brief and a filing the Clerk did not accept are out, as is an opposition
-  whose correction note recites the words. After the grant a respondent's
+  whose correction note recites the words. The exclusions read the entry up
+  to the verb, so a note the Clerk adds after it refuses nothing, except
+  that a filing noted as not accepted is refused wherever the note sits. After the grant a respondent's
   brief supporting the petitioner is a merits brief, which the merits arms
   read. The arm sits after every other arm but the supplemental brief's and
   the party letter's, so it takes only an entry none of them does.
@@ -808,7 +811,7 @@ the docket form, so one function serves both lanes:
   filed **after the cert grant** whose entry posts a `Main Document` link, from
   that link alone, on the merits arms' terms. The invited brief is filed before
   the grant, so it stays `sg-invited-brief` and is never this kind. It follows
-  every party arm, and the two arms after it read only the pending petition,
+  every party arm, and the three arms after it read only the pending petition,
   so an entry any other arm reads is never offered to it and no other kind's
   selection moves; every other merits-stage amicus brief but a
   Court-appointed amicus's (below) stays unselected. A merits cell whose cutoff it falls
@@ -1821,8 +1824,8 @@ dependency on either side.
 - **What it reads.** Stored rows of a **fetched** kind — every stored kind
   that arrived as a PDF: the petition, the application, the separately
   linked appendix, the response to an application and the applicant's reply,
-  the brief in opposition, the cert-stage reply, the invited brief, the four
-  merits filings, the United States' merits amicus brief, and the
+  the brief in opposition, the cert-stage reply, the respondents' briefs in
+  support, the invited brief, the four merits filings, the United States' merits amicus brief, and the
   supplemental briefs and party letters; which is the text-coverage set less its one derived
   member — whose text is empty, whitespace-only, **thin** or **marked with an
   unread run**, whose page

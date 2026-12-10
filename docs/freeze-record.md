@@ -25109,11 +25109,13 @@ freeze commit is recorded here.
   brief in support of the petition was in no staged file. The opposition
   arm refuses an entry worded "in support", rightly, and no other arm read
   it, so a cell was handed the petition, the opposing briefs and the reply
-  and not the brief of the respondent that agrees review is warranted. A
-  forward cell could fetch it; a replay cell could not. The maintainer chose
-  on 2026-12-10 to stage it. The evidence is the flags and the docket
+  and not the brief of the respondent that agrees review is warranted.
+  Whether a cell read it depended on its own retrieval, so it was not part
+  of the input every cell of a moment shares. The maintainer chose on
+  2026-12-10 to stage it. The evidence is the flags and the docket
   entries, not any board, and no figure of a closing window informed the
-  choice.
+  choice, though the closing `proc-v26` windows are not empty (the counts
+  are below).
 
   **What changes.**
   - *A document kind, `brief-in-support`.* The selector
@@ -25121,14 +25123,17 @@ freeze commit is recorded here.
     cert-stage brief captioned "in support" (`is_brief_in_support_entry`):
     an entry opening "Brief of" or "Brief for" a respondent, with "in
     support" directly before "filed" or "submitted" or with only "of the
-    petition", "of certiorari" or "of the petitioner(s)" between, and the
+    petition" (with or without "for a writ of certiorari"), "of
+    certiorari", "of granting the petition" or "of the petitioner(s)"
+    between, and the
     form "Brief in support of petition from respondent … filed."; read
     before the grant and before the first disposition entry, from the
     entry's `Main Document` link alone. An amicus's brief, a reply, a
     supplemental brief, a paper in support of a motion, an application or a
     rehearing petition, a brief supporting another respondent, a filing the
     Clerk did not accept and an opposition whose correction note recites
-    the words are out. The briefs are stored as one combined row, each
+    the words are out; the exclusions other than the Clerk's refusal read
+    the entry up to the verb. The briefs are stored as one combined row, each
     under its docket entry as a header where there is more than one, dated
     by the earliest and cut brief by brief at a cell's cutoff, as the
     opposition row is. The arm sits after every arm but the supplemental
@@ -25142,29 +25147,41 @@ freeze commit is recorded here.
   - *The pinned library.* `fastmcp==3.4.10` becomes `fastmcp==4.2.7` in the
     lockfile's `sidecar` group and in the `websearch` entry of
     `config/predictors.yaml` and `config/evaluators.yaml`; beneath it the
-    MCP SDK moves from 1.30.0 to 2.3.0. The server's code, its one tool and
-    what a search returns are unchanged. The maintainer chose on 2026-12-09
+    MCP SDK moves from 1.30.0 to 2.3.0. The server's code and its one tool
+    are unchanged; what a search returns through the 4.x library has not
+    been observed and is owed to the promotion gate's `mcp-sidecar` and
+    engine smoke legs. The maintainer chose on 2026-12-09
     to carry this move in the next label that moved the SCOTUS digests
     rather than in a label of its own.
 
   **What the kind reaches.** `scripts/checks/brief_in_support_census.py`,
   run 2026-12-10 over the corpus blob `53fe2e78b366…` (`fedcourts
-  corpus-info`: latest pull 2026-12-10; the pointer of `staging` at
-  `883be2f97`, which differs from `origin/main`'s), payloads read from the
+  corpus-info`: latest pull 2026-12-10, newest stored snapshot row in the
+  blob 2026-07-13; the pointer of `staging` at `883be2f97`, one refresh
+  behind `origin/main`'s, so the two undecided dockets are as of that
+  pointer), payloads read from the
   per-case content store: of 46,851 live-polled cert dockets of the 2016 to
   2026 Terms, all with a stored snapshot, the selector takes 70 briefs on
   55 dockets, 9 of them carrying more than one. Two of the 55 have no
   disposition, `26-277` and `26-298`. A further 32 entries read as a brief
   in support before the first disposition entry and are not taken, because
   the entry posts no `Main Document` link (the Court posted none on older
-  dockets) or follows the grant. No taken entry also reads as a
-  supplemental brief or a party letter.
+  dockets). One entry before a disposition opens as a respondent's brief,
+  carries the words and is refused, on `22-601`: an opposition whose
+  correction note recites them, which the opposition arm refuses too and
+  which is stored nowhere. No taken entry also reads as a supplemental
+  brief or a party letter.
 
   **What it may move.** A cert forecast on a docket whose respondent
   supports the petition, most of all where that respondent is the federal
   government. The frozen salience band and the cert anchor do not read the
   kind: whether a respondent's support should move either is a method
-  question this label does not answer. No claim about forecast quality is
+  question this label does not answer. So skill on such a docket is scored
+  against an anchor rate that is not the base rate of petitions a
+  respondent supports (a predictor's flag on `scotus/9026000298` records a
+  0.80 forecast against an anchor of 0.052 in the baseline band), and a
+  large skill figure there is neither the kind's effect nor skill over the
+  right anchor. No claim about forecast quality is
   registered here, and a score difference between `proc-v27` and an earlier
   label is not attributable to the kind: it is confounded with the library
   move, the calendar, and the events the earlier windows did not reach.
@@ -25173,7 +25190,19 @@ freeze commit is recorded here.
   digests; the evaluate prompt's text; models, sampling and the salience
   version. The earliest-window rule is unchanged, and this entry declares no
   re-prediction: on an event a `proc-v26` cell already forecast, the two
-  undecided dockets' among them, that cell stays the counted forecast. A
+  undecided dockets' among them, that cell stays the counted forecast. Both
+  of those dockets hold a counted forecast of their open event made without
+  the staged brief, so at registration the kind reaches no counted forward
+  cell, and reaches one only where a later moment opens on either docket or
+  a later petition draws such a brief.
+
+  **When a cell first reads it.** A cell is handed the kind once a row is
+  stored, which is at the first document fetch after the carrying merge and
+  not at the label's instant, so the label bounds the kind from above: no
+  cell before it reads the kind, and a `proc-v27` cell minted before that
+  fetch does not either. The judges' cells are provisioned every stored
+  document of the docket, so their staged record gains the kind on the
+  same terms under an unchanged rubric. A
   stored row is written when a document fetch next reaches a docket, which
   the live freshness pass does for undecided predict-relevant dockets
   alone, so a decided docket among the 53 holds no row until some other
@@ -25204,9 +25233,14 @@ freeze commit is recorded here.
     `brief-in-support` among the stored kinds of `scotus/9026000277` and of
     `scotus/9026000298` (the command is in the carrying pull request's
     description);
-  - the first `proc-v27` predict cell on either docket lists
-    `brief-in-support` in its `record/documents/documents.json`, which its
-    run's cell artifact holds.
+  - where a later moment opens on either docket, its first `proc-v27`
+    predict cell lists `brief-in-support` in its
+    `record/documents/documents.json`, which its run's cell artifact holds;
+    no cell is minted there otherwise, and the stored row above is then the
+    whole check.
+
+  **What it costs.** Nothing beyond the fetch of one PDF per brief, and the
+  text a cell reads where a docket carries one.
 
   **The registration** (`uv run fedcourts register-process --label
   proc-v27`, run 2026-12-10 over `staging` at `883be2f97` with `proc-v26`

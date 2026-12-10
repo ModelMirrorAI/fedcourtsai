@@ -19,7 +19,10 @@ file named by `CHECK_SUMMARY`:
   those dockets carry more than one;
 - which of those dockets have no disposition, by docket number;
 - how many entries read as a brief in support before the first disposition
-  entry and are not taken because they post no `Main Document` link;
+  entry and are not taken, which is an entry posting no `Main Document` link;
+- how many entries before the first disposition entry open as a respondent's
+  brief, carry the words "in support" and are refused by the reading, with
+  their docket numbers (the near misses, to be read by hand);
 - how many taken entries the supplemental-brief or party-letter reading would
   also match, the two arms below this one in the selector's chain (zero means
   no other kind's selection moves).
@@ -52,6 +55,11 @@ from fedcourtsai.pipeline.cert_signals import match_disposition_signal
 from fedcourtsai.pipeline.prefetch import prefetch_by_case
 
 _ENTRIES = "ProceedingsandOrder"
+_RESPONDENT_BRIEF_RE = re.compile(
+    r"^\s*(?:redacted\s+)?brief\b.*\brespondents?\b", re.IGNORECASE | re.DOTALL
+)
+_IN_SUPPORT_RE = re.compile(r"\bin\s+support\b", re.IGNORECASE)
+_AMICUS_RE = re.compile(r"\bamic", re.IGNORECASE)
 
 
 @dataclass
@@ -64,25 +72,33 @@ class Census:
     undecided: list[str] = field(default_factory=list)
     unlinked: int = 0
     shared: int = 0
+    near_misses: int = 0
+    near_miss_dockets: list[str] = field(default_factory=list)
 
 
-def support_split(payload: Mapping[str, Any]) -> tuple[list[str], int]:
-    """The entry texts the selector takes as briefs in support, and the linkless ones it cannot."""
+def support_split(payload: Mapping[str, Any]) -> tuple[list[str], int, int]:
+    """The entry texts the selector takes, the read entries it cannot take, and the near misses."""
     taken = [
         ref.description
         for ref in documents.select_documents(payload)
         if ref.kind == documents.KIND_BRIEF_IN_SUPPORT
     ]
-    unlinked = 0
+    read = near = 0
     for entry in payload.get(_ENTRIES) or []:
         if not isinstance(entry, Mapping):
             continue
         text = str(entry.get("Text") or "")
         if match_disposition_signal(text) is not None:
             break
-        if documents.is_brief_in_support_entry(text) and text.strip() not in taken:
-            unlinked += 1
-    return taken, unlinked
+        if documents.is_brief_in_support_entry(text):
+            read += 1
+        elif (
+            _RESPONDENT_BRIEF_RE.search(text)
+            and _IN_SUPPORT_RE.search(text)
+            and not _AMICUS_RE.search(text)
+        ):
+            near += 1
+    return taken, max(0, read - len(taken)), near
 
 
 def candidates(conn: corpus.ReadConnection, first: int, last: int) -> dict[str, tuple[str, bool]]:
@@ -113,11 +129,14 @@ def run_census(conn: corpus.ReadConnection, first: int, last: int) -> Census:
             if snapshot is None:
                 census.no_snapshot += 1
                 continue
-            taken, unlinked = support_split(snapshot[1])
+            taken, unlinked, near = support_split(snapshot[1])
             census.unlinked += unlinked
+            number, decided = rows[case_id]
+            if near:
+                census.near_misses += near
+                census.near_miss_dockets.append(number)
             if not taken:
                 continue
-            number, decided = rows[case_id]
             census.taken += len(taken)
             census.dockets.append(number)
             census.several += 1 if len(taken) > 1 else 0
@@ -143,7 +162,10 @@ def render(census: Census, first: int, last: int) -> str:
         "- of those, dockets with no disposition: "
         + (", ".join(sorted(census.undecided)) or "none"),
         "- entries reading as a brief in support before the first disposition entry and "
-        + f"not taken (no main document link, or after the grant): {census.unlinked}",
+        + f"not taken (no main document link): {census.unlinked}",
+        "- entries before the first disposition entry opening as a respondent's brief, "
+        + f'carrying "in support" and refused by the reading: {census.near_misses}',
+        f"  - {', '.join(sorted(census.near_miss_dockets)) or 'none'}",
         "- taken entries the supplemental-brief or party-letter reading also matches: "
         + f"{census.shared}",
     ]

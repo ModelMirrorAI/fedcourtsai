@@ -76,6 +76,14 @@ def _kind_of(text: str) -> str | None:
         "Brief of respondent Radames Duran in support filed. (Distributed)",
         # The Court's other spelling of a respondent's brief.
         "Brief for the Federal Respondents in support of certiorari filed.",
+        # Fuller captions.
+        "Brief of respondent Acme Corp. in support of the petition for a writ of "
+        + "certiorari filed.",
+        "Brief of respondent Acme Corp. in support of granting the petition filed.",
+        # A note after the verb refuses nothing.
+        "Brief of respondent Acme Corp. in support filed. (Docket entry corrected to "
+        + "show this as a brief in support not brief in opposition)",
+        "Brief of respondent Acme Corp. in support filed. (Reply due October 1, 2026)",
     ],
 )
 def test_a_respondents_brief_in_support_is_its_own_kind(entry_text: str) -> None:
@@ -106,8 +114,9 @@ def test_a_respondents_brief_in_support_is_its_own_kind(entry_text: str) -> None
         # An opposition whose correction note recites the words.
         "Brief of respondents NextEra, et al. in opposition filed. (Docket entry corrected "
         + "to show this as a brief in opposition not brief in support)",
-        # A refused filing.
+        # A refused filing, wherever the note sits.
         "Brief of respondent Acme Corp. in support not accepted for filing.",
+        "Brief of respondent Acme Corp. in support filed. (Not accepted for filing)",
         # A supplemental brief stays the supplemental arm's.
         "Supplemental brief of respondent Acme Corp. in support filed.",
     ],

@@ -198,8 +198,8 @@ logger = logging.getLogger(__name__)
 #   petition**: the brief of a respondent that agrees the Court should take the
 #   case, which the opposition row refuses by its wording. A respondent aligned
 #   with the petitioner below files one, and so does the Solicitor General for
-#   federal respondents who acquiesce in certiorari, the strongest cert signal a
-#   party's brief carries. Every one in docket order, combined into one row.
+#   federal respondents who acquiesce in certiorari. Every one in docket order,
+#   combined into one row.
 # - `sg-invited-brief` is the **Solicitor General's invited brief**: the brief for
 #   the United States as amicus curiae filed after the Court called for the
 #   views of the Solicitor General. The one cert-stage amicus filing any arm
@@ -538,14 +538,20 @@ def _is_bio_entry(text: str, *, filed: date | None, granted_on: date | None) -> 
 # The opening is the opposition's own respondent's-brief anchor, so an amicus
 # ("Brief amicus curiae of … in support of respondents") never reaches the
 # test, and "in support" has to be the brief's own caption: directly before
-# the verb, or before it with only "of the petition", "of certiorari" or "of
+# the verb, or before it with only "of the petition" (with or without "for a
+# writ of certiorari"), "of certiorari", "of granting the petition" or "of
 # the petitioner(s)" between. That is what keeps out the collateral papers
 # that carry the words (a reply or a letter "in support of motion …", a
 # response "in support of the application"), a brief in support of anything
 # else, and an opposition whose correction note recites them ("… in opposition
 # filed. (Docket entry corrected to show this as a brief in opposition not
-# brief in support)").
-_SUPPORT_CAPTION = r"\bin\s+support(?:\s+of\s+(?:the\s+)?(?:petition(?:ers?)?|certiorari)\b)?"
+# brief in support)"). The exclusions read the entry up to that verb alone,
+# so the Clerk's notes after it ("(Reply due …)", a correction note naming
+# the opposition) refuse nothing.
+_SUPPORT_CAPTION = (
+    r"\bin\s+support(?:\s+of\s+(?:granting\s+)?(?:the\s+)?"
+    + r"(?:petition(?:ers?)?(?:\s+for\s+(?:a\s+)?writ\s+of\s+certiorari)?|certiorari)\b)?"
+)
 _SUPPORT_BRIEF_RE = re.compile(
     r"^\s*(?:redacted\s+)?brief\s+(?:of|for)\s+(?:the\s+)?(?:\S+\s+){0,3}?respondents?\b"
     + r".*?"
@@ -558,9 +564,10 @@ _SUPPORT_BRIEF_RE = re.compile(
 )
 _SUPPORT_BRIEF_EXCLUDE_RE = re.compile(
     r"\bamic|\breply\b|\bsupplement|\bin\s+opposition\b|\bmotion\b|\bapplication\b"
-    + r"|\brehearing\b|\bnot\s+accepted\b",
+    + r"|\brehearing\b",
     re.IGNORECASE,
 )
+_SUPPORT_BRIEF_REFUSED_RE = re.compile(r"\bnot\s+accepted\b", re.IGNORECASE)
 
 
 def is_brief_in_support_entry(text: str) -> bool:
@@ -573,9 +580,12 @@ def is_brief_in_support_entry(text: str) -> bool:
     first disposition entry, where the same respondent's merits brief
     supporting the petitioner is the merits arms' to read.
     """
+    caption = _SUPPORT_BRIEF_RE.search(text)
     return (
-        _SUPPORT_BRIEF_RE.search(text) is not None
-        and _SUPPORT_BRIEF_EXCLUDE_RE.search(text) is None
+        caption is not None
+        and _SUPPORT_BRIEF_EXCLUDE_RE.search(text[: caption.end()]) is None
+        # A filing the Clerk did not accept is refused wherever the note sits.
+        and _SUPPORT_BRIEF_REFUSED_RE.search(text) is None
     )
 
 
@@ -1584,7 +1594,7 @@ def select_documents(
       vacatur filed." are read and an amicus whose name opens with the same
       words is not; the post-grant bound is what keeps the invited brief, filed
       before the grant, under its own kind. It follows every party arm, and the
-      two arms after it read only pre-grant entries, so an entry any other arm
+      three arms after it read only pre-grant entries, so an entry any other arm
       reads is never offered to it and no other kind's selection moves.
     - The **Court-appointed amicus's brief on the merits**
       (:func:`merits_signals.is_appointed_amicus_merits_brief`, after the
@@ -1846,7 +1856,7 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
                 seen_support_urls,
                 _merits_filing_ref(entry, KIND_BRIEF_IN_SUPPORT, entry_date),
             )
-        # The two combined cert-stage arms come last in the chain, so an entry
+        # The last two combined cert-stage arms close the chain, so an entry
         # any arm above takes never reaches them and they cannot change what
         # those arms select. Bounded to the pending petition on both readings
         # the cert-stage reply is — before the grant, and before the first
@@ -1877,8 +1887,8 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
             application_reply,
             *bios,
             *cert_replies,
-            *support_briefs,
             sg_brief,
+            *support_briefs,
             merits_petitioner,
             merits_respondent,
             reply_petitioner,
@@ -5743,8 +5753,9 @@ def fetch_case_documents(
             FETCH_LOSS_NOT_SELECTED,
             case_id,
             _NOT_SELECTED_KIND,
-            "no case-opening, application, opposition, reply, invited-brief, merits,"
-            " supplemental-brief or letter entry carried a document link",
+            "no case-opening, application, opposition, reply, brief-in-support,"
+            " invited-brief, merits, supplemental-brief or letter entry carried a"
+            " document link",
         )
         return []
     documents: list[corpus.CaseDocument] = []
@@ -6109,8 +6120,8 @@ FETCHED_DOCUMENT_KINDS: tuple[str, ...] = (
     KIND_APPLICATION_REPLY,
     KIND_BRIEF_IN_OPPOSITION,
     KIND_CERT_REPLY,
-    KIND_BRIEF_IN_SUPPORT,
     KIND_SG_INVITED_BRIEF,
+    KIND_BRIEF_IN_SUPPORT,
     KIND_MERITS_BRIEF_PETITIONER,
     KIND_MERITS_BRIEF_RESPONDENT,
     KIND_MERITS_REPLY_PETITIONER,

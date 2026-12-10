@@ -621,18 +621,25 @@ def test_proc_v25_closed_every_predictor_window_and_opened_one_for_each() -> Non
         assert opened.opens.at == v25
 
 
-def test_proc_v26_closes_every_predictor_window_and_opens_one_for_each() -> None:
+#: The predictor digests the proc-v26 entry registers, one proc-v26 window each.
+PROC_V26_PREDICTOR_DIGESTS = {
+    "claude-baseline": "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
+    "codex-baseline": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "gemini-baseline": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
+}
+
+
+def test_proc_v26_closed_every_predictor_window_and_opened_one_for_each() -> None:
     """proc-v26's registry shape, as the freeze record's proc-v26 entry registers it.
 
-    proc-v26 rewrites the predict prompt's CourtListener paragraph and moves
+    proc-v26 rewrote the predict prompt's CourtListener paragraph and moved
     the web search server's pinned library, which all six SCOTUS actors' tool
-    manifests name, so all six digests move. Each predictor's proc-v25 window
-    closes at the proc-v26 instant, and a proc-v26 window opens there for each
-    live digest. Pending rows compare by their null instants until the merge
-    stamps them.
+    manifests name, so all six digests moved. Each predictor's proc-v25 window
+    closed at the proc-v26 instant, and a proc-v26 window opened there for each
+    new digest.
     """
     v26 = _label_since("proc-v26")
-    live = _live_predictor_digests()
+    assert v26 is not None
     rows = process_version._REGISTRY.windows
     by_label = {(w.label, w.predictor_id): w for w in rows}
     for predictor, digest in PROC_V25_PREDICTOR_DIGESTS.items():
@@ -640,11 +647,34 @@ def test_proc_v26_closes_every_predictor_window_and_opens_one_for_each() -> None
         assert closed.digest == digest
         assert closed.closes is not None and closed.closes.at == v26
         opened = by_label[("proc-v26", predictor)]
+        assert opened.digest == PROC_V26_PREDICTOR_DIGESTS[predictor] != closed.digest
+        assert opened.opens.at == v26
+
+
+def test_proc_v27_closes_every_predictor_window_and_opens_one_for_each() -> None:
+    """proc-v27's registry shape, as the freeze record's proc-v27 entry registers it.
+
+    proc-v27 names the brief-in-support document kind in the predict prompt
+    and moves the web search server's pinned library, which all six SCOTUS
+    actors' tool manifests name, so all six digests move. Each predictor's
+    proc-v26 window closes at the proc-v27 instant, and a proc-v27 window
+    opens there for each live digest. Pending rows compare by their null
+    instants until the merge stamps them.
+    """
+    v27 = _label_since("proc-v27")
+    live = _live_predictor_digests()
+    rows = process_version._REGISTRY.windows
+    by_label = {(w.label, w.predictor_id): w for w in rows}
+    for predictor, digest in PROC_V26_PREDICTOR_DIGESTS.items():
+        closed = by_label[("proc-v26", predictor)]
+        assert closed.digest == digest
+        assert closed.closes is not None and closed.closes.at == v27
+        opened = by_label[("proc-v27", predictor)]
         assert opened.digest == live[predictor] != closed.digest
-        assert opened.opens.at == v26 and opened.closes is None
-    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 51
+        assert opened.opens.at == v27 and opened.closes is None
+    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 54
     # The rest are a prediction slice's, three under its first label.
-    assert len(rows) == 54
+    assert len(rows) == 57
 
 
 def _populations() -> dict[str, str]:
