@@ -358,3 +358,15 @@ state_cases:
     added: 2026-12-10
     entries:
       - {date: 2026-11-12, kind: complaint}
+
+  - name: OpenAI ChatGPT product cases (JCCP 5431)
+    court: ca-super-sf
+    case_number: "CJC-25-005431"
+    category: product-liability
+    why: The coordination proceeding for the wrongful-death and product-defect suits over ChatGPT, where the coordinated cases' pleadings and motions are filed.
+    developers: [OpenAI, Microsoft]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-07, kind: complaint}
+      - {date: 2026-11-18, kind: complaint}
+      - {date: 2026-12-01, kind: motion, motion: dismiss}
