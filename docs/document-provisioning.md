@@ -19,7 +19,7 @@ documents: `provision-opinion` stages a majority opinion in its own slot
 | Step | What happens | Code | Specified in |
 | --- | --- | --- | --- |
 | Select | Each docket's proceedings entries are read for the filings of each kind below, by the filing's own wording. A consolidated member reads its merits filings off the lead docket. | `pipeline/documents.py`: `select_documents`, `consolidation_lead` | live-sources.md, *What is selected, and under which kind* |
-| Fetch | `live.provision_documents` fetches when a lane queues a case for prediction: on the distribution transition, on a pending application's change, and in the frontier catch-up. The salience selection sweep fetches for selected cases, which is how the merits kinds arrive. Every live cycle ends with a freshness pass over the cases it polled. A `(kind, url)` already stored is never fetched again. Multi-respondent oppositions are combined into one row, and so are a docket's supplemental briefs and its party letters, one row per kind. Losses are recorded by reason. | `pipeline/documents.py`: `fetch_case_documents`; `pipeline/live.py`: `provision_documents`, `refresh_stale_documents` | live-sources.md, *Document freshness* |
+| Fetch | `live.provision_documents` fetches when a lane queues a case for prediction: on the distribution transition, on a pending application's change, and in the frontier catch-up. The salience selection sweep fetches for selected cases, which is how the merits kinds arrive. Every live cycle ends with a freshness pass over the cases it polled. A `(kind, url)` already stored is never fetched again. Multi-respondent oppositions are combined into one row, and so are a docket's cert-stage replies, its respondents' briefs in support, its supplemental briefs and its party letters, one row per kind. Losses are recorded by reason. | `pipeline/documents.py`: `fetch_case_documents`; `pipeline/live.py`: `provision_documents`, `refresh_stale_documents` | live-sources.md, *Document freshness* |
 | Transcripts | The argument transcript is linked by no docket entry, so each live cycle reads the Court's per-Term transcript lists and stores the transcripts a corpus case lacks, dated by the argument day. | `supremecourt.py`: `parse_transcript_listing`; `pipeline/live.py`: `fetch_argument_transcripts` | live-sources.md, *Argument transcripts* |
 | Argument features | Not a document: a deterministic parse of the transcript a post-argument cell is staged counts each Justice's turns and words by the side of the advocate whose time it was, read from the segment headers, and reports what it could not attribute. Written beside the documents as `record/argument-features.json`, from the staged copy, so the counts describe the text the cell reads; a parse whose totals do not reconcile writes no file. | `pipeline/argument_features.py`: `parse_argument_features`; `provision.py`: `staged_argument_features`; `fedcourts argument-features` | live-sources.md, *Argument transcripts* |
 | Paper-only fill | On a docket the Court keeps on paper only (Rule 34.6), where no filing has a link, the Solicitor General's own posted petition, opposition or cert-stage reply is read from the Office's pages on www.justice.gov and stored under that kind, dated by the docket's entry for the filing. `run-pull`'s live job runs it on four dockets each full window. | `pipeline/sg_briefs.py`: `fill_candidates`, `fill_sg_briefs`; `fedcourts enrich-sg-briefs` | data-sources.md, *The Solicitor General's posted briefs* |
@@ -46,6 +46,7 @@ transcript, which only a post-argument cell is given.
 | `appendix` | The opening filing's or application's separately linked appendix | Cert, Application |
 | `brief-in-opposition` | Every respondent's opposition, or on a direct appeal every appellee's motion to dismiss or affirm, combined into one row | Cert |
 | `cert-reply` | Every reply of the petitioner to the opposition, combined into one row, or on a direct appeal the appellant's answer to the motion to dismiss or affirm | Cert |
+| `brief-in-support` | Every respondent's cert-stage brief in support of the petition (a respondent that agrees the Court should grant review, the Solicitor General for federal respondents among them), combined into one row | Cert |
 | `sg-invited-brief` | The Solicitor General's brief when the Court called for it | Cert |
 | `supplemental-brief` | Every party's Rule 15.8 supplemental brief while the petition is pending, combined into one row | Cert |
 | `party-letter` | Every party's letter to the Clerk bearing on the case while the petition is pending (mootness, settlement, withdrawal, an intervening decision), combined into one row | Cert |
@@ -142,14 +143,15 @@ Each of these is stated, with its reason, where the code makes the choice:
   between two respondents' briefs reads the earlier one alone. The stored row
   keeps no per-brief page count, so a cut row's `pages` is the row's count
   scaled by the share of text kept (`documents_before`). A `cert-reply` row
-  of more than one reply is cut reply by reply on the same terms.
+  of more than one reply is cut reply by reply on the same terms, and a
+  `brief-in-support` row of more than one brief is cut brief by brief.
 - **A corrected filing replaces the original.** The latest fetch of a kind wins,
   so a cell can read the text as later amended (`documents_before`), or lose
   the kind if the correction is dated after its cutoff (live-sources.md,
   *Document freshness*).
 - **An unchanged link is never re-extracted.** A row stored under an older cut
   keeps that cut (live-sources.md, *Document freshness*).
-- **A combined opposition is never OCR'd**, nor a row of several replies. Its URL is a set key, not a link to
+- **A combined opposition is never OCR'd**, nor a row of several replies or of several briefs in support. Its URL is a set key, not a link to
   fetch. An all-scan combined opposition still carries its per-brief headings,
   so the coverage report's per-kind cuts count it as having text. The report
   sizes it on a separate line, which reads it brief by brief (live-sources.md,

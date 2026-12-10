@@ -826,7 +826,9 @@ def documents_before(
     cutoff falls just after the Court calls for a response — the brief a waiving
     co-respondent files after it is the called-for response itself. The
     petitioner's replies (``cert-reply``) are stored and cut the same way, so
-    the reply to a later response reaches only a cell placed after it. ``link_dates``
+    the reply to a later response reaches only a cell placed after it, and so
+    are the respondents' briefs in support of the petition
+    (``brief-in-support``). ``link_dates``
     (:func:`fedcourtsai.pipeline.documents.link_entry_dates` over the docket as
     served) names which of the row's stored links survive the cut; without it a
     cut row names none. The other combined rows, ``supplemental-brief`` and
@@ -860,7 +862,10 @@ def documents_before(
 def _opposition_before(
     document: CaseDocument, cutoff: date, link_dates: Mapping[str, frozenset[date]]
 ) -> CaseDocument | None:
-    """A combined opposition or reply row cut to the briefs filed before ``cutoff``, or ``None``.
+    """A constituent-cut combined row cut to the briefs filed before ``cutoff``, or ``None``.
+
+    The opposition, the petitioner's replies and the respondents' briefs in
+    support (:data:`~fedcourtsai.pipeline.documents.CUT_BY_CONSTITUENT_KINDS`).
 
     Each brief is placed by the docket date its header names, under the same
     strict parse and the same ``fetched_at`` fallback as a whole document

@@ -654,6 +654,30 @@ the docket form, so one function serves both lanes:
   petition, a complaint) are out. The docket test reads entry text, so a
   petition whose entries mention a jurisdictional statement is open to the
   same reading.
+- **`brief-in-support`** — a respondent's **cert-stage brief in support of the
+  petition**: the brief of a respondent that agrees the Court should take the
+  case, which the opposition arm refuses on the words "in support". A
+  respondent aligned with the petitioner below files one, and so does the
+  Solicitor General for federal respondents who acquiesce in certiorari.
+  **Every** "Brief of/for [the] … respondent(s) … in support filed." entry
+  (`is_brief_in_support_entry`), in the Clerk's fuller captions too ("… in
+  support of the petition filed.", "Brief in support of petition from
+  respondent … filed."), filed or submitted before the grant and before any
+  disposition entry, each from its `Main Document` link alone, distinct links
+  in docket order, combined into one row as the opposition is; a lone brief
+  is stored as the filing itself, at its own link. "In support" has to be the
+  brief's own caption, directly before the verb or with only "of the
+  petition" (with or without "for a writ of certiorari"), "of certiorari",
+  "of granting the petition" or "of the petitioner(s)" between, so a paper in
+  support of a motion, an application or a rehearing petition, a brief
+  supporting another respondent, an amicus's brief, a reply, a supplemental
+  brief and a filing the Clerk did not accept are out, as is an opposition
+  whose correction note recites the words. The exclusions read the entry up
+  to the verb, so a note the Clerk adds after it refuses nothing, except
+  that a filing noted as not accepted is refused wherever the note sits. After the grant a respondent's
+  brief supporting the petitioner is a merits brief, which the merits arms
+  read. The arm sits after every other arm but the supplemental brief's and
+  the party letter's, so it takes only an entry none of them does.
 - **`cert-reply`** — the petitioner's **cert-stage** reply, the Rule 15.6 answer
   to the opposition and often the only filing that meets its vehicle and
   preservation objections. **Every** "Reply [brief] of/for … petitioner(s) …"
@@ -809,7 +833,7 @@ the docket form, so one function serves both lanes:
   filed **after the cert grant** whose entry posts a `Main Document` link, from
   that link alone, on the merits arms' terms. The invited brief is filed before
   the grant, so it stays `sg-invited-brief` and is never this kind. It follows
-  every party arm, and the two arms after it read only the pending petition,
+  every party arm, and the three arms after it read only the pending petition,
   so an entry any other arm reads is never offered to it and no other kind's
   selection moves; every other merits-stage amicus brief but a
   Court-appointed amicus's (below) stays unselected. A merits cell whose cutoff it falls
@@ -1041,7 +1065,8 @@ rotations just polled, and the undecided predict-relevant cases they did not:
   forward or replay. The opposition row, which combines every respondent's
   brief, is cut brief by brief, each placed by its own docket date, so a cell
   placed between two respondents' briefs reads only the earlier one, and the
-  cert-reply row is cut reply by reply the same way; the
+  cert-reply row is cut reply by reply the same way, as the
+  brief-in-support row is brief by brief; the
   supplemental-brief and party-letter rows are dated by their latest
   constituent and placed whole. One residual is stated where the cut is made,
   and freshness makes it more reachable.
@@ -1561,8 +1586,8 @@ them before a grant, rather than a coverage gap
 docket carries a reply at all); the `appendix`, `cert-reply` and
 `sg-invited-brief` counts are bounded the same way, by the dockets that post a
 separate appendix, carry a cert-stage reply, or were answered after a call for
-the Solicitor General's views; the `supplemental-brief` and `party-letter`
-counts by the dockets that carry one; and an empty
+the Solicitor General's views; the `brief-in-support`, `supplemental-brief`
+and `party-letter` counts by the dockets that carry one; and an empty
 derived questions-presented row is as likely to be a capture the deriver would
 not vouch for. And the command reports the **absent** petition
 beside the empty one, because that is the larger failure and a different
@@ -1746,7 +1771,8 @@ and re-combining a set, which is the fetching lane's work, not this pass's —
 and text recovered there would in any case be discarded the next time a
 co-respondent's brief joined that key. A lone opposition joins to itself, so it
 stores one link and is recovered like any other filing. The combined
-`cert-reply`, `supplemental-brief` and `party-letter` rows are held to the same rule, and
+`cert-reply`, `brief-in-support`, `supplemental-brief` and `party-letter` rows are held to
+the same rule, and
 their headed rows are not sized on the report's combined line, which reads the
 opposition alone. The combined row itself
 is not empty by the coverage report's per-kind test, because its per-brief
@@ -1820,8 +1846,8 @@ dependency on either side.
 - **What it reads.** Stored rows of a **fetched** kind — every stored kind
   that arrived as a PDF: the petition, the application, the separately
   linked appendix, the response to an application and the applicant's reply,
-  the brief in opposition, the cert-stage reply, the invited brief, the four
-  merits filings, the United States' merits amicus brief, and the
+  the brief in opposition, the cert-stage reply, the respondents' briefs in
+  support, the invited brief, the four merits filings, the United States' merits amicus brief, and the
   supplemental briefs and party letters; which is the text-coverage set less its one derived
   member — whose text is empty, whitespace-only, **thin** or **marked with an
   unread run**, whose page
@@ -1970,7 +1996,8 @@ dependency on either side.
   it: a bare key teaches an agent nothing. Still outstanding: the coverage
   read's count of what was repaired. The prompt also names the other inputs
   this pass and its neighbours stage: `application.txt`, the very filing an
-  interim cell forecasts on; the `appendix`, `cert-reply`, `sg-invited-brief`,
+  interim cell forecasts on; the `appendix`, `cert-reply`, `brief-in-support`,
+  `sg-invited-brief`,
   `application-response` and `application-reply` kinds; the appendix-aware
   cut's `[pipeline note: …]` lines; and the contact scrub's
   `[contact detail withheld]` token with its four manifest keys

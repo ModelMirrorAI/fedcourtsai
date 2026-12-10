@@ -59,9 +59,10 @@ _V23 = datetime(2026, 11, 14, 15, 51, 37, tzinfo=UTC)
 _V24 = datetime(2026, 11, 18, 22, 3, 5, tzinfo=UTC)
 _AI_WATCHLIST_V1 = datetime(2026, 11, 23, 20, 38, 50, tzinfo=UTC)
 _V25 = datetime(2026, 12, 7, 2, 8, 24, tzinfo=UTC)
+_V26 = datetime(2026, 12, 8, 0, 43, 44, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# proc-v26 replaces all six of proc-v25's blessings with its own pending six,
+# proc-v27 replaces all six of proc-v26's blessings with its own pending six,
 # which bless nothing until the carrying merge stamps them, so the carried map
 # holds the slice label's six alone.
 GOLDEN_DIGESTS: dict[str, datetime] = {
@@ -412,18 +413,39 @@ GOLDEN_WINDOWS = (
         digest="sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
         predictor_id="claude-baseline",
         opens=_V25,
+        closes=_V26,
     ),
     CountingWindow(
         label="proc-v25",
         digest="sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
         predictor_id="codex-baseline",
         opens=_V25,
+        closes=_V26,
     ),
     CountingWindow(
         label="proc-v25",
         digest="sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
         predictor_id="gemini-baseline",
         opens=_V25,
+        closes=_V26,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
+        predictor_id="claude-baseline",
+        opens=_V26,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+        predictor_id="codex-baseline",
+        opens=_V26,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
+        predictor_id="gemini-baseline",
+        opens=_V26,
     ),
 )
 
@@ -508,6 +530,9 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3": ("proc-v26",),
     "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295": ("proc-v26",),
     "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d": ("proc-v26",),
+    "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": ("proc-v27",),
+    "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d": ("proc-v27",),
+    "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": ("proc-v27",),
 }
 
 _SCRUB_0921 = "a2f84f2eedb4e3b3dcc222522a55b8a93ae1eff0"
@@ -706,6 +731,7 @@ _GOLDEN_MERGES = frozenset(
         "3482e88e7e4dbdfe7c85cc985032254893d8d94b",
         "e9079ccb3219d1d402780b5a1bfde116166d6808",
         "faea49f11d6553807fac3e271a9cd31040710d40",
+        "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
     }
 )
 
@@ -739,9 +765,9 @@ def test_the_bless_map_reproduces_its_golden_values_in_order() -> None:
 
 
 def test_the_counting_instant_reproduces_its_golden_value() -> None:
-    assert counting_instant(_as_the_goldens_know_it()) == _V25
+    assert counting_instant(_as_the_goldens_know_it()) == _V26
     assert FROZEN_SINCE is not None and FROZEN_SINCE.tzinfo is UTC
-    assert FROZEN_SINCE >= _V25
+    assert FROZEN_SINCE >= _V26
 
 
 def test_the_counting_windows_reproduce_their_golden_values_in_order() -> None:

@@ -25398,3 +25398,200 @@ freeze commit is recorded here.
     -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('merits-reply-named-or-sur-reply' in {b.name for b in H})"` prints
     `True`.
+- **`proc-v27`, a cert cell is handed a respondent's brief in support of the
+  petition, and the web search server's library moves a major version;
+  recorded 2026-12-10.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`), to be tagged **`prereg/proc-v27`**. Registered under
+  the merge-stamped rule, so its counting instant, its six bless moments and
+  every window edge it moves are the carrying merge's committer time. The
+  predict prompt changes, which moves the three SCOTUS predictor digests, and
+  the `websearch` entry of the tool manifest changes, which moves all six
+  SCOTUS digests. The evaluate prompt is not edited. No harness boundary is
+  registered here: the label is the boundary. No committed prediction or
+  grading is re-stamped and no scored value is recomputed.
+
+  **Why a new document kind.** Predictors flagged, in predict run
+  `20261209T142151Z` (`scotus/9026000277` and `scotus/9026000298`, four
+  flags from three predictors), that the federal respondents' cert-stage
+  brief in support of the petition was in no staged file. The opposition
+  arm refuses an entry worded "in support", rightly, and no other arm read
+  it, so a cell was handed the petition, the opposing briefs and the reply
+  and not the brief of the respondent that agrees review is warranted.
+  Whether a cell read it depended on its own retrieval, so it was not part
+  of the input every cell of a moment shares. The maintainer chose on
+  2026-12-10 to stage it. The evidence is the flags and the docket
+  entries, not any board, and no figure of a closing window informed the
+  choice, though the closing `proc-v26` windows are not empty (the counts
+  are below).
+
+  **What changes.**
+  - *A document kind, `brief-in-support`.* The selector
+    (`pipeline.documents.select_documents`) takes every respondent's
+    cert-stage brief captioned "in support" (`is_brief_in_support_entry`):
+    an entry opening "Brief of" or "Brief for" a respondent, with "in
+    support" directly before "filed" or "submitted" or with only "of the
+    petition" (with or without "for a writ of certiorari"), "of
+    certiorari", "of granting the petition" or "of the petitioner(s)"
+    between, and the
+    form "Brief in support of petition from respondent … filed."; read
+    before the grant and before the first disposition entry, from the
+    entry's `Main Document` link alone. An amicus's brief, a reply, a
+    supplemental brief, a paper in support of a motion, an application or a
+    rehearing petition, a brief supporting another respondent, a filing the
+    Clerk did not accept and an opposition whose correction note recites
+    the words are out; the exclusions other than the Clerk's refusal read
+    the entry up to the verb. The briefs are stored as one combined row, each
+    under its docket entry as a header where there is more than one, dated
+    by the earliest and cut brief by brief at a cell's cutoff, as the
+    opposition row is. The arm sits after every arm but the supplemental
+    brief's and the party letter's, so no other kind's selection moves.
+  - *The document list of `.github/prompts/predict.md`.* It names
+    `brief-in-support.txt` and says what it is. In the same list it says
+    `cert-reply.txt` holds every reply where the petitioner filed more than
+    one, which the stored row has done since the `cert-reply-every-reply`
+    boundary, and that the invited brief is filed as amicus curiae. No
+    instruction on how to weigh any document is added or edited.
+  - *The pinned library.* `fastmcp==3.4.10` becomes `fastmcp==4.2.7` in the
+    lockfile's `sidecar` group and in the `websearch` entry of
+    `config/predictors.yaml` and `config/evaluators.yaml`; beneath it the
+    MCP SDK moves from 1.30.0 to 2.3.0. The server's code and its one tool
+    are unchanged; what a search returns through the 4.x library has not
+    been observed and is owed to the promotion gate's `mcp-sidecar` and
+    engine smoke legs. The maintainer chose on 2026-12-09
+    to carry this move in the next label that moved the SCOTUS digests
+    rather than in a label of its own.
+
+  **What the kind reaches.** `scripts/checks/brief_in_support_census.py`,
+  run 2026-12-10 over the corpus blob `53fe2e78b366…` (`fedcourts
+  corpus-info`: latest pull 2026-12-10, newest stored snapshot row in the
+  blob 2026-07-13; the pointer of `staging` at `883be2f97`, one refresh
+  behind `origin/main`'s, so the two undecided dockets are as of that
+  pointer), payloads read from the
+  per-case content store: of 46,851 live-polled cert dockets of the 2016 to
+  2026 Terms, all with a stored snapshot, the selector takes 70 briefs on
+  55 dockets, 9 of them carrying more than one. Two of the 55 have no
+  disposition, `26-277` and `26-298`. A further 32 entries read as a brief
+  in support before the first disposition entry and are not taken, because
+  the entry posts no `Main Document` link (the Court posted none on older
+  dockets). One entry before a disposition opens as a respondent's brief,
+  carries the words and is refused, on `22-601`: an opposition whose
+  correction note recites them, which the opposition arm refuses too and
+  which is stored nowhere. No taken entry also reads as a supplemental
+  brief or a party letter.
+
+  **What it may move.** A cert forecast on a docket whose respondent
+  supports the petition, most of all where that respondent is the federal
+  government. The frozen salience band and the cert anchor do not read the
+  kind: whether a respondent's support should move either is a method
+  question this label does not answer. So skill on such a docket is scored
+  against an anchor rate that is not the base rate of petitions a
+  respondent supports (a predictor's flag on `scotus/9026000298` records a
+  0.80 forecast against an anchor of 0.052 in the baseline band), and a
+  large skill figure there is neither the kind's effect nor skill over the
+  right anchor. No claim about forecast quality is
+  registered here, and a score difference between `proc-v27` and an earlier
+  label is not attributable to the kind: it is confounded with the library
+  move, the calendar, and the events the earlier windows did not reach.
+
+  **What does not change.** The trial prompts and the six `ai-watchlist-v1`
+  digests; the evaluate prompt's text; models, sampling and the salience
+  version. The earliest-window rule is unchanged, and this entry declares no
+  re-prediction: on an event a `proc-v26` cell already forecast, the two
+  undecided dockets' among them, that cell stays the counted forecast. Both
+  of those dockets hold a counted forecast of their open event made without
+  the staged brief, so at registration the kind reaches no counted forward
+  cell, and reaches one only where a later moment opens on either docket or
+  a later petition draws such a brief.
+
+  **When a cell first reads it.** A cell is handed the kind once a row is
+  stored, which is at the first document fetch after the carrying merge and
+  not at the label's instant, so the label bounds the kind from above: no
+  cell before it reads the kind, and a `proc-v27` cell minted before that
+  fetch does not either. The judges' cells are provisioned every stored
+  document of the docket, so their staged record gains the kind on the
+  same terms under an unchanged rubric. A
+  stored row is written when a document fetch next reaches a docket, which
+  the live freshness pass does for undecided predict-relevant dockets
+  alone, so a decided docket among the 53 holds no row until some other
+  fetch reaches it, and a replay cell on it is handed none.
+
+  **What was run under the new library.** On 2026-12-10, on the tree that
+  carries this entry: the sidecar launched as a cell launches it (`uv run
+  --locked --group sidecar python -m fedcourtsai.web_search --unbounded`,
+  with no provider key), its `/health` route answered, and `uv run
+  fedcourts mcp-integration-check --server websearch` against it passed
+  `initialize` (server version 4.2.7), `tools/list` and the manifest
+  comparison (one tool, `web_search`), and read the `tools/call` answer as
+  the sidecar's own no-key tool error, which verifies the error path and no
+  search. A billed search through the 4.x sidecar and each engine's CLI
+  calling the tool are owed to the promotion gate's `mcp-sidecar` and
+  engine smoke legs.
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.process_version import
+    CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v27`, and `uv run
+    fedcourts process-digest --all` prints the six digests below beside the
+    six `ai-watchlist-v1` digests;
+  - on the first predict run's collect PR after the carrying merge, each
+    baseline predictor's `retrieval_log.json` lists
+    `websearch=fastmcp==4.2.7` in `mcp_servers`;
+  - over a corpus pulled after the first live poll that follows the
+    carrying merge, `corpus.document_urls_for_case(conn, case_id)` lists
+    `brief-in-support` among the stored kinds of `scotus/9026000277` and of
+    `scotus/9026000298` (the command is in the carrying pull request's
+    description);
+  - where a later moment opens on either docket, its first `proc-v27`
+    predict cell lists `brief-in-support` in its
+    `record/documents/documents.json`, which its run's cell artifact holds;
+    no cell is minted there otherwise, and the stored row above is then the
+    whole check.
+
+  **What it costs.** Nothing beyond the fetch of one PDF per brief, and the
+  text a cell reads where a docket carries one.
+
+  **The registration** (`uv run fedcourts register-process --label
+  proc-v27`, run 2026-12-10 over `staging` at `883be2f97` with `proc-v26`
+  stamped). Six digests move.
+
+  | Actor | Before | `proc-v27` |
+  | --- | --- | --- |
+  | `claude-baseline` | `sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619` (`proc-v26`) | `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` (new) |
+  | `codex-baseline` | `sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0` (`proc-v26`) | `sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263` (new) |
+  | `gemini-baseline` | `sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb` (`proc-v26`) | `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` (new) |
+  | `claude-judge` | `sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3` (`proc-v26`) | `sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165` (new) |
+  | `codex-judge` | `sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295` (`proc-v26`) | `sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d` (new) |
+  | `gemini-judge` | `sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d` (`proc-v26`) | `sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f` (new) |
+
+  **What was made under the retiring digests.** At `origin/main` `5b1b279f1`
+  (`2026-12-10T12:15:20Z`), 19 committed files under `data/cases` name each
+  of the three `proc-v26` predictor digests and 156 name each of the three
+  `proc-v26` evaluator digests. Those cells, and any made between that read
+  and this label's instant, count in the `proc-v26` windows. The evaluator
+  digests move for the library pin alone, with the rubric text unchanged;
+  an evaluator digest records and never partitions, so each judge's series
+  pools across this label.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the six newly
+  blessed digests, and **5642** files there carry a `process_version` stamp.
+
+  **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
+
+  | Predictor | Label | Opens | Closes |
+  | --- | --- | --- | --- |
+  | `claude-baseline` (`18ec4503…`) | `proc-v26` | `2026-12-08T00:43:44Z` | this label's instant (was open) |
+  | `codex-baseline` (`55ec224e…`) | `proc-v26` | `2026-12-08T00:43:44Z` | this label's instant (was open) |
+  | `gemini-baseline` (`e99894c6…`) | `proc-v26` | `2026-12-08T00:43:44Z` | this label's instant (was open) |
+  | `claude-baseline` (`84c0816f…`) | `proc-v27` | this label's instant | open (new) |
+  | `codex-baseline` (`98ce207b…`) | `proc-v27` | this label's instant | open (new) |
+  | `gemini-baseline` (`ad5fae7b…`) | `proc-v27` | this label's instant | open (new) |
+
+  Earlier windows keep the closes earlier labels gave them, and the registry
+  holds 57 windows where it held 54, three of them the `ai-watchlist` slice's.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v26 --successor proc-v27` finds no closed `proc-v26` window while the
+  close is pending, so it is run once the carrying merge has stamped the
+  registry, and a dated follow-up entry quotes it before any `proc-v26`
+  window figure is quoted outside the committed board.
