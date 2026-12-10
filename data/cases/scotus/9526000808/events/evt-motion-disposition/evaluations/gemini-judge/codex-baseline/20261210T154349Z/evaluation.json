@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se emergency stay application seeking multi-state custody transfer and monetary orders out of an original Washington Supreme Court mandamus dismissal grounded in state mandamus procedure (Colvin v. Inslee), summarily denied by Justice Kagan without response or opinion; high personal stakes for the family involved, but negligible doctrinal, institutional, or broader public significance."
+  },
+  "brier_score": 9e-06,
+  "brier_skill_score": 0.9993389167899408,
+  "case_id": "scotus/9526000808",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": 0.013605019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.009,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0005,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.0004,
+          "Jackson": 0.0004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.0002,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013605019934335404,
+    "total": 0.013605019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-10T15:57:51.310994Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Although outcome.resolved_at (2026-12-08) precedes the prediction run_id (20261209T142151Z) by one calendar day because the December 8 single-Justice denial entry was posted and polled onto the corpus record on 2026-12-10 after arrival onboarding on 2026-12-09, audit of retrieval_log.json (coverage 0.294) and prose confirms zero exposure to outcome material: input_snapshot 2026-12-01.json was truncated at cut_anchor_index 0 (the Nov 30 submission entry), no web search was run, fedcourts query returned 0 rows on a pre-2026 citation filter, and CourtListener lookups were restricted to Hollingsworth v. Perry (2010) and Armstrong v. Manzo (1965).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot 2026-12-10.json records the December 8, 2026 docket entry 'Application (26A808) denied by Justice Kagan.', and outcome.json records actual_disposition='denied', interim_reading='denied', interim_granted=0, and referred_to_court=false.",
+        "claim": "Circuit Justice Kagan denies the stay application on her own without referring it to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Kagan denied the application on December 8, 2026 (eight days after the November 30 submission) via a one-line docket entry with no written opinion, concurrence, or noted dissent (votes=[], writing_roles=null).",
+        "claim": "Disposition occurs in a short order carrying no written explanation or separate opinion, within roughly two weeks of the November 30 submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals records response_requested=false, referred_to_court=false, and amicus_briefs=0, matching the two-entry docket in 2026-12-10.json.",
+        "claim": "No call for a response, no referral to the full Court, and zero amicus briefs occur prior to disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 8, 2026 disposition is an unreasoned one-line summary docket entry ('Application (26A808) denied by Justice Kagan.'), so the staged record carries no judicial writing stating the grounds for denial.",
+        "claim": "Denial rests on remedial mismatch and ongoing state proceedings because pausing the Washington mandamus dismissal would leave custody and the North Carolina restriction intact while altering custody would require resolving disputed facts.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:57:51.310994Z"
+  },
+  "reasoning_quality": 0.89,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

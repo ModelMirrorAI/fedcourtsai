@@ -1,0 +1,127 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "The fee award and bond had concrete financial consequences for Brannberg. The application sought to suspend one Colorado order in her dispute with the fee creditor. The mootness order established no rule for other litigants or charter schools."
+  },
+  "brier_score": null,
+  "brier_skill_score": null,
+  "case_id": "scotus/9526000795",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "mask_reason": "dismissed-moot",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0015,
+          "Jackson": 0.0005,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": null,
+    "lift": null,
+    "total": null
+  },
+  "correct": null,
+  "created_at": "2026-12-10T15:49:58.510200Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on December 5, four days before disposition. The log shows the arrival snapshot, the application, Hollingsworth, an earlier petition (25-27) and the separate petition (26-480). Only 18 of 59 calls have captured results. The query targets, dates and rationale give no indication that the December 9 order surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 1 submission was followed eight days later by a one-line denial by Justice Gorsuch.",
+        "claim": "Justice Gorsuch would personally deny the stay in a short order within about two weeks of submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 9 entry gives mootness as the ground. It makes no finding on collection or irreparable injury.",
+        "claim": "The forecast explains the expected denial by the limited effect of staying the state dismissal and the weak showing of irreparable collection harm.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The only two docket entries are submission and disposition. The outcome records both response_requested and referred_to_court as false.",
+        "claim": "Gorsuch would act on the papers without requesting a response or referring the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome counts zero amicus briefs. The snapshot records only the short disposition, with no accompanying writing.",
+        "claim": "There would be no amicus brief or separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T141636Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:49:58.510200Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

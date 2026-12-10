@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000795",
+  "run_id": "20261210T154349Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-motion-disposition",
+      "message": "The event title and SCOTUS snapshot spell the respondent “Sterling Rach Development Corporation.” The November 25 Colorado Supreme Court order in Appendix A spells it “Sterling Ranch Development Corporation.” Both records identify Colorado case 2026SC739."
+    }
+  ]
+}

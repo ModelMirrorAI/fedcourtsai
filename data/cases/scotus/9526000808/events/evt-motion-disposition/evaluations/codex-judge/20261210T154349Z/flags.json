@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9526000808",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-motion-disposition",
+      "message": "The December 9 prediction run was labeled forward for codex-baseline, gemini-baseline, and claude-baseline. Justice Kagan had denied 26A808 on December 8. All three forecasts had a December 1 arrival cutoff, but unrestricted retrieval took place after resolution. Review the forward designation. The individual logs and prose show no retrieval or use of this denial.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0"
+}

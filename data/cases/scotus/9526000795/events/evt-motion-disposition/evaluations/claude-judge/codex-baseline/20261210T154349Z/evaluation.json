@@ -1,0 +1,127 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se application to stay a Colorado Supreme Court order dismissing, without prejudice, a state certiorari petition and stay motion in a dispute over a roughly $46k attorney-fee award and a $58k supersedeas bond. Disposed of as moot by the Circuit Justice alone in eight days, with no response, referral, amicus or writing. No doctrinal or public stakes beyond the parties."
+  },
+  "brier_score": null,
+  "brier_skill_score": null,
+  "case_id": "scotus/9526000795",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "mask_reason": "dismissed-moot",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0015,
+          "Jackson": 0.0005,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": null,
+    "lift": null,
+    "total": null
+  },
+  "correct": null,
+  "created_at": "2026-12-10T15:47:48.617054Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-12-05, four days before the 2026-12-09 disposition. Log (about 31% of marker-carrying calls captured; the rest graded on their queries) shows only the provisioned record, the statpack, corpus lookups for 558 U.S. 183, No. 25-27 and No. 26-480, and CourtListener calls for Hollingsworth v. Perry. The one legible retrieved_doc_date, 2025-10-06, is the earlier petition's denial. No query reached this application's own later docket.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Disposed of by Justice Gorsuch alone on Dec 9, eight days after submission, by a single docket entry. No relief issued; the entry reads 'denied as moot'.",
+        "claim": "Justice Gorsuch will deny the application himself in a short order within about two weeks of the December 1 submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The only stated ground in the record is mootness ('denied as moot'); the document did not forecast a moot disposition. Its observation that staying the order would accomplish little is adjacent but is offered as a merits weakness.",
+        "claim": "The denial will rest on the weakness of the application: suspending the order would leave the fee award in place and no irreparable loss is shown.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested false, referred_to_court false; the docket carries two entries only.",
+        "claim": "Justice Gorsuch will decide on the papers, without calling for a response or referring the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "interim_signals amicus_briefs 0; no writing on the docket.",
+        "claim": "There will be no additional amicus briefs and no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T141636Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:47:48.617054Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
