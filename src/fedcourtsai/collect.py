@@ -269,23 +269,29 @@ def assert_board_within_jail(changes: Iterable[PathChange]) -> None:
 #: selector and `main-base`'s allowlist must agree, and a test asserts it.
 CONTEST_BRANCH = "contest/forecast"
 
-#: One contest's forecast artifact (``contest.forecast_path``).
-_CONTEST_FORECAST = re.compile(r"data/contest/[a-z0-9][a-z0-9-]*/contest-forecast\.json")
+#: One contest's two artifacts: its forecast (``contest.forecast_path``) and
+#: the reconciliations the forecast is built on (``contest.reconciliations_path``).
+_CONTEST_FORECAST = re.compile(
+    r"data/contest/[a-z0-9][a-z0-9-]*/contest-(?:forecast|reconciliations)\.json"
+)
 
 
 def assert_contest_within_jail(changes: Iterable[PathChange]) -> None:
-    """Raise :class:`PathJailError` unless every change writes a contest forecast.
+    """Raise :class:`PathJailError` unless every change writes a contest artifact.
 
-    The contest-forecast PR merges unattended on the board's argument: its
-    artifact is a byte-stable function of the committed ledger and the reviewed
-    mapping, so what stands in for a reviewer is the bound on its diff, a
-    ``data/contest/<contest>/contest-forecast.json`` written and nothing else.
+    The contest-forecast PR merges unattended: its forecast is a byte-stable
+    function of the committed ledger, the reviewed mapping and the
+    reconciliations beside it, and a reconciliation is bounded by its schema
+    and the harness's checks on the response it was written from. What stands
+    in for a reviewer is the bound on the diff: a
+    ``data/contest/<contest>/contest-forecast.json`` or
+    ``contest-reconciliations.json`` written and nothing else.
     A delete is a violation: a committed number is the record that it existed.
     """
     violations: list[str] = []
     for change in changes:
         if not _CONTEST_FORECAST.fullmatch(change.path):
-            violations.append(f"{change.path!r} is not a contest forecast artifact")
+            violations.append(f"{change.path!r} is not a contest artifact")
         elif change.status not in ("A", "M"):
             violations.append(
                 f"{change.path!r} has status {change.status!r}; the contest PR only writes files"

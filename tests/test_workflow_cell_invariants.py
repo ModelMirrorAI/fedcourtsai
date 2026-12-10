@@ -5053,9 +5053,10 @@ def test_run_analytics_environments_resolve_from_the_dispatching_branch() -> Non
             "coverage-verdict-alarm",
         }:
             assert "environment" not in job, f"{job_id} reaches nothing; no environment"
-        elif job_id == "qp-topic-label":
-            # The labeler binds the Claude-only counterpart of the same
-            # resolution (test_workflow_auth_gate.py pins it).
+        elif job_id in {"qp-topic-label", "contest-reconcile"}:
+            # The labeler and the contest reconciliation bind the Claude-only
+            # counterpart of the same resolution (test_workflow_auth_gate.py
+            # pins it).
             assert job.get("environment") == (
                 "${{ format('claude-{0}', "
                 "github.ref_name == 'main' && 'prod' || github.ref_name) }}"
@@ -5253,6 +5254,40 @@ def test_the_contest_branch_is_spelled_the_same_in_all_three_places() -> None:
     assert job["env"]["CONTEST"] in {
         c.id for c in contest.load_contests(Path(__file__).resolve().parents[1] / "config")
     }
+
+
+def test_the_contest_build_runs_exactly_when_its_reconciliation_did() -> None:
+    """The contest-forecast job mints the dev App token, and its grant now rests
+    on the reconcile job's: it names no cron or mode of its own, so it must
+    need that job, run on any result but `skipped`, and take that job's file
+    only behind the hand-off flag and before the token exists. The reconcile
+    job names the lane's cron and mode and holds no token at all."""
+    jobs = _load("run-analytics.yml")["jobs"]
+    reconcile, forecast = jobs["contest-reconcile"], jobs["contest-forecast"]
+    assert "contest-reconcile" in forecast["needs"]
+    assert " ".join(str(forecast["if"]).split()).startswith(
+        "${{ !cancelled() && needs.contest-reconcile.result != 'skipped' "
+        + "&& needs.authorize.result == 'success'"
+    )
+    assert "github.event.schedule" not in str(forecast["if"])
+    condition = " ".join(str(reconcile["if"]).split())
+    assert condition.startswith(
+        "${{ ((github.event_name == 'schedule' && startsWith(github.event.schedule, '24 ')) "
+        + "|| inputs.mode == 'contest-forecast') && needs.authorize.result == 'success'"
+    )
+    assert reconcile["env"]["CONTEST"] == forecast["env"]["CONTEST"]
+    assert "create-github-app-token" not in str(reconcile["steps"])
+    names = [str(step.get("name") or "") for step in forecast["steps"]]
+    handoff = ("Download the reconciliations", "Check the reconciliations before building on them")
+    for name in handoff:
+        step = forecast["steps"][names.index(name)]
+        assert step["if"] == "${{ needs.contest-reconcile.outputs.written == 'true' }}"
+        assert names.index(name) < names.index("Mint app token")
+    check = str(forecast["steps"][names.index(handoff[1])]["run"])
+    for command in ("assert-contest-paths", "fedcourts validate data", "scan-diff-for-secrets"):
+        assert command in check
+    readings = contest.reconciliations_path(Path("data"), reconcile["env"]["CONTEST"]).as_posix()
+    assert_contest_within_jail([PathChange("M", readings)])
 
 
 def test_the_big_case_board_branch_is_spelled_the_same_in_all_three_places() -> None:

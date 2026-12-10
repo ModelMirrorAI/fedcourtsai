@@ -862,7 +862,7 @@ workflow's OIDC tripwire true: a job that asserts the OIDC request pair is
 absent may not hold `id-token`, since the runner hands that pair to every step
 of a job holding `id-token` after the step's own `env:`, and no step may blank the pair in
 its `env:` at all — covering run-repair's parse job; the jobs that call
-Claude under a Claude-only environment hold `id-token` for the federated
+Claude under a Claude-only environment (the labeler, the case summaries, the contest reconciliation) hold `id-token` for the federated
 sign-in instead, and `test_workflow_auth_gate.py` pins their tripwire, which
 mints a probe token and fails unless it names a `claude-` environment), and the predict plan job's stranded-run
 guard (`test_workflow_plan_census`: the census runs before the matrix step and

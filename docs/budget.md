@@ -158,7 +158,14 @@ replay arm; [outcome-decomposition.md](outcome-decomposition.md), *The pilot,
 and what it reports*). Neither writes under `data/`, so the trailing-spend
 window the auto-release budget and the `spend` backstop read never sees them:
 each is bounded on its own terms instead. (The cells, the case summaries and
-the topic labeler's runs are what that window counts.)
+the topic labeler's runs are what that window counts.) So does **the contest
+reconciliation** ([contest.md](contest.md)): one tool-less model call per
+predictor's forecast behind an approximately matched contest question, made
+twice a day behind no hold and counted by no window, backstop or off-ledger
+record. It is bounded by its per-run call cap, its document and output caps,
+and by sending each request once; a first run over the eighteen mapped
+questions is 45 calls, a dollar or two at the configured model's rate, and a
+later run pays only for forecasts that changed.
 
 - **The replay** (`run-backtest`, `replay: merits`) runs every routable
   predictor on each drawn case at two moments, the grant and the briefed

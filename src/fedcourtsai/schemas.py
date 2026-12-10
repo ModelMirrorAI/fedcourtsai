@@ -18388,6 +18388,138 @@ class ContestInput(_Strict):
         description="Whether the cell's `flags.json` discloses a `forecast-exposure` note: "
         "someone else's forecast of the case surfaced while it worked"
     )
+    yes_given_disturbed: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="P(the question resolves Yes | the judgment below is disturbed) as this "
+        "forecast was read against the question's wording: 1 or 0 by the mapped side on a "
+        "`clean` match, the reconciliation's figure on an `approximate` one, null where "
+        "the row carries no number",
+    )
+    yes_given_undisturbed: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="P(the question resolves Yes | the judgment below is left undisturbed), "
+        "on the same terms as `yes_given_disturbed`",
+    )
+    probability_yes: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+        description="This predictor's P(Yes): `probability_disturbed` carried through the "
+        "two conditionals; null where the row carries no number",
+    )
+
+
+_CONTEST_ID = r"^[a-z0-9][a-z0-9-]*$"
+_CONTEST_RUN = r"^[A-Za-z0-9][A-Za-z0-9._-]*$"
+_PROSE_MARKUP = re.compile(r"(?:https?|ftp)://|\bwww\.|\*\*|__", re.IGNORECASE)
+
+
+class ContestReconciliation(_Strict):
+    """One predictor's forecast read against one contest question's wording.
+
+    Written by the harness from one model response. The two conditionals are
+    forecasts of the question's resolution on each side of the ledger's merits
+    binary, drawn from the predictor's documents where they speak and from the
+    model's own reading of the wording where they do not. The predictor's
+    probability sets the weight between them and is never restated here.
+    """
+
+    question_id: str = Field(pattern=_CONTEST_ID)
+    predictor_id: str = Field(pattern=_CONTEST_ID)
+    event_id: str = Field(pattern=_CONTEST_ID)
+    run_id: str = Field(pattern=_CONTEST_RUN)
+    input_digest: str = Field(
+        pattern=_SHA256_DIGEST,
+        description="sha256 over the prompt, the model id and the request text (the "
+        "question's wording and resolution text, the mapping's side and note, and the "
+        "forecast's documents): a reconciliation answers a number only while this "
+        "matches the digest of what would be sent today",
+    )
+    model: str = Field(
+        pattern=_MODEL_ID_PATTERN, description="The Messages API model id that answered"
+    )
+    yes_given_disturbed: float = Field(ge=0, le=1)
+    yes_given_undisturbed: float = Field(ge=0, le=1)
+    rationale: str = Field(
+        pattern=r"^[^\n<>`\[\]]{1,700}$",
+        description="The model's short statement of where the question and the ledger's "
+        "binary come apart on this forecast: one paragraph of plain prose, with no "
+        "angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot "
+        "carry markup or a link",
+    )
+    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+
+    @model_validator(mode="after")
+    def _rationale_is_plain(self) -> Self:
+        if _PROSE_MARKUP.search(self.rationale):
+            raise ValueError("rationale carries a URL or an emphasis mark")
+        return self
+
+
+class ContestRefusal(_Strict):
+    """One response the harness would not write as a reconciliation.
+
+    Kept so the same request is not sent again: a refused digest is not called
+    until the prompt, the model, the question's row or the forecast changes.
+    Its question carries no number meanwhile, which is the signal for a person
+    to read the row.
+    """
+
+    question_id: str = Field(pattern=_CONTEST_ID)
+    predictor_id: str = Field(pattern=_CONTEST_ID)
+    event_id: str = Field(pattern=_CONTEST_ID)
+    run_id: str = Field(pattern=_CONTEST_RUN)
+    input_digest: str = Field(pattern=_SHA256_DIGEST)
+    model: str = Field(pattern=_MODEL_ID_PATTERN)
+    reason: Literal[
+        "did-not-end-normally",
+        "not-the-object-asked-for",
+        "rationale-off-contract",
+        "secret-scan-finding",
+        "against-the-reviewed-side",
+        "no-dependence-on-the-judgment",
+    ] = Field(
+        description="Why the response was not written. `against-the-reviewed-side`: it made "
+        "Yes likelier on the side the reviewer did not place it. "
+        "`no-dependence-on-the-judgment`: its two conditionals were equal, so the "
+        "predictor's forecast would not have moved the number at all"
+    )
+    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+
+
+class ContestReconciliations(_Strict):
+    """``contest-reconciliations.json`` — the model readings a contest forecast is built on.
+
+    One row per (question, predictor) whose mapping is `approximate`, kept only
+    while it answers that predictor's newest forecast. The contest forecast
+    reads this file and calls nothing, so it stays a byte-stable function of
+    committed files.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    contest_id: str = Field(pattern=_CONTEST_ID)
+    reconciliations: list[ContestReconciliation] = Field(
+        description="Sorted by question id, then predictor id; one row per pair"
+    )
+    refusals: list[ContestRefusal] = Field(
+        default_factory=list,
+        description="The responses not written, sorted the same way; a pair holds a "
+        "reconciliation or a refusal, never both",
+    )
+
+    @model_validator(mode="after")
+    def _one_row_per_pair_in_order(self) -> Self:
+        keys = [(row.question_id, row.predictor_id) for row in self.reconciliations]
+        refused = [(row.question_id, row.predictor_id) for row in self.refusals]
+        if keys != sorted(set(keys)) or refused != sorted(set(refused)):
+            raise ValueError("rows are sorted by question and predictor, one per pair")
+        if set(keys) & set(refused):
+            raise ValueError("a pair holds a reconciliation or a refusal, never both")
+        return self
 
 
 class ContestQuestionForecast(_Strict):
@@ -18396,11 +18528,22 @@ class ContestQuestionForecast(_Strict):
     question_id: str
     title: str
     case_id: str | None = Field(description="The ledger case the question maps to, if any")
-    status: Literal["forecast", "unreviewed", "unmapped", "too-few-forecasts", "resolved"] = Field(
+    status: Literal[
+        "forecast",
+        "unreviewed",
+        "unmapped",
+        "too-few-forecasts",
+        "reconciliation-owed",
+        "reconciliation-refused",
+        "resolved",
+    ] = Field(
         description="`forecast` (a number to enter), `unreviewed` (the mapping awaits its "
         "hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` "
-        "(fewer predictors hold a merits forecast than the rule needs) or `resolved` "
-        "(a merits outcome is committed)"
+        "(fewer predictors hold a merits forecast than the rule needs), "
+        "`reconciliation-owed` (an `approximate` match where a predictor's newest forecast "
+        "has no current reconciliation), `reconciliation-refused` (one of those forecasts "
+        "drew a response the harness would not write, which waits for a person) or "
+        "`resolved` (a merits outcome is committed)"
     )
     yes_when: Literal["disturbed", "undisturbed"] | None = Field(
         description="Which side of the ledger's binary the question's Yes is; null where "
@@ -18408,7 +18551,8 @@ class ContestQuestionForecast(_Strict):
     )
     match: Literal["clean", "approximate", "none"] | None = Field(
         description="How the question's resolution lines up with the ledger's binary, as "
-        "the mapping records it: an `approximate` number carries the mapping's caveat"
+        "the mapping records it: an `approximate` number is built from each forecast's "
+        "reconciliation to the question's wording"
     )
     note: str | None = Field(description="The mapping's note on why the match is what it is")
     probability_yes: float | None = Field(
@@ -18419,6 +18563,14 @@ class ContestQuestionForecast(_Strict):
         le=99,
         description="`probability_yes` as the whole percentage to enter, rounded half up "
         "and held inside 1-99; null unless `status` is `forecast`",
+    )
+    percent_yes_on_the_binary: int | None = Field(
+        default=None,
+        ge=1,
+        le=99,
+        description="What `percent_yes` would be with the mapped side taken as the whole "
+        "answer and no reconciliation, shown beside it so the size of each reconciliation "
+        "is visible; null unless `status` is `forecast`",
     )
     inputs: list[ContestInput] = Field(
         description="Each predictor's newest merits-stage forecast of the case, by predictor id"
@@ -18451,6 +18603,17 @@ class ContestForecast(_Strict):
     contest_id: str
     rule: str = Field(description="The name of the aggregation rule the numbers were built under")
     predictors: list[str] = Field(description="The predictor ids the rule combined, sorted")
+    reconciler_model: str | None = Field(
+        default=None,
+        description="The model id the reconciliations behind `approximate` numbers must "
+        "carry to be current",
+    )
+    reconcile_prompt_digest: str | None = Field(
+        default=None,
+        pattern=_SHA256_DIGEST,
+        description="sha256 of the reconciliation prompt those reconciliations were made "
+        "under, so an entered number names what produced it",
+    )
     questions: list[ContestQuestionForecast]
 
 
@@ -18485,6 +18648,7 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "alignment-side-codes.json": AlignmentSideCodes,
     "alignment-fits.json": AlignmentFits,
     "contest-forecast.json": ContestForecast,
+    "contest-reconciliations.json": ContestReconciliations,
 }
 
 EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
@@ -18556,4 +18720,5 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "set_aside_events": SetAsideEventsRegistry,
     "release_manifest": ReleaseManifest,
     "contest_forecast": ContestForecast,
+    "contest_reconciliations": ContestReconciliations,
 }

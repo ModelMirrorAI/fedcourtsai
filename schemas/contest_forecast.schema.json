@@ -42,9 +42,54 @@
           "title": "Probability Disturbed",
           "type": "number"
         },
+        "probability_yes": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "This predictor's P(Yes): `probability_disturbed` carried through the two conditionals; null where the row carries no number",
+          "title": "Probability Yes"
+        },
         "run_id": {
           "title": "Run Id",
           "type": "string"
+        },
+        "yes_given_disturbed": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P(the question resolves Yes | the judgment below is disturbed) as this forecast was read against the question's wording: 1 or 0 by the mapped side on a `clean` match, the reconciliation's figure on an `approximate` one, null where the row carries no number",
+          "title": "Yes Given Disturbed"
+        },
+        "yes_given_undisturbed": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P(the question resolves Yes | the judgment below is left undisturbed), on the same terms as `yes_given_disturbed`",
+          "title": "Yes Given Undisturbed"
         }
       },
       "required": [
@@ -97,7 +142,7 @@
               "type": "null"
             }
           ],
-          "description": "How the question's resolution lines up with the ledger's binary, as the mapping records it: an `approximate` number carries the mapping's caveat",
+          "description": "How the question's resolution lines up with the ledger's binary, as the mapping records it: an `approximate` number is built from each forecast's reconciliation to the question's wording",
           "title": "Match"
         },
         "mixed_moments": {
@@ -131,6 +176,21 @@
           "description": "`probability_yes` as the whole percentage to enter, rounded half up and held inside 1-99; null unless `status` is `forecast`",
           "title": "Percent Yes"
         },
+        "percent_yes_on_the_binary": {
+          "anyOf": [
+            {
+              "maximum": 99,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What `percent_yes` would be with the mapped side taken as the whole answer and no reconciliation, shown beside it so the size of each reconciliation is visible; null unless `status` is `forecast`",
+          "title": "Percent Yes On The Binary"
+        },
         "probability_yes": {
           "anyOf": [
             {
@@ -150,12 +210,14 @@
           "type": "string"
         },
         "status": {
-          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs) or `resolved` (a merits outcome is committed)",
+          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs), `reconciliation-owed` (an `approximate` match where a predictor's newest forecast has no current reconciliation), `reconciliation-refused` (one of those forecasts drew a response the harness would not write, which waits for a person) or `resolved` (a merits outcome is committed)",
           "enum": [
             "forecast",
             "unreviewed",
             "unmapped",
             "too-few-forecasts",
+            "reconciliation-owed",
+            "reconciliation-refused",
             "resolved"
           ],
           "title": "Status",
@@ -233,6 +295,33 @@
       },
       "title": "Questions",
       "type": "array"
+    },
+    "reconcile_prompt_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "sha256 of the reconciliation prompt those reconciliations were made under, so an entered number names what produced it",
+      "title": "Reconcile Prompt Digest"
+    },
+    "reconciler_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The model id the reconciliations behind `approximate` numbers must carry to be current",
+      "title": "Reconciler Model"
     },
     "rule": {
       "description": "The name of the aggregation rule the numbers were built under",

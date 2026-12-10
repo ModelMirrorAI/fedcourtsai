@@ -225,7 +225,8 @@ def test_a_disclosed_forecast_exposure_rides_on_the_input(ledger: Path) -> None:
 
 def test_the_row_carries_the_mappings_match_and_note(ledger: Path) -> None:
     (row,) = _build(ledger, _question(match="approximate", note="a remand is a No")).questions
-    assert (row.match, row.note, row.status) == ("approximate", "a remand is a No", "forecast")
+    assert (row.match, row.note) == ("approximate", "a remand is a No")
+    assert (row.status, row.percent_yes) == ("reconciliation-owed", None)
 
 
 def test_a_reviewed_mapping_to_a_case_the_ledger_lacks_is_refused(ledger: Path) -> None:
@@ -233,7 +234,7 @@ def test_a_reviewed_mapping_to_a_case_the_ledger_lacks_is_refused(ledger: Path) 
         _build(ledger, _question(case_id="scotus/999"))
 
 
-def test_nothing_but_the_command_reads_the_contest_module() -> None:
+def test_only_the_command_and_the_reconciliation_read_the_contest_module() -> None:
     package = Path(contest.__file__).parent
     importers = sorted(
         path.name
@@ -245,7 +246,7 @@ def test_nothing_but_the_command_reads_the_contest_module() -> None:
             re.M | re.S,
         )
     )
-    assert importers == ["cli.py"]
+    assert importers == ["cli.py", "contest_reconcile.py"]
 
 
 def test_an_unreviewed_mapping_gets_no_number(ledger: Path) -> None:
@@ -436,9 +437,13 @@ def test_the_command_writes_the_refresh_note(
 
 def test_the_contest_jail_admits_a_written_forecast_and_nothing_else() -> None:
     artifact = "data/contest/scotusblog-2026/contest-forecast.json"
-    assert_contest_within_jail([PathChange("A", artifact), PathChange("M", artifact)])
+    readings = "data/contest/scotusblog-2026/contest-reconciliations.json"
+    assert_contest_within_jail(
+        [PathChange("A", artifact), PathChange("M", artifact), PathChange("M", readings)]
+    )
     for change in (
         PathChange("D", artifact),
+        PathChange("D", readings),
         PathChange("M", "config/contest.yaml"),
         PathChange("A", "data/contest/scotusblog-2026/other.json"),
         PathChange("A", "data/contest/a/b/contest-forecast.json"),
