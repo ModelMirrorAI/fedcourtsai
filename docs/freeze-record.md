@@ -25595,3 +25595,34 @@ freeze commit is recorded here.
   close is pending, so it is run once the carrying merge has stamped the
   registry, and a dated follow-up entry quotes it before any `proc-v26`
   window figure is quoted outside the committed board.
+- **Readings the `proc-v27` entry owes, recorded 2026-12-10.** No rule moves
+  here. The `proc-v27` entry (dated 2026-12-10), carried to `main` by
+  `promotion/2026-12-10` (merge `6dfeff004`, registry stamped by
+  `f62aedf5f`) and tagged `prereg/proc-v27`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of a `proc-v26` window is quoted
+  outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `f62aedf5f` (`2026-12-10T23:42:49Z`).
+
+  **`proc-v27` closes `proc-v26`.** `uv run fedcourts successor-disclosures
+  --closed proc-v26 --successor proc-v27` prints:
+
+  ```
+  successor proc-v27 closes proc-v26 at 2026-12-10T23:42:00+00:00
+    closed proc-v26 claude-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    closed proc-v26 codex-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    closed proc-v26 gemini-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3: 3 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295: 3 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d: 3 grading(s), 0 at or after the instant
+  ```
+
+  At the stamped instant, `2026-12-10T23:42:00Z`, each of the three
+  `proc-v26` predictor windows holds 19 counted events, 2 of them resolved
+  at the close and 17 pending. The window was open for under three days,
+  from `2026-12-08T00:43:44Z`. No split event prints. Each of the three judges'
+  lines prints 3 gradings, none of them at or after the instant. No successor-counted line prints: no SCOTUS predict round had
+  run on `main` under a `proc-v27` digest at this read.
