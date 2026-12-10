@@ -13,7 +13,7 @@ import re
 from collections.abc import Iterable, Sequence
 from datetime import date, datetime, timedelta
 from enum import StrEnum
-from typing import Annotated, Any, Final, Literal, get_args
+from typing import Annotated, Any, Final, Literal, Self, get_args
 
 from pydantic import (
     BaseModel,
@@ -18254,6 +18254,77 @@ class ForecastDocumentGrades(_Strict):
     stages: list[DocumentGradeStage] = Field(default_factory=list)
 
 
+class ContestInput(_Strict):
+    """One predictor's committed forecast as a contest number read it."""
+
+    predictor_id: str
+    event_id: str = Field(description="The merits-stage event the cell forecast")
+    run_id: str
+    clock: datetime = Field(description="When the harness ran the cell (`integrity.cell_clock`)")
+    probability_disturbed: float = Field(
+        ge=0, le=1, description="The cell's `probability`: P(the judgment below is disturbed)"
+    )
+    judgment: str | None = Field(
+        description="The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a "
+        "reviewer can see where the predicted disposition and a question's wording part ways"
+    )
+
+
+class ContestQuestionForecast(_Strict):
+    """One contest question's row on a contest forecast."""
+
+    question_id: str
+    title: str
+    case_id: str | None = Field(description="The ledger case the question maps to, if any")
+    status: str = Field(
+        description="`forecast` (a number to enter), `unreviewed` (the mapping awaits its "
+        "hand review), `unmapped` (no clean match on the ledger), `too-few-forecasts` "
+        "(fewer predictors hold a merits forecast than the rule needs) or `resolved` "
+        "(a merits outcome is committed)"
+    )
+    yes_when: str | None = Field(
+        description="Which side of the ledger's binary the question's Yes is: "
+        "`disturbed` or `undisturbed`; null where the question is unmapped"
+    )
+    probability_yes: float | None = Field(
+        ge=0, le=1, description="The aggregate P(Yes); null unless `status` is `forecast`"
+    )
+    percent_yes: int | None = Field(
+        ge=1,
+        le=99,
+        description="`probability_yes` as the whole percentage to enter, rounded half up "
+        "and held inside 1-99; null unless `status` is `forecast`",
+    )
+    inputs: list[ContestInput] = Field(
+        description="Each predictor's newest merits-stage forecast of the case, by predictor id"
+    )
+
+    @model_validator(mode="after")
+    def _number_only_on_a_forecast(self) -> Self:
+        has_number = self.probability_yes is not None and self.percent_yes is not None
+        no_number = self.probability_yes is None and self.percent_yes is None
+        if not (has_number if self.status == "forecast" else no_number):
+            raise ValueError("probability_yes and percent_yes are set exactly on a forecast row")
+        return self
+
+
+class ContestForecast(_Strict):
+    """``contest-forecast.json`` — one probability per contest question.
+
+    A separate product from the canonical ledger: each number is combined from
+    the predictors' committed merits forecasts under ``rule`` and scored by
+    nothing in this repository. It carries no clock of its own, so a rebuild
+    over an unchanged ledger and mapping reproduces it byte for byte, and the
+    commit that lands it is the record of when a number existed.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    contest_id: str
+    rule: str = Field(description="The registered aggregation rule the numbers were built under")
+    predictors: list[str] = Field(description="The predictor ids the rule combined, sorted")
+    questions: list[ContestQuestionForecast]
+
+
 # Maps on-disk filename -> the model that validates it. Used by `fedcourts validate`.
 FILENAME_MODELS: dict[str, type[_Strict]] = {
     "case.yaml": TrackedCase,
@@ -18284,6 +18355,7 @@ FILENAME_MODELS: dict[str, type[_Strict]] = {
     "qp-topics-petition-dockets.json": QpTopicPetitionDocketLabels,
     "alignment-side-codes.json": AlignmentSideCodes,
     "alignment-fits.json": AlignmentFits,
+    "contest-forecast.json": ContestForecast,
 }
 
 EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
@@ -18354,4 +18426,5 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "voided_events": VoidedEventsRegistry,
     "set_aside_events": SetAsideEventsRegistry,
     "release_manifest": ReleaseManifest,
+    "contest_forecast": ContestForecast,
 }

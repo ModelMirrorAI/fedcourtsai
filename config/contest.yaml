@@ -1,0 +1,68 @@
+# Contest forecasts: the hand-kept mapping from an outside forecasting
+# contest's questions to ledger cases. `fedcourts contest-forecast` reads it
+# and writes one probability per mapped, reviewed question under
+# data/contest/<id>/ (docs/contest.md).
+#
+# Per question:
+#   id:         a stable slug of our own; names the row in the forecast
+#   title:      the case, as the contest names it
+#   question:   the question as the contest words it, copied by hand
+#   resolution: the contest's resolution text, copied by hand
+#   case_id:    the ledger case whose merits forecasts answer it
+#   yes_when:   disturbed | undisturbed. The ledger forecasts P(the judgment
+#               below is disturbed); this says which side the question's Yes is
+#   match:      clean | approximate | none (none = listed, no number)
+#   reviewed:   true once a person has read the wording and resolution text
+#               against the case. A row is a proposal, with no number, until then
+#   note:       why the match is what it is
+contests:
+  - id: scotusblog-2026
+    title: SCOTUSblog 2026-27 Supreme Court Forecasting Challenge
+    url: https://www.gjopen.com/challenges/146-scotusblog-2026-27-supreme-court-prediction-challenge
+    questions:
+      - id: suncor-boulder
+        title: Suncor Energy Inc. v. County Commissioners of Boulder County
+        case_id: scotus/73274859
+        yes_when: disturbed
+      - id: johnson-congress
+        title: Johnson v. United States Congress
+        case_id: scotus/73279865
+        yes_when: disturbed
+      - id: beaird
+        title: Beaird v. United States
+        case_id: scotus/73277583
+      - id: st-mary-roy
+        title: St. Mary Catholic Parish v. Roy
+        case_id: scotus/73279026
+        yes_when: disturbed
+      - id: nielsen-watanabe
+        title: Nielsen v. Watanabe
+        case_id: scotus/73278422
+        yes_when: disturbed
+      - id: jouppi-alaska
+        title: Jouppi v. Alaska
+        case_id: scotus/73275187
+        yes_when: disturbed
+      - id: viramontes-cook-county
+        title: Viramontes v. Cook County
+        case_id: scotus/73275179
+        yes_when: disturbed
+      - id: ipec-ferguson
+        title: International Partners for Ethical Care, Inc. v. Ferguson
+        case_id: scotus/73280341
+        yes_when: disturbed
+      - id: rnc-mi-familia-vota
+        title: Republican National Committee v. Mi Familia Vota
+        case_id: scotus/73281056
+        yes_when: disturbed
+      - id: dhs-dvd
+        title: Department of Homeland Security v. D.V.D.
+        case_id: scotus/9026000426
+        yes_when: undisturbed
+      - id: grand-university-heights
+        title: Grand v. City of University Heights
+        case_id: scotus/73281006
+        yes_when: disturbed
+      - id: kian-florida
+        title: Kian v. Florida
+        case_id: scotus/73282277

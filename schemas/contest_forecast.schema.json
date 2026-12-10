@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "ContestInput": {
+      "additionalProperties": false,
+      "description": "One predictor's committed forecast as a contest number read it.",
+      "properties": {
+        "clock": {
+          "description": "When the harness ran the cell (`integrity.cell_clock`)",
+          "format": "date-time",
+          "title": "Clock",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "The merits-stage event the cell forecast",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "judgment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a reviewer can see where the predicted disposition and a question's wording part ways",
+          "title": "Judgment"
+        },
+        "predictor_id": {
+          "title": "Predictor Id",
+          "type": "string"
+        },
+        "probability_disturbed": {
+          "description": "The cell's `probability`: P(the judgment below is disturbed)",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Probability Disturbed",
+          "type": "number"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "predictor_id",
+        "event_id",
+        "run_id",
+        "clock",
+        "probability_disturbed",
+        "judgment"
+      ],
+      "title": "ContestInput",
+      "type": "object"
+    },
+    "ContestQuestionForecast": {
+      "additionalProperties": false,
+      "description": "One contest question's row on a contest forecast.",
+      "properties": {
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The ledger case the question maps to, if any",
+          "title": "Case Id"
+        },
+        "inputs": {
+          "description": "Each predictor's newest merits-stage forecast of the case, by predictor id",
+          "items": {
+            "$ref": "#/$defs/ContestInput"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "percent_yes": {
+          "anyOf": [
+            {
+              "maximum": 99,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`probability_yes` as the whole percentage to enter, rounded half up and held inside 1-99; null unless `status` is `forecast`",
+          "title": "Percent Yes"
+        },
+        "probability_yes": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The aggregate P(Yes); null unless `status` is `forecast`",
+          "title": "Probability Yes"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (no clean match on the ledger), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs) or `resolved` (a merits outcome is committed)",
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "yes_when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which side of the ledger's binary the question's Yes is: `disturbed` or `undisturbed`; null where the question is unmapped",
+          "title": "Yes When"
+        }
+      },
+      "required": [
+        "question_id",
+        "title",
+        "case_id",
+        "status",
+        "yes_when",
+        "probability_yes",
+        "percent_yes",
+        "inputs"
+      ],
+      "title": "ContestQuestionForecast",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``contest-forecast.json`` \u2014 one probability per contest question.\n\nA separate product from the canonical ledger: each number is combined from\nthe predictors' committed merits forecasts under ``rule`` and scored by\nnothing in this repository. It carries no clock of its own, so a rebuild\nover an unchanged ledger and mapping reproduces it byte for byte, and the\ncommit that lands it is the record of when a number existed.",
+  "properties": {
+    "contest_id": {
+      "title": "Contest Id",
+      "type": "string"
+    },
+    "predictors": {
+      "description": "The predictor ids the rule combined, sorted",
+      "items": {
+        "type": "string"
+      },
+      "title": "Predictors",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/ContestQuestionForecast"
+      },
+      "title": "Questions",
+      "type": "array"
+    },
+    "rule": {
+      "description": "The registered aggregation rule the numbers were built under",
+      "title": "Rule",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contest_id",
+    "rule",
+    "predictors",
+    "questions"
+  ],
+  "title": "ContestForecast",
+  "type": "object"
+}
