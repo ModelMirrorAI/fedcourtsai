@@ -109,7 +109,8 @@ grant word the text negates is a denial where the text states no other
 grant: a poll order recites that the court voted against granting rehearing.
 A judge's note that he or she would grant is neither a grant nor a denial;
 on an order that denies rehearing en banc it is a dissent from the denial,
-unless the note is about panel rehearing alone.
+unless the note is about panel rehearing or other relief, or names neither
+rehearing on an order that also names panel rehearing.
 Where the entries read as a grant and the
 SCOTUS docket states a rehearing denial, the docket record says both. A
 positive reading is a fact about the entries read; a negative one is reported
@@ -292,10 +293,27 @@ _NOT_GRANTED_RE: Final = re.compile(
 _WOULD_GRANT_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b", re.I)
 # The same note with the rest of its clause, which says what the judge would
 # grant ("would grant the petition for rehearing en banc", "would grant the
-# petition for panel rehearing").
-_WOULD_GRANT_CLAUSE_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b[^.;]*", re.I)
+# petition for panel rehearing"). The clause ends at a semicolon or at a full
+# stop that ends a sentence; the stop of an abbreviation ("U.S.", "Jr.") does
+# not end it.
+_WOULD_GRANT_CLAUSE_RE: Final = re.compile(
+    r"\bwould\s+(?:have\s+)?grant(?:ed)?\b((?:[^.;]|\.(?!\s+(?-i:[A-Z])|\s*$))*)", re.I
+)
+# What precedes a note that no judge made ("No judge would grant").
+_NO_JUDGE_RE: Final = re.compile(r"\b(?:no|none\s+of\s+the)\s+(?:\w+\s+){0,2}$", re.I)
+# A clause about something other than the petition for rehearing: a motion,
+# a stay of the mandate, leave to file, a petition not yet filed.
+_OTHER_RELIEF_RE: Final = re.compile(
+    r"\b(?:motions?|stay|mandate|leave|renewed|applications?|requests?|extension)\b", re.I
+)
 _EN_BANC_WORDS_RE: Final = re.compile(r"\ben\s*banc\b", re.I)
-_PANEL_RE: Final = re.compile(r"\bpanel\b", re.I)
+# Panel rehearing named as such, or a plain rehearing named beside the en
+# banc one ("rehearing and rehearing en banc").
+_PANEL_REHEARING_RE: Final = re.compile(
+    r"\bpanel\s+rehearing\b|\brehear(?:ing|d)\s+(?:by|before)\s+(?:the\s+)?panel\b"
+    + r"|\brehearing\s+(?:and|or)\s+(?:(?:for|a|petition)\s+){0,3}rehearing\b",
+    re.I,
+)
 # "Rehearing en banc denied" / "en banc is ordered": the disposition stated on
 # the phrase itself, which reads as one even beside a petition word (a mandate
 # entry recites the petition it follows).
@@ -755,16 +773,22 @@ def _would_grant_en_banc(text: str) -> bool:
     A court can record the judges who voted for rehearing in the denial order
     itself ("Judge Roe and Judge Poe would grant the petition for rehearing
     en banc"). The note counts where its clause names en banc. A clause that
-    names the panel and not en banc is a vote on panel rehearing. A clause
-    that names neither ("would grant the petition") counts only where the
-    entry names no panel, since an order that denies both petitions does not
-    say which one such a note is about.
+    names panel rehearing and not en banc is a vote on panel rehearing. A
+    clause that names neither ("would grant the petition") counts only where
+    the entry names no panel rehearing, since an order that denies both
+    petitions does not say which one such a note is about. A clause about
+    other relief (a motion, a stay of the mandate, leave to file) is not a
+    vote on rehearing, and neither is a note no judge made ("No judge would
+    grant").
     """
-    panel_named = bool(_PANEL_RE.search(text))
-    for clause in _WOULD_GRANT_CLAUSE_RE.findall(text):
+    panel_named = bool(_PANEL_REHEARING_RE.search(text))
+    for found in _WOULD_GRANT_CLAUSE_RE.finditer(text):
+        clause = found.group(1)
+        if _NO_JUDGE_RE.search(text[: found.start()]) or _OTHER_RELIEF_RE.search(clause):
+            continue
         if _EN_BANC_WORDS_RE.search(clause):
             return True
-        if not panel_named:
+        if not panel_named and not _PANEL_REHEARING_RE.search(clause):
             return True
     return False
 

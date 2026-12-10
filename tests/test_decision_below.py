@@ -334,6 +334,12 @@ _WOULD_GRANT_DENIAL = (
         + "en banc.",
         "ORDER: the petition for rehearing by the panel and the court en banc is denied; "
         + "Judge Roe would grant rehearing enbanc.",
+        # An abbreviation's full stop does not end the note's clause.
+        "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Roe "
+        + "would grant the petition filed by the U.S. for rehearing en banc.",
+        # A panel named for another reason leaves a bare note about the one petition.
+        "ORDER: The panel has voted to deny the petition for rehearing en banc. The petition "
+        + "for rehearing en banc is DENIED. Judge Roe would grant the petition.",
     ],
 )
 def test_read_entry_notes_a_would_grant_on_an_en_banc_denial_as_a_dissent(text: str) -> None:
@@ -353,6 +359,17 @@ def test_read_entry_notes_a_would_grant_on_an_en_banc_denial_as_a_dissent(text: 
         # Beside a denial of both, a note that names neither does not say which.
         "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Poe "
         + "would grant the petition.",
+        "ORDER: The petition for rehearing and rehearing en banc is denied. Judge Poe would "
+        + "grant the petition.",
+        # A vote for other relief is not a vote for rehearing.
+        "ORDER: The petition for rehearing en banc is denied. The motion to stay the mandate "
+        + "is denied. Judge Roe would grant the motion to stay the mandate.",
+        "ORDER: Petition for rehearing en banc is denied. Judge Roe would grant the motion "
+        + "for leave to file an oversized en banc petition.",
+        "ORDER: Petition for rehearing en banc denied without prejudice. The court would grant "
+        + "a renewed petition if filed after remand.",
+        "ORDER: Petition for rehearing en banc denied. No judge would grant rehearing en banc.",
+        "ORDER: Petition for rehearing en banc denied. Judge Roe would not grant it.",
     ],
 )
 def test_read_entry_keeps_a_denial_without_an_en_banc_would_grant_dissentless(

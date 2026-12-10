@@ -25108,13 +25108,21 @@ freeze commit is recorded here.
   **What moved.** In `pipeline.decision_below.read_entry`, on an entry read
   as a denial of rehearing en banc, a judge's note that he or she `would
   grant` or `would have granted` is a dissent from the denial where the
-  rest of its clause, up to the next full stop or semicolon, names en banc,
-  or where the clause names neither en banc nor the panel and the entry
-  names no panel. A note whose clause names the panel and not en banc is a
-  vote on panel rehearing and notes nothing, and neither does a bare note
-  on an order that also rules on panel rehearing. The note still states no
-  grant and no denial, and on a grant order it notes no dissent. The stored
-  record's wording is unchanged: such a case reads "dissent noted: yes".
+  rest of its clause, up to the next semicolon or sentence-ending full
+  stop, names en banc, or where the clause names neither en banc nor panel
+  rehearing and the entry names no panel rehearing. Panel rehearing is
+  named by `panel rehearing`, by `rehearing by the panel` or `before the
+  panel`, or by a plain `rehearing and rehearing` beside the en banc one. A
+  note whose clause names panel rehearing and not en banc is a vote on
+  panel rehearing and notes nothing, and neither does a bare note on an
+  entry that names panel rehearing. A clause that names other relief
+  (`motion`, `stay`, `mandate`, `leave`, `renewed`, `application`,
+  `request`, `extension`) notes nothing, and neither does a note that
+  follows `no` or `none of the` within two words ("No judge would grant").
+  The note still states no grant and no denial, and on a grant order it
+  notes no dissent. The stored record's wording is unchanged: such a case
+  reads "dissent noted: yes", and the record does not say whether a dissent
+  word or a recorded vote for rehearing is behind it.
 
   No request is added. No prompt byte and no field a digest reads moves:
   `uv run fedcourts process-digest --all` prints `proc-v26` with the
@@ -25150,32 +25158,53 @@ freeze commit is recorded here.
     `granted` on none; 284 carry a reading with no disposition, and 278
     carry no reading.
   - Of the 137, 35 already note a dissent. The other 102 were compared: for
-    each, the entries of its CourtListener dockets filed between the
-    earliest and the latest entry its stored reading cites were read with
-    the reader before and after the change (101 dockets, all of them
-    answered, 698 entries).
+    each, the entries of the CourtListener dockets its stored reading
+    cites, filed between the earliest and the latest entry cited, were read
+    with the reader before and after the change (101 dockets, all of them
+    answered, 698 entries). Every entry a stored reading read as a denial
+    is cited, so it lies in that range.
   - 5 cases hold an entry the two readers read differently, each an Eighth
     Circuit style order that denies rehearing en banc and names the judges
     who would grant it in so many words: `scotus/9026000536` (pending), and
     `scotus/72470872`, `scotus/72479536`, `scotus/72485497` and
     `scotus/73275194`, each of which the Court has since granted, vacated
     and remanded. Their stored dissent lines read "none in the entries
-    read" on two, "not found" on two and "no" on one. On each the changed
-    entry reads as a denial with a dissent.
-  - Not compared: rows with no stored denial, which the change cannot move,
-    since it adds a dissent only to an entry already read as a denial; and
-    entries outside the dates a stored reading cites.
+    read" on two, "not found" on two and "no" (an earlier wording of the
+    record) on one. On each the changed entry reads as a denial with a
+    dissent, and each is a note that the named judges would grant the
+    petition for rehearing en banc: no other kind of note changed a
+    reading among the 698 entries.
+  - The 5 is a count of stored rows, not of cells. One case is pending,
+    and its cert-stage cell of 2026-12-09 read the earlier row. No forward
+    cell is owed on the four the Court has disposed of. Later arrivals from
+    courts that write the form are not sized.
+  - Not compared: rows with no stored denial. On the entries as stored,
+    this change alone cannot move them, since it adds a dissent only to an
+    entry already read as a denial. A row the 2026-12-07 forms change turns
+    into a denial on its next walk was not read again with this reader, and
+    is not sized here. Nor are entries outside the dates a stored reading
+    cites.
 
   **What the change does not reach.** A case whose rows predate this change
   keeps them until the fill walks it again. The five cases' stamps are
   dated 2026-11-10 to 2026-12-09; the `decision-below-reread` pass, run
   over them by the maintainer after the promotion that carries this change,
   brings their walks forward, and a dry run of it over this blob reports
-  all five as `clear`. A denied or decided petition is not walked again.
+  all five as `clear`: the four the Court granted, vacated and remanded
+  carry no merits-decided date in the index, so the rotation still takes
+  them. A petition the Court denied, or a case it decided on the merits
+  with that date set, is not walked again.
   The reading remains a pattern match over clerks' text. A vote for
   rehearing recorded in other words ("voted to rehear", "in favor of
   rehearing") notes no dissent, and neither does a bare "would grant the
-  petition" on an order that also names panel rehearing.
+  petition" on an entry that names panel rehearing. In the other
+  direction, a clause that names en banc for a reason the other-relief
+  words do not catch ("would grant panel rehearing, and no judge asked for
+  a vote on rehearing en banc") reads as a dissent, and so does a bare note
+  about relief those words do not name on an entry with no panel
+  rehearing. An order that grants rehearing en banc in part and denies it
+  in part reads as a denial, as it did before, and a judge's note on it
+  that he or she would grant in full reads as a dissent.
 
   **What does not move.** No base rate re-prices, no membership rule moves
   and no scored figure moves. No skill movement is predicted, and a
@@ -25191,8 +25220,9 @@ freeze commit is recorded here.
   - `uv run pytest tests/test_decision_below.py -k "would_grant"` is green;
   - `uv run fedcourts process-digest --all` prints the same label and digests
     at the carrying merge as at its first parent;
-  - reading CourtListener docket 69136322's entry 465305700 through
-    `decision_below.read_entry` gives `denied=True` and `dissent=True`;
+  - where a CourtListener token is set, `uv run fedcourts decision-below
+    --docket 26-536` prints a rehearing reading whose `disposition` is
+    `denied` and whose `dissent_noted` is `true`;
   - once the fill has walked `scotus/9026000536` again after the promotion,
     its `lower-court-docket` row reads "dissent noted: yes";
   - on `main` once the promotion has merged, `uv run python -c "from
