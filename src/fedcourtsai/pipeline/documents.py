@@ -649,7 +649,8 @@ def _is_post_grant(filed: date | None, granted_on: date | None) -> bool:
 #   "Reply of petitioners Jose Trevino, et al. filed."
 #   "Reply brief of petitioner Acme Corp. filed."
 #
-# The opening is the merits reply's (:data:`merits_signals._REPLY_OPENING`) on
+# The opening is the merits reply's (:data:`merits_signals._REPLY_OPENING`)
+# less the sur-reply, which the cert stage has no slot for, on
 # purpose: the two filings are spelled word for word alike, and what separates
 # them is the stage, which this arm reads as the merits arms do — off the grant
 # date (:func:`_is_post_grant`) — plus the docket order of the disposition, so a
@@ -705,9 +706,13 @@ _CERT_REPLY_EXCLUDE_RE = re.compile(
 #
 # The name says who filed and not what the paper answers, so the caller opens
 # this reading only where the answer can be nothing else
-# (:func:`_select_own`): after an opposition has been read on the docket, and
-# on a docket carrying no application, whose response draws a reply entered
-# the same way.
+# (:func:`_select_own`): at the cert stage after an opposition has been read
+# on the docket, and on a docket carrying no application, whose response draws
+# a reply entered the same way; after the grant below the respondent's brief
+# on the merits or a Court-appointed amicus's, on a docket that is not a
+# consolidation lead. An application above the grant does not close the merits
+# reading: the entry must be dated after the grant and sit below the brief it
+# answers, which an applicant's reply to the response cannot.
 _NAMED_REPLY_RE = re.compile(
     r"^\s*(?:redacted\s+)?reply\s+(?:brief\s+)?(?:of|for)\s+(?P<filer>.+?)\s+"
     + r"(?:filed|submitted)\b(?:\s*[.,;]|\s*\([^)]*\)|\s*vided\b)*\s*$",
@@ -1580,8 +1585,21 @@ def select_documents(
       a reply to the BIO as merits advocacy across a large part of the docket
       stock. Under Rule 25.3 the petitioner is the side that ordinarily
       replies; the respondent arm reaches the postures where the last word is its
-      own — a cross-petition, or a case the Court appointed an amicus to defend
-      the judgment in.
+      own — a cross-petition, a case the Court appointed an amicus to defend
+      the judgment in, or a **sur-reply** the Court's amended briefing schedule
+      allows ("Sur-reply of respondents … filed."), which is read as that
+      side's reply and takes the slot only where no reply of the side holds it.
+      Neither reading is closed at the merits judgment, as the sided one is
+      not: a reply filed after it takes a slot still empty.
+      A petitioner's reply whose entry **names the filer and no side** ("Reply
+      of Department of Homeland Security, et al. filed.", as on a case granted
+      from an application) is read by name
+      (:func:`_names_petitioner_alone`): the filer clause must equal a party
+      the docket serves under ``Petitioner`` and none it serves under
+      ``Respondent`` or ``Other``, and the entry must sit below the respondent's
+      merits brief or a Court-appointed amicus's. Read on a docket's own
+      entries only: a consolidation lead's side-less reply, and a respondent's,
+      stay unread.
     - The **United States' amicus brief on the merits**
       (:func:`is_united_states_merits_amicus_entry`, after the grant), stored
       as ``merits-amicus-united-states``: the first such entry in docket order
@@ -1629,11 +1647,16 @@ def select_documents(
     leaks the outcome; the questions presented are derived from the petition
     text instead (:func:`extract_questions_presented`).
     """
+    # A docket's own entries are read against its own party lists, so the
+    # merits reply's by-name reading opens on them. A consolidation lead
+    # carries every member's filings, and a name on it places nothing.
     if lead is None:
         return (
-            _select_lead_own(payload) if _is_consolidation_lead(payload) else _select_own(payload)
+            _select_lead_own(payload)
+            if _is_consolidation_lead(payload)
+            else _select_own(payload, merits_reply_by_name=True)
         )
-    own = _select_own(payload)
+    own = _select_own(payload, merits_reply_by_name=True)
     held = {ref.kind for ref in own}
     borrowed = [ref for ref in _lead_merits_refs(lead, member=payload) if ref.kind not in held]
     if not borrowed:
@@ -1645,8 +1668,16 @@ def select_documents(
     return sorted([*own, *borrowed], key=lambda ref: order[ref.kind])
 
 
-def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR0912,PLR0915 - one arm per kind
-    """:func:`select_documents` over one docket's own entries."""
+def _select_own(  # noqa: PLR0912,PLR0915 - one arm per kind
+    payload: Mapping[str, Any], *, merits_reply_by_name: bool = False
+) -> list[DocumentRef]:
+    """:func:`select_documents` over one docket's own entries.
+
+    ``merits_reply_by_name`` opens the petitioner's merits reply to an entry
+    that names its filer and no side (:func:`_names_petitioner_alone`). The
+    caller sets it only where ``payload`` is one docket's own entries and
+    party lists, never a consolidation lead's.
+    """
     granted_on = cert_grant_date(payload)
     petition: DocumentRef | None = None
     application: DocumentRef | None = None
@@ -1695,6 +1726,11 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
     # Whether an application entry has been read, link or no link: it closes
     # the cert-stage reply's by-name reading for the rest of the docket.
     application_seen = False
+    # Whether the respondent's brief on the merits, or a Court-appointed
+    # amicus's, has been read after the grant, link or no link: the
+    # petitioner's merits reply answers it, so the by-name reading of that
+    # reply opens only below it.
+    merits_answered = False
     position = -1
     for entry in payload.get("ProceedingsandOrder") or []:
         if not isinstance(entry, Mapping):
@@ -1818,7 +1854,18 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
         elif (
             reply_petitioner is None
             and _is_post_grant(filed, granted_on)
-            and is_petitioner_merits_reply(text)
+            and (
+                is_petitioner_merits_reply(text)
+                # A reply naming its filer alone is read as the answer to the
+                # respondent's brief only below that brief, where a paper
+                # opening "Reply of" and running straight to its verb has
+                # little else to answer.
+                or (
+                    merits_reply_by_name
+                    and merits_answered
+                    and _names_petitioner_alone(text, payload)
+                )
+            )
         ):
             reply_petitioner = _merits_filing_ref(entry, KIND_MERITS_REPLY_PETITIONER, entry_date)
         elif (
@@ -1876,6 +1923,12 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
                 group.append(combined)
         disposed = disposed or (
             match_disposition_signal(text, direct_appeal_exit=exit_gates[position]) is not None
+        )
+        merits_answered = merits_answered or (
+            _is_post_grant(filed, granted_on)
+            and (
+                is_respondent_merits_brief_document(text) or is_appointed_amicus_merits_brief(text)
+            )
         )
     return [
         ref
@@ -2108,10 +2161,11 @@ def fetch_consolidation_lead(
 _AS_TO_RE = re.compile(r"\(\s*as\s+to\s+([^)]*)\)", re.IGNORECASE)
 _DOCKET_NUMBER_RE = re.compile(r"\b\d{2}-\d{1,5}\b")
 # The filer clause of a merits entry: what follows the opening ("Brief of",
-# "Brief for the", "Reply Brief of", a leading "Redacted") up to the verb or the
-# first parenthesis. The side word inside it is dropped with the stopwords below.
+# "Brief for the", "Reply Brief of", "Sur-reply of", a leading "Redacted") up to
+# the verb or the first parenthesis. The side word inside it is dropped with the
+# stopwords below.
 _FILER_OPENING_RE = re.compile(
-    r"^\s*(?:redacted\s+)?(?:reply\s+)?(?:brief\s+)?(?:of|for)\s+", re.IGNORECASE
+    r"^\s*(?:redacted\s+)?(?:(?:sur[-\s]?)?reply\s+)?(?:brief\s+)?(?:of|for)\s+", re.IGNORECASE
 )
 _FILER_END_RE = re.compile(r"\bfiled\b|\bsubmitted\b|\(", re.IGNORECASE)
 # Words that say nothing about *which* party filed: the side words, the

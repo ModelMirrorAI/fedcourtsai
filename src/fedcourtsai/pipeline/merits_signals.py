@@ -103,15 +103,31 @@ _PETITIONER_BRIEF_RE = re.compile(_BRIEF_DOCUMENT_OPENING + r"petitioners?\b", r
 # is why these predicates are text-only like their siblings.
 #
 # One reply shape the anchor refuses on its own: a reply the Clerk records under
-# counsel's own name rather than a party's ("Reply of AT&T, Inc. and Verizon
-# Communications Inc. filed."), which no party-word anchor can reach and which is
-# left unfetched rather than guessed at.
+# the filer's name with no side word ("Reply of AT&T, Inc. and Verizon
+# Communications Inc. filed."), which no party-word anchor can reach. The text
+# alone cannot place it, so these predicates leave it; the document selector
+# reads the petitioner's against the docket's own party lists
+# (:func:`documents._names_petitioner_alone`) and leaves every other one
+# unfetched rather than guessed at.
 #
 # The reply takes the same two widenings as the opening briefs — "Reply brief
 # for the petitioner filed." and a leading "Redacted" — so a side's last word is
 # read on the terms its opening brief is. Nothing dates a moment off a reply.
+#
+# A **sur-reply** opens the same family: "Sur-reply of respondents City of
+# Springfield, et al. filed.", also spelled "Surreply" and "Sur reply". The
+# Rules provide for none, so a side's sur-reply on the merits reaches the
+# docket only by leave of the Court, and it is then that side's last written
+# word before argument. It is read as the side's reply, on the reply's terms
+# and for the reply's one slot: the first in docket order whose entry posts
+# its ``Main Document`` holds it, so a side that filed a reply and then a
+# sur-reply keeps the reply, and a respondent whose only paper after its brief
+# is the sur-reply is given that. A sur-reply on collateral practice that the
+# Clerk enters as "Sur-reply of <side> to …" with no "in support of" is read
+# as the side's reply too, an accepted residual.
 _REPLY_OPENING = (
-    r"^\s*(?:redacted\s+)?reply\s+(?:brief\s+)?(?:of|for)\s+(?:the\s+)?(?:\S+\s+){0,3}?"
+    r"^\s*(?:redacted\s+)?(?:sur[-\s]?)?reply\s+(?:brief\s+)?(?:of|for)\s+(?:the\s+)?"
+    r"(?:\S+\s+){0,3}?"
 )
 _RESPONDENT_REPLY_RE = re.compile(_REPLY_OPENING + r"respondents?\b", re.I)
 _PETITIONER_REPLY_RE = re.compile(_REPLY_OPENING + r"petitioners?\b", re.I)
@@ -323,8 +339,9 @@ def is_respondent_merits_reply(text: str) -> bool:
     """Whether an entry reads as the respondent's reply brief on the merits.
 
     The mirror of :func:`is_petitioner_merits_reply`, and the rarer side: a
-    respondent replies where the posture gives it the last word — cross-petitions
-    and the cases the Court appoints an amicus to defend the judgment in. Read
+    respondent replies where the posture gives it the last word — cross-petitions,
+    the cases the Court appoints an amicus to defend the judgment in, and a
+    sur-reply the Court's briefing schedule allows. Read
     on the same terms rather than left out, so neither side's reply is reached
     more loosely than the other's.
     """

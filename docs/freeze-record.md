@@ -25229,6 +25229,175 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('lower-court-en-banc-would-grant-dissent' in {b.name for b in H})"`
     prints `True`.
+
+- **A petitioner's merits reply entered under its name alone, and a
+  sur-reply, are selected; recorded 2026-12-10.** No rule, prompt or digest
+  moves. Two merits-stage entries the reply arms passed over are read.
+
+  **What prompted it.** Two argued dockets, both flagged by predict cells of
+  run `20261209T230533Z`. On 26-426 (`scotus/9026000426`), granted from an
+  application on 2026-09-29, the petitioners' reply of 2026-12-01 is entered
+  as "Reply of <name>, et al. filed." with a `Main Document` link, and the
+  case's stored documents hold no `merits-reply-petitioner` row: the entry
+  names the filer and no side, and the merits reply was read by the word
+  "petitioner". On 25-965 (`scotus/73281006`) the Court amended the briefing
+  schedule on 2026-09-29, and the respondents' paper of 2026-12-02 is entered
+  as "Sur-reply of respondents … filed." with a `Main Document` link. Nothing
+  is stored for it, because the reply arms opened on the word "Reply".
+
+  **What moved.** Two readings in `pipeline.documents.select_documents`, each
+  for a kind the selector already stores.
+  - **The petitioner's reply by name.** After the grant, an entry that is,
+    whole, the reply caption, a name, the verb ("filed" or "submitted") and
+    the Clerk's tails, and that carries no side word, is the petitioner's
+    merits reply where the name's tokens equal those of a party the docket
+    serves under `Petitioner` and of none it serves under `Respondent` or
+    `Other`. The comparison and its refusals ("in support", an entry the
+    Clerk did not accept, a side word of any kind) are the cert-stage
+    reading's own, recorded 2026-12-01, and the function is the same one.
+    The name says who filed and not what the paper answers, so the entry is
+    read this way only below the respondent's brief on the merits or a
+    Court-appointed amicus's, link or no link. An application above the
+    grant does not close this reading as it closes the cert-stage one: the
+    entry must be dated after the grant and sit below the brief it answers,
+    which an applicant's reply to the response cannot. It is read on a docket's
+    own entries only. A consolidation lead carries every member's filings,
+    so a name on it places nothing, and a member borrows no such entry from
+    its lead. The reading by the word "petitioner" is unchanged, and an
+    entry it takes is still taken.
+  - **The sur-reply.** The reply opening (`merits_signals._REPLY_OPENING`)
+    also reads "Sur-reply", "Surreply" and "Sur reply" before "of" or "for"
+    and the side word, for either side. A sur-reply is therefore that side's
+    reply under the kind's existing bounds: after the grant, from the `Main
+    Document` link alone, one per side, the first in docket order. A side
+    whose reply posted its `Main Document` and that then filed a sur-reply
+    keeps the reply. A respondent
+    whose only paper after its brief is the sur-reply is given it as
+    `merits-reply-respondent`, its description the entry's own text, which
+    says what the paper is. The existing exclusions stand, so a sur-reply in
+    support of a motion or an application is refused, and one the Clerk
+    enters without "of <side>" ("Sur-reply in support of suggestion of
+    mootness filed by respondents …", "Sur-reply letter …") is not read.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v26` with the six digests `18ec4503…`
+  (claude-baseline), `55ec224e…` (codex-baseline), `e99894c6…`
+  (gemini-baseline), `2280693e…` (claude-judge), `cd5c6c02…` (codex-judge)
+  and `ebcdf153…` (gemini-judge), and the six `ai-watchlist-v1` digests,
+  identical with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a merits predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect. A cert-stage cell and the merits grant moment
+  read no merits reply, so neither is affected.
+  - **The registry row** is `merits-reply-named-or-sur-reply`: every
+    predictor, reach `granted dockets`. It is **gradual**: a stored row
+    appears only when the case's documents are next fetched, which the live
+    document-freshness pass does for an undecided predict-relevant docket
+    whose stored set no longer matches the selection. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`),
+    under the 2026-10-14 merge-stamping declaration, and its `merge` and
+    `at` stay null until the promotion merge that carries it to `main`
+    stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket's documents were fetched again stages neither paper, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/merits_reply_census.py`, run on 2026-12-10 with the change
+  and again without it, read-only over blob
+  `53fe2e78b366aea768beff9ff5d89dfb918bf21a8101dae7c666d6567d0de6ce` (newest
+  pull 2026-12-10, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer at `883be2f97`, which differed from `main`'s that day) with
+  payloads from the per-case content store, asking the selector for the
+  merits replies on each docket's latest snapshot, each docket read alone.
+  - Of the live-polled SCOTUS dockets with a dated cert grant, 1,288 were
+    read, none without a snapshot. Without the change the selector takes 308
+    petitioner replies and 24 respondent replies; with it, 310 and 25.
+  - **Two replies by name**, on 26-426 and 24-1016
+    (`scotus/72483489`, entered as "submitted" on 2026-12-04). **One
+    sur-reply**, on 25-965. All three dockets await a merits judgment, and
+    none holds the stored row. 26-426 and 25-965 were argued on 2026-12-09
+    and 24-1016 has not been argued.
+  - Three dockets carry a post-grant reply entry naming a filer and no side,
+    posting a `Main Document` link, that is not taken: 21-1484, 24-109 and
+    25-406. Read one by one on 2026-12-10: all three are consolidation
+    leads, and the entries are replies marked "VIDED", a reply in support of
+    a motion to intervene, and a joint reply of two respondents. Two dockets
+    carry a sur-reply entry that is not taken, 21-404 and 21-5592: both are
+    collateral (a suggestion of mootness, a lodging proposal). All five are
+    decided.
+  - Each docket is read at its last stored snapshot, so an entry the Clerk
+    has since rewritten is counted under its rewritten wording.
+
+  **The cells already run.** On `main`, 26-426 and 25-965 each hold three
+  cells of `evt-argument-judgment` from run `20261209T230533Z`, and three of
+  `evt-brief-judgment` from runs `20261123T011140Z` and `20261028T011516Z`;
+  24-1016 holds three of `evt-brief-judgment`. Each of the three also holds
+  three cells of `evt-order-judgment`, the grant moment. All were provisioned without the paper this change
+  selects and are before the boundary on the side test. The briefed-moment
+  cells predate both papers, so they lost nothing. The six argued-moment
+  cells read a record missing a filed paper: under-conditioned, not leaked,
+  and re-owed by no current rule. What becomes of them is not decided by
+  this entry.
+
+  **What a post-change cell reads.** On 24-1016, an argued-moment cell
+  provisioned after its documents are fetched again stages the reply as
+  `merits-reply-petitioner.txt`. On the other two dockets no predictor is
+  re-planned on an event that already holds its cells.
+
+  **What the change does not reach.** A side-less reply on a consolidation
+  lead, a respondent's side-less reply, a side-less sur-reply, a name the
+  entry spells differently
+  from the served party name, and a name served on both sides all stay
+  unstored rather than guessed. A petitioner's side-less paper filed below
+  the respondent's brief that answers something other than that brief, and
+  that the Clerk enters with no word of what it answers, would be read as
+  the reply; no docket in the census carries one. So would a sur-reply on
+  collateral practice that the Clerk enters as "Sur-reply of <side> to …"
+  with no "in support of"; both collateral sur-replies in the census are
+  entered without "of <side>". Neither reading is closed at the merits
+  judgment, as the sided reply's is not, so a petitioner's side-less reply
+  on a rehearing paper would take a slot still empty; no decided docket in
+  the census is read that way. A sur-reply filed by a
+  side whose reply already holds the slot is a known loss, as a second
+  respondent group's brief is.
+
+  **What does not move.** No base rate re-prices, no membership rule moves,
+  no moment's date moves and no scored figure moves. No skill movement is
+  predicted, and a movement in **either** direction across this boundary may
+  not be read as a model effect.
+
+  **The amendment debt.** One token is added for the next re-bless:
+  `predict.md` says of `merits-reply-respondent.txt` that "the respondent
+  files one only where the posture gives it the last word", which covers a
+  sur-reply without naming it.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run pytest tests/test_document_coverage.py -k
+    "named_merits_reply or sur_reply"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, after the live pass has fetched the cases'
+    documents again, `uv run python -c "from fedcourtsai import corpus; from
+    fedcourtsai.config import get_settings; s = get_settings(); conn =
+    corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); print([sorted(d.kind for d in
+    corpus.documents_for_case(conn, c) if 'reply' in d.kind) for c in
+    ('scotus/9026000426', 'scotus/72483489', 'scotus/73281006')])"` lists
+    `merits-reply-petitioner` for the first two and `merits-reply-respondent`
+    for the third, quoted beside the `fedcourts corpus-info` vintage, or, for
+    a docket decided first, the read is made over the dockets still pending;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('merits-reply-named-or-sur-reply' in {b.name for b in H})"` prints
+    `True`.
 - **`proc-v27`, a cert cell is handed a respondent's brief in support of the
   petition, and the web search server's library moves a major version;
   recorded 2026-12-10.** Carried to `main` by the promotion tagged
