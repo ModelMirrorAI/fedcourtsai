@@ -18264,7 +18264,7 @@ class ContestInput(_Strict):
     probability_disturbed: float = Field(
         ge=0, le=1, description="The cell's `probability`: P(the judgment below is disturbed)"
     )
-    judgment: str | None = Field(
+    judgment: Judgment | None = Field(
         description="The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a "
         "reviewer can see where the predicted disposition and a question's wording part ways"
     )

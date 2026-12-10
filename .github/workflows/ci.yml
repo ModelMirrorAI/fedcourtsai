@@ -422,10 +422,11 @@ jobs:
     # comparison's per-run PR, the qp-topic
     # labeling runs' labels PRs (one fixed branch per frame), the frozen
     # alignment fit's PR, the case-summary lane's `summaries/refresh`
-    # PR, the daily big-case board's and the weekly update history's — or a
+    # PR, the daily big-case board's, the contest forecast's and the weekly
+    # update history's — or a
     # `record-fill/` PR, which the `paths` jail holds to in-place fills of the
     # freeze-record placeholders `main` already carries. The board, the
-    # history, the metrics refresh, the summaries and the labeling branches
+    # contest forecast, the history, the metrics refresh, the summaries and the labeling branches
     # merge unattended behind the `paths` jail above; the rest are reviewed. This job runs (and fails) only on a
     # PR to `main` from any other head; every legitimate PR skips it, and the
     # skipped run satisfies the requirement. It is among `main`'s required

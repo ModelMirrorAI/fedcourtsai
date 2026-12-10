@@ -152,7 +152,9 @@ class Contest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
-    title: str
+    # One short line of plain words: it heads the refresh note, which becomes
+    # a pull request body, where a mention or a closing keyword would fire.
+    title: str = Field(pattern=r"^[A-Za-z0-9 .,'()-]{1,100}$")
     url: str | None = None
     questions: list[ContestQuestion] = Field(default_factory=list)
 

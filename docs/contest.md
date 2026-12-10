@@ -140,7 +140,7 @@ carries, and it lists each predictor's probability for cases that still have
 moments to forecast. A cell forecasts independently of this project's other
 forecasts under its prompt contract; the file is not among the paths the cell
 workflows hide, which is also true of `metrics/big-cases.json`, where each
-predictor's probability on every predicted event already sits.
+predictor's probability on every mapped case already sits.
 
 The command also prints one line per number that differs from the file already
 at the output path, with the change in percentage points, which is the note a
