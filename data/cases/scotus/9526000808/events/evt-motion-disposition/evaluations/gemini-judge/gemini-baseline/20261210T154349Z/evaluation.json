@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se emergency stay application seeking multi-state custody transfer and monetary orders out of an original Washington Supreme Court mandamus dismissal grounded in state mandamus procedure (Colvin v. Inslee), summarily denied by Justice Kagan without response or opinion; high personal stakes for the family involved, but negligible doctrinal, institutional, or broader public significance."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000808",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-10T15:57:51.310994Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Although outcome.resolved_at (2026-12-08) precedes run_id (20261209T142151Z) by one calendar day because the December 8 single-Justice denial entry was polled onto the corpus record on 2026-12-10 after arrival onboarding on 2026-12-09, full audit of retrieval_log.json (coverage 0.0, engine outcome_only shape), retrieval.md, and prose confirms zero exposure to outcome material: input_snapshot 2026-12-01.json held only the Nov 30 submission entry, no web search was run, CourtListener calls covered only pre-cutoff precedents (DeShaney, Troxel, Colvin v. Inslee) and collateral W.D. Wash. docket 2:26-cv-00295 (filed Jan 2026), and fedcourts query (--no-include-open default) excluded 26A808 because its resolution was not polled into corpus.db until 2026-12-10.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot 2026-12-10.json records the exact verbatim December 8, 2026 entry 'Application (26A808) denied by Justice Kagan.', with no administrative stay, and outcome.json records actual_disposition='denied', interim_reading='denied', and interim_granted=0.",
+        "claim": "Circuit Justice Kagan acts individually in chambers under Rule 22 to deny the application in whole via the standard unreasoned docket entry 'Application (26A808) denied by Justice Kagan.', without entering an administrative stay.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals records response_requested=false, referred_to_court=false, and amicus_briefs=0, and 2026-12-10.json contains only the November 30 submission and December 8 denial entries.",
+        "claim": "Justice Kagan does not call for a response from any respondent or real party in interest, does not refer the application to the full Court, and no amicus curiae brief is docketed before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-10.json records a summary one-line denial entry with no attached opinion or separate statement, and outcome.json records votes=[] and writing_roles=null.",
+        "claim": "The denial issues with no in-chambers opinion, dissent, concurrence, or separate statement by any Justice.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Because Justice Kagan entered an unreasoned summary docket order ('Application (26A808) denied by Justice Kagan.'), the staged record contains no judicial writing testing the substantive or jurisdictional grounds for denial.",
+        "claim": "Denial is driven by three threshold bars: the Washington Supreme Court mandamus dismissal rests on an adequate and independent state-law ground (Colvin v. Inslee; Wash. RAP 16.2) barring 28 U.S.C. \u00a7 1257(a) jurisdiction, the requested multi-state custody/monetary/protective-order relief exceeds \u00a7 2101(f) and \u00a7 1651(a) stay authority, and the dispute presents no certworthy Fourteenth Amendment split.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:57:51.310994Z"
+  },
+  "reasoning_quality": 0.96,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

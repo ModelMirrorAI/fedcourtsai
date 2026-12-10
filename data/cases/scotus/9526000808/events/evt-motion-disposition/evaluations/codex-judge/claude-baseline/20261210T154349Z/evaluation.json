@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Huffman sought the return of her child and relief from allegedly conflicting orders in two states. The Washington judgment addressed how one trial judge managed a custody case. The one-line denial established no rule for other families."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000808",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-10T15:49:50.896616Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "The December 9 run was labeled forward although the application had been denied on December 8. All 15 calls were captured. The candidate read the arrival materials and made a general corpus query for denied cases. The retrieval note identifies unrelated cert petitions. The December 3 hearing date came from the application, and the rationale draws no inference from its passage. There is no indication of retrieval or use of the December 8 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 8 docket entry reads \u201cApplication (26A808) denied by Justice Kagan.\u201d It follows the November 30 submission by eight days.",
+        "claim": "Justice Kagan would deny the application herself within about two weeks of submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 8 entry consists of a single sentence. It gives no reasons and lists or links no separate writing. The outcome also records no response request.",
+        "claim": "She would issue a one-line denial without requesting a response or publishing an opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no referral, and the disposing entry names only Kagan. It settles the event through the December 8 denial.",
+        "claim": "The more likely course was for this event to end with the individual denial and no referral.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged docket ends with the December 8 denial. It records no renewal and cannot establish what happened in January.",
+        "claim": "If the applicant renewed after denial, the second Justice would refer the application and the full Court would deny it after a January conference.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs, and the only docket entries are the submission and the denial.",
+        "claim": "No amicus brief would be filed.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:49:50.896616Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
