@@ -1,16 +1,16 @@
 {
-  "cases": 477,
+  "cases": 487,
   "cases_at_court_next_conference": 53,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2026-12-11",
   "coverage": [
     {
-      "cases": 439,
+      "cases": 450,
       "n": 3
     },
     {
-      "cases": 36,
+      "cases": 35,
       "n": 2
     },
     {
@@ -18,8 +18,8 @@
       "n": 1
     }
   ],
-  "current_reads": 1428,
-  "declared_no_view": 28,
+  "current_reads": 1458,
+  "declared_no_view": 27,
   "frozen_process": {
     "digests": [
       "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
@@ -2607,6 +2607,229 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Department of Homeland Security",
+      "caption": "Department of Homeland Security, et al. v. D. V. D., et al.",
+      "caption_event_id": "evt-argument-judgment",
+      "case_id": "scotus/9026000426",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Classwide challenge to the administration's third-country removal policy; three stay-docket trips, 20+ amicus briefs, and jurisdiction-stripping and 1252(f)(1) questions the Court has repeatedly reserved.",
+          "big_case_score": 0.87,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        },
+        {
+          "big_case_rationale": "The judgment will determine where people facing deportation to a previously unnamed country can seek protection from persecution or torture and whether a single suit can secure that protection for the class.",
+          "big_case_score": 0.92,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        },
+        {
+          "big_case_rationale": "Expedited plenary clash after three 6-3 emergency orders over district-court jurisdiction (8 U.S.C. 1252(g), (b)(9)), classwide APA vacatur and declaratory relief under 1252(f)(1), and Fifth Amendment/CAT limits on third-country removals.",
+          "big_case_score": 0.88,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        }
+      ],
+      "docket_id": 9026000426,
+      "docket_number": "26-426",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-426.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-argument-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Classwide challenge to the administration's third-country removal policy; three stay-docket trips, 20+ amicus briefs, and jurisdiction-stripping and 1252(f)(1) questions the Court has repeatedly reserved.",
+              "big_case_score": 0.87,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/claude-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/claude-baseline/20261209T230533Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.92,
+              "run_id": "20261209T230533Z"
+            },
+            {
+              "big_case_rationale": "The judgment will determine where people facing deportation to a previously unnamed country can seek protection from persecution or torture and whether a single suit can secure that protection for the class.",
+              "big_case_score": 0.92,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/codex-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/codex-baseline/20261209T230533Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.94,
+              "run_id": "20261209T230533Z"
+            },
+            {
+              "big_case_rationale": "Expedited plenary clash after three 6-3 emergency orders over district-court jurisdiction (8 U.S.C. 1252(g), (b)(9)), classwide APA vacatur and declaratory relief under 1252(f)(1), and Fifth Amendment/CAT limits on third-country removals.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/gemini-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-argument-judgment/predictions/gemini-baseline/20261209T230533Z",
+              "confidence": 0.88,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.94,
+              "run_id": "20261209T230533Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Homeland Security, et al. v. D. V. D., et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Nationwide class challenge to the government's third-country removal policy; third trip to the Court; tests the INA's jurisdiction and classwide-relief bars and due process before removal.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/claude-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/claude-baseline/20261123T011140Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.9,
+              "run_id": "20261123T011140Z"
+            },
+            {
+              "big_case_rationale": "The ruling could determine whether people facing removal to a newly named country can obtain judicial review in time to raise a risk of persecution or torture there.",
+              "big_case_score": 0.91,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/codex-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/codex-baseline/20261123T011140Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.92,
+              "run_id": "20261123T011140Z"
+            },
+            {
+              "big_case_rationale": "Governs nationwide third-country deportation procedures under the INA, CAT/FARRA, and Fifth Amendment Due Process, while resolving major open questions on 8 U.S.C. 1252(f)(1), classwide declaratory relief, and APA vacatur.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/gemini-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/gemini-baseline/20261123T011140Z",
+              "confidence": 0.78,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.91,
+              "run_id": "20261123T011140Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Homeland Security, et al. v. D. V. D., et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "A headline executive-power immigration case: the lawfulness of third-country removals of thousands of noncitizens with final orders, the reach of 1252(f)(1) to classwide declaratory relief and APA vacatur (reserved in Aleman Gonzalez and Biden v. Texas), and the due process owed before removal to a country like South Sudan; granted on a stay application and expedited to December, with three Justices already noting they would deny the stay.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/claude-baseline/20260930T191800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/claude-baseline/20260930T191800Z",
+              "confidence": 0.75,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.87,
+              "run_id": "20260930T191800Z"
+            },
+            {
+              "big_case_rationale": "National stakes for third-country removals, protection against persecution and torture, and the availability of classwide judicial remedies against immigration policies.",
+              "big_case_score": 0.92,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/codex-baseline/20260930T191800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/codex-baseline/20260930T191800Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.86,
+              "run_id": "20260930T191800Z"
+            },
+            {
+              "big_case_rationale": "Major immigration case involving nationwide vacatur of DHS guidance, expedited for argument, with a 6-3 split on the stay.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/gemini-baseline/20260930T191800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/gemini-baseline/20260930T191800Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.9,
+              "run_id": "20260930T191800Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of Homeland Security, et al. v. D. V. D., et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.89,
+      "moment": "evt-argument-judgment",
+      "moment_opened_at": "2026-12-09",
+      "n": 3,
+      "other_party": "D. V. D.",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "The Department of Homeland Security wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "D. V. D. wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.92,
+      "score_min": 0.87,
+      "score_range": 0.05,
+      "short_caption": "Department of Homeland Security v. D. V. D.",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Alabama",
       "caption": "Alabama, et al. v. California, et al.",
       "caption_event_id": "evt-brief-response-disposition",
@@ -3330,184 +3553,6 @@
       "score_min": 0.8,
       "score_range": 0.15,
       "short_caption": "Bird v. Iowa Migrant Movement for Justice",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Department of Homeland Security",
-      "caption": "Department of Homeland Security, et al. v. D. V. D., et al.",
-      "caption_event_id": "evt-brief-judgment",
-      "case_id": "scotus/9026000426",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Nationwide class challenge to the government's third-country removal policy; third trip to the Court; tests the INA's jurisdiction and classwide-relief bars and due process before removal.",
-          "big_case_score": 0.85,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261123T011140Z"
-        },
-        {
-          "big_case_rationale": "The ruling could determine whether people facing removal to a newly named country can obtain judicial review in time to raise a risk of persecution or torture there.",
-          "big_case_score": 0.91,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261123T011140Z"
-        },
-        {
-          "big_case_rationale": "Governs nationwide third-country deportation procedures under the INA, CAT/FARRA, and Fifth Amendment Due Process, while resolving major open questions on 8 U.S.C. 1252(f)(1), classwide declaratory relief, and APA vacatur.",
-          "big_case_score": 0.86,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261123T011140Z"
-        }
-      ],
-      "docket_id": 9026000426,
-      "docket_number": "26-426",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-426.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-brief-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "Nationwide class challenge to the government's third-country removal policy; third trip to the Court; tests the INA's jurisdiction and classwide-relief bars and due process before removal.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/claude-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/claude-baseline/20261123T011140Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.9,
-              "run_id": "20261123T011140Z"
-            },
-            {
-              "big_case_rationale": "The ruling could determine whether people facing removal to a newly named country can obtain judicial review in time to raise a risk of persecution or torture there.",
-              "big_case_score": 0.91,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/codex-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/codex-baseline/20261123T011140Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.92,
-              "run_id": "20261123T011140Z"
-            },
-            {
-              "big_case_rationale": "Governs nationwide third-country deportation procedures under the INA, CAT/FARRA, and Fifth Amendment Due Process, while resolving major open questions on 8 U.S.C. 1252(f)(1), classwide declaratory relief, and APA vacatur.",
-              "big_case_score": 0.86,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/gemini-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-brief-judgment/predictions/gemini-baseline/20261123T011140Z",
-              "confidence": 0.78,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.91,
-              "run_id": "20261123T011140Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of Homeland Security, et al. v. D. V. D., et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "A headline executive-power immigration case: the lawfulness of third-country removals of thousands of noncitizens with final orders, the reach of 1252(f)(1) to classwide declaratory relief and APA vacatur (reserved in Aleman Gonzalez and Biden v. Texas), and the due process owed before removal to a country like South Sudan; granted on a stay application and expedited to December, with three Justices already noting they would deny the stay.",
-              "big_case_score": 0.9,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/claude-baseline/20260930T191800Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/claude-baseline/20260930T191800Z",
-              "confidence": 0.75,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.87,
-              "run_id": "20260930T191800Z"
-            },
-            {
-              "big_case_rationale": "National stakes for third-country removals, protection against persecution and torture, and the availability of classwide judicial remedies against immigration policies.",
-              "big_case_score": 0.92,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/codex-baseline/20260930T191800Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/codex-baseline/20260930T191800Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.86,
-              "run_id": "20260930T191800Z"
-            },
-            {
-              "big_case_rationale": "Major immigration case involving nationwide vacatur of DHS guidance, expedited for argument, with a 6-3 split on the stay.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/9026000426/events/evt-order-judgment/predictions/gemini-baseline/20260930T191800Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000426/events/evt-order-judgment/predictions/gemini-baseline/20260930T191800Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.9,
-              "run_id": "20260930T191800Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of Homeland Security, et al. v. D. V. D., et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.8733,
-      "moment": "evt-brief-judgment",
-      "moment_opened_at": "2026-11-16",
-      "n": 3,
-      "other_party": "D. V. D.",
-      "outcome_lines": [
-        {
-          "action": "reversed",
-          "line": "The Department of Homeland Security wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
-          "side": "disturbed"
-        },
-        {
-          "action": "affirmed",
-          "line": "D. V. D. wins: the lower court's decision is upheld.",
-          "side": "undisturbed"
-        },
-        {
-          "action": "vacated",
-          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
-          "side": "disturbed"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-09",
-          "kind": "argument"
-        }
-      ],
-      "scheduled": null,
-      "score_max": 0.91,
-      "score_min": 0.85,
-      "score_range": 0.06,
-      "short_caption": "Department of Homeland Security v. D. V. D.",
       "status": "pending"
     },
     {
@@ -5866,6 +5911,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Trump",
+      "caption": "Donald J. Trump, President of the United States, et al. v. Badar Khan Suri",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000380",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Jurisdiction-channeling question (8 U.S.C. 1252(b)(9), (g)) governing habeas challenges to immigration detention, arising from the high-profile speech-based detentions of student visa holders; acknowledged CA3/CA4-CA2 conflict, 22-State amicus brief.",
+          "big_case_score": 0.78,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "The ruling could determine when people in immigration custody can obtain judicial review of claims that the government detained them to punish political speech.",
+          "big_case_score": 0.88,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "High-profile test of whether 8 U.S.C. 1252(b)(9) and (g) bar federal habeas courts from hearing First and Fifth Amendment challenges to immigration detention tied to foreign-policy removal proceedings, resolving a question left open in Jennings v. Rodriguez across major executive enforcement litigation.",
+          "big_case_score": 0.82,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000380,
+      "docket_number": "26-380",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-380.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A Solicitor General petition on whether detained noncitizens may bring habeas challenges outside the INA's petition-for-review channel, arising from the widely covered campus-speech deportation cases (Suri, Khalil, Mahdawi); the answer governs tens of thousands of detentions a year and the reach of 8 U.S.C. 1252(b)(9) and (g).",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "confidence": 0.7,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.8,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "The boundary between immigration review-channeling and detention habeas jurisdiction has nationwide consequences for access to courts, liberty, and speech-related constitutional challenges. The presented question concerns jurisdiction, not a direct adjudication of the underlying speech claims.",
+              "big_case_score": 0.84,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.82,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "The scope of district court habeas jurisdiction over detained aliens under the INA is a recurring, high-stakes issue concerning the separation of powers and immigration enforcement.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.7,
+              "run_id": "20260927T182226Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Donald J. Trump, President of the United States, et al. v. Badar Khan Suri"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Jurisdiction-channeling question (8 U.S.C. 1252(b)(9), (g)) governing habeas challenges to immigration detention, arising from the high-profile speech-based detentions of student visa holders; acknowledged CA3/CA4-CA2 conflict, 22-State amicus brief.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.86,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "The ruling could determine when people in immigration custody can obtain judicial review of claims that the government detained them to punish political speech.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.86,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "High-profile test of whether 8 U.S.C. 1252(b)(9) and (g) bar federal habeas courts from hearing First and Fifth Amendment challenges to immigration detention tied to foreign-policy removal proceedings, resolving a question left open in Jennings v. Rodriguez across major executive enforcement litigation.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.82,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Donald J. Trump, President of the United States, et al. v. Badar Khan Suri"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8267,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-21",
+      "n": 3,
+      "other_party": "Badar Khan Suri",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Trump's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Trump's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.88,
+      "score_min": 0.78,
+      "score_range": 0.1,
+      "short_caption": "Trump v. Badar Khan Suri",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "StandWithUs Center for Legal Justice",
       "caption": "StandWithUs Center for Legal Justice, et al. v. Massachusetts Institute of Technology",
       "caption_event_id": "evt-petition-disposition",
@@ -6386,6 +6607,121 @@
       "status": "partly_resolved"
     },
     {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Chamber of Commerce of the United States, et al. v. Environmental Protection Agency, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000298",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Nationwide PM2.5 air-quality standard; EPA's authority to revise NAAQS off-cycle and whether costs may be considered; 24-plus States and national industry petitioning, federal government supporting, ten amicus briefs.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "The 2024 fine-particle limit affects public health, industrial permits and state pollution controls nationwide. A ruling would govern when EPA can change national standards for other pollutants as well.",
+          "big_case_score": 0.85,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Nationwide Clean Air Act challenge by 24 States and major industry associations\u2014supported by the Solicitor General and opposed by 15 States and public-health groups\u2014testing EPA's authority to revise NAAQS mid-cycle without a five-year 'thorough review' or cost consideration.",
+          "big_case_score": 0.88,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9026000298,
+      "docket_number": "26-298",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-298.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Nationwide PM2.5 air-quality standard; EPA's authority to revise NAAQS off-cycle and whether costs may be considered; 24-plus States and national industry petitioning, federal government supporting, ten amicus briefs.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.8,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "The 2024 fine-particle limit affects public health, industrial permits and state pollution controls nationwide. A ruling would govern when EPA can change national standards for other pollutants as well.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.68,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Nationwide Clean Air Act challenge by 24 States and major industry associations\u2014supported by the Solicitor General and opposed by 15 States and public-health groups\u2014testing EPA's authority to revise NAAQS mid-cycle without a five-year 'thorough review' or cost consideration.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000298/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": 0.62,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.58,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Chamber of Commerce of the United States, et al. v. Environmental Protection Agency, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8167,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-08",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.88,
+      "score_min": 0.72,
+      "score_range": 0.16,
+      "short_caption": null,
+      "status": "pending"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Pennsylvania",
       "caption": "Pennsylvania v. Bette Eakin, et al.",
@@ -6601,124 +6937,6 @@
       "score_min": 0.72,
       "score_range": 0.16,
       "short_caption": "Pennsylvania v. Eakin",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Trump",
-      "caption": "Donald J. Trump, President of the United States, et al. v. Badar Khan Suri",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000380",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A Solicitor General petition on whether detained noncitizens may bring habeas challenges outside the INA's petition-for-review channel, arising from the widely covered campus-speech deportation cases (Suri, Khalil, Mahdawi); the answer governs tens of thousands of detentions a year and the reach of 8 U.S.C. 1252(b)(9) and (g).",
-          "big_case_score": 0.8,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "The boundary between immigration review-channeling and detention habeas jurisdiction has nationwide consequences for access to courts, liberty, and speech-related constitutional challenges. The presented question concerns jurisdiction, not a direct adjudication of the underlying speech claims.",
-          "big_case_score": 0.84,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "The scope of district court habeas jurisdiction over detained aliens under the INA is a recurring, high-stakes issue concerning the separation of powers and immigration enforcement.",
-          "big_case_score": 0.8,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        }
-      ],
-      "docket_id": 9026000380,
-      "docket_number": "26-380",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-380.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A Solicitor General petition on whether detained noncitizens may bring habeas challenges outside the INA's petition-for-review channel, arising from the widely covered campus-speech deportation cases (Suri, Khalil, Mahdawi); the answer governs tens of thousands of detentions a year and the reach of 8 U.S.C. 1252(b)(9) and (g).",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "confidence": 0.7,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.8,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "The boundary between immigration review-channeling and detention habeas jurisdiction has nationwide consequences for access to courts, liberty, and speech-related constitutional challenges. The presented question concerns jurisdiction, not a direct adjudication of the underlying speech claims.",
-              "big_case_score": 0.84,
-              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.82,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "The scope of district court habeas jurisdiction over detained aliens under the INA is a recurring, high-stakes issue concerning the separation of powers and immigration enforcement.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000380/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.7,
-              "run_id": "20260927T182226Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Donald J. Trump, President of the United States, et al. v. Badar Khan Suri"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.8133,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-09-21",
-      "n": 3,
-      "other_party": "Badar Khan Suri",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Trump's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Trump's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.84,
-      "score_min": 0.8,
-      "score_range": 0.04,
-      "short_caption": "Trump v. Badar Khan Suri",
       "status": "pending"
     },
     {
@@ -11139,6 +11357,121 @@
       "score_min": 0.68,
       "score_range": 0.14,
       "short_caption": "Anibowei v. Blanche",
+      "status": "pending"
+    },
+    {
+      "asking_declined": "cross_petition",
+      "asking_party": null,
+      "caption": "Kentucky, et al. v. Environmental Protection Agency, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000277",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Challenge by 20+ States and national industry to the 2024 PM2.5 NAAQS; turns on EPA's power to tighten air standards off-cycle and on cost consideration; the government itself disavows the rule.",
+          "big_case_score": 0.6,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "The 2024 fine-particle limit governs air-quality planning and industrial permits nationwide. A ruling on midcycle revisions would also govern how EPA updates standards for other pollutants.",
+          "big_case_score": 0.86,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Major nationwide Clean Air Act dispute pitting 25 States, national industry, and the Solicitor General against 21 state/local jurisdictions and health groups over EPA's 2024 PM2.5 NAAQS and the scope of Whitman v. American Trucking and Michigan v. EPA under 42 U.S.C. 7409(d)(1).",
+          "big_case_score": 0.84,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9026000277,
+      "docket_number": "26-277",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-277.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Challenge by 20+ States and national industry to the 2024 PM2.5 NAAQS; turns on EPA's power to tighten air standards off-cycle and on cost consideration; the government itself disavows the rule.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.7,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "The 2024 fine-particle limit governs air-quality planning and industrial permits nationwide. A ruling on midcycle revisions would also govern how EPA updates standards for other pollutants.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.73,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Major nationwide Clean Air Act dispute pitting 25 States, national industry, and the Solicitor General against 21 state/local jurisdictions and health groups over EPA's 2024 PM2.5 NAAQS and the scope of Whitman v. American Trucking and Michigan v. EPA under 42 U.S.C. 7409(d)(1).",
+              "big_case_score": 0.84,
+              "cell_path": "data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000277/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.68,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Kentucky, et al. v. Environmental Protection Agency, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7667,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-02",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.86,
+      "score_min": 0.6,
+      "score_range": 0.26,
+      "short_caption": "Kentucky v. EPA",
       "status": "pending"
     },
     {
@@ -16010,6 +16343,124 @@
       "status": "pending"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Perry",
+      "caption": "Krystle Perry, Individually and on Behalf of Their Minor Child, K. P., et vir v. Stacy Marteney, as the Virtual Learning Coordinator of the Upshur County Virtual School, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000319",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Free-exercise challenge to a school vaccine mandate with no religious exemption; 16 States and the West Virginia Governor support review, but the as-applied virtual-school posture is narrow.",
+          "big_case_score": 0.6,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling could change when states must accommodate religious objections to school vaccination, although the Court could confine relief to students educated online.",
+          "big_case_score": 0.83,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A merits decision would decide whether Free Exercise general-applicability doctrine or Mahmoud v. Taylor compels religious exemptions to state school vaccination mandates (at minimum for virtual public schoolchildren and potentially across states lacking statutory religious exemptions), carrying substantial national constitutional and public-health stakes tempered slightly by the virtual-school framing of QP1.",
+          "big_case_score": 0.68,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000319,
+      "docket_number": "26-319",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-319.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Free-exercise challenge to a school vaccine mandate with no religious exemption; 16 States and the West Virginia Governor support review, but the as-applied virtual-school posture is narrow.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.27,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling could change when states must accommodate religious objections to school vaccination, although the Court could confine relief to students educated online.",
+              "big_case_score": 0.83,
+              "cell_path": "data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.28,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A merits decision would decide whether Free Exercise general-applicability doctrine or Mahmoud v. Taylor compels religious exemptions to state school vaccination mandates (at minimum for virtual public schoolchildren and potentially across states lacking statutory religious exemptions), carrying substantial national constitutional and public-health stakes tempered slightly by the virtual-school framing of QP1.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000319/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.14,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Krystle Perry, Individually and on Behalf of Their Minor Child, K. P., et vir v. Stacy Marteney, as the Virtual Learning Coordinator of the Upshur County Virtual School, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7033,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-10",
+      "n": 3,
+      "other_party": "Marteney",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Perry's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Perry's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.83,
+      "score_min": 0.6,
+      "score_range": 0.23,
+      "short_caption": "Perry v. Marteney",
+      "status": "pending"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "Patrick Morrisey, Governor of West Virginia, et al. v. Jonathan R., Minor, by Next Friend, Sarah Dixon, et al.",
@@ -17536,10 +17987,6 @@
         }
       ],
       "schedule": [
-        {
-          "date": "2026-12-09",
-          "kind": "response_due"
-        },
         {
           "date": "2026-12-11",
           "kind": "conference"
@@ -21507,6 +21954,132 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Jester",
+      "caption": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000536",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged circuit conflict and national party interest, but a narrow registration-form rule at the preliminary-injunction stage.",
+          "big_case_score": 0.5,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "A ruling would guide states and registration groups nationwide on when a state may reject a voter registration form signed electronically.",
+          "big_case_score": 0.68,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "First-ever Supreme Court merits construction of the Civil Rights Act's Materiality Provision, 52 U.S.C. \u00a7 10101(a)(2)(B), governing state voter-registration and mail-ballot verification rules nationwide.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9026000536,
+      "docket_number": "26-536",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-536.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged circuit conflict and national party interest, but a narrow registration-form rule at the preliminary-injunction stage.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.3,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "A ruling would guide states and registration groups nationwide on when a state may reject a voter registration form signed electronically.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.32,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "First-ever Supreme Court merits construction of the Civil Rights Act's Materiality Provision, 52 U.S.C. \u00a7 10101(a)(2)(B), governing state voter-registration and mail-ballot verification rules nationwide.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.31,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6333,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-22",
+      "n": 3,
+      "other_party": "Get Loud Arkansas",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Jester's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Jester's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.72,
+      "score_min": 0.5,
+      "score_range": 0.22,
+      "short_caption": "Jester v. Get Loud Arkansas",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Jouppi",
       "caption": "Kenneth J. Jouppi v. Alaska",
       "caption_event_id": "evt-argument-judgment",
@@ -24673,6 +25246,229 @@
       "status": "pending"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Grand",
+      "caption": "Daniel Grand v. City of University Heights, Ohio, et al.",
+      "caption_event_id": "evt-argument-judgment",
+      "case_id": "scotus/73281006",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Recurring ripeness question for religious land-use (RLUIPA/First Amendment) suits with a circuit split, SG participation and ~25 merits amici, but likely a narrow Article III holding on a messy vehicle.",
+          "big_case_score": 0.55,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        },
+        {
+          "big_case_rationale": "The ruling will affect when worshippers and congregations nationwide can challenge local permitting demands, while leaving municipalities considerable authority over land use.",
+          "big_case_score": 0.67,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        },
+        {
+          "big_case_rationale": "Resolves an entrenched circuit split over whether Williamson County land-use finality blocks First Amendment and RLUIPA suits nationwide, affecting municipal zoning and religious-liberty litigation, though confined to threshold Article III justiciability rather than substantive constitutional invalidation.",
+          "big_case_score": 0.58,
+          "event_id": "evt-argument-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T230533Z"
+        }
+      ],
+      "docket_id": 73281006,
+      "docket_number": "25-965",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-965.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-argument-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Recurring ripeness question for religious land-use (RLUIPA/First Amendment) suits with a circuit split, SG participation and ~25 merits amici, but likely a narrow Article III holding on a messy vehicle.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/73281006/events/evt-argument-judgment/predictions/claude-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-argument-judgment/predictions/claude-baseline/20261209T230533Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.84,
+              "run_id": "20261209T230533Z"
+            },
+            {
+              "big_case_rationale": "The ruling will affect when worshippers and congregations nationwide can challenge local permitting demands, while leaving municipalities considerable authority over land use.",
+              "big_case_score": 0.67,
+              "cell_path": "data/cases/scotus/73281006/events/evt-argument-judgment/predictions/codex-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-argument-judgment/predictions/codex-baseline/20261209T230533Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.86,
+              "run_id": "20261209T230533Z"
+            },
+            {
+              "big_case_rationale": "Resolves an entrenched circuit split over whether Williamson County land-use finality blocks First Amendment and RLUIPA suits nationwide, affecting municipal zoning and religious-liberty litigation, though confined to threshold Article III justiciability rather than substantive constitutional invalidation.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/73281006/events/evt-argument-judgment/predictions/gemini-baseline/20261209T230533Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-argument-judgment/predictions/gemini-baseline/20261209T230533Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.86,
+              "run_id": "20261209T230533Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Daniel Grand v. City of University Heights, Ohio, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Settles whether Williamson County finality reaches First Amendment/RLUIPA land-use claims \u2014 a recurring religious-liberty and zoning question with heavy amicus interest \u2014 but a remand-shaped ripeness ruling, not a substantive Free Exercise holding.",
+              "big_case_score": 0.45,
+              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/claude-baseline/20261028T011516Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/claude-baseline/20261028T011516Z",
+              "confidence": 0.6,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.8,
+              "run_id": "20261028T011516Z"
+            },
+            {
+              "big_case_rationale": "A nationally consequential religious-liberty and federal-courts access case affecting local land-use disputes, but the likely ruling concerns justiciability rather than a substantive right to conduct every religious use without a permit.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/codex-baseline/20261028T011516Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/codex-baseline/20261028T011516Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.76,
+              "run_id": "20261028T011516Z"
+            },
+            {
+              "big_case_rationale": "High doctrinal significance for First Amendment Free Exercise and RLUIPA justiciability across the federal circuits (resolving whether Williamson County's Takings Clause finality requirement applies to land-use religious-liberty and chilling-effect claims), though potentially narrowed by case-specific procedural facts.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/gemini-baseline/20261028T011516Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/gemini-baseline/20261028T011516Z",
+              "confidence": 0.8,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20261028T011516Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Daniel Grand v. City of University Heights, Ohio, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Nationally watched religious-liberty case with a broad cross-ideological amicus coalition, but the question is justiciability: the likely outcome is a remand on ripeness, not a merits ruling on religious exercise.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/claude-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/claude-baseline/20260816T111104Z",
+              "confidence": 0.6,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.82,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": "The case could set a nationwide boundary between First Amendment chilling injury and land-use finality for religious exercise in the home.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/codex-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/codex-baseline/20260816T111104Z",
+              "confidence": 0.67,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.82,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": null,
+              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/gemini-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/gemini-baseline/20260816T111104Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20260816T111104Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Daniel Grand v. City of University Heights, Ohio, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6,
+      "moment": "evt-argument-judgment",
+      "moment_opened_at": "2026-12-09",
+      "n": 3,
+      "other_party": "City of University Heights",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "Grand wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "The City of University Heights wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.67,
+      "score_min": 0.55,
+      "score_range": 0.12,
+      "short_caption": "Grand v. City of University Heights",
+      "status": "pending"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "The Coalition for Fairness in SoHo and NoHo, Inc., et al. v. City of New York, New York, et al.",
@@ -26282,184 +27078,6 @@
       "score_range": 0.3,
       "short_caption": "Garcia v. Hobbs",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Grand",
-      "caption": "Daniel Grand v. City of University Heights, Ohio, et al.",
-      "caption_event_id": "evt-brief-judgment",
-      "case_id": "scotus/73281006",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Settles whether Williamson County finality reaches First Amendment/RLUIPA land-use claims \u2014 a recurring religious-liberty and zoning question with heavy amicus interest \u2014 but a remand-shaped ripeness ruling, not a substantive Free Exercise holding.",
-          "big_case_score": 0.45,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261028T011516Z"
-        },
-        {
-          "big_case_rationale": "A nationally consequential religious-liberty and federal-courts access case affecting local land-use disputes, but the likely ruling concerns justiciability rather than a substantive right to conduct every religious use without a permit.",
-          "big_case_score": 0.62,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261028T011516Z"
-        },
-        {
-          "big_case_rationale": "High doctrinal significance for First Amendment Free Exercise and RLUIPA justiciability across the federal circuits (resolving whether Williamson County's Takings Clause finality requirement applies to land-use religious-liberty and chilling-effect claims), though potentially narrowed by case-specific procedural facts.",
-          "big_case_score": 0.65,
-          "event_id": "evt-brief-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261028T011516Z"
-        }
-      ],
-      "docket_id": 73281006,
-      "docket_number": "25-965",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-965.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-brief-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "Settles whether Williamson County finality reaches First Amendment/RLUIPA land-use claims \u2014 a recurring religious-liberty and zoning question with heavy amicus interest \u2014 but a remand-shaped ripeness ruling, not a substantive Free Exercise holding.",
-              "big_case_score": 0.45,
-              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/claude-baseline/20261028T011516Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/claude-baseline/20261028T011516Z",
-              "confidence": 0.6,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.8,
-              "run_id": "20261028T011516Z"
-            },
-            {
-              "big_case_rationale": "A nationally consequential religious-liberty and federal-courts access case affecting local land-use disputes, but the likely ruling concerns justiciability rather than a substantive right to conduct every religious use without a permit.",
-              "big_case_score": 0.62,
-              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/codex-baseline/20261028T011516Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/codex-baseline/20261028T011516Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.76,
-              "run_id": "20261028T011516Z"
-            },
-            {
-              "big_case_rationale": "High doctrinal significance for First Amendment Free Exercise and RLUIPA justiciability across the federal circuits (resolving whether Williamson County's Takings Clause finality requirement applies to land-use religious-liberty and chilling-effect claims), though potentially narrowed by case-specific procedural facts.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/73281006/events/evt-brief-judgment/predictions/gemini-baseline/20261028T011516Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-brief-judgment/predictions/gemini-baseline/20261028T011516Z",
-              "confidence": 0.8,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20261028T011516Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Daniel Grand v. City of University Heights, Ohio, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "Nationally watched religious-liberty case with a broad cross-ideological amicus coalition, but the question is justiciability: the likely outcome is a remand on ripeness, not a merits ruling on religious exercise.",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/claude-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/claude-baseline/20260816T111104Z",
-              "confidence": 0.6,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.82,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": "The case could set a nationwide boundary between First Amendment chilling injury and land-use finality for religious exercise in the home.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/codex-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/codex-baseline/20260816T111104Z",
-              "confidence": 0.67,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.82,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": null,
-              "cell_path": "data/cases/scotus/73281006/events/evt-order-judgment/predictions/gemini-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281006/events/evt-order-judgment/predictions/gemini-baseline/20260816T111104Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20260816T111104Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Daniel Grand v. City of University Heights, Ohio, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.5733,
-      "moment": "evt-brief-judgment",
-      "moment_opened_at": "2026-10-23",
-      "n": 3,
-      "other_party": "City of University Heights",
-      "outcome_lines": [
-        {
-          "action": "reversed",
-          "line": "Grand wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
-          "side": "disturbed"
-        },
-        {
-          "action": "affirmed",
-          "line": "The City of University Heights wins: the lower court's decision is upheld.",
-          "side": "undisturbed"
-        },
-        {
-          "action": "vacated",
-          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
-          "side": "disturbed"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-09",
-          "kind": "argument"
-        }
-      ],
-      "scheduled": null,
-      "score_max": 0.65,
-      "score_min": 0.45,
-      "score_range": 0.2,
-      "short_caption": "Grand v. City of University Heights",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -33428,132 +34046,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Eric Alan Isaacson",
-      "caption": "Eric Alan Isaacson v. National Veterans Legal Services Program, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000302",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Whether Greenough/Pettus bar class-representative incentive awards touches nearly every common-fund class settlement, but the dollar stakes per case are small and public salience is low; a practitioner-important, not headline, case.",
-          "big_case_score": 0.35,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "Whether class representatives may receive common-fund service awards affects class-action settlements nationally. The legal stakes exceed these three $10,000 payments, but the question is a bounded civil-procedure issue rather than the legality of PACER fees or the entire $125 million recovery.",
-          "big_case_score": 0.58,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        },
-        {
-          "big_case_rationale": "The underlying litigation is the major PACER fee class action, and the circuit split over incentive awards is a highly watched issue for class-action practitioners.",
-          "big_case_score": 0.6,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20260927T182226Z"
-        }
-      ],
-      "docket_id": 9026000302,
-      "docket_number": "26-302",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-302.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Whether Greenough/Pettus bar class-representative incentive awards touches nearly every common-fund class settlement, but the dollar stakes per case are small and public salience is low; a practitioner-important, not headline, case.",
-              "big_case_score": 0.35,
-              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.2,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "Whether class representatives may receive common-fund service awards affects class-action settlements nationally. The legal stakes exceed these three $10,000 payments, but the question is a bounded civil-procedure issue rather than the legality of PACER fees or the entire $125 million recovery.",
-              "big_case_score": 0.58,
-              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.22,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "The underlying litigation is the major PACER fee class action, and the circuit split over incentive awards is a highly watched issue for class-action practitioners.",
-              "big_case_score": 0.6,
-              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.12,
-              "run_id": "20260927T182226Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Eric Alan Isaacson v. National Veterans Legal Services Program, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.51,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-09-08",
-      "n": 3,
-      "other_party": "National Veterans Legal Services Program",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Eric Alan Isaacson's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Eric Alan Isaacson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.6,
-      "score_min": 0.35,
-      "score_range": 0.25,
-      "short_caption": "Eric Alan Isaacson v. National Veterans Legal Services Program",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Banks",
       "caption": "Tavaris Banks v. United States",
       "caption_event_id": "evt-petition-arrival-disposition",
@@ -38381,7 +38873,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-23",
+          "date": "2027-01-22",
           "kind": "response_due"
         }
       ],
@@ -38552,6 +39044,124 @@
       "score_min": 0.3,
       "score_range": 0.33,
       "short_caption": null,
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Davis",
+      "caption": "Daryl L. Davis v. Deborah Pullum, City Attorney, Tyler, Texas, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000393",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Whether plea-bargained dismissals can ever support a Section 1983 malicious-prosecution claim touches a large share of criminal cases, but it is a doctrinal civil-rights question without broad public salience.",
+          "big_case_score": 0.35,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling would determine when people who accept a plea on one offense can seek damages over a different charge abandoned in the bargain, a recurring issue in civil rights suits.",
+          "big_case_score": 0.57,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, resolving whether plea-bargained charge dismissals satisfy Section 1983 favorable termination would affect civil-rights litigation nationwide given the prevalence of plea bargaining, comparable in doctrinal significance to Thompson v. Clark and Chiaverini v. City of Napoleon.",
+          "big_case_score": 0.42,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000393,
+      "docket_number": "26-393",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-393.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether plea-bargained dismissals can ever support a Section 1983 malicious-prosecution claim touches a large share of criminal cases, but it is a doctrinal civil-rights question without broad public salience.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.06,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling would determine when people who accept a plea on one offense can seek damages over a different charge abandoned in the bargain, a recurring issue in civil rights suits.",
+              "big_case_score": 0.57,
+              "cell_path": "data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.075,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, resolving whether plea-bargained charge dismissals satisfy Section 1983 favorable termination would affect civil-rights litigation nationwide given the prevalence of plea bargaining, comparable in doctrinal significance to Thompson v. Clark and Chiaverini v. City of Napoleon.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000393/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.08,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Daryl L. Davis v. Deborah Pullum, City Attorney, Tyler, Texas, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.4467,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-22",
+      "n": 3,
+      "other_party": "Pullum",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Davis' case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Davis' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.57,
+      "score_min": 0.35,
+      "score_range": 0.22,
+      "short_caption": "Davis v. Pullum",
       "status": "pending"
     },
     {
@@ -39949,6 +40559,124 @@
       "score_min": 0.35,
       "score_range": 0.22,
       "short_caption": "Golden v. NBCUniversal Media",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Marfil",
+      "caption": "Rafael Marfil, et al. v. City of New Braunfels, Texas",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000674",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Would matter for rational-basis review of zoning and short-term-rental bans nationwide if taken, but it is a single city's ordinance with no amicus support yet.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling on what homeowners must show to challenge a zoning restriction could affect land-use disputes across the country, though the ordinance directly governs rentals in particular residential districts.",
+          "big_case_score": 0.44,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, recognizing a Fourteenth Amendment Due Process property right beyond state law for short-term rentals or allowing evidentiary rebuttal of municipal zoning rationales under Beach Communications would reshape local land-use and short-term rental regulation nationwide.",
+          "big_case_score": 0.55,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000674,
+      "docket_number": "26-674",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-674.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Would matter for rational-basis review of zoning and short-term-rental bans nationwide if taken, but it is a single city's ordinance with no amicus support yet.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling on what homeowners must show to challenge a zoning restriction could affect land-use disputes across the country, though the ordinance directly governs rentals in particular residential districts.",
+              "big_case_score": 0.44,
+              "cell_path": "data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, recognizing a Fourteenth Amendment Due Process property right beyond state law for short-term rentals or allowing evidentiary rebuttal of municipal zoning rationales under Beach Communications would reshape local land-use and short-term rental regulation nationwide.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": 0.88,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Rafael Marfil, et al. v. City of New Braunfels, Texas"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.43,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-24",
+      "n": 3,
+      "other_party": "City of New Braunfels",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Marfil's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Marfil's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.55,
+      "score_min": 0.3,
+      "score_range": 0.25,
+      "short_caption": "Marfil v. City of New Braunfels",
       "status": "pending"
     },
     {
@@ -41796,6 +42524,124 @@
       "score_min": 0.3,
       "score_range": 0.22,
       "short_caption": "Richard Alan Kucera v. United States",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Vermont Information Processing",
+      "caption": "Vermont Information Processing, LLC v. National Labor Relations Board",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000637",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "The underlying Thryv-remedy question (NLRB power to award consequential damages) is a live 3-1 circuit split of real importance to labor law, but this petition reaches it only through a fact-bound preservation ruling affecting one employee's award.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling on the Board\u2019s power to award losses beyond back pay would affect unfair-labor-practice remedies nationwide. A ruling confined to the wording of this employer\u2019s objection would have narrower reach.",
+          "big_case_score": 0.56,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "Reaching Question 2 on the NLRB's statutory and Seventh Amendment authority to award Thryv consequential pecuniary damages would carry broad labor and administrative-law stakes, but double procedural bars (NLRA \u00a7 10(e) preservation and pre-compliance ripeness) would likely confine any decision to narrower preservation questions, and the NLRB General Counsel has already disavowed Thryv remedies administratively.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000637,
+      "docket_number": "26-637",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-637.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The underlying Thryv-remedy question (NLRB power to award consequential damages) is a live 3-1 circuit split of real importance to labor law, but this petition reaches it only through a fact-bound preservation ruling affecting one employee's award.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling on the Board\u2019s power to award losses beyond back pay would affect unfair-labor-practice remedies nationwide. A ruling confined to the wording of this employer\u2019s objection would have narrower reach.",
+              "big_case_score": 0.56,
+              "cell_path": "data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "Reaching Question 2 on the NLRB's statutory and Seventh Amendment authority to award Thryv consequential pecuniary damages would carry broad labor and administrative-law stakes, but double procedural bars (NLRA \u00a7 10(e) preservation and pre-compliance ripeness) would likely confine any decision to narrower preservation questions, and the NLRB General Counsel has already disavowed Thryv remedies administratively.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000637/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.008,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Vermont Information Processing, LLC v. National Labor Relations Board"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.4133,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-16",
+      "n": 3,
+      "other_party": "NLRB",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Vermont Information Processing's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Vermont Information Processing's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.56,
+      "score_min": 0.3,
+      "score_range": 0.26,
+      "short_caption": "Vermont Information Processing v. NLRB",
       "status": "pending"
     },
     {
@@ -44259,6 +45105,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Affirmed Energy",
+      "caption": "Affirmed Energy, LLC v. Federal Energy Regulatory Commission, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000404",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A general retroactivity-test question with cross-agency reach and real energy-market money, but arising from a narrow PJM tariff sunset pressed by a bankrupt petitioner; no amicus interest.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling on when auction rules bind the grid operator would matter to energy investors across PJM\u2019s region. Its reach beyond electricity markets would depend on how broadly the Court framed the right to bid again.",
+          "big_case_score": 0.48,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling clarifying Landgraf's vested-rights test and the filed rate doctrine's limits on prospective RTO tariff changes would carry meaningful administrative-law and wholesale electricity market significance, though confined to specialized regulatory transitions rather than broad public or constitutional salience.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000404,
+      "docket_number": "26-404",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-404.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A general retroactivity-test question with cross-agency reach and real energy-market money, but arising from a narrow PJM tariff sunset pressed by a bankrupt petitioner; no amicus interest.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.03,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when auction rules bind the grid operator would matter to energy investors across PJM\u2019s region. Its reach beyond electricity markets would depend on how broadly the Court framed the right to bid again.",
+              "big_case_score": 0.48,
+              "cell_path": "data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling clarifying Landgraf's vested-rights test and the filed rate doctrine's limits on prospective RTO tariff changes would carry meaningful administrative-law and wholesale electricity market significance, though confined to specialized regulatory transitions rather than broad public or constitutional salience.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000404/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.025,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Affirmed Energy, LLC v. Federal Energy Regulatory Commission, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.3867,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-23",
+      "n": 3,
+      "other_party": "FERC",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Affirmed Energy's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Affirmed Energy's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.48,
+      "score_min": 0.3,
+      "score_range": 0.18,
+      "short_caption": "Affirmed Energy v. FERC",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Brookins",
       "caption": "Karen Brookins, Individually and as Administratrix of the Estate of Marcus Richard Boone v. City of Philadelphia, Pennsylvania, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -44861,6 +45825,182 @@
       "score_min": 0.25,
       "score_range": 0.35,
       "short_caption": "Vasquez v. Guerrero",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Eric Alan Isaacson",
+      "caption": "Eric Alan Isaacson v. National Veterans Legal Services Program, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000302",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Recurring class-action question (legality of service/incentive awards) with a lopsided 1-vs-many circuit split and modest sums; the PACER-fee settlement backdrop adds some interest but the question itself is narrow.",
+          "big_case_score": 0.2,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "A national rule on service awards would change how courts approve class settlements and how named plaintiffs are paid, although the three awards at issue total only $30,000.",
+          "big_case_score": 0.52,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Substantial nationwide Rule 23 settlement-practice stakes if the Court resolved the 6-1 Greenough/Pettus service-award split, tempered by modest individual award amounts and case-specific alternative grounds in this $125M PACER fee settlement.",
+          "big_case_score": 0.42,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9026000302,
+      "docket_number": "26-302",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-302.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether Greenough/Pettus bar class-representative incentive awards touches nearly every common-fund class settlement, but the dollar stakes per case are small and public salience is low; a practitioner-important, not headline, case.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "confidence": 0.55,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.2,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "Whether class representatives may receive common-fund service awards affects class-action settlements nationally. The legal stakes exceed these three $10,000 payments, but the question is a bounded civil-procedure issue rather than the legality of PACER fees or the entire $125 million recovery.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.22,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "The underlying litigation is the major PACER fee class action, and the circuit split over incentive awards is a highly watched issue for class-action practitioners.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.12,
+              "run_id": "20260927T182226Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Eric Alan Isaacson v. National Veterans Legal Services Program, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Recurring class-action question (legality of service/incentive awards) with a lopsided 1-vs-many circuit split and modest sums; the PACER-fee settlement backdrop adds some interest but the question itself is narrow.",
+              "big_case_score": 0.2,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "A national rule on service awards would change how courts approve class settlements and how named plaintiffs are paid, although the three awards at issue total only $30,000.",
+              "big_case_score": 0.52,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.01,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Substantial nationwide Rule 23 settlement-practice stakes if the Court resolved the 6-1 Greenough/Pettus service-award split, tempered by modest individual award amounts and case-specific alternative grounds in this $125M PACER fee settlement.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000302/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.004,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Eric Alan Isaacson v. National Veterans Legal Services Program, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.38,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-08",
+      "n": 3,
+      "other_party": "National Veterans Legal Services Program",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Eric Alan Isaacson's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Eric Alan Isaacson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.52,
+      "score_min": 0.2,
+      "score_range": 0.32,
+      "short_caption": "Eric Alan Isaacson v. National Veterans Legal Services Program",
       "status": "pending"
     },
     {
@@ -47249,6 +48389,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Willie Seth Crain",
+      "caption": "Willie Seth Crain, Jr., v. Richard Comerford, Secretary, Florida Department of Corrections",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000815",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "An execution-eve stay application: the stakes for the applicant are absolute, but the legal question (Florida's refusal of renewed postconviction review after a re-entered judgment) is case-specific and the filing is unlikely to draw wide attention.",
+          "big_case_score": 0.2,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Crain\u2019s life is at stake. A decision on the underlying question could govern access to federal review for other prisoners whose states backdate a resentencing.",
+          "big_case_score": 0.54,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Scheduled capital execution presenting a circuit split over whether state-court nunc pro tunc labels prevent an amended sentence from constituting a new judgment under Magwood v. Patterson, high-stakes for the prisoner and recurring in AEDPA practice though procedurally narrow.",
+          "big_case_score": 0.32,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9526000815,
+      "docket_number": "26A815",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a815.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "An execution-eve stay application: the stakes for the applicant are absolute, but the legal question (Florida's refusal of renewed postconviction review after a re-entered judgment) is case-specific and the filing is unlikely to draw wide attention.",
+              "big_case_score": 0.2,
+              "cell_path": "data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.015,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Crain\u2019s life is at stake. A decision on the underlying question could govern access to federal review for other prisoners whose states backdate a resentencing.",
+              "big_case_score": 0.54,
+              "cell_path": "data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Scheduled capital execution presenting a circuit split over whether state-court nunc pro tunc labels prevent an amended sentence from constituting a new judgment under Magwood v. Patterson, high-stakes for the prisoner and recurring in AEDPA practice though procedurally narrow.",
+              "big_case_score": 0.32,
+              "cell_path": "data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000815/events/evt-motion-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.01,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Willie Seth Crain, Jr., v. Richard Comerford, Secretary, Florida Department of Corrections"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.3533,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-08",
+      "n": 3,
+      "other_party": "Comerford",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Willie Seth Crain gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Willie Seth Crain does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.54,
+      "score_min": 0.2,
+      "score_range": 0.34,
+      "short_caption": "Willie Seth Crain v. Comerford",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Pesta",
       "caption": "Bryan Pesta v. Laura Bloomberg, Individually and as President, Cleveland State University, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -49190,7 +50448,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-24",
+          "date": "2027-01-25",
           "kind": "response_due"
         }
       ],
@@ -66493,6 +67751,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Hall",
+      "caption": "Timothy Hall v. Eastern Panhandle Anesthesia Associates, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000542",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se employment/arbitration dispute; fact-bound challenge to an unpublished jurisdictional dismissal with no stakes beyond the parties.",
+          "big_case_score": 0.03,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "A ruling on immediate appeals of arbitration stays could affect other workers, but the question presented turns on the interaction of two orders in Hall\u2019s own lawsuits.",
+          "big_case_score": 0.15,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        },
+        {
+          "big_case_rationale": "Fact-bound private dispute over multi-defendant appellate finality under 28 U.S.C. \u00a7 1291 and 9 U.S.C. \u00a7 16(b) when claims against one defendant are stayed pending arbitration.",
+          "big_case_score": 0.06,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261210T031045Z"
+        }
+      ],
+      "docket_id": 9026000542,
+      "docket_number": "26-542",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-542.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A self-represented individual's private dispute with a medical practice out of the Fourth Circuit; nothing on the docket suggests stakes beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261023T190754Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261023T190754Z",
+              "confidence": 0.9,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.006,
+              "run_id": "20261023T190754Z"
+            },
+            {
+              "big_case_rationale": "No questions presented, petition text, or lower-court opinion was provisioned; the caption and docket skeleton do not establish the issue or its broader stakes.",
+              "big_case_score": null,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261023T190754Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261023T190754Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.03,
+              "run_id": "20261023T190754Z"
+            },
+            {
+              "big_case_rationale": "Pro se employment-termination and disability-discrimination dispute arising from an unpublished Fourth Circuit per curiam disposition and an interlocutory district court order compelling arbitration as to the former employer while dismissing time-barred and non-employer claims.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261023T190754Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261023T190754Z",
+              "confidence": 0.95,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261023T190754Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Timothy Hall v. Eastern Panhandle Anesthesia Associates, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se employment/arbitration dispute; fact-bound challenge to an unpublished jurisdictional dismissal with no stakes beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.004,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "A ruling on immediate appeals of arbitration stays could affect other workers, but the question presented turns on the interaction of two orders in Hall\u2019s own lawsuits.",
+              "big_case_score": 0.15,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/codex-baseline/20261210T031045Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261210T031045Z"
+            },
+            {
+              "big_case_rationale": "Fact-bound private dispute over multi-defendant appellate finality under 28 U.S.C. \u00a7 1291 and 9 U.S.C. \u00a7 16(b) when claims against one defendant are stayed pending arbitration.",
+              "big_case_score": 0.06,
+              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-disposition/predictions/gemini-baseline/20261210T031045Z",
+              "confidence": 0.95,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261210T031045Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Timothy Hall v. Eastern Panhandle Anesthesia Associates, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.08,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-23",
+      "n": 3,
+      "other_party": "Eastern Panhandle Anesthesia Associates",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Hall's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Hall's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.15,
+      "score_min": 0.03,
+      "score_range": 0.12,
+      "short_caption": "Hall v. Eastern Panhandle Anesthesia Associates",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Schmidt",
       "caption": "Dan Schmidt v. City of Omro, Wisconsin, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -68135,6 +69569,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Huffman",
+      "caption": "Kristy R. Huffman, et al. v. Nicholas B. Straley, Judge, Superior Court of Washington, King County, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000808",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A pro se parent's fact-bound challenge to state custody and enforcement orders; no question of general importance beyond the family.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "The order would directly affect one child's home and contact with his mother. Its wider significance would depend on the Court addressing conflicts between states\u2019 custody and protection orders.",
+          "big_case_score": 0.13,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        },
+        {
+          "big_case_rationale": "Pro se emergency stay application arising from an adequate-and-independent state mandamus dismissal of a private interstate child-custody and parenting-plan dispute, carrying minimal broader doctrinal or institutional significance even if addressed.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261209T142151Z"
+        }
+      ],
+      "docket_id": 9526000808,
+      "docket_number": "26A808",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a808.html",
+      "events": [
+        {
+          "actual_disposition": "denied",
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A pro se parent's fact-bound challenge to state custody and enforcement orders; no question of general importance beyond the family.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "The order would directly affect one child's home and contact with his mother. Its wider significance would depend on the Court addressing conflicts between states\u2019 custody and protection orders.",
+              "big_case_score": 0.13,
+              "cell_path": "data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "Pro se emergency stay application arising from an adequate-and-independent state mandamus dismissal of a private interstate child-custody and parenting-plan dispute, carrying minimal broader doctrinal or institutional significance even if addressed.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000808/events/evt-motion-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": 0.97,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": "2026-12-08",
+          "title": "Kristy R. Huffman, et al. v. Nicholas B. Straley, Judge, Superior Court of Washington, King County, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.06,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-11-30",
+      "n": 3,
+      "other_party": "Straley",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Huffman gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Huffman does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.13,
+      "score_min": 0.02,
+      "score_range": 0.11,
+      "short_caption": "Huffman v. Straley",
+      "status": "resolved"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Tatyana Evgenievna Drevaleva",
       "caption": "Tatyana Evgenievna Drevaleva v. United States, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -68479,12 +70031,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-09",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.12,
       "score_min": 0.02,
@@ -68770,7 +70317,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a795.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -68816,7 +70363,7 @@
               "run_id": "20261205T141636Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-09",
           "title": "Judy A. Brannberg v. Sterling Rach Development Corporation"
         }
       ],
@@ -68844,7 +70391,7 @@
       "score_min": 0.02,
       "score_range": 0.06,
       "short_caption": "Brannberg v. Sterling Rach Development",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -69199,124 +70746,6 @@
       "score_range": 0.08,
       "short_caption": "Farr v. Grant",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Hall",
-      "caption": "Timothy Hall v. Eastern Panhandle Anesthesia Associates, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000542",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A self-represented individual's private dispute with a medical practice out of the Fourth Circuit; nothing on the docket suggests stakes beyond the parties.",
-          "big_case_score": 0.03,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261023T190754Z"
-        },
-        {
-          "big_case_rationale": "No questions presented, petition text, or lower-court opinion was provisioned; the caption and docket skeleton do not establish the issue or its broader stakes.",
-          "big_case_score": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261023T190754Z"
-        },
-        {
-          "big_case_rationale": "Pro se employment-termination and disability-discrimination dispute arising from an unpublished Fourth Circuit per curiam disposition and an interlocutory district court order compelling arbitration as to the former employer while dismissing time-barred and non-employer claims.",
-          "big_case_score": 0.03,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261023T190754Z"
-        }
-      ],
-      "docket_id": 9026000542,
-      "docket_number": "26-542",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-542.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A self-represented individual's private dispute with a medical practice out of the Fourth Circuit; nothing on the docket suggests stakes beyond the parties.",
-              "big_case_score": 0.03,
-              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261023T190754Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261023T190754Z",
-              "confidence": 0.9,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.006,
-              "run_id": "20261023T190754Z"
-            },
-            {
-              "big_case_rationale": "No questions presented, petition text, or lower-court opinion was provisioned; the caption and docket skeleton do not establish the issue or its broader stakes.",
-              "big_case_score": null,
-              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261023T190754Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261023T190754Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.03,
-              "run_id": "20261023T190754Z"
-            },
-            {
-              "big_case_rationale": "Pro se employment-termination and disability-discrimination dispute arising from an unpublished Fourth Circuit per curiam disposition and an interlocutory district court order compelling arbitration as to the former employer while dismissing time-barred and non-employer claims.",
-              "big_case_score": 0.03,
-              "cell_path": "data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261023T190754Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000542/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261023T190754Z",
-              "confidence": 0.95,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.003,
-              "run_id": "20261023T190754Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Timothy Hall v. Eastern Panhandle Anesthesia Associates, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.03,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-23",
-      "n": 2,
-      "other_party": "Eastern Panhandle Anesthesia Associates",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Hall's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Hall's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.03,
-      "score_min": 0.03,
-      "score_range": 0.0,
-      "short_caption": "Hall v. Eastern Panhandle Anesthesia Associates",
-      "status": "pending"
     },
     {
       "asking_declined": "short_form",
@@ -71452,5 +72881,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1391
+  "scored_reads": 1422
 }
