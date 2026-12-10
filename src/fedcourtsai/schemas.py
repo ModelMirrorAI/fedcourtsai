@@ -12178,10 +12178,12 @@ class OffLedgerSpend(_Strict):
 class TopicCutFrame(_Strict):
     """One labels frame the topic cut joins forecasts to, and its coverage caveat."""
 
-    frame: Literal["petitions", "applications"] = Field(
-        description="petitions (cert and merits forecasts) or applications (interim forecasts)"
+    frame: Literal["petitions", "petition-dockets", "applications"] = Field(
+        description="petitions (cert and merits forecasts, labeled from the questions "
+        "presented), petition-dockets (cert and merits forecasts of a petition with no such "
+        "label, labeled from its docket) or applications (interim forecasts)"
     )
-    vocabulary: Literal["qp-topic-v0", "qp-topic-v1"] = Field(
+    vocabulary: Literal["qp-topic-v0", "qp-topic-v1", "qp-topic-v2"] = Field(
         description="The topic vocabulary the frame's labels are in"
     )
     labeler: str | None = Field(
@@ -12201,7 +12203,7 @@ class TopicCutFrame(_Strict):
 
 
 class TopicCutRecord(_Strict):
-    """One predictor's record on one (moment, topic) cell, by the board's own rule."""
+    """One predictor's record on one (moment, frame, topic) cell, by the board's own rule."""
 
     predictor_id: str = Field(min_length=1, description="The predictor")
     events_scored: int = Field(ge=0, description="Distinct (case, event) pairs scored")
@@ -12217,11 +12219,14 @@ class TopicCutRecord(_Strict):
 
 
 class TopicCutCell(_Strict):
-    """Every forecast of one moment on cases of one topic (or unlabeled)."""
+    """Every forecast of one moment on cases of one topic (or unlabeled), under one frame."""
 
     moment: str = Field(min_length=1, description="The stage@moment key the boards aggregate on")
-    frame: Literal["petitions", "applications"] | None = Field(
-        description="The labels frame the moment joins; null for a stage-less forecast"
+    frame: Literal["petitions", "petition-dockets", "applications"] | None = Field(
+        description="The labels frame the cell's label was read under; null for a stage-less "
+        "forecast. A cert or merits moment holds `petitions` cells and, for cases labeled "
+        "only from their docket, `petition-dockets` cells, and a topic can appear once under "
+        "each: the two are separate rows and are never summed"
     )
     topic: str = Field(
         min_length=1, description="The case's topic label, or `unlabeled` when it carries none"
@@ -12256,7 +12261,16 @@ class TopicCutMoment(_Strict):
     moment: str = Field(min_length=1, description="The stage@moment key")
     forecast_events: int = Field(ge=0, description="Events forecast at this moment")
     labeled_events: int = Field(
-        ge=0, description="Of those, events whose case carries a topic label"
+        ge=0,
+        description="Of those, events whose case carries a topic label under the moment's own "
+        "frame: the questions-presented label on a cert or merits moment, the application "
+        "label on an interim one",
+    )
+    docket_read_events: int = Field(
+        default=0,
+        ge=0,
+        description="Of the rest, events whose petition carries only a label read from its "
+        "docket. Reported apart from `labeled_events` and never counted in it",
     )
 
 
@@ -12272,12 +12286,13 @@ class TopicCut(_Strict):
     process_scope: Literal["frozen", "all"] = Field(
         description="The process scope the scored counts and records are read under"
     )
-    frames: list[TopicCutFrame] = Field(description="The two labels frames, each with its scope")
+    frames: list[TopicCutFrame] = Field(description="The three labels frames, each with its scope")
     moments: list[TopicCutMoment] = Field(
         description="Each moment's labeled share of its forecast events, in key order"
     )
     cells: list[TopicCutCell] = Field(
-        description="One cell per (moment, topic), unlabeled included, in key order"
+        description="One cell per (moment, frame, topic), unlabeled included: a moment's "
+        "rows under its own frame in topic order, then its docket-read rows"
     )
 
 
@@ -14022,6 +14037,96 @@ class DocketPackApplicationTopics(_Strict):
     )
 
 
+class DocketPackPetitionDocketTopics(_Strict):
+    """The topic distribution of petitions read from the docket, apart from the questions cut.
+
+    The docket-only petition frame's counterpart to :class:`DocketPackQpTopics`,
+    read from the ``qp-topic-v2`` docket-read labels artifact and measured
+    against the docket-only petition reference block. A petition here holds no
+    stored questions presented, so its label was read from the caption, the
+    court below and the docket entries before the Court acted. That is a
+    different input from the questions cut's, so the two are published apart
+    and never pooled into one row; a petition labeled both ways is counted by
+    the questions cut alone, and ``superseded_cases`` says how many were.
+
+    The pairing caveat is the other cuts': ``labeler`` and ``agree``/``n`` are
+    the most recent batch's, while the rows in ``section`` come from every
+    batch. Every row is a docket-only read, and one whose caption and entries
+    name no subject is ``unclassifiable`` by rule, so that bucket measures how
+    thin the dockets are as much as what the petitions are about.
+    """
+
+    labeler: str = Field(
+        min_length=1,
+        description="Who assigned the most recent batch's labels — the free-form actor string "
+        "from the labels artifact. Earlier batches may name a different one",
+    )
+    batches: int = Field(
+        default=1, ge=1, description="Labeling runs the docket-read artifact accrued over"
+    )
+    reference_rows: int = Field(
+        default=0,
+        ge=0,
+        description="Counted petitions whose published label is the docket-only petition "
+        "reference block's adjudicated one. The block rides in every batch, while the other "
+        "rows are filled newest Term first",
+    )
+    frame_rows: int | None = Field(
+        default=None,
+        ge=1,
+        description="Petitions in the labeling frame the newest batch was cut from, as that "
+        "batch's extract counted them, at the batch's corpus vintage rather than this pack's. "
+        "None where the newest batch recorded no count",
+    )
+    agree: int = Field(
+        ge=0,
+        description="Reference entries where the labeler matched the docket-only petition "
+        "block's adjudicated label — agreement, not accuracy",
+    )
+    n: int = Field(ge=0, description="Reference entries compared — the denominator of `agree`")
+    floor: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="What a constant labeler scores on the same compared entries",
+    )
+    uncovered: int = Field(
+        default=0, ge=0, description="Reference entries the labeler produced no label for"
+    )
+    labeled_cases: int = Field(
+        default=0,
+        ge=0,
+        description="Petitions the docket-read labels artifact carries a primary label for",
+    )
+    superseded_cases: int = Field(
+        default=0,
+        ge=0,
+        description="Of those, petitions a gate-passing question-presented labels artifact "
+        "also labels. Their questions were stored after the docket was read, the label read "
+        "from the questions is the one published, and they are left out of this cut",
+    )
+    matched_cases: int = Field(
+        default=0,
+        ge=0,
+        description="Labeled petitions outside `superseded_cases` that joined a row in this "
+        "section's population — the cut's raw row count",
+    )
+    unmeasured_labels: list[QpTopicLabel] = Field(
+        default_factory=list,
+        description="Buckets whose per-label agreement the docket-only petition block cannot "
+        "measure — fewer reference examples than the support floor, or none. The headline "
+        "agreement certifies none of these rows",
+    )
+    support: list[QpTopicSupport] = Field(
+        default_factory=list,
+        description="The raw rows behind each bucket, with the reference-sourced share of them",
+    )
+    section: StatPackSection = Field(
+        description="The distribution: petitions with no stored questions bucketed by the "
+        "primary `qp-topic-v2` label read from their docket"
+    )
+
+
 class TopicMixShare(_Strict):
     """One topic's share of one stage's labeled cases."""
 
@@ -14051,14 +14156,18 @@ class TopicMixShare(_Strict):
 class TopicMixStage(_Strict):
     """What share of one stage's labeled cases falls under each topic."""
 
-    stage: Literal["cert", "merits", "interim"] = Field(
-        description="`cert`: labeled cert-form petitions, whatever their disposition. "
-        "`merits`: those of them the Court granted. `interim`: labeled emergency applications"
+    stage: Literal["cert", "merits", "cert-docket-only", "interim"] = Field(
+        description="`cert`: cert-form petitions labeled from their questions presented, "
+        "whatever their disposition. `merits`: those of them the Court granted. "
+        "`cert-docket-only`: cert-form petitions with no stored questions, labeled from "
+        "their docket and in neither of the first two. `interim`: labeled emergency "
+        "applications"
     )
-    vocabulary: Literal["qp-topic-v0", "qp-topic-v1"] = Field(
+    vocabulary: Literal["qp-topic-v0", "qp-topic-v1", "qp-topic-v2"] = Field(
         description="The labels artifact the stage is read from: the petitions' `qp-topic-v0` "
-        "labels, or the applications' `qp-topic-v1` ones. v1 keeps every v0 label and petition "
-        "boundary, so the two share one label set"
+        "labels, the applications' `qp-topic-v1` ones, or the docket-read petitions' "
+        "`qp-topic-v2` ones. v1 and v2 keep every v0 label and petition boundary, so the "
+        "three share one label set"
     )
     cases: int = Field(ge=0, description="The stage's labeled cases, the shares' denominator")
     rows: int = Field(ge=0, description="Rows on hand behind `cases`, unweighted")
@@ -14087,8 +14196,8 @@ class DocketPackTopicMix(_Strict):
 
     stages: list[TopicMixStage] = Field(
         default_factory=list,
-        description="The stages a gate-passing labels artifact backs, in docket order: cert, "
-        "merits, interim",
+        description="The stages a gate-passing labels artifact backs: cert and merits from "
+        "the questions cut, cert-docket-only from the docket-read cut, then interim",
     )
 
 
@@ -14149,10 +14258,17 @@ class DocketPack(_Strict):
         description="The emergency-application topic distribution with its labeler provenance, "
         "present only once a gate-passing application labels artifact exists",
     )
+    petition_docket_topics: DocketPackPetitionDocketTopics | None = Field(
+        default=None,
+        description="The topic distribution of petitions with no stored questions, read from "
+        "their dockets, with its labeler provenance. A separate cut from `qp_topics`, never "
+        "pooled with it; present only once a gate-passing docket-read labels artifact exists",
+    )
     topic_mix: DocketPackTopicMix | None = Field(
         default=None,
         description="The share of labeled cases in each topic at each stage (cert, merits, "
-        "interim), read off the topic cuts above; None when neither labels artifact backs a cut",
+        "cert-docket-only, interim), read off the topic cuts above; None when no labels "
+        "artifact backs a cut",
     )
 
 

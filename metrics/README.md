@@ -3503,13 +3503,26 @@ the rendered table) and
   an application is labeled from its caption, docket entries and, where stored,
   its own filing rather than from questions presented, and its scope string
   counts the rows read from the docket alone, where `unclassifiable` is a rule
-  rather than a finding. A **topic mix by stage** then reads both cuts as
+  rather than a finding. The **petitions with no stored questions** get a
+  third cut from the `qp-topic-v2` docket-read labels file, labeled from the
+  caption, court below and docket entries. It shares no row with the
+  question-presented cut and is never summed with it: a petition labeled both
+  ways is counted under the label read from its questions. Its frame is the
+  petitions this project keeps a case directory for, filled newest Term first,
+  so its shares describe that selection as labeled so far and its scope
+  string says so (`docs/qp-topic.md`, *Petitions with no stored questions*).
+  A **topic mix by stage** then reads the cuts as
   shares: of the labeled cert petitions, of the labeled petitions granted
-  plenary review (a GVR recorded as such is left out), and of the labeled applications,
+  plenary review (a GVR recorded as such is left out), of the petitions
+  labeled from their docket (`cert-docket-only`), and of the labeled applications,
   each column a share of its own stage rather than of the docket and each with
-  its own scope string. The committed copy of the document names the missing
-  distribution among its gaps until someone runs `fedcourts docket` where the
-  corpus is pulled — it is on demand, on no schedule. The document names the other statistics it
+  its own scope string. That third cut is the one section of the pack whose
+  population is this project's own listing rather than a docket population,
+  which is why its base rates are not the docket's; it still carries no claim
+  about a forecast. The weekly metrics refresh runs `fedcourts docket`, so the
+  committed copy follows the labels files `main` holds; a copy with no
+  gate-passing question-presented labels behind it names the missing
+  distribution among its gaps. The document names the other statistics it
   cannot yet compute the same way (summary reversals, which have a disposition
   label no resolver mints — `Outcome.disposition_route` marks the class on a
   resolving grant, but that marker feeds no published cut, so the pack's

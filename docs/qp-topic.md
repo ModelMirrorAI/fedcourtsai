@@ -49,7 +49,8 @@ Of the machinery this document contracts for on the petition frame, everything
 up to the labels artifact exists (the application frame's state is in
 *Applications* below, and the docket-only input for a petition with no stored
 questions, of which the extract, the reference block, the extract and
-measurement commands and the run mode exist and no labels file, is in its own
+measurement commands, the run mode and the docket pack's cut exist and whose
+labels file accrues on dispatch, is in its own
 section): the vocabulary, the reference set (all three blocks), the labeling
 prompt (`.github/prompts/qp-topic-label.md`), the extract and measurement
 commands (`fedcourts qp-corpus` / `fedcourts qp-topics`), the shadow rules
@@ -66,11 +67,15 @@ accrues one batch a run, so the cut renders wherever a checkout holds it and
 the regenerated pack in its own PR; a committed `metrics/docket.md`
 older than that run still carries the gap bullet. The pack renders the application frame's
 topic cut beside it from the application labels file on the same terms (see
-*Applications*), and a topic mix by stage summarizes both: the share of the
-labeled cert petitions, of the labeled petitions granted plenary review, and of
+*Applications*), and the docket-only petition frame's from its own labels
+file, as a third cut (see *Petitions with no stored questions*). A topic mix by
+stage summarizes them: the share of the
+labeled cert petitions, of the labeled petitions granted plenary review, of
+the petitions labeled from their docket, and of
 the labeled applications under each primary label, one column per stage and
-each column with its own scope string, since the three are covered to very
-different depths and the application column is read from different inputs. The
+each column with its own scope string, since the four are covered to very
+different depths and the docket-only petition and application columns are read
+from different inputs. The
 publication bar the reference section sets is **not** enforced by the cut's
 code and cannot be: whether a
 labeler has covered the supplement block is a property of the labeling run's
@@ -606,9 +611,11 @@ soon as the lane labels it (`pipeline.application_policy`).
 
 A petition's questions are fetched when it is queued for a forecast, so most
 docketed petitions hold none and the text-only contract has nothing to read
-on them. Every published petition label is read under that contract. What
+on them. Every label in `qp-topics.json` is read under that contract. What
 exists for the rest is an extract, a reference block, the two commands
-that cut and measure a batch and a run mode that labels one, built for a
+that cut and measure a batch, a run mode that labels one, a labels file of
+its own and the two published cuts that read it, each apart from the
+question-presented figures, built for a
 labeling design in which a petition's label is read from the stored questions
 where the questions-presented extract reads them and from the docket
 otherwise, each label stamped with its input and agreement measured per
@@ -704,6 +711,52 @@ drops it from this frame from then on, and its row here stays. A reader that
 pools the two files takes the `qp-topics.json` label where both exist, and
 reports the docket-read rows apart.
 
+**The docket pack's cut.** `fedcourts docket` renders these labels as a
+section of their own, *Cert petitions with no stored questions by topic, read
+from the docket*, from a gate-passing labels file, and as a `cert-docket-only`
+column of the topic mix by stage. Neither is added to the question-presented
+section or to the `cert` and `merits` columns: a petition the published
+question-presented cut labels is counted there and left out here, the pack
+carries how many were, and no figure in the pack sums the two. A
+question-presented labels file that is absent or below its gate publishes no
+label, so it takes no row out of this cut, and the forecasts-by-topic cut
+reads the pair the same way. The section's
+scope string says what a share from it can bear:
+
+- The frame is a selection. It is the petitions with a committed case
+  directory that hold no stored questions, so the section's in-scope count is
+  not its frame, most in-scope rows were never labelable here, and no
+  weighting recovers the docket. The string states the newest batch's own
+  count of the frame and the labeled rows the artifact then held, at that
+  batch's corpus vintage. This frame gains a petition when one is listed and
+  loses one when its questions are stored, while the labeled row stays in the
+  file, so the labeled rows are not a part of the frame count: the share is
+  stated as a ceiling and left out once the file holds more rows than the
+  frame.
+- The fill is ordered. The reference block rides in every batch and the rest
+  is filled newest Term first, so until the frame is labeled out the mix is
+  weighted toward the newest Terms and the block, and a Term the fill has not
+  reached holds only its block rows or none. The string states the
+  reference-member count and the count filled newest Term first, and no
+  over-representation factor, because an ordered fill has no
+  inclusion rate to take a ratio of. It carries the campaign caveat of *The
+  coverage caveat* too.
+- `unclassifiable` is a rule on a thin docket, and how much a docket holds
+  before the Court acts tracks how the petition fared, so the disposition
+  split across buckets is partly a split on docket thickness and the section's
+  base-rate column is not comparable to the other sections'. The topic mix
+  prints a subject-bearing companion column for this stage on the terms the
+  interim one has.
+- The agreement figure under the table is the gate's reading against the
+  block, printed so the gate can be audited and not yet quotable, for the
+  reasons the reference block's paragraph above gives. The labels the block
+  cannot measure are named under it, the six it holds no row for among them
+  wherever one publishes a bucket.
+- A difference between the `cert` and `cert-docket-only` columns is not a
+  difference in subject between petitions with and without stored questions:
+  the frames are chosen on different terms, and a caption and docket entries
+  name some subjects far more readily than others.
+
 **The run mode.** `qp-topic-label-petition-dockets` on `run-analytics` is the
 labeling lane's jobs over this frame: the same extract job, review hold,
 agent fences, measure step, spend record and publish job as the petition
@@ -712,8 +765,8 @@ mode, with the frame, the labels file's name and the fixed branch
 only, with no cron. The labeler reads the labeling prompt's section for this
 frame. The frame has no replicate mode, so the gate it is held to is the one
 the petition and application replicates were read on, and no replicate
-series stands behind it here. Until a run clears the gate and its PR merges, no labels file is
-committed and no label read from a petition's docket is published. The labels
+series stands behind it here. A run below the gate writes nothing, so the
+committed labels file holds only batches that cleared it. The labels
 file's place in the disclosure exception is argued in *The reference set*.
 
 ## The reference set
@@ -1356,6 +1409,16 @@ how are we doing, by subject?" across the cert, interim and merits moments.
   takes the `qp-topic-v1` label from `qp-topics-applications.json`. Both join
   on `case_id`. A labels artifact whose recorded agreement is below the
   publication gate is not read, just as the docket pack skips one.
+- **A docket-read label is a row of its own.** A cert or merits forecast whose
+  petition holds no `qp-topics.json` label takes the `qp-topic-v2` label read
+  from its docket, where `qp-topics-petition-dockets.json` holds one, and is
+  reported under the `petition-dockets` frame: its own rows, after the
+  moment's question-presented rows, so a topic can appear once under each
+  frame. The two are never summed. A case labeled both ways is counted under
+  its question-presented label alone, so adding the docket-read file moves
+  forecasts out of the `unlabeled` row and changes no other row. Each
+  moment's labeled share stays the question-presented one, with the count of
+  docket-read events beside it.
 - **Nothing is dropped.** A forecast whose case carries no label is counted in
   an `unlabeled` row beside the topics, so a moment's rows sum to its whole
   forecast population, and the cut reports each moment's labeled share of its
@@ -1383,6 +1446,17 @@ how are we doing, by subject?" across the cert, interim and merits moments.
   record's Brier skill is scored against the band's base rate. A figure lifted
   out of the cut keeps that caveat with it. The application frame's string
   also says that a docket-only label reads thin dockets as much as subject.
+  The docket-read petition frame's says that too, and in place of the
+  unlabeled-row clause says that a forecast with neither label sits in the
+  petition frame's unlabeled row and that its labeling frame is filled newest
+  Term first, so which forecasts carry a docket-read label is not random. It
+  adds that nothing measures whether a docket-read label is the label the
+  questions would have drawn, that a case labeled both ways is counted under
+  its question-presented label, that the agreement figure is not quotable
+  because the block's raters share the labeler's model, and that a record on
+  these rows reads docket thickness as much as the predictor, since a thin
+  docket tracks the outcome and a docket-read label can rest on entries later
+  than the forecast.
 
 The cut is **descriptive only**. Nothing is scored on topic, no board conditions
 on it, and it carries no rank, no paired comparison and no topic baseline. A
