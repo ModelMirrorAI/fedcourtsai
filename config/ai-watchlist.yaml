@@ -326,6 +326,7 @@ state_cases:
     added: 2026-11-29
     entries:
       - {date: 2026-09-29, kind: complaint}
+      - {date: 2026-11-23, kind: motion, motion: dismiss}
 
   - name: Raine v. OpenAI
     court: ca-super-sf
@@ -347,3 +348,35 @@ state_cases:
     added: 2026-11-30
     entries:
       - {date: 2026-11-16, kind: complaint}
+
+  - name: Irreplaceable Education Fund v. Anthropic
+    court: ca-super-sf
+    case_number: "CGC-26-642922"
+    category: product-liability
+    why: Four nonprofits' unfair-competition claims asking the court to bar five developers from building or deploying more capable AI models.
+    developers: [Anthropic, Google, Meta, OpenAI, xAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-11-12, kind: complaint}
+
+  - name: OpenAI ChatGPT product cases (JCCP 5431)
+    court: ca-super-sf
+    case_number: "CJC-25-005431"
+    category: product-liability
+    why: The coordination proceeding for the wrongful-death and product-defect suits over ChatGPT, where the coordinated cases' pleadings and motions are filed.
+    developers: [OpenAI, Microsoft]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-07, kind: complaint}
+      - {date: 2026-11-18, kind: complaint}
+      - {date: 2026-12-01, kind: motion, motion: dismiss}
+
+  - name: Wan v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-26-642471"
+    category: product-liability
+    why: Wrongful-death claims over medication advice ChatGPT gave, filed as an add-on to the coordinated ChatGPT cases.
+    developers: [OpenAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-27, kind: complaint}
