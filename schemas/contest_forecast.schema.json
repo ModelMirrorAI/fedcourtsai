@@ -15,6 +15,11 @@
           "title": "Event Id",
           "type": "string"
         },
+        "forecast_exposure": {
+          "description": "Whether the cell's `flags.json` discloses a `forecast-exposure` note: someone else's forecast of the case surfaced while it worked",
+          "title": "Forecast Exposure",
+          "type": "boolean"
+        },
         "judgment": {
           "anyOf": [
             {
@@ -49,7 +54,8 @@
         "run_id",
         "clock",
         "probability_disturbed",
-        "judgment"
+        "judgment",
+        "forecast_exposure"
       ],
       "title": "ContestInput",
       "type": "object"
@@ -77,6 +83,40 @@
           },
           "title": "Inputs",
           "type": "array"
+        },
+        "match": {
+          "anyOf": [
+            {
+              "enum": [
+                "clean",
+                "approximate",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the question's resolution lines up with the ledger's binary, as the mapping records it: an `approximate` number carries the mapping's caveat",
+          "title": "Match"
+        },
+        "mixed_moments": {
+          "description": "Whether the inputs sit on different merits moments, so the number blends reads taken at different points of the case",
+          "title": "Mixed Moments",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The mapping's note on why the match is what it is",
+          "title": "Note"
         },
         "percent_yes": {
           "anyOf": [
@@ -111,7 +151,14 @@
           "type": "string"
         },
         "status": {
-          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (no clean match on the ledger), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs) or `resolved` (a merits outcome is committed)",
+          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs) or `resolved` (a merits outcome is committed)",
+          "enum": [
+            "forecast",
+            "unreviewed",
+            "unmapped",
+            "too-few-forecasts",
+            "resolved"
+          ],
           "title": "Status",
           "type": "string"
         },
@@ -122,13 +169,17 @@
         "yes_when": {
           "anyOf": [
             {
+              "enum": [
+                "disturbed",
+                "undisturbed"
+              ],
               "type": "string"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Which side of the ledger's binary the question's Yes is: `disturbed` or `undisturbed`; null where the question is unmapped",
+          "description": "Which side of the ledger's binary the question's Yes is; null where the mapping names none",
           "title": "Yes When"
         }
       },
@@ -138,9 +189,12 @@
         "case_id",
         "status",
         "yes_when",
+        "match",
+        "note",
         "probability_yes",
         "percent_yes",
-        "inputs"
+        "inputs",
+        "mixed_moments"
       ],
       "title": "ContestQuestionForecast",
       "type": "object"
@@ -169,7 +223,7 @@
       "type": "array"
     },
     "rule": {
-      "description": "The registered aggregation rule the numbers were built under",
+      "description": "The name of the aggregation rule the numbers were built under",
       "title": "Rule",
       "type": "string"
     },

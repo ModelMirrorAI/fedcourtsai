@@ -4,15 +4,17 @@ A separate product from the canonical ledger. A contest question is mapped by
 hand to a ledger case (``config/contest.yaml``), and its number is combined
 from the predictors' committed merits forecasts of that case under one fixed
 rule (:data:`CONTEST_RULE`). Nothing here is a predictor: the output is never
-scored, ranked or read by any board, and it reads nothing from the contest
-site, so no other participant's forecast can reach a number.
+scored, ranked or read by any board. The build reads nothing from the contest
+site. Its inputs are forward cells, which are instructed not to seek another
+forecast of their case and to disclose one that surfaces; that is a disclosure
+rule rather than a barrier, so each input carries its cell's disclosure.
 
 The ledger forecasts **P(the judgment below is disturbed)**; a contest question
 asks about a holding. The mapping therefore says which side of that binary the
 question's Yes is (:class:`YesWhen`) and how well the two line up
 (:class:`MatchQuality`), and a question enters the forecast only once a person
-has reviewed its mapping. A question with no clean match is listed with no
-number rather than forced onto the binary.
+has reviewed its mapping. A question reviewed as ``match: none`` is listed with
+no number rather than forced onto the binary.
 
 Ledger-only and offline: a rebuild over an unchanged ledger and mapping
 reproduces the artifact byte for byte, so the commit that lands it is the
@@ -26,17 +28,21 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
 from pathlib import Path
-from typing import Final, Self
+from typing import Final, Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .integrity import cell_clock
 from .paths import CasePaths
+from .pipeline import moments as moment_registry
 from .schemas import (
+    AgentFlags,
     ContestForecast,
     ContestInput,
     ContestQuestionForecast,
+    FlagCategory,
+    Moment,
     PredictableEvent,
     Prediction,
     Stage,
@@ -44,7 +50,7 @@ from .schemas import (
 from .serialize import read_model
 from .voids import is_voided
 
-#: The aggregation rule's registered name, stamped on every artifact. The rule:
+#: The aggregation rule's name, stamped on every artifact. The rule:
 #: each predictor's forecast of a case is its newest run, by harness clock, on
 #: the latest-opened merits moment it forecast; the contest number is the unweighted mean of
 #: those probabilities across the predictors that hold one, taken on the
@@ -93,7 +99,7 @@ class ContestQuestion(BaseModel):
     question: str | None = None
     resolution: str | None = None
     source_url: str | None = None
-    case_id: str | None = None
+    case_id: str | None = Field(default=None, pattern=r"^[a-z0-9]+/[0-9]+$")
     yes_when: YesWhen | None = None
     match: MatchQuality | None = None
     # Set by the person who read the question's wording and resolution text
@@ -105,8 +111,11 @@ class ContestQuestion(BaseModel):
     def _a_reviewed_row_is_complete(self) -> Self:
         if not self.reviewed:
             return self
-        if self.question is None or self.match is None:
-            raise ValueError(f"{self.id}: a reviewed question carries its wording and a match")
+        if self.question is None or self.resolution is None or self.match is None:
+            raise ValueError(
+                f"{self.id}: a reviewed question carries its wording, its resolution "
+                "text and a match"
+            )
         mapped = self.case_id is not None and self.yes_when is not None
         if (self.match != MatchQuality.NONE) != mapped:
             raise ValueError(
@@ -140,7 +149,10 @@ def load_contests(config_root: Path) -> list[Contest]:
     if not path.exists():
         return []
     data = yaml.safe_load(path.read_text()) or {}
-    return [Contest.model_validate(row) for row in data.get("contests", [])]
+    contests = [Contest.model_validate(row) for row in data.get("contests", [])]
+    if len({contest.id for contest in contests}) != len(contests):
+        raise ValueError(f"{path}: duplicate contest id")
+    return contests
 
 
 def forecast_path(data_root: Path, contest_id: str) -> Path:
@@ -153,29 +165,57 @@ def _case_paths(data_root: Path, case_id: str) -> CasePaths:
     return CasePaths(data_root, court_id, int(docket))
 
 
-def _merits_events(case: CasePaths) -> dict[str, date]:
-    """The case's committed merits-stage events and the day each opened, by event id.
+#: The merits moments in the order a docket walks them, for a same-day tie.
+_MERITS_MOMENT_ORDER: Final = (Moment.grant, Moment.briefed, Moment.argued)
 
-    An event recording no opening day sorts before every dated one.
+type _MomentKey = tuple[date, int, str]
+
+
+class ContestMappingError(ValueError):
+    """A reviewed mapping names a case the ledger does not hold."""
+
+
+def _moment_rank(event_id: str) -> int:
+    """Where a merits event sits in the stage progression; ``-1`` for an undeclared one."""
+    spec = moment_registry.spec_for(event_id)
+    if spec is None or spec.moment not in _MERITS_MOMENT_ORDER:
+        return -1
+    return _MERITS_MOMENT_ORDER.index(spec.moment)
+
+
+def _merits_events(case: CasePaths) -> dict[str, _MomentKey]:
+    """The case's committed merits-stage events, each with the key it is ordered on.
+
+    The day the event opened, then the stage progression, then the event id, so
+    the order is total and two moments opened on one day keep docket order. An
+    event recording no opening day sorts before every dated one.
     """
-    events: dict[str, date] = {}
+    events: dict[str, _MomentKey] = {}
     for path in sorted(case.events_dir.glob("*/event.yaml")):
         event = read_model(path, PredictableEvent)
         if event.stage == Stage.merits:
-            events[path.parent.name] = event.opened_at or date.min
+            event_id = path.parent.name
+            events[event_id] = (event.opened_at or date.min, _moment_rank(event_id), event_id)
     return events
 
 
+def _discloses_exposure(flags_file: Path) -> bool:
+    """Whether a cell's ``flags.json`` carries a ``forecast-exposure`` note."""
+    if not flags_file.is_file():
+        return False
+    flags = read_model(flags_file, AgentFlags).flags
+    return any(flag.category == FlagCategory.forecast_exposure for flag in flags)
+
+
 def _newest_inputs(
-    case: CasePaths, events: dict[str, date], predictors: set[str]
+    case: CasePaths, events: dict[str, _MomentKey], predictors: set[str]
 ) -> list[ContestInput]:
     """Each predictor's newest merits-stage prediction of the case, by predictor id.
 
-    Newest is the latest-opened moment the predictor forecast, then the newest
-    run on it by :func:`fedcourtsai.integrity.cell_clock`: a late re-run of an
-    earlier moment reads less of the case than the later moment's cell, so it
-    never replaces one. A tie goes to the later (event, run) in path order, so
-    the pick is total.
+    Newest is the latest moment the predictor forecast, then the newest run on
+    it by :func:`fedcourtsai.integrity.cell_clock`: a late re-run of an earlier
+    moment reads less of the case than the later moment's cell, so it never
+    replaces one. A clock tie goes to the later run id, so the pick is total.
     """
     runs: dict[str, list[tuple[str, str, Prediction]]] = defaultdict(list)
     for event_id in events:
@@ -190,7 +230,7 @@ def _newest_inputs(
     for predictor_id in sorted(runs):
         event_id, run_id, prediction = max(
             runs[predictor_id],
-            key=lambda run: (events[run[0]], cell_clock(run[2]), run[0], run[1]),
+            key=lambda run: (events[run[0]], cell_clock(run[2]), run[1]),
         )
         inputs.append(
             ContestInput(
@@ -200,6 +240,9 @@ def _newest_inputs(
                 clock=cell_clock(prediction),
                 probability_disturbed=prediction.probability,
                 judgment=prediction.judgment,
+                forecast_exposure=_discloses_exposure(
+                    case.event(event_id).prediction_flags(predictor_id, run_id)
+                ),
             )
         )
     return inputs
@@ -208,8 +251,8 @@ def _newest_inputs(
 def percent_to_enter(probability: float) -> int:
     """A probability as the whole percentage to enter: half up, held inside 1-99.
 
-    The bound keeps rounding from turning an uncertain mean into a certain
-    entry: 0 or 100 would be a claim no input made.
+    The bound caps an entry at 1 and 99 whatever the inputs, so it only ever
+    moves a number inward and no entry claims certainty.
     """
     percent = int((Decimal(str(probability)) * 100).quantize(Decimal(1), rounding=ROUND_HALF_UP))
     return min(99, max(1, percent))
@@ -219,7 +262,9 @@ def _question_forecast(
     question: ContestQuestion, *, data_root: Path, predictors: set[str]
 ) -> ContestQuestionForecast:
     def row(
-        status: str, inputs: list[ContestInput], probability: float | None = None
+        status: Literal["forecast", "unreviewed", "unmapped", "too-few-forecasts", "resolved"],
+        inputs: list[ContestInput],
+        probability: float | None = None,
     ) -> ContestQuestionForecast:
         return ContestQuestionForecast(
             question_id=question.id,
@@ -227,9 +272,12 @@ def _question_forecast(
             case_id=question.case_id,
             status=status,
             yes_when=question.yes_when,
-            probability_yes=probability,
+            match=question.match,
+            note=question.note,
+            probability_yes=round(probability, 6) if probability is not None else None,
             percent_yes=percent_to_enter(probability) if probability is not None else None,
             inputs=inputs,
+            mixed_moments=len({item.event_id for item in inputs}) > 1,
         )
 
     if not question.reviewed:
@@ -237,6 +285,10 @@ def _question_forecast(
     if question.case_id is None or question.yes_when is None:
         return row("unmapped", [])
     case = _case_paths(data_root, question.case_id)
+    if not case.events_dir.is_dir():
+        raise ContestMappingError(
+            f"{question.id}: the ledger holds no case {question.case_id} under {data_root}"
+        )
     events = _merits_events(case)
     inputs = _newest_inputs(case, events, predictors)
     if any(
@@ -248,7 +300,7 @@ def _question_forecast(
         return row("too-few-forecasts", inputs)
     disturbed = sum(item.probability_disturbed for item in inputs) / len(inputs)
     yes = disturbed if question.yes_when == YesWhen.DISTURBED else 1 - disturbed
-    return row("forecast", inputs, round(yes, 6))
+    return row("forecast", inputs, yes)
 
 
 def build_contest_forecast(
@@ -270,7 +322,8 @@ def forecast_changes(previous: ContestForecast | None, current: ContestForecast)
     """One line per question whose number to enter differs from ``previous``'s.
 
     The note a refresh carries: a new number, a moved one with its change in
-    percentage points, and a withdrawn one with the status that withdrew it.
+    percentage points and the predictors behind it, and a withdrawn one with
+    the status that withdrew it.
     """
     before = {row.question_id: row for row in previous.questions} if previous is not None else {}
     lines: list[str] = []
@@ -279,13 +332,20 @@ def forecast_changes(previous: ContestForecast | None, current: ContestForecast)
         old_percent = old.percent_yes if old is not None else None
         if row.percent_yes == old_percent:
             continue
+        n = f"{len(row.inputs)} predictor(s)"
         if row.percent_yes is None:
             lines.append(f"{row.question_id}: {old_percent}% -> no entry ({row.status})")
         elif old_percent is None:
-            lines.append(f"{row.question_id}: new entry {row.percent_yes}%")
+            lines.append(f"{row.question_id}: new entry {row.percent_yes}% ({n})")
         else:
             lines.append(
                 f"{row.question_id}: {old_percent}% -> {row.percent_yes}% "
-                f"({row.percent_yes - old_percent:+d} points)"
+                f"({row.percent_yes - old_percent:+d} points, {n})"
             )
+    kept = {row.question_id for row in current.questions}
+    lines.extend(
+        f"{question_id}: {old.percent_yes}% -> no entry (dropped from the mapping)"
+        for question_id, old in before.items()
+        if question_id not in kept and old.percent_yes is not None
+    )
     return lines

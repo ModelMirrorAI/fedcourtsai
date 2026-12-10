@@ -11,7 +11,8 @@
 #   case_id:    the ledger case whose merits forecasts answer it
 #   yes_when:   disturbed | undisturbed. The ledger forecasts P(the judgment
 #               below is disturbed); this says which side the question's Yes is
-#   match:      clean | approximate | none (none = listed, no number)
+#   match:      clean | approximate | none (none = listed, no number;
+#               approximate = a number, with this row's note beside it)
 #   reviewed:   true once a person has read the wording and resolution text
 #               against the case. A row is a proposal, with no number, until then
 #   note:       why the match is what it is

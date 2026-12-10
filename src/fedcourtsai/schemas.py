@@ -18268,6 +18268,10 @@ class ContestInput(_Strict):
         description="The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a "
         "reviewer can see where the predicted disposition and a question's wording part ways"
     )
+    forecast_exposure: bool = Field(
+        description="Whether the cell's `flags.json` discloses a `forecast-exposure` note: "
+        "someone else's forecast of the case surfaced while it worked"
+    )
 
 
 class ContestQuestionForecast(_Strict):
@@ -18276,16 +18280,21 @@ class ContestQuestionForecast(_Strict):
     question_id: str
     title: str
     case_id: str | None = Field(description="The ledger case the question maps to, if any")
-    status: str = Field(
+    status: Literal["forecast", "unreviewed", "unmapped", "too-few-forecasts", "resolved"] = Field(
         description="`forecast` (a number to enter), `unreviewed` (the mapping awaits its "
-        "hand review), `unmapped` (no clean match on the ledger), `too-few-forecasts` "
+        "hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` "
         "(fewer predictors hold a merits forecast than the rule needs) or `resolved` "
         "(a merits outcome is committed)"
     )
-    yes_when: str | None = Field(
-        description="Which side of the ledger's binary the question's Yes is: "
-        "`disturbed` or `undisturbed`; null where the question is unmapped"
+    yes_when: Literal["disturbed", "undisturbed"] | None = Field(
+        description="Which side of the ledger's binary the question's Yes is; null where "
+        "the mapping names none"
     )
+    match: Literal["clean", "approximate", "none"] | None = Field(
+        description="How the question's resolution lines up with the ledger's binary, as "
+        "the mapping records it: an `approximate` number carries the mapping's caveat"
+    )
+    note: str | None = Field(description="The mapping's note on why the match is what it is")
     probability_yes: float | None = Field(
         ge=0, le=1, description="The aggregate P(Yes); null unless `status` is `forecast`"
     )
@@ -18297,6 +18306,10 @@ class ContestQuestionForecast(_Strict):
     )
     inputs: list[ContestInput] = Field(
         description="Each predictor's newest merits-stage forecast of the case, by predictor id"
+    )
+    mixed_moments: bool = Field(
+        description="Whether the inputs sit on different merits moments, so the number "
+        "blends reads taken at different points of the case"
     )
 
     @model_validator(mode="after")
@@ -18320,7 +18333,7 @@ class ContestForecast(_Strict):
 
     schema_version: Literal["1.0"] = SCHEMA_VERSION
     contest_id: str
-    rule: str = Field(description="The registered aggregation rule the numbers were built under")
+    rule: str = Field(description="The name of the aggregation rule the numbers were built under")
     predictors: list[str] = Field(description="The predictor ids the rule combined, sorted")
     questions: list[ContestQuestionForecast]
 

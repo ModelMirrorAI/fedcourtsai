@@ -28,30 +28,55 @@ asks whether the Court will reach a stated holding, so each row records:
 - `reviewed`: set once a person has read the wording and the resolution text
   against the case. Until then the row is a proposal and gets no number.
 
-A question with no clean match stays in the file with `match: none`. It is
-listed on the forecast with no number, never forced onto the binary.
+A question no ledger forecast answers stays in the file with `match: none`. It
+is listed on the forecast with no number, never forced onto the binary. An
+`approximate` question does get a number, and its row carries the match and the
+mapping's note so the caveat travels with it.
+
+A reviewed row also carries the contest's `resolution` text, since that is
+where the treatment of a vacatur and remand, a dismissal or a partial reversal
+is stated.
 
 ## The rule
 
 The aggregation rule is `contest-mean-v1` (`fedcourtsai.contest.CONTEST_RULE`),
-fixed before the first entry and not tuned on contest results:
+set before the first entry and not tuned on contest results:
 
 1. Each SCOTUS predictor's forecast of a case is its newest run, by harness
-   clock, on the latest-opened merits moment it forecast. A late re-run of an
-   earlier moment never replaces a later moment's cell.
+   clock, on the latest merits moment it forecast. Moments are ordered by the
+   day they opened, then by the stage progression (grant, briefed, argued). A
+   late re-run of an earlier moment never replaces a later moment's cell.
 2. The contest number is the unweighted mean of those probabilities across the
    predictors that hold one, taken on the question's Yes side.
 3. A number needs at least two predictors.
-4. The percentage to enter is that mean rounded half up to a whole percent and
-   held inside 1 to 99, so rounding never turns an uncertain mean into a
-   certain entry. Nothing else moves a number toward either end.
+4. The percentage to enter is that mean rounded half up to a whole percent on
+   the Yes side and held inside 1 to 99. The bound only moves a number inward,
+   and nothing else moves one toward either end.
 
 A change to any part of the rule is a new rule name, and the artifact carries
 the name it was built under.
 
+What the rule reads:
+
+- **Every committed run is eligible**, whatever its process stamp: unstamped,
+  shakedown and de-counted runs included, in either mode. The number is a
+  current read of the case, not a scored figure, so no counting window applies.
+- **The roster** is the enabled SCOTUS predictors in `config/predictors.yaml`
+  when the build runs, so a roster change moves numbers under the same rule
+  name.
+- **The latest moment is per predictor.** Where one predictor has not forecast
+  the newest moment, its earlier-moment read is averaged with the others'
+  later ones rather than dropped, and the row says so (`mixed_moments`).
+- **A committed merits outcome withdraws the number**: any merits event of the
+  case with an `outcome.json`, other than a voided event, whose outcome
+  describes another petition.
+
 The build reads `config/contest.yaml`, `config/predictors.yaml` and
-`data/cases/`. It reads nothing from the contest site, so neither the crowd
-forecast nor any other participant's forecast can reach a number.
+`data/cases/`, and nothing from the contest site. Its inputs are forward cells,
+which may retrieve from the web; they are instructed not to seek another
+forecast of their case and to disclose one that surfaces. That is a disclosure
+rule, not a barrier, so each input carries whether its cell disclosed one
+(`forecast_exposure`) for the reviewer to weigh before entering a number.
 
 ## The artifact
 
@@ -64,17 +89,24 @@ forecast nor any other participant's forecast can reach a number.
 | --- | --- |
 | `forecast` | A number to enter: `probability_yes` and `percent_yes`. |
 | `unreviewed` | The mapping awaits its hand review. |
-| `unmapped` | Reviewed, with no clean match on the ledger. |
+| `unmapped` | Reviewed as `match: none`: no ledger forecast answers it. |
 | `too-few-forecasts` | Fewer than two predictors hold a merits forecast of the case. |
 | `resolved` | A merits outcome is committed for the case. |
 
 Each row lists the cells its number came from: predictor, event, run, harness
 clock, the cell's P(disturbed) and its `judgment` label, which shows a reviewer
 where a predicted disposition (a vacatur and remand, say) and the question's
-wording part ways. The file carries no clock of its own, so a
+wording part ways. P(disturbed) counts a vacatur and remand as disturbed, and a
+question asking for a stated holding may not. The file carries no clock of its own, so a
 rebuild over an unchanged ledger and mapping reproduces it byte for byte, and
 the commit that lands it is the record of when a number existed. A number is
 committed before it is entered on the contest site, and entry there is by hand.
+
+The file sits under `data/`, which a predict or evaluate cell's checkout
+carries, and it lists each predictor's probability for cases that still have
+moments to forecast. A cell forecasts independently of this project's other
+forecasts under its prompt contract; the file is not among the paths the cell
+workflows hide.
 
 The command also prints one line per number that differs from the file already
 at the output path, with the change in percentage points, which is the note a
