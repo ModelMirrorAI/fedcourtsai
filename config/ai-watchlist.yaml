@@ -347,3 +347,13 @@ state_cases:
     added: 2026-11-30
     entries:
       - {date: 2026-11-16, kind: complaint}
+
+  - name: Irreplaceable Education Fund v. Anthropic
+    court: ca-super-sf
+    case_number: "CGC-26-642922"
+    category: product-liability
+    why: Four nonprofits' unfair-competition claims asking the court to bar five developers from building or deploying more capable AI models.
+    developers: [Anthropic, Google, Meta, OpenAI, xAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-11-12, kind: complaint}
