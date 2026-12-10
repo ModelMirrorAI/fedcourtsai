@@ -24,48 +24,128 @@ contests:
     url: https://www.gjopen.com/challenges/146-scotusblog-2026-27-supreme-court-prediction-challenge
     questions:
       - id: suncor-boulder
-        title: Suncor Energy Inc. v. County Commissioners of Boulder County
+        title: "Suncor Energy Inc. v. County Commissioners of Boulder County"
+        question: "In Suncor Energy Inc. v. County Commissioners of Boulder County (Boulder), will the Supreme Court rule that Boulder's state-law tort claims in the case are preempted by federal law?"
         case_id: scotus/73274859
         yes_when: disturbed
+        match: approximate
+        note: "The court below held the claims not preempted, so a holding of preemption disturbs it. A judgment disturbed on another ground (jurisdiction, or a vacatur for a narrower preemption inquiry on remand) would not be a Yes."
       - id: johnson-congress
-        title: Johnson v. United States Congress
+        title: "Johnson v. United States Congress"
+        question: "In Johnson v. United States Congress, will the Supreme Court rule that the district court has jurisdiction to hear any of the claims regarding disability benefits brought by Floyd Johnson?"
         case_id: scotus/73279865
         yes_when: disturbed
+        match: approximate
+        note: "The court below held the district court without jurisdiction. A vacatur that leaves jurisdiction for the lower court to decide under a new test, or a reversal that leaves sovereign immunity to end the claims on remand, would disturb the judgment without a clear Yes."
       - id: beaird
-        title: Beaird v. United States
+        title: "Beaird v. United States"
+        question: "In Beaird v. US, will the Supreme Court rule that Stinson v. United States still correctly states the rule for deference that courts must give the Commentary of the Federal Sentencing Guidelines?"
         case_id: scotus/73277583
+        yes_when: undisturbed
+        match: approximate
+        note: "The court below applied Stinson, so reaffirming Stinson leaves its judgment standing. An affirmance that folds Kisor into Stinson, or one on a ground that does not reach the deference rule, would be undisturbed without a clear Yes."
       - id: st-mary-roy
-        title: St. Mary Catholic Parish v. Roy
+        title: "St. Mary Catholic Parish v. Roy"
+        question: "In St. Mary Catholic Parish v. Roy, will the Supreme Court rule that the Universal Preschool Program (UPK) is subject to strict scrutiny as to any parishes' Free Exercise Clause claims against the state?"
         case_id: scotus/73279026
         yes_when: disturbed
+        match: approximate
+        note: "The court below applied rational-basis review. A reversal that holds the program not generally applicable and remands for the tier of scrutiny, or that decides on another ground, would disturb the judgment without the strict-scrutiny holding the question names."
       - id: nielsen-watanabe
-        title: Nielsen v. Watanabe
+        title: "Nielsen v. Watanabe"
+        question: "In Nielsen v. Watanabe, will the Supreme Court rule that the US Court of Appeals for the 9th Circuit erred in recognizing Watanabe's cause of action under Bivens v. Six Unknown Named Agents of the Federal Bureau of Narcotics?"
         case_id: scotus/73278422
         yes_when: disturbed
+        match: clean
+        note: "The question asks whether the court below erred on the one issue presented, which is the ledger's binary."
       - id: jouppi-alaska
-        title: Jouppi v. Alaska
+        title: "Jouppi v. Alaska"
+        question: "In Jouppi v. Alaska, will the Supreme Court rule that the ordered forfeiture of Kenneth Jouppi's airplane for transporting beer to a \"dry village\" violated the Eighth and 14th Amendments' bar against excessive fines?"
         case_id: scotus/73275187
         yes_when: disturbed
+        match: none
+        note: "Proposed as no match. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive, and that is a likely way for the judgment to be disturbed."
       - id: viramontes-cook-county
-        title: Viramontes v. Cook County
+        title: "Viramontes v. Cook County and/or Grant v. Higgins"
+        question: "In Viramontes v. Cook County and/or Grant v. Higgins, will the Supreme Court rule that either the Cook County, IL, ordinance or Connecticut statutes banning or severely restricting the possession of AR-15 platforms and similar semiautomatic rifles violate the Second and 14th Amendments?"
         case_id: scotus/73275179
         yes_when: disturbed
+        match: approximate
+        note: "One question over two ledger cases; the number is read from Viramontes, the argued case, and Grant v. Higgins is scotus/73279009. A Yes in either case resolves the question, so one case read alone understates it. A vacatur for the lower court to apply a corrected test, or one on the county's suggestion of mootness, would disturb the judgment without a holding that either law is unconstitutional."
       - id: ipec-ferguson
-        title: International Partners for Ethical Care, Inc. v. Ferguson
+        title: "International Partners for Ethical Care, Inc. v. Ferguson"
+        question: "In International Partners for Ethical Care, Inc. v. Ferguson, will the Supreme Court rule that the petitioners (parents and/or organizations) may have standing to challenge Washington state laws that the parents contend may displace them from making decisions about the raising of their children with regard to \"gender transitions\"?"
         case_id: scotus/73280341
         yes_when: disturbed
+        match: approximate
+        note: "The court below held the petitioners without standing. \"May have standing\" appears to count a vacatur that reopens standing, which would make the match close; the resolution text decides that."
       - id: rnc-mi-familia-vota
-        title: Republican National Committee v. Mi Familia Vota
+        title: "Republican National Committee v. Mi Familia Vota"
+        question: "In Republican National Committee v. Mi Familia Vota, will the Supreme Court rule that Arizona may require voter-registration applicants to produce \"satisfactory evidence\" of US citizenship when registering with a state registration form?"
         case_id: scotus/73281056
         yes_when: disturbed
+        match: approximate
+        note: "The judgment below also holds the 90-day removal provision unlawful, and rests the citizenship ruling partly on a consent decree, so it can be disturbed on either of those without a holding that Arizona may require the evidence."
       - id: dhs-dvd
-        title: Department of Homeland Security v. D.V.D.
+        title: "Department of Homeland Security (DHS) v. D.V.D."
+        question: "In Department of Homeland Security (DHS) v. D.V.D., will the Supreme Court rule that DHS' policies governing \"third-country removals\" violate the Constitution or federal law?"
         case_id: scotus/9026000426
         yes_when: undisturbed
+        match: approximate
+        note: "The court below ruled against the policies, so a Yes leaves its judgment standing. A judgment disturbed on jurisdiction alone is a No either way, so the undisturbed side is close to the question."
       - id: grand-university-heights
-        title: Grand v. City of University Heights
+        title: "Grand v. City of University Heights"
+        question: "In Grand v. City of University Heights, will the Supreme Court rule that Daniel Grand's case against the city over its requirements for a special use permit to host religious events at his home may proceed?"
         case_id: scotus/73281006
         yes_when: disturbed
+        match: approximate
+        note: "The court below held most of his claims unripe. \"May proceed\" appears to count a vacatur that sends the case back to go forward. A vacatur that leaves ripeness or the city's mootness argument open on remand, or a disposal on mootness, would disturb the judgment without a clear Yes."
       - id: kian-florida
-        title: Kian v. Florida
+        title: "Kian v. Florida"
+        question: "In Kian v. Florida, will the Supreme Court rule that Hamed Kian's felony conviction violated the Sixth and 14th Amendments because he was not tried by a 12-person jury?"
         case_id: scotus/73282277
+        yes_when: disturbed
+        match: clean
+        note: "The court below affirmed the conviction by a six-person jury, and the question is the one issue presented."
+      - id: mullin-raices
+        title: "Mullin v. RAICES"
+        question: "In Mullin v. RAICES, will the Supreme Court rule that Presidential Proclamation 10888 and/or implementing guidance are lawful as to restricting access to asylum application procedures for certain persons illegally in the US?"
+        case_id: scotus/9026000239
+        yes_when: disturbed
+        match: approximate
+        note: "The court below ruled against the proclamation. A judgment disturbed on the remedy or on reviewability alone would not be a holding that the proclamation is lawful."
+      - id: doge-district-court
+        title: "US DOGE Service v. US District Court for the District of Columbia"
+        question: "In US DOGE Service v. US District Court for the District of Columbia, will the Supreme Court rule to fully affirm the July 2025 order from the US Court of Appeals for the DC Circuit regarding discovery requests made to the Department of Government Efficiency (DOGE) Service?"
+        case_id: scotus/73281386
+        yes_when: undisturbed
+        match: approximate
+        note: "\"Fully affirm\" is the judgment below left undisturbed. A dismissal as improvidently granted or an equally divided Court would leave it standing without a clear full affirmance; the resolution text decides those."
+      - id: blanche-ozurumba
+        title: "Blanche v. Ozurumba"
+        question: "In Blanche v. Ozurumba, will the Supreme Court rule that Ozurumba's work for the \"Unknown Gunmen\" constituted material support to a terrorist organization, thus making him ineligible for asylum in the US?"
+        case_id: scotus/73500246
+        yes_when: disturbed
+        match: approximate
+        note: "The court below ruled for Ozurumba. The Court could reject its legal standard and remand without itself ruling that his work was material support, which would disturb the judgment without a Yes."
+      - id: afef-montgomery
+        title: "Association for Education Fairness v. Montgomery County Board of Education"
+        question: "In Association for Education Fairness (AFEF) v. Montgomery County Board of Education (Board), will the Supreme Court rule that AFEF's lawsuit claiming discrimination against Asian students in the Board's program admission criteria may proceed?"
+        case_id: scotus/9026000012
+        yes_when: disturbed
+        match: approximate
+        note: "The court below ended the lawsuit. \"May proceed\" appears to count a vacatur that revives it; a vacatur for reconsideration under a new test would be less clear."
+      - id: rhoney-barbosa-da-cunha
+        title: "Rhoney v. Barbosa da Cunha"
+        question: "In Rhoney v. Barbosa da Cunha, will the Supreme Court rule that Barbosa da Cunha (Respondent), who was not legally admitted into the US, was entitled to a bond hearing during pending removal (aka deportation) proceedings?"
+        case_id: scotus/9026000104
+        yes_when: undisturbed
+        match: clean
+        note: "The court below held him entitled to a bond hearing, and the question is the one issue presented."
+      - id: doj-mcnutt
+        title: "Department of Justice v. McNutt"
+        question: "In Department of Justice v. McNutt, will the Supreme Court rule that the federal prohibition on the production of distilled spirits at home is unconstitutional?"
+        case_id: scotus/9026000204
+        yes_when: undisturbed
+        match: approximate
+        note: "The court below held the prohibition unconstitutional. An affirmance on a narrower ground, or a disposal on standing, would move the judgment and the question apart."
