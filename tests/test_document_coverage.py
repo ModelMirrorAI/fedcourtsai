@@ -34,6 +34,7 @@ from fedcourtsai.pipeline.documents import (
     KIND_DESCRIPTIONS,
     KIND_MERITS_BRIEF_PETITIONER,
     KIND_MERITS_REPLY_PETITIONER,
+    KIND_MERITS_REPLY_RESPONDENT,
     KIND_PETITION,
     KIND_SG_INVITED_BRIEF,
     TEXT_COVERAGE_KINDS,
@@ -306,6 +307,246 @@ def test_a_reply_after_the_grant_is_the_merits_reply_not_the_cert_reply() -> Non
     refs = _kinds(payload)
     assert refs[KIND_CERT_REPLY] == _REPLY_URL
     assert refs[KIND_MERITS_REPLY_PETITIONER] == "https://www.supremecourt.gov/merits-reply.pdf"
+
+
+# --- the merits reply named by its filer alone, and the sur-reply -----------------
+
+_GRANT: dict[str, Any] = {"Date": "Jun 01 2026", "Text": "Petition GRANTED.", "Links": []}
+_MERITS_OPENING = _entry(
+    "Jul 20 2026", "Brief for the petitioners filed.", url="https://www.supremecourt.gov/pet.pdf"
+)
+_MERITS_ANSWER = _entry(
+    "Aug 19 2026",
+    "Brief of respondent Coastal Freight Lines filed.  (Distributed)",
+    url="https://www.supremecourt.gov/resp.pdf",
+)
+_MERITS_REPLY_URL = "https://www.supremecourt.gov/merits-reply.pdf"
+_SUR_REPLY_URL = "https://www.supremecourt.gov/sur-reply.pdf"
+
+
+def _named_merits_reply_docket(
+    words: str, *above: Mapping[str, Any], **sides: list[str]
+) -> dict[str, Any]:
+    sides.setdefault("Petitioner", ["Acme Corp., et al."])
+    sides.setdefault("Respondent", ["Coastal Freight Lines"])
+    entries = above or (_MERITS_OPENING, _MERITS_ANSWER)
+    reply = _entry("Sep 18 2026", words, url=_MERITS_REPLY_URL)
+    return _served(_docket(_GRANT, *entries, reply), **sides)
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        # The Clerk's entry on a case granted from an application: the
+        # petitioner's served name and no side word.
+        "Reply of Acme Corp., et al. filed.  (Distributed)",
+        "Reply brief of Acme Corp., et al. filed.",
+        "Reply of Acme Corp., et al. submitted.",
+    ],
+)
+def test_a_reply_naming_the_petitioner_by_name_is_the_merits_reply(words: str) -> None:
+    refs = _kinds(_named_merits_reply_docket(words))
+    assert refs[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+    assert KIND_MERITS_REPLY_RESPONDENT not in refs
+    assert KIND_CERT_REPLY not in refs
+
+
+def test_a_named_merits_reply_is_read_on_a_docket_granted_from_an_application() -> None:
+    # The application above the grant closes the cert-stage by-name reading
+    # and not this one: the applicant's reply is spelled with "applicant".
+    payload = _served(
+        {
+            "CaseNumber": "26-426 ",
+            "ProceedingsandOrder": [
+                _STAY_APPLICATION,
+                _entry(
+                    "Mar 09 2026",
+                    "Reply of applicant Acme Corp., et al. filed.",
+                    url="https://www.supremecourt.gov/applicant-reply.pdf",
+                ),
+                {
+                    "Date": "Jun 01 2026",
+                    "Text": "Application (25A900) for stay presented to Justice Kagan and by "
+                    + "her referred to the Court is granted. The application is treated as a "
+                    + "petition for a writ of certiorari before judgment, and the petition is "
+                    + "granted.",
+                    "Links": [],
+                },
+                _MERITS_OPENING,
+                _MERITS_ANSWER,
+                _entry("Sep 18 2026", "Reply of Acme Corp., et al. filed.", url=_MERITS_REPLY_URL),
+            ],
+        },
+        Petitioner=["Acme Corp., et al."],
+        Respondent=["Coastal Freight Lines"],
+    )
+    assert _kinds(payload)[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+
+
+@pytest.mark.parametrize(
+    ("words", "sides"),
+    [
+        # The other side's paper under the same caption, and a name on both sides.
+        ("Reply of Coastal Freight Lines filed.", {}),
+        ("Reply of Acme Corp., et al. filed.", {"Respondent": ["Acme Corp."]}),
+        ("Reply of Acme Corp., et al. filed.", {"Other": ["Acme Corp."]}),
+        # A filer the docket does not serve, and a name inside a petitioner's.
+        ("Reply of Pilots Union filed.", {}),
+        ("Reply of Acme filed.", {"Petitioner": ["Acme Holdings Group"]}),
+        # Collateral practice, and a paper the Clerk did not take.
+        ("Reply of Acme Corp., et al. in support of motion for divided argument filed.", {}),
+        ("Reply of Acme Corp., et al. not accepted for filing. (To be resubmitted)", {}),
+        # A side word that is not the petitioner's.
+        ("Reply of applicant Acme Corp., et al. filed.", {}),
+        ("Reply of intervenor Acme Corp., et al. filed.", {}),
+    ],
+)
+def test_a_named_merits_reply_that_is_not_the_petitioners_is_not_selected(
+    words: str, sides: dict[str, list[str]]
+) -> None:
+    refs = _kinds(_named_merits_reply_docket(words, **sides))
+    assert KIND_MERITS_REPLY_PETITIONER not in refs
+    assert KIND_MERITS_REPLY_RESPONDENT not in refs
+
+
+def test_a_named_merits_reply_is_read_only_below_the_brief_it_answers() -> None:
+    # Before the respondent's brief a paper opening "Reply of" answers
+    # something else: a response on a motion, most often.
+    words = "Reply of Acme Corp., et al. filed."
+    early = _named_merits_reply_docket(words, _MERITS_OPENING)
+    assert KIND_MERITS_REPLY_PETITIONER not in _kinds(early)
+    # A Court-appointed amicus's brief is the brief defending the judgment too,
+    # and a respondent's brief posting no link is still the brief answered.
+    amicus = _entry(
+        "Aug 19 2026",
+        "Brief of Court-appointed amicus curiae in support of the judgment below filed.",
+        url="https://www.supremecourt.gov/amicus.pdf",
+    )
+    linkless: dict[str, Any] = {**_MERITS_ANSWER, "Links": []}
+    for answer in (amicus, linkless):
+        payload = _named_merits_reply_docket(words, _MERITS_OPENING, answer)
+        assert _kinds(payload)[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+
+
+def test_a_named_merits_reply_does_not_displace_the_sided_one() -> None:
+    sided = _entry(
+        "Sep 10 2026",
+        "Reply of petitioners Acme Corp., et al. filed.",
+        url="https://www.supremecourt.gov/sided.pdf",
+    )
+    payload = _named_merits_reply_docket(
+        "Reply of Acme Corp., et al. filed.", _MERITS_OPENING, _MERITS_ANSWER, sided
+    )
+    assert _kinds(payload)[KIND_MERITS_REPLY_PETITIONER] == "https://www.supremecourt.gov/sided.pdf"
+
+
+def test_a_named_merits_reply_is_not_read_on_a_consolidation_lead() -> None:
+    # A lead carries every member's filings, so a name on it places nothing.
+    words = "Reply of Acme Corp., et al. filed.  VIDED."
+    payload = {**_named_merits_reply_docket(words), "CaseNumber": "25-500 "}
+    assert _kinds(payload)[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+    payload["ProceedingsandOrder"].insert(2, _LEAD_CONSOLIDATION)
+    assert KIND_MERITS_REPLY_PETITIONER not in _kinds(payload)
+
+
+def test_a_members_own_named_merits_reply_is_kept_over_its_leads() -> None:
+    # A member's own entries are read against its own party lists, and the
+    # kind it holds is not borrowed.
+    member = {
+        **_named_merits_reply_docket("Reply of Acme Corp., et al. filed."),
+        "CaseNumber": "25-701 ",
+    }
+    lead = _served(
+        _docket(
+            _GRANT,
+            _entry(
+                "Sep 20 2026",
+                "Reply of petitioners Acme Corp., et al. filed.  VIDED.",
+                url="https://www.supremecourt.gov/lead-reply.pdf",
+            ),
+            number="25-500",
+        ),
+        Petitioner=["Acme Corp., et al."],
+        Respondent=["Coastal Freight Lines"],
+    )
+    refs = {ref.kind: ref.url for ref in select_documents(member, lead=lead)}
+    assert refs[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+
+
+def test_a_named_merits_reply_is_not_borrowed_from_a_lead() -> None:
+    lead = _named_merits_reply_docket("Reply of Acme Corp., et al. filed.  VIDED.")
+    member = _served(
+        _docket(_GRANT, number="25-701"),
+        Petitioner=["Acme Corp., et al."],
+        Respondent=["Coastal Freight Lines"],
+    )
+    refs = {ref.kind for ref in select_documents(member, lead=lead)}
+    assert KIND_MERITS_REPLY_PETITIONER not in refs
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        "Sur-reply of respondents Coastal Freight Lines, et al. filed.  (Distributed)",
+        "Surreply of respondent Coastal Freight Lines filed.",
+        "Sur-reply brief for the respondents filed.",
+    ],
+)
+def test_a_respondents_sur_reply_is_its_merits_reply(words: str) -> None:
+    payload = _docket(
+        _GRANT,
+        _MERITS_OPENING,
+        _MERITS_ANSWER,
+        _entry("Sep 18 2026", "Reply of petitioner Acme Corp. filed.", url=_MERITS_REPLY_URL),
+        _entry("Sep 28 2026", words, url=_SUR_REPLY_URL),
+    )
+    refs = _kinds(payload)
+    assert refs[KIND_MERITS_REPLY_PETITIONER] == _MERITS_REPLY_URL
+    assert refs[KIND_MERITS_REPLY_RESPONDENT] == _SUR_REPLY_URL
+
+
+def test_a_sur_reply_does_not_displace_the_sides_reply() -> None:
+    payload = _docket(
+        _GRANT,
+        _entry("Sep 18 2026", "Reply of respondent Coastal Freight Lines filed.", url=_REPLY_URL),
+        _entry(
+            "Sep 28 2026",
+            "Sur-reply of respondent Coastal Freight Lines filed.",
+            url=_SUR_REPLY_URL,
+        ),
+    )
+    assert _kinds(payload)[KIND_MERITS_REPLY_RESPONDENT] == _REPLY_URL
+
+
+@pytest.mark.parametrize(
+    "words",
+    [
+        # Collateral practice under the same word, verbatim in shape (21-404, 21-5592).
+        "Sur-reply in support of suggestion of mootness filed by respondents Washington, et al.",
+        "Sur-reply letter regarding respondents lodging proposal filed by petitioner.",
+        "Sur-reply of respondents in support of motion for divided argument filed.",
+    ],
+)
+def test_a_sur_reply_on_collateral_practice_is_not_selected(words: str) -> None:
+    payload = _docket(
+        _GRANT, _MERITS_OPENING, _MERITS_ANSWER, _entry("Sep 28 2026", words, url=_SUR_REPLY_URL)
+    )
+    refs = _kinds(payload)
+    assert KIND_MERITS_REPLY_PETITIONER not in refs
+    assert KIND_MERITS_REPLY_RESPONDENT not in refs
+
+
+def test_a_sur_reply_before_the_grant_is_no_merits_reply() -> None:
+    payload = _docket(
+        _BIO,
+        _entry(
+            "May 01 2026",
+            "Sur-reply of respondent Coastal Freight Lines filed.",
+            url=_SUR_REPLY_URL,
+        ),
+        _GRANT,
+    )
+    assert KIND_MERITS_REPLY_RESPONDENT not in _kinds(payload)
 
 
 def test_the_grant_date_decides_where_docket_order_disagrees() -> None:
