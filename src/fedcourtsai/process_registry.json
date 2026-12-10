@@ -166,8 +166,8 @@
     {
       "label": "proc-v27",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     }
@@ -179,8 +179,8 @@
       "actor_id": "claude-baseline",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -190,8 +190,8 @@
       "actor_id": "codex-baseline",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -201,8 +201,8 @@
       "actor_id": "gemini-baseline",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -212,8 +212,8 @@
       "actor_id": "claude-judge",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -223,8 +223,8 @@
       "actor_id": "codex-judge",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -234,8 +234,8 @@
       "actor_id": "gemini-judge",
       "label": "proc-v27",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
     },
@@ -1121,8 +1121,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "revoked_at": null
@@ -1137,8 +1137,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "revoked_at": null
@@ -1153,8 +1153,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "revoked_at": null
@@ -1164,8 +1164,8 @@
       "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
       "predictor_id": "claude-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "closes": null,
@@ -1176,8 +1176,8 @@
       "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
       "predictor_id": "codex-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "closes": null,
@@ -1188,8 +1188,8 @@
       "digest": "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
       "predictor_id": "gemini-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-10T23:42:00Z",
+        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
       "closes": null,
@@ -1874,16 +1874,16 @@
     },
     {
       "name": "lower-court-en-banc-would-grant-dissent",
-      "merge": null,
-      "at": null,
+      "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+      "at": "2026-12-10T23:42:00Z",
       "predictors": null,
       "reach": "all",
       "gradual": true
     },
     {
       "name": "merits-reply-named-or-sur-reply",
-      "merge": null,
-      "at": null,
+      "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+      "at": "2026-12-10T23:42:00Z",
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true

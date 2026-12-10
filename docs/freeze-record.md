@@ -25213,8 +25213,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-10` (merge
+  commit `6dfeff0042541dc80a692927643d7feef658fa19`, merged `2026-12-10T23:42:00Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_decision_below.py -k "would_grant"` is green;
@@ -25376,8 +25376,8 @@ freeze commit is recorded here.
   files one only where the posture gives it the last word", which covers a
   sur-reply without naming it.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-10` (merge
+  commit `6dfeff0042541dc80a692927643d7feef658fa19`, merged `2026-12-10T23:42:00Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run pytest tests/test_document_coverage.py -k
@@ -25401,8 +25401,8 @@ freeze commit is recorded here.
 - **`proc-v27`, a cert cell is handed a respondent's brief in support of the
   petition, and the web search server's library moves a major version;
   recorded 2026-12-10.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/proc-v27`**. Registered under
+  `promotion/2026-12-10` (merge commit `6dfeff0042541dc80a692927643d7feef658fa19`, merged
+  `2026-12-10T23:42:00Z`), to be tagged **`prereg/proc-v27`**. Registered under
   the merge-stamped rule, so its counting instant, its six bless moments and
   every window edge it moves are the carrying merge's committer time. The
   predict prompt changes, which moves the three SCOTUS predictor digests, and
