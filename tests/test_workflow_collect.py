@@ -754,8 +754,9 @@ def test_no_unattended_lane_arms_a_squash() -> None:
         assert "--squash" not in text, path
     assert ARM_AUTO_MERGE in COLLECT_ACTION.read_text()
     analytics = (WORKFLOWS / "run-analytics.yml").read_text()
-    # The board, the update history, the metrics refresh and the labeling runs.
-    assert analytics.count(ARM_AUTO_MERGE.replace('"$url"', '"$url" ||')) == 4
+    # The board, the contest forecast, the update history, the metrics refresh
+    # and the labeling runs.
+    assert analytics.count(ARM_AUTO_MERGE.replace('"$url"', '"$url" ||')) == 5
     summarize = (WORKFLOWS / "summarize.yml").read_text()
     assert summarize.count(ARM_AUTO_MERGE.replace('"$url"', '"$url" ||')) == 1
 
@@ -763,6 +764,13 @@ def test_no_unattended_lane_arms_a_squash() -> None:
 def test_the_update_history_job_merges_its_pr_with_the_committed_script() -> None:
     job = _load(WORKFLOWS / "run-analytics.yml")["jobs"]["public-updates"]
     step = next(s for s in _steps(job) if s.get("name") == "Open or update the history PR")
+    assert MERGE_SCRIPT_FROM_COMMIT in step["run"]
+    assert step["env"]["CHECKS_TOKEN"] == "${{ github.token }}"
+
+
+def test_the_contest_job_merges_its_pr_with_the_committed_script() -> None:
+    job = _load(WORKFLOWS / "run-analytics.yml")["jobs"]["contest-forecast"]
+    step = next(s for s in _steps(job) if s.get("name") == "Open or update the contest PR")
     assert MERGE_SCRIPT_FROM_COMMIT in step["run"]
     assert step["env"]["CHECKS_TOKEN"] == "${{ github.token }}"
 

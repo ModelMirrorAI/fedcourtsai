@@ -46,7 +46,7 @@ token or role, so privilege and outside reachability stay disjoint — see
 | `run-backtest`   | biweekly schedule (even ISO weeks, Sat 06:23 UTC — pinned cert parameters over the paid population, spends only on the manual `review` release), manual dispatch (replay/engine/limit/terms params; `replay: merits` replays the predictors over decided argued cases at the merits grant and briefed moments instead, dispatch only; `replay: cert-compare` / `merits-compare` replay one predictor against the model `candidate` names, dispatch only; `replay: salience-gate` runs the token-free gate replay instead of the predictors) | Claude Code + Codex + Gemini (replay) |
 | `run-ops`        | daily schedule (ops report, weekly performance digest on the run summary, public status snapshot, prediction-reading digest), manual | script (no agent)    |
 | `post-public-update` | weekly schedule (Mon 12:57 UTC), manual dispatch (`week`; re-dispatching a missed week is safe, since the post is idempotent per week) | script (no agent); creates up to three Buttondown drafts (the Court update, the forecasts update and the AI-cases update), or, while the `website` environment's switch is on, one combined draft whose sections show by the reader's tags (there a quiet AI-cases week drops its section instead of posting a note, and a missing tag id fails the job); the switch is read per run, so change it between weeks and follow a change with a fresh dispatch, not a re-run of failed jobs; never sends |
-| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Sat 09:08 UTC, applications Sun 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-label-petition-dockets`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
+| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Sat 09:08 UTC, applications Sun 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) + twice-daily schedule (contest forecast, 05:24 and 20:24 UTC, whose reconcile job makes one tool-less Messages API call per reading owed, behind no hold) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-label-petition-dockets`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
 | `summarize`      | daily schedule (03:43 UTC), manual dispatch (`limit`); every run spends only on the `review` release, or on auto-release within the trailing spend budget (*Auto-release*) | script; one Messages API call per case (two when a rejected response is retried), no tools and no agent |
 | `integration-test` | manual dispatch + daily canary  | script; engine-smoke runs one real agent cell, engine-actions-smoke one boot probe per engine (the canary), engine-tool-smoke one tool probe per engine, each repro-family scenario one real cell against its pinned record, and qp-labeler-smoke one labeling agent over a synthetic extract |
 | `corpus-check`   | schedule every 30 minutes (:19, :49), input-less manual dispatch; a check of PR code runs only on the maintainer's `corpus-check` approval, an allowlisted `at: main` query unapproved under `corpus-check-auto` | script — the PR's own declared command, or `main`'s code for an `at: main` query (no agent) |
@@ -746,9 +746,8 @@ queues behind the production run of the same mode. The modes:
   stale one six days in seven. What each figure may and may not be read as is
   [metrics/README.md](../metrics/README.md)'s section for the board; the short
   version is that a stakes read is neither scored nor ranked.
-
-  It is one of the **two PR lanes here that merge unattended** (with
-  `public-updates` below), and the argument is about the
+  It is one of the **PR lanes here that merge unattended** (with
+  `contest-forecast` and `public-updates` below), and the argument is about the
   artifact rather than the cadence. The board is a byte-stable pure function of
   the committed ledger and the committed schedule (whose rows carry no build
   day, so it moves only when a case's date does), so a day that changed
@@ -766,6 +765,30 @@ queues behind the production run of the same mode. The modes:
   waits for an approval. (That the job's own call does exercise it is
   unverified until its first production run; its summary says which.) The job arms it anyway, so where its own merge gives
   up the PR stays open and lands on the maintainer's approval.
+- **`contest-forecast`** (schedule 05:24 and 20:24 UTC, or dispatch) rebuilds
+  the contest forecast, `data/contest/<contest>/contest-forecast.json`
+  ([contest.md](contest.md)), and lands any change as a PR to `main` on the
+  fixed, force-pushed `contest/forecast` branch, whose body is the refresh
+  note: the numbers that moved, the committed numbers not yet entered by hand,
+  and participation against the contest's eligibility floor. The same note
+  goes to the run summary on every run. It runs as two jobs.
+  `contest-reconcile` binds the Claude-only environment and makes the
+  readings that are owed (`fedcourts contest-reconcile`): one tool-less model
+  call per predictor's forecast behind an approximately matched question,
+  behind no hold and bounded by a per-run cap and time budget, written to
+  `data/contest/<contest>/contest-reconciliations.json` and handed off as a
+  run artifact. `contest-forecast` reads `config/` and `data/` only, like
+  `big-cases`, holds that file to the jail, the schema and the secret scan
+  again, and builds the numbers; it runs whenever the reconcile job did,
+  failed or not, on the committed readings where nothing was handed off. The
+  PR merges unattended: the forecast is a byte-stable function of the
+  committed ledger, the reviewed mapping and the reconciliations, each
+  reconciliation is two probabilities and a short rationale the harness wrote
+  only after checking it keeps Yes likelier on the reviewed side, and the diff is
+  bounded by the `paths` check's `assert-contest-paths` jail to the two
+  contest files and nothing else. The evening slot follows the day's predict rounds, so a
+  new forecast of a contest case reaches the committed number the same day.
+  Entry on the contest site is by hand and nothing here reaches it.
 - **`public-updates`** (weekly schedule Mon 12:59 UTC, or dispatch) adds each
   missing week's forecasts update to the site's running history,
   `metrics/updates/<YYYY-Www>.md`, with `fedcourts archive-public-updates`, and
@@ -2504,7 +2527,8 @@ The mechanics:
   `merits-alignment/side-codes` PR and the frozen fit's
   `merits-alignment/fits` PR, the case-summary lane's
   `summaries/refresh` PR, the big-case board's
-  `metrics/big-cases` PR and the update history's `metrics/public-updates`
+  `metrics/big-cases` PR, the contest forecast's `contest/forecast` PR and the
+  update history's `metrics/public-updates`
   PR), or a `record-fill/…` PR, which the `paths` jail holds to in-place fills
   of freeze-record placeholders `main` already carries (*Pending
   registrations* in [process-version.md](process-version.md)); on those
@@ -3387,7 +3411,7 @@ spend, not a live figure: a round a maintainer released by hand and whose
 collect PR has not landed, an auto-released round whose collect PR is still
 open more than 24 hours on, a summaries PR still open (except to the summarize
 plan, which carries that PR's summaries and counts them), a rejected
-summary response's tokens, and an unmerged labels or spend-record PR (except to
+summary response's tokens, every call of the contest reconciliation, and an unmerged labels or spend-record PR (except to
 that frame's next label round, whose extract job carries its spend records in)
 are all invisible to it. That is why the budget must sit
 below the `spend` backstop's ceiling (`tracking.yaml`): the backstop stops

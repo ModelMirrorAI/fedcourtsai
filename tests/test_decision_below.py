@@ -316,6 +316,85 @@ def test_read_entry_takes_a_judges_would_grant_as_neither() -> None:
     assert not (noted.granted or noted.denied)
 
 
+# The Eighth Circuit's denial order lists the judges who voted for rehearing.
+_WOULD_GRANT_DENIAL = (
+    "JUDGE ORDER: The petition for rehearing en banc is denied. The petition for panel "
+    + "rehearing is also denied. Judge Roe, Judge Poe, and Judge Doe would grant the petition "
+    + "for rehearing en banc. Judge Poe would grant the petition for panel rehearing. "
+    + "PUBLISHED ORDER."
+)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        _WOULD_GRANT_DENIAL,
+        "ORDER: Petition for rehearing en banc DENIED. Judge Roe would grant the petition.",
+        "ORDER denying rehearing en banc. Judges Roe and Poe would have granted rehearing "
+        + "en banc.",
+        "ORDER: the petition for rehearing by the panel and the court en banc is denied; "
+        + "Judge Roe would grant rehearing enbanc.",
+        # An abbreviation's full stop does not end the note's clause.
+        "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Roe "
+        + "would grant the petition filed by the U.S. for rehearing en banc.",
+        # A panel named for another reason leaves a bare note about the one petition.
+        "ORDER: The panel has voted to deny the petition for rehearing en banc. The petition "
+        + "for rehearing en banc is DENIED. Judge Roe would grant the petition.",
+    ],
+)
+def test_read_entry_notes_a_would_grant_on_an_en_banc_denial_as_a_dissent(text: str) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+    assert found.dissent
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "JUDGE ORDER: The petition for rehearing en banc is denied. The petition for panel "
+        + "rehearing is also denied. PUBLISHED ORDER.",
+        # A vote for panel rehearing alone is not a dissent from the en banc denial.
+        "ORDER: The petition for rehearing en banc is denied. The petition for panel rehearing "
+        + "is also denied. Judge Poe would grant the petition for panel rehearing.",
+        # Beside a denial of both, a note that names neither does not say which.
+        "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Poe "
+        + "would grant the petition.",
+        "ORDER: The petition for rehearing and rehearing en banc is denied. Judge Poe would "
+        + "grant the petition.",
+        # A vote for other relief is not a vote for rehearing.
+        "ORDER: The petition for rehearing en banc is denied. The motion to stay the mandate "
+        + "is denied. Judge Roe would grant the motion to stay the mandate.",
+        "ORDER: Petition for rehearing en banc is denied. Judge Roe would grant the motion "
+        + "for leave to file an oversized en banc petition.",
+        "ORDER: Petition for rehearing en banc denied without prejudice. The court would grant "
+        + "a renewed petition if filed after remand.",
+        "ORDER: Petition for rehearing en banc denied. No judge would grant rehearing en banc.",
+        "ORDER: Petition for rehearing en banc denied. Judge Roe would not grant it.",
+    ],
+)
+def test_read_entry_keeps_a_denial_without_an_en_banc_would_grant_dissentless(
+    text: str,
+) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+    assert not found.dissent
+
+
+def test_read_entry_notes_no_dissent_from_a_would_grant_on_a_grant_order() -> None:
+    found = read_entry(
+        "ORDER: rehearing en banc GRANTED as to Part II. Judge Roe would grant in full."
+    )
+    assert found.granted and not found.dissent
+
+
+def test_read_rehearing_notes_the_would_grant_dissent_on_the_reading() -> None:
+    reading = read_rehearing(
+        [_dated(12, "2026-05-22", _WOULD_GRANT_DENIAL)], rehearing_denied=date(2026, 5, 22)
+    )
+    assert reading.disposition == "denied"
+    assert reading.dissent_noted is True
+
+
 def test_read_rehearing_reads_both_circuit_forms_as_denied_with_a_dissent() -> None:
     for order in (_POLL_DENIAL, _SPACED_DENIAL):
         reading = read_rehearing(

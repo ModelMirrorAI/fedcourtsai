@@ -203,7 +203,13 @@ before the first command rather than mid-task:
   (`tests/test_review_hold.py`, `tests/test_dispatch_chain.py`,
   `tests/test_workflow_dispatch_chain.py`, `tests/test_workflow_agent_bot.py`).
   A raised cap or a lowered rate lets more spend run unattended, which is why
-  it is not a configuration change like any other. The event-void registry is a
+  it is not a configuration change like any other. The contest reconciliation
+  is owned with them because it spends behind no hold at all:
+  `config/contest.yaml` (whose `reviewed` and `match` bits decide which model
+  calls run and whose `reconciler` block caps them, and whose `reviewed` bit
+  is the maintainer's reading of a question, never a session's),
+  `.github/prompts/contest-reconcile.md`, `src/fedcourtsai/contest.py`,
+  `src/fedcourtsai/contest_reconcile.py` and their tests. The event-void registry is a
   pre-registration surface owned the same way: `src/fedcourtsai/voided_events.json`,
   whose every row de-counts one event's gradings on a dated freeze-record entry,
   the predicate every reader asks in `src/fedcourtsai/voids.py`, and

@@ -1437,7 +1437,7 @@ def test_record_retrieval_writes_log_with_manifest(
     assert log["mode"] == "forward"
     assert log["mcp_servers"] == [
         "courtlistener=courtlistener-api-client[mcp]==1.1.0",
-        "websearch=fastmcp==3.4.10",
+        "websearch=fastmcp==4.2.7",
     ]
     assert "websearch.web_search" in log["mcp_tools"]
     assert log["calls"][0]["tool"] == "mcp__courtlistener__search"

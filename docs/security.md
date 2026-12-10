@@ -38,7 +38,7 @@ jail (the dev App's unattended merges), the writer jail (the data App), or
   `run-evaluate`; no job that runs an agent names it), the reviewed-PR openers (`run-backtest`'s publish job
   and `run-analytics`'s alignment-fit-publish job),
   the PR openers that merge their own PRs unattended (`run-analytics`'s
-  big-cases, public-updates, metrics-refresh and qp-topic-publish jobs — the
+  big-cases, contest-forecast, public-updates, metrics-refresh and qp-topic-publish jobs — the
   last leaving a side-coding batch for review — and `summarize`'s publish job),
   `sync-staging`, and the promotion train (`promotion-prep`'s `write` job),
   which cuts each frozen `promote/<date>` candidate, opens its PR and merges
@@ -103,6 +103,7 @@ also on `corpus-write`, for the corpus writer jobs that bind it. Each workflow m
 | `run-backtest` (publish job only) | dev | contents, pull-requests | open the reviewed back-test PR. The replay job holds no App credential: it hands the arm's one report, and the run's pooled-record file where a model ran, to the publish job as a one-day artifact, and the publish job, which runs no engine and assumes no role, derives both paths for itself from the dispatch and the run id (`fedcourts backtest-handoff-plan`), checks that the hand-off holds those regular files alone, that the record file is new, that a comparison report and the record are what the run's mode writes (`fedcourts backtest-handoff-check`: rows of names and numbers, one run, the mode's arms and predictors), that the tree differs from the commit there alone, and scans the change and the PR prose for secrets, all before it mints. A merits replay also uploads its cells' scanned forecasts as the 30-day `merits-forecasts` artifact from the replay job itself, on the runtime token, with no App credential (SECURITY.md states that artifact's gate and residuals). The `cadence` guard holds no App token either, only an ambient `actions: read` over this workflow's own run history, for the overlap check that keeps a fortnight from replaying behind a run still going |
 | `run-analytics` (metrics-refresh job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** metrics-refresh PR, whose diff the required `paths` check bounds independently (`assert-refresh-paths`: the artifacts the refresh regenerates, written, nothing else — `metrics/README.md` is outside it); the read-only analysis modes hold no write token. Minted on `main`-branch (prod-bound) runs only — a staging rehearsal fences the mint, identity and refresh-PR steps and publishes nothing |
 | `run-analytics` (big-cases job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** big-case-board PR — one of the PR openers in this repo not reviewed by a human (with the public-updates, metrics-refresh, qp-topic-publish and summarize rows), which is why its diff is bounded independently by the required `paths` check (`assert-board-paths`: the board's two files, written, nothing else). The job assumes no role and holds no `id-token`: it reads the committed ledger and nothing else. Minted on `main`-branch (prod-bound) runs only, on the same terms as the row above |
+| `run-analytics` (contest-forecast job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** contest-forecast PR, whose diff is bounded independently by the required `paths` check (`assert-contest-paths`: a written `data/contest/<contest>/contest-forecast.json` or `contest-reconciliations.json` and nothing else). The job assumes no role and holds no `id-token`: it reads the committed ledger and config, and the reconciliations file the `contest-reconcile` job handed off, which it holds to the jail, the schema and the secret scan before use. The reconcile job holds no App token. Minted on `main`-branch (prod-bound) runs only, on the same terms as the row above |
 | `run-analytics` (public-updates job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** update-history PR, whose diff the required `paths` check bounds independently (`assert-update-paths`: added `metrics/updates/<YYYY-Www>.md` files, nothing else). The job assumes no role, holds no `id-token` and does not bind `website`: it reads the committed ledger and nothing else. Minted on `main`-branch (prod-bound) runs only, on the same terms as the rows above |
 | `run-analytics` (qp-topic-publish job only) | dev | contents, pull-requests | open the qp-topic labels PR (on the side-coding frame, the side-codes PR on `merits-alignment/side-codes`), or a spend-record PR, and merge it once its required checks pass — **unattended**, except a PR carrying side codes, which has no reference gate and waits for the maintainer; the required `paths` check bounds each branch's diff independently (`assert-label-paths`: the frame's labels file, written, and spend records, added) — from a job that runs no agent and takes only the measured labels file, the measured block and the run's spend record from `qp-topic-label`, as a one-day artifact: the labels and the block once the gate has passed, the spend record on any outcome it was written on — a refused or incomplete run hands off the record (and a refused run its block) alone, and the job re-validates the record, holds it to this run's id and frame, and scans every handed-off file before it mints. The mint is fenced to `main`-branch (prod-bound) runs, so a rehearsal exercises the hand-off and publishes nothing. The labeling job itself holds no App token on any ref — the agent step is passed the job's own ambient token as `github_token` (the action requires one, and its OIDC fallback would mint an App installation token defaulting to contents/issues/pull-requests *write*), capped at `contents: read` by the job's permissions block |
 | `run-analytics` (alignment-fit-publish job only) | dev | contents, pull-requests | open or update the reviewed frozen-fit PR on `merits-alignment/fits` (never auto-merged), after `assert-alignment-fits` holds the handed-off file to adding one Term to `main`'s. The job assumes no role and holds no `id-token`; the fit job that computed the file holds the read-only role and no App token. Minted on `main`-branch (prod-bound) runs only |
@@ -389,7 +390,7 @@ this policy.
     runs — and fails — only on a PR to `main` whose head
     is not a same-repo `staging` or non-feature lane, so a feature PR
     cannot ride around the promotion path by mistake. The big-case board, the
-    weekly update history, the metrics refresh, the case summaries and the
+    contest forecast, the weekly update history, the metrics refresh, the case summaries and the
     labeling branches merge unattended behind the `paths` jail below; the
     back-tests, the salience replay and the frozen fit are reviewed, as is a
     side-coding batch. One reviewed lane is not a
@@ -441,7 +442,10 @@ this policy.
     other unattended lanes' jails: `run-analytics`'s daily `big-cases` job opens
     its board PR on the `metrics/big-cases` branch, and there `paths` runs
     `fedcourts assert-board-paths`, which admits writes of
-    `metrics/big-cases.{json,md}` and nothing else; its weekly `public-updates`
+    `metrics/big-cases.{json,md}` and nothing else; its twice-daily
+    `contest-forecast` job opens its PR on the `contest/forecast` branch, and
+    there `paths` runs `fedcourts assert-contest-paths`, which admits writes of
+    `data/contest/<contest>/contest-forecast.json` and `contest-reconciliations.json` and nothing else; its weekly `public-updates`
     job opens its PR on the `metrics/public-updates` branch, and there `paths`
     runs `fedcourts assert-update-paths`, which admits added
     `metrics/updates/<YYYY-Www>.md` files and nothing else; the weekly
@@ -523,7 +527,7 @@ this policy.
   never the maintainer's, so the rule would not block its approval either way;
   it stays off for the hand promotions. **Bypass**, each scoped to what it lands:
   - the **dev App**, for pull requests only — the unattended lanes
-    (`collect`, the big-case board, the weekly update history, the metrics
+    (`collect`, the big-case board, the contest forecast, the weekly update history, the metrics
     refresh, the case summaries and the labeling runs) land without a human, still bound by
     `main: require PR`'s checks and the `paths` jail, because that ruleset
     does not list it. They land by the job's own merge call
@@ -748,16 +752,16 @@ this policy.
 
 ## Repository merge settings
 
-Settings → General → Pull Requests. Six lanes ask GitHub to merge a PR when the
+Settings → General → Pull Requests. Seven lanes ask GitHub to merge a PR when the
 required checks pass — the predict and evaluate `collect` jobs, one PR per run,
-`run-analytics`'s daily big-case board, its weekly update history, its metrics
+`run-analytics`'s daily big-case board, its contest forecast, its weekly update history, its metrics
 refresh and its topic-label publish, and `summarize`'s publish job; `sync-staging`
 arms the same auto-merge on its sync PR. These settings are what let that
 happen and keep the branch list clean. To reproduce the repo (or use it as a template), set:
 
 | Setting | Value | Why |
 |---------|-------|-----|
-| **Allow auto-merge** | **on** | The `collect`, `big-cases`, `public-updates`, `metrics-refresh` and `qp-topic-publish` jobs and `summarize`'s `publish` job each run `gh pr merge --auto --merge` before merging the PR themselves, so a PR their own merge gives up on (a slow check, a refusal) still lands the moment the maintainer approves it; `sync-staging` arms it on the sync PR. With it off that call errors and each degrades gracefully (log a warning and carry on); the jobs' own merge does not depend on it. |
+| **Allow auto-merge** | **on** | The `collect`, `big-cases`, `contest-forecast`, `public-updates`, `metrics-refresh` and `qp-topic-publish` jobs and `summarize`'s `publish` job each run `gh pr merge --auto --merge` before merging the PR themselves, so a PR their own merge gives up on (a slow check, a refusal) still lands the moment the maintainer approves it; `sync-staging` arms it on the sync PR. With it off that call errors and each degrades gracefully (log a warning and carry on); the jobs' own merge does not depend on it. |
 | **Allow squash merging** | **off** | No lane squashes. A data-run PR lands as a merge commit whose subject is the PR's title and number when its job or the armed auto-merge lands it (`scripts/merge-when-green.sh`, and the same subject on the auto-merge arm), so `main`'s first-parent log reads one line per run and carries the auto-released mark the review hold counts its daily cap from. A hand merge — a reviewed lane's PR, and a data PR whose own merge gave up or that carried an open PR's content — takes the default subject the next row sets to the same title. |
 | **Default merge commit message** | **Pull request title** | A hand-merged PR's merge commit takes `<title> (#N)` as its subject, the subject the jobs' own merges set. With the platform's `Merge pull request #N from <branch>` instead, an auto-released round merged by hand keeps its mark only on the branch commit beneath, dated when it was built rather than when it landed, so a PR that waited a day under review drops out of the review hold's daily count. |
 | **Automatically delete head branches** | **on** | A new `predict/run-<id>` branch is pushed every run; without this they accumulate. (It cannot touch `main`: GitHub skips the default branch, and `main: protect history` refuses deletion from anyone.) |
@@ -775,7 +779,8 @@ on the ruleset that requires them (above), so the checks bind; it bypasses only
 the approval requirement. A bounded diff is what makes merging unattended safe, and the `paths`
 check carries one per lane: the append-only `data/` jail for agent output, and
 `assert-board-paths` — the board's two files, written, nothing else — for the
-big-case board, and `assert-update-paths` — added week files under
+big-case board, `assert-contest-paths` — a contest's forecast and its
+reconciliations, written, nothing else — for the contest forecast, and `assert-update-paths` — added week files under
 `metrics/updates/`, nothing else — for the weekly update history. The
 reviewed record-fill lane gets the same treatment from `assert-record-fill`:
 in-place fills of the freeze-record placeholders the base already holds,
@@ -1667,8 +1672,9 @@ whatever else the workspace holds, which for these workspaces is nothing (the
 pipeline stores no files or batches there).
 
 **The Claude-only environments.** The labeler (`run-analytics`'
-`qp-topic-label`, and `integration-test`'s `qp-labeler-smoke`) and the
-case-summary `generate` job call Claude with no cloud credential by design: a
+`qp-topic-label`, and `integration-test`'s `qp-labeler-smoke`), the
+case-summary `generate` job and the contest reconciliation (`run-analytics`'
+`contest-reconcile`) call Claude with no cloud credential by design: a
 job that could read the corpus and call the model could send the corpus
 anywhere the model's output reaches. Under `prod` or `staging`, the
 `id-token: write` their exchange needs would let the agent, or anything in the
@@ -1686,7 +1692,7 @@ privileged step is preceded by the `claude-federation` composite's
 `assert-claude-only` mode, which mints a token for a probe audience and fails
 the job unless its `environment` claim is a `claude-` one: an edit that binds
 one of these jobs back to `prod` while it keeps `id-token: write` stops before
-the agent runs. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
+the agent runs or the first model call is made. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
 that they name no secret, and that the tripwire comes first.
 The promotion gate's `contexts` stage checks both environments whenever it
 runs (`fedcourts assert-claude-only-environment`): each exists, its branch
@@ -1696,7 +1702,7 @@ rule and organization identifiers and no variable but the four federation
 identifiers, and no repository or organization secret shares the Anthropic
 key's name. The Console rules are outside its
 read and the maintainer's to keep.
-The summaries call the Messages API directly, so their exchange is the
+The summaries and the contest reconciliation call the Messages API directly, so their exchange is the
 harness's own (`fedcourtsai.claude_auth`): a fresh OIDC token per exchange, an
 access token replaced three minutes before it expires, and each response
 scanned for every access token the run held. The scans over what these jobs
@@ -2120,6 +2126,8 @@ Access mirrors each workflow's role in the pipeline:
 | `run-analytics` — qp-topic-extract        | read-only     | the labeler's extract (full `corpus-pull`), handed to the labeling job as an artifact |
 | `run-analytics` — tool-usage              | none          | rolls up the committed `data/` retrieval logs — no corpus, no network, so it binds no environment and assumes no role |
 | `run-analytics` — big-cases               | none          | rolls the committed `data/` predictions into the big-case board — no corpus, no network, no `id-token`. It binds the branch-resolved environment (unlike tool-usage) because it publishes, and mints the PR token there; it assumes no role |
+| `run-analytics` — contest-forecast        | none          | combines the committed `data/` merits predictions into the contest forecast under `config/contest.yaml` — no corpus, no network, no `id-token`. It binds the branch-resolved environment because it publishes, and mints the PR token there; it assumes no role |
+| `run-analytics` — contest-reconcile       | none          | reads committed `data/` forecasts against `config/contest.yaml`'s questions, one tool-less Messages API request each: no corpus, no agent, no App token. It assumes no role, and its `id-token: write` serves the Claude sign-in under the Claude-only environment, whose subject no AWS role trusts; steps assert before the first call that the AWS variables are absent and that a token it mints names a `claude-` environment |
 | `run-analytics` — public-updates          | none          | adds the committed `data/` ledger's missing weeks to the update history — no corpus, no network, no `id-token`. It binds the branch-resolved environment, never `website`, because it publishes, and mints the PR token there; it assumes no role |
 | `run-analytics` — order-scan              | none          | reads CourtListener's REST API only — no corpus, no `id-token`, no App token. It binds the branch-resolved environment for the CourtListener token, scoped to its scan step. Its runtime token adds `actions: read`, to fetch the previous run's report artifact the scan resumes |
 | `run-analytics` — appeal-sample           | none          | reads CourtListener's docket search, dockets and docket entries only — no corpus, no `id-token`, no App token. It binds the branch-resolved environment for the CourtListener token, scoped to its sample step; its runtime token is `contents: read` alone, and it uploads no artifact |

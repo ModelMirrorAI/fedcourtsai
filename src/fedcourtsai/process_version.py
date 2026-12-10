@@ -100,7 +100,7 @@ from .schemas import (
 # named process change; the digest moves on *any* input change regardless.
 # The SCOTUS docket's label: a prediction slice's cells are stamped with the
 # slice's own, which the registry alone names (`current_label`).
-CURRENT_PROCESS_LABEL = "proc-v26"
+CURRENT_PROCESS_LABEL = "proc-v27"
 
 #: The committed frozen-process registry the freeze constants below are built
 #: from: the labels and their counting instants, the digests the current label

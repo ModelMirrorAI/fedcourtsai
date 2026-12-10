@@ -61,6 +61,8 @@ from . import (
     cert_backtest,
     claude_auth,
     cleanup,
+    contest,
+    contest_reconcile,
     contexts_due,
     corpus,
     corpus_check,
@@ -175,6 +177,7 @@ from .collect import (
     ThrottleRollup,
     assert_board_within_jail,
     assert_cleanup_within_jail,
+    assert_contest_within_jail,
     assert_labels_within_jail,
     assert_refresh_within_jail,
     assert_updates_within_jail,
@@ -659,6 +662,7 @@ from .schemas import (
     ClaimScoreBlock,
     ClaimScoreBoard,
     ConferenceBucket,
+    ContestForecast,
     CorpusServiceRequests,
     CorpusValidation,
     CountedConferenceTotal,
@@ -11792,7 +11796,10 @@ def topic_cut_cmd(
     scope), the events scored under the process scope, and each predictor's
     forward, retrospective and procedural record by the board's own aggregate
     (:mod:`fedcourtsai.topic_cut`). A forecast whose case carries no label is
-    reported as ``unlabeled`` beside every topic, never dropped. Every cell
+    reported as ``unlabeled`` beside every topic, never dropped. A cert or
+    merits forecast whose petition carries only a ``qp-topic-v2`` label read
+    from its docket is reported in ``petition-dockets`` rows of their own,
+    apart from the question-presented rows and never added to them. Every cell
     carries its frame's coverage caveat verbatim.
 
     Nothing is scored on topic and no board conditions on it: there is no rank
@@ -11832,14 +11839,17 @@ def topic_cut_cmd(
     for moment in cut.moments:
         typer.echo(
             f"{moment.moment}: {moment.labeled_events}/{moment.forecast_events} "
-            "forecast events labeled"
+            f"forecast events labeled, {moment.docket_read_events} more read from the docket "
+            "(reported apart)"
         )
     typer.echo("")
-    typer.echo(f"{'moment':24s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}")
+    typer.echo(
+        f"{'moment':24s} {'frame':17s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}"
+    )
     for cell in cut.cells:
         typer.echo(
-            f"{cell.moment:24s} {cell.topic:40s} {cell.forecast_events:7d} "
-            f"{cell.forecast_cells:6d} {cell.events_scored:7d}"
+            f"{cell.moment:24s} {cell.frame or '(none)':17s} {cell.topic:40s} "
+            f"{cell.forecast_events:7d} {cell.forecast_cells:6d} {cell.events_scored:7d}"
         )
 
 
@@ -14867,6 +14877,18 @@ def docket(
             "is an error).",
         ),
     ] = None,
+    qp_topics_petition_dockets_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--qp-topics-petition-dockets",
+            exists=True,
+            help="Docket-read petition topic labels artifact backing the topic cut of "
+            "petitions with no stored questions (default: "
+            "<data_root>/qp-topics/qp-topics-petition-dockets.json, silently absent until a "
+            "docket-only petition labeler run lands; naming one that does not exist is an "
+            "error).",
+        ),
+    ] = None,
 ) -> None:
     """Roll the corpus into the court-facing docket pack at ``metrics/docket.{json,md}``.
 
@@ -14888,8 +14910,11 @@ def docket(
     agreement and always carrying the coverage caveat of ``docs/qp-topic.md``;
     with none there, the document names the missing distribution among its gaps
     instead. The emergency-application topic cut renders on the same terms from
-    the ``qp-topic-v1`` application labels artifact, and a stage-by-stage topic
-    mix (cert, merits, interim) summarizes whichever cuts render. The
+    the ``qp-topic-v1`` application labels artifact, and the topic cut of
+    petitions with no stored questions from the ``qp-topic-v2`` docket-read
+    labels artifact, as a cut of its own that shares no row with the
+    question-presented cut. A stage-by-stage topic mix (cert, merits,
+    cert-docket-only, interim) summarizes whichever cuts render. The
     **default** paths are allowed to be absent — that is the standing state until
     a labeler run lands — while a path named on the command line is checked, so a
     typo cannot quietly publish the pack without its cut.
@@ -14904,10 +14929,16 @@ def docket(
         if qp_topics_applications_path is not None
         else qp_topics.application_labels_path(settings.data_root)
     )
+    petition_docket_labels = (
+        qp_topics_petition_dockets_path
+        if qp_topics_petition_dockets_path is not None
+        else qp_topics.petition_docket_labels_path(settings.data_root)
+    )
     pack = analytics.build_docket_pack(
         corpus_db_path=db_path,
         qp_topics_path=labels,
         qp_topics_applications_path=application_labels,
+        qp_topics_petition_dockets_path=petition_docket_labels,
     )
     json_dest = out if out is not None else settings.metrics_root / "docket.json"
     md_dest = markdown_out if markdown_out is not None else settings.metrics_root / "docket.md"
@@ -19805,6 +19836,236 @@ def daily_digest(
         write_text(out, body)
     else:
         typer.echo(body, nl=False)
+
+
+@app.command("contest-forecast")
+def contest_forecast(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Output path (default: <data_root>/contest/<contest>/contest-forecast.json)."
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Print the forecast and its changes; write nothing.")
+    ] = False,
+    note_out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Also write the refresh note as Markdown: the numbers that changed, the "
+            "numbers to enter by hand, and participation against the eligibility floor."
+        ),
+    ] = None,
+) -> None:
+    """Build a contest's forecast: one probability per mapped, reviewed question.
+
+    A separate product from the canonical ledger (``fedcourtsai.contest``): each
+    number is the unweighted mean, across the SCOTUS predictors holding one, of
+    each predictor's P(Yes), which is its newest committed merits-stage
+    forecast of the mapped case carried through P(Yes) on each side of the
+    judgment: 1 and 0 by the mapped side on a ``clean`` match, that forecast's
+    committed reconciliation on an ``approximate`` one (rule
+    ``contest-mean-v2``). A question whose mapping is unreviewed or reviewed as
+    ``match: none``, whose case has a merits outcome, that fewer than two
+    predictors forecast, or whose ``approximate`` match lacks a current
+    reconciliation for any predictor (``contest-reconcile`` writes them) is
+    listed with its status and no number.
+
+    Committed files only and offline: it reads ``config/contest.yaml``,
+    ``config/predictors.yaml``, ``data/cases/``, the contest's committed
+    reconciliations and the reconciliation prompt, nothing from the contest
+    site, and stamps no clock, so a rebuild over unchanged files reproduces
+    the file byte for byte. Prints one line per question, with what a reviewer
+    checks before entering it (the match, the number the mapped side alone
+    would give, the inputs' judgment labels, a blend
+    of moments, a disclosed forecast exposure), then one line per number that
+    differs from the file already at the output path, which is the note a
+    refresh carries. Exits 2 on a contest the config does not name and 1 on a
+    reviewed mapping naming a case the ledger does not hold.
+
+    ``--note-out`` writes the same changes as Markdown with two more blocks read
+    off the mapping's hand-kept ``entries``: each committed number that is not
+    the one last entered on the contest site, and how many launched questions
+    hold an entry against the 80% an eligible entrant forecasts. It is written
+    under ``--dry-run`` too.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(f"contest-forecast: no contest {contest_id!r} in config/contest.yaml.", err=True)
+        raise typer.Exit(code=2)
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    try:
+        forecast = contest.build_contest_forecast(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            reconciliations=contest.read_reconciliations(settings.data_root, contest_id),
+            prompt=_contest_reconcile_prompt("contest-forecast"),
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-forecast: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    dest = out or contest.forecast_path(settings.data_root, contest_id)
+    previous = read_model(dest, ContestForecast) if dest.is_file() else None
+    for row in forecast.questions:
+        number = f"{row.percent_yes}% yes" if row.percent_yes is not None else "no entry"
+        checks = [f"match {row.match}"] if row.match is not None else []
+        if row.percent_yes is not None and row.percent_yes != row.percent_yes_on_the_binary:
+            checks.append(f"{row.percent_yes_on_the_binary}% on the mapped side alone")
+        if row.inputs:
+            checks.append("judgments " + "/".join(str(item.judgment) for item in row.inputs))
+        if row.mixed_moments:
+            checks.append("mixed moments")
+        if any(item.forecast_exposure for item in row.inputs):
+            checks.append("forecast exposure disclosed")
+        typer.echo(
+            f"{row.question_id}: {row.status}, {number}, {len(row.inputs)} predictor(s)"
+            + "".join(f", {check}" for check in checks)
+        )
+    changes = contest.forecast_changes(previous, forecast)
+    typer.echo(f"contest-forecast: {len(changes)} number(s) changed")
+    for line in changes:
+        typer.echo(f"  {line}")
+    if note_out is not None:
+        write_text(note_out, contest.refresh_note(found[0], previous, forecast))
+    if dry_run:
+        return
+    write_json(dest, forecast)
+    typer.echo(f"contest-forecast: wrote {dest}")
+
+
+def _contest_reconcile_prompt(command: str) -> bytes:
+    if not contest.RECONCILE_PROMPT_PATH.is_file():
+        typer.echo(
+            f"{command}: prompt {contest.RECONCILE_PROMPT_PATH} not found (run from the repo root)",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    return contest.RECONCILE_PROMPT_PATH.read_bytes()
+
+
+@app.command("contest-reconcile")
+def contest_reconcile_command(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    dry_run: Annotated[
+        bool,
+        typer.Option("--dry-run", help="Print the readings owed; call nothing, write nothing."),
+    ] = False,
+    report: Annotated[
+        Path | None, typer.Option(help="Also write the plan or the run's result as Markdown.")
+    ] = None,
+    budget_minutes: Annotated[
+        float,
+        typer.Option(help="Stop starting calls after this long and defer the rest (0: no limit)."),
+    ] = 0.0,
+) -> None:
+    """Read each forecast behind a contest's ``approximate`` questions against their wording.
+
+    The model half of the contest forecast (``fedcourtsai.contest_reconcile``).
+    A reading is owed for each predictor's newest merits forecast of each
+    reviewed ``approximate`` question that would carry a number, unless the
+    contest's committed ``contest-reconciliations.json`` already holds a
+    reconciliation or a refusal made from the same prompt, model, question row
+    and forecast documents. Each owed reading is one Messages API request with
+    no tools, carrying the prompt (``.github/prompts/contest-reconcile.md``),
+    the question row and that one forecast; the response is P(Yes) given the
+    judgment disturbed and given it undisturbed, with a short rationale. A
+    response is written as a reconciliation only if it ended normally, is the
+    JSON object asked for, makes Yes strictly likelier on the reviewed side,
+    and its rationale is one plain paragraph with no markup or credential
+    shape. Any other response is written as a refusal with its reason code, so
+    the request is not repeated until an input changes and its question waits
+    for a person. A call that failed outright is written nowhere and is owed
+    again next run. A run makes at most the contest's ``reconciler.max_calls``
+    calls and starts none after ``--budget-minutes``.
+
+    Rewrites the file with the current rows and the new ones, dropping any
+    that answer no forecast the numbers rest on today. ``contest-forecast``
+    then builds the numbers offline. ``--dry-run`` lists what is owed without a
+    credential. Exits 2 on an unknown contest, a missing prompt or no
+    credential, and 1 on a reviewed mapping naming a case the ledger does not
+    hold or when any call failed, after writing the rest.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(
+            f"contest-reconcile: no contest {contest_id!r} in config/contest.yaml.", err=True
+        )
+        raise typer.Exit(code=2)
+    prompt = _contest_reconcile_prompt("contest-reconcile")
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    committed = contest.read_reconciliations(settings.data_root, contest_id)
+    try:
+        current, refused, owed = contest_reconcile.owed_requests(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-reconcile: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if dry_run:
+        body = contest_reconcile.render_plan(found[0], len(current) + len(refused), owed)
+        typer.echo(body, nl=False)
+        if report is not None:
+            write_text(report, body)
+        return
+    credential: claude_auth.ClaudeCredential = claude_auth.ApiKey("")
+    if owed:
+        # Nothing owed makes no call, so only an owing run needs a sign-in.
+        try:
+            signed_in = claude_auth.from_environment()
+        except claude_auth.ClaudeAuthError as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=2) from exc
+        if signed_in is None:
+            typer.echo(
+                f"neither {claude_auth.KEY_ENV} nor {claude_auth.RULE_ENV} is set; "
+                "nothing to call the API with",
+                err=True,
+            )
+            raise typer.Exit(code=2)
+        credential = signed_in
+    deadline = time.monotonic() + budget_minutes * 60 if budget_minutes > 0 else None
+    with httpx.Client(timeout=httpx.Timeout(300.0, connect=10.0)) as client:
+        outcome = contest_reconcile.reconcile(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+            client=client,
+            credential=credential,
+            may_continue=lambda: deadline is None or time.monotonic() < deadline,
+        )
+    body = contest_reconcile.render_outcome(found[0], outcome)
+    typer.echo(body, nl=False)
+    if report is not None:
+        write_text(report, body)
+    dest = contest.reconciliations_path(settings.data_root, contest_id)
+    result = outcome.reconciliations
+    # No file is created to say there is nothing; one that exists is kept in
+    # step, emptied rather than deleted when every row has gone stale.
+    if result != committed and (result.reconciliations or result.refusals or committed is not None):
+        write_json(dest, result)
+        typer.echo(f"contest-reconcile: wrote {dest}")
+    if outcome.failed:
+        raise typer.Exit(code=1)
 
 
 @app.command("export-schemas")
@@ -33391,6 +33652,28 @@ def assert_board_paths_cmd(
         typer.echo(f"::error::{exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(f"board jail OK ({len(changes)} change(s))")
+
+
+@app.command("assert-contest-paths")
+def assert_contest_paths_cmd(
+    name_status_file: Annotated[
+        Path, typer.Option(help="File holding `git diff --name-status` output to check.")
+    ],
+) -> None:
+    """Enforce the contest forecast's path jail; exit non-zero on any violation.
+
+    The contest-forecast PR merges unattended, so its diff is bounded instead:
+    `data/contest/<contest>/contest-forecast.json`, written, and nothing else.
+    CI runs this as a required status check on the PR, independently of the
+    workflow that produced the branch.
+    """
+    changes = parse_name_status(name_status_file.read_text())
+    try:
+        assert_contest_within_jail(changes)
+    except PathJailError as exc:
+        typer.echo(f"::error::{exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"contest jail OK ({len(changes)} change(s))")
 
 
 @app.command("assert-update-paths")

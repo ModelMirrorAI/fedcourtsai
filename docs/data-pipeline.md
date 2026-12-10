@@ -604,16 +604,17 @@ run's own checkout, which is why that mode must be dispatched from the ref
 carrying the newest artifact. `qp-topics-applications.json` is its
 `qp-topic-v1` counterpart over the application frame, written the same way by
 the `qp-topic-label-applications` mode and landed on its own fixed
-`qp-topics/applications-refresh` branch; nothing else reads it yet.
+`qp-topics/applications-refresh` branch.
 `qp-topics-petition-dockets.json` is the `qp-topic-v2` file over the listed
 petitions with no stored questions presented, written the same way by the
 `qp-topic-label-petition-dockets` mode and landed on its own fixed
-`qp-topics/petition-dockets-refresh` branch. The **docket
+`qp-topics/petition-dockets-refresh` branch. The docket pack and
+`fedcourts topic-cut` read all three, each as a cut of its own. The **docket
 pack** (`fedcourts
 docket`) aggregates the whole corpus — it publishes counts and rates over every
 ingested row, never a row itself — so it moves whenever the corpus does, and the
-committed copy is a point-in-time snapshot that nothing schedules or gates (see
-[cli.md](cli.md)).
+committed copy is a point-in-time snapshot the weekly metrics refresh
+regenerates (see [cli.md](cli.md)).
 
 `data/schedule/schedule.json` is one of the two repo-level files the **live poll**
 writes (the other is the term calendar below), beside the per-case outcomes and event records: after each cycle, `fedcourts live-poll` rebuilds it

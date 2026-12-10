@@ -130,8 +130,12 @@ the output directory you will write to.
    live cert petition typically `questions-presented.txt` (the petition's QP
    section), `petition.txt`, `brief-in-opposition.txt`, and where filed
    `appendix.txt` (an appendix filed under its own link), `cert-reply.txt`
-   (the petitioner's reply to the opposition) and `sg-invited-brief.txt` (the
-   Solicitor General's brief, once invited), `supplemental-brief.txt` (every
+   (the petitioner's reply to the opposition, every reply where it filed more
+   than one), `brief-in-support.txt` (every respondent's brief in support of
+   the petition, combined: a respondent that agrees the Court should grant
+   review, the Solicitor General for federal respondents among them) and
+   `sg-invited-brief.txt` (the Solicitor General's brief as amicus curiae,
+   once invited), `supplemental-brief.txt` (every
    party's supplemental brief while the petition is pending, combined) and
    `party-letter.txt` (the parties' letters to the Clerk bearing on the case
    while it is pending — mootness, settlement, withdrawal, an intervening

@@ -94,6 +94,7 @@ from .schemas import (
     DispositionShare,
     DocketPack,
     DocketPackApplicationTopics,
+    DocketPackPetitionDocketTopics,
     DocketPackQpTopics,
     DocketPackTerm,
     DocketPackTopicMix,
@@ -108,6 +109,7 @@ from .schemas import (
     QpTopicApplicationLabels,
     QpTopicLabel,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
     QpTopicSupport,
     Schedule,
     Stage,
@@ -963,6 +965,47 @@ def _application_topic_specs(
     )
 
 
+_PETITION_DOCKET_TOPIC_TITLE = (
+    "Cert petitions with no stored questions by topic, read from the docket (`qp-topic-v2`)"
+)
+
+
+def _petition_docket_topic_specs(
+    labels: QpTopicPetitionDocketLabels, question_labeled: frozenset[str]
+) -> tuple[_SectionSpec, _SectionSpec]:
+    """The docket-read petition topic cut and its reference-row counter.
+
+    The questions cut's scope and flags, over the petitions the docket-read
+    labels artifact labels, bucketed on the primary ``qp-topic-v2`` label.
+    ``question_labeled`` is every case the published questions cut labels: a
+    petition in both files is counted there, under the label read from its
+    questions, and joins no bucket here, so no petition is in two topic cuts.
+    The second spec counts the reference-sourced rows the cut matched, per
+    bucket, as the other frames' counters do.
+    """
+    primaries = {
+        entry.case_id: entry.label
+        for entry in labels.entries
+        if entry.case_id not in question_labeled
+    }
+    members = {
+        entry.case_id
+        for entry in labels.entries
+        if entry.source == "reference" and entry.case_id in primaries
+    }
+    cut = _SectionSpec(
+        _PETITION_DOCKET_TOPIC_TITLE,
+        "scotus",
+        True,
+        True,
+        True,
+        GroupBy.qp_topic,
+        key_fn=lambda row: primaries.get(row.case_id),
+        row_filter=lambda row: row.case_id in primaries,
+    )
+    return cut, replace(cut, row_filter=lambda row: row.case_id in members)
+
+
 class _QpFrame(NamedTuple):
     """One labeling batch's own count of the frame it was cut from, and what it held.
 
@@ -994,7 +1037,9 @@ class _QpFrame(NamedTuple):
     reference: int
 
 
-def _qp_frame(labels: QpTopicLabels | QpTopicApplicationLabels) -> _QpFrame | None:
+def _qp_frame(
+    labels: QpTopicLabels | QpTopicApplicationLabels | QpTopicPetitionDocketLabels,
+) -> _QpFrame | None:
     """The newest batch's frame measurement, or ``None`` where it cannot be used.
 
     ``None`` on three states, each of which leaves the scope note on its bound:
@@ -1258,6 +1303,84 @@ def _application_topic_scope_note(
         "no subject is `unclassifiable` by rule, so that bucket tracks how thin the dockets "
         f"are as much as what the applications are about. {batch} Of the labeled rows "
         f"here, {reference_rows} are reference-block members and {drawn} were drawn."
+    )
+
+
+def _petition_docket_topic_scope_note(
+    rows: _SectionRows, reference_rows: int, superseded: int, frame: _QpFrame | None
+) -> str:
+    """The coverage caveat beside every published docket-read petition topic share.
+
+    The docket-only petition frame's counterpart to
+    :func:`_qp_topic_scope_note`. Four things about this frame decide what a
+    share can say, and the note carries each. The frame is a selection, not the
+    docket: the petitions with a committed case directory that hold no stored
+    questions, so the in-scope rows outside the labeled count are mostly rows
+    the frame never held. The input is the docket: a row whose caption and
+    entries name no subject is ``unclassifiable`` by rule, and how much a docket
+    holds tracks how the petition fared, so the buckets split on docket
+    thickness as well as subject. The fill is ordered, not drawn: the reference
+    block rides in every batch and the rest is taken newest Term first, so the
+    mix is the newest Terms' until the frame is labeled out. And the cut is
+    disjoint from the questions cut: a petition labeled both ways is counted
+    there.
+
+    The frame figures are the batch's, at its own corpus vintage. No direction
+    is stated for them, because this frame moves both ways between batches: a
+    newly listed petition enters it, and one whose questions are stored leaves
+    it while its row stays in the artifact. The labeled rows are therefore not
+    a part of the frame count, the share is stated as a ceiling, and it is
+    left out once the artifact holds more rows than the frame does.
+    """
+    filled = max(rows.kept - reference_rows, 0)
+    if frame is None:
+        batch = (
+            "The labels artifact records no frame count for its newest batch, so the labeled "
+            "share of the frame is not a number this cut can state."
+        )
+    else:
+        share = (
+            f" (at most {frame.labeled / frame.rows:.1%} of that frame)"
+            if frame.labeled <= frame.rows
+            else ""
+        )
+        batch = (
+            f"Batch {frame.batch}'s extract counted {frame.rows} petition(s) in the frame it cut "
+            f"from, and the artifact held {frame.labeled} labeled row(s) once it landed{share}. "
+            "Both counts are that batch's, at its own corpus vintage rather than this pack's, "
+            "and the second is not a part of the first: the frame moves both ways between "
+            "batches, a newly listed petition entering it and one whose questions are stored "
+            "leaving it while its labeled row stays."
+        )
+    both = (
+        f"{superseded} petition(s) labeled from the docket are also labeled in the "
+        "question-presented labels file; the label read from the questions is the one "
+        "published, and they are left out here."
+        if superseded
+        else "No petition labeled from the docket is labeled in the question-presented labels "
+        "file yet; one that is takes the label read from its questions and is left out here."
+    )
+    return (
+        f"Docket-read petitions only — {rows.kept} of {rows.scoped} in-scope ingested rows "
+        "labeled from caption, court below and docket entries; primaries only; not "
+        "docket-representative. Those counts are raw rows, and so are the bucket counts, each "
+        "row counted once. The labeling frame is not the scope: it is the petitions this "
+        "project keeps a case directory for that held no stored questions-presented text "
+        "when their docket was read, a "
+        "selection and not a sample of the docket, so most in-scope rows outside the labeled "
+        "count were never in the frame and no weighting recovers the docket. The labels are "
+        "read from different inputs than the question-presented cut, so the two are never "
+        f"pooled. {both} A row whose caption and entries name no subject is `unclassifiable` "
+        "by rule, so that bucket tracks how thin the dockets are as much as what the petitions "
+        "are about; how much a docket holds before the Court acts also tracks how the petition "
+        "fared, so the disposition split across buckets is partly a split on docket thickness "
+        f"and the base-rate column is not comparable to the sections above. {batch} Of the "
+        f"labeled rows here, {reference_rows} are reference-block members, decided petitions "
+        f"carried in every batch, and {filled} were filled newest Term first, so this mix is "
+        "weighted toward the newest Terms and the reference block and is not the frame's "
+        "until every petition in it is labeled: a Term the fill has not reached holds only "
+        "its reference-block rows, or none. A naive share partly counts coordinated filing "
+        "campaigns rather than subjects; no de-duplicated companion is published."
     )
 
 
@@ -2469,9 +2592,67 @@ def _docket_application_topics(
     )
 
 
+def _docket_petition_docket_topics(
+    labels: QpTopicPetitionDocketLabels,
+    scan: _CorpusScan,
+    built: list[StatPackSection],
+    index: int,
+    superseded: int,
+) -> DocketPackPetitionDocketTopics | None:
+    """The docket-read petition topic cut at ``index``, on the petition cut's terms."""
+    rows = scan.section_rows[index]
+    if not rows.kept:
+        return None
+    reference_rows = scan.section_rows[index + 1].kept
+    # Read off the ledger without the containment guard the other frames use: a
+    # labeled petition leaves this frame when its questions are stored and its
+    # row stays, so an artifact larger than its newest frame is a state the file
+    # can hold, and the scope note words the pair accordingly.
+    newest = labels.batches[-1] if labels.batches else None
+    frame = (
+        _QpFrame(
+            batch=newest.batch,
+            rows=newest.frame_rows,
+            labeled=labels.cases,
+            reference=sum(1 for entry in labels.entries if entry.source == "reference"),
+        )
+        if newest is not None and newest.frame_rows is not None
+        else None
+    )
+    # A label the reference block holds no row for has no per-label entry at
+    # all, so the buckets it publishes are as unmeasured as one whose rate was
+    # withheld; both are named.
+    per_label = {row.label for row in labels.agreement.per_label}
+    unmeasured = [row.label for row in labels.agreement.per_label if row.rate is None] + [
+        entry.label for entry in _topic_support(scan, index) if entry.label not in per_label
+    ]
+    return DocketPackPetitionDocketTopics(
+        labeler=labels.labeler,
+        batches=len(labels.batches),
+        reference_rows=reference_rows,
+        frame_rows=frame.rows if frame is not None else None,
+        agree=labels.agreement.overall_agree,
+        n=labels.agreement.overall_n,
+        floor=labels.agreement.floor,
+        uncovered=labels.agreement.uncovered,
+        labeled_cases=labels.cases,
+        superseded_cases=superseded,
+        matched_cases=rows.kept,
+        unmeasured_labels=unmeasured,
+        support=_topic_support(scan, index),
+        section=built[index].model_copy(
+            update={
+                "scope_note": _petition_docket_topic_scope_note(
+                    rows, reference_rows, superseded, frame
+                )
+            }
+        ),
+    )
+
+
 def _mix_stage(
-    stage: Literal["cert", "merits", "interim"],
-    vocabulary: Literal["qp-topic-v0", "qp-topic-v1"],
+    stage: Literal["cert", "merits", "cert-docket-only", "interim"],
+    vocabulary: Literal["qp-topic-v0", "qp-topic-v1", "qp-topic-v2"],
     counts: Mapping[str, tuple[int, int]],
     scope_note: str,
 ) -> TopicMixStage | None:
@@ -2546,20 +2727,25 @@ def _topic_mix(
     *,
     qp_index: int | None,
     application_index: int | None,
+    petition_docket: tuple[DocketPackPetitionDocketTopics, int] | None = None,
     frame: _QpFrame | None,
     by_disposition: StatPackSection,
 ) -> DocketPackTopicMix | None:
     """The share of labeled cases in each topic, stage by stage, off the cuts already built.
 
     ``qp_index`` and ``application_index`` are each cut's position in the scan,
-    passed explicitly because a gate-passing artifact can still publish no cut.
+    passed explicitly because a gate-passing artifact can still publish no cut;
+    ``petition_docket`` is the docket-read cut with its position, or ``None``
+    where it published nothing.
     Every count is the count its own section publishes — a count of rows, as
     in every section here — so a stage's share can be checked against the table it
     summarizes, and each stage carries the raw rows beside it. Cert is every
-    labeled petition; merits is the subset the Court granted plenary review;
-    interim is every labeled application. Each stage carries its own section's
-    whole scope string, because a share lifted from the summary must keep its
-    caveat with it.
+    petition labeled from its questions; merits is the subset the Court granted
+    plenary review; cert-docket-only is every petition labeled from its docket
+    alone, a column of its own because those rows are in neither of the first
+    two and were read from other inputs; interim is every labeled application.
+    Each stage carries its own section's whole scope string, because a share
+    lifted from the summary must keep its caveat with it.
     """
     stages: list[TopicMixStage] = []
     if qp_topics is not None and qp_index is not None:
@@ -2581,6 +2767,20 @@ def _topic_mix(
             ),
         )
         stages += [stage for stage in candidates if stage is not None]
+    if petition_docket is not None:
+        petition_docket_topics, petition_docket_index = petition_docket
+        slices = scan.sections[petition_docket_index]
+        docket_only = {
+            key: (entry.cases, entry.cases) for key, entry in slices.items() if key != _NONE_KEY
+        }
+        docket_only_stage = _mix_stage(
+            "cert-docket-only",
+            "qp-topic-v2",
+            docket_only,
+            petition_docket_topics.section.scope_note or "",
+        )
+        if docket_only_stage is not None:
+            stages.append(docket_only_stage)
     if application_topics is not None and application_index is not None:
         slices = scan.sections[application_index]
         interim = {
@@ -2599,6 +2799,7 @@ def build_docket_pack(
     corpus_db_path: Path,
     qp_topics_path: Path | None = None,
     qp_topics_applications_path: Path | None = None,
+    qp_topics_petition_dockets_path: Path | None = None,
 ) -> DocketPack:
     """Roll the corpus into the court-facing docket pack, or the empty pack if absent.
 
@@ -2627,8 +2828,16 @@ def build_docket_pack(
     ``qp_topics_applications_path`` names the ``qp-topic-v1`` application labels
     artifact, read on the same terms: a gate-passing one adds the emergency
     application topic cut, measured against the application reference block and
-    published apart from the petition cut. Whichever of the two backs a cut,
-    :func:`_topic_mix` summarizes it stage by stage. The
+    published apart from the petition cut.
+
+    ``qp_topics_petition_dockets_path`` names the ``qp-topic-v2`` docket-read
+    petition labels artifact, read on the same terms: a gate-passing one adds
+    the topic cut of petitions with no stored questions, measured against the
+    docket-only petition reference block. It is a cut of its own and shares no
+    row with the question-presented cut: a petition the published
+    question-presented cut labels is counted there and left out here.
+    Whichever of the three backs a cut, :func:`_topic_mix` summarizes it stage
+    by stage. The
     cell workflows also delete ``data/qp-topics/`` before an agent starts, so a
     pack regenerated inside a cell's checkout omits the cut by construction rather
     than by regression.
@@ -2651,35 +2860,60 @@ def build_docket_pack(
     )
     if application_labels is not None and not application_labels.agreement.gate_passed:
         application_labels = None
+    docket_labels = (
+        read_model(qp_topics_petition_dockets_path, QpTopicPetitionDocketLabels)
+        if qp_topics_petition_dockets_path is not None and qp_topics_petition_dockets_path.is_file()
+        else None
+    )
+    if docket_labels is not None and not docket_labels.agreement.gate_passed:
+        docket_labels = None
+    # The label read from a petition's questions is the one published where both
+    # files label it, so the docket-read cut leaves out every case the published
+    # questions cut holds. A questions artifact below its gate publishes no
+    # label, so it takes no row out of the docket-read cut.
+    question_labeled = (
+        frozenset(entry.case_id for entry in labels.entries) if labels is not None else frozenset()
+    )
     # Each topic cut and its reference-only counter are appended after the docket
     # sections, so the scan's per-spec parallel arrays keep the docket sections at
     # their own indices. The counters are not sections: they are dropped before
     # the pack is assembled.
     topic_specs: list[_SectionSpec] = []
+    # Each cut's position in the scan, fixed by which artifacts passed their gate
+    # rather than by which cuts published: a gate-passing artifact that matches
+    # no row still holds its slots.
+    qp_index: int | None = None
+    application_index: int | None = None
+    petition_docket_index: int | None = None
     if labels is not None:
+        qp_index = len(_DOCKET_SECTIONS) + len(topic_specs)
         topic_specs += [_qp_topic_spec(labels), _qp_topic_reference_spec(labels)]
     if application_labels is not None:
+        application_index = len(_DOCKET_SECTIONS) + len(topic_specs)
         topic_specs += list(_application_topic_specs(application_labels))
+    if docket_labels is not None:
+        petition_docket_index = len(_DOCKET_SECTIONS) + len(topic_specs)
+        topic_specs += list(_petition_docket_topic_specs(docket_labels, question_labeled))
     specs = (*_DOCKET_SECTIONS, *topic_specs)
     scan = _scan_corpus(corpus_db_path, specs)
     built = _sections(specs, scan)
     sections = built[: len(_DOCKET_SECTIONS)]
     qp_topics: DocketPackQpTopics | None = None
     application_topics: DocketPackApplicationTopics | None = None
-    # Each cut's position in the scan, fixed by which artifacts passed their gate
-    # rather than by which cuts published: a gate-passing artifact that matches
-    # no row still holds its two slots.
-    qp_index = len(_DOCKET_SECTIONS) if labels is not None else None
-    application_index = (
-        len(_DOCKET_SECTIONS) + (2 if labels is not None else 0)
-        if application_labels is not None
-        else None
-    )
+    petition_docket_topics: DocketPackPetitionDocketTopics | None = None
     if labels is not None and qp_index is not None:
         qp_topics = _docket_qp_topics(labels, scan, built, qp_index)
     if application_labels is not None and application_index is not None:
         application_topics = _docket_application_topics(
             application_labels, scan, built, application_index
+        )
+    if docket_labels is not None and petition_docket_index is not None:
+        petition_docket_topics = _docket_petition_docket_topics(
+            docket_labels,
+            scan,
+            built,
+            petition_docket_index,
+            sum(1 for entry in docket_labels.entries if entry.case_id in question_labeled),
         )
     topic_mix = _topic_mix(
         qp_topics,
@@ -2687,6 +2921,11 @@ def build_docket_pack(
         scan,
         qp_index=qp_index,
         application_index=application_index,
+        petition_docket=(
+            (petition_docket_topics, petition_docket_index)
+            if petition_docket_topics is not None and petition_docket_index is not None
+            else None
+        ),
         frame=_qp_frame(labels) if labels is not None else None,
         by_disposition=sections[_DOCKET_SECTIONS.index(_CERT_BY_DISPOSITION)],
     )
@@ -2709,6 +2948,7 @@ def build_docket_pack(
         terms=[_docket_term_entry(year, scan.terms.get(year), census) for year in term_years],
         qp_topics=qp_topics,
         application_topics=application_topics,
+        petition_docket_topics=petition_docket_topics,
         topic_mix=topic_mix,
     )
 
@@ -3485,6 +3725,62 @@ def _application_topic_provenance(topics: DocketPackApplicationTopics) -> list[s
     return lines
 
 
+def _petition_docket_topic_provenance(topics: DocketPackPetitionDocketTopics) -> list[str]:
+    """The lines that make the docket-read petition topic table readable, under it.
+
+    The other cuts' provenance claims, on the docket-only petition block: the
+    agreement figure beside its ``n``, the constant-labeler floor and the word
+    *agreement*, the latest batch named as what it certifies, the labels the
+    block cannot measure, and the raw rows behind each bucket with the
+    reference-sourced share of them. Two things are this frame's own: the
+    figure says nothing about whether a label read from a docket is the label
+    the petition's questions would have drawn, and the petitions labeled both
+    ways are counted in the other cut.
+    """
+    floor = "unmeasured" if topics.floor is None else _pct(topics.floor)
+    rate = _pct(topics.agree / topics.n) if topics.n else "—"
+    spans = (
+        "one labeling batch"
+        if topics.batches == 1
+        else f"{topics.batches} labeling batches, whose labelers may differ"
+    )
+    counts = ", ".join(
+        f"`{entry.label}` {entry.rows} [{entry.reference_rows}]" for entry in topics.support
+    )
+    lines = [
+        "",
+        f"_Accrued over {spans}. The most recent was labeled by {topics.labeler}, whose "
+        + "primaries matched the docket-only petition reference block's adjudicated labels on "
+        + f"{topics.agree} of {topics.n} reference case(s) ({rate}), against the {floor} a "
+        + "constant labeler scores on the same entries — **agreement, not accuracy**, and "
+        + "**not yet quotable**: the block's labels are the majority of three blind raters "
+        + "that are instances of the labeler's own model, so their errors and the labeler's "
+        + "are correlated, and the figure says nothing about whether a label read from a "
+        + "docket is the label the petition's questions would have drawn, which is not "
+        + "measured. It is the publication gate's reading, printed so the gate can be "
+        + "audited. That rate certifies the batch that produced it, not every row in the "
+        + "table above; the per-batch figures are in the labels artifact. "
+        + f"{topics.uncovered} reference entr(ies) went uncovered. Of {topics.labeled_cases} "
+        + f"labeled petition(s), {topics.superseded_cases} are also labeled in the "
+        + "question-presented labels file and left out here, and "
+        + f"{topics.matched_cases} joined a row in this section's population._",
+    ]
+    if topics.unmeasured_labels:
+        lines += [
+            "",
+            "_Per-label agreement is **unmeasured** for "
+            + ", ".join(f"`{label}`" for label in topics.unmeasured_labels)
+            + " — fewer reference examples than the support floor, or none at all. The "
+            + "figure above certifies none of those rows._",
+        ]
+    if counts:
+        lines += [
+            "",
+            f"_Rows on hand behind each bucket, reference-sourced in brackets: {counts}._",
+        ]
+    return lines
+
+
 def _topic_mix_lines(mix: DocketPackTopicMix) -> list[str]:
     """The stage-by-stage topic shares, one column per stage, each stage's caveat under it.
 
@@ -3500,34 +3796,49 @@ def _topic_mix_lines(mix: DocketPackTopicMix) -> list[str]:
     by_stage = [{share.label: share for share in stage.shares} for stage in mix.stages]
     # A stage's count is its rows, each counted once, so one figure heads the column.
     header = " | ".join(f"{stage.stage} (n={stage.cases})" for stage in mix.stages)
-    interim = next((stage for stage in mix.stages if stage.stage == "interim"), None)
-    interim_shares: dict[str, TopicMixShare] = (
-        {} if interim is None else {share.label: share for share in interim.shares}
-    )
-    companion = " interim, subject-bearing only |" if interim is not None else ""
+    # The stages a labeler can read from a docket alone, where `unclassifiable`
+    # is a rule: each gets a companion column over its subject-bearing rows.
+    thin = [stage for stage in mix.stages if stage.stage in ("cert-docket-only", "interim")]
+    thin_shares: list[dict[str, TopicMixShare]] = [
+        {share.label: share for share in stage.shares} for stage in thin
+    ]
+    companion = "".join(f" {stage.stage}, subject-bearing only |" for stage in thin)
+    docket_only = any(stage.stage == "cert-docket-only" for stage in mix.stages)
     lines = [
         "",
         "## Topic mix by stage",
         "_The share of each stage's **labeled** cases under each primary topic, read off the "
-        + "topic cuts above: cert is every labeled cert-form petition, merits the labeled "
-        + "petitions granted plenary review, interim every labeled emergency application. "
+        + "topic cuts above: cert is every cert-form petition labeled from its questions "
+        + "presented, merits those of them granted plenary review, interim every labeled "
+        + "emergency application. "
+        + (
+            "cert-docket-only is the cert-form petitions with no such label, labeled "
+            + "from their dockets: a column of its own, never added to cert or merits, because "
+            + "those labels were read from other inputs and their frame was chosen otherwise. "
+            + "A difference between it and cert is not a difference in subject between "
+            + "petitions with and without stored questions: the frames were chosen on "
+            + "different terms, and a caption and docket entries name some subjects far more "
+            + "readily than others. "
+            if docket_only
+            else ""
+        )
         + "Each column is a share of its own stage, never of the docket, and carries the scope "
         + "string under the table. The columns are **not stages of one funnel**: cert is a "
         + "share of a grant-enriched set, merits a share of the labeled "
         + "grants, and interim another frame read from other inputs, so a difference between "
-        + "columns is not a grant propensity — the petition topic section's base-rate column "
-        + "is where that is read._",
+        + "columns is not a grant propensity — the question-presented topic section's "
+        + "base-rate column is where that is read._",
         "",
         f"| topic | {header} |{companion}",
-        "| --- |" + " --: |" * (len(mix.stages) + (1 if interim is not None else 0)),
+        "| --- |" + " --: |" * (len(mix.stages) + len(thin)),
     ]
     for label in labels:
         cells = " | ".join(
             f"{_pct(shares[label].share)} ({shares[label].rows})" if label in shares else "—"
             for shares in by_stage
         )
-        if interim is not None:
-            entry = interim_shares.get(label)
+        for shares in thin_shares:
+            entry = shares.get(label)
             cells += " | " + (
                 _pct(entry.classified_share)
                 if entry is not None and entry.classified_share is not None
@@ -3539,7 +3850,7 @@ def _topic_mix_lines(mix: DocketPackTopicMix) -> list[str]:
         "_Rows on hand in parentheses; each header's count is the stage's count as its section "
         + "publishes it, a count of rows with each row counted once._",
     ]
-    if interim is not None:
+    if any(stage.stage == "interim" for stage in thin):
         lines += [
             "",
             "_The subject-bearing column divides the interim counts by the applications outside "
@@ -3547,6 +3858,16 @@ def _topic_mix_lines(mix: DocketPackTopicMix) -> list[str]:
             + "row names a subject at all depends on whether the labeler read a stored "
             + "application or only the docket, so this column is no closer to what the "
             + "applications are about than the full one._",
+        ]
+    if docket_only:
+        lines += [
+            "",
+            "_The cert-docket-only subject-bearing column divides that stage's counts by its "
+            + "petitions outside `unclassifiable`. It sits beside the full share, never in "
+            + "place of it: every one of its rows was read from a docket alone, which dockets "
+            + "name a subject is not random, and neither is which subjects a caption and "
+            + "docket entries can name, so this column is no closer to what those petitions "
+            + "are about than the full one._",
         ]
     for stage in mix.stages:
         lines += ["", f"_{stage.stage}: {stage.scope_note}_"]
@@ -3560,8 +3881,8 @@ def render_docket_markdown(pack: DocketPack) -> str:
     reader who does not care how well this project's models forecast the Court
     should still be able to read and cite every figure in it. Then the coverage
     denominators, a how-to-read note on the counts and their labels, one table
-    per docket-composition breakdown, the question-presented topic cut where the
-    pack carries one, the per-Term census, and the named gaps.
+    per docket-composition breakdown, each topic cut the pack carries and the
+    topic mix over them, the per-Term census, and the named gaps.
     Deterministic; safe on the empty pack (renders a one-line note).
 
     The topic cut and the gap bullet naming its absence are mutually exclusive:
@@ -3646,6 +3967,9 @@ def render_docket_markdown(pack: DocketPack) -> str:
     if pack.application_topics is not None:
         lines += _section_tables([pack.application_topics.section], sample_size=True)
         lines += _application_topic_provenance(pack.application_topics)
+    if pack.petition_docket_topics is not None:
+        lines += _section_tables([pack.petition_docket_topics.section], sample_size=True)
+        lines += _petition_docket_topic_provenance(pack.petition_docket_topics)
     if pack.topic_mix is not None:
         lines += _topic_mix_lines(pack.topic_mix)
     if pack.terms:

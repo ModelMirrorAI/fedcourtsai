@@ -253,7 +253,8 @@ runbook, [docs/security.md](docs/security.md).
   that environment's service account: OpenAI API spend on its project. And it
   is the Anthropic federation rule of the job's environment,
   which admits only the workflows that run a Claude cell or its smoke (and,
-  for the Claude-only environments, the labeler and the summaries) and
+  for the Claude-only environments, the labeler, the summaries and the
+  contest reconciliation) and
   yields a short-lived token on the workspace those cells spend, to any job of
   those workflows holding `id-token: write`: Claude API spend behind the
   workspace's spend limit, on a workspace that stores no files or batches.
@@ -309,7 +310,13 @@ runbook, [docs/security.md](docs/security.md).
   never overwrites, and the cell artifact carries only the cell's own event
   directory, which the collect union adds without modifying committed bytes —
   so a planted file is at most an addition the agent could have written into
-  its own event directory directly.
+  its own event directory directly. The stash covers those two trees only:
+  `metrics/big-cases.json` and `data/contest/` stay in the checkout and list
+  predictors' probabilities by case, and `data/contest/` also holds, per
+  predictor, a short model-written rationale of how that predictor's forecast
+  expects a pending case to come out: a derived copy of what the stash hides,
+  and model output over untrusted prose. All of it is read under each
+  prompt's prohibition and the logged-tool-call audit, and nothing else.
 - **The reaper gives a cell one runner-local switch, and it is bounded by what a
   cell already faces.** The watchdog ends a step whose required output files all
   exist, parse, and stop changing — so an agent can end its own step early by
@@ -430,7 +437,8 @@ runbook, [docs/security.md](docs/security.md).
   fails before its first credential-bearing step if an AWS credential is
   reachable or a token it mints names anything but a `claude-` environment
   (*The Claude-only environments* in [docs/security.md](docs/security.md),
-  where the labeler and its smoke hold the same shape); the staged record
+  where the labeler, its smoke and the contest reconciliation hold the same
+  shape); the staged record
   crosses as a
   one-day run artifact, which on this public repository any signed-in user
   can download while it exists, and which the lane therefore fills only with
@@ -438,7 +446,9 @@ runbook, [docs/security.md](docs/security.md).
   nothing but the record it is sent. The sign-in spends the same Anthropic
   workspace as the cells, held in this lane by the generate job alone and
   sharing the cells' spend limit, so every run spends only behind the `review` hold or
-  the budgeted auto-release that routes a small round past it.
+  the budgeted auto-release that routes a small round past it. The contest
+  reconciliation signs in to the same workspace from the same environments
+  with no hold; its bound is stated with the `review` hold, below.
   `tests/test_workflow_summarize.py` pins the split; the lane's contract is
   [docs/case-summaries.md](docs/case-summaries.md).
 - **One scoped exception: developer corpus access.** Three developer flows,
@@ -624,11 +634,27 @@ runbook, [docs/security.md](docs/security.md).
   branch-policied environments, `corpus-check` and `corpus-check-auto`
   admitted for their own workflow alone — so a workflow added later inherits
   the boundary. Behind all of it the `review` hold remains the
-  thing between a plan and any spend, on every round alike — save one bounded
-  carve-out: a predict, evaluate, summarize or topic-label round whose own plan is within
+  thing between a plan and any spend, on every round alike — save two bounded
+  exceptions. The first: a predict, evaluate, summarize or topic-label round whose own plan is within
   the auto-release caps and budget (`config/review-hold.yaml`; any knob at 0
   turns it off) binds the reviewer-less `review-auto` instead. The back-test
-  has no such carve-out. The per-round and daily caps bound **estimated**
+  has no such carve-out. A second exception has no hold at all and sits
+  outside those caps and that budget: the contest reconciliation
+  (`run-analytics`' `contest-reconcile` job), twice a day, on the cells'
+  workspace and inside its spend limit. No budget, backstop or spend record
+  counts it. What bounds it is its own code and config: a request is sent
+  once per prompt, model, reviewed question row and forecast, because a
+  response the harness will not write is committed as a refusal rather than
+  asked again, and only a call that failed outright is repeated; each call is
+  one tool-less request of one forecast, with its two documents and its
+  response capped; and a run makes at most the contest's
+  `reconciler.max_calls` calls inside a time budget, so the standing worst
+  case is that cap twice a day. The mapping and its caps
+  (`config/contest.yaml`), the prompt, and the code that enforces the bounds
+  are maintainer-owned (`.github/CODEOWNERS`). A reading's two numbers are
+  bounded in direction by the reviewed side and not in size, so planted text
+  in a forecast document can move a contest number, which nothing scores and
+  a person enters by hand, and can reach no other surface. The per-round and daily caps bound **estimated**
   spend (the planning rates over the round's own minted matrix, or a summary
   or label plan's upper estimate); actual spend can exceed the estimate, since retries
   spend and the rates price some engines low. The trailing budget projects
@@ -688,7 +714,7 @@ runbook, [docs/security.md](docs/security.md).
   App** that bypasses no required check. `main: require approval` requires
   one approving review, which only the `maintainers` team can give, and
   bypasses it for the dev App's pull requests (what lets its unattended
-  lanes land — the collect runs, the big-case board, the update history, the
+  lanes land — the collect runs, the big-case board, the contest forecast, the update history, the
   metrics refresh, the case summaries and the labeling runs — by the jobs' own merge call — GitHub's auto-merge never
   exercises a bypass, and the call's doing so is unverified until its first
   production run; still bound by the checks), for the data App, and for any pull request an
