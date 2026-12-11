@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000304",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned full text of petition, BIO, cert reply, and Ninth Circuit opinion in record/documents/",
+    "fedcourts query --docket-number 26-348 --include-open for consolidated companion docket metadata",
+    "CourtListener read_document and search_document for Second Circuit companion opinion (Judge Park dissent) and SCOTUS FVRA/Appointments Clause opinions",
+    "metrics/statpack.md per-Term merits disturbed rates and complete-lineup per-Justice vote tables"
+  ],
+  "gaps": [
+    "A --stage or --merits-judgment filter on fedcourts query would streamline pulling resolved merits-stage SG-petitioner priors directly from the corpus"
+  ],
+  "notes": "All provisioned cert-stage documents were clean and complete (only the tail of petition.txt's statutory appendix was capped at 150k chars)."
+}

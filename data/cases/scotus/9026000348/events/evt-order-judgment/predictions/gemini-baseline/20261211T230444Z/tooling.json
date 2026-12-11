@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Provisioned cert filings and decision-below.txt in record/documents/",
+    "metrics/statpack.md 10-Term merits disturbed table and per-Justice complete-lineup tables",
+    "fedcourts query --docket-number for companion docket 26-304",
+    "CourtListener MCP read_document on NLRB v. SW General (580 U.S. 288) and United States v. Jackson (9th Cir. Aug. 17, 2026)"
+  ],
+  "gaps": [
+    "fedcourts query lacks a --merits-judgment or --stage merits filter to pull only resolved merits decisions separately from granted interim applications",
+    "Companion docket 26-304 referenced as VIDED in the December 11, 2026 grant order was not yet linked in RelatedCaseNumber on the SCOTUS snapshot, so record/related/ was not staged"
+  ],
+  "notes": "Provisioning was clean and complete for a forward merits cell at moment: grant. CourtListener MCP had full opinion text for SW General and the Ninth Circuit's companion Jackson decision, though plain_text/html_with_citations was empty on recently ingested Giraud (3d Cir.) and Arthrex II (Fed. Cir.) opinion records."
+}

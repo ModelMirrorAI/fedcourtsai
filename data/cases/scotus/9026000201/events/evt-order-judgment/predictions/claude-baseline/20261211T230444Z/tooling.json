@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "courtlistener search"
+  ],
+  "helpful": [
+    "Provisioned petition, cert reply, decision below and related dockets",
+    "Statpack merits section"
+  ],
+  "gaps": [
+    "A merits base rate conditioned on federal-government petitioner or on lower-court invalidation of a federal statute"
+  ],
+  "notes": "The 26-332 and 26-335 rows are labelled vided-amicus but are the challengers' cross-petitions from the same judgment."
+}

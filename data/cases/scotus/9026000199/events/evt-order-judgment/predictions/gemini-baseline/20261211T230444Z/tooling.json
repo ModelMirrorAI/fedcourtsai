@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000199",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "courtlistener:search",
+    "courtlistener:read_document",
+    "courtlistener:search_document",
+    "websearch:web_search",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Provisioned cert filings, Fifth Circuit opinion, and appendix (including the Oct. 2024 stay order in 24A287)",
+    "Committed merits and per-Justice complete-lineup tables in metrics/statpack.md and pairwise/authorship counts in metrics/statpack.json",
+    "CourtListener full text of FCC v. Consumers' Research (606 U.S. 656) and cluster metadata for Trump v. Slaughter (146 S. Ct. 2283)",
+    "fedcourts query for companion HISA cert dockets (25-1325, 26-430) confirming asymmetric grant selection"
+  ],
+  "gaps": [
+    "CourtListener held cluster metadata/snippets but no full opinion text yet for two recent decisions (Oklahoma v. United States, 163 F.4th 294 (6th Cir. Dec. 2025), and Trump v. Slaughter, 146 S. Ct. 2283 (June 2026))",
+    "Merits-docket disturbed rates sliced by originating circuit and federal-petitioner alignment in statpack.md would further sharpen merits calibration"
+  ],
+  "notes": "Two parallel CourtListener calls briefly hit the 25/min rate limit (9s window) and succeeded on retry."
+}

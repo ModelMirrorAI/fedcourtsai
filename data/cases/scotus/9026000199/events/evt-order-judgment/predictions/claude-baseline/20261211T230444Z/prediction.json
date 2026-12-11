@@ -1,0 +1,157 @@
+{
+  "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme, a square 5th/6th Circuit split, and the first post-Consumers' Research test of the private-nondelegation doctrine, with spillover to FINRA-style self-regulatory bodies; the regulated industry itself is niche.",
+  "big_case_score": 0.6,
+  "case_id": "scotus/9026000199",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.05,
+        "Barrett": 0.15,
+        "Gorsuch": 0.06,
+        "Jackson": 0.07,
+        "Kagan": 0.22,
+        "Kavanaugh": 0.14,
+        "Roberts": 0.17,
+        "Sotomayor": 0.07,
+        "Thomas": 0.05,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.33,
+        "Barrett": 0.2,
+        "Gorsuch": 0.55,
+        "Jackson": 0.25,
+        "Kagan": 0.12,
+        "Kavanaugh": 0.28,
+        "Roberts": 0.06,
+        "Sotomayor": 0.15,
+        "Thomas": 0.45
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.88
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 6,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": [
+      "26-201"
+    ]
+  },
+  "created_at": "2026-12-11T23:11:11.262895Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.88,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:11:11.262895Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that the Horseracing Authority functions subordinately to the FTC in enforcement under the Carter Coal/Adkins/Consumers' Research 'authority and surveillance' test, because the FTC's power under 15 U.S.C. 3053(e) to abrogate, add to and modify the Authority's rules (already used to require agency sign-off on subpoenas and civil suits) together with its de novo review of sanctions gives the agency control; it rejects the Fifth Circuit's view that agency rulemaking cannot reach the statute's allocation of enforcement power and that only front-end, pre-enforcement approval of each step satisfies the doctrine."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority's ground is narrow: it holds only that this facial challenge to HISA's enforcement provisions fails, relying on the demanding facial-challenge standard (Rahimi/Moody) and the oversight tools specific to the FTC-Authority scheme, and it expressly leaves open as-applied challenges to particular enforcement actions and announces no general rule on how much enforcement power Congress may vest in private self-regulatory organizations."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}
