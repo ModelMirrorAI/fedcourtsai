@@ -1,0 +1,14 @@
+case_id: scotus/9026000319
+decision_target: disposition
+description: null
+docket_entry_id: null
+event_id: evt-petition-disposition
+kind: petition
+moment: distribution
+opened_at: '2026-09-10'
+resolved: false
+schema_version: '1.0'
+stage: cert
+title: Krystle Perry, Individually and on Behalf of Their Minor Child, K. P., et vir
+  v. Stacy Marteney, as the Virtual Learning Coordinator of the Upshur County Virtual
+  School, et al.

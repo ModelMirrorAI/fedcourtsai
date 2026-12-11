@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000742",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "mcp_courtlistener",
+    "mcp_websearch"
+  ],
+  "helpful": [
+    "Provisioned decision-below.txt named all 10 sibling circuit decisions in the 8 U.S.C. 1225(b)(2)(A) split, allowing immediate lookup of the granted lead case (Rhoney v. Barbosa da Cunha, No. 26-104) and parallel SG hold petitions (Nos. 26-568, 26-572) via fedcourts query and websearch.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json provided exact leakage-safe federal arrival baselines."
+  ],
+  "gaps": [
+    "On Rule 34.6 paper-only SG petitions docketed the day before placement, OSG often has not yet uploaded the petition PDF to justice.gov, leaving questions-presented.txt and same-question.json empty at arrival; circuit-split citation extraction from decision-below.txt would help link newly docketed hold petitions to already-granted lead dockets automatically.",
+    "Filtering fedcourts query by originating_court or counsel/caption class would streamline corpus comparisons for SG hold cohorts."
+  ],
+  "notes": "Forward arrival cell cleanly provisioned; validation run before exit."
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000380",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, search_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Provisioned cert_anchor and cert_amicus_line in record/context.json",
+    "Complete staged cert briefing (petition, BIO, Dec. 8 reply) and decision-below.txt",
+    "fedcourts query distribution_count lookup across recent OT2025-OT2026 granted petitions",
+    "CourtListener full-text search of Jennings v. Rodriguez"
+  ],
+  "gaps": [
+    "Unlinked companion petition Khalil v. Trump (No. 26-530) did not score above the 0.5 cosine threshold in record/same-question.json and had no Vide link, so its docket entries and SG response had to be checked via fedcourts query and web_search",
+    "CourtListener lacked opinion text bodies for recent 2026 Third Circuit opinions in Khalil (opinion_ids 11241527 and 11560735)"
+  ],
+  "notes": "Provisioned record was complete and up to date through the December 9, 2026 distribution entry and December 8, 2026 cert reply."
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000380",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener MCP",
+    "websearch MCP (attempted)"
+  ],
+  "helpful": [
+    "The docket-number filter distinguished the pending Khalil petition from the granted D.V.D. case.",
+    "The RECAP copy supplied the Third Circuit's exact reasoning when the opinion endpoint had no text."
+  ],
+  "gaps": [
+    "The web search tool required interactive approval in this headless run."
+  ]
+}

@@ -1,0 +1,14 @@
+- Read the committed `metrics/statpack.md` tables for modern cert dispositions, originating circuit, paid-segment relists, CVSGs, amicus counts, and prior-Term salience bands. The frozen band and amicus rates came from the provisioned context.
+- `uv run fedcourts query --help` returned the filter syntax.
+- `uv run fedcourts query --court scotus --citation '602 U.S. 556' --limit 2` returned no rows and a warning about sparse reporter-citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- CourtListener `search` for *Thompson v. Clark*, SCOTUS docket 20-659, filed before 2022-04-05, one result requested, identified the April 4, 2022 merits decision and lead opinion 12034244.
+- CourtListener `search` for *Chiaverini v. City of Napoleon*, SCOTUS docket 23-50, filed before 2024-06-21, identified the June 20, 2024 decision and combined opinion 11066663.
+- CourtListener `search` for *Carruthers v. Colton*, Second Circuit, filed before 2025-12-31, identified the August 20, 2025 decision and lead opinion 11816358.
+- CourtListener `read_document` on 12034244 returned “No text is available for this document.”
+- CourtListener `read_document` on 11066663 returned the *Chiaverini* opinion. The Court rejected an any-valid-charge bar and left causation for remand.
+- CourtListener `read_document` on 11816358 returned “No text is available for this document.”
+- CourtListener `search` repeated the *Thompson* case-name, court, docket and date filters with four results requested. It returned the same merits hit and three other records, including cert orders.
+- CourtListener `search` for *Carruthers v. Colton* in the Second Circuit with `"plea agreement" AND "probable cause"` returned the same opinion with an introductory snippet.
+- `uv run fedcourts query --court scotus --docket-number 23-50 --limit 1` returned *Chiaverini*, granted after two distributions, with no opinion body in the corpus row. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- Web search for `"Carruthers v. Colton" "plea" site:law.justia.com 2025` was cancelled because interactive approval was unavailable. No results returned.
+- Web search for `"Thompson v. Clark" "ended without a conviction" site:supremecourt.gov 20-659` was cancelled for the same reason. No results returned.

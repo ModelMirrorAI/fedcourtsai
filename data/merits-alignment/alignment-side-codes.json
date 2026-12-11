@@ -3795,6 +3795,20 @@
       "valence": "weak"
     },
     {
+      "case_id": "scotus/73272488",
+      "coded_at": "2026-12-10",
+      "conservative_side": "respondent",
+      "contamination_risk": false,
+      "docket_number": "25-1236",
+      "granted": "2026-12-04",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Criminal procedure: the United States, as respondent, defends the narrower plain-error standard against the defendant's claim that a general Rule 29 motion preserves de novo sufficiency review, a mainly technical preservation question.",
+      "run_id": "48513796310",
+      "score": 0.36,
+      "valence": "weak"
+    },
+    {
       "case_id": "scotus/73274853",
       "coded_at": "2026-11-02",
       "conservative_side": "petitioner",

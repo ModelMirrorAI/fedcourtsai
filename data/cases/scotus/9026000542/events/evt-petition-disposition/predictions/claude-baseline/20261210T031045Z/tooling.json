@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000542",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned record documents"],
+  "helpful": ["cert_anchor and cert_amicus_line in context.json", "decision-below.txt", "statpack relist-count cut"],
+  "gaps": ["A statpack cut for pro se paid petitioners and for all-respondents-waived petitions would be the right anchor for cells like this one."],
+  "notes": "fedcourts query offers no filter that retrieves similar pro se / waived petitions, so the query was generic."
+}

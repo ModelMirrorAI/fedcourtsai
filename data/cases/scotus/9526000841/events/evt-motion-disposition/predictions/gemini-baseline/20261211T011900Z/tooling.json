@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000841",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned untruncated application.txt",
+    "statpack interim finer_granted/finer_resolved and applicant_cuts tables",
+    "fedcourts query lookup of prior stay applications 24A1059 and 25A326 and GVR 26-48",
+    "CourtListener MCP full text of CA9 Dec. 8, 2026 remand opinion (opinion_id=12075715)"
+  ],
+  "gaps": [
+    "Separately linked lower-court appendix PDF (Mullin_v_NTPSA_appendix.pdf) on application dockets is not staged alongside application.txt, though CA9 opinion was readily available on CourtListener",
+    "A --application-kind filter on fedcourts query would make pulling substantive interim application priors faster"
+  ],
+  "notes": "Ranged corpus queries and CourtListener MCP worked smoothly together to reconstruct the full procedural and escalation history across 24A1059, 25A326, 25-1083, and 26-48."
+}

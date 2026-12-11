@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000645",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener MCP",
+    "websearch MCP (attempted)"
+  ],
+  "helpful": [
+    "The docket-number lookup found the prior petition raising the same constitutional issue.",
+    "The frozen band and amicus rates provided a starting point for assessing the response request."
+  ],
+  "gaps": [
+    "A paid-petition grant rate conditional on a response request after waiver would help calibrate this moment.",
+    "CourtListener indexed the 2023 state opinion, but its document search had no text."
+  ]
+}

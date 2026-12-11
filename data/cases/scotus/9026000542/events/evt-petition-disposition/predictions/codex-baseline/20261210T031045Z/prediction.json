@@ -1,0 +1,112 @@
+{
+  "big_case_rationale": "A ruling on immediate appeals of arbitration stays could affect other workers, but the question presented turns on the interaction of two orders in Hall\u2019s own lawsuits.",
+  "big_case_score": 0.15,
+  "case_id": "scotus/9026000542",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.00011,
+        "Barrett": 9e-05,
+        "Gorsuch": 0.00019,
+        "Jackson": 0.00031,
+        "Kagan": 6e-05,
+        "Kavanaugh": 0.00012,
+        "Roberts": 3e-05,
+        "Sotomayor": 0.00028,
+        "Thomas": 0.0003
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.001
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.018
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.0001
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.6
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.0015
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": {
+      "arm": "none",
+      "arm_resolved": 10350,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.026859903381642514,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05185886810324414,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 5,
+      "sides": [
+        "Petitioner"
+      ]
+    },
+    "snapshot_date": "2026-12-10",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-10T03:56:13.076101Z",
+  "engine": "codex",
+  "event_id": "evt-petition-disposition",
+  "granted": 0,
+  "input_snapshot": "2026-12-10.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.001,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "label": "proc-v26",
+    "pipeline_sha": "2274f4a8a393561bbef215b2fa3a94eb94eb9ec6",
+    "stamped_at": "2026-12-10T03:56:13.076101Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261210T031045Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}
