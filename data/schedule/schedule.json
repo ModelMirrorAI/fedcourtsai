@@ -2502,58 +2502,6 @@
     },
     {
       "argument": null,
-      "case_id": "scotus/9026000199",
-      "conferences": [
-        {
-          "conference": "2026-12-04",
-          "distributed": "2026-11-04",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-12-11",
-          "distributed": "2026-12-07",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-11",
-      "next_conference": "2026-12-11",
-      "relists": 1,
-      "response_due": {
-        "set_for": "2026-09-16",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
-      "stale_reason": null
-    },
-    {
-      "argument": null,
-      "case_id": "scotus/9026000201",
-      "conferences": [
-        {
-          "conference": "2026-12-04",
-          "distributed": "2026-11-04",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-12-11",
-          "distributed": "2026-12-07",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-11",
-      "next_conference": "2026-12-11",
-      "relists": 1,
-      "response_due": {
-        "set_for": "2026-09-16",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
-      "stale_reason": null
-    },
-    {
-      "argument": null,
       "case_id": "scotus/9026000205",
       "conferences": [
         {
@@ -3024,28 +2972,6 @@
     },
     {
       "argument": null,
-      "case_id": "scotus/9026000304",
-      "conferences": [
-        {
-          "conference": "2026-12-04",
-          "distributed": "2026-11-17",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-12-11",
-          "distributed": "2026-12-07",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-11",
-      "next_conference": "2026-12-11",
-      "relists": 1,
-      "response_due": null,
-      "stale_reason": null
-    },
-    {
-      "argument": null,
       "case_id": "scotus/9026000310",
       "conferences": [
         {
@@ -3268,28 +3194,6 @@
         "upcoming": "2026-12-23"
       },
       "stale_reason": "conference_passed"
-    },
-    {
-      "argument": null,
-      "case_id": "scotus/9026000348",
-      "conferences": [
-        {
-          "conference": "2026-12-04",
-          "distributed": "2026-11-17",
-          "transition": "first"
-        },
-        {
-          "conference": "2026-12-11",
-          "distributed": "2026-12-07",
-          "transition": "relist"
-        }
-      ],
-      "distributed_for_conference": "2026-12-11",
-      "last_live_polled": "2026-12-11",
-      "next_conference": "2026-12-11",
-      "relists": 1,
-      "response_due": null,
-      "stale_reason": null
     },
     {
       "argument": null,
