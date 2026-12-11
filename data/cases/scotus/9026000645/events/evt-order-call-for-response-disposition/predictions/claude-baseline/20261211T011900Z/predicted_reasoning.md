@@ -1,0 +1,7 @@
+# Forecast — No. 26-645
+
+The docket shows one distribution (for the Jan 8 2027 conference) followed by a call for a response due Jan 11 2027. Colorado will file a brief in opposition (possibly after one extension), petitioners will reply, and the petition will be redistributed for a conference in February–March 2027. Expect at least that one further distribution, and a real chance (about one in three) of one or more true relists after it, since at least one Justice is interested in the question.
+
+The Court will **deny** certiorari (about 87%). No CVSG will issue: there is no federal party or federal program at stake. If the Court denies, the likeliest separate writing is a further statement or a dissent from Justice Gorsuch (roughly one in five), possibly with Justice Thomas; most likely the denial comes without any writing, particularly if Colorado's opposition shows the incorporation claim was not pressed in the Colorado appellate courts or that the Colorado Supreme Court's ruling rests on state law.
+
+If the Court grants (about 13%), it will take the question as written — whether the Seventh Amendment civil-jury right is incorporated against the States, overruling *Bombolis* — and set the case for plenary briefing and argument; a summary disposition or GVR is very unlikely, as no intervening decision bears on it. If granted, the likely ground would be Due Process Clause incorporation under the *Timbs*/*McDonald* "deeply rooted" test, with the application of *Tull* to Colorado's civil-penalty claims left for remand.

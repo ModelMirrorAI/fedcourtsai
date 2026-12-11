@@ -1,0 +1,50 @@
+{
+  "actor_id": "codex-baseline",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1139497,
+  "case_id": "scotus/9026000645",
+  "created_at": "2026-12-11T01:19:00Z",
+  "engine": "codex",
+  "engine_version": "0.174.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 1.2852308000000001,
+  "event_id": "evt-order-call-for-response-disposition",
+  "input_tokens": 71919,
+  "model": "gpt-6.2-astra",
+  "output_tokens": 6352,
+  "pipeline_sha": "e133123f6effdb8e4b333634af48801c556c8cc9",
+  "post_run_poll": {
+    "docket_number": "26-645",
+    "polled_at": "2026-12-11T01:38:29.387286Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26-645",
+    "polled_at": "2026-12-11T01:32:37.966343Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261211T011900Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gpt-6.2-astra"
+  ]
+}
