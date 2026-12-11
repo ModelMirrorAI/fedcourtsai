@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 118
+      "petitions": 132
     }
   ],
   "discovery": {
@@ -745,7 +745,7 @@
         "alarms": [],
         "checked_on": "2026-12-11",
         "cursor": 6390,
-        "frontier": 6383,
+        "frontier": 6390,
         "holes": 6,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -784,5 +784,5 @@
   "next_conference_petitions": 159,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 812
+  "watchlist": 826
 }
