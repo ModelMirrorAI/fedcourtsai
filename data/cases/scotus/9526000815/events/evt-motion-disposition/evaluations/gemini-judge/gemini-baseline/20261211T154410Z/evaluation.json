@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "Execution-eve capital stay application (26A815, linked with No. 26-6349) challenging the dismissal of a post-warrant successive federal habeas petition premised on a 2025 ministerial nunc pro tunc sentence reduction on a separate, long-expired non-capital count twenty years after the 2004 direct-appeal mandate left the murder conviction and death sentence intact. While the stakes for the condemned applicant are life-or-death, on the Supreme Court's docket the filing presented severe case-specific vehicle, custody, equitable-delay, and procedural-default defects on an issue the Court had recently declined to review (Batson, Oct. 2025), drew zero amicus participation, required no response call, and resolved via routine unsigned full-Court denial of both the stay and certiorari with no noted dissents or separate writings."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000815",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.003,
+          "Gorsuch": 0.005,
+          "Jackson": 0.025,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-11T15:55:36.698010Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created at 2026-12-09T15:25:27Z while 26A815 and 26-6349 were open and prior to both Florida's December 9 opposition and the Court's December 10 denial. The 88 logged calls (result_capture_coverage 0.0, standing outcome_only shape) read provisioned files, statpack base rates, pre-decision corpus priors, and lower-court/precedent records via CourtListener MCP; no web searches, qp-topics reads, third-party forecasts, or outcome material appeared.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": null,
+        "claim": "No formal 'Response to application requested' order will be docketed (Florida will respond on a routine warrant schedule without a formal call) and no amicus briefs will arrive (amicus_briefs = 0).",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "Circuit Justice Thomas will refer the stay application to the full Court rather than acting on it in chambers alone.",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "The full Court will deny the stay application in an unsigned order entered on December 9 or December 10, 2026 ahead of the 6:00 PM ET execution window, alongside denial of the linked certiorari petition in No. 26-6349.",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "The denial order will most likely issue with no separate opinion (~91% probability no Justice writes; Sotomayor or Jackson likeliest if anyone writes).",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "The Court's underlying grounds for denial rest on lack of certworthiness after Batson (Oct. 2025), undisturbed Count I custody versus an expired Count II sentence, and twenty-year equitable delay (with a conditional stay pending cert in No. 26-6349 if granted).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "26f44389ca0d983c07042c1ea88511e5ca3ec74f",
+    "stamped_at": "2026-12-11T15:55:36.698010Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261211T154410Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
