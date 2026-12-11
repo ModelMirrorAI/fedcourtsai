@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme and the first merits test of the private-nondelegation doctrine after Consumers' Research; implications for self-regulatory bodies such as FINRA, though the regulated industry itself is narrow.",
+  "big_case_score": 0.62,
+  "case_id": "scotus/9026000201",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.06,
+        "Barrett": 0.17,
+        "Gorsuch": 0.05,
+        "Jackson": 0.05,
+        "Kagan": 0.2,
+        "Kavanaugh": 0.18,
+        "Roberts": 0.16,
+        "Sotomayor": 0.06,
+        "Thomas": 0.04,
+        "per-curiam": 0.03
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.22,
+        "Barrett": 0.15,
+        "Gorsuch": 0.55,
+        "Jackson": 0.4,
+        "Kagan": 0.07,
+        "Kavanaugh": 0.25,
+        "Roberts": 0.04,
+        "Sotomayor": 0.12,
+        "Thomas": 0.5
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.87
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": [
+      "26-199"
+    ]
+  },
+  "created_at": "2026-12-11T23:11:00.847259Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.87,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:11:00.847259Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority will hold that HISA's enforcement provisions survive a facial private-nondelegation challenge because, under the subordination test of Sunshine Anthracite v. Adkins as applied in FCC v. Consumers' Research, the Authority 'functions subordinately' to the FTC: the FTC's power to abrogate, add to and modify the Authority's rules (including rules governing investigations, subpoenas and sanctions) together with de novo ALJ and Commission review of every sanction gives the agency final decision-making authority over enforcement, so the Fifth Circuit erred in requiring agency sign-off on each front-end enforcement step."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority's ground will be narrow: it will rest on the facial posture (the statute is valid in at least some applications under the Salerno/Rahimi 'no set of circumstances' standard) and will expressly leave open as-applied challenges to particular Authority enforcement actions, rather than announcing a categorical rule about how much enforcement power Congress may vest in private entities or resolving the Article II/Appointments Clause status of the Authority."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

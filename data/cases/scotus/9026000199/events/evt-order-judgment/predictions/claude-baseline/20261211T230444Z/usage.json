@@ -1,0 +1,50 @@
+{
+  "actor_id": "claude-baseline",
+  "cache_creation_input_tokens": 89743,
+  "cache_read_input_tokens": 839001,
+  "case_id": "scotus/9026000199",
+  "created_at": "2026-12-11T23:04:44Z",
+  "engine": "claude-code",
+  "engine_version": "2.1.337",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 1.4910542,
+  "event_id": "evt-order-judgment",
+  "input_tokens": 18,
+  "model": "claude-fable-5-2",
+  "output_tokens": 10642,
+  "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+  "post_run_poll": {
+    "docket_number": "26-199",
+    "polled_at": "2026-12-11T23:11:04.795010Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26-199",
+    "polled_at": "2026-12-11T23:07:44.530623Z",
+    "reason": null,
+    "signals": {
+      "cvsg": {
+        "entry_date": null,
+        "present": false
+      },
+      "referred_to_court": null,
+      "response_requested": null
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "claude-fable-5-2"
+  ]
+}
