@@ -1,0 +1,17 @@
+{
+  "case_id": "scotus/9526000815",
+  "run_id": "20261211T154410Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "jq",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The docket gives the sequence and exact wording of the joint order.",
+    "The frozen statpack identifies the applicant-class counts each candidate could use."
+  ]
+}
