@@ -1500,7 +1500,7 @@
         }
       ],
       "distributed_for_conference": "2026-10-16",
-      "last_live_polled": "2026-12-03",
+      "last_live_polled": "2026-12-11",
       "next_conference": null,
       "relists": 0,
       "response_due": null,
@@ -4557,6 +4557,23 @@
     },
     {
       "argument": null,
+      "case_id": "scotus/9026000601",
+      "conferences": [
+        {
+          "conference": "2027-01-08",
+          "distributed": "2026-12-09",
+          "transition": "first"
+        }
+      ],
+      "distributed_for_conference": "2027-01-08",
+      "last_live_polled": "2026-12-11",
+      "next_conference": "2027-01-08",
+      "relists": 0,
+      "response_due": null,
+      "stale_reason": null
+    },
+    {
+      "argument": null,
       "case_id": "scotus/9026000602",
       "conferences": [],
       "distributed_for_conference": null,
@@ -4824,6 +4841,23 @@
       ],
       "distributed_for_conference": "2027-01-08",
       "last_live_polled": "2026-12-10",
+      "next_conference": "2027-01-08",
+      "relists": 0,
+      "response_due": null,
+      "stale_reason": null
+    },
+    {
+      "argument": null,
+      "case_id": "scotus/9026000681",
+      "conferences": [
+        {
+          "conference": "2027-01-08",
+          "distributed": "2026-12-09",
+          "transition": "first"
+        }
+      ],
+      "distributed_for_conference": "2027-01-08",
+      "last_live_polled": "2026-12-11",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
