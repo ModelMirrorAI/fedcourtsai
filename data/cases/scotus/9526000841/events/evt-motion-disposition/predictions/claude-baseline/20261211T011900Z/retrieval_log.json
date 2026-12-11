@@ -1,0 +1,164 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "107d98c6ace1e27e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:25.803Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e0bff88d8f113574",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9526000841 && find . -type f | head -100 && wc -c record/*",
+      "result_capture": "captured",
+      "result_digest": "d8b05b665303690d",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:26.630Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "772821c3c7265cd0",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\", \"limit\": 700, \"offset\": 909}",
+      "result_capture": "captured",
+      "result_digest": "8555db90e5d2e341",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:28.248Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "573873c5781be538",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9526000841 && cat record/context.json events/evt-motion-disposition/event.yaml record/documents/documents.json; cat record/snapshots/2026-12-10.json | head -c 6000; wc -c record/documents/application.txt",
+      "result_capture": "captured",
+      "result_digest": "7e840470ec6f16be",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:29.581Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3267d1cedca65d9e",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9526000841/record/documents/application.txt\"}",
+      "result_capture": "captured",
+      "result_digest": "a3421df53426f2fa",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:30.721Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "60d0306db4170510",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai && cat schemas/prediction.schema.json | head -c 5000; grep -n \"interim docket\" -A 90 metrics/statpack.md | head -200",
+      "result_capture": "captured",
+      "result_digest": "fba1315462a5bedd",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:31.773Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "99d16ee10fd1ca9f",
+      "query": "uv run fedcourts query --help 2>&1 | head -60; uv run fedcourts paths --court scotus --docket 9526000841 --event evt-motion-disposition --role predictor",
+      "result_capture": "captured",
+      "result_digest": "f3ed8bc2bbc14656",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:41.076Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "459ae6691d15cb93",
+      "query": "Ninth Circuit National TPS Alliance v. Mullin Venezuela TPS December 2026 affirms vacatur Supreme Court stay application",
+      "result_capture": "captured",
+      "result_digest": "7621c14cf58cfab1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:48:41.634Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ca09a7f64728cb15",
+      "query": "uv run fedcourts query --help 2>&1 | grep -E \"^\\S*\u2502 +.*--\" | cut -c1-70; for d in 24A1059 25A326 26A714; do uv run fedcourts query --court scotus --docket-number $d 2>&1 | cut -c1-1500; done",
+      "result_capture": "captured",
+      "result_digest": "bbcbbe173cf18161",
+      "result_status": "ok",
+      "retrieved_doc_date": "2025-05-19",
+      "timestamp": "2026-12-11T01:48:49.071Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "907f664c8d926b60",
+      "query": "D=data/cases/scotus/9526000841/events/evt-motion-disposition/predictions/claude-baseline/20261211T011900Z && mkdir -p $D && cd $D && cat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9526000841\",\n  \"event_id\": \"evt-motion-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261211T011900Z\",\n  \"created_at\": \"2026-12-11T01:30:00Z\",\n  \"input_snapshot\": \"2026-12-10.json\",\n  \"granted\": 1,\n  \"probabili",
+      "result_capture": "captured",
+      "result_digest": "c0bd453eb45e6d36",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:49:45.372Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4d08658c951a98c2",
+      "query": "D=data/cases/scotus/9526000841/events/evt-motion-disposition/predictions/claude-baseline/20261211T011900Z && python3 -I - \"$D/tooling.json\" <<'EOF'\nimport json, sys\np = sys.argv[1]\nd = json.load(open(p))\nd[\"notes\"] = \" \".join(d[\"notes\"])\njson.dump(d, open(p, \"w\"), indent=2)\nopen(p, \"a\").write(\"\\n\")\nEOF\nuv run fedcourts validate data --cell $D; ls $D",
+      "result_capture": "captured",
+      "result_digest": "95389254186c9e0d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-11T01:50:04.608Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9526000841",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 3,
+    "queries_ok": 3
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261211T011900Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

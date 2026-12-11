@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "A ruling could change when employers must bargain after a union loses an election, and a jury-trial ruling could affect monetary remedies across federal labor cases.",
+  "big_case_score": 0.58,
+  "case_id": "scotus/9026000601",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.003,
+        "Barrett": 0.0005,
+        "Gorsuch": 0.003,
+        "Jackson": 0.0005,
+        "Kagan": 0.0003,
+        "Kavanaugh": 0.0006,
+        "Roberts": 0.0004,
+        "Sotomayor": 0.0004,
+        "Thomas": 0.005
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.025
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.16
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.0005
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.1
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.015
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 2319,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.1634325140146615,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05185886810324414,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-11T01:37:31.968425Z",
+  "engine": "codex",
+  "event_id": "evt-petition-disposition",
+  "granted": 0,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.025,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+    "label": "proc-v27",
+    "pipeline_sha": "e133123f6effdb8e4b333634af48801c556c8cc9",
+    "stamped_at": "2026-12-11T01:37:31.968425Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T011900Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

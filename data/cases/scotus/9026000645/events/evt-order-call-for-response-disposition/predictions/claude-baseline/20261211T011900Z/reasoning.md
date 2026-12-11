@@ -1,0 +1,23 @@
+# Reasoning — No. 26-645, Center for Excellence in Higher Education v. Colorado (response-requested moment)
+
+**P(grant) = 0.13; call: denied.**
+
+## What I read
+- Snapshot `2026-12-11.json`: paid petition from the Colorado Court of Appeals, filed Nov 11 2026; Colorado waived its response Nov 23; distributed Dec 2 for the Jan 8 2027 conference; **response requested Dec 10 (due Jan 11 2027)**. One distribution, no CVSG, no amicus briefs. No response is on the record, and I do not infer its content beyond the generic arguments any respondent could make.
+- `questions-presented.txt` and `petition.txt` (full, 27 pp.): a single QP — whether the Seventh Amendment civil-jury right applies in state courts, i.e. whether to overrule *Minneapolis & St. Louis R. Co. v. Bombolis* (1916). `appendix.txt` is truncated; I only skimmed it and grepped it for the Bombolis footnote without success in the retained text, so the petition's description of the trial court's order (App.488a n.1) is taken from the petition, not verified.
+- `context.json`: band `baseline` (sal-v10), `cert_anchor.rate` 0.052, amicus-line `none` arm 0.027. `same-question.json` lists no matching pending petitions.
+
+## Anchor and adjustments
+- Anchor: the baseline band's reached rate, ~5.2%. No committed table conditions on a called-for response; my adjustment is judgment. A call for response after waiver removes the mass of petitions denied off the dead list, and my general understanding is that post-CFR paid petitions are granted at something like 8–12% — that is recalled background, not a committed figure.
+- Up: the question is one Justice Gorsuch publicly invited. In *Thomas v. Humboldt County* (No. 24-1180, denied Oct 14 2025) he wrote, in a statement respecting denial, that Bombolis "warrants a second look" and that the Court "should confront its Seventh Amendment holding soon," denying only for vehicle problems (confirmed by web search and the corpus row: three distributions, denied). This petition is built around that statement, comes on final judgment from a state court system, involves a government action for civil penalties ($3M) — the *Tull*/*Jarkesy* core — and the trial court (per the petition) struck the jury demand expressly as bound by Bombolis. That is a materially cleaner vehicle than Thomas.
+- Down: (1) In Thomas no other Justice joined Gorsuch's statement and nobody dissented; one committed vote is far from four, and the CFR here is fully explained by Gorsuch alone asking for it. (2) Incorporation of the civil jury would unsettle state civil justice broadly (jury size, unanimity, small claims, administrative penalties, equity practice); institutional caution cuts strongly against. (3) Possible vehicle issues Colorado may raise: the Colorado Supreme Court's 2023 opinion decided the jury issue as a matter of state law (C.R.C.P. 38), and the petition itself shows the incorporation claim was "preserved" in the last round via a reply footnote in the state cert papers — a pressed-or-passed-upon objection is available; the case also mixed equitable relief with penalties. (4) The petition is short (16 pages of argument), by non-specialist counsel, with no amicus support at this moment (the amicus-line `none` arm is 2.7%, though that is a floor since amici may follow the CFR). (5) No split is possible — every lower court is bound by Bombolis — so the case rests wholly on the Court's appetite to revisit precedent.
+- Net: roughly 2.5x the band anchor, a bit above a generic post-CFR petition. 0.13.
+
+## Other claims
+- `relist-increment` 0.97: the petition must be redistributed after the response (the harness masks this at this moment).
+- `cvsg-increment` 0.02: no federal interest calling for the SG's views; state-court case on a pure constitutional question.
+- `summary-disposition-route` 0.03 (conditional on grant): overruling a 110-year-old precedent would be done after argument; no intervening decision for a GVR.
+- `dissent-from-denial` 0.25 (conditional on denial): Gorsuch has already said his piece; he would write again mainly if he thought this vehicle clean and still lost the vote. Thomas is the next most plausible writer on incorporation (Privileges or Immunities). Order-writers numbers are unconditional and consistent with ~0.87 × 0.25.
+
+## Uncertainty / discounting
+I have not seen the brief in opposition; vehicle quality (preservation in the Colorado appellate courts) is the swing factor and I cannot resolve it from the truncated appendix. The CFR-conditional rate is from memory. Mode is forward; nothing I found claims this petition is decided. Search results surfaced third-party case-tracker pages for this docket, but only status/QP text, no forecast.
