@@ -1,9 +1,9 @@
 {
   "cases": 491,
-  "cases_at_court_next_conference": 53,
+  "cases_at_court_next_conference": 28,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
-  "court_next_conference": "2026-12-11",
+  "court_next_conference": "2027-01-08",
   "coverage": [
     {
       "cases": 454,
@@ -1831,16 +1831,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.95,
       "score_min": 0.9,
       "score_range": 0.05,
@@ -2387,16 +2379,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.94,
       "score_min": 0.85,
       "score_range": 0.09,
@@ -2613,16 +2597,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.94,
       "score_min": 0.85,
       "score_range": 0.09,
@@ -4130,16 +4106,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.91,
       "score_min": 0.82,
       "score_range": 0.09,
@@ -5387,16 +5355,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.88,
       "score_min": 0.8,
       "score_range": 0.08,
@@ -5563,16 +5523,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.9,
       "score_min": 0.78,
       "score_range": 0.12,
@@ -5917,21 +5869,270 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.94,
       "score_min": 0.78,
       "score_range": 0.16,
       "short_caption": "Allen v. Caster",
       "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "United States v. Office of the New York State Attorney General",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000348",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Decides whether the Executive can install unconfirmed U.S. Attorneys (and other PAS-office stand-ins) via post-vacancy first-assistant designations or wholesale delegation; affects about a dozen U.S. Attorney's Offices and future transitions, in a politically charged setting.",
+          "big_case_score": 0.8,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "The succession rule reaches Senate-confirmed offices across the executive branch, and the delegation ruling governs who may direct federal prosecutions during a vacancy.",
+          "big_case_score": 0.85,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "Major separation-of-powers ruling\u2014only the Court's second merits construction of the FVRA\u2014governing temporary leadership and delegation across 93 U.S. Attorneys' Offices and ~1,200 PAS posts nationwide amid high-profile grand jury subpoenas to a State Attorney General.",
+          "big_case_score": 0.84,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        }
+      ],
+      "docket_id": 9026000348,
+      "docket_number": "26-348",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-348.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Decides whether the Executive can install unconfirmed U.S. Attorneys (and other PAS-office stand-ins) via post-vacancy first-assistant designations or wholesale delegation; affects about a dozen U.S. Attorney's Offices and future transitions, in a politically charged setting.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.6,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "The succession rule reaches Senate-confirmed offices across the executive branch, and the delegation ruling governs who may direct federal prosecutions during a vacancy.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.72,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "Major separation-of-powers ruling\u2014only the Court's second merits construction of the FVRA\u2014governing temporary leadership and delegation across 93 U.S. Attorneys' Offices and ~1,200 PAS posts nationwide amid high-profile grand jury subpoenas to a State Attorney General.",
+              "big_case_score": 0.84,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.46,
+              "run_id": "20261211T230444Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "United States v. Office of the New York State Attorney General"
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "FVRA limits on acting U.S. Attorneys installed as post-vacancy first assistants; three circuits against the government, roughly a dozen U.S. Attorney's Offices affected, and a politically charged subpoena to the New York Attorney General.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.62,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The answer would govern who can lead federal prosecutors\u2019 offices during vacancies and how much authority agency heads can delegate while Senate-confirmed posts are vacant.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.76,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case would resolve major separation-of-powers limits under the Federal Vacancies Reform Act governing acting U.S. Attorneys and agency-head delegations nationwide, in a high-profile federal subpoena clash with the New York Attorney General.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.48,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Office of the New York State Attorney General"
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "The FVRA questions (post-vacancy first assistants; full delegation of a vacant PAS office) decide who may lead several U.S. Attorney offices and touch grand-jury subpoenas aimed at the New York AG's Trump and NRA investigations, but this petition asks only to be held for No. 26-304 (Jackson), so its own disposition will be a companion order rather than the merits vehicle.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "confidence": 0.55,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.4,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "The questions affect executive-branch vacancy management and prosecutorial authority nationwide, with additional stakes for federal investigations of a state attorney general. This petition is a follow-on vehicle with substantial procedural complications, not the government's preferred lead case.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.74,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "FVRA interpretation impacts the President's ability to fill executive branch vacancies, a recurring structural separation-of-powers issue.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.7,
+              "run_id": "20260927T182226Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Office of the New York State Attorney General"
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "FVRA limits on installing acting U.S. Attorneys without Senate confirmation, arising from a politically charged federal grand-jury investigation of the New York Attorney General's office; but this docket is the trailing petition the government asks to be held for No. 26-304.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/claude-baseline/20261124T010551Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/claude-baseline/20261124T010551Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.47,
+              "run_id": "20261124T010551Z"
+            },
+            {
+              "big_case_rationale": "The two statutory questions reach across federal offices requiring Senate confirmation and determine who may direct federal prosecutions during a vacancy.",
+              "big_case_score": 0.87,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/codex-baseline/20261124T010551Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/codex-baseline/20261124T010551Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.61,
+              "run_id": "20261124T010551Z"
+            },
+            {
+              "big_case_rationale": "If decided, resolves government-wide Executive Branch authority under the FVRA and DOJ delegation statutes to staff vacant PAS offices during confirmation impasses, arising out of federal grand jury subpoenas to a State Attorney General.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/gemini-baseline/20261124T010551Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/gemini-baseline/20261124T010551Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.56,
+              "run_id": "20261124T010551Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Office of the New York State Attorney General"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.83,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-11",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.85,
+      "score_min": 0.8,
+      "score_range": 0.05,
+      "short_caption": null,
+      "status": "partly_resolved"
     },
     {
       "asking_declined": null,
@@ -7421,16 +7622,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.88,
       "score_min": 0.7,
       "score_range": 0.18,
@@ -8208,16 +8401,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.84,
       "score_min": 0.72,
       "score_range": 0.12,
@@ -8341,232 +8526,6 @@
       "score_range": 0.16,
       "short_caption": "Nidal Malik Hasan v. Colonel Andrew Sergent",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "United States",
-      "caption": "United States v. Devonte Devon Jackson, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000304",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Government-wide rule on who may serve as an acting officer under the FVRA, with immediate effect on roughly a dozen U.S. Attorney's Offices and on every presidential transition; politically salient but a statutory, not constitutional, question.",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The decision could determine who may run federal offices awaiting Senate-confirmed leaders, including prosecutors\u2019 offices and agencies during presidential transitions.",
-          "big_case_score": 0.89,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "Major separation-of-powers and Federal Vacancies Reform Act dispute governing acting U.S. Attorney designations and Executive Branch delegation authority across multiple federal districts.",
-          "big_case_score": 0.78,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000304,
-      "docket_number": "26-304",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-304.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Government-wide rule on who may serve as an acting officer under the FVRA, with immediate effect on roughly a dozen U.S. Attorney's Offices and on every presidential transition; politically salient but a statutory, not constitutional, question.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.86,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The decision could determine who may run federal offices awaiting Senate-confirmed leaders, including prosecutors\u2019 offices and agencies during presidential transitions.",
-              "big_case_score": 0.89,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.9,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Major separation-of-powers and Federal Vacancies Reform Act dispute governing acting U.S. Attorney designations and Executive Branch delegation authority across multiple federal districts.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": 0.8,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.78,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Devonte Devon Jackson, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A Solicitor General petition on whether the Executive may install acting U.S. Attorneys through post-vacancy first-assistant designations or blanket delegations; the answer governs leadership of fourteen U.S. Attorney's Offices today and every future presidential transition, and it sits inside the wider Appointments Clause and FVRA contest over Trump-era acting officials.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "confidence": 0.8,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.88,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "The questions concern executive-branch staffing under the Federal Vacancies Reform Act, with consequences for federal prosecutions and leadership of Senate-confirmed offices across presidential transitions. These institutional stakes extend well beyond the individual defendants, independently of the chance of review.",
-              "big_case_score": 0.86,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.88,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "High stakes due to invalidation of an Acting U.S. Attorney, disrupting prosecutions across multiple districts.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.95,
-              "run_id": "20260927T182226Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Devonte Devon Jackson, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Governs who may run U.S. Attorney's Offices and other Senate-confirmed posts during vacancies and at every presidential transition; three circuits have rejected a long-standing executive practice.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/claude-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/claude-baseline/20261123T011140Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.7,
-              "run_id": "20261123T011140Z"
-            },
-            {
-              "big_case_rationale": "The ruling could determine who may run federal prosecutors\u2019 offices and other Senate-confirmed posts during vacancies, including at a change of administration.",
-              "big_case_score": 0.89,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/codex-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/codex-baseline/20261123T011140Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.88,
-              "run_id": "20261123T011140Z"
-            },
-            {
-              "big_case_rationale": "A merits ruling would be the Court's most consequential Federal Vacancies Reform Act decision since NLRB v. SW General (2017), governing across the entire Executive Branch whether administrations can fill vacant Senate-confirmed offices with post-vacancy first assistants or wholesale delegations of duties.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/gemini-baseline/20261123T011140Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/gemini-baseline/20261123T011140Z",
-              "confidence": 0.72,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.76,
-              "run_id": "20261123T011140Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Devonte Devon Jackson, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7967,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": "Devonte Devon Jackson",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up the United States' case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "The United States' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
-      "score_max": 0.89,
-      "score_min": 0.72,
-      "score_range": 0.17,
-      "short_caption": "United States v. Devonte Devon Jackson",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -9205,16 +9164,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.92,
       "score_min": 0.6,
       "score_range": 0.32,
@@ -9714,6 +9665,279 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "United States",
+      "caption": "United States v. Devonte Devon Jackson, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000304",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Decides how any administration may fill vacant Senate-confirmed offices without the Senate (FVRA first-assistant and delegation routes); immediately governs the leadership of roughly a dozen U.S. Attorney's Offices and politically prominent prosecutions.",
+          "big_case_score": 0.75,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "The succession rule governs temporary leadership across federal agencies, with immediate consequences for who may supervise federal prosecutions during a vacancy.",
+          "big_case_score": 0.82,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "Consolidates two high-profile U.S. Attorney disqualification cases to decide nationwide Executive Branch vacancy-filling and delegation powers under the Federal Vacancies Reform Act across roughly a dozen U.S. Attorney's Offices and future presidential transitions.",
+          "big_case_score": 0.78,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        }
+      ],
+      "docket_id": 9026000304,
+      "docket_number": "26-304",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-304.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Decides how any administration may fill vacant Senate-confirmed offices without the Senate (FVRA first-assistant and delegation routes); immediately governs the leadership of roughly a dozen U.S. Attorney's Offices and politically prominent prosecutions.",
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "The succession rule governs temporary leadership across federal agencies, with immediate consequences for who may supervise federal prosecutions during a vacancy.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.76,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "Consolidates two high-profile U.S. Attorney disqualification cases to decide nationwide Executive Branch vacancy-filling and delegation powers under the Federal Vacancies Reform Act across roughly a dozen U.S. Attorney's Offices and future presidential transitions.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.74,
+              "run_id": "20261211T230444Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "United States v. Devonte Devon Jackson, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Government-wide rule on who may serve as an acting officer under the FVRA, with immediate effect on roughly a dozen U.S. Attorney's Offices and on every presidential transition; politically salient but a statutory, not constitutional, question.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.86,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The decision could determine who may run federal offices awaiting Senate-confirmed leaders, including prosecutors\u2019 offices and agencies during presidential transitions.",
+              "big_case_score": 0.89,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.9,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Major separation-of-powers and Federal Vacancies Reform Act dispute governing acting U.S. Attorney designations and Executive Branch delegation authority across multiple federal districts.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": 0.8,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.78,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Devonte Devon Jackson, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A Solicitor General petition on whether the Executive may install acting U.S. Attorneys through post-vacancy first-assistant designations or blanket delegations; the answer governs leadership of fourteen U.S. Attorney's Offices today and every future presidential transition, and it sits inside the wider Appointments Clause and FVRA contest over Trump-era acting officials.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
+              "confidence": 0.8,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.88,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "The questions concern executive-branch staffing under the Federal Vacancies Reform Act, with consequences for federal prosecutions and leadership of Senate-confirmed offices across presidential transitions. These institutional stakes extend well beyond the individual defendants, independently of the chance of review.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.88,
+              "run_id": "20260927T182226Z"
+            },
+            {
+              "big_case_rationale": "High stakes due to invalidation of an Acting U.S. Attorney, disrupting prosecutions across multiple districts.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.95,
+              "run_id": "20260927T182226Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Devonte Devon Jackson, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Governs who may run U.S. Attorney's Offices and other Senate-confirmed posts during vacancies and at every presidential transition; three circuits have rejected a long-standing executive practice.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/claude-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/claude-baseline/20261123T011140Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.7,
+              "run_id": "20261123T011140Z"
+            },
+            {
+              "big_case_rationale": "The ruling could determine who may run federal prosecutors\u2019 offices and other Senate-confirmed posts during vacancies, including at a change of administration.",
+              "big_case_score": 0.89,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/codex-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/codex-baseline/20261123T011140Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.88,
+              "run_id": "20261123T011140Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling would be the Court's most consequential Federal Vacancies Reform Act decision since NLRB v. SW General (2017), governing across the entire Executive Branch whether administrations can fill vacant Senate-confirmed offices with post-vacancy first assistants or wholesale delegations of duties.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/gemini-baseline/20261123T011140Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000304/events/evt-petition-disposition/predictions/gemini-baseline/20261123T011140Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.76,
+              "run_id": "20261123T011140Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "United States v. Devonte Devon Jackson, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7833,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-11",
+      "n": 3,
+      "other_party": "Devonte Devon Jackson",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "The United States wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "Devonte Devon Jackson wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.82,
+      "score_min": 0.75,
+      "score_range": 0.07,
+      "short_caption": "United States v. Devonte Devon Jackson",
+      "status": "partly_resolved"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Mullin",
       "caption": "Markwayne Mullin, Secretary of Homeland Security, et al. v. National TPS Alliance, et al.",
       "caption_event_id": "evt-motion-disposition",
@@ -9940,16 +10164,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.84,
       "score_min": 0.72,
       "score_range": 0.12,
@@ -10860,248 +11076,15 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2027-01-04",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.84,
       "score_min": 0.72,
       "score_range": 0.12,
       "short_caption": "Daniel Samuel Eta v. United States",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "FTC",
-      "caption": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000201",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Facial private-nondelegation challenge to a federal statute's enforcement scheme, struck down by the Fifth Circuit against a 6th/8th Circuit split; doctrinally significant beyond horseracing (FINRA-style self-regulation).",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The ruling would determine who may enforce national thoroughbred racing rules and could define how much federal supervision other private regulators need.",
-          "big_case_score": 0.81,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "Facial constitutional challenge to a federal regulatory statute defining the Article II and private-nondelegation boundary for self-regulatory organizations.",
-          "big_case_score": 0.78,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000201,
-      "docket_number": "26-201",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-201.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Facial private-nondelegation challenge to a federal statute's enforcement scheme, struck down by the Fifth Circuit against a 6th/8th Circuit split; doctrinally significant beyond horseracing (FINRA-style self-regulation).",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.93,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The ruling would determine who may enforce national thoroughbred racing rules and could define how much federal supervision other private regulators need.",
-              "big_case_score": 0.81,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.94,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Facial constitutional challenge to a federal regulatory statute defining the Article II and private-nondelegation boundary for self-regulatory organizations.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.92,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Facial constitutionality of a federal statute under the private nondelegation doctrine, with direct implications for every self-regulatory-organization scheme (securities SROs, HISA) and an entire national industry's regulator.",
-              "big_case_score": 0.75,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260820T181919Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260820T181919Z",
-              "confidence": 0.85,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.95,
-              "run_id": "20260820T181919Z"
-            },
-            {
-              "big_case_rationale": "The case could define constitutional limits on private entities exercising federal enforcement power and determine the operation of a nationwide regulatory regime.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260820T181919Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260820T181919Z",
-              "confidence": 0.84,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.9,
-              "run_id": "20260820T181919Z"
-            },
-            {
-              "big_case_rationale": "Involves the constitutionality of a major federal statute (HISA) and the private nondelegation doctrine, with a clear circuit split.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260820T181919Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260820T181919Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.95,
-              "run_id": "20260820T181919Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A federal statute's enforcement scheme held facially unconstitutional under the private nondelegation doctrine; a doctrinal vehicle with reach beyond horseracing, though the regulated industry itself is narrow.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.93,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "The validity of nationwide horseracing enforcement is at stake, with broader implications for private regulatory bodies and federal supervision of delegated enforcement powers.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.96,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "Major separation-of-powers test of the private nondelegation doctrine after FCC v. Consumers' Research, determining the facial validity of a federal regulatory regime (HISA) and carrying broad implications for self-regulatory organizations like FINRA.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.94,
-              "run_id": "20261110T032227Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.77,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": "National Horsemen's Benevolent and Protective Association",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up the FTC's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "The FTC's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
-      "score_max": 0.81,
-      "score_min": 0.72,
-      "score_range": 0.09,
-      "short_caption": "FTC v. National Horsemen's Benevolent and Protective Association",
       "status": "pending"
     },
     {
@@ -11221,171 +11204,6 @@
       "score_range": 0.2,
       "short_caption": "N. R. v. Ellison",
       "status": "resolved"
-    },
-    {
-      "asking_declined": "cross_petition",
-      "asking_party": null,
-      "caption": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000199",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme on private-nondelegation grounds; acknowledged CA5/CA6 split; Solicitor General petitioning in parallel; doctrinal reach beyond horseracing (FINRA-style self-regulatory models).",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The decision would govern who can enforce nationwide thoroughbred racing rules and could set a standard for federal supervision of private regulators in other industries.",
-          "big_case_score": 0.8,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "Facial invalidation of a federal regulatory statute posing a major post-Consumers' Research test of Article II limits on private enforcement power, with doctrinal implications for self-regulatory bodies such as FINRA.",
-          "big_case_score": 0.78,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000199,
-      "docket_number": "26-199",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-199.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme on private-nondelegation grounds; acknowledged CA5/CA6 split; Solicitor General petitioning in parallel; doctrinal reach beyond horseracing (FINRA-style self-regulatory models).",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.93,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The decision would govern who can enforce nationwide thoroughbred racing rules and could set a standard for federal supervision of private regulators in other industries.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.93,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Facial invalidation of a federal regulatory statute posing a major post-Consumers' Research test of Article II limits on private enforcement power, with doctrinal implications for self-regulatory bodies such as FINRA.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.89,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A federal statute held facially unconstitutional under the private-nondelegation doctrine; a doctrinal sequel to FCC v. Consumers' Research that governs a national industry.",
-              "big_case_score": 0.62,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.9,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "The facial constitutionality of a national regulatory statute and the permissible enforcement role of private regulators give this case substantial structural and industry-wide significance.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.92,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "Major constitutional private-nondelegation challenge to a federal regulatory statute (HISA) with a square Fifth/Sixth Circuit split after a prior Supreme Court GVR.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.88,
-              "run_id": "20261110T032227Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7667,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
-      "score_max": 0.8,
-      "score_min": 0.72,
-      "score_range": 0.08,
-      "short_caption": "Horseracing Integrity and Safety Authority v. National Horsemen's Benevolent and Protective Association",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -11999,221 +11817,6 @@
       "score_range": 0.4,
       "short_caption": "Thornell v. Jensen",
       "status": "resolved"
-    },
-    {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "United States v. Office of the New York State Attorney General",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000348",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "FVRA limits on acting U.S. Attorneys installed as post-vacancy first assistants; three circuits against the government, roughly a dozen U.S. Attorney's Offices affected, and a politically charged subpoena to the New York Attorney General.",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The answer would govern who can lead federal prosecutors\u2019 offices during vacancies and how much authority agency heads can delegate while Senate-confirmed posts are vacant.",
-          "big_case_score": 0.85,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "If decided on the merits, the case would resolve major separation-of-powers limits under the Federal Vacancies Reform Act governing acting U.S. Attorneys and agency-head delegations nationwide, in a high-profile federal subpoena clash with the New York Attorney General.",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000348,
-      "docket_number": "26-348",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-348.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "FVRA limits on acting U.S. Attorneys installed as post-vacancy first assistants; three circuits against the government, roughly a dozen U.S. Attorney's Offices affected, and a politically charged subpoena to the New York Attorney General.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "claude-baseline",
-              "probability": 0.62,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The answer would govern who can lead federal prosecutors\u2019 offices during vacancies and how much authority agency heads can delegate while Senate-confirmed posts are vacant.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.76,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "If decided on the merits, the case would resolve major separation-of-powers limits under the Federal Vacancies Reform Act governing acting U.S. Attorneys and agency-head delegations nationwide, in a high-profile federal subpoena clash with the New York Attorney General.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.48,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Office of the New York State Attorney General"
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "The FVRA questions (post-vacancy first assistants; full delegation of a vacant PAS office) decide who may lead several U.S. Attorney offices and touch grand-jury subpoenas aimed at the New York AG's Trump and NRA investigations, but this petition asks only to be held for No. 26-304 (Jackson), so its own disposition will be a companion order rather than the merits vehicle.",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260927T182226Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.4,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "The questions affect executive-branch vacancy management and prosecutorial authority nationwide, with additional stakes for federal investigations of a state attorney general. This petition is a follow-on vehicle with substantial procedural complications, not the government's preferred lead case.",
-              "big_case_score": 0.82,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.74,
-              "run_id": "20260927T182226Z"
-            },
-            {
-              "big_case_rationale": "FVRA interpretation impacts the President's ability to fill executive branch vacancies, a recurring structural separation-of-powers issue.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260927T182226Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.7,
-              "run_id": "20260927T182226Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Office of the New York State Attorney General"
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "FVRA limits on installing acting U.S. Attorneys without Senate confirmation, arising from a politically charged federal grand-jury investigation of the New York Attorney General's office; but this docket is the trailing petition the government asks to be held for No. 26-304.",
-              "big_case_score": 0.6,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/claude-baseline/20261124T010551Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/claude-baseline/20261124T010551Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.47,
-              "run_id": "20261124T010551Z"
-            },
-            {
-              "big_case_rationale": "The two statutory questions reach across federal offices requiring Senate confirmation and determine who may direct federal prosecutions during a vacancy.",
-              "big_case_score": 0.87,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/codex-baseline/20261124T010551Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/codex-baseline/20261124T010551Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.61,
-              "run_id": "20261124T010551Z"
-            },
-            {
-              "big_case_rationale": "If decided, resolves government-wide Executive Branch authority under the FVRA and DOJ delegation statutes to staff vacant PAS offices during confirmation impasses, arising out of federal grand jury subpoenas to a State Attorney General.",
-              "big_case_score": 0.82,
-              "cell_path": "data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/gemini-baseline/20261124T010551Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000348/events/evt-petition-disposition/predictions/gemini-baseline/20261124T010551Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.56,
-              "run_id": "20261124T010551Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. Office of the New York State Attorney General"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7633,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
-      "score_max": 0.85,
-      "score_min": 0.72,
-      "score_range": 0.13,
-      "short_caption": null,
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -12884,16 +12487,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.78,
       "score_min": 0.72,
       "score_range": 0.06,
@@ -13060,16 +12655,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.85,
       "score_min": 0.62,
       "score_range": 0.23,
@@ -13186,16 +12773,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.82,
       "score_min": 0.7,
       "score_range": 0.12,
@@ -13639,18 +13218,11 @@
       "outcome_lines": null,
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2027-01-04",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.91,
       "score_min": 0.6,
       "score_range": 0.31,
@@ -14776,7 +14348,7 @@
       "outcome_lines": null,
       "schedule": [
         {
-          "date": "2026-12-17",
+          "date": "2027-02-11",
           "kind": "response_due"
         }
       ],
@@ -15170,16 +14742,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.78,
       "score_min": 0.6,
       "score_range": 0.18,
@@ -15346,16 +14910,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.87,
       "score_min": 0.6,
       "score_range": 0.27,
@@ -15531,6 +15087,213 @@
       "status": "resolved"
     },
     {
+      "asking_declined": "cross_petition",
+      "asking_party": null,
+      "caption": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000199",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme, a square 5th/6th Circuit split, and the first post-Consumers' Research test of the private-nondelegation doctrine, with spillover to FINRA-style self-regulatory bodies; the regulated industry itself is niche.",
+          "big_case_score": 0.6,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "The judgment will determine who can enforce national thoroughbred racing rules and may guide courts reviewing federal oversight of private industry regulators.",
+          "big_case_score": 0.76,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "Major constitutional sequel to FCC v. Consumers' Research and Trump v. Slaughter determining whether federal agencies may rely on private self-regulatory bodies like HISA (and by analogy FINRA and NFA) to investigate and enforce federal law.",
+          "big_case_score": 0.78,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        }
+      ],
+      "docket_id": 9026000199,
+      "docket_number": "26-199",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-199.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme, a square 5th/6th Circuit split, and the first post-Consumers' Research test of the private-nondelegation doctrine, with spillover to FINRA-style self-regulatory bodies; the regulated industry itself is niche.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.88,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "The judgment will determine who can enforce national thoroughbred racing rules and may guide courts reviewing federal oversight of private industry regulators.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.78,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "Major constitutional sequel to FCC v. Consumers' Research and Trump v. Slaughter determining whether federal agencies may rely on private self-regulatory bodies like HISA (and by analogy FINRA and NFA) to investigate and enforce federal law.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.84,
+              "run_id": "20261211T230444Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme on private-nondelegation grounds; acknowledged CA5/CA6 split; Solicitor General petitioning in parallel; doctrinal reach beyond horseracing (FINRA-style self-regulatory models).",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.93,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The decision would govern who can enforce nationwide thoroughbred racing rules and could set a standard for federal supervision of private regulators in other industries.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.93,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Facial invalidation of a federal regulatory statute posing a major post-Consumers' Research test of Article II limits on private enforcement power, with doctrinal implications for self-regulatory bodies such as FINRA.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.89,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A federal statute held facially unconstitutional under the private-nondelegation doctrine; a doctrinal sequel to FCC v. Consumers' Research that governs a national industry.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.9,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "The facial constitutionality of a national regulatory statute and the permissible enforcement role of private regulators give this case substantial structural and industry-wide significance.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.92,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "Major constitutional private-nondelegation challenge to a federal regulatory statute (HISA) with a square Fifth/Sixth Circuit split after a prior Supreme Court GVR.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000199/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.88,
+              "run_id": "20261110T032227Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "Horseracing Integrity and Safety Authority, Incorporated, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7133,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-11",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.78,
+      "score_min": 0.6,
+      "score_range": 0.18,
+      "short_caption": "Horseracing Integrity and Safety Authority v. National Horsemen's Benevolent and Protective Association",
+      "status": "partly_resolved"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Johnson",
       "caption": "Cameron Johnson, et al. v. A. Scott Fleming, Director of the State Council of Higher Education for Virginia, et al.",
@@ -15690,16 +15453,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.72,
       "score_min": 0.7,
       "score_range": 0.02,
@@ -17226,6 +16981,279 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "FTC",
+      "caption": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000201",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme and the first merits test of the private-nondelegation doctrine after Consumers' Research; implications for self-regulatory bodies such as FINRA, though the regulated industry itself is narrow.",
+          "big_case_score": 0.62,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "The decision governs nationwide enforcement of racing safety and anti-doping rules and could shape how federal agencies supervise other private regulators.",
+          "big_case_score": 0.75,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        },
+        {
+          "big_case_rationale": "Major separation-of-powers test of private nondelegation in federal law enforcement, resolving an entrenched circuit split over an Act of Congress with direct doctrinal implications for FINRA and other federal self-regulatory organizations.",
+          "big_case_score": 0.72,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261211T230444Z"
+        }
+      ],
+      "docket_id": 9026000201,
+      "docket_number": "26-201",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-201.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Facial invalidation of a federal statute's enforcement scheme and the first merits test of the private-nondelegation doctrine after Consumers' Research; implications for self-regulatory bodies such as FINRA, though the regulated industry itself is narrow.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-judgment/predictions/claude-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.87,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "The decision governs nationwide enforcement of racing safety and anti-doping rules and could shape how federal agencies supervise other private regulators.",
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-judgment/predictions/codex-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.76,
+              "run_id": "20261211T230444Z"
+            },
+            {
+              "big_case_rationale": "Major separation-of-powers test of private nondelegation in federal law enforcement, resolving an entrenched circuit split over an Act of Congress with direct doctrinal implications for FINRA and other federal self-regulatory organizations.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-judgment/predictions/gemini-baseline/20261211T230444Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20261211T230444Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Facial private-nondelegation challenge to a federal statute's enforcement scheme, struck down by the Fifth Circuit against a 6th/8th Circuit split; doctrinally significant beyond horseracing (FINRA-style self-regulation).",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.93,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The ruling would determine who may enforce national thoroughbred racing rules and could define how much federal supervision other private regulators need.",
+              "big_case_score": 0.81,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.94,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Facial constitutional challenge to a federal regulatory statute defining the Article II and private-nondelegation boundary for self-regulatory organizations.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.92,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Facial constitutionality of a federal statute under the private nondelegation doctrine, with direct implications for every self-regulatory-organization scheme (securities SROs, HISA) and an entire national industry's regulator.",
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260820T181919Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260820T181919Z",
+              "confidence": 0.85,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.95,
+              "run_id": "20260820T181919Z"
+            },
+            {
+              "big_case_rationale": "The case could define constitutional limits on private entities exercising federal enforcement power and determine the operation of a nationwide regulatory regime.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260820T181919Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260820T181919Z",
+              "confidence": 0.84,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.9,
+              "run_id": "20260820T181919Z"
+            },
+            {
+              "big_case_rationale": "Involves the constitutionality of a major federal statute (HISA) and the private nondelegation doctrine, with a clear circuit split.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260820T181919Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260820T181919Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.95,
+              "run_id": "20260820T181919Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A federal statute's enforcement scheme held facially unconstitutional under the private nondelegation doctrine; a doctrinal vehicle with reach beyond horseracing, though the regulated industry itself is narrow.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.93,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "The validity of nationwide horseracing enforcement is at stake, with broader implications for private regulatory bodies and federal supervision of delegated enforcement powers.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.96,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "Major separation-of-powers test of the private nondelegation doctrine after FCC v. Consumers' Research, determining the facial validity of a federal regulatory regime (HISA) and carrying broad implications for self-regulatory organizations like FINRA.",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000201/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.94,
+              "run_id": "20261110T032227Z"
+            }
+          ],
+          "resolved_at": "2026-12-11",
+          "title": "Federal Trade Commission, et al. v. National Horsemen's Benevolent and Protective Association, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6967,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-11",
+      "n": 3,
+      "other_party": "National Horsemen's Benevolent and Protective Association",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "The FTC wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "The National Horsemen's Benevolent and Protective Association wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.75,
+      "score_min": 0.62,
+      "score_range": 0.13,
+      "short_caption": "FTC v. National Horsemen's Benevolent and Protective Association",
+      "status": "partly_resolved"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Calvary Chapel San Jose",
       "caption": "Calvary Chapel San Jose, et al. v. California, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -17491,16 +17519,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.75,
       "score_min": 0.6,
       "score_range": 0.15,
@@ -18176,16 +18196,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.83,
       "score_min": 0.5,
       "score_range": 0.33,
@@ -18302,16 +18314,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.83,
       "score_min": 0.5,
       "score_range": 0.33,
@@ -18932,16 +18936,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.76,
       "score_min": 0.55,
       "score_range": 0.21,
@@ -19278,18 +19274,11 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2026-12-30",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.87,
       "score_min": 0.5,
       "score_range": 0.37,
@@ -22252,16 +22241,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.7,
       "score_min": 0.55,
       "score_range": 0.15,
@@ -24571,16 +24552,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.7,
       "score_min": 0.5,
       "score_range": 0.2,
@@ -26446,16 +26419,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.68,
       "score_min": 0.5,
       "score_range": 0.18,
@@ -27025,16 +26990,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.64,
       "score_min": 0.55,
       "score_range": 0.09,
@@ -29475,16 +29432,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.65,
       "score_min": 0.45,
       "score_range": 0.2,
@@ -30278,16 +30227,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.65,
       "score_min": 0.45,
       "score_range": 0.2,
@@ -31162,16 +31103,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.7,
       "score_min": 0.35,
       "score_range": 0.35,
@@ -32706,18 +32639,11 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2027-02-01",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.61,
       "score_min": 0.4,
       "score_range": 0.21,
@@ -34470,12 +34396,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2027-01-04",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.68,
       "score_min": 0.3,
@@ -39936,16 +39857,8 @@
       "n": 3,
       "other_party": null,
       "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.57,
       "score_min": 0.35,
       "score_range": 0.22,
@@ -40114,18 +40027,11 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2027-01-04",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.54,
       "score_min": 0.35,
       "score_range": 0.19,
@@ -40696,16 +40602,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.62,
       "score_min": 0.3,
       "score_range": 0.32,
@@ -42968,16 +42866,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.52,
       "score_min": 0.3,
       "score_range": 0.22,
@@ -43270,16 +43160,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.58,
       "score_min": 0.3,
       "score_range": 0.28,
@@ -43952,18 +43834,11 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-11",
-          "kind": "conference"
-        },
-        {
           "date": "2026-12-31",
           "kind": "response_due"
         }
       ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "scheduled": null,
       "score_max": 0.58,
       "score_min": 0.25,
       "score_range": 0.33,
@@ -44523,16 +44398,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.64,
       "score_min": 0.2,
       "score_range": 0.44,
@@ -46285,16 +46152,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.6,
       "score_min": 0.25,
       "score_range": 0.35,
@@ -46860,16 +46719,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.48,
       "score_min": 0.3,
       "score_range": 0.18,
@@ -48845,16 +48696,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.48,
       "score_min": 0.28,
       "score_range": 0.2,
@@ -49375,16 +49218,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.4,
       "score_min": 0.3,
       "score_range": 0.1,
@@ -51095,7 +50930,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-23",
+          "date": "2027-01-22",
           "kind": "response_due"
         }
       ],
@@ -51384,16 +51219,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.47,
       "score_min": 0.25,
       "score_range": 0.22,
@@ -51840,16 +51667,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.48,
       "score_min": 0.2,
       "score_range": 0.28,
@@ -54956,16 +54775,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.38,
       "score_min": 0.22,
       "score_range": 0.16,
@@ -57121,16 +56932,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.36,
       "score_min": 0.1,
       "score_range": 0.26,
@@ -58063,16 +57866,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.38,
       "score_min": 0.08,
       "score_range": 0.3,
@@ -69915,16 +69710,8 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-11",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2026-12-11",
-        "kind": "conference"
-      },
+      "schedule": [],
+      "scheduled": null,
       "score_max": 0.12,
       "score_min": 0.03,
       "score_range": 0.09,
