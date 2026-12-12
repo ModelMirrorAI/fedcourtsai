@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "Consolidated plenary review (with No. 26-304, United States v. Jackson) resolving government-wide Executive Branch authority under the Federal Vacancies Reform Act (5 U.S.C. 3345(a)(1), 3347(a)) and DOJ delegation statutes to install post-vacancy first assistants as Acting PAS officers and delegate all non-exclusive duties of vacant PAS offices. Immediately affects leadership and prosecutions across roughly a dozen U.S. Attorney's Offices nationwide and arises out of federal grand jury subpoenas to a State Attorney General's Office."
+  },
+  "brier_score": 0.28090000000000004,
+  "brier_skill_score": -2.8857401046475846,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.47,
+        "score": -0.20861003915984339
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.77,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.74,
+        "score": -0.4270472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.02,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6356573314655793,
+    "total": -0.6356573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:36:55.412058Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed 2026-11-24T01:19Z-01:21Z (11 logged calls, result_capture_coverage = 1.0), 17 days before the 2026-12-11 grant and consolidation order. Live supremecourt.gov RSS JSON fetches for 26-304 and 26-348 reflected only pre-conference entries through November 17, 2026 (distribution_count = 1 for the 12/4/2026 conference); directory listing of 9026000304 opened no files and 26-304 was likewise undecided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.33,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' and disposition_route = 'plenary' on 2026-12-11; snapshots/2026-12-12.json shows the Court granted certiorari in both No. 26-348 and No. 26-304 and consolidated them for oral argument rather than holding No. 26-348.",
+        "claim": "At the December 2026 conferences, No. 26-348 will be held for United States v. Jackson (No. 26-304) rather than granted and consolidated (which is only a ~15% minority outcome conditional on a Jackson grant).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 (up from 1 at prediction time); snapshots/2026-12-12.json records redistribution on December 7, 2026 for the December 11, 2026 conference ahead of the consolidation grant.",
+        "claim": "The petition will receive at least one further conference distribution (P \u2248 0.77), either via post-Jackson redistribution if held or by being relisted alongside Jackson if the Court considers consolidating.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json resolved on 2026-12-11 with actual_disposition = 'granted' and disposition_route = 'plenary', rather than a June-July 2027 post-Jackson denial or GVR.",
+        "claim": "Final disposition will most likely occur near the end of OT2026 (June-July 2027) after Jackson is decided, with 'denied' as the single most probable terminal label (P(any grant) = 0.47) and GVR far likelier than plenary review (0.74 conditional on grant).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "snapshots/2026-12-12.json confirms that upon granting plenary review on December 11, 2026, the Court consolidated No. 26-348 with No. 26-304 and granted both Questions Presented as written without adding a separate mootness question.",
+        "claim": "Conditionally, if taken for plenary review, the Court will grant both Questions Presented as the government wrote them, consolidated with Jackson (and might add a mootness question).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json resolves only the cert-stage plenary grant (2026-12-11); no merits ruling exists yet in the staged record.",
+        "claim": "Conditionally, on the merits of the FVRA dispute, the case is close and the government's likeliest win is on the Section 3347(a) delegation question rather than the Section 3345(a)(1) first-assistant succession question.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:36:55.412058Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

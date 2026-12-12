@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Two FVRA questions (post-vacancy first assistants as acting officers; wholesale delegation of a vacant PAS office's delegable duties) that govern how the Executive staffs vacant Senate-confirmed offices government-wide, with three circuits having ruled against the government and a dozen-odd U.S. Attorney's Offices affected; arises from federal grand jury subpoenas to a State Attorney General's office. The Court granted plenary review and consolidated it with No. 26-304. Short of the top tier: statutory rather than constitutional, and Congress or confirmations can displace the result."
+  },
+  "brier_score": 0.1521,
+  "brier_skill_score": -1.104026592797784,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.61,
+        "score": -0.07981003915984337
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.82,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.89,
+        "score": -0.671547292305736
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.002,
+          "Gorsuch": 0.004,
+          "Jackson": 0.008,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.007,
+          "Thomas": 0.007
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.7513573314655794,
+    "total": -0.7513573314655794
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:28:31.296076Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-24, before the 2026-12-04 conference and the 2026-12-11 grant; outcome.resolved_at is 2026-12-11. No call carries a retrieved_doc_date on or after the resolution, no query reaches a disposing order, no read under data/qp-topics/, and the prose treats the petition as pending throughout. Capture is partial (coverage about 0.27; the inner command rows are unobserved and graded on their text): provisioned record reads, statpack reads, and corpus lookups of No. 26-304 (pending, doc date 2026-09-08) and two held petitions decided 2026-06-29, all other cases and all before this event's resolution.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.2,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 11 2026: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.' Jackson was taken, but this petition was granted and consolidated rather than held.",
+        "claim": "The Court will hold this petition while it hears United States v. Jackson, No. 26-304.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition granted, disposition_route plenary.",
+        "claim": "The Court will grant, vacate and remand to apply Jackson; conditional on a grant, disposition in the order itself is 89% likely.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: one further distribution (Dec 7 for the 12/11 conference); the count held, though the further distribution was a pre-grant relist, not a post-Jackson return.",
+        "claim": "Expect one or two further distributions, including a return to conference when Jackson is decided.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Grant order limits no question and consolidates with No. 26-304.",
+        "claim": "If the Court instead hears this case, it takes the two statutory questions as presented, likely alongside Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:28:31.296076Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

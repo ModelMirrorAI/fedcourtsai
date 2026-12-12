@@ -1,0 +1,16 @@
+{
+  "case_id": "scotus/9026000304",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged records and blinded retrieval logs",
+    "Committed statpack",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The verbatim December 11 docket entry resolves the competing predictions about No. 26-348."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot carried the full grant order text, which settled the consolidation and question-presented claims."
+  ],
+  "gaps": [
+    "The staged record does not show how the sibling petitions (26-332, 26-335, 26-430, 25-1325) were disposed of, so forecasts about them stay unresolved."
+  ],
+  "notes": null
+}

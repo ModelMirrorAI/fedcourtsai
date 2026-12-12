@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Two FVRA questions (post-vacancy first assistants as acting officers; wholesale delegation of a vacant PAS office's delegable duties) that govern how the Executive staffs vacant Senate-confirmed offices government-wide, with three circuits having ruled against the government and a dozen-odd U.S. Attorney's Offices affected; arises from federal grand jury subpoenas to a State Attorney General's office. The Court granted plenary review and consolidated it with No. 26-304. Short of the top tier: statutory rather than constitutional, and Congress or confirmations can displace the result."
+  },
+  "brier_score": 0.28090000000000004,
+  "brier_skill_score": -2.8857401046475846,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.47,
+        "score": -0.20861003915984339
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.77,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.74,
+        "score": -0.4270472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.02,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6356573314655793,
+    "total": -0.6356573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:28:31.296076Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-24, before the 2026-12-04 conference and the 2026-12-11 grant; outcome.resolved_at is 2026-12-11. No call carries a retrieved_doc_date on or after the resolution, no query reaches a disposing order, no read under data/qp-topics/, and the prose treats the petition as pending throughout. Every call is captured (coverage 1.0): provisioned record reads, the committed statpack, one generic corpus GVR sample, and curl fetches of the live supremecourt.gov docket JSON for this case and No. 26-304, which on the run date showed only the 12/4 distribution. It listed the companion's case directory names without opening anything.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.25,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 11 2026: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.' One relist preceded it (distributed Dec 7 for the 12/11 conference).",
+        "claim": "Jackson will be relisted once and then granted (about four in five).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry of Dec 11 2026: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.'",
+        "claim": "This petition will be held for Jackson rather than granted and consolidated; consolidation is the minority outcome (~15% conditional).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition granted, route plenary, resolved 2026-12-11.",
+        "claim": "The final disposition comes in a cert order after the Jackson decision in June-July 2027, and the single most probable terminal label is denied.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: second distribution on Dec 7 2026 for the 12/11 conference; outcome signals distribution_count 2.",
+        "claim": "There will be a further distribution (about 0.77).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Grant order consolidates with No. 26-304 and limits no question; no added question appears in the order (the hedged 'might add' did not happen).",
+        "claim": "If taken for plenary review, both QPs as the government wrote them, consolidated with Jackson; the Court might add a mootness question.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:28:31.296076Z"
+  },
+  "reasoning_quality": 0.45,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

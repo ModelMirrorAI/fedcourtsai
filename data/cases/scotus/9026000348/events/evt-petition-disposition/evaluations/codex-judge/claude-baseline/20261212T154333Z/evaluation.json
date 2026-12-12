@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "The two Federal Vacancies Reform Act questions reach Senate-confirmed offices across the executive branch. The subpoena and the continuing disqualification give the delegation question an immediate consequence for who may direct federal investigations. The unrestricted joint grant puts both statutory questions before the Court."
+  },
+  "brier_score": 0.28090000000000004,
+  "brier_skill_score": -2.8857401046475846,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.47,
+        "score": -0.20861003915984339
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.77,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.74,
+        "score": -0.4270472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.02,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6356573314655793,
+    "total": -0.6356573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:31:08.593087Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The 11 logged calls on November 24 are marked captured. They include both live docket requests, a generic GVR query and reads of the staged briefs. The retrieval note places the last entry at distribution for December 4. The joint grant occurred December 11, and the rationale treats the disposition as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.23,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 order granted Jackson, but simultaneously granted No. 26-348 and consolidated the cases for argument.",
+        "claim": "The Court would grant Jackson and hold this petition pending the lead decision.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Clerk redistributed No. 26-348 on December 7 for the December 11 conference, bringing the total to two.",
+        "claim": "No. 26-348 would receive at least one further conference distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG. The Solicitor General had already filed the petition and reply.",
+        "claim": "The Court would issue no call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No. 26-348 received a plenary grant on December 11, 2026, before any merits decision in Jackson.",
+        "claim": "Denial was the most likely terminal label, with resolution expected around June or July 2027 and a GVR the likeliest form of any grant.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court granted both petitions without limiting the questions, consolidated them and allotted one hour for argument. The order added no mootness question.",
+        "claim": "If this petition received plenary review, both statutory questions would be heard with Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:31:08.593087Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

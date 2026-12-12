@@ -1,0 +1,24 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000304",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at",
+    "provisioned post-grant docket snapshot (2026-12-12.json)",
+    "harness-captured retrieval_log.json"
+  ],
+  "notes": "fedcourts statpack-at cleanly reconstructed build 17af8b835a9e3084235113a95a265347bd0bd2ba so all three candidates' base-rate citations could be verified directly against their prediction-time pack. Note that /tmp is outside the Gemini CLI read_file workspace sandbox, so passing --out-dir inside the session temp directory (/home/runner/.gemini/tmp/fedcourtsai/...) made reading the reconstructed statpack seamless.",
+  "role": "evaluator",
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

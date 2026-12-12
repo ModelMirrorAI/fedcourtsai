@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "Complete blinded candidate staging (prediction.json, reasoning.md, predicted_reasoning.md, retrieval_log.json, retrieval.md) alongside the post-decision docket snapshot (2026-12-12.json) with verbatim grant order text",
+    "Provisioned cert-reply.txt, questions-presented.txt, petition.txt, and brief-in-opposition.txt for verifying each candidate's pre-decision factual claims and question-framing call"
+  ],
+  "gaps": [],
+  "notes": "All three forward-mode predictions and the resolving December 11, 2026 grant order were self-contained in the provisioned record and committed statpack; no external corpus, CourtListener, or web lookups were needed."
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.77,
+    "notes": "The circuits disagree on whether a private authority can enforce federal horseracing rules under FTC supervision. The facial challenge puts nationwide enforcement at stake and could clarify the supervision other federally overseen private regulators require. The grant confines review to enforcement under this statute."
+  },
+  "brier_score": 0.0036000000000000064,
+  "brier_skill_score": 0.9502005540166204,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.94,
+        "score": 0.06868996084015663
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.11965270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.002,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1883426685344207,
+    "total": 0.1883426685344207
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:11:40.299623Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward forecast on November 10. The calls record execution status only. Their queries concern the November snapshot, earlier stays and GVRs, the Oklahoma companion, other grants and Walmsley. The December 11 conference is presented as a prediction with an explicit December 4 alternative. Nothing in the queries or prose indicates access to this petition\u2019s eventual grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.97,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After the original December 4 setting, the docket shows exactly one further distribution, on December 7 for the December 11 conference. The grant is dated December 11.",
+        "claim": "One relist, most likely to the December 11 conference, is slightly more likely than a grant from the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows no invitation and the outcome records no CVSG date.",
+        "claim": "The Court will proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11 order grants the neutral enforcement question, grants No. 26-199 and consolidates the cases for one hour of argument. The outcome records a plenary grant.",
+        "claim": "The Court will grant plenary review, consolidate Nos. 26-201 and 26-199 for argument and take the single facial challenge to HISA\u2019s enforcement provisions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order sets a single question for these consolidated cases. This docket contains no ruling establishing the treatment of Oklahoma or the cross-petitions themselves.",
+        "claim": "The Court will hold Oklahoma and is unlikely to take the rulemaking or appointments issues raised in the cross-petitions.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The grant order formulates the question for review. The staged record contains no merits judgment or opinion settling the Court\u2019s ground.",
+        "claim": "On the merits the Court will focus on FTC control over enforcement and whether valid applications defeat the facial challenge.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:11:40.299623Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

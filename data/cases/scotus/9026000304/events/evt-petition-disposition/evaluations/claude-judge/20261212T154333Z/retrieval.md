@@ -1,0 +1,1 @@
+No retrieval beyond the provisioned inputs. (Local reads only: the staged candidates, outcome, event file, the 2026-12-12 docket snapshot and case summary, and a grep of the committed `metrics/statpack.md` to check quoted base-rate figures.)

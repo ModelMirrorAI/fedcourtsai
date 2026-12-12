@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.75,
+    "notes": "Plenary review of a Fifth Circuit judgment facially invalidating a federal statute's enforcement regime under the private-nondelegation doctrine, resolving a post-Consumers' Research circuit split with doctrinal implications for self-regulatory bodies beyond the horseracing industry."
+  },
+  "brier_score": 0.004899999999999993,
+  "brier_skill_score": 0.9322174207448447,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": 0.06738996084015665
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.11965270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.004,
+          "Gorsuch": 0.015,
+          "Jackson": 0.008,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.005,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1870426685344207,
+    "total": 0.1870426685344207
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:18:24.355217Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction created 2026-11-10T03:42:59Z (all 13 logged calls between 03:41:16Z and 03:42:30Z, 100% result capture), 31 days before the 2026-12-11 cert grant, using only staged inputs, statpack.md, and pre-resolution corpus queries.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='granted' and disposition_route='plenary' on 2026-12-11, and the Dec. 11, 2026 entry in 2026-12-12.json grants No. 26-201 and No. 26-199, consolidates them, and allots one hour for oral argument.",
+        "claim": "The Court will grant certiorari in No. 26-201 and consolidate it with HISA's companion petition in No. 26-199 for plenary review rather than summary disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-12.json shows the Court did not grant out of the Dec. 4, 2026 conference; instead it redistributed the petition once on Dec. 7, 2026 for the Dec. 11, 2026 conference (outcome.signals.distribution_count=2) and granted on Dec. 11, 2026.",
+        "claim": "The Court will grant at the first scheduled conference on December 4, 2026 without a relist (with a single relist as the secondary fallback if needed to coordinate companion dockets or question wording).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null and 2026-12-12.json contains no CVSG invitation.",
+        "claim": "The Court will not call for the Solicitor General's views because the United States is the petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec. 11, 2026 order in 2026-12-12.json grants review limited to the single neutral question 'Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine,' omitting 'assist the FTC' and adding no cross-petition questions.",
+        "claim": "The Court will limit the question taken to whether HISA's enforcement provisions are facially unconstitutional under the private nondelegation doctrine\u2014potentially using the challengers' neutral wording rather than the petition's 'assist the FTC' phrasing\u2014and will not take the additional questions from the cross-petitions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "This cell evaluates only the Dec. 11, 2026 certiorari disposition; merits briefing, argument, and decision have not occurred and are outside the staged record.",
+        "claim": "On the merits after a grant, the Court leans toward reversing the Fifth Circuit and upholding HISA's enforcement scheme facially under the Consumers' Research framework.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:18:24.355217Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

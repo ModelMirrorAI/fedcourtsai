@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.83,
+    "notes": "The two FVRA questions govern who can exercise the powers of a vacant Senate-confirmed office and how much authority an agency head can delegate. The immediate dispute affects federal grand-jury investigations involving the New York Attorney General. The decisions in three circuits give the statutory questions practical reach across U.S. Attorneys\u2019 Offices and other federal offices."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": 0.203208864265928,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.76,
+        "score": 0.01468996084015664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.84,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.88,
+        "score": -0.6538472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.055,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6391573314655793,
+    "total": -0.6391573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:23:02.697380Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 7 forward log shows lookups of Jackson\u2019s conference schedule and two older held petitions. The nomination search concerned a possible Nevada confirmation. Its result is unobserved in the search row, and the rationale treats confirmation as uncertain. Nothing in the log or prose indicates access to the December 11 grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 entry grants No. 26-304 and allots time for oral argument.",
+        "claim": "The Court will take Jackson as a merits case.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court granted this petition outright and consolidated it with Jackson in the same order.",
+        "claim": "The Court will hold this petition, then vacate and remand in light of its decision in Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The recorded distribution count ended at two, the same count the forecast started from.",
+        "claim": "The petition will be distributed again after the Court decides Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG, and the December 11 docket entry announces the grants and consolidation without a signed writing.",
+        "claim": "The petition will be disposed of without a CVSG or a signed writing on the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court granted both petitions without limiting either question and consolidated them for one hour of argument.",
+        "claim": "If the Court grants plenary review here, it will hear both statutory questions with Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:23:02.697380Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

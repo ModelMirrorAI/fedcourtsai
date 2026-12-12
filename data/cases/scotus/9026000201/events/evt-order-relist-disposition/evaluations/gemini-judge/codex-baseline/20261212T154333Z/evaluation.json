@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Plenary grant (consolidated with No. 26-199) reviewing the Fifth Circuit's facial invalidation of the Horseracing Integrity and Safety Act's enforcement provisions under the private-nondelegation doctrine, resolving a direct post-remand split with the Sixth Circuit. Beyond governing nationwide thoroughbred racing regulation, the merits decision will define constitutional limits on private enforcement power and agency oversight for federal self-regulatory organizations (including SEC/FINRA-style regimes), placing it among OT2026's major structural separation-of-powers cases though below once-in-a-decade national blockbusters."
+  },
+  "brier_score": 0.0036000000000000064,
+  "brier_skill_score": 0.9502005540166204,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.94,
+        "score": 0.06868996084015663
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": 0.11415270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.002,
+          "Gorsuch": 0.007,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1828426685344207,
+    "total": 0.1828426685344207
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:07:03.262099Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction executed on 2026-12-07, four days before the 2026-12-11 grant order; partial tool capture (coverage 0.29) and prose reflect pre-decision record reads, corpus lookups for Nos. 24-429 and 25-1325, and a CourtListener search confirming no post-remand Eighth Circuit opinion in Walmsley.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='granted' and disposition_route='plenary'; the Dec 11, 2026 order in snapshot 2026-12-12.json grants Nos. 26-201 and 26-199, consolidates them, and allots one hour for oral argument.",
+        "claim": "The Court will grant the FTC's petition for full briefing and oral argument and consolidate it with the Authority's petition in No. 26-199.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records resolved_at='2026-12-11', signals.distribution_count=2, and signals.cvsg_date=null.",
+        "claim": "After distributions for December 4 and December 11, the Court will act out of the December 11 conference with no further relist and no invitation for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 11, 2026 order in snapshot 2026-12-12.json explicitly rewrote the question presented to: 'Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine.'",
+        "claim": "The Court will specify the enforcement question in the neutral terms both sides accept\u2014whether HISA's enforcement provisions on their face unconstitutionally delegate government power to a private body\u2014rather than adopting the petition's contested parenthetical phrasing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route='plenary', and the Dec 11, 2026 order in snapshot 2026-12-12.json limits the grant solely to the single enforcement private-nondelegation question while consolidating only No. 26-199.",
+        "claim": "The grant will leave the cross-petitions' rulemaking and Appointments Clause questions outside the oral argument and proceed by plenary review rather than summary remand.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:07:03.262099Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

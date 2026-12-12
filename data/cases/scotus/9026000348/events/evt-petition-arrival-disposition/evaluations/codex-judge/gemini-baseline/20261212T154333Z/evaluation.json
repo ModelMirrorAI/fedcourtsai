@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "The timing of first-assistant appointments and the Attorney General\u2019s power to delegate duties affect who can exercise federal prosecutorial authority during vacancies. The petition identifies immediate consequences for offices in New York and Vermont. Consolidation brings the grand-jury subpoena and continuing disqualification dispute into a plenary case about rules applicable across the executive branch."
+  },
+  "brier_score": 0.09000000000000002,
+  "brier_skill_score": -0.26255867768595076,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": -0.018716184371759856
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11805270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0993365233225042,
+    "total": 0.0993365233225042
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:28:20.997969Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The September 27 run was forward, before the December 11 order. Every result is marked unobserved. The calls identify the September 15 snapshot, questions presented, opening pages of the petition, statpack and a general SCOTUS corpus query. The queries and prose give no indication of knowledge of the later grant or consolidation. The missing results do not establish what the corpus query returned.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After distributions for the December 4 and December 11 conferences, the Court granted the petition on December 11.",
+        "claim": "The Court will grant the petition without extensive relisting.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists no invitation and the outcome records no CVSG date. The United States was the petitioner.",
+        "claim": "There will be no call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11 grant contains no limitation on the questions presented concerning \u00a7\u00a7 3345(a)(1) and 3347(a).",
+        "claim": "The Court will take up the two FVRA questions as presented.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order grants this petition and Jackson, consolidates them and allots one hour for oral argument.",
+        "claim": "The case will receive plenary review rather than a summary disposition.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:28:20.997969Z"
+  },
+  "reasoning_quality": 0.46,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

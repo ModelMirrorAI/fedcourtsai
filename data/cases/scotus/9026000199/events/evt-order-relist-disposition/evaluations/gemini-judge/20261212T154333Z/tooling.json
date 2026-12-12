@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000199",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "write_file",
+    "run_shell_command"
+  ],
+  "helpful": [
+    "record/snapshots/2026-12-12.json",
+    "staged cert briefs (petition.txt, brief-in-opposition.txt, cert-reply.txt)",
+    "committed metrics/statpack.md"
+  ],
+  "gaps": [
+    "post-order companion/cross-petition snapshots (e.g. Nos. 26-332, 26-335, 25-1325) in record/related/ to resolve secondary companion-docket forecasts"
+  ],
+  "notes": "All three blinded candidates cited base-rate figures matching the committed statpack build (sha256:2b5675e9...), and the staged 2026-12-12.json docket snapshot together with Section III of brief-in-opposition.txt cleanly settled every central forecast claim on the consolidated grant and Question Presented selection."
+}
