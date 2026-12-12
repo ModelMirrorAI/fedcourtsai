@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "The two statutory questions reach succession and delegation across Senate-confirmed offices during vacancies. Consolidation brings both a Nevada criminal prosecution and New York grand-jury subpoenas before the Court. The order below disqualified a supervisor while leaving the Nevada indictments in place."
+  },
+  "brier_score": 0.09000000000000002,
+  "brier_skill_score": -0.24498614958448783,
+  "case_id": "scotus/9026000304",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": -0.017710039159843385
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.005,
+          "Sotomayor": 0.03,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.09924266853442067,
+    "total": 0.09924266853442067
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:21:52.436805Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 15 calls in the November 23 forward run have captured results. The docket fetch asked about entries in No. 26-348, and the retrieval note reports its November 17 distribution for December 4. The Jackson rationale starts from one distribution and attributes consolidation to respondents\u2019 request. The Court did not issue the joint grant until December 11.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.91,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The outcome records a plenary grant and the December 11 order provides for oral argument.",
+        "claim": "The Court will grant plenary review in Jackson.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11 order granted No. 26-348, consolidated the two cases, and allotted one hour total for oral argument. The order selected the forecast\u2019s first-listed alternative.",
+        "claim": "A joint grant with one hour of consolidated argument is a leading possibility, alongside a Jackson grant with No. 26-348 held.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 7 entry redistributed the petition for December 11. The Court granted it that day after two distributions in total.",
+        "claim": "One further distribution will lead to a grant at the December 11 or first January conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the parties\u2019 briefs through the grant without an invitation, and the outcome records a null CVSG date.",
+        "claim": "The Court will proceed without inviting the Solicitor General to file.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition presents two questions under \u00a7\u00a7 3345(a)(1) and 3347(a). The December 11 order grants the petition without limiting either question or adding another. The forecast left the addition of a threshold question open.",
+        "claim": "The Court will take both statutory questions as presented, with a possible additional threshold question.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261123T011140Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:21:52.436805Z"
+  },
+  "reasoning_quality": 0.83,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

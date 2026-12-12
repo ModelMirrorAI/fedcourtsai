@@ -1,0 +1,3 @@
+Read the staged event, outcome, docket, filings, and the three blinded predictions with their retrieval records. No corpus query, CourtListener lookup or web search was made for this evaluation.
+
+For base-rate context I checked the committed statpack and reconstructed the prediction-time build with `uv run --no-sync fedcourts statpack-at data/cases/scotus/9026000348/record/blinded/codex-baseline/ --ref origin/main --out-dir /tmp/statpack-at/codex-baseline`. All three candidates share prediction run `20260927T182226Z` and carry neither a statpack digest nor a cert anchor. The command identified build `2420d5dd72e1dd97585b5f0c998b82f40c3b5a32` with no alternative. I used its sal-v4 federal rows to check the candidates’ use of base rates.

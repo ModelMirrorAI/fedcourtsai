@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "The timing of first-assistant appointments and the Attorney General\u2019s power to delegate duties affect who can exercise federal prosecutorial authority during vacancies. The petition identifies immediate consequences for offices in New York and Vermont. Consolidation brings the grand-jury subpoena and continuing disqualification dispute into a plenary case about rules applicable across the executive branch."
+  },
+  "brier_score": 0.06760000000000001,
+  "brier_skill_score": 0.05167814876033039,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.74,
+        "score": 0.0036838156282401613
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.95,
+        "score": -0.7819472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.7782634766774957,
+    "total": -0.7782634766774957
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:28:20.997969Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The September 27 forward run preceded the December 11 grant. Its captured local reads cover the arrival snapshot, petition and statpack. The two web calls have unobserved results, but their queries concern the text of \u00a7 3347. The petition itself identifies Jackson and requests a hold. Neither the queries nor the prose show exposure to the grant order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.28,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 entry grants both petitions in the same order and consolidates them for argument. The Court did not await a merits decision in Jackson.",
+        "claim": "The Court will hold this petition until the disposition of Jackson supplies the basis for further action.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The order allots one hour for joint oral argument. It neither vacates the Second Circuit judgment nor remands the case.",
+        "claim": "The Court will GVR this case for reconsideration in light of Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The November 2 opposition and November 16 reply preceded conference distributions on November 17 and December 7.",
+        "claim": "There will be an initial distribution after the response stage and approximately one further distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket proceeds from party briefing through the two distributions to the grant. The outcome records no CVSG date.",
+        "claim": "The Court will make no call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The unrestricted grant puts both statutory questions before the Court. The order assigns neither question priority.",
+        "claim": "On the alternative plenary route, the delegation question is the stronger candidate for review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:28:20.997969Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

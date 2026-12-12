@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.78,
+    "notes": "Plenary consolidated grant (with the Solicitor General's parallel petition in No. 26-201) reviewing the Fifth Circuit's facial invalidation of an Act of Congress\u2014the enforcement provisions of the Horseracing Integrity and Safety Act\u2014under the private-nondelegation doctrine, resolving a square post-Consumers' Research circuit split with the Sixth Circuit and carrying broader structural administrative-law implications for federal agency oversight of private self-regulatory organizations."
+  },
+  "brier_score": 0.006399999999999993,
+  "brier_skill_score": 0.992884821039963,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.92,
+        "score": 0.8925716059944614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.002,
+          "Gorsuch": 0.01,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 1.0095243136887255,
+    "total": 1.0095243136887255
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:07:00.528701Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-10 (31 days before the 2026-12-11 grant order) while the petition was genuinely open. All 27 logged tool calls in retrieval_log.json (result_capture_coverage = 1.0, all captured) accessed provisioned filings, metrics/statpack.md, pre-cutoff corpus rows (--decided-before 2026-11-10), or prior precedent lookups (163 F.4th 294 on CourtListener and June 2025 FCC v. Consumers' Research opinion searches that returned no usable content); no outcome material existed or surfaced, and data/qp-topics/ was untouched.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' and disposition_route = 'plenary'; the December 11, 2026 order in 2026-12-12.json grants No. 26-199, grants No. 26-201 limited to that exact enforcement question, consolidates only those two petitions, and allots one hour of oral argument.",
+        "claim": "The Court will grant No. 26-199 for plenary review of whether HISA's enforcement provisions are facially unconstitutional under the private-nondelegation doctrine, taking the question as written, consolidating with the FTC's petition in No. 26-201, and not adding the Appointments Clause or rulemaking questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 and resolved_at = '2026-12-11'; 2026-12-12.json shows one additional distribution on Dec 7, 2026 for the Dec 11, 2026 Conference followed by the Dec 11, 2026 grant.",
+        "claim": "The Court will most likely distribute the petition once more after its December 4, 2026 conference before granting review in December 2026 or January 2027 (72% probability of an additional distribution; one or two additional distributions central).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no CVSG entry appears in 2026-12-12.json.",
+        "claim": "The Court will not call for the Solicitor General's views (0.5% probability).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route = 'plenary', and the December 11, 2026 grant order sets consolidated oral argument for one hour.",
+        "claim": "Plenary briefing and argument will be ordered rather than a summary disposition or second remand (6% conditional summary-route probability).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 grant order in 2026-12-12.json carries no separate opinion or statement, and outcome.json records votes = [] and writing_roles = null.",
+        "claim": "The grant order will carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:07:00.528701Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

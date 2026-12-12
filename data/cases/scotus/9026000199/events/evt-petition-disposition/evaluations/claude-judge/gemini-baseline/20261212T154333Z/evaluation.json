@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Court of appeals facially invalidated the enforcement provisions of an Act of Congress under the private-nondelegation doctrine, in an acknowledged split with the Sixth Circuit, after an earlier GVR in light of FCC v. Consumers' Research. Plenary grant, consolidated with the Solicitor General's parallel petition. Significant structural-constitutional question with implications for other private-regulator schemes, though the directly regulated industry is narrow."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": 0.9839908473399168,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.88,
+        "score": 0.8845716059944614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11895270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.01,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 1.0035243136887255,
+    "total": 1.0035243136887255
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T17:58:52.788162Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, cutoff null; prediction created 2026-11-10, a month before the 2026-12-11 resolution, on a snapshot whose last entry was the first distribution. Log: 61 calls, every one outcome_only, so no result content or document date was observed; graded on the queries, which are file reads and writes of the provisioned record and shell runs. The candidate's retrieval.md lists corpus lookups of companion and predecessor dockets (26-201, 26-332, 26-335, 25-1325 all reported open; the 2024-25 round's GVRs and stay), none of which is this petition's disposition. No web or MCP calls, no qp-topics path in any query. Nothing in the reasoning presupposes the result. The absence of observed results makes this a weaker clean than a captured log would, but timing is the control here.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 11 2026 docket entry: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-201 is GRANTED as to following question: Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.'",
+        "claim": "The Court will grant certiorari in No. 26-199 and consolidate it with the FTC's petition in No. 26-201.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: DISTRIBUTED for Conference of 12/4/2026 (Nov 4), then DISTRIBUTED for Conference of 12/11/2026 (Dec 7), granted Dec 11; outcome.json distribution_count 2. The favoured branch named the exact conference, but the document split it near evenly with the alternative.",
+        "claim": "Either a grant straight out of the December 4 conference (45%) or, slightly more likely (55%), one relist of the cluster to the December 11, 2026 conference before the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant order recites the enforcement-provisions question verbatim and adds no other.",
+        "claim": "The Court will take the single question presented as written and is unlikely to add the cross-petitioners' rulemaking or Appointments Clause questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route 'plenary'; one hour allotted for argument; no writing recorded.",
+        "claim": "Plenary briefing and oral argument rather than a summary disposition, with no separate writing on the grant order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record carries no entries for those dockets.",
+        "claim": "The Sixth Circuit petition (No. 25-1325) will be held and the cross-petitions (26-332, 26-335) denied or held.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T17:58:52.788162Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "The Fifth and Sixth Circuits reached opposite results on the constitutionality of the enforcement provisions for a national horseracing regulator. The question could also guide how federal agencies supervise private investigators and enforcers in other statutory schemes. The grant confines review to HISA\u2019s enforcement provisions."
+  },
+  "brier_score": 0.0025000000000000044,
+  "brier_skill_score": 0.9649289256198347,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": 0.06878381562824017
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": 0.11415270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.1829365233225042,
+    "total": 0.1829365233225042
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:08:36.249636Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 20 forward log records the arrival materials, a query for past grants, and searches for companion dockets 26-199 and 25-1325. The rationale identifies the earlier stay and remand. This petition remained pending until December 11, and neither the log nor the prose shows its disposing order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.81,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 order grants both petitions, consolidates the cases, and allots one hour for oral argument. The outcome records a plenary grant.",
+        "claim": "The Court will grant this petition and No. 26-199, consolidate them, and set them for plenary argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records two distributions, for the December 4 and December 11 conferences.",
+        "claim": "The petition will receive one or two distributions before the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records the first distribution on November 4 for the December 4 conference and the grant on December 11.",
+        "claim": "The first conference will be in late September or early October, with a grant by early November.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket runs from the parties\u2019 briefs to distribution and grant, and the outcome records no CVSG.",
+        "claim": "The Court will proceed without inviting the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order keeps the facial private-nondelegation issue but adopts the alternative wording discussed in the cert reply, omitting the government\u2019s characterization of the Authority as assisting the FTC.",
+        "claim": "The Court will take the Solicitor General\u2019s single question as written.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260820T181919Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:08:36.249636Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

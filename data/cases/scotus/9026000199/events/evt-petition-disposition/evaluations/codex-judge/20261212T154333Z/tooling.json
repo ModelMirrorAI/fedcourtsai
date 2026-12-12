@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000199",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "jq",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The docket entry gave the question granted in No. 26-201 and the joint argument allotment.",
+    "The digest-matched statpack allowed a check of the amicus comparison using the figures available to the predictors."
+  ]
+}

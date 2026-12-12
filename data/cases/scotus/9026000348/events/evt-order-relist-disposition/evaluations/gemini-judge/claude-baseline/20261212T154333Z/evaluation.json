@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Major statutory separation-of-powers clash construing the Federal Vacancies Reform Act (5 U.S.C. 3345(a)(1), 3347(a)) and DOJ delegation statutes (28 U.S.C. 509, 510, 515) against Appointments Clause principles. Three circuits in under a year invalidated longstanding Executive Branch practice for acting U.S. Attorneys and PAS delegations, clouding leadership across roughly a dozen U.S. Attorney's Offices nationwide, and the Court's plenary consolidation of this federal-vs.-state-attorney-general dispute with Jackson places it in the upper tier of OT 2026's argued docket."
+  },
+  "brier_score": 0.1444,
+  "brier_skill_score": -0.9975111111111112,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.62,
+        "score": -0.07211003915984336
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.68,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.55,
+        "score": -0.18194729230573597
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.25405733146557935,
+    "total": -0.25405733146557935
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:33:07.611629Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-07T18:44-18:47Z, four days before resolved_at (2026-12-11). All 11 logged tool calls are fully captured (result_capture_coverage: 1.0): reads of provisioned files, statpack tables, one corpus GVR query, and live supremecourt.gov JSON docket fetches for 26-304 and 26-348 on December 7 (showing only pre-decision entries through the December 7 relist, candidly disclosed in retrieval.md). No data/qp-topics/ reads and no outcome leakage.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.35,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11, 2026 order entered on No. 26-348's docket expressly grants certiorari in No. 26-304 directly out of the December 11 Conference.",
+        "claim": "The Court will grant certiorari in United States v. Jackson, No. 26-304, most likely off the December 11, 2026 Conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court chose the 30% branch rather than the 70% modal forecast: on December 11, 2026, it granted plenary certiorari in No. 26-348 and consolidated it with No. 26-304 (actual_disposition: 'granted', disposition_route: 'plenary').",
+        "claim": "No. 26-348 will most likely be held for Jackson rather than granted and consolidated (roughly 70/30), resolving around June 2027 by GVR or post-hold denial.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Because the December 11 grant-and-consolidate exception materialized, cert-stage distributions terminated at distribution_count = 2 in outcome.json.",
+        "claim": "No. 26-348 will receive at least one further distribution beyond two (about 0.68) for a post-Jackson cleanup conference, unless granted-and-consolidated or denied outright on the December 11 order list.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 order granted plenary review without limiting the petition's two FVRA questions and consolidated No. 26-348 with No. 26-304 for one hour of oral argument (without adding a separate mootness question).",
+        "claim": "If granted for plenary review, the Court will take both FVRA questions as framed by the government, consolidated with Jackson (possibly adding a mootness question).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:33:07.611629Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Facial invalidation of the Horseracing Integrity and Safety Act's enforcement provisions under the private-nondelegation doctrine, granted and consolidated with the Solicitor General's parallel petition (No. 26-201) to resolve an entrenched Fifth/Sixth Circuit conflict that persisted after a post-Consumers' Research GVR. While the statute directly regulates a single industry, the Court's resolution of Article II and private-nondelegation constraints on private enforcement authority under federal agency oversight carries broad structural implications for self-regulatory organizations such as FINRA."
+  },
+  "brier_score": 0.004899999999999993,
+  "brier_skill_score": 0.9912772391260831,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.250501002004008,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": 0.5568487479969961
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.31,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": 0.11055270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0025,
+          "Barrett": 0.0007,
+          "Gorsuch": 0.003,
+          "Jackson": 0.0015,
+          "Kagan": 0.0007,
+          "Kavanaugh": 0.0015,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.0008,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.6674014556912602,
+    "total": 0.6674014556912602
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:07:39.433201Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-07 (run 20261207T170731Z, timestamps 18:05Z\u201318:12Z), four days before the 2026-12-11 conference and grant order. Audited all 62 calls in retrieval_log.json (unobserved rows reflect the engine's standing parallel subcall capture shape): all reads targeted staged record files, committed statpack artifacts, corpus queries on 24-433, 24-429, and pending 25-1325, and one failed web-search call for the SG's September 2026 reply brief. Zero post-decision or outcome material existed or was accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='granted' and disposition_route='plenary'; the Dec. 11, 2026 entry in record/snapshots/2026-12-12.json grants No. 26-199 and No. 26-201, consolidates the cases, and allots one hour for oral argument.",
+        "claim": "The Court will grant No. 26-199 together with the FTC's parallel petition (No. 26-201) and consolidate them for plenary briefing and oral argument rather than issuing another summary remand.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec. 11, 2026 order in 2026-12-12.json grants No. 26-199 outright on its single enforcement question and expressly grants No. 26-201 limited to No. 26-199's exact Question Presented verbatim, excluding rulemaking and Appointments Clause questions from the consolidated grant.",
+        "claim": "The Court will take the Authority's single Question Presented as written \u2014 whether HISA's enforcement provisions are facially unconstitutional under the private-nondelegation doctrine \u2014 while keeping rulemaking and Appointments Clause challenges outside the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records resolved_at='2026-12-11' and signals.distribution_count=2 (zero further distributions beyond the Dec. 4 and Dec. 11 conferences), matching the Dec. 11, 2026 grant entry in 2026-12-12.json.",
+        "claim": "The grant will issue following the December 11, 2026 conference with zero further distributions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and 2026-12-12.json shows no CVSG order prior to the Dec. 11, 2026 grant.",
+        "claim": "The Court will not call for the Solicitor General's views (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Because certiorari was granted on Dec. 11, 2026 (actual_disposition='granted'), the conditional denial scenario was never tested.",
+        "claim": "If the Court denies No. 26-199, no Justice will publish a dissent or separate statement.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:07:39.433201Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

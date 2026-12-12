@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Major statutory separation-of-powers clash construing the Federal Vacancies Reform Act (5 U.S.C. 3345(a)(1), 3347(a)) and DOJ delegation statutes (28 U.S.C. 509, 510, 515) against Appointments Clause principles. Three circuits in under a year invalidated longstanding Executive Branch practice for acting U.S. Attorneys and PAS delegations, clouding leadership across roughly a dozen U.S. Attorney's Offices nationwide, and the Court's plenary consolidation of this federal-vs.-state-attorney-general dispute with Jackson places it in the upper tier of OT 2026's argued docket."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": 0.203208864265928,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.76,
+        "score": 0.01468996084015664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.84,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.88,
+        "score": -0.6538472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.055,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.001,
+          "Gorsuch": 0.004,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6391573314655793,
+    "total": -0.6391573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:33:07.611629Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-07T18:43-18:50Z, four days before the December 11, 2026 Conference and grant order (resolved_at: 2026-12-11). Inspection of all 50 logged tool calls (result_capture_coverage: 0.28) confirms reads of provisioned case files, statpack tables, and corpus priors (dockets 26-304, 18-428, 24-1248; latest retrieved_doc_date 2026-09-08), plus one unapproved websearch attempt on a Nevada Senate nomination; no data/qp-topics/ reads and no post-resolution material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.3,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Rather than holding No. 26-348 for a post-Jackson GVR, the Court on December 11, 2026 granted plenary certiorari in No. 26-348 immediately and consolidated it with No. 26-304 for one hour of oral argument (actual_disposition: 'granted', disposition_route: 'plenary').",
+        "claim": "The Court will hold No. 26-348 pending United States v. Jackson (No. 26-304) and later grant, vacate, and remand the judgment to the Second Circuit for reconsideration in light of Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 order entered on No. 26-348's docket explicitly states: 'The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.'",
+        "claim": "The Court will grant certiorari in the companion petition, United States v. Jackson, No. 26-304.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Because the Court granted plenary certiorari out of the December 11, 2026 Conference instead of holding the petition, terminal distribution_count in outcome.json remained 2 rather than rising to 3 (though no separate writing accompanied the grant order).",
+        "claim": "No. 26-348 will receive one additional conference distribution beyond its December 4 and December 11 distributions when the Court returns to the held petition after deciding Jackson, with no signed writing on the cert disposition.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 order granted the petition without limiting or adding questions presented and consolidated No. 26-348 with No. 26-304 for one hour of oral argument.",
+        "claim": "If the Court grants plenary review in No. 26-348, it will hear the case together with Jackson on both statutory FVRA questions as presented.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:33:07.611629Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
