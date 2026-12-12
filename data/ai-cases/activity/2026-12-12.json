@@ -1,0 +1,23 @@
+{
+  "available": [
+    {
+      "case": "Joshi v. OpenAI Foundation (N.D. Fla. product-liability suits)",
+      "category": "product-liability",
+      "court": "flnd",
+      "date_filed": "2026-10-21",
+      "docket_id": 73614528,
+      "docket_number": "4:26-cv-00334",
+      "documents": 1,
+      "entry_id": 482722262,
+      "entry_number": 36,
+      "kind": "complaint",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/73614528/36/mall-v-openai-foundation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-12",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

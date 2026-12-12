@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000199",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "provisioned record documents"
+  ],
+  "helpful": [
+    "decision-below.txt and related/ dockets",
+    "statpack merits section"
+  ],
+  "gaps": [
+    "A base rate for merits outcomes conditioned on the federal government as petitioner or on originating circuit would have been the most useful cut here."
+  ],
+  "notes": "Did not use CourtListener MCP; the provisioned record was sufficient for a grant-moment forecast."
+}

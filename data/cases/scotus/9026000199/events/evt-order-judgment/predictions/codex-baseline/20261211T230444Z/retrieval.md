@@ -1,0 +1,16 @@
+- `uv run fedcourts paths --court scotus --docket 9026000199 --event evt-order-judgment --role predictor` identified the event path. `uv run fedcourts query --help` supplied the corpus filter syntax.
+- `uv run fedcourts query --court scotus --citation '606 U.S. 656' --limit 2` returned no rows and a sparse-citation warning. Transfer reported `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- Read the merits and complete-lineup sections in `metrics/statpack.md` and pooled the prior-Term merits, justice_votes and authorship rows in `metrics/statpack.json`.
+- CourtListener `search`, SCOTUS docket 24-354, filed June 26–29, 2025, returned the combined and split-opinion records for *FCC v. Consumers’ Research*. The split record indexed Kagan’s majority, Kavanaugh’s and Jackson’s concurrences, and Gorsuch’s dissent.
+- CourtListener `search`, Sixth Circuit, citation 163 F.4th 294, filed before January 1, 2026, returned *State of Oklahoma v. United States*, opinion 11821430.
+- CourtListener `search`, SCOTUS, citation 310 U.S. 381, returned *Sunshine Anthracite Coal Co. v. Adkins* and an unrelated *Meadows* result. I used the *Adkins* record.
+- CourtListener `search_document`, opinion 11545615, “advice and assistance”, located the *Consumers’ Research* majority’s discussion of *Carter Coal* and *Adkins*.
+- CourtListener `search_document`, opinion 11545616, “private”, reported no text for the separate Kavanaugh record.
+- CourtListener `search_document`, opinion 11545618, “appointments clause”, reported no text for the separate Gorsuch record.
+- CourtListener `search_document`, opinion 11821430, “stay the sanction”, reported no text for the Sixth Circuit record. I used the descriptions in the provisioned filings and opinion below.
+- CourtListener `search_document`, opinion 103362, “subordinately”, returned zero matches.
+- CourtListener `search_document`, combined opinion 11243407, “private delegations”, located Jackson’s concurrence and the end of Kavanaugh’s concurrence.
+- CourtListener `search_document`, opinion 103362, “surveillance”, returned two passages describing agency supervision of the coal boards.
+- CourtListener `search`, Sixth Circuit, *Oklahoma v. United States*, filed December 16–18, 2025, returned the same opinion record, 11821430.
+- CourtListener `read_document`, opinion 11545615, chunks 17 and 18 of 5,000 characters, returned the *Consumers’ Research* majority’s account of FCC review before the contribution factor takes effect.
+- CourtListener `search_document`, combined opinion 11243407, “Appointments Clause”, returned Gorsuch’s footnote reserving the officer-status question.

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000199",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener MCP",
+    "metrics/statpack.md",
+    "metrics/statpack.json"
+  ],
+  "helpful": [
+    "The petition appendix includes Justice Jackson’s reasons for her earlier stay vote.",
+    "The combined opposition preserves the respondents’ distinct objections to the FTC’s supervisory powers."
+  ],
+  "gaps": [
+    "The direct opinion-text lookup for the Sixth Circuit decision returned no text. The filings and the decision below describe the split."
+  ]
+}
