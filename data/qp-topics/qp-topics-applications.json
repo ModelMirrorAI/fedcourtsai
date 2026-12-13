@@ -2,12 +2,12 @@
   "agreement": {
     "floor": 0.3817427385892116,
     "gate_passed": true,
-    "overall_agree": 224,
+    "overall_agree": 232,
     "overall_n": 241,
-    "overall_rate": 0.9294605809128631,
+    "overall_rate": 0.9626556016597511,
     "per_label": [
       {
-        "agree": 9,
+        "agree": 8,
         "label": "administrative-law-and-benefit-programs",
         "n": 9,
         "rate": null
@@ -25,16 +25,16 @@
         "rate": 0.9583333333333334
       },
       {
-        "agree": 7,
+        "agree": 6,
         "label": "constitutional-rights",
         "n": 7,
         "rate": null
       },
       {
-        "agree": 14,
+        "agree": 24,
         "label": "criminal-law",
         "n": 24,
-        "rate": 0.5833333333333334
+        "rate": 1.0
       },
       {
         "agree": 13,
@@ -100,9 +100,9 @@
     "triangle": [
       {
         "counts": [
-          7,
+          6,
           0,
-          0
+          1
         ],
         "n": 7,
         "other": 0,
@@ -111,11 +111,11 @@
       {
         "counts": [
           0,
-          14,
+          24,
           0
         ],
         "n": 24,
-        "other": 10,
+        "other": 0,
         "reference": "criminal-law"
       },
       {
@@ -291,9 +291,29 @@
       "policy_published": 2,
       "published": 6,
       "superseded": 0
+    },
+    {
+      "agree": 232,
+      "batch": 9,
+      "disagreements": 2,
+      "fired": 2,
+      "floor": 0.3817427385892116,
+      "frame_rows": 2260,
+      "labeler": "claude-code/claude-opus-5-5",
+      "labeler_rows": 6,
+      "measured": 247,
+      "n": 241,
+      "policy_agree": 192,
+      "policy_gate_passed": true,
+      "policy_gate_rule": "policy-gate-v2",
+      "policy_n": 263,
+      "policy_prompt_sha256": "3ba4561c48595e33e77f3070c3e3fbff50664584626f65d28c19d3fd8cfac2fb",
+      "policy_published": 3,
+      "published": 6,
+      "superseded": 0
     }
   ],
-  "cases": 2254,
+  "cases": 2260,
   "entries": [
     {
       "batch": 2,
@@ -29596,31 +29616,109 @@
       "secondary": null,
       "source": "labeler",
       "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000785",
+      "docket_number": "26A785",
+      "input_kind": "application-text",
+      "label": "habeas-and-postconviction",
+      "policy_area": "federal-executions",
+      "policy_batch": 9,
+      "policy_source": "labeler",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000795",
+      "docket_number": "26A795",
+      "input_kind": "application-text",
+      "label": "unclassifiable",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000800",
+      "docket_number": "26A800",
+      "input_kind": "docket-only",
+      "label": "habeas-and-postconviction",
+      "policy_area": "other",
+      "policy_batch": 9,
+      "policy_source": "labeler",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000808",
+      "docket_number": "26A808",
+      "input_kind": "application-text",
+      "label": "civil-procedure",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000815",
+      "docket_number": "26A815",
+      "input_kind": "application-text",
+      "label": "habeas-and-postconviction",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 9,
+      "case_id": "scotus/9526000841",
+      "docket_number": "26A841",
+      "input_kind": "application-text",
+      "label": "immigration",
+      "policy_area": "immigration",
+      "policy_batch": 9,
+      "policy_source": "labeler",
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
     }
   ],
   "extract_rule": "application-extract-v1",
   "labeler": "claude-code/claude-opus-5-5",
   "policy_agreement": {
-    "agree": 186,
-    "answer_rate": 0.6062176165803109,
-    "answered": 117,
-    "answered_agree": 116,
-    "answered_named": 117,
-    "batch": 8,
-    "certain_agree": 129,
+    "agree": 192,
+    "answer_rate": 0.6373056994818653,
+    "answered": 123,
+    "answered_agree": 122,
+    "answered_named": 123,
+    "batch": 9,
+    "certain_agree": 134,
     "certain_n": 166,
     "floor": 0.2661596958174905,
     "gate_passed": true,
     "gate_rule": "policy-gate-v2",
     "n": 263,
-    "named_agree": 116,
+    "named_agree": 122,
     "named_n": 193,
     "off_frame": 0,
     "per_area": [
       {
-        "agree": 35,
+        "agree": 37,
         "area": "immigration",
-        "labeled_other": 13,
+        "labeled_other": 11,
         "n": 48
       },
       {
@@ -29630,21 +29728,21 @@
         "n": 15
       },
       {
-        "agree": 1,
+        "agree": 2,
         "area": "foreign-affairs",
-        "labeled_other": 9,
+        "labeled_other": 8,
         "n": 10
       },
       {
-        "agree": 8,
+        "agree": 9,
         "area": "elections-census",
-        "labeled_other": 8,
+        "labeled_other": 7,
         "n": 16
       },
       {
-        "agree": 5,
+        "agree": 3,
         "area": "personnel-removal",
-        "labeled_other": 13,
+        "labeled_other": 15,
         "n": 18
       },
       {
@@ -29654,9 +29752,9 @@
         "n": 11
       },
       {
-        "agree": 26,
+        "agree": 30,
         "area": "health",
-        "labeled_other": 12,
+        "labeled_other": 8,
         "n": 39
       },
       {
@@ -29678,10 +29776,10 @@
         "n": 70
       }
     ],
-    "precision": 0.9914529914529915,
-    "precision_floor": 0.29914529914529914,
-    "prompt_sha256": "82dbc5c23227773977cbfec7c9828e23728a3ad63bbc529880416bbf0d18c1ab",
-    "rate": 0.7072243346007605,
+    "precision": 0.991869918699187,
+    "precision_floor": 0.3008130081300813,
+    "prompt_sha256": "3ba4561c48595e33e77f3070c3e3fbff50664584626f65d28c19d3fd8cfac2fb",
+    "rate": 0.7300380228136882,
     "reference_rows": 263,
     "reference_rule": "policy-area-v1",
     "reference_total": 282,
