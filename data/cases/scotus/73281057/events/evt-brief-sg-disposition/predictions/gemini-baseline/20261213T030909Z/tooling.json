@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281057",
+  "run_id": "20261213T030909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, search_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Provisioned sg-invited-brief.txt, petition.txt, brief-in-opposition.txt, cert-reply.txt, decision-below.txt, and lower-court-docket.txt",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired with metrics/statpack.md",
+    "fedcourts query showing post-CVSG distribution counts on recent OT2025 petitions",
+    "CourtListener and websearch MCP access to post-BIO appellate compelled-speech decisions (DoorDash v. City of New York and Chamber of Commerce v. Sanchez)"
+  ],
+  "gaps": [
+    "A --cvsg flag on fedcourts query would allow directly retrieving resolved CVSG priors without scanning general granted/denied slices",
+    "Recent CourtListener PDF-only opinions (such as 9th Cir. opinion_id 11525577) return 'No text is available for this document' in search_document when html_with_citations has not yet been extracted"
+  ],
+  "notes": "All core cert-stage briefs including the Dec. 8, 2026 invited SG brief were cleanly provisioned without OCR artifacts or truncation."
+}
