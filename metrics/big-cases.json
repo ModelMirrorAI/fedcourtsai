@@ -1,12 +1,12 @@
 {
-  "cases": 491,
-  "cases_at_court_next_conference": 28,
+  "cases": 492,
+  "cases_at_court_next_conference": 31,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 454,
+      "cases": 455,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1470,
+  "current_reads": 1473,
   "declared_no_view": 27,
   "frozen_process": {
     "digests": [
@@ -12255,46 +12255,46 @@
           "event_id": "evt-petition-disposition",
           "reads": [
             {
-              "big_case_rationale": "Whether the First Amendment shields DEI programs from antidiscrimination law is the successor question to SFFA and 303 Creative; 18 states and major advocacy groups are already engaged, and a merits ruling would reach universities, the ABA, and private DEI programs nationwide.",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.42,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "A ruling could reshape how antidiscrimination law applies to private organizations' diversity-conscious membership and leadership choices.",
-              "big_case_score": 0.83,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20260717T134540Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20260717T134540Z",
-              "confidence": 0.64,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.39,
-              "run_id": "20260717T134540Z"
-            },
-            {
-              "big_case_rationale": "High-profile clash between antidiscrimination law and First Amendment expressive association, testing the legality of DEI quotas post-SFFA.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
+              "big_case_rationale": "First Amendment expressive-association defense to antidiscrimination law for race-based leadership set-asides; 18-State amicus brief, SG participation, DEI implications well beyond bar associations.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
               "confidence": null,
               "granted": 1,
               "leakage_suspected": false,
-              "mode": null,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "A ruling could affect how private associations nationwide select their leaders and how states enforce civil rights laws against them.",
+              "big_case_score": 0.81,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.73,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "Major post-SFFA collision between civil-rights laws and First Amendment expressive association over whether Boy Scouts v. Dale shields demographic DEI quotas.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
               "predicted_disposition": "granted",
               "predictor_id": "gemini-baseline",
-              "probability": 0.75,
-              "run_id": "20260716T205846Z"
+              "probability": 0.68,
+              "run_id": "20261213T030909Z"
             }
           ],
           "resolved_at": null,
@@ -12319,8 +12319,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.8,
       "score_min": 0.72,
       "score_range": 0.08,
@@ -18326,36 +18334,36 @@
       "asking_declined": null,
       "asking_party": "Pharmaceutical Research and Manufacturers of America",
       "caption": "Pharmaceutical Research and Manufacturers of America v. Sean O'Day, in His Official Capacity as Director of the Oregon Department of Consumer and Business Services",
-      "caption_event_id": "evt-order-cvsg-disposition",
+      "caption_event_id": "evt-brief-sg-disposition",
       "case_id": "scotus/73281057",
       "court_id": "scotus",
       "current_reads": [
         {
-          "big_case_rationale": "A grant would set the scrutiny tier for compelled government reporting requirements nationwide, reaching state drug-price transparency laws in roughly twenty states and the broader wave of narrative disclosure mandates; the takings question is narrower and rides on a facial-challenge posture.",
-          "big_case_score": 0.62,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "First Amendment scrutiny for compelled commercial/regulatory disclosures (Zauderer/NIFLA line) with reach across state drug-price transparency laws and reporting mandates generally; industry-wide petitioner, SG support, but a facial challenge to one state statute.",
+          "big_case_score": 0.6,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "claude-baseline",
           "process_window": null,
-          "run_id": "20260918T174135Z"
+          "run_id": "20261213T030909Z"
         },
         {
-          "big_case_rationale": "The questions concern compelled corporate explanations and protection of trade secrets in regulated industries, with implications beyond prescription-drug pricing. Substantial economic and constitutional stakes, but a facial-challenge vehicle may sharply limit the reach of any decision.",
-          "big_case_score": 0.67,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "A ruling could shape what states may require companies to explain publicly about their pricing, with implications for drug-price transparency laws and reporting duties in other industries.",
+          "big_case_score": 0.76,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "codex-baseline",
           "process_window": null,
-          "run_id": "20260918T174135Z"
+          "run_id": "20261213T030909Z"
         },
         {
-          "big_case_rationale": "High-stakes constitutional challenge to state compelled disclosure of pharmaceutical trade secrets, implicating First Amendment and Takings Clause protections.",
-          "big_case_score": 0.75,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "A merits decision would define the First Amendment scrutiny framework for government-compelled corporate reporting and public transparency mandates nationwide across prescription drugs, climate disclosures, and AI regulation.",
+          "big_case_score": 0.68,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "gemini-baseline",
           "process_window": null,
-          "run_id": "20260918T174135Z"
+          "run_id": "20261213T030909Z"
         }
       ],
       "docket_id": 73281057,
@@ -18363,6 +18371,56 @@
       "docket_number_source": "qp-topics",
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1018.html",
       "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-sg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "First Amendment scrutiny for compelled commercial/regulatory disclosures (Zauderer/NIFLA line) with reach across state drug-price transparency laws and reporting mandates generally; industry-wide petitioner, SG support, but a facial challenge to one state statute.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.74,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "A ruling could shape what states may require companies to explain publicly about their pricing, with implications for drug-price transparency laws and reporting duties in other industries.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted-in-part",
+              "predictor_id": "codex-baseline",
+              "probability": 0.8,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "A merits decision would define the First Amendment scrutiny framework for government-compelled corporate reporting and public transparency mandates nationwide across prescription drugs, climate disclosures, and AI regulation.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281057/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.72,
+              "run_id": "20261213T030909Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Pharmaceutical Research and Manufacturers of America v. Sean O'Day, in His Official Capacity as Director of the Oregon Department of Consumer and Business Services"
+        },
         {
           "actual_disposition": null,
           "event_id": "evt-order-cvsg-disposition",
@@ -18466,8 +18524,8 @@
       ],
       "leakage_suspected": false,
       "mean_big_case_score": 0.68,
-      "moment": "evt-order-cvsg-disposition",
-      "moment_opened_at": "2026-06-22",
+      "moment": "evt-brief-sg-disposition",
+      "moment_opened_at": "2026-12-08",
       "n": 3,
       "other_party": "O'Day",
       "outcome_lines": [
@@ -18484,9 +18542,9 @@
       ],
       "schedule": [],
       "scheduled": null,
-      "score_max": 0.75,
-      "score_min": 0.62,
-      "score_range": 0.13,
+      "score_max": 0.76,
+      "score_min": 0.6,
+      "score_range": 0.16,
       "short_caption": "Pharmaceutical Research and Manufacturers of America v. O'Day",
       "status": "pending"
     },
@@ -42008,7 +42066,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-311.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "dismissed",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -42054,11 +42112,11 @@
               "run_id": "20261029T142045Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-10",
           "title": "Genesis Financial Solutions, Inc. v. Steve Ford, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "dismissed",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -42104,8 +42162,8 @@
               "run_id": "20261017T173457Z"
             }
           ],
-          "resolved_at": null,
-          "title": "Genesis Financial Solutions, Inc. v. Steve Ford, et al."
+          "resolved_at": "2026-12-10",
+          "title": "Genesis Financial Solutions, Inc. v. Steve Ford"
         }
       ],
       "leakage_suspected": false,
@@ -42132,7 +42190,7 @@
       "score_min": 0.25,
       "score_range": 0.31,
       "short_caption": "Genesis Financial Solutions v. Ford",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -44237,6 +44295,132 @@
       "score_range": 0.25,
       "short_caption": null,
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Matthew John Theiler",
+      "caption": "Matthew John Theiler v. United States",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000657",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A sufficiency-review standard (the equipoise rule) that would touch many federal criminal appeals if decided, but technical and with little public salience.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        },
+        {
+          "big_case_rationale": "A ruling would guide appellate review of criminal convictions nationwide whenever circumstantial evidence supports competing inferences about guilt.",
+          "big_case_score": 0.55,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        },
+        {
+          "big_case_rationale": "A merits decision on whether Jackson v. Virginia requires acquittal whenever circumstantial evidence is in equipoise would clarify appellate and Rule 29 sufficiency review across all federal criminal trials, though its practical daylight over unelaborated Jackson review is modest.",
+          "big_case_score": 0.35,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        }
+      ],
+      "docket_id": 9026000657,
+      "docket_number": "26-657",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-657.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A sufficiency-review standard (the equipoise rule) that would touch many federal criminal appeals if decided, but technical and with little public salience.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/claude-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/claude-baseline/20261213T011950Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.03,
+              "run_id": "20261213T011950Z"
+            },
+            {
+              "big_case_rationale": "A ruling would guide appellate review of criminal convictions nationwide whenever circumstantial evidence supports competing inferences about guilt.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/codex-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/codex-baseline/20261213T011950Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.04,
+              "run_id": "20261213T011950Z"
+            },
+            {
+              "big_case_rationale": "A merits decision on whether Jackson v. Virginia requires acquittal whenever circumstantial evidence is in equipoise would clarify appellate and Rule 29 sufficiency review across all federal criminal trials, though its practical daylight over unelaborated Jackson review is modest.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/gemini-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000657/events/evt-petition-disposition/predictions/gemini-baseline/20261213T011950Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.012,
+              "run_id": "20261213T011950Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Matthew John Theiler v. United States"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.4,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-19",
+      "n": 3,
+      "other_party": "United States",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Matthew John Theiler's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Matthew John Theiler's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.55,
+      "score_min": 0.3,
+      "score_range": 0.25,
+      "short_caption": "Matthew John Theiler v. United States",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -61770,6 +61954,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Lugo",
+      "caption": "Diana Y. Lugo v. Birmingham Jefferson County Transit Authority",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000545",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Fact-bound, unpublished Title VII/ADA summary-judgment affirmance brought pro se against a local transit authority; no stakes beyond the parties.",
+          "big_case_score": 0.03,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        },
+        {
+          "big_case_rationale": "A decision on how closely coworkers must resemble one another could affect discrimination suits nationwide. A ruling on Lugo\u2019s employment record would have much narrower reach.",
+          "big_case_score": 0.36,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        },
+        {
+          "big_case_rationale": "Individual pro se employment-discrimination dispute from an unpublished affirmance with no institutional participation; while Title VII comparator and ADA third-party retaliation standards recur in civil litigation, the record-bound pretext and causation holdings sharply limit broader doctrinal or public significance.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261213T011950Z"
+        }
+      ],
+      "docket_id": 9026000545,
+      "docket_number": "26-545",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-545.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A pro se single-plaintiff employment-discrimination and retaliation dispute from an unpublished per curiam affirmance of summary judgment; the comparator and third-party-advocacy questions have some doctrinal reach, but this vehicle and posture give the case little stakes beyond the parties.",
+              "big_case_score": 0.05,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261026T191633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261026T191633Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.004,
+              "run_id": "20261026T191633Z"
+            },
+            {
+              "big_case_rationale": "Comparator standards and ADA advocacy protection have broad potential importance, but this unpublished, record-specific employment dispute is a weak vehicle for deciding either issue.",
+              "big_case_score": 0.22,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261026T191633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261026T191633Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.006,
+              "run_id": "20261026T191633Z"
+            },
+            {
+              "big_case_rationale": "Routine pro se employment discrimination and retaliation dispute arising from an unpublished Eleventh Circuit per curiam affirmance of summary judgment with no institutional, political, or national policy salience.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261026T191633Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261026T191633Z",
+              "confidence": 0.98,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261026T191633Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Diana Y. Lugo v. Birmingham Jefferson County Transit Authority"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Fact-bound, unpublished Title VII/ADA summary-judgment affirmance brought pro se against a local transit authority; no stakes beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/claude-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/claude-baseline/20261213T011950Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261213T011950Z"
+            },
+            {
+              "big_case_rationale": "A decision on how closely coworkers must resemble one another could affect discrimination suits nationwide. A ruling on Lugo\u2019s employment record would have much narrower reach.",
+              "big_case_score": 0.36,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/codex-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/codex-baseline/20261213T011950Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261213T011950Z"
+            },
+            {
+              "big_case_rationale": "Individual pro se employment-discrimination dispute from an unpublished affirmance with no institutional participation; while Title VII comparator and ADA third-party retaliation standards recur in civil litigation, the record-bound pretext and causation holdings sharply limit broader doctrinal or public significance.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/gemini-baseline/20261213T011950Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-disposition/predictions/gemini-baseline/20261213T011950Z",
+              "confidence": 0.97,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261213T011950Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Diana Y. Lugo v. Birmingham Jefferson County Transit Authority"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.17,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-26",
+      "n": 3,
+      "other_party": "Birmingham Jefferson County Transit Authority",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Lugo's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Lugo's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.36,
+      "score_min": 0.03,
+      "score_range": 0.33,
+      "short_caption": "Lugo v. Birmingham Jefferson County Transit Authority",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Rogne",
       "caption": "John Rogne v. City of Catoosa, Oklahoma",
       "caption_event_id": "evt-petition-disposition",
@@ -66519,124 +66879,6 @@
       "score_range": 0.19,
       "short_caption": "Houssam Eddine Hamrit v. Citigroup Global Markets",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Lugo",
-      "caption": "Diana Y. Lugo v. Birmingham Jefferson County Transit Authority",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000545",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A pro se single-plaintiff employment-discrimination and retaliation dispute from an unpublished per curiam affirmance of summary judgment; the comparator and third-party-advocacy questions have some doctrinal reach, but this vehicle and posture give the case little stakes beyond the parties.",
-          "big_case_score": 0.05,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261026T191633Z"
-        },
-        {
-          "big_case_rationale": "Comparator standards and ADA advocacy protection have broad potential importance, but this unpublished, record-specific employment dispute is a weak vehicle for deciding either issue.",
-          "big_case_score": 0.22,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261026T191633Z"
-        },
-        {
-          "big_case_rationale": "Routine pro se employment discrimination and retaliation dispute arising from an unpublished Eleventh Circuit per curiam affirmance of summary judgment with no institutional, political, or national policy salience.",
-          "big_case_score": 0.03,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261026T191633Z"
-        }
-      ],
-      "docket_id": 9026000545,
-      "docket_number": "26-545",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-545.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A pro se single-plaintiff employment-discrimination and retaliation dispute from an unpublished per curiam affirmance of summary judgment; the comparator and third-party-advocacy questions have some doctrinal reach, but this vehicle and posture give the case little stakes beyond the parties.",
-              "big_case_score": 0.05,
-              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261026T191633Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261026T191633Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.004,
-              "run_id": "20261026T191633Z"
-            },
-            {
-              "big_case_rationale": "Comparator standards and ADA advocacy protection have broad potential importance, but this unpublished, record-specific employment dispute is a weak vehicle for deciding either issue.",
-              "big_case_score": 0.22,
-              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261026T191633Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261026T191633Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.006,
-              "run_id": "20261026T191633Z"
-            },
-            {
-              "big_case_rationale": "Routine pro se employment discrimination and retaliation dispute arising from an unpublished Eleventh Circuit per curiam affirmance of summary judgment with no institutional, political, or national policy salience.",
-              "big_case_score": 0.03,
-              "cell_path": "data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261026T191633Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000545/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261026T191633Z",
-              "confidence": 0.98,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.002,
-              "run_id": "20261026T191633Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Diana Y. Lugo v. Birmingham Jefferson County Transit Authority"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.1,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-26",
-      "n": 3,
-      "other_party": "Birmingham Jefferson County Transit Authority",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Lugo's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Lugo's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.22,
-      "score_min": 0.03,
-      "score_range": 0.19,
-      "short_caption": "Lugo v. Birmingham Jefferson County Transit Authority",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -73268,5 +73510,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1434
+  "scored_reads": 1437
 }
