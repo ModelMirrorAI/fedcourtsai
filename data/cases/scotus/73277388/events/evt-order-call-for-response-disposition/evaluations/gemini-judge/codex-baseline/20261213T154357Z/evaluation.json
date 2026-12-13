@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.32,
+    "notes": "FAA Section 2 equal-treatment challenge to Maryland's Cheek independent-consideration rule for arbitration clauses in consumer credit agreements. The issue carried meaningful commercial and regional importance in the Fourth Circuit\u2014reflected by Sidley Austin's representation, an American Bankers Association cert-stage amicus brief, and the Court's call for a response\u2014but arose in an unpublished two-paragraph summary affirmance entangled with contract-specific unilateral-modification and Utah/Maryland choice-of-law disputes, and ended quietly in a bilateral Rule 46.1 stipulated dismissal before any brief in opposition or second distribution."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -20.230734511644222,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.054886952085034614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.004,
+          "Gorsuch": 0.012,
+          "Jackson": 0.007,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.008,
+          "Thomas": 0.018
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.054886952085034614,
+    "total": -0.054886952085034614
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:55:20.447982Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29 while No. 25-311 was genuinely open (resolved_at 2026-12-10 via Rule 46 dismissal after a Dec 2, 2026 joint stipulation). Captured retrieval_log.json (51 calls, result_capture_coverage 0.9412) shows 48 captured calls\u2014provisioned file/statpack reads, fedcourts paths, historical fedcourts query lookups on 2020s grants and docket 16-32 (Kindred Nursing), and one HTTP 429 throttled CourtListener search for 708 F.3d 599 (Noohi)\u2014plus 3 unobserved web-search calls strictly targeting historical precedents Kindred Nursing (2017) and Noohi (2013). None queried No. 25-311, and no outcome existed when predicted.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'dismissed' (actual_granted 0) on 2026-12-10; after five response extensions through Nov 27, 2026, no response brief was filed and the petition was dismissed by joint Rule 46.1 stipulation rather than denied by Court order.",
+        "claim": "The Court will most likely deny the petition after obtaining the requested response, with a 24% probability of any grant.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.signals.distribution_count remained 1 and snapshots/2026-12-13.json records no second distribution prior to the Dec 10, 2026 Rule 46 dismissal.",
+        "claim": "The Court will almost certainly distribute the petition again after the response arrives or the response period expires (P = 99%), with a modal path of one further distribution followed by denial.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and snapshots/2026-12-13.json records no CVSG order, while five extensions (expressly carved out by 'Absent extensions or a hold') delayed termination from early 2026 to Dec 2026.",
+        "claim": "The Court will probably not invite the Solicitor General's views (P = 2%), and absent extensions or a hold will act in early 2026 after the response and redistribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was not granted (actual_granted 0, actual_disposition 'dismissed'), leaving conditional grant issues and the 40%/60% summary-versus-plenary split untested.",
+        "claim": "Conditional on a grant, the Court would address FAA Section 2 equal treatment of separate-consideration rules, with a 40% probability of summary disposition in the cert order and 60% plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Because the petition ended in a Rule 46.1 stipulated dismissal rather than a conference denial order (actual_disposition 'dismissed', noted_dissent_from_denial null), conditional denial-writing claims were never tested.",
+        "claim": "Conditional on denial, the Court will issue an ordinary unsigned denial without a statement or noted dissent (P = 6%, with Thomas or Alito as plausible separate writers).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:55:20.447982Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

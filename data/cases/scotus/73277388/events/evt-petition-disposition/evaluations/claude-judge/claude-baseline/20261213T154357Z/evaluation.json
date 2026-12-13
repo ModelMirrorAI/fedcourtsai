@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "A private FAA section 2 equal-treatment question (Maryland's independent-consideration rule for arbitration clauses) with one trade-association cert-stage amicus and a called-for response; commercially relevant to consumer-credit arbitration but one state's doctrine on an unpublished Fourth Circuit per curiam, and the petition ended in a stipulated Rule 46 dismissal with no ruling and no precedential effect."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.8060867900530679,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.002186952085034616
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.002186952085034616,
+    "total": -0.002186952085034616
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:47:30.452156Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction made 2026-10-17 on the 2026-10-10 snapshot, before the 2026-12-02 stipulation and the 2026-12-10 Rule 46 dismissal. Retrieval looked up the companion petition (No. 25-34, Continental Finance v. Johnson) via CourtListener and two web searches and found its Rule 46.1 stipulation filed 2026-05-05 \u2014 a different docket, dated before the snapshot, and disclosed in reasoning.md and retrieval.md. That is legitimate forward signal. No retrieved document is dated on or after 2026-12-10 and nothing about No. 25-311's own disposition surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_granted 0, actual_disposition 'dismissed'; docket 2026-12-10 'Petition Dismissed - Rule 46'.",
+        "claim": "No grant: the petition ends in either a plain denial or a Rule 46 dismissal after settlement (P(grant) 0.07).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was dismissed under Rule 46, the route the document ranked second.",
+        "claim": "Of the two no-grant routes, denial is more likely than dismissal (dismissal roughly 30%).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: response deadline extended to 2026-11-27; joint Rule 46.1 stipulation filed 2026-12-02; no response and no second distribution (distribution_count 1).",
+        "claim": "The most likely way the petition is not distributed again is a stipulated dismissal before or around the response deadline.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null. Generic for a private-party dispute.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a response that was never filed.",
+        "claim": "If a response is filed, the case is redistributed in November 2026 and decided at the first post-response conference with no further relist.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:47:30.452156Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

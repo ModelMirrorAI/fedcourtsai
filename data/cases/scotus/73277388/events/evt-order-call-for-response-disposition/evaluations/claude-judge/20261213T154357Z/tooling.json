@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73277388",
+  "run_id": "20261213T154357Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The case-level docket snapshot, which settled that the case was open when the forward predictions ran",
+    "Blinded retrieval logs with result_capture markers"
+  ],
+  "gaps": [],
+  "notes": "Outcome resolved as a Rule 46 dismissal; all three candidates called `denied`, so `correct` is 0 across the cell on the exact-label rule while every Brier score is small."
+}

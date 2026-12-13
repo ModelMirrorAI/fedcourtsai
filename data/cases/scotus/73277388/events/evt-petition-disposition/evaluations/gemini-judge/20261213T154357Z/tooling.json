@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73277388",
+  "run_id": "20261213T154357Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "write_file",
+    "run_shell_command (fedcourts statpack-at)"
+  ],
+  "helpful": [
+    "fedcourts statpack-at rebuilt the exact sal-v4 statpack build (886549a3ac32) in force at prediction time.",
+    "Complete staged docket snapshot through the Rule 46 dismissal and full candidate retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "No external lookups or corpus queries were needed; provisioned cell inputs and statpack-at covered every factual and statistical verification."
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.32,
+    "notes": "FAA Section 2 equal-treatment challenge to Maryland's Cheek independent-consideration rule for arbitration clauses in consumer credit agreements. The issue carried meaningful commercial and regional importance in the Fourth Circuit\u2014reflected by Sidley Austin's representation, an American Bankers Association cert-stage amicus brief, and the Court's call for a response\u2014but arose in an unpublished two-paragraph summary affirmance entangled with contract-specific unilateral-modification and Utah/Maryland choice-of-law disputes, and ended quietly in a bilateral Rule 46.1 stipulated dismissal before any brief in opposition or second distribution."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.3589705012938027,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0036869520850346155
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.001,
+          "Gorsuch": 0.006,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0036869520850346155,
+    "total": -0.0036869520850346155
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:55:20.447982Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29 while No. 25-311 was genuinely open (five response extensions ran through November 27, 2026; joint Rule 46.1 stipulation filed December 2, 2026; resolved_at 2026-12-10). All 46 logged calls carry outcome_only result capture (0.0 captured coverage, normal engine telemetry shape): reads of provisioned files/statpack, one throttled CourtListener search on Johnson v. Continental Finance (HTTP 429), and three fedcourts query calls including companion docket 25-34 (resolved 2026-05-07 as dismissed, predating both the prediction run and this case's resolution, and candidly disclosed). No outcome material for No. 25-311 existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.45,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.signals.distribution_count remained 1 and snapshots/2026-12-13.json records no second distribution or brief in opposition; however, the document's explicit Rule 46 pre-redistribution caveat materialized when Petitioner filed a joint Rule 46.1 stipulation on Dec 2, 2026 and the petition was dismissed on Dec 10, 2026.",
+        "claim": "The petition will be taken off the November 14, 2025 conference list and redistributed at least once more for a winter 2026 Conference after the brief in opposition and reply (P = 0.88), unless the parties stipulate to dismiss under Rule 46 before redistribution.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and snapshots/2026-12-13.json records no invitation to the Solicitor General.",
+        "claim": "The Court will not call for the views of the Solicitor General (P = 0.01).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'dismissed' (actual_granted 0) on 2026-12-10 following five response extensions and a Dec 2, 2026 joint Rule 46.1 stipulation, rather than a Court order denying certiorari after a brief in opposition.",
+        "claim": "After receiving Respondent Ford's brief in opposition, the Court will deny the petition for a writ of certiorari (P(grant) = 0.08).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Certiorari was not granted (actual_granted 0, actual_disposition 'dismissed'), so conditional merits ground and plenary-versus-summary route forecasts were never tested.",
+        "claim": "Conditional on a grant, the Court would take the single FAA Section 2 equal-treatment question as written, most likely via plenary briefing (80%) rather than summary reversal or GVR (20%), and reverse or vacate under Kindred Nursing.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The petition was dismissed under Rule 46.1 rather than denied by conference order (actual_disposition 'dismissed', noted_dissent_from_denial null), leaving conditional denial-order writing claims untested.",
+        "claim": "Conditional on denial, the Court will almost certainly issue an unsigned order with no noted dissent or statement (~2% chance, most plausibly from Thomas, Gorsuch, or Alito).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:55:20.447982Z"
+  },
+  "reasoning_quality": 0.92,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
