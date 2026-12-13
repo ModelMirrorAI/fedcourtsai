@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281042",
+  "run_id": "20261213T030909Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned supplemental briefs (Dec 8-9, 2026) and party lodging letter gave detailed visibility into both sides' post-CVSG arguments and Article III standing dispute.",
+    "context.json cert_anchor and cert_amicus_line paired cleanly with metrics/statpack.md band, CVSG, and relist cuts.",
+    "fedcourts query allowed rapid verification of OT2024-OT2026 CVSG grant/relist patterns and prior dockets (23-217 E.M.D. Sales, 25-180 Dynamic Physical Therapy, 25-944 Robinhood, 25-828 GEO Group, 25-442 Roybal).",
+    "CourtListener MCP search_document verified 2026 decisions cited in the supplemental briefs (First Choice Women's Resource Centers v. Davenport, NADOHE v. Trump, Roberts v. Progressive Preferred)."
+  ],
+  "gaps": [
+    "Invited United States cert-stage CVSG amicus briefs (such as Saadeh_final.pdf, filed Nov 24, 2026) are not staged in record/documents/ (unlike post-grant merits-amicus-united-states.txt); staging invited SG cert-stage briefs when cvsg_date is set would give direct full-text access without relying on party supplemental briefs and search snippets.",
+    "A --cvsg filter flag on fedcourts query would allow retrieving historical CVSG priors directly without scanning broader era slices."
+  ],
+  "notes": "All six provisioned filings in record/documents/ extracted cleanly with empty_text: false."
+}

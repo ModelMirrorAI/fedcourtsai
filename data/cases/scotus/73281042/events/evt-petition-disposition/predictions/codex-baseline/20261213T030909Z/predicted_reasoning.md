@@ -1,0 +1,5 @@
+I expect the Court to grant review and set the case for briefing and argument. The docket shows three distributions, most recently for January 8, 2027. I expect one further distribution after that conference. The Court already invited the Solicitor General’s views on June 22 and received them on November 24.
+
+If the Court grants review, I expect it to narrow Saadeh’s single question to whether the First Amendment protects a private bar association’s reservation of board seats by race and other protected traits when state antidiscrimination law would forbid it. That framing allows the Court to address how the association chooses its leaders while leaving the meaning of New Jersey law to the state courts.
+
+The principal alternative is a summary reversal on the First Amendment issue, followed by a return to state court to resolve the remaining issues. The United States requested that relief. The contested showing that Saadeh was ready to compete and the reach of *Dale* make oral argument more likely. If the Court denies review, I expect no noted dissent or statement. Justice Alito is the likeliest author of an objection to denial.
