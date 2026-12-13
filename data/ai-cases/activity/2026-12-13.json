@@ -1,0 +1,23 @@
+{
+  "available": [
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-12-11",
+      "docket_id": 69879510,
+      "docket_number": "1:25-md-03143",
+      "documents": 1,
+      "entry_id": 488856414,
+      "entry_number": 2702,
+      "kind": "exhibits",
+      "motion": "summary-judgment",
+      "url": "https://www.courtlistener.com/docket/69879510/2702/in-re-openai-inc-copyright-infringement-litigation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-13",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}
