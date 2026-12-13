@@ -1,0 +1,10 @@
+# Forecast — what the Court will do with No. 25-1350
+
+- **Distribution.** The docket shows two distribution entries (both for the 28 Sep 2026 conference, one after a reschedule), then the CVSG. The petition will be distributed again, with the Solicitor General's brief and any supplemental briefs, for a January 2027 conference, together with *Cantero* (No. 25-1313) and the *Citizens* rehearing petition (No. 25-1004).
+- **No further CVSG.** One has already issued and been answered.
+- **Most likely course: hold, then GVR.** The Court will grant certiorari in *Cantero v. Bank of America* in January 2027 and take no action on this petition, holding it. After *Cantero* is decided (by the end of June 2027 if it is argued in April; otherwise in the following Term), the Court will dispose of this petition by summary order. I expect the Court to rule that the National Bank Act preempts state interest-on-escrow laws, or to refine the *Barnett Bank* comparison in a way the Ninth Circuit's *Lusnak*-centred analysis does not satisfy, and so to grant, vacate and remand here. If instead the Court holds such laws not preempted, this petition will be denied.
+- **Plenary grant of this petition is unlikely (about one in eleven).** If it happens, it will be a consolidated grant with *Cantero* on the petition's QP as written (whether the Act preempts state interest-on-escrow laws), not a substitution of vehicles.
+- **Summary route.** Conditional on any grant here, the cert-order route (GVR) is far likelier than briefing and argument (about 0.82).
+- **Outright denial of all three petitions** in January 2027 is the main alternative to the hold (about 0.15).
+- **Separate writings.** If the petition is denied, expect no dissent from or statement respecting the denial; a GVR will be unsigned and without noted dissent.
+- **If the question is decided on the merits (in *Cantero*)**, the likely ground is that a state law fixing the price a national bank must pay on escrow balances significantly interferes with the bank's real-estate-lending and incidental powers, by comparison with *Franklin National Bank* and *Fidelity Federal*.
