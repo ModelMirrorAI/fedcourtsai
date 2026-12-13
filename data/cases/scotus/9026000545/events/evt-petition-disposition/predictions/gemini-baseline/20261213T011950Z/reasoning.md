@@ -1,0 +1,57 @@
+# Predictor Rationale — *Lugo v. Birmingham Jefferson County Transit Authority* (No. 26-545)
+
+## Summary of Numbers
+
+- **Headline `probability` / `claims[disposition]`:** `0.003` (`granted = 0`, `predicted_disposition = "denied"`)
+- **`relist-increment`:** `0.015`
+- **`cvsg-increment`:** `0.001`
+- **`summary-disposition-route` (conditional on grant):** `0.65`
+- **`dissent-from-denial` (conditional on denial):** `0.004`
+- **`big_case_score`:** `0.12`
+
+## Base-Rate Anchoring
+
+1. **Frozen Salience-Band Anchor (`record/context.json`):**
+   - This is a forward-mode cert-stage distribution cell (`mode: "forward"`, `moment: "distribution"`, `snapshot_date: "2026-12-13"`).
+   - Under `salience_version: "sal-v10"`, the petition sits in the **`baseline`** salience band (`distribution_count = 1`, `cvsg_date = null`, `cert_amicus_briefs = 0`, private caption).
+   - `cert_anchor.rate` (the scored Brier baseline pooling the 10 prior Terms OT 2016–OT 2025 over the `baseline` risk-set `[reached]` denominator) is **`0.05186` (~5.19%)**. Consistent with `metrics/statpack.md` (*Segment base rate by salience band (sal-v10)*), recent prior-Term `baseline` `[reached]` rates range from `4.3% (n=1301)` in OT 2025 to `6.0% (n=1283)` in OT 2023, while terminal `baseline` rates (petitions that never climb out of `baseline` via relists, amicus support, or CVSG) sit around `0.7%–1.9%` (`1.4%, n=1129` in OT 2025; `0.8% granted + 0.6% gvr = 1.4%, n=11151` pooled across the live slice).
+
+2. **Frozen Amicus-Line Reference and Statpack Cross-Cuts:**
+   - `cert_amicus_line` (`amicus-line-v2`, `arm: "none"`, `basis: "arm"`, `arm_resolved = 10350`) cuts the `baseline`-reached risk set by zero cert-stage amicus briefs at disposition, yielding **`0.02686` (~2.69%)**. As noted in the prompt contract, because our count (`0` amici) is measured at first distribution rather than disposition, `2.69%` represents the zero-amicus arm over all paid private petitions—a pool overwhelmingly composed of *counseled* petitions, including hold/GVR trailers.
+   - Cross-checking the statpack's paid scored-segment cuts (`metrics/statpack.md`):
+     - **Relist count = 0:** `n=10,328` resolved (`denied 96.9%, dismissed 1.3%, granted 1.3%, gvr 0.5%` — terminal grant family `1.8%`, vs. `13.6%` at 1 relist over `n=2,530` and `41.6%` at 2 relists over `n=498`).
+     - **CVSG = none:** `n=13,675` resolved (`denied 92.5%, granted 4.0%, gvr 2.3%, dismissed 1.2%` — grant family `6.3%` across *all* paid bands without CVSG, vs. `35.5%` with CVSG over `n=166`).
+     - **Cert amicus = 0:** `n=11,215` resolved (`denied 95.1%, granted 1.9%, gvr 1.8%, dismissed 1.2%` — grant family `3.7%` across *all* paid bands with 0 amici).
+     - **Originating court = Eleventh Circuit (`ca11`, modern cert petitions, paid + IFP):** `n=3,769` resolved (`denied 94.7%, gvr 2.3%, dismissed 1.9%, granted 1.2%` — grant family `3.5%`).
+
+## Case-Specific Adjustments from the Anchors (`5.19%` → `2.69%` → `0.3%`)
+
+Starting from the `5.19%` `baseline` risk-set anchor and the `2.69%` zero-amicus reference line, several reinforcing record facts push this petition's grant probability down by nearly an order of magnitude to **`0.003` (0.3%)**:
+
+1. **Unrepresented *pro se* petitioner on the paid docket, with no respondent appearance or CFR:**
+   - Although petitioner paid the filing fee (placing No. 26-545 in the paid scored segment rather than the IFP series), the snapshot (`2026-12-13.json`) and `petition.txt` confirm she proceeds *pro se* (`IsCounselofRecord: false`), as she did before the Eleventh Circuit and after withdrawal of counsel in the district court. The petition exhibits severe drafting and OCR defects—including unedited second-person AI-prompt instructions left verbatim in the body of the brief (`petition.txt` at 10: *"To frame this argument successfully in your petition, you must ground it in established Supreme Court rulings..."*).
+   - Respondent Birmingham-Jefferson County Transit Authority did not file a brief in opposition, a formal waiver, or even a notice of appearance by the November 25, 2026 response due date, and the Clerk distributed the petition routinely on December 9, 2026 for the January 8, 2027 Conference without any call for a response. Non-prisoner *pro se* civil employment petitions without amicus backing or a prior CFR grant at a tiny fraction of 1%.
+
+2. **Unpublished, non-precedential per curiam affirmance with no en banc interest below:**
+   - `decision-below.txt` is an 11-page unpublished per curiam opinion decided on the Eleventh Circuit's Non-Argument Calendar (`Before NEWSOM, GRANT, and BRASHER, Circuit Judges`). It establishes no circuit precedent, and rehearing en banc was denied on July 27, 2026 with no active judge requesting a poll (`appendix.txt`, App. 2(a)–3(a)).
+
+3. **Fatal vehicle and alternative-ground defects across all three Questions Presented:**
+   - **QP 1 (Title VII comparator standard under *Lewis v. City of Union City* and *McDonnell Douglas*):** Contrary to the petition's premise that her claim failed *solely* under an overly rigid comparator requirement, the Eleventh Circuit panel explicitly held—citing *Tynes v. Florida Department of Juvenile Justice*, 88 F.4th 939, 946 (11th Cir. 2023), and *Ismael v. Roundtree*, 161 F.4th 752, 760 (11th Cir. 2025)—that *"a wide variety of circumstantial evidence may be used to defeat a motion for summary judgment—whatever 'would allow a jury to infer intentional discrimination by the decisionmaker.'"* The panel addressed *Lewis* only because petitioner pointed to a coworker (who indisputably had longer tenure for the contested promotion and accepted IT audit results rather than disputing them), and the panel **independently affirmed on lack of pretext** (*Gogel v. Kia Motors Mfg. of Ga., Inc.*, 967 F.3d 1121 (11th Cir. 2020) (en banc)) given documented remote-work, customer-service, and Performance Improvement Plan deficiencies (`decision-below.txt` at 6–8). Furthermore, on October 5, 2026—three weeks before this petition was docketed—the Supreme Court denied certiorari in two counseled petitions directly challenging *McDonnell Douglas* (*Laughlin v. Miami-Dade County*, No. 25-1406, also from the Eleventh Circuit, and *Shelton v. Cuyahoga Metropolitan Housing Authority*, No. 25-1354, from the Sixth Circuit).
+   - **QP 2 (Rule 56 *de novo* review, *pro se* liberal construction, and Seventh Amendment):** Purely factbound error-correction. Despite noting that petitioner's 50-page opening brief and 30-page reply brief exceeded FRAP 32 limits and lacked clear record citations, the panel gave her *"the absolute benefit of the doubt"* and conducted *de novo* summary-judgment review on the merits (`decision-below.txt` at 4–5). Routine summary judgment under Rule 56 presents no Seventh Amendment question or circuit conflict.
+   - **QP 3 (Third-party employee advocacy under the ADA anti-retaliation clause, 42 U.S.C. § 12203(a)):** The panel **explicitly declined to decide** whether petitioner's September 2019 remark about calling paratransit riders constituted protected ADA opposition (*"Setting aside lingering uncertainties as to what Lugo actually did and whether that conduct would be protected under the ADA..."*) and affirmed exclusively on an independent, record-bound **causation** ground: an eleven-month gap before the August 2020 promotion decision and a nearly two-year gap before her 2021 termination, punctuated by positive 2020 evaluations (`decision-below.txt` at 10–11). Because causation independently defeats the claim, resolving QP 3 could not alter the judgment below.
+
+4. **Absence of any GVR or hold anchor:**
+   - `record/same-question.json` reports zero similar pending or recent petitions (`petitions: []` across 16,047 indexed petitions at threshold 0.5), and corpus/web verification confirms no pending OT 2026 granted merits case on Title VII comparators or ADA § 12203(a) third-party opposition. Even if the Court were later to take up *McDonnell Douglas* in another vehicle, the panel's holistic Rule 56 framing (*Tynes* / *Ismael*) and independent pretext/causation holdings insulate this judgment from a GVR.
+
+## Justification of Subsidiary Claims and `big_case_score`
+
+- **`relist-increment` (`0.015`):** Set well below the overall paid-petition relist rate (~25% across all paid petitions, ~13% climbing out of `baseline` in OT 2025) because almost all relists and CFRs occur in counseled petitions or hold candidates. A `1.5%` probability accounts primarily for administrative conference rescheduling (which increments `distribution_count` under `dist-v3`) plus a remote chance of a sua sponte CFR.
+- **`cvsg-increment` (`0.001`):** CVSGs occur in ~1.2% (`166 / 13,841`) of paid scored petitions overall and almost exclusively in counseled cases with substantial federal regulatory or statutory-interpretation stakes after a response is on file.
+- **`summary-disposition-route` (`0.65`):** Evaluated *strictly conditionally on a grant*. Given the *pro se* posture, lack of respondent counsel, and alternative holdings below, plenary oral-argument review is extraordinarily unlikely even within the tiny `0.003` grant tail; if this docket somehow received grant-family relief, a trailing GVR or procedural vacatur (`0.65` conditional share) is substantially more plausible than plenary review (`0.35`).
+- **`dissent-from-denial` (`0.004`) and `order-writers`:** Justices Thomas (`0.0015`) and Gorsuch (`0.0010`) carry the highest individual writing probabilities given their prior writings on *McDonnell Douglas* (*Hittle*, *Ames*), followed by Justices Sotomayor (`0.0005`) and Jackson (`0.0005`) on civil-rights/*pro se* summary-judgment standards, summing to `0.0043` across the nine-Justice bench—consistent with a `0.004` probability of at least one separate writing on a denial order. Both remain very low because the Court just denied counseled *McDonnell Douglas* vehicles (*Laughlin*, *Shelton*) on October 5, 2026 with no separate writings.
+- **`big_case_score` (`0.12`):** Decoupled from grant odds, if the Court somehow reached the merits of Title VII comparator rigidity or ADA third-party advocacy, a ruling would touch recurring workplace civil-rights litigation, preventing a near-zero score; however, the factbound individual employment record, unpublished decision below, and absence of institutional or amicus stakes place the case toward the low end of significance (`0.12`).
+
+## Uncertainties and Limitations
+
+- **Unseen district-court summary-judgment opinion:** `appendix.txt` reproduces the Eleventh Circuit's June 8, 2026 opinion, the July 27, 2026 rehearing denial order, the Northern District of Alabama's April 29, 2025 Rule 59(e)/60 reconsideration opinion (`App. 15(a)–21(a)`), and selected discovery/disciplinary exhibits, rather than the underlying March 31, 2025 summary-judgment memorandum opinion itself. However, the Eleventh Circuit's *de novo* opinion sets out the dispositive summary-judgment record and grounds in full, leaving negligible uncertainty as to vehicle quality.
+- **Lower-court docket cutoff on CourtListener:** `lower-court-docket.txt` notes that CourtListener's PACER capture stops on June 8, 2026 (before the July 27, 2026 rehearing denial). That gap is fully bridged by `appendix.txt` (`App. 2(a)–3(a)`), which contains the Eleventh Circuit's per curiam rehearing denial confirming that no active judge requested an en banc poll.
