@@ -1,0 +1,108 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "The FAA question has practical reach across consumer-credit agreements that give one party power to change the terms. The American Bankers Association appeared as amicus. The unpublished Fourth Circuit decision applied existing circuit law to Maryland's consideration rule, and the Rule 46 dismissal left that law in place."
+  },
+  "brier_score": 0.2025,
+  "brier_skill_score": -73.63930101749924,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": -0.19978695208503464
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.19978695208503464,
+    "total": -0.19978695208503464
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:49:15.093895Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 17 forward run predates the December 2 stipulation and December 10 dismissal. The log shows the October snapshot and corpus queries restricted to decisions before October 10. All results are unobserved, so the assessment rests on the queries, chronology and prose. None shows the resolution of this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.1,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After a further extension, the parties filed a joint stipulation. The outcome records one distribution in total, the October 29, 2025 distribution already known.",
+        "claim": "The requested response will lead to at least one more distribution.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 10, 2026 docket entry records a Rule 46 dismissal. The Court never took up the FAA question.",
+        "claim": "The Court is highly likely to grant plenary review to resolve the asserted five-to-one split.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket ends without an invitation, and the outcome records no CVSG date.",
+        "claim": "A call for the views of the Solicitor General is unlikely.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T173457Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:49:15.093895Z"
+  },
+  "reasoning_quality": 0.4,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

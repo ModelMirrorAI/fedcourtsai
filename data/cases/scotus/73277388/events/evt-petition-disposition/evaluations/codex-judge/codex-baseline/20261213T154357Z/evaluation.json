@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "The FAA question has practical reach across consumer-credit agreements that give one party power to change the terms. The American Bankers Association appeared as amicus. The unpublished Fourth Circuit decision applied existing circuit law to Maryland's consideration rule, and the Rule 46 dismissal left that law in place."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -16.839714416034383,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.045686952085034614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.045686952085034614,
+    "total": -0.045686952085034614
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:49:15.093895Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 17 forward run relied on the October 10 snapshot. The CourtListener lookups and the two unobserved web requests concern Kindred Nursing Centers v. Clark (2017). The rationale treats the response as pending and discloses no material from this docket's December resolution.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 2 joint stipulation led to a December 10 Rule 46 dismissal.",
+        "claim": "An ordinary denial is the most likely disposition.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The only distribution recorded was on October 29, 2025. The remaining docket entries cover the response request, extensions, stipulation and dismissal.",
+        "claim": "At least one further distribution is likely after the response process, with one additional distribution most likely.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the outcome's CVSG date is null.",
+        "claim": "The Court will proceed without calling for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was dismissed. The Court had no occasion to choose between summary disposition and plenary review.",
+        "claim": "If granted, the petition will most likely be resolved in the cert order, with a companion-case GVR a plausible route.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:49:15.093895Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.25,
+    "notes": "FAA s.2 preemption challenge to Maryland's Cheek separate-consideration rule for arbitration clauses, on an unpublished Fourth Circuit per curiam. Real but sectoral stakes for consumer-credit arbitration (one trade-association amicus); no federal party, no CVSG, and the case ended in a Rule 46 stipulated dismissal without the Court deciding anything."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -20.230734511644222,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.054886952085034614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.004,
+          "Gorsuch": 0.012,
+          "Jackson": 0.007,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.008,
+          "Thomas": 0.018
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.054886952085034614,
+    "total": -0.054886952085034614
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:47:41.027799Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward. The docket shows the case was genuinely open when the prediction ran (2026-10-29): response extensions ran through November 2026, the Rule 46.1 stipulation was filed 2026-12-02 and the dismissal entered 2026-12-10. Nothing in the log or prose surfaces this petition's own disposition. Captured doc dates in the log are 2025-03-24 and 2016-07-06, both well before resolution. Three web-search rows are unobserved; graded on their queries, all of which target Kindred Nursing / Noohi precedent, not this docket. The candidate states it did not retrieve the companion Johnson petition's later history. A broad corpus query returned unrelated grants, disclosed as unused.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.3,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "No response was ever filed; the petition was dismissed under Rule 46 on 2026-12-10 on the parties' joint stipulation. The outcome label is dismissed, not denied; only the no-grant direction held.",
+        "claim": "The Court will most likely deny the petition after obtaining the requested response (24% for any grant).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Outcome signals record distribution_count 1; the docket shows no redistribution before the Rule 46 dismissal.",
+        "claim": "The Court will almost certainly (99%) distribute the petition again after the response arrives or the response period expires; the modal path is one further distribution then denial.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The stated condition failed (six extensions, to November 2026) and the case ended in December 2026 by stipulation; the hedge named extensions but the document did not forecast them or a settlement.",
+        "claim": "Absent extensions or a hold, action comes in early 2026 after the response and redistribution.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "cvsg_date null in the outcome signals; no CVSG on the docket.",
+        "claim": "The Court will probably not invite the Solicitor General's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:47:41.027799Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
