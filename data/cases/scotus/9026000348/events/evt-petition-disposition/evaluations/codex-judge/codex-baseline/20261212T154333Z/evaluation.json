@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "The two Federal Vacancies Reform Act questions reach Senate-confirmed offices across the executive branch. The subpoena and the continuing disqualification give the delegation question an immediate consequence for who may direct federal investigations. The unrestricted joint grant puts both statutory questions before the Court."
+  },
+  "brier_score": 0.1521,
+  "brier_skill_score": -1.104026592797784,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.61,
+        "score": -0.07981003915984337
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.82,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.89,
+        "score": -0.671547292305736
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.002,
+          "Gorsuch": 0.004,
+          "Jackson": 0.008,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.007,
+          "Thomas": 0.007
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.7513573314655794,
+    "total": -0.7513573314655794
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:31:08.593087Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 24 forward log has 13 captured calls and 36 unobserved calls. Queries concern the provisioned record, the then-pending Jackson petition and the earlier Sam and Daniels denials. The captured document dates precede this decision. The forecast starts from one distribution and does not cite the December 11 grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.28,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court granted both petitions in the same December 11 order and consolidated them for one hour of argument.",
+        "claim": "The Court would hold this petition while it heard Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 7 entry added one conference distribution, bringing the total to two. It occurred before the joint grant.",
+        "claim": "The petition would have one or two additional distributions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG. The Solicitor General had already filed the petition and reply.",
+        "claim": "The Court would issue no call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The recorded route was plenary. The order made no disposition of the Second Circuit judgment and directed joint argument.",
+        "claim": "The Court would grant, vacate and remand so the Second Circuit could apply Jackson to the subpoenas and disqualification.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The unrestricted grant left both questions in scope and expressly consolidated the petitions for argument.",
+        "claim": "If the Court heard the case, it would take both statutory questions as presented, likely alongside Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:31:08.593087Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

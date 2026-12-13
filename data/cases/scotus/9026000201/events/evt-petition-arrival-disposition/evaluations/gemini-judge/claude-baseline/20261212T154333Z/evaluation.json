@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "High-salience structural constitutional challenge after the Fifth Circuit facially invalidated the enforcement provisions of a federal statute (HISA) and split directly with the Sixth and Eighth Circuits. Consolidated plenary review of petitions by the Solicitor General and the Authority following a prior Supreme Court stay and post-Consumers' Research GVR carries major implications for the private nondelegation doctrine and self-regulatory organizations nationwide, tempered only slightly by the industry-specific underlying regulatory domain."
+  },
+  "brier_score": 0.0025000000000000044,
+  "brier_skill_score": 0.9649289256198347,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": 0.06878381562824017
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": 0.11415270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.1829365233225042,
+    "total": 0.1829365233225042
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:11:26.650008Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-08-20, three days after docketing and nearly four months before the 2026-12-11 grant order. Full capture coverage (1.0) confirms reads of provisioned arrival files and statpack, one general fedcourts query returning OT2025 priors (latest 2025-09-03), and two zero-result CourtListener docket lookups for 26-199 and 25-1325.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted' on disposition_route 'plenary', and the December 11, 2026 order in 2026-12-12.json granted both No. 26-201 and No. 26-199, consolidated them, and allotted one hour for oral argument.",
+        "claim": "The Court grants certiorari in No. 26-201, consolidates it with the Authority's companion petition in No. 26-199, and sets the case for plenary briefing and oral argument rather than summary disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-12.json shows responses filed September 11 and September 16, 2026, followed by two distributions (for the December 4 and December 11, 2026 conferences; signals.distribution_count = 2) and a grant at the second conference.",
+        "claim": "After mid-September briefs in opposition, the petition goes through one to two total conference distributions (relisted once) and is granted within one to three conferences of first distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-12.json shows the petition was first distributed on November 4, 2026 for the December 4, 2026 conference (after the September 30 cert reply) and was granted on December 11, 2026.",
+        "claim": "Initial conference distribution occurs in late September or early October 2026 with a grant order issuing by early November 2026.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and no CVSG appears on the 2026-12-12.json docket.",
+        "claim": "No CVSG issues because the Solicitor General is already the petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "While the Court granted the sole facial private-nondelegation question on HISA's enforcement provisions, the December 11, 2026 order explicitly specified a reformulated question dropping the SG's contested 'which authorize the Horseracing Integrity and Safety Authority, a private entity, to assist the Federal Trade Commission in enforcing the statute' clause.",
+        "claim": "The Court takes the Solicitor General's single question presented as written without narrowing or reformulation.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260820T181919Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:11:26.650008Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

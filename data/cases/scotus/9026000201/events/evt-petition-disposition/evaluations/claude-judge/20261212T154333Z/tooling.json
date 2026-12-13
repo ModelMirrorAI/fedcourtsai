@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided docket snapshot under record/snapshots/ settled the relist, the consolidation and the rewritten question directly.",
+    "The staged questions-presented.txt made the Court's rewording of the question checkable."
+  ],
+  "gaps": [
+    "The companion dockets (Nos. 26-199, 26-332, 26-335, 25-1325) are not staged for the evaluator, so forecasts about their dispositions can only be marked unresolved.",
+    "The snapshot each candidate read is not staged, so a candidate's count of docket entries (e.g. amicus briefs) can only be checked against the later decided docket."
+  ],
+  "notes": null
+}

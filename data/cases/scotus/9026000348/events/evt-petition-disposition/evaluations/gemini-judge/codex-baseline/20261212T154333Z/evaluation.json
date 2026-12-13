@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "Consolidated plenary review (with No. 26-304, United States v. Jackson) resolving government-wide Executive Branch authority under the Federal Vacancies Reform Act (5 U.S.C. 3345(a)(1), 3347(a)) and DOJ delegation statutes to install post-vacancy first assistants as Acting PAS officers and delegate all non-exclusive duties of vacant PAS offices. Immediately affects leadership and prosecutions across roughly a dozen U.S. Attorney's Offices nationwide and arises out of federal grand jury subpoenas to a State Attorney General's Office."
+  },
+  "brier_score": 0.1521,
+  "brier_skill_score": -1.104026592797784,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.61,
+        "score": -0.07981003915984337
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.82,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.89,
+        "score": -0.671547292305736
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.002,
+          "Gorsuch": 0.004,
+          "Jackson": 0.008,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.007,
+          "Thomas": 0.007
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.7513573314655794,
+    "total": -0.7513573314655794
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:36:55.412058Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed 2026-11-24T01:20Z-01:22Z, 17 days before the 2026-12-11 grant and consolidation order. All logged calls were local record/statpack reads and three fedcourts corpus queries (open companion 26-304 at distribution_count = 1 for 12/4/2026, plus prior-Term resolved holds 24-1249 and 24-1248 dated 2026-06-29). Unobserved inner exec_command entries reflect Promise.allSettled wrapper telemetry with full query visibility; no outcome material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.32,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' and disposition_route = 'plenary' on 2026-12-11; snapshots/2026-12-12.json confirms the Court granted certiorari in both No. 26-348 and No. 26-304 and consolidated them for argument rather than holding No. 26-348.",
+        "claim": "The Court will hold this petition while it hears United States v. Jackson, No. 26-304.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 (one further distribution beyond the November 17 distribution for December 4, namely the December 7 redistribution for December 11) and signals.cvsg_date = null.",
+        "claim": "The petition will receive one or two further conference distributions beyond the December 4 distribution, and no CVSG invitation will issue because the Solicitor General is the petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition = 'granted' and disposition_route = 'plenary', not 'gvr' or a summary cert-order disposition.",
+        "claim": "The Court will dispose of the petition in a post-Jackson order via grant, vacatur, and remand (GVR) to the Second Circuit (89% chance of order-level summary disposition conditional on grant).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "snapshots/2026-12-12.json confirms that the December 11, 2026 order granted certiorari on the petition without narrowing either statutory question and consolidated No. 26-348 alongside No. 26-304 for one hour of oral argument.",
+        "claim": "Conditionally, if the Court instead hears this case on the merits, it will take the two statutory questions as presented, likely alongside Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:36:55.412058Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

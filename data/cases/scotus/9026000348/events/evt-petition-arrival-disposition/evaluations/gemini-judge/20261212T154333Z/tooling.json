@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed historical statpack build 2420d5dd72e1 (sal-v4) cleanly from git history so each candidate's arrival base-rate citations could be checked against the exact table active on 2026-09-27.",
+    "Provisioned cert-stage filings (petition.txt, brief-in-opposition.txt, cert-reply.txt) and the 2026-12-12 docket snapshot explained why a self-declared hold petition was upgraded to a consolidated plenary grant alongside No. 26-304."
+  ],
+  "gaps": [],
+  "notes": "All three blinded candidates' evaluation.json files were validated directly against schemas/evaluation.schema.json."
+}

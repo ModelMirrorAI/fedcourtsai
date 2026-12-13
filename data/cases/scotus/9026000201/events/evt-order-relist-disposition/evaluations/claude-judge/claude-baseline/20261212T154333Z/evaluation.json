@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.75,
+    "notes": "Solicitor General petition from a Fifth Circuit judgment holding an Act of Congress's enforcement provisions facially unconstitutional, in acknowledged conflict with the Sixth Circuit after a 2025 GVR; granted and consolidated for argument. The private-nondelegation question reaches self-regulatory bodies beyond horseracing. High doctrinal stakes, moderate public salience."
+  },
+  "brier_score": 0.004899999999999993,
+  "brier_skill_score": 0.9322174207448447,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": 0.06738996084015665
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.015,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.015,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.18434266853442072,
+    "total": 0.18434266853442072
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:01:55.845368Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction created 2026-12-07, event resolved 2026-12-11. Log fully captured (coverage 1.0): provisioned files, statpack, one web search on Oklahoma v. United States No. 25-1325 cert status. No retrieved_doc_date on or after resolution, no disposing order cited, reasoning treats the outcome as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: granted, plenary route. Dec 11 2026 docket entry: 'Petition GRANTED as to following question: Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine. The petition for a writ of certiorari in No. 26-199 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.'",
+        "claim": "The Court will grant certiorari in No. 26-201, most likely consolidated with No. 26-199.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributed for 12/4 and 12/11 conferences only; granted Dec 11 2026; outcome signals distribution_count 2.",
+        "claim": "The grant most likely comes out of the December 11 conference with no further distribution (a second relist about three in ten).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant order limits review to a reworded question omitting the petition's 'to assist the Federal Trade Commission' parenthetical.",
+        "claim": "The Court takes the facial private-nondelegation question on the enforcement provisions, possibly in the challengers' neutral wording.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route 'plenary'; one hour allotted for oral argument.",
+        "claim": "Plenary review, not a summary disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record for this docket does not show the disposition of those petitions.",
+        "claim": "The cross-petitions (26-332, 26-335) are more likely denied or held than granted; Oklahoma (25-1325) likely held.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:01:55.845368Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

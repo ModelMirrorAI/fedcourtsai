@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000304",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Docket snapshot with the grant order text, which settled the consolidation, relist and question-scope claims",
+    "Frozen context block in each staged prediction for checking quoted anchors"
+  ],
+  "gaps": [],
+  "notes": "Did not run statpack-at: the candidates' anchor figures matched their frozen context and the committed pack."
+}

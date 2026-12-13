@@ -1,0 +1,31 @@
+# Evaluation of `gemini-baseline`
+
+## Outcome and Accuracy
+
+On December 11, 2026, the Supreme Court granted certiorari (`actual_disposition: "granted"`, `actual_granted: 1`, `disposition_route: "plenary"`), consolidated No. 26-201 with the Authority's companion petition in No. 26-199, and allotted one hour for oral argument on a reformulated single question testing whether HISA's enforcement provisions are facially unconstitutional under the private-nondelegation doctrine (`2026-12-12.json`). Prior to the grant, the petition was distributed twice — for the December 4, 2026 and December 11, 2026 conferences (`signals.distribution_count: 2`, `cvsg_date: null`).
+
+`gemini-baseline` predicted `granted` (`granted: 1`) at `probability: 0.95`, earning `correct = 1` and `brier_score = 0.0025`, substantially outperforming the stamped segment base rate.
+
+## Reasoning Quality (`0.62`)
+
+`gemini-baseline` reached the right `0.95` grant probability on the core institutional pillars visible from the caption and question presented — a Solicitor General petition challenging a Fifth Circuit decision that facially invalidated the enforcement provisions of a federal statute under the private nondelegation doctrine and split directly with the Sixth Circuit — and rightly recognized why plenary review rather than summary disposition was appropriate and why a CVSG was out of place with the Solicitor General as petitioner.
+
+However, several analytical shortcuts and errors hold `reasoning.md` back materially:
+1. **Unpooled single-Term base-rate citation:** Base-rate handling was verified against the prediction-time statpack reconstructed via `fedcourts statpack-at` (`build_sha: 02dd6a20fccc232651e3e13cdea3da3066e41c5b`, digest `sha256:5b70d73d2cadac0dff2091d5aa32536fb116a3366f76592493006ca63337d0cc`, `sal-v3`, rather than the currently committed `sal-v10` statpack). In that build, `gemini-baseline` cited only a single prior Term's row (OT2025, a small-sample outlier row) as an illustration rather than pooling the `federal` band across the strictly-prior Terms rendered in the table to match the stamped segment base rate.
+2. **Shallow reading of the provisioned petition:** As reflected in both `reasoning.md` and the retrieval log (which read only the first 100 lines of `petition.txt`), `gemini-baseline` missed critical procedural facts inside the petition: the Supreme Court's October 2024 emergency stay of the Fifth Circuit's mandate (No. 24A287), the Court's August 2025 GVR of the prior round of petitions in light of *FCC v. Consumers' Research* followed by the Fifth Circuit's reinstatement of its invalidation on remand (which specifically explained why another GVR was off the table), and the existence of the Authority's companion petition in No. 26-199 (which created the main docket-routing nuance on both the grant ceiling and any hypothetical non-grant of No. 26-201).
+3. **Misread arrival-moment distribution mechanics:** `gemini-baseline` noted that the petition sat at `0` distributions at the arrival moment, yet reasoned that because the Court would not need to "relist" a clear SG split petition, `relist-increment` warranted a `0.05` probability. At an arrival cell with `distribution_count == 0`, any conference distribution at all increments the count above zero, and even on repeat-conference terms the modern Court routinely relists major grants once (as occurred here, with two distributions before the grant). While the quantitative claims block is scored separately in code by the harness, the underlying procedural confusion in `reasoning.md` detracts from the quality of the rationale.
+
+## Predicted reasoning (`0.58`)
+
+`gemini-baseline`'s `predicted_reasoning.md` is brief (three short paragraphs), right on the broad plenary-grant direction, and split on its specific procedural commitments:
+
+- **First-conference grant with no relists (`not-borne-out`):** The document led with the specific forecast that the petition would be "granted at its first conference (no further relists before a decision on the petition)." In reality, the petition was distributed for the December 4, 2026 conference, relisted on December 7 for the December 11, 2026 conference (`signals.distribution_count: 2`), and granted at its second conference.
+- **Grant on plenary review over GVR or summary reversal (`borne-out`):** Correctly called that the Court would grant certiorari for full briefing and oral argument rather than disposing of the petition via GVR or summary reversal.
+- **No CVSG (`borne-out`):** Correctly noted that no CVSG would be called for because the Solicitor General is already the petitioner (a near-automatic entailment of the caption, carrying modest discriminating weight).
+- **Sole question presented taken as written (`not-borne-out`):** Predicted that the Court would "likely take the sole question presented as written." While the Court kept the grant focused on the single facial private-nondelegation issue, the December 11, 2026 grant order explicitly specified a reformulated question removing the SG's contested `"which authorize the Horseracing Integrity and Safety Authority, a private entity, to assist the Federal Trade Commission in enforcing the statute"` clause.
+
+Unlike stronger forecasts on this cell, the document also omitted any mention of the companion petition in No. 26-199 or consolidation. Its final sentence discussing a dissent in the event of a surprise denial was conditional on an outcome that did not occur and is neither credited nor penalized. Overall, getting the plenary grant direction and no-CVSG call right while missing the opening first-conference/no-relist commitment, missing the QP reformulation, and omitting companion-petition consolidation places the forecast document just above the `0.5` anchor at `0.58`.
+
+## Leakage
+
+`mode: "forward"`, `retrieved_outcome_material: false`, `influenced_prediction: "not_applicable"`, `leakage_suspected: false`. The prediction ran on August 20, 2026 — nearly four months before the December 11, 2026 grant order — with `result_capture_coverage: 0.0` (an expected engine capture shape) and logged calls limited to provisioned workspace files, the statpack, and a single CourtListener search for `"National Horsemen"` confirming the June 2026 Fifth Circuit decision.

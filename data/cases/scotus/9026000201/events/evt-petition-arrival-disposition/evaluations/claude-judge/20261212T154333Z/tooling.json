@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "file reads of the staged record",
+    "python for schema validation"
+  ],
+  "helpful": [
+    "The latest docket snapshot's proceedings list settled every forecast claim (distributions, consolidation, question granted).",
+    "result_capture markers in the staged retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "Did not run statpack-at: no candidate's base-rate figure was marked wrong, so the build in force did not matter to any grade."
+}

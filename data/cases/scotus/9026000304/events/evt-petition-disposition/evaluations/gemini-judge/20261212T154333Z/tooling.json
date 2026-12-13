@@ -1,0 +1,21 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000304",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact 2026-11-20 statpack build (50244479fc2d) pinned by the predictions, confirming candidate base-rate counts that had shifted slightly in the newer committed statpack"
+  ],
+  "notes": "Provisioned docket snapshot, cert-stage briefs, outcome.json, and blinded retrieval logs were complete and sufficient to grade all three candidates without external lookups.",
+  "role": "evaluator",
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

@@ -1,0 +1,21 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000348",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reconstructed exact prediction-time statpack build a0d62ae61654, confirming codex-baseline's paid-segment counts to the single row while exposing gemini-baseline's confabulated secondary paid-segment counts",
+    "courtlistener.analyze_citations verified cited Supreme Court and Federal Circuit FVRA authorities cleanly without web fetches",
+    "provisioned post-grant snapshot 2026-12-12.json and full cert-stage briefs provided complete verification of the December 11 consolidation order and vehicle arguments"
+  ],
+  "notes": "Clean forward cert-stage evaluation cell across three blinded candidates; no corpus queries or flags required.",
+  "role": "evaluator",
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "courtlistener.analyze_citations"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

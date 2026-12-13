@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Consolidated plenary grant (with No. 26-348) resolving two core Federal Vacancies Reform Act questions (5 U.S.C. 3345(a)(1) post-vacancy first assistants and 5 U.S.C. 3347(a) wholesale delegation of a vacant PAS office's non-exclusive duties) affecting U.S. Attorney's Offices across multiple circuits and Executive Branch transition staffing government-wide, though statutory rather than constitutional."
+  },
+  "brier_score": 0.019600000000000003,
+  "brier_skill_score": 0.7288696829793782,
+  "case_id": "scotus/9026000304",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.86,
+        "score": 0.05268996084015663
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.035,
+          "Barrett": 0.005,
+          "Gorsuch": 0.025,
+          "Jackson": 0.015,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.025,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.16964266853442067,
+    "total": 0.16964266853442067
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:22:30.871088Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction run on 2026-12-07 (four days before the 2026-12-11 grant order) with 100% result capture across 15 logged calls. Retrieval covered only provisioned case files, statpack build 17af8b835a9e, pre-distribution repository summaries for Nos. 26-304 and 26-348, and a corpus lookup of pending companion No. 26-348.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted', disposition_route 'plenary', and resolved_at '2026-12-11'; snapshot 2026-12-12.json records 'Petition GRANTED' on Dec 11, 2026 with oral argument allotted.",
+        "claim": "The Court will grant certiorari for plenary argument this Term, most likely out of the December 11, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 (no distributions beyond the two already on the Dec 7 snapshot) and signals.cvsg_date = null.",
+        "claim": "Probably no further relists (roughly one-in-four chance of another distribution) and no CVSG because the United States is petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-12.json Dec 11, 2026 entry grants the petition in full without limiting the questions or adding a jurisdictional question, grants No. 26-348, and consolidates the two cases with Jackson first (VIDED) for one hour of argument.",
+        "claim": "The Court will grant both of the government's questions presented as written (with only a modest chance of adding a threshold question) and will either grant and consolidate companion No. 26-348 or hold it for Jackson as lead vehicle.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route 'plenary' and disposition_basis 'standard'; snapshot 2026-12-12.json shows an unsigned grant and consolidation order with no separate writing.",
+        "claim": "Summary disposition is unlikely (~6% Munsingwear risk and no GVR trigger), and absent a denial no separate writing accompanies the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was granted on Dec 11, 2026, so the denial branch never arose and merits adjudication lies beyond this cert-stage record.",
+        "claim": "If denied, a noted dissent or statement is more likely than not (most plausibly from Justice Alito, Thomas, Gorsuch, or Kavanaugh), and if granted the merits dispute will center on whether the first assistant is fixed at vacancy with delegation as fallback.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:22:30.871088Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

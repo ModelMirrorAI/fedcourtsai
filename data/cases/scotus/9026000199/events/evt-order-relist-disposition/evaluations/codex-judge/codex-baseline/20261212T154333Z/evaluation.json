@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.79,
+    "notes": "The facial challenge puts national enforcement of thoroughbred racing rules at stake. A decision on which investigative and disciplinary powers the FTC must supervise could also guide other federally overseen private regulators. Its reach would depend on the particular oversight powers the Court found decisive."
+  },
+  "brier_score": 0.004899999999999993,
+  "brier_skill_score": 0.9912772391260831,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.250501002004008,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": 0.5568487479969961
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.31,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": 0.11055270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0025,
+          "Barrett": 0.0007,
+          "Gorsuch": 0.003,
+          "Jackson": 0.0015,
+          "Kagan": 0.0007,
+          "Kavanaugh": 0.0015,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.0008,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.6674014556912602,
+    "total": 0.6674014556912602
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T17:59:36.005122Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward run and its logged calls date to December 7. They concern the dated snapshot, cert filings, the prior GVRs and the Sixth Circuit vehicle. The September FTC-brief web query is unobserved, and the candidate reported an approval failure. The rationale attributes consolidation to the Authority's request and presents it as a choice still facing the Court. Nothing shows the December 11 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 order grants No. 26-199 and No. 26-201, consolidates them and allots one hour for oral argument. The outcome records the plenary route.",
+        "claim": "The Court would grant No. 26-199 with No. 26-201 and consolidate the two for briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No. 26-199 had one question and received an unqualified grant. The order expressly limited No. 26-201 to the facial private-nondelegation question in No. 26-199's wording. It added neither rulemaking nor appointments.",
+        "claim": "The Court would take the Authority's enforcement question as written and leave the rulemaking and appointments challenges outside the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 7 redistribution set the December 11 conference. The next docket entry is the grant on December 11, and the outcome records two distributions in all.",
+        "claim": "The Court would grant out of the December 11 conference with zero further distributions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket proceeds directly from redistribution to grant. The outcome records no invitation date.",
+        "claim": "The Court would decide the petitions without inviting the Solicitor General to express the government's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T17:59:36.005122Z"
+  },
+  "reasoning_quality": 0.97,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

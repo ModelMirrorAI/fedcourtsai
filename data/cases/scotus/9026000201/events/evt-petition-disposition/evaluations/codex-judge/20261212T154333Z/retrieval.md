@@ -1,0 +1,3 @@
+The case evidence came from the staged outcome, docket, filings and blinded candidate materials. No corpus query, CourtListener lookup or web search was made.
+
+I checked the committed statpack and recovered the November 9 sal-v8 build with `UV_CACHE_DIR=/tmp/uv-cache UV_NO_SYNC=1 uv run fedcourts statpack-at data/cases/scotus/9026000201/record/blinded/codex-baseline/ --ref origin/main --out-dir /tmp/statpack-at/20261212T154333Z/9026000201/codex-baseline`. Build `ca0c9e1a49e292692bdc5b092cd9f868561169b8` matches the statpack digest frozen by all three candidates. This local statpack lookup emitted no ranged corpus reads line.

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000657",
+  "run_id": "20261213T011950Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Committed metrics/statpack.md and frozen cert_anchor / cert_amicus_line in record/context.json provided immediate, well-documented quantitative base rates.",
+    "Provisioned petition.txt and appendix.txt made vehicle analysis fast and exact without external PDF fetches.",
+    "mcp_websearch_web_search quickly surfaced prior OSG Briefs in Opposition and cert denials on the identical post-Jackson equipoise-rule question (Vargas-Ocampo, Hoffman, and Gaines)."
+  ],
+  "gaps": [
+    "fedcourts query --docket-number over the ranged corpus backend required 768 HTTP range GETs (~201 MB) for a single docket lookup, and --case-name is restricted to rows carrying a merits judgment.",
+    "CourtListener MCP search hit HTTP 429 (25/min shared throttle) on two full-text queries."
+  ],
+  "notes": "Provisioned inputs and same-question.json were clean and complete for the sufficiency question presented."
+}

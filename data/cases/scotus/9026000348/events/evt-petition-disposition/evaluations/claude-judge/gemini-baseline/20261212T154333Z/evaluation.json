@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Two FVRA questions (post-vacancy first assistants as acting officers; wholesale delegation of a vacant PAS office's delegable duties) that govern how the Executive staffs vacant Senate-confirmed offices government-wide, with three circuits having ruled against the government and a dozen-odd U.S. Attorney's Offices affected; arises from federal grand jury subpoenas to a State Attorney General's office. The Court granted plenary review and consolidated it with No. 26-304. Short of the top tier: statutory rather than constitutional, and Congress or confirmations can displace the result."
+  },
+  "brier_score": 0.19359999999999997,
+  "brier_skill_score": -1.6781035395506305,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.56,
+        "score": -0.12131003915984333
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.84,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.786,
+        "score": -0.49724329230573594
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.09,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.016,
+          "Barrett": 0.002,
+          "Gorsuch": 0.01,
+          "Jackson": 0.006,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.009,
+          "Roberts": 0.001,
+          "Sotomayor": 0.005,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.6185533314655792,
+    "total": -0.6185533314655792
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:28:31.296076Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-24, before the 2026-12-04 conference and the 2026-12-11 grant; outcome.resolved_at is 2026-12-11. No call carries a retrieved_doc_date on or after the resolution, no query reaches a disposing order, no read under data/qp-topics/, and the prose treats the petition as pending throughout. Log capture is outcome_only on every call (coverage 0.0), so calls are graded on their queries: corpus lookups of the companion No. 26-304 and of older held petitions, CourtListener searches for circuit and precedent opinions, and supremecourt.gov fetches of the live dockets and the companion's cert-stage briefs, all of which could only show a pending case on the run date.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.3,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Dec 07 2026 DISTRIBUTED for Conference of 12/11/2026' after the 12/4 distribution; outcome signals distribution_count 2.",
+        "claim": "The Court will relist this petition and Jackson from the December 4 conference to the December 11 (or January 8) conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry of Dec 11 2026: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.'",
+        "claim": "The Court will grant certiorari in Jackson, No. 26-304.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry of Dec 11 2026: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.' The petition was granted and consolidated, not held.",
+        "claim": "The Court will follow the Solicitor General and hold No. 26-348 for Jackson rather than grant and consolidate it.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition granted, disposition_route plenary, resolved 2026-12-11.",
+        "claim": "The terminal order here will most likely be a Lawrence v. Chater GVR after Jackson is decided in mid-2027; conditional on a grant, a cert-order disposition is far likelier than plenary review (0.786).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The grant order limits or adds no question; the petition was granted as filed and consolidated.",
+        "claim": "If plenary review is granted here, the Court takes both questions presented as framed, without narrowing or reformulating.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261124T010551Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:28:31.296076Z"
+  },
+  "reasoning_quality": 0.55,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

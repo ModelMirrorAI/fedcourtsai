@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Solicitor General petition from a Fifth Circuit judgment holding an Act of Congress (HISA's enforcement provisions) facially unconstitutional under the private-nondelegation doctrine, in acknowledged conflict with the Sixth Circuit; granted and consolidated with No. 26-199 for argument on a question the Court rewrote. The doctrinal reach (private regulators exercising enforcement power under agency supervision) extends well past horseracing, though the regulated industry itself is narrow."
+  },
+  "brier_score": 0.001600000000000003,
+  "brier_skill_score": 0.9778669128962757,
+  "case_id": "scotus/9026000201",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.96,
+        "score": 0.07068996084015663
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.005,
+          "Jackson": 0.002,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1876426685344207,
+    "total": 0.1876426685344207
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:10:40.237014Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction created 2026-11-10, a month before the 2026-12-11 grant and before the 12/4 conference. No retrieved_doc_date on or after the resolution (one dated result, 2026-06-23, from a generic grant-filtered corpus query); no query for this petition's own disposition; no read under data/qp-topics; reasoning treats the December 4 conference as future and cites no order resolving this petition. Two web-search rows are unobserved; graded on their queries, which seek the 2025 Consumers' Research opinion, not this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 11 2026 docket entry: 'Petition GRANTED as to following question: Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine. The petition for a writ of certiorari in No. 26-199 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.' outcome.json: granted, disposition_route plenary.",
+        "claim": "The Court will grant certiorari in No. 26-201 for plenary review, most likely together with No. 26-199, consolidated for briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant is limited to a rewritten question that drops the petition's 'to assist the Federal Trade Commission in enforcing the statute' clause (record/documents/questions-presented.txt) and adds no other question.",
+        "claim": "The question taken will be the facial private-nondelegation challenge to HISA's enforcement provisions, in a neutral formulation rather than one presupposing the Authority only assists the FTC, without the added rulemaking and Appointments Clause questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: 'Dec 07 2026 DISTRIBUTED for Conference of 12/11/2026', then the grant on Dec 11; outcome distribution_count 2.",
+        "claim": "At least one further distribution (0.65), one additional distribution the central count, with a grant in December 2026 or January 2027 after a short relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No CVSG entry on the docket (cvsg_date null); one hour allotted for oral argument.",
+        "claim": "No CVSG and no summary disposition; the enforcement question is set for briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant entry records no dissent or statement; outcome.json votes empty, writing_roles null.",
+        "claim": "The grant will carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:10:40.237014Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
