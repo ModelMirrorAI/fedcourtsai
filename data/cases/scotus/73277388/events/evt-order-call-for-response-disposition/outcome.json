@@ -1,0 +1,22 @@
+{
+  "actual_disposition": "dismissed",
+  "actual_granted": 0,
+  "case_id": "scotus/73277388",
+  "disposition_basis": "standard",
+  "disposition_route": null,
+  "event_id": "evt-order-call-for-response-disposition",
+  "interim_signals": null,
+  "judgment": null,
+  "noted_dissent_from_denial": null,
+  "resolved_at": "2026-12-10",
+  "schema_version": "1.0",
+  "signals": {
+    "cvsg_date": null,
+    "distribution_count": 1,
+    "distribution_parse": "dist-v3"
+  },
+  "source": null,
+  "vote_provenance": null,
+  "votes": [],
+  "writing_roles": null
+}
