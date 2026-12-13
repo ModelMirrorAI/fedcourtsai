@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500252",
+  "run_id": "20261213T050911Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener opinion search and document tools"
+  ],
+  "helpful": [
+    "The joint invited brief identifies the proposed lead case and the requested treatment of each companion.",
+    "The related docket confirms that the Court considered the petitions at the same conference."
+  ],
+  "gaps": [
+    "The CVSG base-rate table does not distinguish a recommendation to hold for another case from a recommendation to grant or deny."
+  ]
+}
