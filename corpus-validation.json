@@ -17,7 +17,7 @@
       "problems": []
     },
     {
-      "checked": 4313005,
+      "checked": 4313008,
       "detail": "",
       "failures": 0,
       "name": "required_columns_non_empty",
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "checked": 4309932,
+      "checked": 4309935,
       "detail": "",
       "failures": 0,
       "name": "domain_values_valid",
@@ -94,7 +94,7 @@
       "problems": []
     },
     {
-      "checked": 4313005,
+      "checked": 4313008,
       "detail": "",
       "failures": 0,
       "name": "no_duplicate_cases_or_events",
@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 20691,
+      "checked": 20703,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -110,7 +110,7 @@
       "problems": []
     },
     {
-      "checked": 445,
+      "checked": 448,
       "detail": "",
       "failures": 0,
       "name": "minted_moments_defined_in_ledger",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30626,
+      "checked": 30632,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 5346,
+      "checked": 5370,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2468,
+      "checked": 2480,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
@@ -222,7 +222,7 @@
       "problems": []
     }
   ],
-  "corpus_events": 2155196,
+  "corpus_events": 2155199,
   "corpus_rows": 2154736,
   "ok": true,
   "schema_version": "1.0",

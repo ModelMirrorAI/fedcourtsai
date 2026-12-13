@@ -678,7 +678,7 @@
     },
     {
       "conference": "2026-06-18",
-      "petitions": 4
+      "petitions": 3
     },
     {
       "conference": "2026-06-25",
@@ -690,7 +690,7 @@
     },
     {
       "conference": "2026-09-28",
-      "petitions": 47
+      "petitions": 45
     },
     {
       "conference": "2026-10-09",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 148
+      "petitions": 151
     }
   ],
   "discovery": {
@@ -781,7 +781,7 @@
   "documents_provisioned": 182,
   "generated_on": "2026-12-13",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 148,
+  "next_conference_petitions": 151,
   "schema_version": "1.0",
   "skipped": false,
   "watchlist": 836
