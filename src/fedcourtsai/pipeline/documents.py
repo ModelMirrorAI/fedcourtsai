@@ -600,7 +600,8 @@ def is_brief_in_support_entry(text: str) -> bool:
 # punctuation or the end of the text after it, which is what keeps out an
 # amicus whose name opens with the same words; this one admits only
 # "supporting" or "in support of" there, so "United States Conference of
-# Catholic Bishops … supporting petitioners" is still not the government. The
+# Catholic Bishops … supporting petitioners" is still not the government. Both
+# read the filer under its full name as well, "United States of America". The
 # singular "amicus" is deliberate: the United States files alone, and "amici
 # curiae of United States Senators" does not. An entry saying the brief was
 # "not accepted" for filing is refused whatever follows, since the note beside
@@ -608,7 +609,7 @@ def is_brief_in_support_entry(text: str) -> bool:
 # own, because the shared anchor also locates the invited brief and dates the
 # cert stage's sg-brief moment, and neither may move.
 _US_AMICUS_SUPPORTING_RE = re.compile(
-    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states\s+"
+    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states(?:\s+of\s+america)?\s+"
     + r"(?:supporting|in\s+support\s+of)\b(?!.*\bnot\s+accepted\b)"
     + r".*\b(?:filed|submitted)\b",
     re.IGNORECASE,

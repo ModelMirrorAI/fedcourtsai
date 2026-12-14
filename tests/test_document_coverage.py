@@ -728,6 +728,10 @@ def test_the_cert_reply_is_taken_from_its_main_document_only() -> None:
         "Brief for the United States as amicus curiae filed.",
         "Brief of the United States as Amicus Curiae filed.",
         "Brief amicus curiae of the United States submitted.",
+        # The filer under its full name.
+        "Brief amicus curiae of United States of America filed.",  # 25-1002
+        "Brief amicus curiae of the United States of America filed.",
+        "Brief for the United States of America as amicus curiae filed.",
     ],
 )
 def test_the_invited_brief_is_selected_after_the_invitation(words: str) -> None:
@@ -770,6 +774,12 @@ def test_the_invited_brief_is_bounded_by_the_disposition(disposition: str) -> No
         "Brief amicus curiae of United States Conference of Catholic Bishops filed.",
         "Brief of United States Senators as amici curiae filed.",
         "Brief amici curiae of The Chamber of Commerce of the United States of America filed.",
+        # The full name opening a longer one is still another filer.
+        "Brief amicus curiae of United States of America Chamber of Commerce filed.",
+        "Brief amicus curiae of United States of America Rugby Football Union filed.",
+        # The United States under its full name as a party.
+        "Brief for the United States of America in opposition filed.",
+        "Brief of respondent United States of America in opposition filed.",
         # Any other amicus brief stays unselected.
         "Brief amicus curiae of Pilots Union filed.",
         # The United States as a party is the opposition, not the invited brief:

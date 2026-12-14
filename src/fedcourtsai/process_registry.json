@@ -1916,6 +1916,14 @@
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true
+    },
+    {
+      "name": "sg-invited-brief-full-filer-name",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
+      "gradual": true
     }
   ]
 }
