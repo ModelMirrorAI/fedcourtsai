@@ -30,7 +30,8 @@ PLANNING_USD_PER_CELL = 4.11
 #: (x1.218), the same scaling the per-case derivation uses. The other stamped
 #: evaluate gradings are interim-stage, graded before the current instant under
 #: superseded evaluator digests, so they re-anchor nothing here. The codex
-#: cells price ``gpt-6.2-astra``, which has no measured cell: the
+#: cells price ``gpt-6.3-astra``, at the rate of the ``gpt-6.2-astra`` it
+#: succeeds, and the rows are measured on neither: the
 #: ``gpt-6.1-sol`` cells on ``main`` at ``f3754248d`` (266 predictions, 83
 #: grading runs) re-priced token for token at Astra's $8 / $40 and $0.40
 #: cached, four times Sol's rate in every bucket, come to a mean of about

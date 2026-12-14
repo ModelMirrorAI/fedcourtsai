@@ -60,17 +60,20 @@ measured and part projected, engine by engine.
   2026-12-01, which at equal tokens, and with the cached rate doubling
   too, makes the runs about $5.28 and $3.94. Carbon's rate is the one
   reported at its release, not yet read from an invoice.
-- **Codex, projected.** `gpt-6.2-astra` runs from `proc-v24` and has no
-  measured cell. It is priced at $8 / $40 with cached input at $0.40, four
-  times `gpt-6.1-sol`'s $2 / $10 and $0.10 in every bucket (Astra's rate as
-  reported at its release, not yet read from an invoice). The `gpt-6.1-sol`
+- **Codex, projected.** `gpt-6.3-astra` runs from `proc-v28`, at the rate of
+  the `gpt-6.2-astra` it succeeds, and the figure here is measured on neither.
+  Both are priced at $8 / $40 with cached input at $0.40, four
+  times `gpt-6.1-sol`'s $2 / $10 and $0.10 in every bucket (the provider's
+  published rate, not yet read from an invoice). The `gpt-6.1-sol`
   cells on `main` at `f3754248d` (266 prediction runs and 83 grading runs
   from 2026-10-20 on) measure about $0.52 and $0.44, and repriced at Astra's
   rates, token for token, about $2.08 and $1.78. The projection holds only if
   Astra spends tokens as Sol did. Most of those cells ran on Codex CLI
   releases before the pinned one, and the pinned CLI gives Astra a
   272,000-token context window against Sol's 500,000, so a long cell compacts
-  sooner; either can move its token counts.
+  sooner; either can move its token counts. That window is also the size
+  above which the provider bills a request at twice the rate, so no cell
+  request reaches the higher rate.
 
 One run of each predictor is then about $6.08 and one of each judge about
 $5.13, $11.20 an event; from 2026-12-01 they are about $8.72 and $7.10,

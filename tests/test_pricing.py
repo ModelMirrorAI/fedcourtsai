@@ -78,8 +78,11 @@ def test_an_undated_estimate_prices_at_todays_rate(monkeypatch: pytest.MonkeyPat
 
 
 def test_codex_default_model_and_rate() -> None:
-    # The frontier tier, priced at four times gpt-6.1-sol in every bucket.
-    assert DEFAULT_MODELS["codex"] == "gpt-6.2-astra"
+    # The frontier tier, priced at four times gpt-6.1-sol in every bucket. The
+    # point release it succeeds keeps the same published rate, and both rows
+    # are asserted so a dropped one is not read as a duplicate removed.
+    assert DEFAULT_MODELS["codex"] == "gpt-6.3-astra"
+    assert MODEL_RATES["gpt-6.3-astra"] == ModelRate(8.0, 40.0, cache_read_per_mtok=0.40)
     assert MODEL_RATES["gpt-6.2-astra"] == ModelRate(8.0, 40.0, cache_read_per_mtok=0.40)
 
 

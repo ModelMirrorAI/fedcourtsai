@@ -144,7 +144,9 @@ predictors:
 
   - id: codex-trial
     engine: codex
-    model: null
+    # Pinned: the slice's label registers this model, and the engine default
+    # has moved past it. The slice's next label is what un-pins it.
+    model: gpt-6.2-astra
     prompt: .github/prompts/predict-trial.md
     enabled: true
     mcp_servers: [courtlistener]
