@@ -25,7 +25,9 @@ alone, with no lead) for the filings stored as `sg-invited-brief` and
   how many from an entry under the full name, with their docket numbers and
   which of them have no merits judgment;
 - how many dockets carry a brief entry that opens on the full name, says
-  "amicus" and is read by neither, with their docket numbers.
+  "amicus" and is neither the located invited brief nor the stored merits
+  amicus brief (an entry with no `Main Document` link among them), with their
+  docket numbers.
 
 Counts and docket numbers only reach `CHECK_SUMMARY`, never an entry's text.
 Payload reads are fanned across the content store's bounded reader pool
@@ -57,6 +59,8 @@ from fedcourtsai.pipeline.documents import (
 )
 from fedcourtsai.pipeline.prefetch import prefetch_by_case
 
+# Deliberately wider than the readers' own anchor ("amici" as well, and any
+# words after the name), so an entry they refuse still shows as unread.
 _FULL_NAME_RE = re.compile(
     r"^\s*brief\s+(?:amic(?:us|i)\s+curiae\s+)?(?:of|for)\s+(?:the\s+)?united\s+states"
     + r"\s+of\s+america\b",
@@ -180,8 +184,9 @@ def render(census: Census) -> str:
         + f"{len(census.merits_full_name)}",
         f"  - {_listed(census.merits_full_name)}",
         f"  - with no merits judgment: {_listed(census.merits_full_name_pending)}",
-        "- dockets with an amicus brief entry opening on the United States of America and "
-        + f"read by neither: {len(census.unread_full_name)}",
+        "- dockets with an amicus brief entry opening on the United States of America that "
+        + "is neither the located invited brief nor the stored merits amicus brief: "
+        + f"{len(census.unread_full_name)}",
         f"  - {_listed(census.unread_full_name)}",
     ]
     return "\n".join(lines) + "\n"

@@ -1157,8 +1157,8 @@ def snapshot_cvsg_date(payload: Mapping[str, Any]) -> str | None:
 #
 # Start-anchored on the filer, and the filer must be the United States, under
 # its short name or its full one, **and nothing after it** — the lookahead
-# admits only "as …", the verb, a parenthesis or punctuation — because "United
-# States" also opens the names of amici that are not the government ("Brief
+# admits only "as …", the verb, a parenthesis, punctuation or the end of the
+# text — because "United States" also opens the names of amici that are not the government ("Brief
 # amicus curiae of United States Conference of Catholic Bishops filed.", "Brief
 # of United States Senators …", "Brief amicus curiae of United States of
 # America Chamber of Commerce filed."). The word

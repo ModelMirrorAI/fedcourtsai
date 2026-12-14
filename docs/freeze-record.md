@@ -25651,8 +25651,10 @@ freeze commit is recorded here.
   with the full one ("United States of America Chamber of Commerce") is
   therefore still another filer, as "United States Conference of Catholic
   Bishops" is. The word "amicus" and a filing verb are required as before,
-  so the United States of America as a party is not read. Three readers
-  share the anchor and move together:
+  so the United States of America as a party is not read. The merits arm's
+  own caption, the one that names the supported side straight after the
+  filer, takes the same optional words and is otherwise as it was. Three
+  readers share the anchor and move together:
   - `cert_signals.sg_invited_brief_position`, and with it the
     `sg-invited-brief` document, whose bounds (after the invitation, before
     the first disposition entry, first in docket order, the `Main Document`
@@ -25661,10 +25663,10 @@ freeze commit is recorded here.
     `sg_brief_filed` and the sg-brief moment (`evt-brief-sg-disposition`)
     opens at, and the trigger a placed cell of that moment is checked
     against;
-  - the merits arm's `is_united_states_merits_amicus_entry`, through the
-    anchor alone, for `merits-amicus-united-states`. Its own caption, the
-    one that names the supported side straight after the filer, is not
-    edited and still reads the short name only.
+  - the merits arm's `is_united_states_merits_amicus_entry`, under the
+    anchor or its own caption, for `merits-amicus-united-states` and for the
+    cut of a brief the Clerk marks "(as to No.)" for another member of a
+    consolidated group.
 
   No prompt byte and no field a digest reads moves: `uv run fedcourts
   process-digest --all` prints `proc-v27` with the six digests `84c0816f…`
@@ -25719,7 +25721,8 @@ freeze commit is recorded here.
     Read one by one on 2026-12-14: all three are granted dockets decided in
     2019 and 2020 whose entry posts no `Main Document` link, so the merits
     arm has nothing to store. No docket carries the full name under the
-    supported-side caption.
+    supported-side caption, so that half of the change moves no docket in
+    the census.
   - On no docket does a full-name entry stand ahead of a short-name entry
     the readers took before: every docket counted without the change is
     counted with it from the same population, and the seven added are
@@ -25730,9 +25733,10 @@ freeze commit is recorded here.
   the brief was filed and without it: under-conditioned, not leaked, and
   re-owed by no current rule. Its earlier cells, three of the same event
   from July 2026 and six of `evt-order-cvsg-disposition` from August and
-  September 2026, predate the brief and lost nothing. 24-7351's cells were
-  provisioned without the United States' brief and the docket is decided.
-  What becomes of any of them is not decided by this entry.
+  September 2026, predate the brief and lost nothing. Its open
+  `evt-order-call-for-response-disposition` holds no cell. No cell is
+  committed for 24-7351, which was decided before it was forecast. What
+  becomes of the three under-conditioned cells is not decided by this entry.
 
   **What a post-change cell reads.** On 25-1002 the next live poll latches
   `sg_brief_filed` as 2026-11-24 and opens `evt-brief-sg-disposition`, and
@@ -25740,23 +25744,52 @@ freeze commit is recorded here.
   conference-bounded: over the stored snapshot,
   `cert_signals.conference_sat_since` reads false for every run day through
   2027-01-07 and true on 2027-01-08, so a round before the conference places
-  the moment's cells and a round on or after it refuses them. The event is
-  minted weeks after the date it opens at, because the anchor did not read
-  the entry until this change.
+  the moment's cells and a round on or after it refuses them. The latch and
+  the document fetch are separate passes, so a cell placed between them
+  would be a cell of the brief's own moment without the brief.
 
-  **What the change does not reach.** The supported-side caption under the
-  full name ("Brief amicus curiae of United States of America supporting
-  …"), which no docket in the census carries, stays unread. A full-name
+  **A late mint, and what it does to the cells.** The event is minted weeks
+  after the date it opens at, because the anchor did not read the entry
+  until this change. Its cells are placed at the day after the brief,
+  2026-11-25, and run no earlier than the carrying promotion, so their lag
+  is at least 19 days and at most 43. They are a lag outlier among sg-brief
+  cells for a harness reason, and a figure over sg-brief cells reads this
+  docket beside its `context_lag_days`.
+  - The docket moved inside that lag: both parties filed supplemental
+    briefs on 2026-12-08 and 2026-12-09, and the petition was distributed
+    on 2026-12-09 for the conference of 2027-01-08. A forward cell retrieves
+    without restriction and can read all of it, so on these cells the
+    `relist-increment` claim observes a distribution already docketed. The
+    banked probability on this docket may not later be read as skill.
+  - A difference between these cells and the `evt-petition-disposition`
+    cells of 2026-12-13 does not measure what the brief adds: of those three,
+    one read the brief from the docket link and one took its recommendation
+    from the supplemental briefs.
+  - The missed-forecast monitor reads the event from its `opened_at`. If
+    the carrying promotion or the latching poll lands on or after 2027-01-08
+    with the petition pending, the event is minted and every cell refused,
+    and at resolution the monitor reports it **missed**, though no round
+    before the carrying merge could have placed it. That over-report is
+    the monitor's documented direction. `MOMENT_FIRST_FORECAST_UTC` is per
+    moment and gains no instant for it; the only close is the maintainer's
+    acknowledged list. If the petition is disposed of before the latch, no
+    event is minted and the monitor is silent.
+
+  **What the change does not reach.** A full-name
   entry with no `Main Document` link dates the moment and stores nothing, as
   a short-name one does. A decided docket's stored set is fetched again by
   no standing pass, so 24-7351's brief is stored only if a pass that reads
   decided dockets reaches it.
 
   **What does not move.** No base rate re-prices, no membership rule moves
-  and no scored figure moves. One moment's date moves from null to
-  2026-11-24, on 25-1002. No skill movement is predicted, and a movement in
+  and no committed figure re-scores. One moment's date moves from null to
+  2026-11-24, on 25-1002, and that one event, of up to three cells, joins
+  the sg-brief population once graded. No skill movement is predicted, and a movement in
   **either** direction across this boundary may not be read as a model
   effect.
+
+  **The amendment debt.** None is added: `predict.md` names the staged
+  document and not the filer's spelling.
 
   Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
   commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
@@ -25770,15 +25803,17 @@ freeze commit is recorded here.
   - where the corpus is pulled, after the live pass has polled the docket
     and fetched its documents again, `uv run python -c "from fedcourtsai
     import corpus; from fedcourtsai.config import get_settings; s =
-    get_settings(); conn =
+    get_settings(); cm =
     corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
-    backend=s.corpus_backend).__enter__(); c = 'scotus/73281042';
+    backend=s.corpus_backend); conn = cm.__enter__(); c = 'scotus/73281042';
     print(sorted(d.kind for d in corpus.documents_for_case(conn, c)),
     conn.execute('SELECT sg_brief_filed FROM cases WHERE case_id = ?',
     (c,)).fetchone()[0], [r[0] for r in conn.execute('SELECT event_id FROM
     events WHERE case_id = ?', (c,))])"` lists `sg-invited-brief`, prints
     `2026-11-24` and lists `evt-brief-sg-disposition`, quoted beside the
-    `fedcourts corpus-info` vintage;
+    `fedcourts corpus-info` vintage, or, where the petition was disposed of
+    before the poll latched the date, the stored row and the date alone are
+    the check and no event is listed;
   - on `main` once the promotion's record commit has landed, `uv run python
     -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('sg-invited-brief-full-filer-name' in {b.name for b in H})"`

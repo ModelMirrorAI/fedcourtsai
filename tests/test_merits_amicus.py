@@ -62,6 +62,8 @@ def _kinds(payload: Mapping[str, Any], **kw: Any) -> dict[str, str]:
         "Brief amicus curiae of United States supporting vacatur filed. (Corrected)",
         "Brief amicus curiae of United States supporting petitioner filed.",
         "Brief amicus curiae of the United States in support of neither party filed.",
+        "Brief amicus curiae of United States of America supporting vacatur filed.",
+        "Brief amicus curiae of the United States of America in support of neither party filed.",
     ],
 )
 def test_the_united_states_merits_amicus_brief_is_selected_after_the_grant(words: str) -> None:
@@ -79,6 +81,10 @@ def test_the_united_states_merits_amicus_brief_is_selected_after_the_grant(words
         + "petitioners filed.",
         "Brief amici curiae of United States Senators supporting respondents filed.",
         "Brief amicus curiae of United States of America Chamber of Commerce filed.",
+        "Brief amicus curiae of United States of America Chamber of Commerce supporting "
+        + "petitioners filed.",
+        "Brief amicus curiae of United States of America supporting vacatur not accepted "
+        + "for filing.",
         # A brief the Clerk did not accept, whatever the note beside it says.
         "Brief amicus curiae of United States supporting vacatur not accepted for filing.",
         "Brief amicus curiae of United States supporting vacatur not accepted for filing. "
