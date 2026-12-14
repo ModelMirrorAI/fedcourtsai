@@ -19,7 +19,14 @@ does (`pipeline.vide_links.vide_docket_numbers`, then
 - of those, how many name a docket their latest snapshot does not link as
   `Vide`, by Term, with their docket numbers: the dockets only the order
   ties;
-- how many of the dockets so named have no live row in the corpus.
+- how many of the dockets so named have no live row in the corpus;
+- beside them, how many live-polled dockets with no grant date that were
+  ever salience-selected or queued for a forecast were read, and how many of
+  those carry such an order: the read asks nothing about a grant, so this is
+  what says it reaches no cert-stage cell.
+
+A docket a later order severs is not counted as consolidated with the docket
+it was severed from, as the read does not stage it.
 
 The latest snapshot is read, so a docket the Court linked after its grant
 counts as linked here though a cell placed at the grant would have read the
@@ -58,7 +65,10 @@ class Census:
     no_snapshot: int = 0
     ordered: int = 0
     unlinked: dict[str, tuple[str, ...]] = field(default_factory=dict)
-    absent: list[str] = field(default_factory=list)
+    absent: list[str] | None = field(default_factory=list)
+    ungranted_read: int = 0
+    ungranted_no_snapshot: int = 0
+    ungranted_ordered: list[str] = field(default_factory=list)
 
 
 def candidates(conn: corpus.ReadConnection, first: int, last: int) -> dict[str, str]:
@@ -73,6 +83,18 @@ def candidates(conn: corpus.ReadConnection, first: int, last: int) -> dict[str, 
         if match is not None and first <= int(match.group(1)) <= last:
             rows[str(record["case_id"])] = number
     return dict(sorted(rows.items()))
+
+
+def ungranted(conn: corpus.ReadConnection) -> dict[str, str]:
+    """Each forecast-relevant docket with no grant date, by case id: its number."""
+    return {
+        str(record["case_id"]): str(record["docket_number"] or "")
+        for record in conn.execute(
+            "SELECT case_id, docket_number FROM cases WHERE court = 'scotus' "
+            "AND last_live_polled IS NOT NULL AND date_cert_granted IS NULL "
+            "AND (salience_selected = 1 OR predict_queued_at IS NOT NULL) ORDER BY case_id"
+        )
+    }
 
 
 def run_census(conn: corpus.ReadConnection, first: int, last: int) -> Census:
@@ -98,7 +120,20 @@ def run_census(conn: corpus.ReadConnection, first: int, last: int) -> Census:
                 census.unlinked[rows[case_id]] = beyond
     named = sorted({number for beyond in census.unlinked.values() for number in beyond})
     live = corpus.live_scotus_case_ids_by_docket_numbers(conn, named) if named else {}
-    census.absent = [number for number in named if number not in (live or {})]
+    # A blob with no live index answers None: not looked up, which is not absence.
+    census.absent = None if live is None else [n for n in named if n not in live]
+    others = ungranted(conn)
+    with prefetch_by_case(
+        list(others),
+        lambda case_id: corpus.latest_snapshot(conn, case_id),
+        thread_name_prefix="consolidated",
+    ) as stream:
+        for case_id, snapshot in stream:
+            census.ungranted_read += 1
+            if snapshot is None:
+                census.ungranted_no_snapshot += 1
+            elif vide_links.consolidated_docket_numbers(snapshot[1]):
+                census.ungranted_ordered.append(others[case_id])
     return census
 
 
@@ -114,7 +149,12 @@ def render(census: Census, first: int, last: int) -> str:
             f"  - {number} names {', '.join(beyond)}"
             for number, beyond in sorted(census.unlinked.items())
         ),
-        "- named dockets with no live corpus row: " + (", ".join(census.absent) or "none"),
+        "- named dockets with no live corpus row: "
+        + ("not looked up" if census.absent is None else ", ".join(census.absent) or "none"),
+        "Live-polled dockets with no grant date, ever salience-selected or queued:",
+        f"- dockets read: {census.ungranted_read} "
+        + f"(no stored snapshot: {census.ungranted_no_snapshot})",
+        "- carrying such an order: " + (", ".join(sorted(census.ungranted_ordered)) or "none"),
     ]
     return "\n".join(lines) + "\n"
 

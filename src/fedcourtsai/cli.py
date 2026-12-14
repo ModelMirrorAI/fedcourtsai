@@ -25022,8 +25022,9 @@ def _read_related(
                     return found, companions
             except (OSError, corpus_ranged.RangedBackendError):
                 typer.echo(
-                    "::warning::Vide links recorded unresolved and VIDED companions "
-                    "unread: the corpus index did not answer from the casestore path",
+                    "::warning::linked and consolidated dockets recorded unresolved and "
+                    "VIDED companions unread: the corpus index did not answer from the "
+                    "casestore path",
                     err=True,
                 )
                 return None, None

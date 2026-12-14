@@ -796,6 +796,50 @@ def test_an_entry_that_consolidates_no_cases_names_none() -> None:
     assert consolidated_docket_numbers({"CaseNumber": "24-12"}) == ()
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Motion of petitioner to have the case consolidated with No. 24-450 DENIED.",
+        "Motion of petitioner that the case be consolidated with No. 24-450 filed.",
+        "This case is not consolidated with No. 24-450.",
+        "Brief of respondents in opposition filed. (Below, consolidated with No. 21-5028.)",
+        # A court of appeals' case number, which "in" does not introduce.
+        "Petition GRANTED. The mandate of the Court of Appeals, case No. 19-1540, is hereby "
+        + "stayed. The petition is granted. The cases are consolidated.",
+        # After the clause the order sets briefing by docket and names no member.
+        "Petition GRANTED. The cases are consolidated. Respondents in No. 24-450 shall file "
+        + "an opening brief.",
+        # Worded another way: missed, not guessed at.
+        "The petitions (24-450, 24-460) are GRANTED. The cases are consolidated.",
+        "Petition GRANTED and consolidated with 24-450.",
+    ],
+)
+def test_a_number_the_order_does_not_consolidate_is_not_read(text: str) -> None:
+    assert consolidated_docket_numbers(_ordered(text)) == ()
+
+
+def test_a_later_severance_takes_the_docket_back_out() -> None:
+    severance = "This case is no longer consolidated with No. 24-450, Doe v. Roe, and one hour"
+    assert consolidated_docket_numbers(_ordered(_CONSOLIDATING_GRANT, severance)) == ()
+    # A severance alone names nothing, and one naming another docket removes only that one.
+    assert consolidated_docket_numbers(_ordered(severance)) == ()
+    other = "This case is no longer consolidated with No. 24-460."
+    assert consolidated_docket_numbers(_ordered(_CONSOLIDATING_GRANT, other)) == ("24-450",)
+
+
+def test_the_own_number_is_skipped_on_either_payload_shape_and_a_dash_is_folded() -> None:
+    listed = (
+        "The petitions in Nos. 24-12, 24-450 and 24-460 are granted. The cases are consolidated."
+    )
+    rest = {
+        "docket_number": "24-12",
+        "docket_entries": [{"date_filed": "2026-01-15", "description": listed}],
+    }
+    assert consolidated_docket_numbers(rest, linked=("24-98", "24-99")) == ("24-450", "24-460")
+    dashed = "Petition GRANTED and consolidated with No. 24\u2013450."
+    assert consolidated_docket_numbers(_ordered(dashed)) == ("24-450",)
+
+
 def test_a_consolidated_read_skips_the_links_and_stops_at_the_room_they_leave() -> None:
     payload = _ordered(
         "The petitions in Nos. 24-99, 24-450, 24-460 and 24-470 are granted. "
@@ -985,7 +1029,10 @@ def test_the_census_counts_the_dockets_only_the_order_ties(
         # Granted alone, and one not granted, which is never read.
         "scotus/5": ("26-5", _ordered("Petition GRANTED.", number="26-5"), granted),
         "scotus/6": ("26-6", _ordered(order("26-1"), number="26-6"), None),
+        # Not granted but queued for a forecast: read beside them, and it carries no order.
+        "scotus/7": ("26-7", _ordered("Petition filed.", number="26-7"), None),
     }
+    queued = {"scotus/7": date(2026, 12, 1)}
     db = tmp_path / "corpus.db"
     with corpus.connect(db) as conn:
         corpus.upsert_rows(
@@ -997,6 +1044,7 @@ def test_the_census_counts_the_dockets_only_the_order_ties(
                     docket_number=number,
                     last_live_polled=date(2026, 12, 12),
                     date_cert_granted=when,
+                    predict_queued_at=queued.get(case_id),
                 )
                 for case_id, (number, _, when) in dockets.items()
             ],
@@ -1008,5 +1056,31 @@ def test_the_census_counts_the_dockets_only_the_order_ties(
     assert (counted.read, counted.no_snapshot, counted.ordered) == (5, 0, 4)
     assert counted.unlinked == {"26-1": ("26-2",), "26-2": ("26-1",), "26-4": ("26-99",)}
     assert counted.absent == ["26-99"]
+    assert (counted.ungranted_read, counted.ungranted_no_snapshot) == (1, 0)
+    assert counted.ungranted_ordered == []
     text = census.render(counted, 17, 26)
     assert "naming a docket not linked as Vide: 3" in text and "GRANTED" not in text
+
+
+def test_a_docket_the_order_names_is_not_read_again_as_a_vided_candidate(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    """The consolidated docket shares a VIDED brief with the cell too, as a real pair does."""
+    _seed_vided(fixture_corpus)
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        stored = corpus.latest_snapshot(conn, "scotus/305")
+        assert stored is not None
+        order = {"id": 20, "date_filed": "2026-01-15", "description": _CONSOLIDATING_GRANT}
+        cell = {**stored[1], "docket_entries": [*stored[1]["docket_entries"], order]}
+        corpus.upsert_snapshot(conn, "scotus/305", date(2026, 7, 20), cell)
+
+    result = _provision("--event", "evt-order-judgment")
+
+    assert result.exit_code == 0, result.output
+    paths = CasePaths(fixture_corpus.data_root, "scotus", 305)
+    manifest = json.loads(paths.related_manifest.read_text())
+    assert [(row["docket_number"], row["relation"], row["shared_briefs"]) for row in manifest] == [
+        ("24-99", "Vide", None),
+        ("24-777", "Vide", None),
+        ("24-450", CONSOLIDATED_RELATION, None),
+    ]
