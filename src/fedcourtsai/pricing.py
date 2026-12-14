@@ -61,7 +61,8 @@ class ModelRate:
 # its rate as reported at release, to be confirmed against a billed cell. The
 # two Astra rows are the provider's published standard rate, which doubles
 # for a request of more than 272,000 input tokens; the pinned Codex CLI gives
-# both models a 272,000-token context window, so no cell request reaches it.
+# both models a 272,000-token context window, so no cell request is expected
+# to reach it, which a per-cell usage record cannot confirm.
 # The
 # table is deliberately wider than what the registries route: the cheaper tier of each
 # engine is priced too — claude-sonnet-4-6 and claude-haiku-4-5, gpt-5.6-terra

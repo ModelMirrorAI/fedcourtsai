@@ -25632,7 +25632,8 @@ freeze commit is recorded here.
   `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
   `<FILL: merged-at>`), to be tagged **`prereg/proc-v28`**. Registered under
   the merge-stamped rule, so its counting instant, its two bless moments and
-  the window edge it moves are the carrying merge's committer time. One
+  the two window edges it moves (one close, one open) are the carrying
+  merge's committer time. One
   engine's default model changes, so the two SCOTUS Codex digests move and
   the other four SCOTUS digests are carried under their `proc-v27` blessings.
   Neither prompt is edited. No harness boundary is registered here: the label
@@ -25665,7 +25666,17 @@ freeze commit is recorded here.
     the ones `ai-watchlist-v1` blessed and the slice's label does not move.
     A promotion carries one new label, and this one carries the SCOTUS
     docket's; the slice's move to `gpt-6.3-astra` is its own later label.
-    Those two actors do run on the new CLI release.
+    Those two actors do run on the new CLI release under their unchanged
+    digests. The catalog row 0.177.4 bundles for `gpt-6.2-astra` was compared
+    with 0.174.0's: its instruction text, context window, reasoning levels
+    and tool mode are identical, and only its menu description and ordering
+    priority differ. What the CLI itself sends around that row does differ,
+    for either model: the three goal tools are no longer declared among the
+    `exec` tool's builtins, the bundled skills are listed by name without
+    their descriptions, and a short note of deferred tool namespaces is
+    added. The local cascade, which the trial rehearsal runs through, now
+    runs an actor on the model its registry entry names, so a rehearsed
+    `codex-trial` cell runs `gpt-6.2-astra` as a production one does.
   - *Unchanged.* Both prompts, the tool manifest, the claude and gemini
     pairs' models and CLI pins, and the Codex planning rates.
 
@@ -25679,17 +25690,20 @@ freeze commit is recorded here.
   `codex-baseline`. Across this label it changes model and CLI release
   together, so a movement in its window is not split between them.
   `claude-baseline` and `gemini-baseline` do not change, and their
-  `proc-v27` windows stay open across this label's instant. An event open at
+  `proc-v27` windows stay open across this label's instant: from it on, a
+  cell of theirs is stamped `proc-v28`, the current label, and counts in the
+  window named `proc-v27` that holds its digest. An event open at
   the instant keeps the `codex-baseline` forecast it has: the `proc-v27`
   Codex window closes and is not revoked, so nothing is re-owed, and that
   event's counted Codex cell is a `gpt-6.2-astra` one beside claude and
   gemini cells of the same days. The judge-authored grades
   (`reasoning_quality`, `predicted_reasoning_quality`, and a claim a judge
   grades) from `codex-judge` are made by a different grader model from this
-  label on, one more that its series pools, so a per-rubric reading of that
-  judge across this label compares graders as well as candidates.
-  `gpt-6.2-astra`'s Codex window will have run from `2026-12-10T23:42:00Z`
-  under this digest and from `2026-11-18T22:03:05Z` under the model.
+  label on, one more that its series pools, so a comparison of that judge's
+  per-rubric readings on either side of this label compares graders as well
+  as candidates. `gpt-6.2-astra`'s Codex window will have run from
+  `2026-12-10T23:42:00Z` under the digest `98ce207b…` and from
+  `2026-11-18T22:03:05Z` under the model.
 
   **What is not verified at registration.** No cell has run on
   `gpt-6.3-astra` under this project's sign-in and pinned CLI. That the
@@ -25718,18 +25732,23 @@ freeze commit is recorded here.
 
   **What it costs.** The rate does not move, so the Codex planning rates
   stay at $3.00 a prediction and $2.20 a grading run. Those rows remain the
-  projection from `gpt-6.1-sol` cells that `proc-v24` registered, measured
-  on neither Astra model; whether `gpt-6.3-astra` spends tokens as
-  `gpt-6.2-astra` did is not known, and its shorter bundled instructions
-  alone move the input count of every request.
+  projection from `gpt-6.1-sol` cells that `proc-v24` registered and are not
+  re-anchored here. `gpt-6.2-astra`'s own recorded cells sit below them: at
+  `origin/main` `7da80ccd3`, the `usage.json` records naming the model hold
+  150 `codex-baseline` runs at a mean of about $1.45 (90th percentile about
+  $1.84, one run above $3.00) and 84 `codex-judge` runs at about $1.22 (none
+  above $2.20), counted or not. `gpt-6.3-astra` has no measured cell;
+  whether it spends tokens as `gpt-6.2-astra` did is not known, and its
+  shorter bundled instructions alone move the input count of every request.
 
   The runnable effect check once it is live:
   - on `main`, `uv run python -c "from fedcourtsai.process_version import
     CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v28`, and `uv run
-    fedcourts process-digest --all` prints the two digests below for
-    `codex-baseline` and `codex-judge` under `proc-v28`, the other four
-    SCOTUS digests under `proc-v27`, and the six `ai-watchlist-v1` digests
-    unchanged;
+    fedcourts process-digest --all` prints `proc-v28` beside all six SCOTUS
+    actors (the label a cell is stamped with, not the label that blessed its
+    digest), the two new digests below for `codex-baseline` and
+    `codex-judge`, the other four digests byte-equal to the *Before* column
+    below, and the six `ai-watchlist-v1` rows unchanged;
   - on the first predict run's collect PR after the carrying merge that
     holds a Codex cell, a `codex-baseline` `prediction.json` carries
     `"model": "gpt-6.3-astra"` with the `proc-v28` digest below and its
@@ -25737,7 +25756,12 @@ freeze commit is recorded here.
     `engine_version` `0.177.4`, and on the first evaluate run's the same
     holds for `codex-judge`;
   - on the first `codex-trial` cell after the carrying merge, `usage.json`
-    lists `gpt-6.2-astra` alone in `served_models`.
+    lists `gpt-6.2-astra` alone in `served_models`;
+  - the first `gpt-6.3-astra` `codex-baseline` cell's `retrieval_log.json`
+    holds tool calls, shell and manifest calls among them as the 0.174.0
+    cells' logs do, and so does the first `codex-trial` cell's on 0.177.4: a
+    rollout shape the parser stopped recognising would read as an empty log,
+    not as an error.
 
   **The registration** (`uv run fedcourts register-process --label
   proc-v28`, run 2026-12-14 over `staging` at `3787f7224` with `proc-v27`
@@ -25779,4 +25803,14 @@ freeze commit is recorded here.
   proc-v27 --successor proc-v28` finds no closed `proc-v27` window while the
   close is pending, so it is run once the carrying merge has stamped the
   registry, and a dated follow-up entry quotes it before any `proc-v27`
-  Codex window figure is quoted outside the committed board.
+  Codex window figure is quoted outside the committed board. Its split-event
+  line will print 0 whatever happened and is not a count of mixed-model
+  events: only `codex-baseline`'s window closes, a predictor holds one
+  counted cell an event, and the open claude and gemini windows run beside
+  both Codex windows. The figure that counts them is the closed `proc-v27`
+  `codex-baseline` line's events pending at its close, each an open event
+  whose counted Codex forecast is a `gpt-6.2-astra` one. The reverse case, an
+  event whose `proc-v27` Codex attempt failed or never ran and whose Codex
+  cell is then a later `gpt-6.3-astra` one beside earlier claude and gemini
+  cells, is in the successor-counted line's four buckets, which that entry
+  quotes too.

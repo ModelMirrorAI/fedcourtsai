@@ -61,7 +61,10 @@ measured and part projected, engine by engine.
   too, makes the runs about $5.28 and $3.94. Carbon's rate is the one
   reported at its release, not yet read from an invoice.
 - **Codex, projected.** `gpt-6.3-astra` runs from `proc-v28`, at the rate of
-  the `gpt-6.2-astra` it succeeds, and the figure here is measured on neither.
+  the `gpt-6.2-astra` it succeeds, and has no measured cell. The figure here
+  is the projection made before `gpt-6.2-astra` had any, and that model's
+  recorded cells on `main` at `7da80ccd3` sit below it: 150 prediction runs
+  at a mean of about $1.45 and 84 grading runs at about $1.22.
   Both are priced at $8 / $40 with cached input at $0.40, four
   times `gpt-6.1-sol`'s $2 / $10 and $0.10 in every bucket (the provider's
   published rate, not yet read from an invoice). The `gpt-6.1-sol`
@@ -73,7 +76,8 @@ measured and part projected, engine by engine.
   272,000-token context window against Sol's 500,000, so a long cell compacts
   sooner; either can move its token counts. That window is also the size
   above which the provider bills a request at twice the rate, so no cell
-  request reaches the higher rate.
+  request is expected to reach the higher rate; the ledger records tokens
+  per cell, not per request, and cannot show that none did.
 
 One run of each predictor is then about $6.08 and one of each judge about
 $5.13, $11.20 an event; from 2026-12-01 they are about $8.72 and $7.10,
@@ -86,7 +90,7 @@ run of each predictor (codex still on Sol) came to about $4.45 on a cert
 petition at distribution (13 events) and $6.80 on an argued case (3). Both
 samples are small, a week of cells: the grading runs are mostly cert-stage
 gradings, which read less than a merits one, and the figures are owed a
-re-measure once Astra has cells and the doubled rate is on the ledger.
+re-measure on the Astra cells and the doubled rate the ledger now holds.
 The evaluator count holds at 3 as `P` grows.
 Per-run token usage and cost are recorded on the ledger (`usage.json`, rolled
 up by `fedcourts usage-summary`), so the rates can be re-anchored from

@@ -54,7 +54,7 @@ else.
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
@@ -103,7 +103,7 @@ from .outcome import (
     read_order_markers,
     resolution_signals,
 )
-from .runner import Runner, RunRequest, get_runner
+from .runner import AgenticRunner, Runner, RunRequest, get_runner
 
 
 class CascadeError(RuntimeError):
@@ -1004,6 +1004,19 @@ def _event_definition(event: corpus.CorpusEvent) -> PredictableEvent:
     )
 
 
+def _actor_runner(runner: Runner, model: str | None) -> Runner:
+    """``runner`` on the model the actor's registry entry names, where it names one.
+
+    The production matrix resolves each cell's model as the entry's override,
+    else the engine default; a runner is built on the default, so an actor that
+    pins a model would otherwise run here on one its production cells do not.
+    An offline runner drives no model and is returned as it is.
+    """
+    if model is not None and isinstance(runner, AgenticRunner):
+        return replace(runner, model=model)
+    return runner
+
+
 def _evaluate_event(  # noqa: PLR0913 - the cell coordinates, one arg each
     *,
     runner: Runner,
@@ -1046,7 +1059,9 @@ def _evaluate_event(  # noqa: PLR0913 - the cell coordinates, one arg each
     written: list[Path] = []
     for evaluator in evaluators_for(config_root / "evaluators.yaml", population):
         written.extend(
-            runner.run(request(UsageRole.evaluator, evaluator.id, evaluator.prompt, event_id))
+            _actor_runner(runner, evaluator.model).run(
+                request(UsageRole.evaluator, evaluator.id, evaluator.prompt, event_id)
+            )
         )
         unblind_evaluations(
             data_root=data_root,
@@ -1258,7 +1273,7 @@ def run_cascade(  # noqa: PLR0913 - the cell contract's independent knobs, one a
         _place(ev.event_id, _cell_mode(ev, row), reads[ev.event_id], "predict", placed[ev.event_id])
         for entry in predictors:
             request = _request(UsageRole.predictor, entry.id, entry.prompt, ev.event_id)
-            predictions.extend(runner.run(request))
+            predictions.extend(_actor_runner(runner, entry.model).run(request))
 
     # The evaluate half's record is a different one, and run-evaluate says how:
     # `provision-snapshot` with no --event, so no moment cut and the latest stored
