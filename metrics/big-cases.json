@@ -1,6 +1,6 @@
 {
   "cases": 492,
-  "cases_at_court_next_conference": 31,
+  "cases_at_court_next_conference": 32,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
@@ -21217,36 +21217,36 @@
       "asking_declined": null,
       "asking_party": "Cantero",
       "caption": "Alex Cantero, et al., Individually and on Behalf of All Others Similarly Situated v. Bank of America, N.A.",
-      "caption_event_id": "evt-order-cvsg-disposition",
+      "caption_event_id": "evt-brief-sg-disposition",
       "case_id": "scotus/73500214",
       "court_id": "scotus",
       "current_reads": [
         {
-          "big_case_rationale": "National Bank Act preemption of fourteen states' interest-on-escrow laws, a second trip after a unanimous 2024 decision, with 27 states and DC as amici and a fresh OCC preemption rule in play: high stakes for banking regulation and consumer law, but a technical subject with limited general-public salience.",
-          "big_case_score": 0.55,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "Recurring National Bank Act preemption question touching interest-on-escrow laws in a dozen States and the federal/state dual-banking balance; significant to banking and consumer-finance law, modest general-public salience.",
+          "big_case_score": 0.5,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "claude-baseline",
           "process_window": null,
-          "run_id": "20261006T142731Z"
+          "run_id": "20261213T050911Z"
         },
         {
-          "big_case_rationale": "Recurring mortgage-escrow obligations across multiple states and the reach of federal banking preemption give this dispute substantial consumer and regulatory stakes, though its immediate question is a specialized banking issue.",
-          "big_case_score": 0.64,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "A decision would determine whether borrowers can enforce state mortgage-escrow interest requirements against national banks across roughly a dozen states.",
+          "big_case_score": 0.76,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "codex-baseline",
           "process_window": null,
-          "run_id": "20261006T142731Z"
+          "run_id": "20261213T050911Z"
         },
         {
-          "big_case_rationale": "Major federal preemption question over state interest-on-escrow laws affecting the national banking system under Dodd-Frank.",
-          "big_case_score": 0.75,
-          "event_id": "evt-order-cvsg-disposition",
+          "big_case_rationale": "Determines whether the National Bank Act preempts state interest-on-escrow laws in roughly a dozen States (including New York and California), governing billions of dollars in residential mortgage escrow accounts and defining Dodd-Frank's post-Cantero I preemption standard nationwide.",
+          "big_case_score": 0.68,
+          "event_id": "evt-brief-sg-disposition",
           "leakage_suspected": false,
           "predictor_id": "gemini-baseline",
           "process_window": null,
-          "run_id": "20261006T142731Z"
+          "run_id": "20261213T050911Z"
         }
       ],
       "docket_id": 73500214,
@@ -21254,6 +21254,56 @@
       "docket_number_source": "qp-topics",
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1313.html",
       "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-sg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Recurring National Bank Act preemption question touching interest-on-escrow laws in a dozen States and the federal/state dual-banking balance; significant to banking and consumer-finance law, modest general-public salience.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T050911Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.88,
+              "run_id": "20261213T050911Z"
+            },
+            {
+              "big_case_rationale": "A decision would determine whether borrowers can enforce state mortgage-escrow interest requirements against national banks across roughly a dozen states.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T050911Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.93,
+              "run_id": "20261213T050911Z"
+            },
+            {
+              "big_case_rationale": "Determines whether the National Bank Act preempts state interest-on-escrow laws in roughly a dozen States (including New York and California), governing billions of dollars in residential mortgage escrow accounts and defining Dodd-Frank's post-Cantero I preemption standard nationwide.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500214/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T050911Z",
+              "confidence": 0.82,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.8,
+              "run_id": "20261213T050911Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Alex Cantero, et al., Individually and on Behalf of All Others Similarly Situated v. Bank of America, N.A."
+        },
         {
           "actual_disposition": null,
           "event_id": "evt-order-cvsg-disposition",
@@ -21357,8 +21407,8 @@
       ],
       "leakage_suspected": false,
       "mean_big_case_score": 0.6467,
-      "moment": "evt-order-cvsg-disposition",
-      "moment_opened_at": "2026-10-05",
+      "moment": "evt-brief-sg-disposition",
+      "moment_opened_at": "2026-12-08",
       "n": 3,
       "other_party": "Bank of America",
       "outcome_lines": [
@@ -21375,9 +21425,9 @@
       ],
       "schedule": [],
       "scheduled": null,
-      "score_max": 0.75,
-      "score_min": 0.55,
-      "score_range": 0.2,
+      "score_max": 0.76,
+      "score_min": 0.5,
+      "score_range": 0.26,
       "short_caption": "Cantero v. Bank of America",
       "status": "pending"
     },
@@ -24906,174 +24956,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Flagstar Bank",
-      "caption": "Flagstar Bank, N.A. v. William Kivett, et al.",
-      "caption_event_id": "evt-order-cvsg-disposition",
-      "case_id": "scotus/73500252",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A follow-on to Cantero on the scope of National Bank Act preemption: the OCC calls it exceptionally important for the mortgage market and it is a three-way published split on the Court's own two-year-old test, but the concrete question (state interest-on-escrow laws in about twelve states) is narrow and a May 2026 OCC rule preempts them prospectively, so the decision mostly governs retrospective liability and the method.",
-          "big_case_score": 0.45,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261005T231540Z"
-        },
-        {
-          "big_case_rationale": "The question affects mortgage-escrow payments and the federal/state allocation of banking regulatory authority across multiple states. Its broader preemption implications outweigh the individual damages award, but the new OCC rule may limit the prospective reach of this particular dispute.",
-          "big_case_score": 0.63,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261005T231540Z"
-        },
-        {
-          "big_case_rationale": null,
-          "big_case_score": 0.75,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261005T231540Z"
-        }
-      ],
-      "docket_id": 73500252,
-      "docket_number": "25-1350",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1350.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-cvsg-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A follow-on to Cantero on the scope of National Bank Act preemption: the OCC calls it exceptionally important for the mortgage market and it is a three-way published split on the Court's own two-year-old test, but the concrete question (state interest-on-escrow laws in about twelve states) is narrow and a May 2026 OCC rule preempts them prospectively, so the decision mostly governs retrospective liability and the method.",
-              "big_case_score": 0.45,
-              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/claude-baseline/20261005T231540Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/claude-baseline/20261005T231540Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.6,
-              "run_id": "20261005T231540Z"
-            },
-            {
-              "big_case_rationale": "The question affects mortgage-escrow payments and the federal/state allocation of banking regulatory authority across multiple states. Its broader preemption implications outweigh the individual damages award, but the new OCC rule may limit the prospective reach of this particular dispute.",
-              "big_case_score": 0.63,
-              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/codex-baseline/20261005T231540Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/codex-baseline/20261005T231540Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.68,
-              "run_id": "20261005T231540Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": 0.75,
-              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20261005T231540Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20261005T231540Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20261005T231540Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Flagstar Bank, N.A. v. William Kivett, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "National Bank Act preemption of state interest-on-escrow laws: a recurring federal-banking-uniformity question the Court already took once in Cantero, with the OCC, the Chamber and the bank trade groups engaged, but technical in subject and confined to twelve States' escrow statutes.",
-              "big_case_score": 0.45,
-              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
-              "confidence": 0.6,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.57,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": "The question affects mortgage escrow pricing and the federal-state division of banking authority across multiple states. Its national commercial significance exceeds this class judgment, but the dispute remains sector-specific and the new OCC rule may narrow its prospective reach.",
-              "big_case_score": 0.64,
-              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.64,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": 0.75,
-              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.6,
-              "run_id": "20260918T174135Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Flagstar Bank, N.A. v. William Kivett, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.61,
-      "moment": "evt-order-cvsg-disposition",
-      "moment_opened_at": "2026-10-05",
-      "n": 3,
-      "other_party": "Kivett",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Flagstar Bank's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Flagstar Bank's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.75,
-      "score_min": 0.45,
-      "score_range": 0.3,
-      "short_caption": "Flagstar Bank v. Kivett",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Mead Johnson &",
       "caption": "Mead Johnson & Company, LLC, et al. v. Clarissa Greear, Individually and on Behalf of Her Minor Child B. H., et al.",
       "caption_event_id": "evt-order-call-for-response-disposition",
@@ -26948,6 +26830,224 @@
       "score_range": 0.2,
       "short_caption": "Fairfield Sentry v. Citibank NA London",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Flagstar Bank",
+      "caption": "Flagstar Bank, N.A. v. William Kivett, et al.",
+      "caption_event_id": "evt-brief-sg-disposition",
+      "case_id": "scotus/73500252",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "National Bank Act preemption of twelve States' interest-on-escrow laws; a three-circuit split, OCC and industry amici engaged, but the lead vehicle is likely the companion Cantero petition rather than this one.",
+          "big_case_score": 0.5,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261213T050911Z"
+        },
+        {
+          "big_case_rationale": "A decision would determine when borrowers can collect interest on mortgage escrow funds under laws in a dozen states and guide courts applying federal banking law to other state consumer protections.",
+          "big_case_score": 0.67,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261213T050911Z"
+        },
+        {
+          "big_case_rationale": "Determines whether the National Bank Act preempts twelve States' mortgage interest-on-escrow laws under Dodd-Frank and Barnett Bank, governing nationwide residential mortgage servicing and post-Cantero banking preemption.",
+          "big_case_score": 0.58,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261213T050911Z"
+        }
+      ],
+      "docket_id": 73500252,
+      "docket_number": "25-1350",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1350.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-sg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "National Bank Act preemption of twelve States' interest-on-escrow laws; a three-circuit split, OCC and industry amici engaged, but the lead vehicle is likely the companion Cantero petition rather than this one.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/claude-baseline/20261213T050911Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.55,
+              "run_id": "20261213T050911Z"
+            },
+            {
+              "big_case_rationale": "A decision would determine when borrowers can collect interest on mortgage escrow funds under laws in a dozen states and guide courts applying federal banking law to other state consumer protections.",
+              "big_case_score": 0.67,
+              "cell_path": "data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/codex-baseline/20261213T050911Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.75,
+              "run_id": "20261213T050911Z"
+            },
+            {
+              "big_case_rationale": "Determines whether the National Bank Act preempts twelve States' mortgage interest-on-escrow laws under Dodd-Frank and Barnett Bank, governing nationwide residential mortgage servicing and post-Cantero banking preemption.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T050911Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261213T050911Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.55,
+              "run_id": "20261213T050911Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Flagstar Bank, N.A. v. William Kivett, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-cvsg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A follow-on to Cantero on the scope of National Bank Act preemption: the OCC calls it exceptionally important for the mortgage market and it is a three-way published split on the Court's own two-year-old test, but the concrete question (state interest-on-escrow laws in about twelve states) is narrow and a May 2026 OCC rule preempts them prospectively, so the decision mostly governs retrospective liability and the method.",
+              "big_case_score": 0.45,
+              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/claude-baseline/20261005T231540Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/claude-baseline/20261005T231540Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.6,
+              "run_id": "20261005T231540Z"
+            },
+            {
+              "big_case_rationale": "The question affects mortgage-escrow payments and the federal/state allocation of banking regulatory authority across multiple states. Its broader preemption implications outweigh the individual damages award, but the new OCC rule may limit the prospective reach of this particular dispute.",
+              "big_case_score": 0.63,
+              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/codex-baseline/20261005T231540Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/codex-baseline/20261005T231540Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.68,
+              "run_id": "20261005T231540Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20261005T231540Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20261005T231540Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20261005T231540Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Flagstar Bank, N.A. v. William Kivett, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "National Bank Act preemption of state interest-on-escrow laws: a recurring federal-banking-uniformity question the Court already took once in Cantero, with the OCC, the Chamber and the bank trade groups engaged, but technical in subject and confined to twelve States' escrow statutes.",
+              "big_case_score": 0.45,
+              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
+              "confidence": 0.6,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.57,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": "The question affects mortgage escrow pricing and the federal-state division of banking authority across multiple states. Its national commercial significance exceeds this class judgment, but the dispute remains sector-specific and the new OCC rule may narrow its prospective reach.",
+              "big_case_score": 0.64,
+              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.64,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": 0.75,
+              "cell_path": "data/cases/scotus/73500252/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500252/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.6,
+              "run_id": "20260918T174135Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Flagstar Bank, N.A. v. William Kivett, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5833,
+      "moment": "evt-brief-sg-disposition",
+      "moment_opened_at": "2026-12-08",
+      "n": 3,
+      "other_party": "Kivett",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Flagstar Bank's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Flagstar Bank's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.67,
+      "score_min": 0.5,
+      "score_range": 0.17,
+      "short_caption": "Flagstar Bank v. Kivett",
+      "status": "pending"
     },
     {
       "asking_declined": "cross_petition",
@@ -56998,8 +57098,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.4,
       "score_min": 0.18,
       "score_range": 0.22,
