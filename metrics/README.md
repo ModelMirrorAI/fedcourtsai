@@ -1178,7 +1178,9 @@ stays outside the gate:
   each `by_protocol` entry and each cert stage entry — never in `paired`. The key is the link list the cell's payload carried, never the
   corpus's current one, so a link the Court added after the forecast does not
   move it. A forecast on a linked docket may be derivative of the other
-  docket's course, which is why it is shown apart. But the cut is
+  docket's course, which is why it is shown apart. A docket an order
+  consolidates with another without a `Vide` link files under `unlinked`,
+  though its merits cells read that docket under `record/related/`. But the cut is
   **descriptive**. `linked` is a different population: a held petition's
   grant-side mass is mostly a hold-then-GVR route, and the band anchor its
   skill terms are scored against was pooled over the band as a whole, not for

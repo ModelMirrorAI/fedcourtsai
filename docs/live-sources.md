@@ -445,7 +445,11 @@ filing the same day; a docket naming no court below or no number keys none.
 A VIDED entry that does not say `filed` (an argument setting, a bare grant, a
 judgment) is not keyed; the Court's action on a filed motion says it and keys
 as the motion does. A companion found through a party key reads `vided-party` in
-`related.json`, one found through amicus keys alone `vided-amicus`. Cert
+`related.json`, one found through amicus keys alone `vided-amicus`. An order
+that consolidates the docket with another by number needs no key: the cell
+reads the number off its own placed snapshot
+(`pipeline.vide_links.consolidated_docket_numbers`), and the row reads
+`consolidated`. Cert
 branch only, fill-in latched, withheld from the `query` rows, and null on a row
 polled before the column existed.
 

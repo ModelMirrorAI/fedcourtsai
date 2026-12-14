@@ -25818,6 +25818,180 @@ freeze commit is recorded here.
     -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('sg-invited-brief-full-filer-name' in {b.name for b in H})"`
     prints `True`.
+- **A predict cell also stages the docket an order consolidates its own with
+  by number; recorded 2026-12-14.** A **provisioning-cutoff** change with a
+  harness boundary, recorded ahead of the promotion that carries it. No
+  rule, prompt or digest moves. It extends the 2026-11-06
+  `vided-amicus-related-dockets` and 2026-11-18 `vided-party-related-dockets`
+  entries, which are not otherwise edited.
+
+  **Why.** In predict run `20261211T230444Z` the `claude-baseline` cell of
+  `evt-order-judgment` on 26-348 (`scotus/9026000348`) flagged that its
+  `vide_links` were empty and no `record/related/` was staged. Read on
+  2026-12-14 from the content store, where both dockets were last polled on
+  2026-12-12: the docket's entry of 2026-12-11 grants its petition, says the
+  petition in No. 26-304 is granted, and says the cases are consolidated;
+  26-304 (`scotus/9026000304`) carries the mirror entry. Neither docket
+  lists a `RelatedCaseNumber`. The entry ends `VIDED` but names no filing, so
+  it keys nothing (`pipeline.vided.vided_keys` answers `None` on both), and
+  the two petitions come from different courts of appeals, so no party key
+  could tie them. The Clerk's notice naming the lead docket
+  (`pipeline.documents.consolidation_lead`) was on neither docket as polled,
+  and it routes a member's filings, not a cell's related dockets.
+
+  **What moved.** `pipeline.vide_links.consolidated_docket_numbers` reads
+  the placed payload's proceedings entries, in the order entered, for an
+  order that consolidates the docket with others by number, in either of two
+  wordings. Where an entry says "cases are consolidated", the members are
+  the petition numbers (two-digit Term, a dash, the serial) that "in No." or
+  "in Nos." introduces ahead of that clause. Where it says "consolidated
+  with No.", they are the numbers that follow, unless the words before it
+  carry "no longer", "not", "motion" or "filed". An entry that says "no
+  longer consolidated with No." severs: a number it names is taken back out.
+  The docket's own number, a repeat, and a number the payload already links
+  as `Vide` are skipped. A predict cell's related read (`provision-snapshot`,
+  `local-cascade`, the `casestore` backend included) resolves those numbers
+  through the live index and stages each as it stages a link, cut and
+  redacted by `provision.place_related` unchanged. They are read after the
+  `Vide` links and before the VIDED candidates, inside the unchanged
+  four-docket bound (`MAX_RELATED_DOCKETS`), and a VIDED read skips a docket
+  already read this way. The `related.json` row reads `relation:
+  "consolidated"` with a null `shared_briefs`, and a number with no live row
+  or no stored snapshot is still recorded with its `reason`. The read is of
+  the **placed** payload, so a cell placed before the order's entry does not
+  see it, and one placed before a severance still reads the docket.
+
+  The order is the Court's and the number is the Court's, which is a
+  stronger tie than a shared filing. It is still a reading of prose. The
+  reader asks nothing about a grant and nothing about what kind of number
+  follows "in No.": a number so introduced that is not a member's would be
+  recorded as one, and staged where a live docket carries it.
+
+  No prompt byte and no registry field other than the boundary row moves, so
+  no digest moves: `uv run fedcourts process-digest --all` prints `proc-v27`
+  and the six SCOTUS digests the `proc-v27` entry lists, with and without the
+  change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a predict cell reads under unchanged digests. It is composition, not a
+  cut: the pooled default and the paired figure keep both sides and list each
+  engine's `n` before and after. It cuts only a figure that reads its own
+  effect. One thing moves for a figure that selects `vided-amicus` or
+  `vided-party` rows across this boundary: a companion an order also names
+  reads `consolidated` after it, and a `consolidated` row read first can take
+  the room a VIDED candidate had under the four-docket bound.
+  - **The registry row** is `consolidating-order-related-dockets`: every
+    predictor, reach `granted dockets`, which is where the census below
+    found every such order; the reach is a printed scope, and nothing in the
+    read conditions on a grant. It is **not gradual**: the read is of the
+    cell's own placed payload, and the companion is resolved through the
+    live index as a `Vide` link is, with no column to back-fill. It is
+    registered **pending** in this change's own PR (`fedcourts
+    register-boundary`), under the 2026-10-14 merge-stamping declaration, and
+    its `merge` and `at` stay null until the promotion merge that carries it
+    to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge. A
+    figure reading its own effect selects its cells by a `consolidated` row
+    in `related.json`. The after-side `n` counts every cell after the merge
+    and is a large upper bound on exposure: the census finds the order on 30
+    of 1,292 granted dockets and on no cert-stage docket.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/consolidating_order_census.py`, run on 2026-12-14, read-only
+  over blob
+  `028ec8462ff589d3ead7031036829b4737ebbe3fd65cbd2a2402384da2666997` (newest
+  pull 2026-12-14, newest stored snapshot row 2026-07-13; `main`'s pointer
+  that day) with payloads from the per-case content store, reading each
+  docket's latest snapshot, whose own date is later than the blob's newest
+  snapshot row.
+  - Of the live-polled SCOTUS dockets of Terms 17 to 26 with a dated cert
+    grant, 1,292 were read, none without a snapshot. **123** carry an order
+    consolidating them with another docket by number that no later order
+    severs. On 93 of those the read adds nothing to the `Vide` links the
+    latest snapshot lists. **30 name a docket their latest snapshot does not
+    link**: 2 of Term 17, 11 of Term 19, 1 of Term 20, 4 of Term 21, 5 of
+    Term 22, 2 of Term 23, 2 of Term 24, 1 of Term 25 and 2 of Term 26. Every
+    docket so named has a live row. Only 26-304 and 26-348 await a merits
+    judgment, read from the same blob's `merits_judgment`, `merits_decided`
+    and `merits_terminated` columns.
+  - Six more dockets carry a consolidating order and a later severing one,
+    read from the same snapshots: 19-465 and 19-518, 19-508 and 19-825, and
+    20-1199 and 21-707. They are outside the 123, and a cell placed between
+    the two orders would read the other docket.
+  - One number the reader does not take, seen in this census: the grant
+    order on 19-715 and 19-760 stays a court of appeals' mandate and gives
+    that court's case as "case No. 19-1540", a number shaped as a
+    petition's. It is why the first wording reads only a list that "in"
+    introduces. 19-760's order names 19-715 as granted and is among the 30;
+    19-715's names no other petition, so its cell reads nothing new.
+  - The latest snapshot is read, so a docket the Court linked after its
+    grant counts as linked though a cell placed at the grant would have read
+    the order alone. No pair was read by hand beyond 26-304 and 26-348 for
+    whether the two are companions; the tie is the Court's own order.
+  - Of the live-polled dockets with no grant date that were ever
+    salience-selected or queued for a forecast, 2,986 were read, none
+    without a snapshot, and none carries such an order. The other
+    live-polled dockets with no grant date were not read.
+
+  **The cells already run.** On `main`, 26-304 and 26-348 each hold three
+  cells of `evt-order-judgment` from run `20261211T230444Z`, provisioned
+  without the companion and before the boundary on the side test. They are
+  under-conditioned, not leaked, and re-owed by no current rule; no predictor
+  is re-planned on an event that already holds its cells. On these two
+  dockets the read first reaches a cell at the next merits moment.
+
+  **An executed read.** At this change's commit, with the blob above, `uv run
+  fedcourts provision-snapshot --court scotus --docket 9026000348 --event
+  evt-order-judgment` into a scratch data root places the cell at its
+  2026-12-11 snapshot and prints `related (26-304 [consolidated])`, and its
+  `related.json` holds one row: `26-304`, `consolidated`, staged, cut to
+  2026-12-12.
+
+  **What the change does not reach.** An order that consolidates cases
+  without naming a number, one that names its members without "No." (an
+  order treating two applications as petitions lists them in parentheses),
+  a consolidation worded another way, an application number (`26A123`), and
+  a companion granted the same day without consolidation are not read. A
+  member the order names only after its consolidating clause is not read. A
+  cell placed before the order reads nothing new, which on the census is
+  every cert-stage cell. `context.vide_links` still lists the Court's own
+  links alone, so the leaderboard's linked stratum is unchanged and files
+  such a docket as unlinked.
+
+  **What does not move.** No base rate re-prices, no membership rule moves,
+  no moment's date moves and no scored figure moves. No skill movement is
+  predicted, and a movement in **either** direction across this boundary may
+  not be read as a model effect.
+
+  **The amendment debt.** One is added, beside the `vided-party` sentence
+  the 2026-11-18 entry owes. The predict prompt names two relations, `Vide`
+  and `vided-amicus`; `consolidated` is a third it does not name, so until
+  the sentence lands a cell meets a staged docket whose relation the prompt
+  does not describe. Two of its statements are narrower than the read now
+  made: that an absent `record/related/` means the docket links none and no
+  shared brief was found, and that a missing corpus index shows as a `Vide`
+  row's `reason`, which a `consolidated` row can now carry alone. Naming the
+  relation moves the three predictor digests and is owed to the next
+  re-bless.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run pytest tests/test_related_dockets.py -k
+    "consolidat or severance or order"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, `FEDCOURTS_DATA_ROOT=<scratch> uv run
+    fedcourts provision-snapshot --court scotus --docket 9026000348 --event
+    evt-order-judgment` prints `26-304 [consolidated]` on its `related` line,
+    for as long as the Court has not linked the two as `Vide`, quoted beside
+    the `fedcourts corpus-info` vintage and the docket's own
+    `last_live_polled`;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('consolidating-order-related-dockets' in {b.name for b in H})"`
+    prints `True`.
 
 - **`proc-v28`, the Codex pair moves to `gpt-6.3-astra`; recorded
   2026-12-14.** Carried to `main` by the promotion tagged
