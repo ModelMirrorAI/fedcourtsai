@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000536",
+  "run_id": "20261214T191329Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_item)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired with metrics/statpack.md",
+    "Complete provisioned decision-below.txt, petition.txt, and appendix.txt (including the 5-judge en banc dissent order)",
+    "fedcourts query --docket-number to inspect sibling OT2025/OT2026 election petitions (25-1017, 25-962) for potential GVR overlap",
+    "CourtListener RECAP docket inspection of W.D. Ark. 5:24-cv-05121 and 11th Cir. 23-13727 to verify interlocutory posture and active circuit percolation"
+  ],
+  "gaps": [
+    "Provisioning cert-stage amicus briefs already on the snapshot (here the Nov. 23, 2026 RNC/RITE brief) alongside petition.txt would reduce need for external docket PDF searches",
+    "CourtListener opinion search returned 0 results or HTTP 502 on parenthesized statutory subsections like 10101(a)(2)(B) and multi-OR queries, requiring simpler phrase searches"
+  ],
+  "notes": "Clean forward-mode provisioning. Checking sibling SCOTUS dockets (25-1017, 25-1019, 25-962) and the originating district/circuit dockets on CourtListener materially improved GVR and vehicle calibration."
+}
