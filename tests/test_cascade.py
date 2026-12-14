@@ -18,6 +18,7 @@ from fedcourtsai.paths import CasePaths
 from fedcourtsai.pipeline.cascade import (
     CascadeError,
     CascadeReport,
+    _actor_runner,
     _cell_mode,
     _event_definition,
     _outcome_for_resolved,
@@ -33,6 +34,7 @@ from fedcourtsai.pipeline.documents import (
     KIND_PETITION,
     KIND_SUPPLEMENTAL_BRIEF,
 )
+from fedcourtsai.pipeline.runner import AgenticRunner, get_runner
 from fedcourtsai.prediction_slices import SCOTUS_POPULATION_KEY
 from fedcourtsai.registry import evaluators_for, predictors_for
 from fedcourtsai.schemas import (
@@ -720,3 +722,17 @@ def test_moment_admits_kind_draws_the_placement_line(
 def test_a_withheld_kind_is_admitted_at_no_moment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(provision, "WITHHELD_KINDS", frozenset({KIND_SUPPLEMENTAL_BRIEF}))
     assert not provision.moment_admits_kind(KIND_SUPPLEMENTAL_BRIEF, "evt-petition-disposition")
+
+
+def test_a_pinned_actor_runs_on_its_pinned_model() -> None:
+    """A real-engine runner takes the actor's registry model, as the matrix resolves it."""
+    codex = get_runner("codex")
+    assert isinstance(codex, AgenticRunner)
+
+    pinned = _actor_runner(codex, "gpt-6.2-astra")
+
+    assert isinstance(pinned, AgenticRunner)
+    assert pinned.model == "gpt-6.2-astra" != codex.model
+    assert _actor_runner(codex, None) is codex
+    stub = get_runner("stub")
+    assert _actor_runner(stub, "gpt-6.2-astra") is stub

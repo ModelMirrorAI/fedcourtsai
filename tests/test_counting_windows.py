@@ -651,18 +651,25 @@ def test_proc_v26_closed_every_predictor_window_and_opened_one_for_each() -> Non
         assert opened.opens.at == v26
 
 
-def test_proc_v27_closes_every_predictor_window_and_opens_one_for_each() -> None:
+#: The predictor digests the proc-v27 entry registers, one proc-v27 window each.
+PROC_V27_PREDICTOR_DIGESTS = {
+    "claude-baseline": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "codex-baseline": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+    "gemini-baseline": "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+}
+
+
+def test_proc_v27_closed_every_predictor_window_and_opened_one_for_each() -> None:
     """proc-v27's registry shape, as the freeze record's proc-v27 entry registers it.
 
-    proc-v27 names the brief-in-support document kind in the predict prompt
-    and moves the web search server's pinned library, which all six SCOTUS
-    actors' tool manifests name, so all six digests move. Each predictor's
-    proc-v26 window closes at the proc-v27 instant, and a proc-v27 window
-    opens there for each live digest. Pending rows compare by their null
-    instants until the merge stamps them.
+    proc-v27 named the brief-in-support document kind in the predict prompt
+    and moved the web search server's pinned library, which all six SCOTUS
+    actors' tool manifests name, so all six digests moved. Each predictor's
+    proc-v26 window closed at the proc-v27 instant, and a proc-v27 window
+    opened there for each new digest.
     """
     v27 = _label_since("proc-v27")
-    live = _live_predictor_digests()
+    assert v27 is not None
     rows = process_version._REGISTRY.windows
     by_label = {(w.label, w.predictor_id): w for w in rows}
     for predictor, digest in PROC_V26_PREDICTOR_DIGESTS.items():
@@ -670,11 +677,38 @@ def test_proc_v27_closes_every_predictor_window_and_opens_one_for_each() -> None
         assert closed.digest == digest
         assert closed.closes is not None and closed.closes.at == v27
         opened = by_label[("proc-v27", predictor)]
-        assert opened.digest == live[predictor] != closed.digest
-        assert opened.opens.at == v27 and opened.closes is None
-    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 54
+        assert opened.digest == PROC_V27_PREDICTOR_DIGESTS[predictor] != closed.digest
+        assert opened.opens.at == v27
+
+
+def test_proc_v28_closes_the_codex_window_alone_and_opens_one_for_it() -> None:
+    """proc-v28's registry shape, as the freeze record's proc-v28 entry registers it.
+
+    proc-v28 moves the codex engine's default model, so of the three SCOTUS
+    predictors only ``codex-baseline``'s digest moves: its proc-v27 window
+    closes at the proc-v28 instant and a proc-v28 window opens there for its
+    live digest, while the other two predictors' proc-v27 windows stay open on
+    the digests they still compute. Pending rows compare by their null instants
+    until the merge stamps them.
+    """
+    v28 = _label_since("proc-v28")
+    live = _live_predictor_digests()
+    rows = process_version._REGISTRY.windows
+    by_label = {(w.label, w.predictor_id): w for w in rows}
+    closed = by_label[("proc-v27", "codex-baseline")]
+    assert closed.digest == PROC_V27_PREDICTOR_DIGESTS["codex-baseline"]
+    assert closed.closes is not None and closed.closes.at == v28
+    opened = by_label[("proc-v28", "codex-baseline")]
+    assert opened.digest == live["codex-baseline"] != closed.digest
+    assert opened.opens.at == v28 and opened.closes is None
+    for predictor in ("claude-baseline", "gemini-baseline"):
+        carried = by_label[("proc-v27", predictor)]
+        assert carried.digest == live[predictor] == PROC_V27_PREDICTOR_DIGESTS[predictor]
+        assert carried.closes is None
+        assert ("proc-v28", predictor) not in by_label
+    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 55
     # The rest are a prediction slice's, three under its first label.
-    assert len(rows) == 57
+    assert len(rows) == 58
 
 
 def _populations() -> dict[str, str]:

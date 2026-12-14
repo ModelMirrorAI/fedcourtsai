@@ -170,6 +170,14 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
+    },
+    {
+      "label": "proc-v28",
+      "since": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      }
     }
   ],
   "blessings": [
@@ -185,13 +193,13 @@
       }
     },
     {
-      "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+      "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
       "role": "predictor",
       "actor_id": "codex-baseline",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -218,13 +226,13 @@
       }
     },
     {
-      "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+      "digest": "sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f",
       "role": "evaluator",
       "actor_id": "codex-judge",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -1180,7 +1188,11 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1190,6 +1202,18 @@
       "opens": {
         "at": "2026-12-10T23:42:00Z",
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v28",
+      "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+      "predictor_id": "codex-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
         "source": "merge"
       },
       "closes": null,
@@ -1338,13 +1362,18 @@
       "proc-v26"
     ],
     "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": [
-      "proc-v27"
+      "proc-v27",
+      "proc-v28"
     ],
     "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d": [
       "proc-v27"
     ],
     "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": [
-      "proc-v27"
+      "proc-v27",
+      "proc-v28"
+    ],
+    "sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f": [
+      "proc-v28"
     ]
   },
   "harness_boundaries": [

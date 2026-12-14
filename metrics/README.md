@@ -51,8 +51,8 @@ and its figure as that forecaster's record, not a property of its current
 process or model: `claude-baseline`'s `proc-v8` (`claude-fable-5-1`),
 `proc-v9` (`claude-opus-5-5`) and `proc-v21` (`claude-fable-5-2`) windows are
 one pooled record, as are
-`codex-baseline`'s `proc-v8` (`gpt-6-astra`), `proc-v10` (`gpt-6.1-sol`) and
-`proc-v24` (`gpt-6.2-astra`) windows and `gemini-baseline`'s `proc-v8` (`gemini-3.1-pro-preview`),
+`codex-baseline`'s `proc-v8` (`gpt-6-astra`), `proc-v10` (`gpt-6.1-sol`),
+`proc-v24` (`gpt-6.2-astra`) and `proc-v28` (`gpt-6.3-astra`) windows and `gemini-baseline`'s `proc-v8` (`gemini-3.1-pro-preview`),
 `proc-v10` (`gemini-4-argon`) and `proc-v21` (`gemini-4-carbon`) windows. Each counted
 forecast was registered before its outcome existed and no later window can
 replace it, so the pooled record is out-of-sample however the process changed.
@@ -209,7 +209,7 @@ On the leaderboard the readings ride beside the pooled value:
 The per-rubric reading is the claimable figure. Every judge's evaluate digest
 moved at `proc-v9`, `claude-judge`'s with its model, and `codex-judge`'s and
 `gemini-judge`'s moved again with their models at `proc-v10`, `claude-judge`'s
-and `gemini-judge`'s at `proc-v21` and `codex-judge`'s at `proc-v24`, so a pooled
+and `gemini-judge`'s at `proc-v21`, and `codex-judge`'s at `proc-v24` and `proc-v28`, so a pooled
 value spanning more than one digest of one evaluator mixes judge rubrics: it
 is coverage, never a claimable figure or a comparison. A `rubrics` list
 naming one evaluator twice is the sign. The claim judge-validation tau-b, the ops reasoning-quality

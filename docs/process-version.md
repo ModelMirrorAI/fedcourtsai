@@ -688,7 +688,13 @@ promotion carries one label. A change that moves the digests of two
 populations at once (an engine's default model, a shared MCP pin) therefore
 has no single registration while a slice has enabled actors: Step 0 wants
 every enabled actor registered and one new label. The `ai-watchlist` slice
-has six enabled actors, so such a change cannot be registered as the rule stands: it
+has six enabled actors, so such a change is registered one population at a
+time. Where the registries can hold the other population's digest input
+still, they do: a moved engine default is registered for one population
+while the other's actors on that engine name the earlier model in their
+`model` field, which keeps their digests under the label that blessed them,
+and that population's own next label, in a later promotion, removes the pin.
+A change no registry field can hold for one population (a shared MCP pin)
 waits for the rule to admit one new label for each population in a
 promotion. Where a
 predictor digest moved, the label's counting instant, its new windows and its
