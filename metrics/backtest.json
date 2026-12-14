@@ -1,8 +1,8 @@
 {
   "entries": [
     {
-      "accuracy": 0.7014424177669236,
-      "always_denied_accuracy": 0.7014424177669236,
+      "accuracy": 0.7020901689148135,
+      "always_denied_accuracy": 0.7020901689148135,
       "courts": [
         {
           "accuracy": 0.36585365853658536,
@@ -113,35 +113,35 @@
           "mean_brier_score": 0.26436781609195403
         },
         {
-          "accuracy": 0.7767030042479144,
-          "always_denied_accuracy": 0.7767030042479144,
+          "accuracy": 0.7770217531475888,
+          "always_denied_accuracy": 0.7770217531475888,
           "court": "scotus",
-          "events_scored": 58617,
-          "granted_accuracy": 0.7939335005203269,
+          "events_scored": 58934,
+          "granted_accuracy": 0.7942274408660536,
           "lift_over_always_denied": 0.0,
-          "mean_brier_score": 0.20606649947967312
+          "mean_brier_score": 0.20577255913394646
         }
       ],
       "docket_classes": [
         {
-          "accuracy": 0.9511833992618948,
-          "always_denied_accuracy": 0.9511833992618948,
+          "accuracy": 0.9512323711611967,
+          "always_denied_accuracy": 0.9512323711611967,
           "court": "scotus",
           "docket_class": "cert",
-          "events_scored": 45251,
-          "granted_accuracy": 0.9716028375063535,
+          "events_scored": 45522,
+          "granted_accuracy": 0.9716181187118317,
           "lift_over_always_denied": 0.0,
-          "mean_brier_score": 0.02839716249364655
+          "mean_brier_score": 0.02838188128816836
         },
         {
-          "accuracy": 0.1859730887769676,
-          "always_denied_accuracy": 0.1859730887769676,
+          "accuracy": 0.18570679451644317,
+          "always_denied_accuracy": 0.18570679451644317,
           "court": "scotus",
           "docket_class": "application",
-          "events_scored": 13303,
-          "granted_accuracy": 0.1889047583251898,
+          "events_scored": 13349,
+          "granted_accuracy": 0.18862836167503183,
           "lift_over_always_denied": 0.0,
-          "mean_brier_score": 0.8110952416748102
+          "mean_brier_score": 0.8113716383249682
         },
         {
           "accuracy": 0.19047619047619047,
@@ -154,16 +154,16 @@
           "mean_brier_score": 0.06349206349206349
         }
       ],
-      "events_scored": 65515,
-      "granted_accuracy": 0.8118598794169274,
+      "events_scored": 65832,
+      "granted_accuracy": 0.8120366994774578,
       "lift_over_always_denied": 0.0,
-      "mean_brier_score": 0.18814012058307258,
+      "mean_brier_score": 0.18796330052254223,
       "predictor_id": "constant-denied",
       "rank": 1
     },
     {
-      "accuracy": 0.6358391208120278,
-      "always_denied_accuracy": 0.7014424177669236,
+      "accuracy": 0.6368027706890266,
+      "always_denied_accuracy": 0.7020901689148135,
       "courts": [
         {
           "accuracy": 0.36585365853658536,
@@ -274,35 +274,35 @@
           "mean_brier_score": 0.26436781609195403
         },
         {
-          "accuracy": 0.7029871880171281,
-          "always_denied_accuracy": 0.7767030042479144,
+          "accuracy": 0.7037024468049004,
+          "always_denied_accuracy": 0.7770217531475888,
           "court": "scotus",
-          "events_scored": 58617,
-          "granted_accuracy": 0.7195523482948633,
-          "lift_over_always_denied": -0.07371581623078627,
-          "mean_brier_score": 0.21134172881356797
+          "events_scored": 58934,
+          "granted_accuracy": 0.7202463773034242,
+          "lift_over_always_denied": -0.07331930634268846,
+          "mean_brier_score": 0.21090660697934938
         }
       ],
       "docket_classes": [
         {
-          "accuracy": 0.820932134096484,
-          "always_denied_accuracy": 0.9511833992618948,
+          "accuracy": 0.8217565133342121,
+          "always_denied_accuracy": 0.9512323711611967,
           "court": "scotus",
           "docket_class": "cert",
-          "events_scored": 45251,
-          "granted_accuracy": 0.8405781087710769,
-          "lift_over_always_denied": -0.13025126516541075,
-          "mean_brier_score": 0.13850129708028922
+          "events_scored": 45522,
+          "granted_accuracy": 0.8413734018716225,
+          "lift_over_always_denied": -0.12947585782698467,
+          "mean_brier_score": 0.13799436368458837
         },
         {
-          "accuracy": 0.3042170938885966,
-          "always_denied_accuracy": 0.1859730887769676,
+          "accuracy": 0.30354333657951904,
+          "always_denied_accuracy": 0.18570679451644317,
           "court": "scotus",
           "docket_class": "application",
-          "events_scored": 13303,
-          "granted_accuracy": 0.30684807938059083,
-          "lift_over_always_denied": 0.11824400511162897,
-          "mean_brier_score": 0.4598132694646669
+          "events_scored": 13349,
+          "granted_accuracy": 0.30616525582440635,
+          "lift_over_always_denied": 0.11783654206307587,
+          "mean_brier_score": 0.4602435052870005
         },
         {
           "accuracy": 0.19047619047619047,
@@ -315,15 +315,15 @@
           "mean_brier_score": 0.06349206349206349
         }
       ],
-      "events_scored": 65515,
-      "granted_accuracy": 0.7452797069373426,
-      "lift_over_always_denied": -0.06560329695489586,
-      "mean_brier_score": 0.1928917035641191,
+      "events_scored": 65832,
+      "granted_accuracy": 0.7457771296633856,
+      "lift_over_always_denied": -0.06528739822578689,
+      "mean_brier_score": 0.1925910167830132,
       "predictor_id": "prior-vote",
       "rank": 2
     }
   ],
-  "events_scored": 65515,
+  "events_scored": 65832,
   "predictors_evaluated": 2,
   "schema_version": "1.0",
   "stratum": "retrospective"
