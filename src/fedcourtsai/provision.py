@@ -21,8 +21,8 @@ payload and documents a cell actually receives.
 *What lands on disk.* :func:`write_cell_record` writes that placement to the
 gitignored ``record/`` — the dated snapshot, the ``context.json`` conditioning
 stamp, ``documents/`` with its manifest, and ``related/`` with the
-``Vide``-linked dockets, and those sharing a VIDED filing
-(:func:`read_vided`), cut to the cell's moment and redacted
+``Vide``-linked dockets, those an order consolidates the docket with by
+number, and those sharing a VIDED filing (:func:`read_vided`), cut to the cell's moment and redacted
 (:func:`place_related`), the snapshot and documents through the contact-detail
 scrubs. One writer, because a cell's record is one thing: the
 ``provision-snapshot`` command and the local cascade both reach it here, so
@@ -75,7 +75,11 @@ from .pipeline.documents import (
     unrepresented_sides,
 )
 from .pipeline.opinion_record import StoredText
-from .pipeline.vide_links import MAX_RELATED_DOCKETS, VIDE_RELATION, related_file_number
+from .pipeline.vide_links import (
+    MAX_RELATED_DOCKETS,
+    VIDE_RELATION,
+    related_file_number,
+)
 from .pipeline.vided import VIDED_PARTY_RELATION, companion_relation
 from .schemas import (
     AmicusLineFit,
@@ -116,7 +120,9 @@ class RelatedRead:
     """One related docket as the cell's read found it.
 
     ``relation`` says how it was found: linked by the Court as ``Vide``
-    (:data:`VIDE_RELATION`), or sharing a VIDED filing with the cell's docket
+    (:data:`VIDE_RELATION`), named by an order consolidating the cell's docket
+    with it (:data:`~.pipeline.vide_links.CONSOLIDATED_RELATION`), or sharing
+    a VIDED filing with the cell's docket
     (:func:`~.pipeline.vided.companion_relation`: ``vided-amicus`` for a shared
     amicus brief, ``vided-party`` for a party filing entered the same day on a
     petition from the same case below), in which case ``shared`` counts the
@@ -1077,8 +1083,14 @@ def read_related(
     own_case: str,
     resolve: Callable[[Sequence[str]], Mapping[str, str] | None],
     snapshot: Callable[[str], tuple[date, dict[str, Any]] | None],
+    relation: str = VIDE_RELATION,
 ) -> tuple[RelatedRead, ...]:
     """Each linked docket's row and latest stored snapshot.
+
+    ``numbers`` are the dockets the Court ties to the cell's by number, and
+    ``relation`` says how: its ``Vide`` links, or the dockets an order
+    consolidates it with
+    (:func:`~.pipeline.vide_links.consolidated_docket_numbers`).
 
     ``resolve`` maps the numbers to live case ids in one read, or answers
     ``None`` where it has no index to read
@@ -1092,7 +1104,13 @@ def read_related(
     found = resolve(numbers)
     if found is None:
         return tuple(
-            RelatedRead(number, None, None, unread="no corpus index to resolve it through")
+            RelatedRead(
+                number,
+                None,
+                None,
+                unread="no corpus index to resolve it through",
+                relation=relation,
+            )
             for number in numbers
         )
     reads: list[RelatedRead] = []
@@ -1100,7 +1118,9 @@ def read_related(
         linked = found.get(number)
         if linked == own_case:
             continue
-        reads.append(RelatedRead(number, linked, snapshot(linked) if linked else None))
+        reads.append(
+            RelatedRead(number, linked, snapshot(linked) if linked else None, relation=relation)
+        )
     return tuple(reads)
 
 
@@ -1118,9 +1138,10 @@ def read_vided(
     (:func:`~.pipeline.vided.vided_keys`), so a placed cell asks only
     about the filings its own docket showed by its moment; ``find`` answers them
     from the corpus index (:func:`~fedcourtsai.corpus.vided_companions`), most shared first.
-    A docket the cell already reads as ``Vide`` (``linked``) is not read again,
-    and the room left under :data:`MAX_RELATED_DOCKETS` is what the Court's
-    own links (every one served, staged or not) leave, so they come first. A
+    A docket the cell already reads by number (``linked``: its ``Vide`` links,
+    then the dockets an order consolidates it with) is not read again, and the
+    room left under :data:`MAX_RELATED_DOCKETS` is what those (every one
+    named, staged or not) leave, so they come first. A
     shared filing makes a candidate, not a link: the row carries its relation
     and the count it shares, which is the match's strength
     (:func:`~.pipeline.vided.companion_relation`). A ``vided-party`` companion,
@@ -1255,7 +1276,7 @@ def related_manifest(placed: Sequence[RelatedPlacement]) -> list[dict[str, Any]]
 
     ``shared_briefs`` is the number of VIDED filings a ``vided-amicus`` or
     ``vided-party`` row shares with the cell's docket, and null on a ``Vide``
-    row, which the Court linked itself.
+    or ``consolidated`` row, which the Court tied to it by number.
     """
     return [
         {
