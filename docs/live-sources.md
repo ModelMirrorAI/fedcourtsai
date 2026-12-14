@@ -729,7 +729,8 @@ the docket form, so one function serves both lanes:
   States filed.", "Brief for the United States as amicus curiae filed.") entered
   **after** the Court's invitation to file one and before any disposition entry,
   in docket order, from its `Main Document` link alone. The filer must be the
-  United States and nothing after it, so an amicus whose name merely opens with
+  United States, under that name or as the "United States of America", and
+  nothing after it, so an amicus whose name merely opens with
   those words ("United States Conference of …") is not read as one, and the entry
   must say "amicus", so the United States filing as a party stays with the
   opposition. The entry is the one the sg-brief moment is dated from, so a first
@@ -833,7 +834,8 @@ the docket form, so one function serves both lanes:
   alone, by the caption that names the supported side straight after the filer
   ("Brief amicus curiae of United States supporting vacatur filed.", "… in
   support of neither party filed."), which the invited brief's anchor does not
-  read and the cert-stage reads that share it never see: the first such entry
+  read and the cert-stage reads that share it never see. Under either caption
+  the filer may be entered as the "United States of America". It is the first such entry
   filed **after the cert grant** whose entry posts a `Main Document` link, from
   that link alone, on the merits arms' terms. The invited brief is filed before
   the grant, so it stays `sg-invited-brief` and is never this kind. It follows

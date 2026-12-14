@@ -1153,17 +1153,20 @@ def snapshot_cvsg_date(payload: Mapping[str, Any]) -> str | None:
 #   "Brief amicus curiae of United States filed."
 #   "Brief for the United States as amicus curiae filed."
 #   "Brief of the United States as Amicus Curiae filed."
+#   "Brief amicus curiae of United States of America filed."
 #
-# Start-anchored on the filer, and the filer must be the United States **and
-# nothing after it** — the lookahead admits only "as …", the verb, a parenthesis
-# or punctuation — because "United States" also opens the names of amici that
-# are not the government ("Brief amicus curiae of United States Conference of
-# Catholic Bishops filed.", "Brief of United States Senators …"). The word
+# Start-anchored on the filer, and the filer must be the United States, under
+# its short name or its full one, **and nothing after it** — the lookahead
+# admits only "as …", the verb, a parenthesis, punctuation or the end of the
+# text — because "United States" also opens the names of amici that are not the government ("Brief
+# amicus curiae of United States Conference of Catholic Bishops filed.", "Brief
+# of United States Senators …", "Brief amicus curiae of United States of
+# America Chamber of Commerce filed."). The word
 # "amicus" is required as well, so the United States filing as a **party** — a
 # federal respondent's opposition — is never read as the invited brief.
 _SG_BRIEF_RE = re.compile(
     r"^\s*brief\s+(?:amicus\s+curiae\s+)?(?:of|for)\s+(?:the\s+)?united\s+states"
-    r"(?=\s*(?:as\b|filed\b|submitted\b|\(|[.,;]|$))",
+    r"(?:\s+of\s+america)?(?=\s*(?:as\b|filed\b|submitted\b|\(|[.,;]|$))",
     re.IGNORECASE,
 )
 _SG_AMICUS_RE = re.compile(r"\bamicus\b", re.IGNORECASE)
