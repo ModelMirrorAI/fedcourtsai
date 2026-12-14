@@ -387,19 +387,21 @@ def _read_related(
 ) -> dict[str, tuple[provision.RelatedRead, ...]]:
     """Each placed target's related dockets, read as ``provision-snapshot`` reads them.
 
-    Its ``Vide``-linked dockets, then those sharing one of its VIDED
-    filings, off the payload each target was placed on, after every target is
-    placed, on one connection opened only where some target has either.
+    Its ``Vide``-linked dockets, then those an order consolidates it with,
+    then those sharing one of its VIDED filings, off the payload each target
+    was placed on, after every target is placed, on one connection opened only
+    where some target has any.
     """
     linked = {
         event_id: (
-            vide_links.vide_docket_numbers(placement.payload),
+            (numbers := vide_links.vide_docket_numbers(placement.payload)),
+            vide_links.consolidated_docket_numbers(placement.payload, linked=numbers),
             vided.vided_keys(placement.payload) or [],
         )
         for event_id, placement in placed.items()
         if placement is not None
     }
-    if not any(numbers or keys for numbers, keys in linked.values()):
+    if not any(any(found) for found in linked.values()):
         return {}
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         return {
@@ -409,14 +411,21 @@ def _read_related(
                 resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
                 snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
             )
+            + provision.read_related(
+                consolidated,
+                own_case=case_id,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
             + provision.read_vided(
                 keys,
                 own_case=case_id,
-                linked=numbers,
+                linked=(*numbers, *consolidated),
                 find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case_id),
                 snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
             )
-            for event_id, (numbers, keys) in linked.items()
+            for event_id, (numbers, consolidated, keys) in linked.items()
         }
 
 

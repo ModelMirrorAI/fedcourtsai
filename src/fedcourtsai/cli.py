@@ -24983,8 +24983,9 @@ def _read_related(
 ) -> tuple[provision.RelatedRead, ...]:
     """The related dockets of the payload a cell was placed on.
 
-    Those it links as ``Vide``, then those sharing one of its VIDED
-    filings (:func:`provision.read_vided`). A read of its own, taken after the
+    Those it links as ``Vide``, then those an order consolidates it with by
+    number (:func:`vide_links.consolidated_docket_numbers`), then those sharing
+    one of its VIDED filings (:func:`provision.read_vided`). A read of its own, taken after the
     cell's gates and placement, so a refused cell spends nothing on companions
     and the links and briefs are the placed payload's. Each kind resolves
     through the corpus index in one scan. Under the casestore backend, which
@@ -24995,8 +24996,10 @@ def _read_related(
     VIDED companion the index could not find has no row to record.
     """
     numbers = vide_links.vide_docket_numbers(payload)
+    consolidated = vide_links.consolidated_docket_numbers(payload, linked=numbers)
+    by_number = (*numbers, *consolidated)
     keys = vided.vided_keys(payload) or []
-    if not numbers and not keys:
+    if not by_number and not keys:
         return ()
     if backend == "casestore":
         source = _casestore_source()
@@ -25010,8 +25013,8 @@ def _read_related(
             try:
                 with corpus.connect_readonly(db_path, backend=choice) as conn:
                     found = (
-                        corpus.live_scotus_case_ids_by_docket_numbers(conn, numbers)
-                        if numbers
+                        corpus.live_scotus_case_ids_by_docket_numbers(conn, by_number)
+                        if by_number
                         else {}
                     )
                     companions = corpus.vided_companions(conn, keys, own_case=case) if keys else []
@@ -25019,34 +25022,58 @@ def _read_related(
                     return found, companions
             except (OSError, corpus_ranged.RangedBackendError):
                 typer.echo(
-                    "::warning::Vide links recorded unresolved and VIDED companions "
-                    "unread: the corpus index did not answer from the casestore path",
+                    "::warning::linked and consolidated dockets recorded unresolved and "
+                    "VIDED companions unread: the corpus index did not answer from the "
+                    "casestore path",
                     err=True,
                 )
                 return None, None
 
         found, companions = index_read()
-        return provision.read_related(
-            numbers, own_case=case, resolve=lambda _wanted: found, snapshot=source.latest_snapshot
-        ) + provision.read_vided(
-            keys,
-            own_case=case,
-            linked=numbers,
-            find=lambda _wanted: companions,
-            snapshot=source.latest_snapshot,
+        return (
+            provision.read_related(
+                numbers,
+                own_case=case,
+                resolve=lambda _wanted: found,
+                snapshot=source.latest_snapshot,
+            )
+            + provision.read_related(
+                consolidated,
+                own_case=case,
+                resolve=lambda _wanted: found,
+                snapshot=source.latest_snapshot,
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
+            + provision.read_vided(
+                keys,
+                own_case=case,
+                linked=by_number,
+                find=lambda _wanted: companions,
+                snapshot=source.latest_snapshot,
+            )
         )
     with corpus.connect_readonly(db_path, backend=backend) as conn:
-        reads = provision.read_related(
-            numbers,
-            own_case=case,
-            resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
-            snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
-        ) + provision.read_vided(
-            keys,
-            own_case=case,
-            linked=numbers,
-            find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case),
-            snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+        reads = (
+            provision.read_related(
+                numbers,
+                own_case=case,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+            )
+            + provision.read_related(
+                consolidated,
+                own_case=case,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
+            + provision.read_vided(
+                keys,
+                own_case=case,
+                linked=by_number,
+                find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+            )
         )
         _echo_read_stats(conn)
     return reads
@@ -25716,6 +25743,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
             (
                 item.docket_number
                 if item.relation == vide_links.VIDE_RELATION
+                else f"{item.docket_number} [{item.relation}]"
+                if item.shared is None
                 else f"{item.docket_number} [{item.relation} x{item.shared}]"
             )
             + ("" if item.payload is not None else f" ({item.reason})")
