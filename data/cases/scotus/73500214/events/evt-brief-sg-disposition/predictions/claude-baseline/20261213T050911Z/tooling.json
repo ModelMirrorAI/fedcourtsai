@@ -1,0 +1,21 @@
+{
+  "case_id": "scotus/73500214",
+  "run_id": "20261213T050911Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "provisioned sg-invited-brief.txt",
+    "record/related"
+  ],
+  "helpful": [
+    "The provisioned SG invited brief and the related companion docket were the decisive inputs."
+  ],
+  "gaps": [
+    "No committed base rate conditional on the SG's recommendation (grant/deny/hold) after a CVSG."
+  ],
+  "notes": "The companion No. 25-1004 (named in the SG brief) was not staged under record/related; looked it up via --docket-number."
+}

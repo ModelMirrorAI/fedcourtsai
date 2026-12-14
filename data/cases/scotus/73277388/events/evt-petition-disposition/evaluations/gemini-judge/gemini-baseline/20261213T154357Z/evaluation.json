@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.32,
+    "notes": "Private commercial FAA \u00a7 2 preemption challenge to Maryland's Cheek independent-consideration rule for arbitration clauses, supported by an American Bankers Association amicus brief. Although relevant to consumer-credit contracts in the Fourth Circuit, the decision below was a two-page unpublished per curiam following circuit precedent (Johnson and Noohi), and the petition exited via pre-BIO Rule 46.1 stipulated dismissal with no Supreme Court ruling or broader institutional footprint."
+  },
+  "brier_score": 0.2025,
+  "brier_skill_score": -73.63930101749924,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": -0.19978695208503464
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.19978695208503464,
+    "total": -0.19978695208503464
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:53:48.102462Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-10-17, nearly eight weeks before the 2026-12-10 Rule 46 dismissal. Unobserved-result tool queries in retrieval_log.json read only provisioned cell inputs, committed metrics/statpack.md, and two fedcourts corpus queries bounded to --decided-before 2026-10-10; no data/qp-topics/ access or post-resolution material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.12,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "No brief in opposition was ever filed and no redistribution occurred; after one further consented extension to November 27, 2026, the parties filed a Rule 46.1 joint stipulation on December 2, 2026 and the petition was dismissed on December 10, 2026 with distribution_count remaining 1.",
+        "claim": "The petition will be redistributed at least once after the requested response is filed.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Certiorari was not granted (actual_granted: 0); the petition was dismissed pursuant to Rule 46 on December 10, 2026 (actual_disposition: dismissed).",
+        "claim": "The Court is highly likely to grant certiorari following redistribution to resolve the asserted 5-1 circuit split under the Federal Arbitration Act.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No CVSG was issued before the December 10, 2026 dismissal (outcome.signals.cvsg_date: null).",
+        "claim": "A CVSG is unlikely because the federal government is not a party and the dispute concerns private arbitration agreements under an established federal statute.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Expressly conditional on a grant ('If granted...'), which did not occur because the petition was dismissed under Rule 46.",
+        "claim": "If granted, the Court will take the question presented as written for plenary review rather than issuing a summary GVR.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T173457Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:53:48.102462Z"
+  },
+  "reasoning_quality": 0.32,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

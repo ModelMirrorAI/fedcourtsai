@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500214",
+  "run_id": "20261213T050911Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "sg-invited-brief.txt staged in full",
+    "lower-court-docket.txt CourtListener opinion IDs",
+    "mcp_courtlistener_read_document for truncated appendix opinion",
+    "record/related/25-1350.json companion snapshot",
+    "fedcourts query by prior docket numbers (22-529, 22-349, 25-1004)"
+  ],
+  "gaps": [
+    "fedcourts query filter for cvsg_date IS NOT NULL to pull CVSG priors directly",
+    "live-polling continuation on rehearing petitions after initial cert denial (25-1004 was omitted from record/related/ despite sharing the vided SG brief)"
+  ],
+  "notes": "Provisioned documents were high quality; lower-court-docket.txt listing exact CourtListener opinion IDs made recovering the portion of the Second Circuit remand opinion cut from appendix.txt seamless."
+}
