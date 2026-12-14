@@ -53,6 +53,9 @@ def _kinds(payload: Mapping[str, Any], **kw: Any) -> dict[str, str]:
         "Brief of the United States as amicus curiae supporting respondents filed.",
         "Brief of the United States as Amicus Curiae in support of neither party filed.",
         "Brief amicus curiae of United States filed.",
+        # The shared anchor reads the filer's full name as well.
+        "Brief amicus curiae of United States of America filed.",
+        "Brief for the United States of America as amicus curiae supporting respondents filed.",
         "Brief for the United States as amicus curiae supporting vacatur filed. (Distributed)",
         # The caption that names the supported side straight after the filer.
         "Brief amicus curiae of United States supporting vacatur filed.",
@@ -75,6 +78,7 @@ def test_the_united_states_merits_amicus_brief_is_selected_after_the_grant(words
         "Brief amicus curiae of United States Conference of Catholic Bishops supporting "
         + "petitioners filed.",
         "Brief amici curiae of United States Senators supporting respondents filed.",
+        "Brief amicus curiae of United States of America Chamber of Commerce filed.",
         # A brief the Clerk did not accept, whatever the note beside it says.
         "Brief amicus curiae of United States supporting vacatur not accepted for filing.",
         "Brief amicus curiae of United States supporting vacatur not accepted for filing. "

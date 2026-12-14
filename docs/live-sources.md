@@ -725,7 +725,8 @@ the docket form, so one function serves both lanes:
   States filed.", "Brief for the United States as amicus curiae filed.") entered
   **after** the Court's invitation to file one and before any disposition entry,
   in docket order, from its `Main Document` link alone. The filer must be the
-  United States and nothing after it, so an amicus whose name merely opens with
+  United States, under that name or as the "United States of America", and
+  nothing after it, so an amicus whose name merely opens with
   those words ("United States Conference of …") is not read as one, and the entry
   must say "amicus", so the United States filing as a party stays with the
   opposition. The entry is the one the sg-brief moment is dated from, so a first

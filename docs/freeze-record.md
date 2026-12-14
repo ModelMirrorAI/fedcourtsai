@@ -25626,3 +25626,160 @@ freeze commit is recorded here.
   from `2026-12-08T00:43:44Z`. No split event prints. Each of the three judges'
   lines prints 3 gradings, none of them at or after the instant. No successor-counted line prints: no SCOTUS predict round had
   run on `main` under a `proc-v27` digest at this read.
+- **The Solicitor General's invited brief is read under the filer's full
+  name, "United States of America"; recorded 2026-12-14.** A
+  **provisioning-cutoff** change with a harness boundary, recorded ahead of
+  the promotion that carries it.
+
+  **Why.** On 25-1002 (`scotus/73281042`) the Court invited the Solicitor
+  General's views on 2026-06-22, and the brief was entered on 2026-11-24 as
+  "Brief amicus curiae of United States of America filed." with a `Main
+  Document` link. The entry anchor (`cert_signals.is_sg_invited_brief_entry`)
+  admitted only "as …", the filing verb, a parenthesis, punctuation or the
+  end of the text after "United States", so "of America" ended the reading.
+  No `sg-invited-brief` row was stored, `sg_brief_filed` stayed null and the
+  sg-brief moment did not open. Two predictors flagged the missing brief on
+  `evt-petition-disposition` in predict run `20261213T030909Z`: one took the
+  recommendation from the parties' supplemental briefs and the other read the
+  docket-linked filing itself, so the cells of one event did not share a
+  record. The petition is distributed for the conference of 2027-01-08.
+
+  **What moved.** One reading, the shared anchor's. After "United States" it
+  takes an optional "of America", and the lookahead that follows is the one
+  it was: the filer's name must still be followed by "as …", the verb, a
+  parenthesis, punctuation or the end of the text. A longer name that opens
+  with the full one ("United States of America Chamber of Commerce") is
+  therefore still another filer, as "United States Conference of Catholic
+  Bishops" is. The word "amicus" and a filing verb are required as before,
+  so the United States of America as a party is not read. Three readers
+  share the anchor and move together:
+  - `cert_signals.sg_invited_brief_position`, and with it the
+    `sg-invited-brief` document, whose bounds (after the invitation, before
+    the first disposition entry, first in docket order, the `Main Document`
+    link alone) are unchanged;
+  - `cert_signals.sg_brief_date`, the date the live poll latches as
+    `sg_brief_filed` and the sg-brief moment (`evt-brief-sg-disposition`)
+    opens at, and the trigger a placed cell of that moment is checked
+    against;
+  - the merits arm's `is_united_states_merits_amicus_entry`, through the
+    anchor alone, for `merits-amicus-united-states`. Its own caption, the
+    one that names the supported side straight after the filer, is not
+    edited and still reads the short name only.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v27` with the six digests `84c0816f…`
+  (claude-baseline), `98ce207b…` (codex-baseline), `ad5fae7b…`
+  (gemini-baseline), `851a7742…` (claude-judge), `3213d55c…` (codex-judge)
+  and `31d0cf92…` (gemini-judge), and the six `ai-watchlist-v1` digests,
+  identical with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a predict cell reads under unchanged digests, and opens a moment the
+  anchor had left unopened. It is composition, not a cut. The pooled default
+  and the paired figure keep both sides and list each engine's `n` before and
+  after. It cuts only a figure that reads its own effect.
+  - **The registry row** is `sg-invited-brief-full-filer-name`: every
+    predictor, reach `all`, since the anchor serves a cert cell on an invited
+    petition, a merits cell on a granted docket, and a replay cell placed on
+    the sg-brief trigger. It is **gradual**: the date latches at the docket's
+    next live poll, and a stored row appears only when the case's documents
+    are next fetched, which the live document-freshness pass does for an
+    undecided predict-relevant docket whose stored set no longer matches the
+    selection. It is registered **pending** in this change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration, and its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket was polled and its documents fetched again stages no such
+    brief, so the after-side `n` is an upper bound on exposure.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/sg_brief_filer_census.py`, run on 2026-12-14 with the change
+  and again without it, read-only over blob
+  `028ec8462ff589d3ead7031036829b4737ebbe3fd65cbd2a2402384da2666997` (newest
+  pull 2026-12-14, newest stored snapshot row 2026-07-13; `main`'s pointer at
+  `330a07f33`) with payloads from the per-case content store, each docket
+  read alone at its latest snapshot.
+  - Of the live-polled SCOTUS dockets with a dated invitation or a dated cert
+    grant, 1,421 were read, none without a snapshot. Without the change 164
+    locate an invited brief and 134 store the United States' merits amicus
+    brief; with it, 170 and 135.
+  - **Six invited briefs under the full name**: 17-936, 17-1237, 17-1686,
+    18-581, 19-648 and 25-1002. Only 25-1002 posts a `Main Document` link
+    and only 25-1002 has no cert disposition; its snapshot is dated
+    2026-12-13 and its row was last pulled 2026-12-12. The other five were
+    denied between 2019-01-07 and 2021-06-28 and their entries carry no
+    link, so no document is stored for them and no moment opens on a decided
+    petition.
+  - **One merits amicus brief under the full name**, on 24-7351
+    (`scotus/72486825`), decided 2026-05-28.
+  - Three dockets carry an amicus brief entry opening on the full name that
+    is read by neither reader with the change: 17-1107, 17-1174 and 17-1229.
+    Read one by one on 2026-12-14: all three are granted dockets decided in
+    2019 and 2020 whose entry posts no `Main Document` link, so the merits
+    arm has nothing to store. No docket carries the full name under the
+    supported-side caption.
+  - On no docket does a full-name entry stand ahead of a short-name entry
+    the readers took before: every docket counted without the change is
+    counted with it from the same population, and the seven added are
+    dockets that located nothing.
+
+  **The cells already run.** On `main`, 25-1002 holds three cells of
+  `evt-petition-disposition` from run `20261213T030909Z`, provisioned after
+  the brief was filed and without it: under-conditioned, not leaked, and
+  re-owed by no current rule. Its earlier cells, three of the same event
+  from July 2026 and six of `evt-order-cvsg-disposition` from August and
+  September 2026, predate the brief and lost nothing. 24-7351's cells were
+  provisioned without the United States' brief and the docket is decided.
+  What becomes of any of them is not decided by this entry.
+
+  **What a post-change cell reads.** On 25-1002 the next live poll latches
+  `sg_brief_filed` as 2026-11-24 and opens `evt-brief-sg-disposition`, and
+  the documents pass stores the brief as `sg-invited-brief`. The moment is
+  conference-bounded: over the stored snapshot,
+  `cert_signals.conference_sat_since` reads false for every run day through
+  2027-01-07 and true on 2027-01-08, so a round before the conference places
+  the moment's cells and a round on or after it refuses them. The event is
+  minted weeks after the date it opens at, because the anchor did not read
+  the entry until this change.
+
+  **What the change does not reach.** The supported-side caption under the
+  full name ("Brief amicus curiae of United States of America supporting
+  …"), which no docket in the census carries, stays unread. A full-name
+  entry with no `Main Document` link dates the moment and stores nothing, as
+  a short-name one does. A decided docket's stored set is fetched again by
+  no standing pass, so 24-7351's brief is stored only if a pass that reads
+  decided dockets reaches it.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. One moment's date moves from null to
+  2026-11-24, on 25-1002. No skill movement is predicted, and a movement in
+  **either** direction across this boundary may not be read as a model
+  effect.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run pytest tests/test_document_coverage.py
+    tests/test_merits_amicus.py -k "invited_brief or united_states"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, after the live pass has polled the docket
+    and fetched its documents again, `uv run python -c "from fedcourtsai
+    import corpus; from fedcourtsai.config import get_settings; s =
+    get_settings(); conn =
+    corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend).__enter__(); c = 'scotus/73281042';
+    print(sorted(d.kind for d in corpus.documents_for_case(conn, c)),
+    conn.execute('SELECT sg_brief_filed FROM cases WHERE case_id = ?',
+    (c,)).fetchone()[0], [r[0] for r in conn.execute('SELECT event_id FROM
+    events WHERE case_id = ?', (c,))])"` lists `sg-invited-brief`, prints
+    `2026-11-24` and lists `evt-brief-sg-disposition`, quoted beside the
+    `fedcourts corpus-info` vintage;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('sg-invited-brief-full-filer-name' in {b.name for b in H})"`
+    prints `True`.
