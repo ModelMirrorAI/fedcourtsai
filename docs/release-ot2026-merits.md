@@ -175,6 +175,13 @@ denominator.
   enter no total). `claim-scores` rolls
   up only cert's first moment today.
 
+**Owed:** a dated [freeze-record.md](freeze-record.md) entry fixing what the
+merits part leads with and the order its evidence is read in: this section's
+binary claim, the vote figures of section 6 beside their floors, the
+authorship rows, and the graded forecast of the Court's reasoning. The entry
+lists the merits events already resolved when it lands. Until it exists, this
+section's title names the registered claim, not a settled lead.
+
 **Prose (settled).** A merits figure is never compared with a cert figure.
 The two stages answer different questions against different baselines, and
 the leaderboard keeps every `stage@moment` population apart.
@@ -337,6 +344,7 @@ long-conference public page.
 | Per-argued-case aggregation for consolidated dockets | 1 |
 | Per-window census within a leaderboard stage block | 2 |
 | Merits stage reading rule, accuracy floor and merits claim-score coverage | 3 |
+| The registered lead and order of evidence | 3 |
 | Merits calibration (or a stated absence) | 4 |
 | Smoothing rule, only if a cut is published | 5 |
 | Terminal record for terminated merits events | 6 |

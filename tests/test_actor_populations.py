@@ -20,6 +20,7 @@ from fedcourtsai.prediction_slices import (
     Population,
     routing_population,
 )
+from fedcourtsai.pricing import DEFAULT_MODELS
 from fedcourtsai.registry import (
     enabled_evaluators,
     enabled_predictors,
@@ -157,6 +158,29 @@ def test_the_committed_slice_predictors_forecast_a_slice_docket() -> None:
 
     assert {r["predictor_id"] for r in cells if r["court"] == "cand"} == set(SLICE_PREDICTORS)
     assert {r["predictor_id"] for r in cells if r["court"] == "scotus"}.isdisjoint(SLICE_PREDICTORS)
+
+
+def test_a_slice_actor_that_pins_a_model_runs_it_rather_than_the_engine_default() -> None:
+    """The slice's codex actors name the model their label registers.
+
+    A registry ``model`` is what the matrix resolves into the cell, ahead of
+    the engine default, and it is a digest input: these two pins are what keep
+    the slice's codex digests under the slice's label while the engine default
+    is a later model.
+    """
+    cases = [CaseRequest("cand", 77, ("evt-a",))]
+
+    predict = predict_matrix(PREDICTORS, cases, "RID", slices=SLICE)["include"]
+    evaluate = evaluate_matrix(EVALUATORS, cases, "RID", slices=SLICE)["include"]
+
+    models = {r["predictor_id"]: r["model"] for r in predict}
+    models |= {r["evaluator_id"]: r["model"] for r in evaluate}
+    assert models["codex-trial"] == models["codex-trial-judge"] == "gpt-6.2-astra"
+    assert DEFAULT_MODELS["codex"] != "gpt-6.2-astra"
+    assert {actor for actor, model in models.items() if model == "gpt-6.2-astra"} == {
+        "codex-trial",
+        "codex-trial-judge",
+    }
 
 
 def test_a_request_may_not_narrow_a_docket_to_another_populations_predictor(

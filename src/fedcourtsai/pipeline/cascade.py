@@ -54,7 +54,7 @@ else.
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
@@ -103,7 +103,7 @@ from .outcome import (
     read_order_markers,
     resolution_signals,
 )
-from .runner import Runner, RunRequest, get_runner
+from .runner import AgenticRunner, Runner, RunRequest, get_runner
 
 
 class CascadeError(RuntimeError):
@@ -387,19 +387,21 @@ def _read_related(
 ) -> dict[str, tuple[provision.RelatedRead, ...]]:
     """Each placed target's related dockets, read as ``provision-snapshot`` reads them.
 
-    Its ``Vide``-linked dockets, then those sharing one of its VIDED
-    filings, off the payload each target was placed on, after every target is
-    placed, on one connection opened only where some target has either.
+    Its ``Vide``-linked dockets, then those an order consolidates it with,
+    then those sharing one of its VIDED filings, off the payload each target
+    was placed on, after every target is placed, on one connection opened only
+    where some target has any.
     """
     linked = {
         event_id: (
-            vide_links.vide_docket_numbers(placement.payload),
+            (numbers := vide_links.vide_docket_numbers(placement.payload)),
+            vide_links.consolidated_docket_numbers(placement.payload, linked=numbers),
             vided.vided_keys(placement.payload) or [],
         )
         for event_id, placement in placed.items()
         if placement is not None
     }
-    if not any(numbers or keys for numbers, keys in linked.values()):
+    if not any(any(found) for found in linked.values()):
         return {}
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         return {
@@ -409,14 +411,21 @@ def _read_related(
                 resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
                 snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
             )
+            + provision.read_related(
+                consolidated,
+                own_case=case_id,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
             + provision.read_vided(
                 keys,
                 own_case=case_id,
-                linked=numbers,
+                linked=(*numbers, *consolidated),
                 find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case_id),
                 snapshot=lambda linked_case: corpus.latest_snapshot(conn, linked_case),
             )
-            for event_id, (numbers, keys) in linked.items()
+            for event_id, (numbers, consolidated, keys) in linked.items()
         }
 
 
@@ -1004,6 +1013,19 @@ def _event_definition(event: corpus.CorpusEvent) -> PredictableEvent:
     )
 
 
+def _actor_runner(runner: Runner, model: str | None) -> Runner:
+    """``runner`` on the model the actor's registry entry names, where it names one.
+
+    The production matrix resolves each cell's model as the entry's override,
+    else the engine default; a runner is built on the default, so an actor that
+    pins a model would otherwise run here on one its production cells do not.
+    An offline runner drives no model and is returned as it is.
+    """
+    if model is not None and isinstance(runner, AgenticRunner):
+        return replace(runner, model=model)
+    return runner
+
+
 def _evaluate_event(  # noqa: PLR0913 - the cell coordinates, one arg each
     *,
     runner: Runner,
@@ -1046,7 +1068,9 @@ def _evaluate_event(  # noqa: PLR0913 - the cell coordinates, one arg each
     written: list[Path] = []
     for evaluator in evaluators_for(config_root / "evaluators.yaml", population):
         written.extend(
-            runner.run(request(UsageRole.evaluator, evaluator.id, evaluator.prompt, event_id))
+            _actor_runner(runner, evaluator.model).run(
+                request(UsageRole.evaluator, evaluator.id, evaluator.prompt, event_id)
+            )
         )
         unblind_evaluations(
             data_root=data_root,
@@ -1258,7 +1282,7 @@ def run_cascade(  # noqa: PLR0913 - the cell contract's independent knobs, one a
         _place(ev.event_id, _cell_mode(ev, row), reads[ev.event_id], "predict", placed[ev.event_id])
         for entry in predictors:
             request = _request(UsageRole.predictor, entry.id, entry.prompt, ev.event_id)
-            predictions.extend(runner.run(request))
+            predictions.extend(_actor_runner(runner, entry.model).run(request))
 
     # The evaluate half's record is a different one, and run-evaluate says how:
     # `provision-snapshot` with no --event, so no moment cut and the latest stored

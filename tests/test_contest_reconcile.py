@@ -50,7 +50,11 @@ def _response(text: str, stop: str = "end_turn") -> httpx.Response:
     return httpx.Response(
         200,
         json={
-            "content": [{"type": "text", "text": text}],
+            # The model thinks before it answers; only the text block is read.
+            "content": [
+                {"type": "thinking", "thinking": "", "signature": "sig"},
+                {"type": "text", "text": text},
+            ],
             "stop_reason": stop,
             "usage": {"input_tokens": 4_000, "output_tokens": 200},
         },
@@ -127,6 +131,11 @@ def test_each_request_carries_one_forecast_and_no_tools(ledger: Path) -> None:
     _reconcile(ledger, _contest(APPROXIMATE), handler)
     assert len(bodies) == 3
     assert all("tools" not in body and body["system"] == "the prompt" for body in bodies)
+    # The configured model answers a request that turns thinking off with a
+    # 400, so depth is asked for as effort and no `thinking` key is sent.
+    assert all(
+        "thinking" not in body and body["output_config"] == {"effort": "low"} for body in bodies
+    )
     texts = [body["messages"][0]["content"] for body in bodies]  # type: ignore[index]
     assert [("vacate and remand" in text) for text in texts] == [False, True, False]
     assert all(
@@ -231,11 +240,33 @@ def test_a_refused_response_is_recorded_and_not_asked_again(ledger: Path) -> Non
     assert (len(cleared.written), cleared.reconciliations.refusals) == (3, [])
 
 
+def test_a_larger_output_cap_or_another_effort_asks_a_refused_reading_again(
+    ledger: Path,
+) -> None:
+    which = _contest(APPROXIMATE)
+    file = _reconcile(
+        ledger, which, lambda request: _response(GOOD, stop="max_tokens")
+    ).reconciliations
+    assert [r.reason for r in file.refusals] == ["did-not-end-normally"] * 3
+    for settings in ({"max_output_tokens": 8000}, {"effort": "medium"}):
+        changed = contest.Contest.model_validate(
+            {**which.model_dump(mode="json"), "reconciler": settings}
+        )
+        again = _reconcile(ledger, changed, lambda request: _response(GOOD), file)
+        assert (len(again.written), again.reconciliations.refusals) == (3, [])
+
+
 def test_a_failed_call_is_recorded_nowhere_and_stays_owed(ledger: Path) -> None:
     which = _contest(APPROXIMATE)
     answers = iter([_response(GOOD), httpx.Response(400), _response(GOOD)])
     outcome = _reconcile(ledger, which, lambda request: next(answers))
     assert outcome.failed == [("a-v-b / codex-baseline", "HTTP 400")]
+    # The API's error type rides along, and its message, which can quote the request, does not.
+    refusal = httpx.Response(
+        400, json={"error": {"type": "invalid_request_error", "message": "thinking: no"}}
+    )
+    named = _reconcile(ledger, _contest(APPROXIMATE, max_calls=1), lambda request: refusal)
+    assert named.failed == [("a-v-b / claude-baseline", "HTTP 400 invalid_request_error")]
     assert (len(outcome.written), outcome.reconciliations.refusals) == (2, [])
     assert _build(ledger, which, outcome.reconciliations).questions[0].status == (
         "reconciliation-owed"

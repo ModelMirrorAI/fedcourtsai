@@ -445,7 +445,11 @@ filing the same day; a docket naming no court below or no number keys none.
 A VIDED entry that does not say `filed` (an argument setting, a bare grant, a
 judgment) is not keyed; the Court's action on a filed motion says it and keys
 as the motion does. A companion found through a party key reads `vided-party` in
-`related.json`, one found through amicus keys alone `vided-amicus`. Cert
+`related.json`, one found through amicus keys alone `vided-amicus`. An order
+that consolidates the docket with another by number needs no key: the cell
+reads the number off its own placed snapshot
+(`pipeline.vide_links.consolidated_docket_numbers`), and the row reads
+`consolidated`. Cert
 branch only, fill-in latched, withheld from the `query` rows, and null on a row
 polled before the column existed.
 
@@ -725,7 +729,8 @@ the docket form, so one function serves both lanes:
   States filed.", "Brief for the United States as amicus curiae filed.") entered
   **after** the Court's invitation to file one and before any disposition entry,
   in docket order, from its `Main Document` link alone. The filer must be the
-  United States and nothing after it, so an amicus whose name merely opens with
+  United States, under that name or as the "United States of America", and
+  nothing after it, so an amicus whose name merely opens with
   those words ("United States Conference of …") is not read as one, and the entry
   must say "amicus", so the United States filing as a party stays with the
   opposition. The entry is the one the sg-brief moment is dated from, so a first
@@ -829,7 +834,8 @@ the docket form, so one function serves both lanes:
   alone, by the caption that names the supported side straight after the filer
   ("Brief amicus curiae of United States supporting vacatur filed.", "… in
   support of neither party filed."), which the invited brief's anchor does not
-  read and the cert-stage reads that share it never see: the first such entry
+  read and the cert-stage reads that share it never see. Under either caption
+  the filer may be entered as the "United States of America". It is the first such entry
   filed **after the cert grant** whose entry posts a `Main Document` link, from
   that link alone, on the merits arms' terms. The invited brief is filed before
   the grant, so it stays `sg-invited-brief` and is never this kind. It follows
@@ -1372,7 +1378,10 @@ read as a bracket, bar or letter, with blanks around its separators, a letter
 read for a digit (`O` for zero, `l` for one) but never opening inside a word,
 or the blank-separated spelling after a telephone label on the same line,
 anywhere in the text; a post-office box with a comma or dash for a dot, a zero
-for the `O`, the words spelled out, or a bare `Box` and number, the box always
+for the `O`, the words spelled out, or a bare `Box` and number, or the three
+initials in capitals (`POB`, or each with its dot and an optional blank,
+`P. O. B.`; never with a comma, a dash or a blank alone between or after
+them, and never plain with a dot after, which ends a sentence), the box always
 carrying a digit; and a street address with a letter glued to its house number
 or with the lower-case connectors (`de`, `la`, `del`) a street name carries. A
 street line ending on `Dr`, `Ct` or `Pl` is read as an address only where a
@@ -1421,7 +1430,10 @@ where the docket serves a value specific enough to key on (an email with its
 `@`, a telephone number of ten or more digits, an address with a digit and
 eight or more significant characters). An address value's street type is read
 in either spelling (`Drive` or `Dr`, `Avenue` or `Ave`), since the docket and
-the filing it copies need not abbreviate alike. Both passes are matched against the
+the filing it copies need not abbreviate alike, and a value that opens on a box
+is read under the box's three initials too (`POB 4417` for the docket's
+`P.O. Box 4417`), plain or dotted and in either case, by the box's own number
+where that has four or more letters and digits. Both passes are matched against the
 original text and overlapping matches are withheld as one span, so adding a
 pass can only widen what is withheld. Where the shape pass ran, the scrubbed
 text is then read once more by a **residual detector**: looser shapes over the
@@ -1437,7 +1449,9 @@ does not read, a state and a ZIP code after a placeholder on the same line
 (the rest of an address written on one line, whichever detail the placeholder
 stands for; a state continuing a dotted abbreviation, as in a code section, is
 not one),
-`box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
+`box` and a number in any case, a box's three initials and a number in any
+case (with blanks or marks between the initials, and a mark, a dash or `No.`
+before the number), and an `@` set hard against letters. It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
 stretches alone, where the shape pass ran: the middle of a document is not
@@ -1506,7 +1520,9 @@ across two lines. The blank-separated telephone spelling (`202 555 0147`) is
 deliberately not read at all: an appendix index and an OCR'd column emit exactly
 that shape, and the scrubbed population is disproportionately the scanned one,
 so reading it would delete legal text from the cells the scrub exists for. Nor
-are a box spelled out in full, a number written with a slash or with no
+are a box spelled out in full, a box's initials in lower case, set apart by a
+comma, a dash or a blank alone, or with `No.` or a dash before the number
+(each of which the residual detector counts on the opening and closing), a number written with a slash or with no
 separators, a street line ending on `Dr`, `Ct` or `Pl` with no "City, State
 ZIP" line directly below it or below a unit line under it, a city/state/ZIP
 line under anything but a withheld street address or box (or under one on a docket the value pass alone scrubs) —

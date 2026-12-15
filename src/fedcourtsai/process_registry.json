@@ -170,6 +170,14 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       }
+    },
+    {
+      "label": "proc-v28",
+      "since": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      }
     }
   ],
   "blessings": [
@@ -185,13 +193,13 @@
       }
     },
     {
-      "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+      "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
       "role": "predictor",
       "actor_id": "codex-baseline",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -207,35 +215,35 @@
       }
     },
     {
-      "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+      "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
       "role": "evaluator",
       "actor_id": "claude-judge",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+      "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
       "role": "evaluator",
       "actor_id": "codex-judge",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+      "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
       "role": "evaluator",
       "actor_id": "gemini-judge",
-      "label": "proc-v27",
+      "label": "proc-v28",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -1180,7 +1188,11 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1190,6 +1202,18 @@
       "opens": {
         "at": "2026-12-10T23:42:00Z",
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v28",
+      "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+      "predictor_id": "codex-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
         "source": "merge"
       },
       "closes": null,
@@ -1345,6 +1369,15 @@
     ],
     "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": [
       "proc-v27"
+    ],
+    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": [
+      "proc-v28"
+    ],
+    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": [
+      "proc-v28"
+    ],
+    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": [
+      "proc-v28"
     ]
   },
   "harness_boundaries": [
@@ -1887,6 +1920,30 @@
       "predictors": null,
       "reach": "granted dockets",
       "gradual": true
+    },
+    {
+      "name": "sg-invited-brief-full-filer-name",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
+      "gradual": true
+    },
+    {
+      "name": "consolidating-order-related-dockets",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "granted dockets",
+      "gradual": false
+    },
+    {
+      "name": "scrub-box-initials",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
     }
   ]
 }

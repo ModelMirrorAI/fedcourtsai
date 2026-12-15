@@ -35,6 +35,8 @@ asks whether the Court will reach a stated holding, so each row records:
   counts; `none` where no ledger forecast answers the question.
 - `reviewed`: set once a person has read the wording and the resolution text
   against the case. Until then the row is a proposal and gets no number.
+- `also_covers` (optional): other ledger cases the question also asks about,
+  such as a consolidated case. The number is read from `case_id` alone.
 
 A question no ledger forecast answers stays in the file with `match: none`. It
 is listed on the forecast with no number, never forced onto the binary. An
@@ -63,7 +65,9 @@ writes `data/contest/scotusblog-2026/contest-reconciliations.json`
 (`schemas/contest_reconciliations.schema.json`), one row per question and
 predictor.
 
-Each reading is one Messages API request with no tools. It carries the prompt
+Each reading is one Messages API request with no tools. The model thinks
+before it answers, at the depth `reconciler.effort` sets, and only its answer
+is read. The request carries the prompt
 (`.github/prompts/contest-reconcile.md`), the question's row (title, wording,
 resolution text, the reviewed side and note) and one predictor's forecast (its
 probability, judgment and disposition labels, stated propositions, and its two
@@ -123,12 +127,13 @@ HTTP error after its bounded retries) is written nowhere and is made again at
 the next run. A refused response is never retried.
 
 **When a reading is owed.** A reading or a refusal is keyed on a digest of the
-prompt, the model id and the request text, which holds the question's title,
+prompt, the model id, the effort and output cap, and the request text, which holds the question's title,
 wording, resolution text, side and note and the forecast's figures and two
 documents (each cut at `reconciler.max_document_chars`, with the cut marked).
 It is current while that digest matches what would be sent today. So a new
 forecast by that predictor, an edit to one of those fields of the row, a
-prompt edit or a model change each owe a new reading; an `entries` addition
+prompt edit, a model change or a change of effort or output cap each owe a new
+reading; an `entries` addition
 does not. A re-read can move a number with no new forecast behind it. The
 file holds current rows only; a row for a superseded run is dropped at the
 next write. Each row carries its call's token usage and estimated cost.
@@ -256,15 +261,26 @@ note keeps listing a number as owed until the entry's record is promoted.
 A new contest question is a new row in the mapping. It gets a number at the
 first run after its reviewed row reaches `main`.
 
+Which questions the contest has launched is known only from that mapping,
+since nothing here reads the contest site: a person reads it for new questions
+and records the day in the contest's `questions_read_on`. With that set, the
+note lists the pending merits cases that no question asks about (by `case_id`
+or `also_covers`), newest first, by case id and opening day, and marks those
+opened after that day. A case is pending from its first committed merits event until one holds
+an outcome. The list says where to look on the contest site. It is never a
+count of what the contest launched, which can ask about any pending case,
+however old.
+
 ## What the reconciliation costs
 
 A request is sent once per predictor per `approximate` question, and again
 only when one of its inputs changes or the call failed outright. A request is
 the prompt and one forecast: over the eighteen mapped questions the request
 text runs from about four to about thirty-three thousand characters, ten
-thousand at the median, beside a prompt of about five thousand, and a response
-is a few hundred tokens. A first run over fifteen `approximate` questions and
-three predictors is 45 calls. One run is bounded by `reconciler.max_calls`
+thousand at the median, beside a prompt of about five thousand. A response is
+a few hundred tokens of answer after the model's thinking, which is billed as
+output and counts toward the cap. A first run over sixteen `approximate`
+questions and three predictors is 48 calls. One run is bounded by `reconciler.max_calls`
 calls, each of at most two documents of `reconciler.max_document_chars` and
 `reconciler.max_output_tokens` of output, and by the command's time budget.
 `contest-reconcile --dry-run` lists what is owed without a credential.

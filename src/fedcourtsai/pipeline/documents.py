@@ -600,7 +600,8 @@ def is_brief_in_support_entry(text: str) -> bool:
 # punctuation or the end of the text after it, which is what keeps out an
 # amicus whose name opens with the same words; this one admits only
 # "supporting" or "in support of" there, so "United States Conference of
-# Catholic Bishops … supporting petitioners" is still not the government. The
+# Catholic Bishops … supporting petitioners" is still not the government. Both
+# read the filer under its full name as well, "United States of America". The
 # singular "amicus" is deliberate: the United States files alone, and "amici
 # curiae of United States Senators" does not. An entry saying the brief was
 # "not accepted" for filing is refused whatever follows, since the note beside
@@ -608,7 +609,7 @@ def is_brief_in_support_entry(text: str) -> bool:
 # own, because the shared anchor also locates the invited brief and dates the
 # cert stage's sg-brief moment, and neither may move.
 _US_AMICUS_SUPPORTING_RE = re.compile(
-    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states\s+"
+    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states(?:\s+of\s+america)?\s+"
     + r"(?:supporting|in\s+support\s+of)\b(?!.*\bnot\s+accepted\b)"
     + r".*\b(?:filed|submitted)\b",
     re.IGNORECASE,
@@ -3699,6 +3700,23 @@ _PO_BOX_RE = re.compile(
     r")"
 )
 
+# A box named by its three initials and a number (`POB 4417`), a pattern of
+# its own so that it can only add to what the box pattern withholds. The
+# initials are capitals, the `O` read as a zero too, set plain (`POB`, with
+# no dot after them, since "the POB. 3 witnesses" ends a sentence) or each
+# with its dot and an optional blank behind it (`P.O.B. 4417`,
+# `P. O. B. 4417`, the last dot optional); a colon may follow. A comma, a
+# dash or a blank alone between or after the letters is not read, since three
+# capitals set apart are a list of exhibits as often as a box, and a comma
+# after them opens the next clause. Its cost is the same initials standing
+# for something else before a number: a place of birth and its year, or a
+# survey's point of beginning in a metes-and-bounds description
+# (`P.O.B. 2.`).
+_POB_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:P[O0]B|P\.[ \t]?[O0]\.[ \t]?B\.?)(?![A-Za-z]):?"
+    r"[ \t]*+#?[ \t]*+(?=[\w-]{0,40}\d)[\w-]+"
+)
+
 # The street types an address line ends on. Three common abbreviations are
 # deliberately absent, because in *these* documents the word is overwhelmingly
 # not naming a street at all: `Ct.` is the institution every filing is addressed
@@ -3944,6 +3962,7 @@ _CONTACT_PATTERNS: tuple[re.Pattern[str], ...] = (
     _LABELLED_PHONE_RE,
     _LINE_PHONE_RE,
     _PO_BOX_RE,
+    _POB_RE,
     _STREET_RE,
     _CAPITAL_STREET_RE,
     _CAPITAL_BLOCK_STREET_RE,
@@ -3954,6 +3973,7 @@ _CONTACT_PATTERNS: tuple[re.Pattern[str], ...] = (
 _ADDRESS_PATTERNS: frozenset[re.Pattern[str]] = frozenset(
     {
         _PO_BOX_RE,
+        _POB_RE,
         _STREET_RE,
         _CAPITAL_STREET_RE,
         _CAPITAL_BLOCK_STREET_RE,
@@ -4105,6 +4125,23 @@ _STREET_TYPE_VARIANTS: dict[str, tuple[str, ...]] = {
 }
 # A run of an address value's significant characters (letters and digits).
 _ADDRESS_TOKEN_RE = re.compile(r"[^\W_]+")
+# An address value that opens on a post-office box (the words, `Box` alone,
+# or the three initials), and the box's own number, its first token carrying
+# a digit. The value pass reads such a value under the initials too
+# (`POB 4417` for the docket's `P.O. Box 4417`), keyed on the number and not
+# on the rest of the value, so a value that goes on to the city is read where
+# the filing sets the box on a line of its own. The initials are read plain
+# or dotted, in either case, never set apart by a comma or a blank alone; and
+# the reading is added only for a number of `_MIN_BOX_NUMBER_CHARS` or more
+# letters and digits, the value pass's own floor less one for the two letters
+# the abbreviation drops. A box behind an institution's name in the value has
+# no such reading.
+_BOX_VALUE_RE = re.compile(
+    r"[\W_]*+(?i:(?:(?:P[\W_]*+[O0]|Post[\W_]++Office)[\W_]*+)?Box|P[\W_]*+[O0][\W_]*+B)"
+    r"(?![A-Za-z])[\W_]*+(?P<number>[^\W_]*\d[^\W_]*(?:-[^\W_]+)*)"
+)
+_BOX_VALUE_INITIALS = r"p\.?[ \t]?[o0]\.?[ \t]?b\.?"
+_MIN_BOX_NUMBER_CHARS = 4
 
 
 def _address_token_pattern(token: str) -> str:
@@ -4135,6 +4172,12 @@ def _value_pattern(value: str) -> re.Pattern[str] | None:
         body = _VALUE_GAP.join(re.escape(ch) for ch in significant)
     else:
         body = _VALUE_GAP.join(_address_token_pattern(t) for t in _ADDRESS_TOKEN_RE.findall(value))
+        box = _BOX_VALUE_RE.match(value)
+        if box is not None:
+            number = [ch for ch in box.group("number") if ch.isalnum()]
+            if len(number) >= _MIN_BOX_NUMBER_CHARS:
+                digits_run = _VALUE_GAP.join(re.escape(ch) for ch in number)
+                body = f"(?:{body}|{_BOX_VALUE_INITIALS}{_VALUE_GAP}{digits_run})"
     if all(ch.isdigit() for ch in significant):
         # A telephone number's parenthesized area code or `+` opens on
         # punctuation the significant characters leave out; take it with the
@@ -4203,7 +4246,9 @@ class ScrubbedText:
 # box is a mailing block's second line the scrub took the first of; a state
 # and a ZIP code after a placeholder on the placeholder's own line, which is
 # the rest of an address written on one line;
-# `box` and a number in any case; and an `@` with two letters or digits on
+# `box` and a number in any case, or a box's three initials and a number in
+# any case, with up to three blanks or marks between the initials and a mark,
+# a dash or `No.` before the number; and an `@` with two letters or digits on
 # one side of it and two letters on the other, a blank allowed on one side
 # only (OCR noise sets a lone `@` between single characters), or opening a
 # dotted domain whose local part a line break took away. The opening is the first
@@ -4276,7 +4321,12 @@ _RESIDUAL_LINE_TAIL_RE = re.compile(
     rf"{re.escape(CONTACT_PLACEHOLDER)}"
     rf"[^\n]{{0,80}}?(?<![A-Za-z.]){_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++{_ZIP_CODE}(?![\w-])"
 )
-_RESIDUAL_BOX_RE = re.compile(r"\bbox[ \t]*#?[ \t]*\d+", re.IGNORECASE)
+_RESIDUAL_BOX_RE = re.compile(
+    r"\bbox[ \t]*#?[ \t]*\d+"
+    r"|\bp[ \t.,;:/_-]{0,3}[o0][ \t.,;:/_-]{0,3}b(?![a-z])[ \t\xa0.,;:_-]{0,4}"
+    r"(?:(?:no|num|number)\b\.?[ \t\xa0]*)?#?[ \t\xa0]*\d+",
+    re.IGNORECASE,
+)
 _RESIDUAL_EMAIL_RE = re.compile(
     r"[A-Za-z0-9]{2}[ \t]?@[A-Za-z]{2}|[A-Za-z0-9]{2}@[ \t]?[A-Za-z]{2}"
     r"|(?<!\S)@[ \t]?[A-Za-z][\w-]*[ \t]?\.[ \t]?[A-Za-z]"

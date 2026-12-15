@@ -2817,7 +2817,7 @@ def test_the_planning_rate_table_matches_the_per_event_totals() -> None:
 
     Predict sums to **$12.57 an event** and evaluate to **$12.07**: the claude-code
     cells as measured and anchored, the codex cells at the 90th percentile of the
-    gpt-6.1-sol cells re-priced at gpt-6.2-astra's rate, the gemini cells at
+    gpt-6.1-sol cells re-priced at gpt-6.3-astra's rate, the gemini cells at
     Carbon's measured cells doubled for its 2026-12-01 rate.
     Pinning the sums rather than only the columns means a re-anchor of the table
     lands here as a visible test edit instead of silently re-pricing every plan.

@@ -394,7 +394,7 @@ def test_a_model_whose_name_extends_another_priced_model_is_scrubbed_whole() -> 
 def test_every_engine_default_model_is_scrubbed_whole() -> None:
     """The model each engine runs today is masked as one token.
 
-    A dotted id (``gpt-6.2-astra``) shares its head with an earlier id of the
+    A dotted id (``gpt-6.3-astra``) shares its head with an earlier id of the
     same family (``gpt-6-astra``) without extending it, so the prefix walk
     above does not reach it; this names the live defaults directly.
     """

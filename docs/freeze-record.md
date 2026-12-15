@@ -25595,3 +25595,848 @@ freeze commit is recorded here.
   close is pending, so it is run once the carrying merge has stamped the
   registry, and a dated follow-up entry quotes it before any `proc-v26`
   window figure is quoted outside the committed board.
+- **Readings the `proc-v27` entry owes, recorded 2026-12-10.** No rule moves
+  here. The `proc-v27` entry (dated 2026-12-10), carried to `main` by
+  `promotion/2026-12-10` (merge `6dfeff004`, registry stamped by
+  `f62aedf5f`) and tagged `prereg/proc-v27`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of a `proc-v26` window is quoted
+  outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `f62aedf5f` (`2026-12-10T23:42:49Z`).
+
+  **`proc-v27` closes `proc-v26`.** `uv run fedcourts successor-disclosures
+  --closed proc-v26 --successor proc-v27` prints:
+
+  ```
+  successor proc-v27 closes proc-v26 at 2026-12-10T23:42:00+00:00
+    closed proc-v26 claude-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    closed proc-v26 codex-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    closed proc-v26 gemini-baseline: 19 counted event(s) — 2 resolved, 17 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3: 3 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295: 3 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d: 3 grading(s), 0 at or after the instant
+  ```
+
+  At the stamped instant, `2026-12-10T23:42:00Z`, each of the three
+  `proc-v26` predictor windows holds 19 counted events, 2 of them resolved
+  at the close and 17 pending. The window was open for under three days,
+  from `2026-12-08T00:43:44Z`. No split event prints. Each of the three judges'
+  lines prints 3 gradings, none of them at or after the instant. No successor-counted line prints: no SCOTUS predict round had
+  run on `main` under a `proc-v27` digest at this read.
+- **The Solicitor General's invited brief is read under the filer's full
+  name, "United States of America"; recorded 2026-12-14.** A
+  **provisioning-cutoff** change with a harness boundary, recorded ahead of
+  the promotion that carries it.
+
+  **Why.** On 25-1002 (`scotus/73281042`) the Court invited the Solicitor
+  General's views on 2026-06-22, and the brief was entered on 2026-11-24 as
+  "Brief amicus curiae of United States of America filed." with a `Main
+  Document` link. The entry anchor (`cert_signals.is_sg_invited_brief_entry`)
+  admitted only "as …", the filing verb, a parenthesis, punctuation or the
+  end of the text after "United States", so "of America" ended the reading.
+  No `sg-invited-brief` row was stored, `sg_brief_filed` stayed null and the
+  sg-brief moment did not open. Two predictors flagged the missing brief on
+  `evt-petition-disposition` in predict run `20261213T030909Z`: one took the
+  recommendation from the parties' supplemental briefs and the other read the
+  docket-linked filing itself, so the cells of one event did not share a
+  record. The petition is distributed for the conference of 2027-01-08.
+
+  **What moved.** One reading, the shared anchor's. After "United States" it
+  takes an optional "of America", and the lookahead that follows is the one
+  it was: the filer's name must still be followed by "as …", the verb, a
+  parenthesis, punctuation or the end of the text. A longer name that opens
+  with the full one ("United States of America Chamber of Commerce") is
+  therefore still another filer, as "United States Conference of Catholic
+  Bishops" is. The word "amicus" and a filing verb are required as before,
+  so the United States of America as a party is not read. The merits arm's
+  own caption, the one that names the supported side straight after the
+  filer, takes the same optional words and is otherwise as it was. Three
+  readers share the anchor and move together:
+  - `cert_signals.sg_invited_brief_position`, and with it the
+    `sg-invited-brief` document, whose bounds (after the invitation, before
+    the first disposition entry, first in docket order, the `Main Document`
+    link alone) are unchanged;
+  - `cert_signals.sg_brief_date`, the date the live poll latches as
+    `sg_brief_filed` and the sg-brief moment (`evt-brief-sg-disposition`)
+    opens at, and the trigger a placed cell of that moment is checked
+    against;
+  - the merits arm's `is_united_states_merits_amicus_entry`, under the
+    anchor or its own caption, for `merits-amicus-united-states` and for the
+    cut of a brief the Clerk marks "(as to No.)" for another member of a
+    consolidated group.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v27` with the six digests `84c0816f…`
+  (claude-baseline), `98ce207b…` (codex-baseline), `ad5fae7b…`
+  (gemini-baseline), `851a7742…` (claude-judge), `3213d55c…` (codex-judge)
+  and `31d0cf92…` (gemini-judge), and the six `ai-watchlist-v1` digests,
+  identical with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a predict cell reads under unchanged digests, and opens a moment the
+  anchor had left unopened. It is composition, not a cut. The pooled default
+  and the paired figure keep both sides and list each engine's `n` before and
+  after. It cuts only a figure that reads its own effect.
+  - **The registry row** is `sg-invited-brief-full-filer-name`: every
+    predictor, reach `all`, since the anchor serves a cert cell on an invited
+    petition, a merits cell on a granted docket, and a replay cell placed on
+    the sg-brief trigger. It is **gradual**: the date latches at the docket's
+    next live poll, and a stored row appears only when the case's documents
+    are next fetched, which the live document-freshness pass does for an
+    undecided predict-relevant docket whose stored set no longer matches the
+    selection. It is registered **pending** in this change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration, and its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket was polled and its documents fetched again stages no such
+    brief, so the after-side `n` is an upper bound on exposure.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/sg_brief_filer_census.py`, run on 2026-12-14 with the change
+  and again without it, read-only over blob
+  `028ec8462ff589d3ead7031036829b4737ebbe3fd65cbd2a2402384da2666997` (newest
+  pull 2026-12-14, newest stored snapshot row 2026-07-13; `main`'s pointer at
+  `330a07f33`) with payloads from the per-case content store, each docket
+  read alone at its latest snapshot.
+  - Of the live-polled SCOTUS dockets with a dated invitation or a dated cert
+    grant, 1,421 were read, none without a snapshot. Without the change 164
+    locate an invited brief and 134 store the United States' merits amicus
+    brief; with it, 170 and 135.
+  - **Six invited briefs under the full name**: 17-936, 17-1237, 17-1686,
+    18-581, 19-648 and 25-1002. Only 25-1002 posts a `Main Document` link
+    and only 25-1002 has no cert disposition; its snapshot is dated
+    2026-12-13 and its row was last pulled 2026-12-12. The other five were
+    denied between 2019-01-07 and 2021-06-28 and their entries carry no
+    link, so no document is stored for them and no moment opens on a decided
+    petition.
+  - **One merits amicus brief under the full name**, on 24-7351
+    (`scotus/72486825`), decided 2026-05-28.
+  - Three dockets carry an amicus brief entry opening on the full name that
+    is read by neither reader with the change: 17-1107, 17-1174 and 17-1229.
+    Read one by one on 2026-12-14: all three are granted dockets decided in
+    2019 and 2020 whose entry posts no `Main Document` link, so the merits
+    arm has nothing to store. No docket carries the full name under the
+    supported-side caption, so that half of the change moves no docket in
+    the census.
+  - On no docket does a full-name entry stand ahead of a short-name entry
+    the readers took before: every docket counted without the change is
+    counted with it from the same population, and the seven added are
+    dockets that located nothing.
+
+  **The cells already run.** On `main`, 25-1002 holds three cells of
+  `evt-petition-disposition` from run `20261213T030909Z`, provisioned after
+  the brief was filed and without it: under-conditioned, not leaked, and
+  re-owed by no current rule. Its earlier cells, three of the same event
+  from July 2026 and six of `evt-order-cvsg-disposition` from August and
+  September 2026, predate the brief and lost nothing. Its open
+  `evt-order-call-for-response-disposition` holds no cell. No cell is
+  committed for 24-7351, which was decided before it was forecast. What
+  becomes of the three under-conditioned cells is not decided by this entry.
+
+  **What a post-change cell reads.** On 25-1002 the next live poll latches
+  `sg_brief_filed` as 2026-11-24 and opens `evt-brief-sg-disposition`, and
+  the documents pass stores the brief as `sg-invited-brief`. The moment is
+  conference-bounded: over the stored snapshot,
+  `cert_signals.conference_sat_since` reads false for every run day through
+  2027-01-07 and true on 2027-01-08, so a round before the conference places
+  the moment's cells and a round on or after it refuses them. The latch and
+  the document fetch are separate passes, so a cell placed between them
+  would be a cell of the brief's own moment without the brief.
+
+  **A late mint, and what it does to the cells.** The event is minted weeks
+  after the date it opens at, because the anchor did not read the entry
+  until this change. Its cells are placed at the day after the brief,
+  2026-11-25, and run no earlier than the carrying promotion, so their lag
+  is at least 19 days and at most 43. They are a lag outlier among sg-brief
+  cells for a harness reason, and a figure over sg-brief cells reads this
+  docket beside its `context_lag_days`.
+  - The docket moved inside that lag: both parties filed supplemental
+    briefs on 2026-12-08 and 2026-12-09, and the petition was distributed
+    on 2026-12-09 for the conference of 2027-01-08. A forward cell retrieves
+    without restriction and can read all of it, so on these cells the
+    `relist-increment` claim observes a distribution already docketed. The
+    banked probability on this docket may not later be read as skill.
+  - A difference between these cells and the `evt-petition-disposition`
+    cells of 2026-12-13 does not measure what the brief adds: of those three,
+    one read the brief from the docket link and one took its recommendation
+    from the supplemental briefs.
+  - The missed-forecast monitor reads the event from its `opened_at`. If
+    the carrying promotion or the latching poll lands on or after 2027-01-08
+    with the petition pending, the event is minted and every cell refused,
+    and at resolution the monitor reports it **missed**, though no round
+    before the carrying merge could have placed it. That over-report is
+    the monitor's documented direction. `MOMENT_FIRST_FORECAST_UTC` is per
+    moment and gains no instant for it; the only close is the maintainer's
+    acknowledged list. If the petition is disposed of before the latch, no
+    event is minted and the monitor is silent.
+
+  **What the change does not reach.** A full-name
+  entry with no `Main Document` link dates the moment and stores nothing, as
+  a short-name one does. A decided docket's stored set is fetched again by
+  no standing pass, so 24-7351's brief is stored only if a pass that reads
+  decided dockets reaches it.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no committed figure re-scores. One moment's date moves from null to
+  2026-11-24, on 25-1002, and that one event, of up to three cells, joins
+  the sg-brief population once graded. No skill movement is predicted, and a movement in
+  **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** None is added: `predict.md` names the staged
+  document and not the filer's spelling.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run pytest tests/test_document_coverage.py
+    tests/test_merits_amicus.py -k "invited_brief or united_states"` is
+    green;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, after the live pass has polled the docket
+    and fetched its documents again, `uv run python -c "from fedcourtsai
+    import corpus; from fedcourtsai.config import get_settings; s =
+    get_settings(); cm =
+    corpus.connect_readonly(corpus.corpus_db_path(s.corpus_root),
+    backend=s.corpus_backend); conn = cm.__enter__(); c = 'scotus/73281042';
+    print(sorted(d.kind for d in corpus.documents_for_case(conn, c)),
+    conn.execute('SELECT sg_brief_filed FROM cases WHERE case_id = ?',
+    (c,)).fetchone()[0], [r[0] for r in conn.execute('SELECT event_id FROM
+    events WHERE case_id = ?', (c,))])"` lists `sg-invited-brief`, prints
+    `2026-11-24` and lists `evt-brief-sg-disposition`, quoted beside the
+    `fedcourts corpus-info` vintage, or, where the petition was disposed of
+    before the poll latched the date, the stored row and the date alone are
+    the check and no event is listed;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('sg-invited-brief-full-filer-name' in {b.name for b in H})"`
+    prints `True`.
+- **A predict cell also stages the docket an order consolidates its own with
+  by number; recorded 2026-12-14.** A **provisioning-cutoff** change with a
+  harness boundary, recorded ahead of the promotion that carries it. No
+  rule, prompt or digest moves. It extends the 2026-11-06
+  `vided-amicus-related-dockets` and 2026-11-18 `vided-party-related-dockets`
+  entries, which are not otherwise edited.
+
+  **Why.** In predict run `20261211T230444Z` the `claude-baseline` cell of
+  `evt-order-judgment` on 26-348 (`scotus/9026000348`) flagged that its
+  `vide_links` were empty and no `record/related/` was staged. Read on
+  2026-12-14 from the content store, where both dockets were last polled on
+  2026-12-12: the docket's entry of 2026-12-11 grants its petition, says the
+  petition in No. 26-304 is granted, and says the cases are consolidated;
+  26-304 (`scotus/9026000304`) carries the mirror entry. Neither docket
+  lists a `RelatedCaseNumber`. The entry ends `VIDED` but names no filing, so
+  it keys nothing (`pipeline.vided.vided_keys` answers `None` on both), and
+  the two petitions come from different courts of appeals, so no party key
+  could tie them. The Clerk's notice naming the lead docket
+  (`pipeline.documents.consolidation_lead`) was on neither docket as polled,
+  and it routes a member's filings, not a cell's related dockets.
+
+  **What moved.** `pipeline.vide_links.consolidated_docket_numbers` reads
+  the placed payload's proceedings entries, in the order entered, for an
+  order that consolidates the docket with others by number, in either of two
+  wordings. Where an entry says "cases are consolidated", the members are
+  the petition numbers (two-digit Term, a dash, the serial) that "in No." or
+  "in Nos." introduces ahead of that clause. Where it says "consolidated
+  with No.", they are the numbers that follow, unless the words before it
+  carry "no longer", "not", "motion" or "filed". An entry that says "no
+  longer consolidated with No." severs: a number it names is taken back out.
+  The docket's own number, a repeat, and a number the payload already links
+  as `Vide` are skipped. A predict cell's related read (`provision-snapshot`,
+  `local-cascade`, the `casestore` backend included) resolves those numbers
+  through the live index and stages each as it stages a link, cut and
+  redacted by `provision.place_related` unchanged. They are read after the
+  `Vide` links and before the VIDED candidates, inside the unchanged
+  four-docket bound (`MAX_RELATED_DOCKETS`), and a VIDED read skips a docket
+  already read this way. The `related.json` row reads `relation:
+  "consolidated"` with a null `shared_briefs`, and a number with no live row
+  or no stored snapshot is still recorded with its `reason`. The read is of
+  the **placed** payload, so a cell placed before the order's entry does not
+  see it, and one placed before a severance still reads the docket.
+
+  The order is the Court's and the number is the Court's, which is a
+  stronger tie than a shared filing. It is still a reading of prose. The
+  reader asks nothing about a grant and nothing about what kind of number
+  follows "in No.": a number so introduced that is not a member's would be
+  recorded as one, and staged where a live docket carries it.
+
+  No prompt byte and no registry field other than the boundary row moves, so
+  no digest moves: `uv run fedcourts process-digest --all` prints `proc-v27`
+  and the six SCOTUS digests the `proc-v27` entry lists, with and without the
+  change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change adds to
+  what a predict cell reads under unchanged digests. It is composition, not a
+  cut: the pooled default and the paired figure keep both sides and list each
+  engine's `n` before and after. It cuts only a figure that reads its own
+  effect. One thing moves for a figure that selects `vided-amicus` or
+  `vided-party` rows across this boundary: a companion an order also names
+  reads `consolidated` after it, and a `consolidated` row read first can take
+  the room a VIDED candidate had under the four-docket bound.
+  - **The registry row** is `consolidating-order-related-dockets`: every
+    predictor, reach `granted dockets`, which is where the census below
+    found every such order; the reach is a printed scope, and nothing in the
+    read conditions on a grant. It is **not gradual**: the read is of the
+    cell's own placed payload, and the companion is resolved through the
+    live index as a `Vide` link is, with no column to back-fill. It is
+    registered **pending** in this change's own PR (`fedcourts
+    register-boundary`), under the 2026-10-14 merge-stamping declaration, and
+    its `merge` and `at` stay null until the promotion merge that carries it
+    to `main` stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge. A
+    figure reading its own effect selects its cells by a `consolidated` row
+    in `related.json`. The after-side `n` counts every cell after the merge
+    and is a large upper bound on exposure: the census finds the order on 30
+    of 1,292 granted dockets and on no cert-stage docket.
+
+  **The population.** `CHECK_SUMMARY=<file> uv run python
+  scripts/checks/consolidating_order_census.py`, run on 2026-12-14, read-only
+  over blob
+  `028ec8462ff589d3ead7031036829b4737ebbe3fd65cbd2a2402384da2666997` (newest
+  pull 2026-12-14, newest stored snapshot row 2026-07-13; `main`'s pointer
+  that day) with payloads from the per-case content store, reading each
+  docket's latest snapshot, whose own date is later than the blob's newest
+  snapshot row.
+  - Of the live-polled SCOTUS dockets of Terms 17 to 26 with a dated cert
+    grant, 1,292 were read, none without a snapshot. **123** carry an order
+    consolidating them with another docket by number that no later order
+    severs. On 93 of those the read adds nothing to the `Vide` links the
+    latest snapshot lists. **30 name a docket their latest snapshot does not
+    link**: 2 of Term 17, 11 of Term 19, 1 of Term 20, 4 of Term 21, 5 of
+    Term 22, 2 of Term 23, 2 of Term 24, 1 of Term 25 and 2 of Term 26. Every
+    docket so named has a live row. Only 26-304 and 26-348 await a merits
+    judgment, read from the same blob's `merits_judgment`, `merits_decided`
+    and `merits_terminated` columns.
+  - Six more dockets carry a consolidating order and a later severing one,
+    read from the same snapshots: 19-465 and 19-518, 19-508 and 19-825, and
+    20-1199 and 21-707. They are outside the 123, and a cell placed between
+    the two orders would read the other docket.
+  - One number the reader does not take, seen in this census: the grant
+    order on 19-715 and 19-760 stays a court of appeals' mandate and gives
+    that court's case as "case No. 19-1540", a number shaped as a
+    petition's. It is why the first wording reads only a list that "in"
+    introduces. 19-760's order names 19-715 as granted and is among the 30;
+    19-715's names no other petition, so its cell reads nothing new.
+  - The latest snapshot is read, so a docket the Court linked after its
+    grant counts as linked though a cell placed at the grant would have read
+    the order alone. No pair was read by hand beyond 26-304 and 26-348 for
+    whether the two are companions; the tie is the Court's own order.
+  - Of the live-polled dockets with no grant date that were ever
+    salience-selected or queued for a forecast, 2,986 were read, none
+    without a snapshot, and none carries such an order. The other
+    live-polled dockets with no grant date were not read.
+
+  **The cells already run.** On `main`, 26-304 and 26-348 each hold three
+  cells of `evt-order-judgment` from run `20261211T230444Z`, provisioned
+  without the companion and before the boundary on the side test. They are
+  under-conditioned, not leaked, and re-owed by no current rule; no predictor
+  is re-planned on an event that already holds its cells. On these two
+  dockets the read first reaches a cell at the next merits moment.
+
+  **An executed read.** At this change's commit, with the blob above, `uv run
+  fedcourts provision-snapshot --court scotus --docket 9026000348 --event
+  evt-order-judgment` into a scratch data root places the cell at its
+  2026-12-11 snapshot and prints `related (26-304 [consolidated])`, and its
+  `related.json` holds one row: `26-304`, `consolidated`, staged, cut to
+  2026-12-12.
+
+  **What the change does not reach.** An order that consolidates cases
+  without naming a number, one that names its members without "No." (an
+  order treating two applications as petitions lists them in parentheses),
+  a consolidation worded another way, an application number (`26A123`), and
+  a companion granted the same day without consolidation are not read. A
+  member the order names only after its consolidating clause is not read. A
+  cell placed before the order reads nothing new, which on the census is
+  every cert-stage cell. `context.vide_links` still lists the Court's own
+  links alone, so the leaderboard's linked stratum is unchanged and files
+  such a docket as unlinked.
+
+  **What does not move.** No base rate re-prices, no membership rule moves,
+  no moment's date moves and no scored figure moves. No skill movement is
+  predicted, and a movement in **either** direction across this boundary may
+  not be read as a model effect.
+
+  **The amendment debt.** One is added, beside the `vided-party` sentence
+  the 2026-11-18 entry owes. The predict prompt names two relations, `Vide`
+  and `vided-amicus`; `consolidated` is a third it does not name, so until
+  the sentence lands a cell meets a staged docket whose relation the prompt
+  does not describe. Two of its statements are narrower than the read now
+  made: that an absent `record/related/` means the docket links none and no
+  shared brief was found, and that a missing corpus index shows as a `Vide`
+  row's `reason`, which a `consolidated` row can now carry alone. Naming the
+  relation moves the three predictor digests and is owed to the next
+  re-bless.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run pytest tests/test_related_dockets.py -k
+    "consolidat or severance or order"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - where the corpus is pulled, `FEDCOURTS_DATA_ROOT=<scratch> uv run
+    fedcourts provision-snapshot --court scotus --docket 9026000348 --event
+    evt-order-judgment` prints `26-304 [consolidated]` on its `related` line,
+    for as long as the Court has not linked the two as `Vide`, quoted beside
+    the `fedcourts corpus-info` vintage and the docket's own
+    `last_live_polled`;
+  - on `main` once the promotion's record commit has landed, `uv run python
+    -c "from fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('consolidating-order-related-dockets' in {b.name for b in H})"`
+    prints `True`.
+
+- **`proc-v28`, the Codex pair moves to `gpt-6.3-astra`; recorded
+  2026-12-14.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`), to be tagged **`prereg/proc-v28`**. Registered under
+  the merge-stamped rule, so its counting instant, its four bless moments and
+  the two window edges it moves (one close, one open) are the carrying
+  merge's committer time. One
+  engine's default model changes, so the two SCOTUS Codex digests move, and
+  the evaluate prompt asks for the judge's retrieval note in a paragraph of
+  its own (the entry recorded 2026-12-15 below), so the three judge digests
+  move; the claude and gemini predictor digests are carried under their
+  `proc-v27` blessings. The predict prompt is not edited. No harness
+  boundary is registered here: the label is the boundary. No committed
+  prediction or grading is re-stamped, no window is revoked, and no scored
+  value is recomputed.
+
+  **What changes.**
+  - *The Codex pair's model.* `pricing.DEFAULT_MODELS["codex"]` moves from
+    `gpt-6.2-astra` to `gpt-6.3-astra`, which `codex-baseline` and
+    `codex-judge` both run. Its `MODEL_RATES` row is $8 / $40 per million
+    input / output tokens with cached input at $0.40, the same as
+    `gpt-6.2-astra`'s row.
+  - *The Codex CLI pin.* `engines/codex` moves from 0.174.0 to 0.177.4, the
+    first release found whose bundled model catalog carries `gpt-6.3-astra`
+    (0.175.0, 0.176.1 and 0.177.0 were read and do not; 0.177.1 and 0.177.3
+    were not read). The pin is not a digest input; it is disclosed here
+    because the CLI ships its own per-model instructions and context
+    settings, which a cell under this label runs with. At 0.174.0 the id is
+    unknown to the catalog and the CLI falls back to generic model settings
+    with a different tool surface, so the model cannot move without the pin.
+    The 0.177.4 catalog gives `gpt-6.3-astra` the same 272,000-token context
+    window, the same default reasoning level (`low`) and the same code-mode
+    tool surface as `gpt-6.2-astra`, and a shorter bundled instruction
+    text. It also offers a `persistent` reasoning level that
+    `gpt-6.2-astra` is not offered; no cell sets a reasoning level of its
+    own, so no cell runs with it.
+  - *The AI-watchlist slice's Codex actors stay on `gpt-6.2-astra`.*
+    `codex-trial` and `codex-trial-judge` now name `gpt-6.2-astra` in the
+    registries rather than taking the engine default, so their digests are
+    the ones `ai-watchlist-v1` blessed and the slice's label does not move.
+    A promotion carries one new label, and this one carries the SCOTUS
+    docket's; the slice's move to `gpt-6.3-astra` is its own later label.
+    Those two actors do run on the new CLI release under their unchanged
+    digests. The catalog row 0.177.4 bundles for `gpt-6.2-astra` was compared
+    with 0.174.0's: its instruction text, context window, reasoning levels
+    and tool mode are identical, and only its menu description and ordering
+    priority differ. What the CLI itself sends around that row does differ,
+    for either model: the three goal tools are no longer declared among the
+    `exec` tool's builtins, the bundled skills are listed by name without
+    their descriptions, and a short note of deferred tool namespaces is
+    added. The local cascade, which the trial rehearsal runs through, now
+    runs an actor on the model its registry entry names, so a rehearsed
+    `codex-trial` cell runs `gpt-6.2-astra` as a production one does.
+  - *Unchanged.* The predict prompt, the tool manifest, the claude and
+    gemini pairs' models and CLI pins, and the Codex planning rates. The
+    evaluate prompt changes only as the entry recorded 2026-12-15 below
+    says.
+
+  **Why.** `gpt-6.3-astra` was released on 2026-12-11 as its vendor's
+  flagship, and the maintainer chose on 2026-12-14 to move the Codex pair to
+  it, as at `proc-v24`. No score motivates the move, and no back-test
+  comparison of `gpt-6.2-astra` against `gpt-6.3-astra` preceded this
+  registration.
+
+  **Pre-registered.** No direction of skill movement is predicted for
+  `codex-baseline`. Across this label it changes model and CLI release
+  together, so a movement in its window is not split between them.
+  `claude-baseline` and `gemini-baseline` do not change, and their
+  `proc-v27` windows stay open across this label's instant: from it on, a
+  cell of theirs is stamped `proc-v28`, the current label, and counts in the
+  window named `proc-v27` that holds its digest. An event open at
+  the instant keeps the `codex-baseline` forecast it has: the `proc-v27`
+  Codex window closes and is not revoked, so nothing is re-owed, and that
+  event's counted Codex cell is a `gpt-6.2-astra` one beside claude and
+  gemini cells of the same days. The judge-authored grades
+  (`reasoning_quality`, `predicted_reasoning_quality`, and a claim a judge
+  grades) from `codex-judge` are made by a different grader model from this
+  label on, one more that its series pools, so a comparison of that judge's
+  per-rubric readings on either side of this label compares graders as well
+  as candidates. `gpt-6.2-astra`'s Codex window will have run from
+  `2026-12-10T23:42:00Z` under the digest `98ce207b…` and from
+  `2026-11-18T22:03:05Z` under the model.
+
+  **What is not verified at registration.** No cell has run on
+  `gpt-6.3-astra` under this project's sign-in and pinned CLI. That the
+  model is served to Codex CLI 0.177.4 on the production sign-in, and at
+  what rate limit, is owed to the codex `engine-actions-smoke` and
+  `engine-smoke` legs of the `integration-test` suite, run from `staging` or
+  the promotion candidate before the carrying merge, and to the
+  `served_models` their usage records. A leg that shows the id unserved
+  means this label is re-registered without the model move before it is
+  carried. The model id and its rate are first-party: both were read on
+  2026-12-13 and 2026-12-14 from the vendor's model and pricing pages, and
+  the id again from the 0.177.4 package's bundled catalog. Those pages bill
+  a request of more than 272,000 input tokens at twice the rate, for
+  `gpt-6.2-astra` as well; the rate row does not carry that tier, and the
+  CLI's 272,000-token context window for both models is why no cell request
+  is expected to reach it. Whether any recorded cell did is not measured.
+  Checked locally at 0.177.4, against the same checks at 0.174.0: the four
+  protected sandbox paths are the same four and the sandbox starts in the
+  cell posture; the exec-policy rules still forbid `pip install`; `codex
+  login --with-api-key` does not echo the key; a request the CLI builds for
+  `gpt-6.3-astra` through a custom provider names the model and reasoning
+  effort `low`; and the code-mode literals the retrieval parser keys on are
+  present unchanged, the surface differing only in that the three goal
+  tools moved out of the `exec` tool's declared builtins. A real rollout's
+  item shapes are owed to the same smokes.
+
+  **What it costs.** The rate does not move, so the Codex planning rates
+  stay at $3.00 a prediction and $2.20 a grading run. Those rows remain the
+  projection from `gpt-6.1-sol` cells that `proc-v24` registered and are not
+  re-anchored here. `gpt-6.2-astra`'s own recorded cells sit below them: at
+  `origin/main` `7da80ccd3`, the `usage.json` records naming the model hold
+  150 `codex-baseline` runs at a mean of about $1.45 (90th percentile about
+  $1.84, one run above $3.00) and 84 `codex-judge` runs at about $1.22 (none
+  above $2.20), counted or not. `gpt-6.3-astra` has no measured cell;
+  whether it spends tokens as `gpt-6.2-astra` did is not known, and its
+  shorter bundled instructions alone move the input count of every request.
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run python -c "from fedcourtsai.process_version import
+    CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v28`, and `uv run
+    fedcourts process-digest --all` prints `proc-v28` beside all six SCOTUS
+    actors (the label a cell is stamped with, not the label that blessed its
+    digest), the four new digests below for `codex-baseline` and the three
+    judges, the other two digests byte-equal to the *Before* column
+    below, and the six `ai-watchlist-v1` rows unchanged;
+  - on the first predict run's collect PR after the carrying merge that
+    holds a Codex cell, a `codex-baseline` `prediction.json` carries
+    `"model": "gpt-6.3-astra"` with the `proc-v28` digest below and its
+    `usage.json` lists `gpt-6.3-astra` alone in `served_models` with
+    `engine_version` `0.177.4`, and on the first evaluate run's the same
+    holds for `codex-judge`;
+  - on the first `codex-trial` cell after the carrying merge, `usage.json`
+    lists `gpt-6.2-astra` alone in `served_models`;
+  - the first `gpt-6.3-astra` `codex-baseline` cell's `retrieval_log.json`
+    holds tool calls, shell and manifest calls among them as the 0.174.0
+    cells' logs do, and so does the first `codex-trial` cell's on 0.177.4: a
+    rollout shape the parser stopped recognising would read as an empty log,
+    not as an error.
+
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v28` was run on 2026-12-14 over `staging` at `3787f7224` with
+  `proc-v27` stamped, which moved the two Codex digests, and run again on
+  2026-12-15 over `staging` at `7f2991fe2` with the evaluate prompt's edit,
+  which moved
+  the three judge digests and replaced the first run's pending
+  `codex-judge` digest
+  (`sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f`,
+  which no merge carried and no cell was stamped with). Four digests move.
+
+  | Actor | Before | `proc-v28` |
+  | --- | --- | --- |
+  | `claude-baseline` | `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` (`proc-v27`) | unchanged (carried) |
+  | `codex-baseline` | `sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263` (`proc-v27`) | `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` (new) |
+  | `gemini-baseline` | `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` (`proc-v27`) | unchanged (carried) |
+  | `claude-judge` | `sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165` (`proc-v27`) | `sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6` (new) |
+  | `codex-judge` | `sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d` (`proc-v27`) | `sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305` (new) |
+  | `gemini-judge` | `sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f` (`proc-v27`) | `sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031` (new) |
+
+  **What was made under the retiring digests.** At `origin/main` `7da80ccd3`
+  (`2026-12-14T12:07:33Z`), 15 committed files under `data/cases` name the
+  `proc-v27` `codex-baseline` digest and 42 name the `proc-v27` `codex-judge`
+  digest. Those cells, and any made between that read and this label's
+  instant, count in the `proc-v27` Codex window. An evaluator digest records
+  and never partitions, so `codex-judge`'s series pools across this label.
+  The `proc-v27` `claude-judge` and `gemini-judge` digests retire at this
+  label too, and the entry recorded 2026-12-15 below counts their files.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the two digests
+  the first run registered, and **5831** files there carry a
+  `process_version` stamp. The entry recorded 2026-12-15 below gives the
+  same count for the four digests the label blesses.
+
+  **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
+
+  | Predictor | Label | Opens | Closes |
+  | --- | --- | --- | --- |
+  | `claude-baseline` (`84c0816f…`) | `proc-v27` | `2026-12-10T23:42:00Z` | open (unchanged) |
+  | `codex-baseline` (`98ce207b…`) | `proc-v27` | `2026-12-10T23:42:00Z` | this label's instant (was open) |
+  | `gemini-baseline` (`ad5fae7b…`) | `proc-v27` | `2026-12-10T23:42:00Z` | open (unchanged) |
+  | `codex-baseline` (`d1051d50…`) | `proc-v28` | this label's instant | open (new) |
+
+  Earlier windows keep the closes earlier labels gave them, and the registry
+  holds 58 windows where it held 57, three of them the `ai-watchlist` slice's.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v27 --successor proc-v28` finds no closed `proc-v27` window while the
+  close is pending, so it is run once the carrying merge has stamped the
+  registry, and a dated follow-up entry quotes it before any `proc-v27`
+  Codex window figure is quoted outside the committed board. Its split-event
+  line will print 0 whatever happened and is not a count of mixed-model
+  events: only `codex-baseline`'s window closes, a predictor holds one
+  counted cell an event, and the open claude and gemini windows run beside
+  both Codex windows. The figure that counts them is the closed `proc-v27`
+  `codex-baseline` line's events pending at its close, each an open event
+  whose counted Codex forecast is a `gpt-6.2-astra` one. The reverse case, an
+  event whose `proc-v27` Codex attempt failed or never ran and whose Codex
+  cell is then a later `gpt-6.3-astra` one beside earlier claude and gemini
+  cells, is in the successor-counted line's four buckets, which that entry
+  quotes too.
+- **A post-office box named by its three initials is withheld, and counted
+  where it is not; recorded 2026-12-15.** A **provisioning** change with a
+  harness boundary, recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261215T030632Z`, that the
+  staged petition of `scotus/9026000751` (`evt-petition-arrival-disposition`)
+  kept a self-represented petitioner's post-office box and its city, state
+  and ZIP code on its cover page and that page's repeat, while its manifest
+  row read `contact_residuals: 0`. Read from the content store: the filing
+  writes the box as the three initials and a number, with the city, state
+  and ZIP code behind it on the same line. The shape pass read a box by the
+  word `Box` alone, the docket's own box value is spelled with that word and
+  so did not match the abbreviation, and the `box` residual shape read the
+  word too, so nothing reported the miss.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
+  `contact_residuals`):
+  - **The shape pass reads a box by its initials and a number**, as a
+    pattern of its own beside the box pattern, which is unchanged, so what
+    was withheld before is withheld still. The initials are capitals (the
+    `O` read as a zero too), plain or each with its dot and an optional
+    blank; a colon may follow, and the number is read as the box pattern
+    reads it. As a box, the match takes the city line below it and the rest
+    of a one-line address behind it.
+  - **The value pass reads a docket's box value under the initials**, plain
+    or dotted and in either case, keyed on the box's own number (its first
+    token carrying a digit) where that has four or more letters and digits.
+    A value that goes on to the city is read under the initials by the
+    number alone.
+  - **The `box` residual shape counts the initials and a number** in any
+    case, with blanks or marks between the initials and a mark, a dash or
+    `No.` before the number. Like every residual shape it withholds nothing
+    and is read on the opening and closing alone.
+  - **Not withheld**: the initials in lower case, set apart by a comma, a
+    dash or a blank alone, plain with a dot after them, or with `No.` or a
+    spaced dash before the number. The detector counts each on the opening
+    and closing; a line break between the initials and the number is read by
+    neither.
+  - **Withheld beyond a filer's block**: the same initials standing for
+    something else before a number, a place of birth and its year or a
+    survey's point of beginning written with its dots.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v28` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte for byte the same with
+  and without the change.
+
+  **The executed check.** `scotus/9026000751`, read from the production
+  content store on 2026-12-15 (its latest live snapshot and its five stored
+  documents; the row's own `last_pulled` is null, and the petition was
+  fetched 2026-12-14), through `unrepresented_sides`, `party_contact_values`
+  and `provision.staged_scrub`: at the parent the petition's scrub withholds
+  4 spans and reports 0 residuals, and 2 of its lines open on the initials
+  and a number; at this commit it withholds 6 spans, reports 0 residuals,
+  and 0 lines carry the form. This commit's detector, read over the parent's
+  scrub, counts 2 `box` residuals where the parent's counted none. The other
+  four documents are the same at both.
+
+  **The population**, over `main`'s corpus pointer (blob
+  `6c139ee1c95330075891920d54354b925eec5c82ea345dafc59b623bb8063dd6`, newest
+  pull 2026-12-15, newest snapshot row the index itself stores 2026-07-13)
+  with `scripts/checks/contact_scrub_residual_census.py --base` the parent:
+  of the 60,324 live-slice SCOTUS rows, 10,305 dockets are read as
+  self-represented and 24,543 of their documents are shape-scrubbed, each
+  shape-scrubbed at the parent too. The scrubbed text differs from the
+  parent's on 33 of them, across 68 lines, with 68 more spans and none
+  fewer. None of the 759 documents scrubbed by the value pass alone
+  differs. By the parent's own detector on the parent's scrub 872 documents
+  are recorded `contact_scrubbed: false`; at this commit 875 are, with 3
+  moving from `true` to `false` (the summary lane then withholds them) and
+  none the other way. Those 3 are the same text at both and move on the
+  widened `box` shape alone. Read with this commit's detector on both
+  scrubs, the documents flagged on their opening or closing are 900 at the
+  parent and 875 here, 50 and 20 of them on a `box` shape.
+
+  **What was read beside the census**, in the session that ran it, from the
+  masked shape (letters and digits replaced, the initials kept) of each of
+  the 68 lines that differ; the committed script reports none of these.
+  They fall in 41 shapes, all read: 49 lines carry the initials and a
+  number, alone, behind a street on the same line, or with a city, a state
+  and a postal code behind them, and 19 are the city line below one. No
+  line read is prose. The 20 documents still flagged on a `box` shape were
+  not read.
+
+  **What is in-sample.** The initials' spellings were set from the flagged
+  filing and the reviewers' synthetic cases before the run quoted here. A
+  first run on an earlier form of the pattern was stopped before it
+  reported, so no figure was read between the two.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-box-initials`: every predictor, reach
+    `self-represented dockets`, not gradual, since provisioning reads the
+    stored documents and the next cell provisioned on an affected docket
+    reads the change. It is registered **pending** in the change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration. Its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`); until then
+    it is left out of `process_version.HARNESS_BOUNDARIES`, so no cell has a
+    side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "initials or
+    scanned_caption"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9026000751 --event evt-petition-arrival-disposition`
+    writes `petition.txt` with `contact_replacements: 6` and
+    `contact_residuals: 0` on its manifest row, and `grep -ciE
+    '(^|[^a-z0-9])p\.? ?[o0]\.? ?b\.?[ :#-]*[0-9]'` over that file prints
+    `0`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-box-initials' in {b.name for b in H})"` prints `True`.
+- **The evaluate prompt asks for the judge's retrieval note in a paragraph of
+  its own, in `proc-v28`; recorded 2026-12-15.** A **prompt** change to where
+  and how firmly a judge is asked for a file it already owes beside its
+  grades, not to how it grades. The edit
+  moves the three SCOTUS judge digests, so it rides the pending `proc-v28`
+  label and the label is its boundary. No harness boundary is registered. No
+  committed prediction or grading is de-counted or re-stamped, and no scored
+  value is recomputed.
+
+  **Why.** A judge owes one `retrieval.md` for its cell every run, and
+  `gemini-judge` left it out of three cells in eight days (#3853). Read from
+  the committed ledger at `origin/main` `a2eaf4a3f` (`2026-12-15T15:07:24Z`):
+  of the judge cells whose run id is on or after `20261201` (a cell being a
+  judge-level directory holding the harness's `usage.json`), each of
+  `claude-judge`, `codex-judge` and `gemini-judge` holds 78; the `claude` and
+  `codex` judges' cells all carry `retrieval.md`, and 3 of `gemini-judge`'s
+  do not (`scotus/9526000800` `evt-motion-disposition` in run
+  `20261206T154339Z`, `scotus/9026000061`
+  `evt-order-call-for-response-disposition` in `20261208T154346Z`, and
+  `scotus/73277388` `evt-order-call-for-response-disposition` in
+  `20261213T154357Z`). All 78 of each judge's cells carry `tooling.json`.
+  The cut at 1 December is the issue's scope, chosen after the three were
+  seen. Over the whole ledger at the same commit each judge holds 375 such
+  cells; the `claude` and `codex` judges' all carry the note and 28 of
+  `gemini-judge`'s do not: 2 of 16 in August, 4 of 15 in September, 18 of
+  172 in October, 1 of 93 in November and the 3 of 78 above. Only the three
+  December cells were read for a cause; the November one wrote its
+  judge-level files outside the event's directory, and the 24 before it
+  were not read, so they are not attributed to the wording.
+
+  In each of the three, the harness-captured `retrieval_log.json` holds a
+  write of every other file the cell owes and no write of `retrieval.md` at
+  any path, and no corpus query, CourtListener call or web search; two of
+  the three rebuilt a candidate's statpack with `statpack-at`, which reads
+  the statpack's git history alone. The logs are derived from the engine's
+  transcript, so a write made inside a shell command would not show as one;
+  none of the logged shell commands names the file. The harness's settle
+  step found the file nowhere and flagged it; no harness step removed one. The prompt asked for the note at the end of a
+  long paragraph on rebuilding a candidate's statpack, while `tooling.json`
+  is asked for in a paragraph of its own that says "every run".
+
+  **What changes**, in `.github/prompts/evaluate.md` alone: the sentence
+  asking for `retrieval.md` opens a paragraph of its own and says the file is
+  written "every run, whether or not you looked anything up", and the
+  sentence on a cell that consulted nothing says the file is still owed. No
+  path, no field, no grading rule and no other sentence moves.
+
+  **What does not change.** `.github/prompts/evaluate-trial.md` is not
+  edited: it already asks for the note in its own paragraph, though without
+  the words "every run", and an edit would move the `ai-watchlist-v1` judge
+  digests, a second label in one promotion. No trial judge cell is
+  committed at `a2eaf4a3f`, so that prompt's wording is untested, and the
+  same edit is left for the slice's own next label. The harness check that flags a
+  missing judge-level file stays as it is, and the three cells above stay as
+  committed, each with its flag.
+
+  **Pre-registered.** No movement in any grade is predicted. An evaluator
+  digest records and never partitions, so each judge's gradings count on
+  either side of this label as before. The exposure is in the per-rubric
+  readings (`metrics/README.md`): each of the three judges starts a new
+  rubric and a new panel signature at this label with no grading under it,
+  and a pooled value spanning it is coverage, never a claimable figure.
+  Without this edit `claude-judge` and `gemini-judge` would have carried
+  their `proc-v27` rubrics across `proc-v28`; with it those two rubrics
+  close at the files counted below and whatever is graded before the
+  label's instant. That cost falls on two judges that never left the note
+  out, because the three share one prompt. The expected effect is on the note alone, and it is not
+  established: at three omissions in 78 cells, a short window with none is
+  weak evidence, and the reworded paragraph was not run before this
+  registration. The executed check is the effect check below.
+
+  **The registration.** `uv run fedcourts register-process --label proc-v28`
+  refuses a label already registered, so the label's pending rows were
+  removed from the registry on this change's branch and the command run
+  again over the edited tree (`staging` at `7f2991fe2`). It printed four
+  moved digests: `codex-baseline`'s, unchanged from the first run, and the
+  three judges', which the `proc-v28` entry's table now carries. At
+  `origin/main` `a2eaf4a3f` the count of committed files under `data/cases`
+  naming `sha256:<digest>` is **0** for each of the four, **0** for the
+  pending `codex-judge` digest this replaces, and **42** for each of the
+  three `proc-v27` judge digests, whose gradings, and any made between that
+  read and the label's instant, stand as recorded. **5840**
+  files there carry a `process_version` stamp. The six `ai-watchlist-v1`
+  digests and the three SCOTUS predictor digests are byte-equal before and
+  after the edit (`uv run fedcourts process-digest --all` on both trees).
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries it.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run fedcourts process-digest --all` prints the three
+    judge digests of the `proc-v28` entry's table;
+  - on `main`, 14 days of evaluate runs after the carrying merge, every
+    `data/cases/scotus/*/events/*/evaluations/gemini-judge/<run_id>/`
+    directory of a run id later than the merge that holds `usage.json` also
+    holds `retrieval.md`, and no `flags.json` there carries "the judge-level
+    retrieval.md is missing". The read reports the number of such cells
+    beside the result. None missing is "no omission seen in n cells" and
+    does not show the edit worked: the unedited prompt ran more than
+    100 cells in a row without one into mid-November. One such flag is the informative
+    outcome and is read as the earlier rate continuing.

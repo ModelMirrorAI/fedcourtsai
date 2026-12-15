@@ -962,16 +962,19 @@ could have been in force; that one is written under `alternative/` in the same
 directory, and a figure matching either build is not wrong. Where the command
 exits non-zero, grade against the committed pack and say so. When you grade a
 replay cell's base-rate use, the per-Term table is the surface it should have
-self-selected pre-cutoff rows from. Write **one**
-`retrieval.md` for this cell, at
+self-selected pre-cutoff rows from.
+
+Write **one** `retrieval.md` for this cell every run, whether or not you
+looked anything up, at
 `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/evaluations/$EVALUATOR_ID/$RUN_ID/retrieval.md`
 — your retrieval log: each corpus lookup (command + its `ranged corpus reads: …`
 line, if any), each CourtListener MCP lookup, and any web searches, your engine's own
 or the `web_search` tool of the `websearch` server where your cell carries it
 (what you consult is logged, not limited; that tool allows a fixed number of
 searches per cell and returns snippets, never whole pages). Free-form markdown, not
-schema-validated. If you consulted nothing beyond the provisioned inputs, write
-the one line "No retrieval beyond the provisioned inputs."
+schema-validated. If you consulted nothing beyond the provisioned inputs, the
+file is still owed: write the one line "No retrieval beyond the provisioned
+inputs."
 
 You may also write **one** optional `flags.json` for this cell (not per predictor),
 at `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/evaluations/$EVALUATOR_ID/$RUN_ID/flags.json`
