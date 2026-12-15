@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "An as-applied takings challenge to New York rent stabilization by the owner of one small building, reaching the Court from a short intermediate state appellate order on threshold ripeness questions. Five cert-stage amicus briefs and a called-for response show real interest from property-rights groups, and a ruling on final-decision ripeness would have mattered to takings litigants nationally. But the petition was denied without comment after one post-response conference, and the companion petition was denied the same way."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.8505203715401201,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.0022867966807884874
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.015,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0022867966807884874,
+    "total": 0.0022867966807884874
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:24:19.679488Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-19; event resolved 2026-12-14. 12 logged calls, all captured: shell and file reads of the provisioned record and statpack only, no MCP or web retrieval, matching the candidate's own retrieval note. The reasoning treats the reply and redistribution as still to come. The Walls denial of 9 Nov 2026 predates the run and came from the staged related docket.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket (snapshot 2026-12-14): 'Nov 24 2026 DISTRIBUTED for Conference of 12/11/2026'; 'Dec 14 2026 Petition DENIED'. distribution_count 2.",
+        "claim": "The petition will be distributed once more, for a conference in December 2026 or early January 2027, and decided at that conference with no true relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: denied, resolved 2026-12-14.",
+        "claim": "Certiorari will be denied, on an order list between mid-December 2026 and mid-January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false, votes empty.",
+        "claim": "The denial will come without a noted dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:24:19.679488Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

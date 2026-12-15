@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "Private treaty 'bad men' damages suit arising from a 2007 fatal shooting on the Uintah and Ouray Reservation; the questions presented reach the Court only through a discretionary spoliation-sanctions ruling affirmed in a nonprecedential Federal Circuit decision. The United States waived response, no amicus briefs, no split alleged, denied at first conference without comment. Real human stakes for the family and Tribe; negligible doctrinal or national reach."
+  },
+  "brier_score": 3.6e-05,
+  "brier_skill_score": 0.9865751039559786,
+  "case_id": "scotus/9026000515",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": 0.0026507966807884876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.004,
+          "Jackson": 0.002,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.003,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026507966807884876,
+    "total": 0.0026507966807884876
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:00:11.745433Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-25; the petition was denied 2026-12-14, so the outcome did not exist when the prediction was made. Log shows 13 calls: provisioned-record and statpack reads and two corpus queries returning unrelated denials; no CourtListener or web retrieval. No qp-topics read. Reasoning relies only on the provisioned record.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Dec 14 2026 Petition DENIED.'; no response-request entry.",
+        "claim": "The Court will deny certiorari on the order list following the December 11 conference, expected December 14, 2026, without calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows only the Nov 24 distribution; outcome signals distribution_count 1.",
+        "claim": "There will be no further distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "There will be no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; bare denial entry.",
+        "claim": "The denial will be unsigned and unaccompanied by any dissent or statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur.",
+        "claim": "If the Court took anything it would be QP 1 reframed around plain view; summary disposition unlikely.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:00:11.745433Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.18,
+    "notes": "Although the underlying 2007 fatal shooting on the Uintah and Ouray Reservation and two decades of litigation under the 1868 Ute Treaty carry real human and tribal-justice stakes, at the Supreme Court stage this was a routine, fact-bound civil spoliation petition from a nonprecedential Federal Circuit affirmance that did not reach the Fourth Amendment questions presented, drew a government waiver and zero amici, and ended in an unremarked first-conference denial."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000515",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026707966807884877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.075,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.009,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0027,
+          "Jackson": 0.0015,
+          "Kagan": 0.0004,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.0008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026707966807884877,
+    "total": 0.0026707966807884877
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:10:50.117224Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-25, nineteen days before the 2026-12-14 denial. Audit of retrieval_log.json confirms all tool calls were workspace file reads, one corpus query on 496 U.S. 128, and CourtListener lookups of the 2023-03-29 Court of Federal Claims opinion (opinion_id 9383092); no outcome-revealing or post-resolution material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted 0) with resolved_at '2026-12-14', and record/snapshots/2026-12-14.json records 'Petition DENIED.' on December 14, 2026, the Monday order list following the December 11, 2026 conference.",
+        "claim": "The Court will deny the petition after the December 11, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count 1, and record/snapshots/2026-12-14.json shows no call for a response and no redistribution between the November 24, 2026 distribution and the December 14, 2026 denial.",
+        "claim": "The petition will receive zero additional distributions beyond the single November 24, 2026 distribution and no request for a response from the United States.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial false and writing_roles null, and record/snapshots/2026-12-14.json records an unadorned 'Petition DENIED.' order.",
+        "claim": "No Justice will file a dissent or separate statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant of certiorari; actual_disposition is 'denied', so the staged record never tested grant scope or merits/summary route.",
+        "claim": "If the Court grants review, it will take plenary briefing and argument narrowed to whether the FBI needed probable cause to suspect the officer himself before taking custody of his service weapon, rather than deciding broader third-party privacy rights or issuing a summary reversal or GVR.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:10:50.117224Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

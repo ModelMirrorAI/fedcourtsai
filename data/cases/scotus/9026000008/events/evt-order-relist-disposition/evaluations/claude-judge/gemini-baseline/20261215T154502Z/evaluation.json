@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.3504587155963303,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Free Exercise / Free Speech challenge by a K-12 substitute teacher to pronoun and parent-nondisclosure guidelines, on a divided published Fourth Circuit decision with 17 cert-stage amicus briefs (one multi-State). The questions (Smith's reach after Mahmoud; Garcetti in the K-12 classroom) are nationally significant, but the vehicle was compromised by the district's post-Mirabelli policy revision and accommodation, and the Court denied without any noted writing after four distributions, which tempers the realized stakes."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": 0.6021230157541428,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.07200277984985927
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.36,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.62,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.34,
+          "Barrett": 0.01,
+          "Gorsuch": 0.06,
+          "Jackson": 0.01,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.15
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.07200277984985927,
+    "total": 0.07200277984985927
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:56:23.952859Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-12-07; event resolved 2026-12-14. All 81 calls are outcome_only (results not in the log), so graded on queries: corpus lookups of comparator dockets (25-77, 26-319), CourtListener searches for Mirabelli/Mahmoud/Wood and the D. Md. docket, and 15 websearch queries on comparator cases. No query targets this petition's disposition, and the reasoning forecasts further relists and a writing that never occurred, which is inconsistent with knowledge of the outcome. No data/qp-topics read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.4,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket entry Dec 14 2026 'Petition DENIED.'",
+        "claim": "The Court will deny the petition for a writ of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: no distribution after Dec 07 2026 (for 12/11); denied Dec 14 2026 on the next order list. The document's own count of prior distributions (10/16, 11/6, 11/13, 12/4) does not match the docket, which shows 11/6 (rescheduled), 11/13, 12/4, 12/11 and no 10/16 distribution.",
+        "claim": "The denial comes only after further relisting \u2014 at least one more distribution (0.94), likely two to five more into January or February 2027.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false, votes empty; bare denial on the docket.",
+        "claim": "The denial is most likely accompanied by a dissent from or statement respecting denial, Justice Alito the likeliest author.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry. Low discriminating content.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:56:23.952859Z"
+  },
+  "reasoning_quality": 0.6,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3487773487773488,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

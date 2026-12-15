@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Mandatory classroom Ten Commandments displays (H.B. 71) implicate a major national Religion Clauses question (Stone v. Graham after Kennedy v. Bremerton) across several states, but No. 25-1360 itself was a protective conditional petition by state officials who had already won vacatur of the preliminary injunction on ripeness grounds en banc, drew zero cert-stage amicus briefs, and ended in an unremarked cert denial without reaching the constitutional merits."
+  },
+  "brier_score": 0.04000000000000001,
+  "brier_skill_score": 0.23191516222699138,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": 0.01207758053911899
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.01207758053911899,
+    "total": 0.01207758053911899
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:59:45.861518Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction recorded on 2026-10-05, over two months before the 2026-12-14 cert denial. All 30 tool calls in retrieval_log.json carry 100% result capture (max retrieved_doc_date 2026-10-05), covering statpack reads, one fedcourts query call, CourtListener docket lookups, and pre-decision web searches/fetches on companion dockets 26-257 and 25A1239, with no data/qp-topics/ reads or outcome material. Self-reported retrieval.md matches the captured log in full.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' and actual_granted=0 on 2026-12-14, and the 2026-12-14 docket snapshot records 'Petition DENIED.' in December 2026 without a long merits hold.",
+        "claim": "The Court will deny Louisiana's conditional petition (P(any grant) = 0.20), acting on it alongside companion docket No. 26-257 (Nathan) on a modal path of denial without a merits grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=3 (exactly two additional distributions after prediction time): Nov. 4, 2026 for the Dec. 4 conference (rescheduled Nov. 5) and Nov. 24, 2026 for the Dec. 11 conference, followed by the Dec. 14, 2026 denial order.",
+        "claim": "After the October 19 response and reply arrive, the petition will be redistributed for a December 2026 or January 2027 conference and relisted at least once more, with two or more additional distributions in total as the likeliest shape.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and the 2026-12-14 docket snapshot contains no CVSG entry.",
+        "claim": "A CVSG is unlikely (about 5%) because both cases involve state statutes with no federal party.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14 (actual_granted=0), so conditional forecasts of question selection, route, and merits outcome were never tested.",
+        "claim": "Conditional on a grant alongside No. 26-257, the Court would take QP 1 (justiciability) while treating QP 2 as subsumed in Nathan, most likely via a consolidated plenary grant rather than a cert-order summary route (22% conditional summary share via hold-then-GVR).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false, and the Dec. 14, 2026 docket entry shows 'Petition DENIED.' with no separate writing.",
+        "claim": "On denial, no separate writing will be filed on this docket (about 8%) because a denial of a prevailing state's own conditional petition draws no writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261005T231540Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:59:45.861518Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

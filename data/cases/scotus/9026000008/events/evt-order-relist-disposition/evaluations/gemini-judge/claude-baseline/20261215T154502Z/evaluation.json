@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.3504587155963303,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.56,
+    "notes": "Polk v. Montgomery County Public Schools (No. 26-8) presented recurring national First Amendment questions for K-12 public education \u2014 whether Employment Division v. Smith governs teacher religious objections to student pronoun and parental-nondisclosure policies after Mahmoud v. Taylor, and whether Garcetti v. Ceballos bars K-12 teacher compelled-speech challenges over Judge Wilkinson's Fourth Circuit dissent \u2014 drawing 17 cert-stage amicus briefs (including 12 States) and two post-conference relists. Its institutional significance was substantially tempered, however, by Mirabelli v. Bonta, 607 U.S. 492 (2026), which had already granted relief to parents while denying it to teachers on parental-notification policies, by MCPS's subsequent repeal of its parental-nondisclosure rule and offer to accommodate Polk, and by the Court's clean, dissent-free denial of certiorari on December 14, 2026."
+  },
+  "brier_score": 0.27040000000000003,
+  "brier_skill_score": -1.2228499285140453,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.52,
+        "score": -0.14999722015014078
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.62,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.75,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.2,
+          "Barrett": 0.02,
+          "Gorsuch": 0.12,
+          "Jackson": 0.05,
+          "Kagan": 0.02,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.05,
+          "Thomas": 0.17
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.14999722015014078,
+    "total": -0.14999722015014078
+  },
+  "correct": 0,
+  "created_at": "2026-12-15T16:08:53.037944Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction executed on 2026-12-07 (run_id 20261207T170731Z), seven days before the Court's 2026-12-14 denial order. The 16 captured calls in retrieval_log.json (result_capture_coverage 1.0) reflect provisioned file reads, two pre-resolution corpus queries, and three web searches returning no post-cutoff or outcome-revealing material; one open-petition tracker snippet dated 2026-11-11 carried no forecast and was neither opened nor relied upon.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.22,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', actual_granted = 0, and disposition_route = null.",
+        "claim": "The petition is slightly more likely than not (0.52) to receive some form of grant (~0.25 plenary review, ~0.21 Mirabelli GVR, ~0.06 summary reversal), although straight denial (~0.48) is the single modal outcome.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 4 and resolved_at = '2026-12-14', and snapshot 2026-12-14.json shows Petition DENIED on Dec 14, 2026 with no distribution after Dec 7.",
+        "claim": "The petition will more likely than not (0.62) be distributed at least once more after the December 11, 2026 conference rather than resolved immediately from that conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshot 2026-12-14.json records no invitation to the Solicitor General.",
+        "claim": "The Court will not issue a Call for the Views of the Solicitor General (0.02) before disposing of the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and votes = [], and snapshot 2026-12-14.json shows a bare 'Petition DENIED.' order with no separate writing.",
+        "claim": "If certiorari is denied, the denial is likely (0.75) to be accompanied by a noted dissent or statement respecting denial, most likely authored by Justice Alito or Justice Thomas and possibly joined by Justice Gorsuch.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Conditional on a plenary grant that did not occur; outcome.json records actual_disposition = 'denied'.",
+        "claim": "If the Court grants plenary review, it is at least as likely to limit the grant to Question 2 (the Garcetti teacher-speech question on which Judge Wilkinson dissented) as to take both Questions Presented.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:08:53.037944Z"
+  },
+  "reasoning_quality": 0.66,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3487773487773488,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

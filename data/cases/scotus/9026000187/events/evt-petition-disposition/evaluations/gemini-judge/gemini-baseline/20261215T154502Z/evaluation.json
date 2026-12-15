@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "The underlying post-Kingsley 5-4 circuit split over whether an objective or subjective standard governs pretrial detainees' Fourteenth Amendment medical-care claims is a substantial, recurring doctrinal issue nationwide, and the facts are tragic. As a concrete vehicle, however, this was a private solo-practitioner damages petition against a single county jail medical director with zero cert-stage amicus briefs, severe forfeiture and qualified-immunity vehicle defects, and a clean denial without relist or noted dissent."
+  },
+  "brier_score": 0.0121,
+  "brier_skill_score": -3.61457892498243,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.11,
+        "score": -0.009477875598899618
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.009477875598899618,
+    "total": -0.009477875598899618
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:48:16.789855Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-08, over two months before the 2026-12-14 denial. All 29 logged calls have unobserved result capture (standing engine telemetry shape, result_capture_coverage = 0.0); query audit shows only local reads of prompt/schemas, event.yaml, context.json, 2026-10-08.json, documents.json, questions-presented.txt, and metrics/statpack.md, syntax-error fedcourts query attempts, and one general CourtListener search on Kingsley medical-care standards.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After respondent filed the BIO on 2026-11-04 and petitioner replied on 2026-11-17, the petition was redistributed on 2026-11-24 for the 2026-12-11 conference (signals.distribution_count = 2).",
+        "claim": "The petition will receive at least one further distribution once respondent files the brief in opposition following the October 5 response request.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and no CVSG appears on the docket.",
+        "claim": "No CVSG will issue because the dispute involves local jail administration rather than federal government interests.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on certiorari being granted; the Court denied the petition on 2026-12-14.",
+        "claim": "If granted, the Court will take the single question presented as written for plenary review rather than summary disposition (0.05).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false on the 2026-12-14 denial order.",
+        "claim": "Conditional on denial, a dissent from denial is unlikely overall (0.15 probability, flagged only as a moderate tail possibility from liberal Justices).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:48:16.789855Z"
+  },
+  "reasoning_quality": 0.52,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

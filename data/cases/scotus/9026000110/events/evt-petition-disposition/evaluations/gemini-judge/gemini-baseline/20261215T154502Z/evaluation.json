@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Coordinated Pacific Legal Foundation Fifth Amendment takings-ripeness petition challenging New York's Rent Stabilization Law as applied to a six-unit mixed-use Manhattan building, backed by five cert-stage amicus briefs (four vided with companion No. 26-107, Walls) and a call for responses from New York City and New York State. While a broad merits ruling on administrative futility or prudential ripeness after Pakdel would have affected land-use and rent-regulation litigation nationwide, the petition raised threshold procedural questions rather than the facial validity of rent stabilization, suffered severe vehicle defects (a state-court forum not governed by Article III alongside an unchallenged alternative Lucas/Penn Central merits affirmance), and was denied cleanly at its first post-opposition conference without a relist or separate writing."
+  },
+  "brier_score": 6.4e-05,
+  "brier_skill_score": 0.9760832594464192,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.008,
+        "score": 0.002622796680788488
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.985,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.006,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.018
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002622796680788488,
+    "total": 0.002622796680788488
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:37:11.948936Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-19 (snapshot_date 2026-11-19), 25 days before the December 14, 2026 denial. Calls in retrieval_log.json carry outcome_only capture (result_capture_coverage 0.0); query audit confirms access only to the prompt, schemas, metrics/statpack.md, provisioned case files, fedcourts query lookups on companion No. 26-107 (Walls, denied 2026-11-09), Pakdel/Knick/74 Pinehurst citations, and No. 22-1130 (74 Pinehurst), plus CourtListener reads of Justice Thomas's Feb. 20, 2024 statement in 74 Pinehurst (opinion_id 9942065) and the Fourth Circuit's Feb. 23, 2026 Walls opinion (opinion_id 11266543). No data/qp-topics/ access and no outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.96,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Distributed November 24, 2026 for the December 11, 2026 conference (the first post-opposition conference) and denied ('Petition DENIED.') on Monday, December 14, 2026, the immediate post-conference order list.",
+        "claim": "The Court will deny the petition for a writ of certiorari on the order list immediately following its first post-opposition conference in December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Following petitioner's November 20 reply brief, the Clerk distributed the case on November 24, 2026 for the December 11, 2026 conference; outcome.signals.distribution_count resolved at 2 with no third distribution or relist.",
+        "claim": "The petition will be distributed once more in late November 2026 under Rule 15.5 for a December 2026 conference (bringing total distributions from 1 to 2) and will experience zero post-opposition conference-to-conference relists.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and no CVSG entry appears on the December 14, 2026 docket snapshot.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false and the December 14, 2026 docket records a bare 'Petition DENIED.' order with no separate writing.",
+        "claim": "The denial order will issue without any noted dissent or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on a grant that did not occur; certiorari was denied on December 14, 2026.",
+        "claim": "In the unlikely event of a grant, the Court would decline Question 1 and limit review to Question 2, with summary vacatur carrying roughly 45% of the conditional grant weight against 55% for plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:37:11.948936Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

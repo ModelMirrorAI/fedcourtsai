@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.4,
+    "notes": "Single question whether unconstitutional-conditions protection attaches to the Pierce right to choose private schooling, arising from a Massachusetts rule on where special-education services are delivered. Potentially broad doctrinal reach and seven cert-stage amici including a multistate brief, but a substantive-due-process theory with no Free Exercise claim, a state-law benefit, and no federal party. Denied at the first post-response conference with no noted dissent or statement, so realised significance is limited to leaving the First Circuit ruling in place."
+  },
+  "brier_score": 0.0324,
+  "brier_skill_score": -11.356393154498408,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": -0.029777875598899616
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.1,
+          "Barrett": 0.02,
+          "Gorsuch": 0.1,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.12
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.029777875598899616,
+    "total": -0.029777875598899616
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:12:49.640596Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-10-29, baseline cut 2026-08-21; event resolved 2026-12-14). No call in the captured log queries this petition's own later docket or disposition, no retrieved_doc_date falls on or after the resolution, no read under data/qp-topics/, and the reasoning does not presuppose the result. The log is fully captured: local file reads, the committed statpack, and two corpus queries (a Pierce citation lookup that returned nothing and a generic recent-grants listing). No web or CourtListener calls. The candidate states it deliberately did not check the live docket.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied; docket: BIO filed 2026-11-10, reply 2026-11-23, DISTRIBUTED 2026-11-24 for Conference of 12/11/2026, 'Petition DENIED' 2026-12-14.",
+        "claim": "Denial is the likelier outcome, though the petition is a live grant candidate (about one in five for plenary review).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Redistributed 11/24 and denied on the order list following the first post-response conference. The conference was 12/11, not October/November \u2014 the response deadline was extended to 11/10 \u2014 a timing detail only.",
+        "claim": "Redistribution after the BIO and reply is near certain, most likely for a late-October or November conference; a straight denial at the first post-response conference is the modal path.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry.",
+        "claim": "A CVSG is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome noted_dissent_from_denial false.",
+        "claim": "On denial a dissent or statement from Thomas, Alito or Gorsuch is possible, though more likely none.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur.",
+        "claim": "If granted: plenary review on the single QP as written, on whether a State may condition the special-education entitlement on public-school enrollment.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:12:49.640596Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

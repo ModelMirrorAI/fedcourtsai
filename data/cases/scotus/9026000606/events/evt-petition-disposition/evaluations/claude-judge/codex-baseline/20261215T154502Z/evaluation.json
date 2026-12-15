@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "A First Amendment mistake-of-age question under 18 U.S.C. 2251(a) with a 15-year mandatory minimum and an acknowledged but old, lopsided circuit conflict. Real doctrinal content, but a narrow class of defendants, no amicus participation, a government waiver, and a denial at first conference with no response called for and no noted dissent. Modest stakes."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.827277517102915,
+  "case_id": "scotus/9026000606",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.002213203319211513
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.27,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0007,
+          "Barrett": 0.0008,
+          "Gorsuch": 0.0042,
+          "Jackson": 0.0029,
+          "Kagan": 0.0006,
+          "Kavanaugh": 0.0008,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0026,
+          "Thomas": 0.0013
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.002213203319211513,
+    "total": -0.002213203319211513
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:03:22.827953Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction written 2026-11-25 on the 2026-11-25 snapshot, before the 2026-12-11 conference and the 2026-12-14 denial. Log (61 calls, capture coverage 0.28; the CourtListener rows are unobserved and graded on their queries) shows statpack reads, a corpus citation query, CourtListener opinion searches for X-Citement Video (1994) and the Ninth Circuit's 1988 decision, and two RECAP searches for the D.S.D. sentencing record bounded before 2025-11-01. No retrieved_doc_date on or after the resolution date, no query for this docket's disposition, no qp-topics read, and the reasoning treats the outcome as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Denied on 2026-12-14, the order list following the 12/11 conference: outcome.json (denied, resolved 2026-12-14, distribution_count 1, no CVSG, no noted dissent) and the docket's 'Dec 14 2026 Petition DENIED.' entry.",
+        "claim": "The Court will most likely deny the petition after the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.distribution_count is 1; the docket shows a single distribution and no response request.",
+        "claim": "There will be zero further distributions (no relist, no response requested after the waiver).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null.",
+        "claim": "No invitation for the Solicitor General's views, because the United States is the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false; the docket entry reads only 'Petition DENIED.'",
+        "claim": "No Justice will note a dissent or issue a statement on the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If granted, the Court would hear the single question as written on plenary review, not a summary remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:03:22.827953Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,23 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/73500261",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reproduced the exact prediction-time statpack build (7bcde3b105cb) to verify each candidate's sal-v4 state risk-set pooling",
+    "staged petition.txt, appendix.txt, brief-in-opposition.txt, and cert-reply.txt allowed direct verification of lower-court holdings in Roake and Nathan"
+  ],
+  "notes": "Staged filings and statpack-at were sufficient to verify every factual, procedural, and base-rate claim across all three blinded candidates without external network queries.",
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts validate"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}
