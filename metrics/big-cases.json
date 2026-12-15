@@ -1,12 +1,12 @@
 {
-  "cases": 492,
-  "cases_at_court_next_conference": 32,
+  "cases": 494,
+  "cases_at_court_next_conference": 33,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 455,
+      "cases": 457,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1473,
+  "current_reads": 1479,
   "declared_no_view": 27,
   "frozen_process": {
     "digests": [
@@ -1763,7 +1763,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -1809,7 +1809,7 @@
               "run_id": "20261126T141900Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Mara Nathan, Individually and on Behalf of Her Minor Child, M. N., et al. v. Alamo Heights Independent School District, et al."
         }
       ],
@@ -1837,7 +1837,7 @@
       "score_min": 0.9,
       "score_range": 0.05,
       "short_caption": "Nathan v. Alamo Heights Independent School District",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": "short_form",
@@ -2206,12 +2206,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-14",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.95,
       "score_min": 0.85,
@@ -5237,7 +5232,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -5283,11 +5278,11 @@
               "run_id": "20261029T142045Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Cade Brumley, Superintendent, Louisiana State Education, et al. v. Darcy Roake, Reverend, Individually and on Behalf of Their Minor Children, Real Parties in Interest A. V. and S. V., et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -5333,7 +5328,7 @@
               "run_id": "20261005T231540Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Cade Brumley, Superintendent, Louisiana State Education, et al. v. Darcy Roake, Reverend, Individually and on Behalf of Their Minor Children, Real Parties in Interest A. V. and S. V., et al."
         }
       ],
@@ -5361,7 +5356,7 @@
       "score_min": 0.8,
       "score_range": 0.08,
       "short_caption": "Brumley v. Roake",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -8283,7 +8278,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-8.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-relist-disposition",
           "reads": [
             {
@@ -8329,11 +8324,11 @@
               "run_id": "20261207T170731Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Kimberly Ann Polk v. Montgomery County Public Schools, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -8379,7 +8374,7 @@
               "run_id": "20261109T171058Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Kimberly Ann Polk v. Montgomery County Public Schools, et al."
         }
       ],
@@ -8407,7 +8402,7 @@
       "score_min": 0.72,
       "score_range": 0.12,
       "short_caption": "Kimberly Ann Polk v. Montgomery County Public Schools",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -9096,7 +9091,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-256.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -9142,7 +9137,7 @@
               "run_id": "20261126T141900Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Christopher Dier v. Jeff Landry, Governor of Louisiana, et al."
         }
       ],
@@ -9170,7 +9165,7 @@
       "score_min": 0.6,
       "score_range": 0.32,
       "short_caption": "Dier v. Landry",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -20712,6 +20707,186 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Jester",
+      "caption": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al.",
+      "caption_event_id": "evt-order-call-for-response-disposition",
+      "case_id": "scotus/9026000536",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged 5th/8th Circuit conflict on wet-signature rules; nationally relevant to online voter-registration drives, but a narrow statutory question in a preliminary-injunction posture.",
+          "big_case_score": 0.55,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261214T191329Z"
+        },
+        {
+          "big_case_rationale": "A ruling would govern when states may reject a voter registration because of how it was signed, with consequences for registration drives across state lines.",
+          "big_case_score": 0.74,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261214T191329Z"
+        },
+        {
+          "big_case_rationale": "First plenary Supreme Court interpretation of the Civil Rights Act of 1964's Materiality Provision (52 U.S.C. \u00a7 10101(a)(2)(B)), deciding whether States may require wet-ink signatures on voter-registration applications and setting the nationwide statutory standard for state voting-paperwork rules.",
+          "big_case_score": 0.68,
+          "event_id": "evt-order-call-for-response-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261214T191329Z"
+        }
+      ],
+      "docket_id": 9026000536,
+      "docket_number": "26-536",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-536.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-call-for-response-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged 5th/8th Circuit conflict on wet-signature rules; nationally relevant to online voter-registration drives, but a narrow statutory question in a preliminary-injunction posture.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261214T191329Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/claude-baseline/20261214T191329Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.34,
+              "run_id": "20261214T191329Z"
+            },
+            {
+              "big_case_rationale": "A ruling would govern when states may reject a voter registration because of how it was signed, with consequences for registration drives across state lines.",
+              "big_case_score": 0.74,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261214T191329Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/codex-baseline/20261214T191329Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.43,
+              "run_id": "20261214T191329Z"
+            },
+            {
+              "big_case_rationale": "First plenary Supreme Court interpretation of the Civil Rights Act of 1964's Materiality Provision (52 U.S.C. \u00a7 10101(a)(2)(B)), deciding whether States may require wet-ink signatures on voter-registration applications and setting the nationwide statutory standard for state voting-paperwork rules.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261214T191329Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-order-call-for-response-disposition/predictions/gemini-baseline/20261214T191329Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.32,
+              "run_id": "20261214T191329Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged circuit conflict and national party interest, but a narrow registration-form rule at the preliminary-injunction stage.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.3,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "A ruling would guide states and registration groups nationwide on when a state may reject a voter registration form signed electronically.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.32,
+              "run_id": "20261209T142151Z"
+            },
+            {
+              "big_case_rationale": "First-ever Supreme Court merits construction of the Civil Rights Act's Materiality Provision, 52 U.S.C. \u00a7 10101(a)(2)(B), governing state voter-registration and mail-ballot verification rules nationwide.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.31,
+              "run_id": "20261209T142151Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.6567,
+      "moment": "evt-order-call-for-response-disposition",
+      "moment_opened_at": "2026-12-10",
+      "n": 3,
+      "other_party": "Get Loud Arkansas",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Jester's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Jester's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        },
+        {
+          "date": "2027-01-11",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.74,
+      "score_min": 0.55,
+      "score_range": 0.19,
+      "short_caption": "Jester v. Get Loud Arkansas",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Rio Grande Foundation",
       "caption": "Rio Grande Foundation v. Maggie Toulouse Oliver, in Her Official Capacity as Secretary of State of New Mexico",
       "caption_event_id": "evt-petition-disposition",
@@ -22192,7 +22367,7 @@
     {
       "asking_declined": null,
       "asking_party": "Hellman",
-      "caption": "Ariella Hellman, on Their Own Behalf and as Next Friend of Their Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al.",
+      "caption": "Ariella Hellman, on Her Own Behalf and as Next Friend of Her Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al.",
       "caption_event_id": "evt-order-call-for-response-disposition",
       "case_id": "scotus/9026000097",
       "court_id": "scotus",
@@ -22231,7 +22406,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-97.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -22277,11 +22452,11 @@
               "run_id": "20261029T160941Z"
             }
           ],
-          "resolved_at": null,
-          "title": "Ariella Hellman, on Their Own Behalf and as Next Friend of Their Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al."
+          "resolved_at": "2026-12-14",
+          "title": "Ariella Hellman, on Her Own Behalf and as Next Friend of Her Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -22327,8 +22502,8 @@
               "run_id": "20261026T092709Z"
             }
           ],
-          "resolved_at": null,
-          "title": "Ariella Hellman, on Their Own Behalf and as Next Friend of Their Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al."
+          "resolved_at": "2026-12-14",
+          "title": "Ariella Hellman, on Her Own Behalf and as Next Friend of Her Child, E. H., et al. v. Katherine Craven, Chair, Massachusetts Board of Elementary and Secondary Education, et al."
         }
       ],
       "leakage_suspected": false,
@@ -22355,133 +22530,7 @@
       "score_min": 0.55,
       "score_range": 0.15,
       "short_caption": "Hellman v. Craven",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Jester",
-      "caption": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al.",
-      "caption_event_id": "evt-petition-disposition",
-      "case_id": "scotus/9026000536",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged circuit conflict and national party interest, but a narrow registration-form rule at the preliminary-injunction stage.",
-          "big_case_score": 0.5,
-          "event_id": "evt-petition-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261209T142151Z"
-        },
-        {
-          "big_case_rationale": "A ruling would guide states and registration groups nationwide on when a state may reject a voter registration form signed electronically.",
-          "big_case_score": 0.68,
-          "event_id": "evt-petition-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261209T142151Z"
-        },
-        {
-          "big_case_rationale": "First-ever Supreme Court merits construction of the Civil Rights Act's Materiality Provision, 52 U.S.C. \u00a7 10101(a)(2)(B), governing state voter-registration and mail-ballot verification rules nationwide.",
-          "big_case_score": 0.72,
-          "event_id": "evt-petition-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261209T142151Z"
-        }
-      ],
-      "docket_id": 9026000536,
-      "docket_number": "26-536",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-536.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Voting-rights statute (Materiality Provision) with an acknowledged circuit conflict and national party interest, but a narrow registration-form rule at the preliminary-injunction stage.",
-              "big_case_score": 0.5,
-              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/claude-baseline/20261209T142151Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.3,
-              "run_id": "20261209T142151Z"
-            },
-            {
-              "big_case_rationale": "A ruling would guide states and registration groups nationwide on when a state may reject a voter registration form signed electronically.",
-              "big_case_score": 0.68,
-              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/codex-baseline/20261209T142151Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.32,
-              "run_id": "20261209T142151Z"
-            },
-            {
-              "big_case_rationale": "First-ever Supreme Court merits construction of the Civil Rights Act's Materiality Provision, 52 U.S.C. \u00a7 10101(a)(2)(B), governing state voter-registration and mail-ballot verification rules nationwide.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000536/events/evt-petition-disposition/predictions/gemini-baseline/20261209T142151Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.31,
-              "run_id": "20261209T142151Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Cole Jester, Arkansas Secretary of State, et al. v. Get Loud Arkansas, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.6333,
-      "moment": "evt-petition-disposition",
-      "moment_opened_at": "2026-10-22",
-      "n": 3,
-      "other_party": "Get Loud Arkansas",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Jester's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Jester's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.72,
-      "score_min": 0.5,
-      "score_range": 0.22,
-      "short_caption": "Jester v. Get Loud Arkansas",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -23533,7 +23582,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-459.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "other",
           "event_id": "evt-argument-judgment",
           "reads": [
             {
@@ -23579,11 +23628,11 @@
               "run_id": "20261028T011516Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-09",
           "title": "Michael Salazar v. Paramount Global, dba 247Sports"
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "other",
           "event_id": "evt-brief-judgment",
           "reads": [
             {
@@ -23629,11 +23678,11 @@
               "run_id": "20260816T173750Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-09",
           "title": "Michael Salazar v. Paramount Global, dba 247Sports"
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "other",
           "event_id": "evt-order-judgment",
           "reads": [
             {
@@ -23679,7 +23728,7 @@
               "run_id": "20260816T173750Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-09",
           "title": "Michael Salazar v. Paramount Global, dba 247Sports"
         }
       ],
@@ -23712,7 +23761,7 @@
       "score_min": 0.55,
       "score_range": 0.15,
       "short_caption": "Salazar v. Paramount Global",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -27956,8 +28005,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.62,
       "score_min": 0.55,
       "score_range": 0.07,
@@ -30267,7 +30324,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-187.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -30313,11 +30370,11 @@
               "run_id": "20261029T180303Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Chasity Congious, By and Through Her Guardian, Kimberly Hammond, on Behalf of Herself and as Mother and Next Friend of Z. C. H., Deceased v. Aaron Ivy Shaw, DO"
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -30363,7 +30420,7 @@
               "run_id": "20261008T143010Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Chasity Congious, By and Through Her Guardian, Kimberly Hammond, on Behalf of Herself and as Mother and Next Friend of Z. C. H., Deceased v. Aaron Ivy Shaw, DO"
         }
       ],
@@ -30391,7 +30448,7 @@
       "score_min": 0.45,
       "score_range": 0.2,
       "short_caption": "Congious v. Aaron Ivy Shaw",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -39143,12 +39200,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-14",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.56,
       "score_min": 0.35,
@@ -40642,7 +40694,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-110.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -40688,11 +40740,11 @@
               "run_id": "20261119T141840Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Tedford's Tenancy, LLC v. City of New York, New York, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -40738,7 +40790,7 @@
               "run_id": "20261119T141840Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Tedford's Tenancy, LLC v. City of New York, New York, et al."
         }
       ],
@@ -40766,7 +40818,7 @@
       "score_min": 0.3,
       "score_range": 0.32,
       "short_caption": "Tedford's Tenancy v. City of New York",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -42956,7 +43008,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-606.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -43002,7 +43054,7 @@
               "run_id": "20261125T011516Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Richard Alan Kucera v. United States"
         }
       ],
@@ -43030,7 +43082,7 @@
       "score_min": 0.3,
       "score_range": 0.22,
       "short_caption": "Richard Alan Kucera v. United States",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -46780,12 +46832,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-14",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.54,
       "score_min": 0.25,
@@ -48464,12 +48511,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-14",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.43,
       "score_min": 0.3,
@@ -48862,7 +48904,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-19.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -48908,11 +48950,11 @@
               "run_id": "20261029T212853Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Allison Nguyen v. Louisiana"
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -48958,7 +49000,7 @@
               "run_id": "20261029T212853Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Allison Nguyen v. Louisiana"
         }
       ],
@@ -48986,7 +49028,7 @@
       "score_min": 0.28,
       "score_range": 0.2,
       "short_caption": "Nguyen v. Louisiana",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -49384,7 +49426,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-170.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-call-for-response-disposition",
           "reads": [
             {
@@ -49430,11 +49472,11 @@
               "run_id": "20261029T142045Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Federal Express Corporation v. Qualcomm Incorporated, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -49480,7 +49522,7 @@
               "run_id": "20261006T142731Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Federal Express Corporation v. Qualcomm Incorporated, et al."
         }
       ],
@@ -49508,7 +49550,7 @@
       "score_min": 0.3,
       "score_range": 0.1,
       "short_caption": "Federal Express v. Qualcomm",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -51883,7 +51925,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-163.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -51929,7 +51971,7 @@
               "run_id": "20261126T141900Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Pierre Yvelt Almonor v. United States"
         }
       ],
@@ -51957,7 +51999,7 @@
       "score_min": 0.2,
       "score_range": 0.28,
       "short_caption": "Pierre Yvelt Almonor v. United States",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -57156,7 +57198,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-515.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -57202,7 +57244,7 @@
               "run_id": "20261125T011516Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Debra Jones, Individually and as Natural Parent of Todd R. Murray, and as Personal Representative of the Estate of Todd R. Murray, et al. v. United States"
         }
       ],
@@ -57230,7 +57272,7 @@
       "score_min": 0.1,
       "score_range": 0.26,
       "short_caption": "Jones v. United States",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -58090,7 +58132,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-500.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -58136,7 +58178,7 @@
               "run_id": "20261203T142436Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Shelly G. Hudson v. Charleston County School District, et al."
         }
       ],
@@ -58164,7 +58206,7 @@
       "score_min": 0.08,
       "score_range": 0.3,
       "short_caption": "Hudson v. Charleston County School District",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -60199,12 +60241,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-14",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.33,
       "score_min": 0.12,
@@ -69992,7 +70029,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-509.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -70038,7 +70075,7 @@
               "run_id": "20261125T011516Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-14",
           "title": "Efrain Areizaga v. TForce Freight, Incorporated, et al."
         }
       ],
@@ -70066,7 +70103,7 @@
       "score_min": 0.03,
       "score_range": 0.09,
       "short_caption": "Areizaga v. TForce Freight",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -70896,6 +70933,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Pidge",
+      "caption": "Janet Pidge v. Maura Healey, Governor of Massachusetts, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000857",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se application against a state-court dismissal for failure to serve; no legal question of wider reach.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        },
+        {
+          "big_case_rationale": "Pidge\u2019s housing and safety are at stake, while the orders concern service and access to the courts in her own appeals.",
+          "big_case_score": 0.12,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        },
+        {
+          "big_case_rationale": "Individual pro se emergency stay application from a state procedural dismissal (Mass. R. A. P. 13 service defect on a G.L. c. 211, s. 3 superintendence petition) carrying no broader doctrinal split, institutional reach, or public-policy stakes.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        }
+      ],
+      "docket_id": 9526000857,
+      "docket_number": "26A857",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a857.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se application against a state-court dismissal for failure to serve; no legal question of wider reach.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/claude-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/claude-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.005,
+              "run_id": "20261215T030632Z"
+            },
+            {
+              "big_case_rationale": "Pidge\u2019s housing and safety are at stake, while the orders concern service and access to the courts in her own appeals.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/codex-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/codex-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261215T030632Z"
+            },
+            {
+              "big_case_rationale": "Individual pro se emergency stay application from a state procedural dismissal (Mass. R. A. P. 13 service defect on a G.L. c. 211, s. 3 superintendence petition) carrying no broader doctrinal split, institutional reach, or public-policy stakes.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/gemini-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000857/events/evt-motion-disposition/predictions/gemini-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261215T030632Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Janet Pidge v. Maura Healey, Governor of Massachusetts, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0533,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-11-21",
+      "n": 3,
+      "other_party": "Healey",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Pidge gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Pidge does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.12,
+      "score_min": 0.02,
+      "score_range": 0.1,
+      "short_caption": "Pidge v. Healey",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Schultz",
       "caption": "Paul Schultz v. BOFK, N.A.",
       "caption_event_id": "evt-motion-disposition",
@@ -71011,6 +71166,129 @@
       "score_range": 0.05,
       "short_caption": "Schultz v. BOFK",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Trimble",
+      "caption": "Aisha Trimble v. Markwayne Mullin, Secretary of Homeland Security, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000751",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se, fact-bound challenge to a Rule 12(b)(5) service-of-process dismissal affirmed in an unpublished per curiam; no stakes beyond the parties.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        },
+        {
+          "big_case_rationale": "A decision on service in federal agency suits could guide other litigants, but the dispute turns on one mailing and two offers to accept the papers.",
+          "big_case_score": 0.09,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        },
+        {
+          "big_case_rationale": "Routine, factbound pro se Rule 12(b)(5) dismissal without prejudice for failing to address mailed service to the civil-process clerk under Rule 4(i)(1)(A)(ii) after refusing in-court offers to cure; minimal doctrinal or public significance even if decided.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261215T030632Z"
+        }
+      ],
+      "docket_id": 9026000751,
+      "docket_number": "26-751",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-751.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se, fact-bound challenge to a Rule 12(b)(5) service-of-process dismissal affirmed in an unpublished per curiam; no stakes beyond the parties.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261215T030632Z"
+            },
+            {
+              "big_case_rationale": "A decision on service in federal agency suits could guide other litigants, but the dispute turns on one mailing and two offers to accept the papers.",
+              "big_case_score": 0.09,
+              "cell_path": "data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261215T030632Z"
+            },
+            {
+              "big_case_rationale": "Routine, factbound pro se Rule 12(b)(5) dismissal without prejudice for failing to address mailed service to the civil-process clerk under Rule 4(i)(1)(A)(ii) after refusing in-court offers to cure; minimal doctrinal or public significance even if decided.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261215T030632Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000751/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261215T030632Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261215T030632Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Aisha Trimble v. Markwayne Mullin, Secretary of Homeland Security, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0433,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-14",
+      "n": 3,
+      "other_party": "Mullin",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Trimble's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Trimble's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-13",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.09,
+      "score_min": 0.02,
+      "score_range": 0.07,
+      "short_caption": "Trimble v. Mullin",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -73618,5 +73896,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1437
+  "scored_reads": 1443
 }
