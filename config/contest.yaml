@@ -10,7 +10,8 @@
 # behind an `approximate` question against the question's wording
 # (`fedcourts contest-reconcile`):
 #   model:             the Messages API model id
-#   max_output_tokens: the output cap of one reading
+#   effort:            how much the model thinks before it answers
+#   max_output_tokens: the cap on one response, its thinking included
 #   max_calls:         the most readings one run makes; it bounds what the
 #                      twice-daily run can spend with no one releasing it
 #   max_document_chars (optional): the cap on each of a forecast's two
@@ -39,7 +40,8 @@ contests:
     url: https://www.gjopen.com/challenges/146-scotusblog-2026-27-supreme-court-prediction-challenge
     reconciler:
       model: claude-opus-5-5
-      max_output_tokens: 700
+      effort: low
+      max_output_tokens: 4000
       max_calls: 60
     questions:
       - id: suncor-boulder

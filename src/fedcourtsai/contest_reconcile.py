@@ -15,14 +15,16 @@ The two conditionals are themselves forecasts of how the question resolves:
 drawn from the predictor's documents where they speak to a path, and from the
 model's own reading of the question's wording where they do not. The
 predictor's probability is not the model's to change; it sets the weight
-between the two, so its pull on the number is their difference. The request
-shape (:func:`build_request`) is not part of a reading's digest.
+between the two, so its pull on the number is their difference. Of the request
+shape (:func:`build_request`), the model, the effort and the output cap are
+part of a reading's digest.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -65,13 +67,18 @@ class ReadingRejected(ValueError):
 
 
 def build_request(contest: Contest, system: str, text: str) -> dict[str, Any]:
-    """The request body: the prompt and one request text, with no ``tools`` key."""
+    """The request body: the prompt and one request text, with no ``tools`` key.
+
+    No ``thinking`` key either: the configured model thinks on every request
+    and answers a request that turns thinking off with a 400, so the depth is
+    the reconciler's ``effort`` and the output cap covers the thinking too.
+    """
     return {
         "model": contest.reconciler.model,
         "max_tokens": contest.reconciler.max_output_tokens,
         "system": system,
         "messages": [{"role": "user", "content": text}],
-        "thinking": {"type": "disabled"},
+        "output_config": {"effort": contest.reconciler.effort},
     }
 
 
@@ -132,6 +139,22 @@ class ReconcileOutcome:
     cost_usd: float = 0.0
 
 
+def _api_error_type(exc: SummaryCallError) -> str:
+    """The API's own error type for a refused request, to tell one 4xx from another.
+
+    The type alone, a short identifier such as ``invalid_request_error``: the
+    message beside it can quote the request, and this lands in a run summary.
+    """
+    cause = exc.__cause__
+    if not isinstance(cause, httpx.HTTPStatusError):
+        return ""
+    try:
+        kind = cause.response.json()["error"]["type"]
+    except (ValueError, KeyError, TypeError):
+        return ""
+    return f" {kind}" if isinstance(kind, str) and re.fullmatch(r"[a-z_]{1,40}", kind) else ""
+
+
 def _label(request: ReconcileRequest) -> str:
     return f"{request.question_id} / {request.item.predictor_id}"
 
@@ -155,7 +178,7 @@ def reconcile_one(
             client, credential, build_request(contest, system, request.text), wait=wait
         )
     except SummaryCallError as exc:
-        return None, str(exc), 0.0
+        return None, str(exc) + _api_error_type(exc), 0.0
     cost = estimate_cost_usd(contest.reconciler.model, result.usage)
     usage = CaseSummaryUsage(
         input_tokens=result.usage.input_tokens,
