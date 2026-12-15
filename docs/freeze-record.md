@@ -25997,14 +25997,17 @@ freeze commit is recorded here.
   2026-12-14.** Carried to `main` by the promotion tagged
   `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
   `<FILL: merged-at>`), to be tagged **`prereg/proc-v28`**. Registered under
-  the merge-stamped rule, so its counting instant, its two bless moments and
+  the merge-stamped rule, so its counting instant, its four bless moments and
   the two window edges it moves (one close, one open) are the carrying
   merge's committer time. One
-  engine's default model changes, so the two SCOTUS Codex digests move and
-  the other four SCOTUS digests are carried under their `proc-v27` blessings.
-  Neither prompt is edited. No harness boundary is registered here: the label
-  is the boundary. No committed prediction or grading is re-stamped, no
-  window is revoked, and no scored value is recomputed.
+  engine's default model changes, so the two SCOTUS Codex digests move, and
+  the evaluate prompt asks for the judge's retrieval note in a paragraph of
+  its own (the entry recorded 2026-12-15 below), so the three judge digests
+  move; the claude and gemini predictor digests are carried under their
+  `proc-v27` blessings. The predict prompt is not edited. No harness
+  boundary is registered here: the label is the boundary. No committed
+  prediction or grading is re-stamped, no window is revoked, and no scored
+  value is recomputed.
 
   **What changes.**
   - *The Codex pair's model.* `pricing.DEFAULT_MODELS["codex"]` moves from
@@ -26043,8 +26046,10 @@ freeze commit is recorded here.
     added. The local cascade, which the trial rehearsal runs through, now
     runs an actor on the model its registry entry names, so a rehearsed
     `codex-trial` cell runs `gpt-6.2-astra` as a production one does.
-  - *Unchanged.* Both prompts, the tool manifest, the claude and gemini
-    pairs' models and CLI pins, and the Codex planning rates.
+  - *Unchanged.* The predict prompt, the tool manifest, the claude and
+    gemini pairs' models and CLI pins, and the Codex planning rates. The
+    evaluate prompt changes only as the entry recorded 2026-12-15 below
+    says.
 
   **Why.** `gpt-6.3-astra` was released on 2026-12-11 as its vendor's
   flagship, and the maintainer chose on 2026-12-14 to move the Codex pair to
@@ -26112,8 +26117,8 @@ freeze commit is recorded here.
     CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v28`, and `uv run
     fedcourts process-digest --all` prints `proc-v28` beside all six SCOTUS
     actors (the label a cell is stamped with, not the label that blessed its
-    digest), the two new digests below for `codex-baseline` and
-    `codex-judge`, the other four digests byte-equal to the *Before* column
+    digest), the four new digests below for `codex-baseline` and the three
+    judges, the other two digests byte-equal to the *Before* column
     below, and the six `ai-watchlist-v1` rows unchanged;
   - on the first predict run's collect PR after the carrying merge that
     holds a Codex cell, a `codex-baseline` `prediction.json` carries
@@ -26129,18 +26134,24 @@ freeze commit is recorded here.
     rollout shape the parser stopped recognising would read as an empty log,
     not as an error.
 
-  **The registration** (`uv run fedcourts register-process --label
-  proc-v28`, run 2026-12-14 over `staging` at `3787f7224` with `proc-v27`
-  stamped). Two digests move.
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v28` was run on 2026-12-14 over `staging` at `3787f7224` with
+  `proc-v27` stamped, which moved the two Codex digests, and run again on
+  2026-12-15 over `staging` at `7f2991fe2` with the evaluate prompt's edit,
+  which moved
+  the three judge digests and replaced the first run's pending
+  `codex-judge` digest
+  (`sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f`,
+  which no merge carried and no cell was stamped with). Four digests move.
 
   | Actor | Before | `proc-v28` |
   | --- | --- | --- |
   | `claude-baseline` | `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` (`proc-v27`) | unchanged (carried) |
   | `codex-baseline` | `sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263` (`proc-v27`) | `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` (new) |
   | `gemini-baseline` | `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` (`proc-v27`) | unchanged (carried) |
-  | `claude-judge` | `sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165` (`proc-v27`) | unchanged (carried, blesses `proc-v28` too) |
-  | `codex-judge` | `sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d` (`proc-v27`) | `sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f` (new) |
-  | `gemini-judge` | `sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f` (`proc-v27`) | unchanged (carried, blesses `proc-v28` too) |
+  | `claude-judge` | `sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165` (`proc-v27`) | `sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6` (new) |
+  | `codex-judge` | `sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d` (`proc-v27`) | `sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305` (new) |
+  | `gemini-judge` | `sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f` (`proc-v27`) | `sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031` (new) |
 
   **What was made under the retiring digests.** At `origin/main` `7da80ccd3`
   (`2026-12-14T12:07:33Z`), 15 committed files under `data/cases` name the
@@ -26148,10 +26159,14 @@ freeze commit is recorded here.
   digest. Those cells, and any made between that read and this label's
   instant, count in the `proc-v27` Codex window. An evaluator digest records
   and never partitions, so `codex-judge`'s series pools across this label.
+  The `proc-v27` `claude-judge` and `gemini-judge` digests retire at this
+  label too, and the entry recorded 2026-12-15 below counts their files.
 
   **Step 0.** At the same commit, the count of committed files under
-  `data/cases` naming `sha256:<digest>` is **0** for each of the two newly
-  blessed digests, and **5831** files there carry a `process_version` stamp.
+  `data/cases` naming `sha256:<digest>` is **0** for each of the two digests
+  the first run registered, and **5831** files there carry a
+  `process_version` stamp. The entry recorded 2026-12-15 below gives the
+  same count for the four digests the label blesses.
 
   **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
 
@@ -26321,3 +26336,107 @@ freeze commit is recorded here.
   - on `main` once the promotion has merged, `uv run python -c "from
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('scrub-box-initials' in {b.name for b in H})"` prints `True`.
+- **The evaluate prompt asks for the judge's retrieval note in a paragraph of
+  its own, in `proc-v28`; recorded 2026-12-15.** A **prompt** change to where
+  and how firmly a judge is asked for a file it already owes beside its
+  grades, not to how it grades. The edit
+  moves the three SCOTUS judge digests, so it rides the pending `proc-v28`
+  label and the label is its boundary. No harness boundary is registered. No
+  committed prediction or grading is de-counted or re-stamped, and no scored
+  value is recomputed.
+
+  **Why.** A judge owes one `retrieval.md` for its cell every run, and
+  `gemini-judge` left it out of three cells in eight days (#3853). Read from
+  the committed ledger at `origin/main` `a2eaf4a3f` (`2026-12-15T15:07:24Z`):
+  of the judge cells whose run id is on or after `20261201` (a cell being a
+  judge-level directory holding the harness's `usage.json`), each of
+  `claude-judge`, `codex-judge` and `gemini-judge` holds 78; the `claude` and
+  `codex` judges' cells all carry `retrieval.md`, and 3 of `gemini-judge`'s
+  do not (`scotus/9526000800` `evt-motion-disposition` in run
+  `20261206T154339Z`, `scotus/9026000061`
+  `evt-order-call-for-response-disposition` in `20261208T154346Z`, and
+  `scotus/73277388` `evt-order-call-for-response-disposition` in
+  `20261213T154357Z`). All 78 of each judge's cells carry `tooling.json`.
+  The cut at 1 December is the issue's scope, chosen after the three were
+  seen. Over the whole ledger at the same commit each judge holds 375 such
+  cells; the `claude` and `codex` judges' all carry the note and 28 of
+  `gemini-judge`'s do not: 2 of 16 in August, 4 of 15 in September, 18 of
+  172 in October, 1 of 93 in November and the 3 of 78 above. Only the three
+  December cells were read for a cause; the November one wrote its
+  judge-level files outside the event's directory, and the 24 before it
+  were not read, so they are not attributed to the wording.
+
+  In each of the three, the harness-captured `retrieval_log.json` holds a
+  write of every other file the cell owes and no write of `retrieval.md` at
+  any path, and no corpus query, CourtListener call or web search; two of
+  the three rebuilt a candidate's statpack with `statpack-at`, which reads
+  the statpack's git history alone. The logs are derived from the engine's
+  transcript, so a write made inside a shell command would not show as one;
+  none of the logged shell commands names the file. The harness's settle
+  step found the file nowhere and flagged it; no harness step removed one. The prompt asked for the note at the end of a
+  long paragraph on rebuilding a candidate's statpack, while `tooling.json`
+  is asked for in a paragraph of its own that says "every run".
+
+  **What changes**, in `.github/prompts/evaluate.md` alone: the sentence
+  asking for `retrieval.md` opens a paragraph of its own and says the file is
+  written "every run, whether or not you looked anything up", and the
+  sentence on a cell that consulted nothing says the file is still owed. No
+  path, no field, no grading rule and no other sentence moves.
+
+  **What does not change.** `.github/prompts/evaluate-trial.md` is not
+  edited: it already asks for the note in its own paragraph, though without
+  the words "every run", and an edit would move the `ai-watchlist-v1` judge
+  digests, a second label in one promotion. No trial judge cell is
+  committed at `a2eaf4a3f`, so that prompt's wording is untested, and the
+  same edit is left for the slice's own next label. The harness check that flags a
+  missing judge-level file stays as it is, and the three cells above stay as
+  committed, each with its flag.
+
+  **Pre-registered.** No movement in any grade is predicted. An evaluator
+  digest records and never partitions, so each judge's gradings count on
+  either side of this label as before. The exposure is in the per-rubric
+  readings (`metrics/README.md`): each of the three judges starts a new
+  rubric and a new panel signature at this label with no grading under it,
+  and a pooled value spanning it is coverage, never a claimable figure.
+  Without this edit `claude-judge` and `gemini-judge` would have carried
+  their `proc-v27` rubrics across `proc-v28`; with it those two rubrics
+  close at the files counted below and whatever is graded before the
+  label's instant. That cost falls on two judges that never left the note
+  out, because the three share one prompt. The expected effect is on the note alone, and it is not
+  established: at three omissions in 78 cells, a short window with none is
+  weak evidence, and the reworded paragraph was not run before this
+  registration. The executed check is the effect check below.
+
+  **The registration.** `uv run fedcourts register-process --label proc-v28`
+  refuses a label already registered, so the label's pending rows were
+  removed from the registry on this change's branch and the command run
+  again over the edited tree (`staging` at `7f2991fe2`). It printed four
+  moved digests: `codex-baseline`'s, unchanged from the first run, and the
+  three judges', which the `proc-v28` entry's table now carries. At
+  `origin/main` `a2eaf4a3f` the count of committed files under `data/cases`
+  naming `sha256:<digest>` is **0** for each of the four, **0** for the
+  pending `codex-judge` digest this replaces, and **42** for each of the
+  three `proc-v27` judge digests, whose gradings, and any made between that
+  read and the label's instant, stand as recorded. **5840**
+  files there carry a `process_version` stamp. The six `ai-watchlist-v1`
+  digests and the three SCOTUS predictor digests are byte-equal before and
+  after the edit (`uv run fedcourts process-digest --all` on both trees).
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries it.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run fedcourts process-digest --all` prints the three
+    judge digests of the `proc-v28` entry's table;
+  - on `main`, 14 days of evaluate runs after the carrying merge, every
+    `data/cases/scotus/*/events/*/evaluations/gemini-judge/<run_id>/`
+    directory of a run id later than the merge that holds `usage.json` also
+    holds `retrieval.md`, and no `flags.json` there carries "the judge-level
+    retrieval.md is missing". The read reports the number of such cells
+    beside the result. None missing is "no omission seen in n cells" and
+    does not show the edit worked: the unedited prompt ran more than
+    100 cells in a row without one into mid-November. One such flag is the informative
+    outcome and is read as the earlier rate continuing.
