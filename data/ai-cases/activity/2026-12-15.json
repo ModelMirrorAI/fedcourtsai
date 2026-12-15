@@ -1,0 +1,23 @@
+{
+  "available": [],
+  "available_rule": null,
+  "day": "2026-12-15",
+  "entries": [
+    {
+      "case": "Buist v. Anthropic",
+      "category": "antitrust",
+      "court": "cand",
+      "date_filed": "2026-12-14",
+      "docket_id": 74816200,
+      "docket_number": "3:26-cv-10693",
+      "entry_id": 489082433,
+      "entry_number": 62,
+      "kind": "appeal",
+      "motion": null,
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/74816200/62/buist-v-anthropic-pbc/"
+    }
+  ],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}
