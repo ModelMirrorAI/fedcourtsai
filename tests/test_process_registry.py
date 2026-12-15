@@ -63,14 +63,13 @@ _V26 = datetime(2026, 12, 8, 0, 43, 44, tzinfo=UTC)
 _V27 = datetime(2026, 12, 10, 23, 42, 0, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# proc-v28 replaces the two codex blessings of proc-v27 with its own pending
-# two, which bless nothing until the carrying merge stamps them, so the carried
-# map holds proc-v27's other four and the slice label's six.
+# proc-v28 replaces four blessings of proc-v27, the codex predictor's and the
+# three judges', with its own pending four, which bless nothing until the
+# carrying merge stamps them, so the carried map holds proc-v27's other two
+# and the slice label's six.
 GOLDEN_DIGESTS: dict[str, datetime] = {
     "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945": _V27,
     "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81": _V27,
-    "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": _V27,
-    "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": _V27,
     "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595": _AI_WATCHLIST_V1,
     "sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3": _AI_WATCHLIST_V1,
     "sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6": _AI_WATCHLIST_V1,
@@ -556,16 +555,12 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3": ("proc-v26",),
     "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295": ("proc-v26",),
     "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d": ("proc-v26",),
-    "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": (
-        "proc-v27",
-        "proc-v28",
-    ),
+    "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": ("proc-v27",),
     "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d": ("proc-v27",),
-    "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": (
-        "proc-v27",
-        "proc-v28",
-    ),
-    "sha256:242dce4f1097b94ef3ba01bcc61c820d1e4cc936d168b2c0d1b116df036f0e3f": ("proc-v28",),
+    "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": ("proc-v27",),
+    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": ("proc-v28",),
+    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": ("proc-v28",),
+    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": ("proc-v28",),
 }
 
 _SCRUB_0921 = "a2f84f2eedb4e3b3dcc222522a55b8a93ae1eff0"

@@ -209,7 +209,9 @@ On the leaderboard the readings ride beside the pooled value:
 The per-rubric reading is the claimable figure. Every judge's evaluate digest
 moved at `proc-v9`, `claude-judge`'s with its model, and `codex-judge`'s and
 `gemini-judge`'s moved again with their models at `proc-v10`, `claude-judge`'s
-and `gemini-judge`'s at `proc-v21`, and `codex-judge`'s at `proc-v24` and `proc-v28`, so a pooled
+and `gemini-judge`'s at `proc-v21`, and `codex-judge`'s at `proc-v24` and `proc-v28`; an edit to
+the evaluate prompt moves all three at once, as at `proc-v28`, and the freeze
+record lists each. So a pooled
 value spanning more than one digest of one evaluator mixes judge rubrics: it
 is coverage, never a claimable figure or a comparison. A `rubrics` list
 naming one evaluator twice is the sign. The claim judge-validation tau-b, the ops reasoning-quality
