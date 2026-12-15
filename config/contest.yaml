@@ -49,6 +49,7 @@ contests:
         case_id: scotus/73274859
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below held the claims not preempted, so a holding of preemption disturbs it. The resolution text closes No on a dismissal as improvidently granted, on a decision that does not reach preemption (a holding that the Court lacks Article III jurisdiction is named), and on a decision that any of Boulder's claims are not preempted and may proceed, so a partial reversal is a No. The statutory consumer-protection claims do not count either way."
       - id: johnson-congress
         title: "Johnson v. United States Congress"
@@ -57,6 +58,7 @@ contests:
         case_id: scotus/73279865
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below held the district court without jurisdiction. The resolution text names one path to Yes short of a plain holding of jurisdiction: a ruling that Johnson may amend his complaint to name a different defendant and that the district court therefore had or will have jurisdiction. A decision that does not reach the issue or a dismissal as improvidently granted is a No, and a vacatur that leaves jurisdiction for the lower court to decide would disturb the judgment without a clear Yes."
       - id: beaird
         title: "Beaird v. United States"
@@ -65,6 +67,7 @@ contests:
         case_id: scotus/73277583
         yes_when: undisturbed
         match: approximate
+        reviewed: true
         note: "The court below applied Stinson, so reaffirming Stinson leaves its judgment standing. The resolution text also closes Yes on a ruling that narrows, modifies or supplements the Stinson rule, which can come with the judgment disturbed (a remand under a Stinson read in light of Kisor), so Yes is not confined to the undisturbed side. A ruling that Stinson no longer states the rule is a No, as is a dismissal as improvidently granted or an affirmance on a ground that does not reach the deference rule."
       - id: st-mary-roy
         title: "St. Mary Catholic Parish v. Roy"
@@ -73,6 +76,7 @@ contests:
         case_id: scotus/73279026
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below applied rational-basis review. A reversal that holds the program not generally applicable and remands for the tier of scrutiny, or that decides on another ground, would disturb the judgment without the strict-scrutiny holding the question names, and the resolution text closes No on a decision that does not reach the question's issue."
       - id: nielsen-watanabe
         title: "Nielsen v. Watanabe"
@@ -81,6 +85,7 @@ contests:
         case_id: scotus/73278422
         yes_when: disturbed
         match: clean
+        reviewed: true
         note: "The question asks whether the court below erred on the one issue presented, which is the ledger's binary. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed, so both sides agree there. The binary misses only a judgment disturbed without reaching the Bivens question, which the proposal treats as negligible."
       - id: jouppi-alaska
         title: "Jouppi v. Alaska"
@@ -89,6 +94,7 @@ contests:
         case_id: scotus/73275187
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below upheld the forfeiture. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive, and the resolution text closes No on a decision that does not reach the question's issue."
       - id: viramontes-cook-county
         title: "Viramontes v. Cook County and/or Grant v. Higgins"
@@ -97,6 +103,7 @@ contests:
         case_id: scotus/73275179
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "One question over two ledger cases; the number is read from Viramontes, the argued case, and Grant v. Higgins is scotus/73279009. A Yes in either case resolves the question, so Yes can also come from the other case whatever happens in this one. Under the resolution text a facial or an as-applied violation both count, and a ruling against part of either jurisdiction's laws counts if it reaches an existing AR-15 variant. A vacatur for the lower court to apply a corrected test, or one on the county's suggestion of mootness, would disturb the judgment without a holding that either law is unconstitutional."
       - id: ipec-ferguson
         title: "International Partners for Ethical Care, Inc. v. Ferguson"
@@ -105,6 +112,7 @@ contests:
         case_id: scotus/73280341
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below held the petitioners without standing. The resolution text closes Yes on a ruling that any petitioner has standing and on a remand for a lower court to reconsider whether any does, so a disturbed judgment is a Yes on nearly every path. A judgment disturbed without reaching standing is a No, and a ruling that a petitioner has standing with the dismissal left in place on another threshold ground is a Yes on the undisturbed side."
       - id: rnc-mi-familia-vota
         title: "Republican National Committee v. Mi Familia Vota"
@@ -113,6 +121,7 @@ contests:
         case_id: scotus/73281056
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The resolution text asks whether none of the Constitution, federal statute and the consent decree bars the citizenship-evidence requirement on the state form, and closes No on any ruling that does not allow Arizona to require it. Rulings on the 90-day removal and the \"reason to believe\" provisions do not count, so the judgment below can be disturbed on those alone, or on one of the three bars with another left standing, without a Yes."
       - id: dhs-dvd
         title: "Department of Homeland Security (DHS) v. D.V.D."
@@ -121,6 +130,7 @@ contests:
         case_id: scotus/9026000426
         yes_when: undisturbed
         match: approximate
+        reviewed: true
         note: "The court below ruled against the policies, so a Yes leaves its judgment standing. The resolution text closes Yes on a finding that the policies violate the Constitution or federal law as to any respondent, so a judgment affirmed in part and disturbed in part can still be a Yes. A dismissal, or a direction to dismiss for all parties, for lack of jurisdiction or otherwise, is a No, as is a dismissal as improvidently granted, which leaves the judgment undisturbed."
       - id: grand-university-heights
         title: "Grand v. City of University Heights"
@@ -129,6 +139,7 @@ contests:
         case_id: scotus/73281006
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below held some of his claims unripe and rejected the rest. The resolution text closes Yes on a ruling that any part of his case may proceed, including on remand, or that any of his rights were violated, so a disturbed judgment is a Yes on most paths. A disposal on the city's mootness argument would disturb the judgment without a Yes."
       - id: kian-florida
         title: "Kian v. Florida"
@@ -137,6 +148,7 @@ contests:
         case_id: scotus/73282277
         yes_when: disturbed
         match: clean
+        reviewed: true
         note: "The court below affirmed the conviction by a six-person jury, and the question is the one issue presented. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed, so both sides agree there. The binary misses only a judgment disturbed without reaching the jury-size question, or a violation found with the conviction left standing, which the proposal treats as negligible."
       - id: mullin-raices
         title: "Mullin v. RAICES"
@@ -145,6 +157,7 @@ contests:
         case_id: scotus/9026000239
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below ruled against the proclamation. The resolution text closes No on a ruling that the restrictions were unlawful as to any party, so a partial reversal is a No, and on a decision that does not reach lawfulness, so a judgment disturbed on the remedy or on reviewability alone is a No as well."
       - id: doge-district-court
         title: "US DOGE Service v. US District Court for the District of Columbia"
@@ -153,6 +166,7 @@ contests:
         case_id: scotus/73281386
         yes_when: undisturbed
         match: approximate
+        reviewed: true
         note: "\"Fully affirm\" is the judgment below left undisturbed in whole. The resolution text closes No on a dismissal as improvidently granted, which leaves the order standing without a Yes, and on a decision that does not reach the question's issue, which can leave it standing as well. An affirmance in part is not a full affirmance, and the resolution text is silent on an affirmance by an equally divided Court."
       - id: blanche-ozurumba
         title: "Blanche v. Ozurumba"
@@ -161,6 +175,7 @@ contests:
         case_id: scotus/73500246
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below ruled for Ozurumba. The Court could reject its legal standard and remand without itself ruling that his work was material support, which would disturb the judgment without a Yes, and the resolution text closes No on a decision that does not reach the question's issue."
       - id: afef-montgomery
         title: "Association for Education Fairness v. Montgomery County Board of Education"
@@ -169,6 +184,7 @@ contests:
         case_id: scotus/9026000012
         yes_when: disturbed
         match: approximate
+        reviewed: true
         note: "The court below ended the lawsuit. \"May proceed\" appears to count a vacatur that revives it; a vacatur for reconsideration under a new test would be less clear, and the resolution text adds nothing on that path beyond closing No on a decision that does not reach the question's issue."
       - id: rhoney-barbosa-da-cunha
         title: "Rhoney v. Barbosa da Cunha"
@@ -177,6 +193,7 @@ contests:
         case_id: scotus/9026000104
         yes_when: undisturbed
         match: approximate
+        reviewed: true
         note: "The court below held him entitled to a bond hearing, and the question is the one issue presented. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed without a Yes, and on a decision that does not reach the issue, which can leave it undisturbed as well."
       - id: doj-mcnutt
         title: "Department of Justice v. McNutt"
@@ -185,4 +202,5 @@ contests:
         case_id: scotus/9026000204
         yes_when: undisturbed
         match: approximate
+        reviewed: true
         note: "The court below held the prohibition unconstitutional. Under the resolution text a facial or an as-applied violation both count, so a narrower, as-applied holding of unconstitutionality is still a Yes. A dismissal as improvidently granted, or an affirmance that does not reach constitutionality, leaves the judgment undisturbed without a Yes, and a disposal on standing is a No."
