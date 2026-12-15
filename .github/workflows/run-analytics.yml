@@ -1414,8 +1414,9 @@ jobs:
             --run-url "https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
 
       # The note goes to the run summary on every run, changed or not: it lists
-      # the committed numbers not yet entered by hand and the participation
-      # count, which a quiet ledger does not make less true.
+      # the committed numbers not yet entered by hand, the participation
+      # count and the pending merits cases no question asks about, which a
+      # quiet ledger does not make less true.
       - name: Rebuild the contest forecast
         id: regenerate
         run: |
@@ -1455,8 +1456,8 @@ jobs:
       # is model prose: the schema holds it to one plain paragraph with no
       # bracket or backtick, and the step above scanned it. The PR body is the
       # refresh note, which carries no prose from either: the contest's title
-      # (held to one short line by the config model), question ids, statuses
-      # and integers.
+      # (held to one short line by the config model), question ids, statuses,
+      # integers, and ledger case ids with their opening days.
       #
       # The jail bounds the path, not the bytes: nothing on the PR proves the
       # file equals a rebuild. This job merges only the commit it pushed, so a

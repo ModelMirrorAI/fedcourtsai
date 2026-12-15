@@ -328,7 +328,12 @@ def _config(root: Path, question: contest.ContestQuestion) -> None:
         yaml.safe_dump(
             {
                 "contests": [
-                    {"id": "c", "title": "C", "questions": [question.model_dump(mode="json")]}
+                    {
+                        "id": "c",
+                        "title": "C",
+                        "questions_read_on": "2026-12-12",
+                        "questions": [question.model_dump(mode="json")],
+                    }
                 ]
             }
         )
@@ -397,6 +402,43 @@ def test_a_committed_number_not_yet_entered_is_owed(ledger: Path) -> None:
     assert "1 mapping(s) await review" in note
 
 
+def test_the_note_lists_pending_merits_cases_no_question_asks_about(ledger: Path) -> None:
+    _event(ledger, 2, GRANT, date(2026, 12, 14), Stage.merits)  # opened after the read
+    _event(ledger, 3, GRANT, date(2026, 12, 12), Stage.merits)  # opened on the read day
+    _event(ledger, 4, GRANT, date(2026, 12, 14), Stage.merits)  # asked through also_covers
+    _event(ledger, 5, GRANT, date(2026, 12, 14), Stage.merits)  # decided
+    seed_merits_outcome(ledger, "scotus", 5, resolved_at=date(2026, 12, 15), event_id=GRANT)
+    _event(ledger, 6, "evt-petition-disposition", date(2026, 12, 14), Stage.cert)  # not merits
+    _event(ledger, 7, GRANT, date(2026, 12, 14), Stage.merits)  # same day as case 2
+    _event(ledger, 8, GRANT, date(2026, 10, 5), Stage.merits)  # briefed later; dated by its grant
+    _event(ledger, 8, "evt-brief-judgment", date(2026, 12, 14), Stage.merits)
+    mapped = contest.Contest(
+        id="c",
+        title="C",
+        questions_read_on=date(2026, 12, 12),
+        questions=[_question(also_covers=["scotus/4"])],
+    )
+    unasked = contest.unasked_merits_cases(mapped, data_root=ledger)
+    assert unasked == [
+        contest.UnaskedCase("scotus/2", date(2026, 12, 14)),
+        contest.UnaskedCase("scotus/7", date(2026, 12, 14)),
+        contest.UnaskedCase("scotus/3", date(2026, 12, 12)),
+        contest.UnaskedCase("scotus/8", date(2026, 10, 5)),
+    ]
+    forecast = contest.build_contest_forecast(mapped, data_root=ledger, predictors=PREDICTORS)
+    note = contest.refresh_note(mapped, None, forecast, unasked=unasked)
+    assert "with no question (4), 2 opened since" in note
+    assert (
+        "- scotus/2, opened 2026-12-14 (since the last read)\n"
+        "- scotus/7, opened 2026-12-14 (since the last read)\n"
+        "- scotus/3, opened 2026-12-12\n"
+        "- scotus/8, opened 2026-10-05\n"
+    ) in note
+    # A contest that records no read of its site lists nothing.
+    unread = mapped.model_copy(update={"questions_read_on": None})
+    assert "no question" not in contest.refresh_note(unread, None, forecast, unasked=unasked)
+
+
 def test_participation_rounds_the_floor_up() -> None:
     questions = [
         _question(id=f"q{n}", entries=[{"entered_on": "2026-12-01", "percent_yes": 50}])
@@ -433,6 +475,7 @@ def test_the_command_writes_the_refresh_note(
     assert result.exit_code == 0, result.output
     assert "- a-v-b: new entry 80% (3 predictor(s))" in note.read_text()
     assert "- a-v-b: enter 80% (never entered)" in note.read_text()
+    assert "**Pending merits cases with no question (0), 0 opened since" in note.read_text()
 
 
 def test_the_contest_jail_admits_a_written_forecast_and_nothing_else() -> None:

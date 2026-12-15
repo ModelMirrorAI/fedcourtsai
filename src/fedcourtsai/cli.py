@@ -19889,7 +19889,10 @@ def contest_forecast(
     ``--note-out`` writes the same changes as Markdown with two more blocks read
     off the mapping's hand-kept ``entries``: each committed number that is not
     the one last entered on the contest site, and how many launched questions
-    hold an entry against the 80% an eligible entrant forecasts. It is written
+    hold an entry against the 80% an eligible entrant forecasts. Where the
+    contest's ``questions_read_on`` is set it also lists the pending merits
+    cases no question asks about, newest first, marking those opened since
+    that day: where to look on the contest site for a newly launched question. It is written
     under ``--dry-run`` too.
     """
     settings = get_settings()
@@ -19934,7 +19937,8 @@ def contest_forecast(
     for line in changes:
         typer.echo(f"  {line}")
     if note_out is not None:
-        write_text(note_out, contest.refresh_note(found[0], previous, forecast))
+        unasked = contest.unasked_merits_cases(found[0], data_root=settings.data_root)
+        write_text(note_out, contest.refresh_note(found[0], previous, forecast, unasked=unasked))
     if dry_run:
         return
     write_json(dest, forecast)

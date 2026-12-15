@@ -34,12 +34,13 @@ from __future__ import annotations
 
 import hashlib
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
 from pathlib import Path
-from typing import Final, Literal, Self
+from typing import Annotated, Final, Literal, Self
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -147,6 +148,11 @@ class ContestQuestion(BaseModel):
     # against the case: until then the row carries a proposal and no number.
     reviewed: bool = False
     note: str | None = None
+    # Other ledger cases the question also asks about (a consolidated case):
+    # its number is read from `case_id` alone, and these count as asked.
+    also_covers: list[Annotated[str, Field(pattern=r"^[a-z0-9]+/[0-9]+$")]] = Field(
+        default_factory=list
+    )
     # What was entered on the contest site and when, oldest first, recorded by
     # hand after each entry so a lag between a committed number and its entry
     # is visible.
@@ -214,6 +220,10 @@ class Contest(BaseModel):
     # a pull request body, where a mention or a closing keyword would fire.
     title: str = Field(pattern=r"^[A-Za-z0-9 .,'()-]{1,100}$")
     url: str | None = None
+    # The day a person last read the contest site for newly launched
+    # questions. With it set, the refresh note lists the pending merits cases
+    # no question asks about and marks those opened after it; null lists none.
+    questions_read_on: date | None = None
     reconciler: ReconcilerConfig = Field(default_factory=ReconcilerConfig)
     questions: list[ContestQuestion] = Field(default_factory=list)
 
@@ -749,10 +759,68 @@ def participation(contest: Contest) -> tuple[int, int, int]:
     return entered, launched, needed
 
 
+@dataclass(frozen=True)
+class UnaskedCase:
+    """A pending merits case no question of the contest asks about."""
+
+    case_id: str
+    opened_at: date | None
+
+
+def unasked_merits_cases(contest: Contest, *, data_root: Path) -> list[UnaskedCase]:
+    """The pending merits cases, in the courts the contest maps, that no question asks about.
+
+    A case counts once it holds a committed merits-stage event and until one of
+    them holds an outcome; it is dated by the earliest day one opened. Newest
+    first, so the cases a contest is likeliest to have added since a person
+    last read its site lead. Committed files only: which questions a contest
+    has launched is known only from the hand-kept mapping.
+    """
+    asked: set[str] = set()
+    for question in contest.questions:
+        if question.case_id is not None:
+            asked.add(question.case_id)
+        asked.update(question.also_covers)
+    found: list[UnaskedCase] = []
+    for court_id in sorted({case_id.split("/")[0] for case_id in asked}):
+        court_dir = data_root / "cases" / court_id
+        # Event directories are picked by id, which costs no file read; the
+        # stage is then read from each picked case's own events.
+        dockets = {
+            path.parent.parent.name
+            for path in court_dir.glob("*/events/*")
+            if _moment_rank(path.name) >= 0
+        }
+        for docket in sorted(dockets):
+            case_id = f"{court_id}/{docket}"
+            if case_id in asked:
+                continue
+            case = _case_paths(data_root, case_id)
+            events = _merits_events(case)
+            if not events or any(
+                case.event(event_id).outcome.is_file() and not is_voided(case_id, event_id)
+                for event_id in events
+            ):
+                continue
+            opened = [key[0] for key in events.values() if key[0] != date.min]
+            found.append(UnaskedCase(case_id, min(opened) if opened else None))
+    return sorted(found, key=lambda row: (-(row.opened_at or date.min).toordinal(), row.case_id))
+
+
 def refresh_note(
-    contest: Contest, previous: ContestForecast | None, current: ContestForecast
+    contest: Contest,
+    previous: ContestForecast | None,
+    current: ContestForecast,
+    *,
+    unasked: Sequence[UnaskedCase] = (),
 ) -> str:
-    """The Markdown note a refresh carries: what moved, what to enter, and participation."""
+    """The Markdown note a refresh carries: what moved, what to enter, and participation.
+
+    With the contest's ``questions_read_on`` set, it also lists the ``unasked``
+    cases, marking those opened after that day: where to look for a newly
+    launched question. Case ids and dates only, since the note becomes a pull
+    request body.
+    """
     changes = forecast_changes(previous, current)
     owed = entries_owed(contest, current)
     entered, launched, needed = participation(contest)
@@ -788,4 +856,24 @@ def refresh_note(
         f"which {standing} the {needed} that {PARTICIPATION_FLOOR:.0%} needs. "
         f"{waiting} mapping(s) await review."
     )
+    read_on = contest.questions_read_on
+    if read_on is not None:
+        since = sum(1 for row in unasked if row.opened_at is not None and row.opened_at > read_on)
+        lines.append("")
+        lines.append(
+            f"**Pending merits cases with no question ({len(unasked)}), {since} opened since "
+            f"the contest site was last read for new questions on {read_on.isoformat()}**"
+        )
+        lines.extend(
+            f"- {row.case_id}, opened {row.opened_at.isoformat() if row.opened_at else 'undated'}"
+            + (" (since the last read)" if row.opened_at and row.opened_at > read_on else "")
+            for row in unasked
+        )
+        if not unasked:
+            lines.append("- none")
+        lines.append("")
+        lines.append(
+            "A contest can launch a question on any of them, so this is where to look on "
+            "its site, newest first, and never a count of what it launched."
+        )
     return "\n".join(lines) + "\n"
