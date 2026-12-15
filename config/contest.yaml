@@ -6,6 +6,11 @@
 # `reconciler` block it decides which model calls run with no one releasing
 # them.
 #
+# Per contest, `questions_read_on` is the day a person last read the contest
+# site for newly launched questions: the refresh note lists the pending merits
+# cases no question asks about and marks those opened after it. Move it
+# forward by hand after each read of the site.
+#
 # Per contest, `reconciler` sets the model pass that reads each forecast
 # behind an `approximate` question against the question's wording
 # (`fedcourts contest-reconcile`):
@@ -32,12 +37,15 @@
 #   reviewed:   true once a person has read the wording and resolution text
 #               against the case. A row is a proposal, with no number, until then
 #   note:       why the match is what it is; the reconciliation reads it
+#   also_covers: other ledger cases the question also asks about (a
+#               consolidated case); the number is read from case_id alone
 #   entries:    what was entered on the contest site, oldest first, added by
 #               hand after each entry: [{entered_on: 2026-12-11, percent_yes: 88}]
 contests:
   - id: scotusblog-2026
     title: SCOTUSblog 2026-27 Supreme Court Forecasting Challenge
     url: https://www.gjopen.com/challenges/146-scotusblog-2026-27-supreme-court-prediction-challenge
+    questions_read_on: 2026-12-12
     reconciler:
       model: claude-opus-5-5
       effort: low
@@ -103,6 +111,7 @@ contests:
         question: "In Viramontes v. Cook County and/or Grant v. Higgins, will the Supreme Court rule that either the Cook County, IL, ordinance or Connecticut statutes banning or severely restricting the possession of AR-15 platforms and similar semiautomatic rifles violate the Second and 14th Amendments?"
         resolution: "In Viramontes v. Cook County, several petitioners sued seeking a finding that a Cook County, IL, ordinance substantially banning \"semiautomatic rifles capable of accepting large-capacity magazines and possessing certain features,\" including AR-15 rifles, violated the Second and 14th Amendments (SCOTUSblog - Viramontes Case Page, ABC 7 Chicago). In Grant v. Higgins, various petitioners sued to challenge various Connecticut laws banning \"certain military-style firearms and large capacity magazines\" and \"access to certain assault weapons\" (SCOTUSblog - Grant Case Page, AP). The laws of both jurisdictions call out AR-15s by name (Palmetto State Armory - AR-15). The Supreme Court consolidated the cases and agreed to hear them on 30 June 2026 (Supreme Court Order List 30 June 2026). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides these cases without addressing this question's particular issue or issues of law, the question will close as \"No.\" Whether the Supreme Court determines that a violation is facial or as applied to any named petitioner is immaterial (Bona Law). A ruling that part of a pertinent jurisdiction's laws at issue violates the Constitution will count if it implicates an existing variant of the AR-15 firearm platform, and a ruling need not include all possible variants of the AR-15 to count."
         case_id: scotus/73275179
+        also_covers: [scotus/73279009]
         yes_when: disturbed
         match: approximate
         reviewed: true

@@ -35,6 +35,8 @@ asks whether the Court will reach a stated holding, so each row records:
   counts; `none` where no ledger forecast answers the question.
 - `reviewed`: set once a person has read the wording and the resolution text
   against the case. Until then the row is a proposal and gets no number.
+- `also_covers` (optional): other ledger cases the question also asks about,
+  such as a consolidated case. The number is read from `case_id` alone.
 
 A question no ledger forecast answers stays in the file with `match: none`. It
 is listed on the forecast with no number, never forced onto the binary. An
@@ -258,6 +260,16 @@ note keeps listing a number as owed until the entry's record is promoted.
 
 A new contest question is a new row in the mapping. It gets a number at the
 first run after its reviewed row reaches `main`.
+
+Which questions the contest has launched is known only from that mapping,
+since nothing here reads the contest site: a person reads it for new questions
+and records the day in the contest's `questions_read_on`. With that set, the
+note lists the pending merits cases that no question asks about (by `case_id`
+or `also_covers`), newest first, by case id and opening day, and marks those
+opened after that day. A case is pending from its first committed merits event until one holds
+an outcome. The list says where to look on the contest site. It is never a
+count of what the contest launched, which can ask about any pending case,
+however old.
 
 ## What the reconciliation costs
 
