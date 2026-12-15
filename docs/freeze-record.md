@@ -26465,10 +26465,24 @@ freeze commit is recorded here.
   `codex-baseline` window holds 18 counted events, none of them resolved at
   the close and 18 pending. The window was open for under five days, from
   `2026-12-10T23:42:00Z`. As the `proc-v28` entry says, the split-event line
-  prints 0 whatever happened and is not a count of mixed-model events: the
-  18 pending events are the ones an open event's later `codex-baseline`
-  cell, if any, would forecast under `gpt-6.3-astra`. No line prints for
-  `claude-baseline` or `gemini-baseline`, whose `proc-v27` windows stay open.
-  No judge line prints. No successor-counted line prints either: no commit
-  followed the registry stamp on `main` at this read, so no SCOTUS predict
-  round had run there under the `proc-v28` Codex digest.
+  prints 0 whatever happened and is not a count of mixed-model events. The
+  figure that counts them is the 18 events pending at the close: each holds
+  no committed outcome at this read, and its counted Codex forecast is a
+  `gpt-6.2-astra` one beside claude and gemini cells whose windows stay
+  open. A later `codex-baseline` cell on one of them would run
+  `gpt-6.3-astra` and count in no window. No line prints for
+  `claude-baseline` or `gemini-baseline`, whose `proc-v27` windows carry no
+  close.
+
+  No judge line prints: the line counts gradings of the closed window's
+  cells, and none of its 18 events has resolved, so none of those cells has
+  been graded. An evaluator digest records and never partitions, so the
+  absence says nothing about the three judge digests the label moved.
+
+  No successor-counted line prints either: no commit followed the registry
+  stamp on `main` at this read, so no cell stamped with the `proc-v28` Codex
+  digest is committed. The reverse case the `proc-v28` entry names, the
+  successor-counted line's four buckets, is therefore unobservable at this
+  read rather than zero, and is not discharged here: a later dated entry
+  quotes the same command once `proc-v28` `codex-baseline` cells have landed
+  on `main`.
