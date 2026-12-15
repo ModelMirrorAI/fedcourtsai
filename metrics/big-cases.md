@@ -149,7 +149,7 @@ Which cases the predictors think matter, and where they disagree. One row per pr
 | 123 | `scotus/73292884` | Rio Grande Foundation v. Maggie Toulouse Oliver, in Her Official Capacity as Secretary of State of New Mexico | `evt-petition-disposition` | 0.650 | 3 | 0.150 | 0.55 | 0.70 | 0.70 | resolved | — |
 | 124 | `scotus/73274866` | Thomas Crowther, et al. v. Board of Regents of the University System of Georgia, et al. | `evt-argument-judgment` | 0.647 | 3 | 0.120 | 0.60 | 0.72 | 0.62 | pending | — |
 | 125 | `scotus/73281619` | Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux. | `evt-order-judgment` | 0.647 | 3 | 0.100 | 0.60 | 0.64 | 0.70 | partly_resolved | — |
-| 126 | `scotus/73500214` | Alex Cantero, et al., Individually and on Behalf of All Others Similarly Situated v. Bank of America, N.A. | `evt-order-cvsg-disposition` | 0.647 | 3 | 0.200 | 0.55 | 0.64 | 0.75 | pending | — |
+| 126 | `scotus/73500214` | Alex Cantero, et al., Individually and on Behalf of All Others Similarly Situated v. Bank of America, N.A. | `evt-brief-sg-disposition` | 0.647 | 3 | 0.260 | 0.50 | 0.76 | 0.68 | pending | — |
 | 127 | `scotus/9026000372` | Palestine Liberation Organization, et al. v. Mark I. Sokolow, et al. | `evt-petition-disposition` | 0.643 | 3 | 0.330 | 0.45 | 0.70 | 0.78 | resolved | — |
 | 128 | `scotus/73281388` | Frank Thompson v. Carl Wilson, Commissioner, Maine Department of Marine Resources | `evt-petition-disposition` | 0.640 | 3 | 0.150 | 0.55 | 0.67 | 0.70 | resolved | — |
 | 129 | `scotus/73281632` | Daisey Trust, By and Through Its Trustee Eddie Haddad, et al. v. Federal Housing Finance Agency, et al. | `evt-petition-disposition` | 0.640 | 3 | 0.220 | 0.50 | 0.72 | 0.70 | resolved | — |
@@ -173,19 +173,19 @@ Which cases the predictors think matter, and where they disagree. One row per pr
 | 147 | `scotus/73500291` | Richard Hershey v. City of Bossier City, Louisiana, et al. | `evt-petition-disposition` | 0.613 | 3 | 0.200 | 0.50 | 0.64 | 0.70 | pending | — |
 | 148 | `scotus/73281673` | Michael Joseph Gasper v. Wisconsin | `evt-petition-disposition` | 0.610 | 3 | 0.130 | 0.55 | 0.68 | 0.60 | resolved | — |
 | 149 | `scotus/73500244` | Derick Irisha Brown v. United States | `evt-order-relist-disposition` | 0.610 | 3 | 0.130 | 0.60 | 0.68 | 0.55 | resolved | — |
-| 150 | `scotus/73500252` | Flagstar Bank, N.A. v. William Kivett, et al. | `evt-order-cvsg-disposition` | 0.610 | 3 | 0.300 | 0.45 | 0.63 | 0.75 | pending | — |
-| 151 | `scotus/9026000029` | Mead Johnson & Company, LLC, et al. v. Clarissa Greear, Individually and on Behalf of Her Minor Child B. H., et al. | `evt-order-call-for-response-disposition` | 0.610 | 3 | 0.150 | 0.55 | 0.70 | 0.58 | resolved | — |
-| 152 | `scotus/9026000180` | Edward Allyn Hudacko v. Regents of the University of California, et al. | `evt-order-call-for-response-disposition` | 0.607 | 3 | 0.170 | 0.55 | 0.72 | 0.55 | pending | — |
-| 153 | `scotus/9026000518` | Donald J. Trump, et al. v. Hillary R. Clinton, et al. | `evt-order-call-for-response-disposition` | 0.607 | 3 | 0.270 | 0.45 | 0.65 | 0.72 | pending | — |
-| 154 | `scotus/73281006` | Daniel Grand v. City of University Heights, Ohio, et al. | `evt-argument-judgment` | 0.600 | 3 | 0.120 | 0.55 | 0.67 | 0.58 | pending | — |
-| 155 | `scotus/73281681` | The Coalition for Fairness in SoHo and NoHo, Inc., et al. v. City of New York, New York, et al. | `evt-petition-disposition` | 0.600 | 3 | 0.100 | 0.55 | 0.65 | 0.60 | resolved | — |
-| 156 | `scotus/9026000088` | Alaska Policy Forum v. Alaska Public Offices Commission, et al. | `evt-order-call-for-response-disposition` | 0.600 | 3 | 0.180 | 0.50 | 0.68 | 0.62 | pending | — |
-| 157 | `scotus/73280995` | Brij Mohan, et al. v. Jordan Watkins | `evt-petition-disposition` | 0.593 | 3 | 0.380 | 0.40 | 0.78 | 0.60 | pending | — |
-| 158 | `scotus/9026000651` | Jane Doe, By and Through Conservator, Fleming & Curti PLC, et al. v. The Corporation of the President of the Church of Jesus Christ of Latter-Day Saints, a Utah Corporation Sole, et al. | `evt-petition-disposition` | 0.593 | 3 | 0.440 | 0.30 | 0.74 | 0.74 | pending | — |
-| 159 | `scotus/9026000109` | J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al. | `evt-order-relist-disposition` | 0.587 | 3 | 0.180 | 0.50 | 0.68 | 0.58 | pending | — |
-| 160 | `scotus/9026000310` | Joshua F. Young v. Colorado Department of Corrections, et al. | `evt-order-call-for-response-disposition` | 0.587 | 3 | 0.110 | 0.55 | 0.66 | 0.55 | pending | — |
-| 161 | `scotus/9026000370` | The Nielsen Company (US), LLC v. Cumulus Media New Holdings Inc. | `evt-order-call-for-response-disposition` | 0.587 | 3 | 0.140 | 0.50 | 0.64 | 0.62 | pending | — |
-| 162 | `scotus/73281372` | Fairfield Sentry Ltd., et al. v. Citibank NA London, et al. | `evt-petition-disposition` | 0.583 | 3 | 0.200 | 0.45 | 0.65 | 0.65 | resolved | — |
+| 150 | `scotus/9026000029` | Mead Johnson & Company, LLC, et al. v. Clarissa Greear, Individually and on Behalf of Her Minor Child B. H., et al. | `evt-order-call-for-response-disposition` | 0.610 | 3 | 0.150 | 0.55 | 0.70 | 0.58 | resolved | — |
+| 151 | `scotus/9026000180` | Edward Allyn Hudacko v. Regents of the University of California, et al. | `evt-order-call-for-response-disposition` | 0.607 | 3 | 0.170 | 0.55 | 0.72 | 0.55 | pending | — |
+| 152 | `scotus/9026000518` | Donald J. Trump, et al. v. Hillary R. Clinton, et al. | `evt-order-call-for-response-disposition` | 0.607 | 3 | 0.270 | 0.45 | 0.65 | 0.72 | pending | — |
+| 153 | `scotus/73281006` | Daniel Grand v. City of University Heights, Ohio, et al. | `evt-argument-judgment` | 0.600 | 3 | 0.120 | 0.55 | 0.67 | 0.58 | pending | — |
+| 154 | `scotus/73281681` | The Coalition for Fairness in SoHo and NoHo, Inc., et al. v. City of New York, New York, et al. | `evt-petition-disposition` | 0.600 | 3 | 0.100 | 0.55 | 0.65 | 0.60 | resolved | — |
+| 155 | `scotus/9026000088` | Alaska Policy Forum v. Alaska Public Offices Commission, et al. | `evt-order-call-for-response-disposition` | 0.600 | 3 | 0.180 | 0.50 | 0.68 | 0.62 | pending | — |
+| 156 | `scotus/73280995` | Brij Mohan, et al. v. Jordan Watkins | `evt-petition-disposition` | 0.593 | 3 | 0.380 | 0.40 | 0.78 | 0.60 | pending | — |
+| 157 | `scotus/9026000651` | Jane Doe, By and Through Conservator, Fleming & Curti PLC, et al. v. The Corporation of the President of the Church of Jesus Christ of Latter-Day Saints, a Utah Corporation Sole, et al. | `evt-petition-disposition` | 0.593 | 3 | 0.440 | 0.30 | 0.74 | 0.74 | pending | — |
+| 158 | `scotus/9026000109` | J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al. | `evt-order-relist-disposition` | 0.587 | 3 | 0.180 | 0.50 | 0.68 | 0.58 | pending | — |
+| 159 | `scotus/9026000310` | Joshua F. Young v. Colorado Department of Corrections, et al. | `evt-order-call-for-response-disposition` | 0.587 | 3 | 0.110 | 0.55 | 0.66 | 0.55 | pending | — |
+| 160 | `scotus/9026000370` | The Nielsen Company (US), LLC v. Cumulus Media New Holdings Inc. | `evt-order-call-for-response-disposition` | 0.587 | 3 | 0.140 | 0.50 | 0.64 | 0.62 | pending | — |
+| 161 | `scotus/73281372` | Fairfield Sentry Ltd., et al. v. Citibank NA London, et al. | `evt-petition-disposition` | 0.583 | 3 | 0.200 | 0.45 | 0.65 | 0.65 | resolved | — |
+| 162 | `scotus/73500252` | Flagstar Bank, N.A. v. William Kivett, et al. | `evt-brief-sg-disposition` | 0.583 | 3 | 0.170 | 0.50 | 0.67 | 0.58 | pending | — |
 | 163 | `scotus/73500228` | City of Bossier City, Louisiana v. Richard Hershey, et al. | `evt-petition-disposition` | 0.580 | 3 | 0.090 | 0.55 | 0.64 | 0.55 | pending | — |
 | 164 | `scotus/73357827` | Wisconsin Voter Alliance, et al. v. Don M. Millis, Commissioner, Wisconsin Elections Commission, et al. | `evt-petition-disposition` | 0.577 | 3 | 0.450 | 0.35 | 0.58 | 0.80 | resolved | — |
 | 165 | `scotus/73280380` | Andrew D. Parker, et al. v. Bill Gates, as a Member of the Maricopa County Board of Supervisors, et al. | `evt-petition-disposition` | 0.573 | 3 | 0.300 | 0.40 | 0.62 | 0.70 | resolved | — |

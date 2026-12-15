@@ -1,7 +1,17 @@
 {
-  "cases": 14496,
-  "eligible": 14478,
+  "cases": 14574,
+  "eligible": 14554,
   "entries": [
+    {
+      "case_id": "arwd/73729630",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
     {
       "case_id": "arwd/74767532",
       "out_of_scope_reason": null,
@@ -137747,7 +137757,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0935,
+      "salience_score": 0.40950000000000003,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -139873,6 +139883,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000073",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000074",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -140097,7 +140117,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.024800000000000003,
+      "salience_score": 0.0948,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -140219,6 +140239,16 @@
       "predict_excluded": false,
       "salience_score": 0.024800000000000003,
       "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000109",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0948,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -140483,6 +140513,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000137",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0182,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000138",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -140513,11 +140553,21 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000141",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.1008,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000142",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0308,
+      "salience_score": 0.1008,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -140777,7 +140827,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.028000000000000004,
+      "salience_score": 0.098,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141007,7 +141057,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0308,
+      "salience_score": 0.1008,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141023,6 +141073,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000196",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000197",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -141033,11 +141093,21 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000198",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000199",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141047,7 +141117,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141078,6 +141148,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.1037,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000205",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.399,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141339,6 +141419,16 @@
       "predict_excluded": false,
       "salience_score": 0.0235,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000232",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -141653,11 +141743,21 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000271",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0334,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000272",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.053700000000000005,
+      "salience_score": 0.1237,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141699,6 +141799,16 @@
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
       "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000277",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -141759,6 +141869,16 @@
       "predict_excluded": false,
       "salience_score": 0.0145,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000287",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -141833,6 +141953,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000295",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000296",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -141848,6 +141978,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0334,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000298",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -141897,7 +142037,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.024800000000000003,
+      "salience_score": 0.0948,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142018,7 +142158,17 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.024800000000000003,
-      "salience_selected": false,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000319",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0334,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -142137,7 +142287,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142167,7 +142317,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142267,7 +142417,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0308,
+      "salience_score": 0.1008,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142307,7 +142457,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142383,11 +142533,41 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000362",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000363",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0337,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000364",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0308,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000366",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": null,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142399,6 +142579,16 @@
       "predict_excluded": false,
       "salience_score": 0.0337,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000368",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -142573,12 +142763,52 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000389",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000390",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000391",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0235,
       "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000392",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000393",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -142663,6 +142893,26 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000402",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0145,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000404",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000405",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -142678,6 +142928,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.024,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000407",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0145,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142713,6 +142973,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000411",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000412",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -142728,7 +142998,7 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0337,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -142753,7 +143023,27 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000416",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000417",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000418",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
@@ -142813,6 +143103,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000425",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000426",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -142847,7 +143147,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.0337,
+      "salience_score": 0.1037,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142913,6 +143213,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000437",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000439",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -142973,11 +143283,51 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000447",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0235,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000448",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000449",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000450",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0145,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000451",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -142989,6 +143339,16 @@
       "predict_excluded": false,
       "salience_score": 0.026600000000000002,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000456",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143027,7 +143387,7 @@
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
-      "salience_score": 0.053700000000000005,
+      "salience_score": 0.1237,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143068,7 +143428,7 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0182,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143078,6 +143438,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000469",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0308,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143093,6 +143463,26 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000471",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0235,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000472",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0182,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000473",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143103,12 +143493,92 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000476",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000477",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000478",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000479",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000480",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000481",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000483",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0182,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000487",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000489",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.030900000000000004,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143138,6 +143608,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0337,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000494",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143158,6 +143638,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0308,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000499",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143198,7 +143688,7 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.024800000000000003,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143208,6 +143698,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.028000000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000506",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
       "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143233,6 +143733,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000510",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0308,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000511",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143249,6 +143759,16 @@
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000513",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0235,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143298,7 +143818,7 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143363,6 +143883,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000528",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000529",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143378,6 +143908,36 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0337,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000532",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000533",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000536",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.026600000000000002,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143438,7 +143998,7 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
-      "salience_selected": false,
+      "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143459,6 +144019,16 @@
       "predict_excluded": false,
       "salience_score": 0.053700000000000005,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000555",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143493,6 +144063,26 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000566",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000567",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0308,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000568",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143503,12 +144093,92 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000570",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000571",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0235,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000572",
       "out_of_scope_reason": null,
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.0182,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000573",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000574",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000575",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000577",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000580",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": false,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000582",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143593,6 +144263,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000601",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000602",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143619,6 +144299,16 @@
       "predict_excluded": false,
       "salience_score": 0.026600000000000002,
       "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000611",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0308,
+      "salience_selected": false,
       "salience_version": "sal-v10",
       "sample_weight": 1
     },
@@ -143658,6 +144348,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.028000000000000004,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000637",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143713,6 +144413,16 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9026000657",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "scotus/9026000662",
       "out_of_scope_reason": null,
       "predict_eligible": true,
@@ -143728,6 +144438,26 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.024800000000000003,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000674",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0337,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000681",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.053700000000000005,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -143778,6 +144508,16 @@
       "predict_eligible": true,
       "predict_excluded": false,
       "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9026000742",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.0334,
       "salience_selected": true,
       "salience_version": "sal-v10",
       "sample_weight": 1
@@ -144953,7 +145693,47 @@
       "sample_weight": 1
     },
     {
+      "case_id": "scotus/9526000808",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.013000000000000001,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000815",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.030900000000000004,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
+      "case_id": "scotus/9526000841",
+      "out_of_scope_reason": null,
+      "predict_eligible": true,
+      "predict_excluded": false,
+      "salience_score": 0.024800000000000003,
+      "salience_selected": true,
+      "salience_version": "sal-v10",
+      "sample_weight": 1
+    },
+    {
       "case_id": "txed/69450881",
+      "out_of_scope_reason": null,
+      "predict_eligible": false,
+      "predict_excluded": false,
+      "salience_score": null,
+      "salience_selected": false,
+      "salience_version": null,
+      "sample_weight": null
+    },
+    {
+      "case_id": "txed/75274491",
       "out_of_scope_reason": null,
       "predict_eligible": false,
       "predict_excluded": false,
