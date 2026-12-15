@@ -26440,3 +26440,49 @@ freeze commit is recorded here.
     does not show the edit worked: the unedited prompt ran more than
     100 cells in a row without one into mid-November. One such flag is the informative
     outcome and is read as the earlier rate continuing.
+- **Readings the `proc-v28` entry owes, recorded 2026-12-15.** No rule moves
+  here. The `proc-v28` entry (dated 2026-12-14), carried to `main` by
+  `promotion/2026-12-15` (merge `bcff31720`, registry stamped by
+  `46fd3bb71`) and tagged `prereg/proc-v28`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of the `proc-v27` Codex window is
+  quoted outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `46fd3bb71` (`2026-12-15T22:42:07Z`).
+
+  **`proc-v28` closes `proc-v27`'s `codex-baseline` window.** `uv run
+  fedcourts successor-disclosures --closed proc-v27 --successor proc-v28`
+  prints:
+
+  ```
+  successor proc-v28 closes proc-v27 at 2026-12-15T22:41:10+00:00
+    closed proc-v27 codex-baseline: 18 counted event(s) — 0 resolved, 18 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+  ```
+
+  At the stamped instant, `2026-12-15T22:41:10Z`, the closed `proc-v27`
+  `codex-baseline` window holds 18 counted events, none of them resolved at
+  the close and 18 pending. The window was open for under five days, from
+  `2026-12-10T23:42:00Z`. As the `proc-v28` entry says, the split-event line
+  prints 0 whatever happened and is not a count of mixed-model events. The
+  figure that counts them is the 18 events pending at the close: each holds
+  no committed outcome at this read, and its counted Codex forecast is a
+  `gpt-6.2-astra` one beside claude and gemini cells whose windows stay
+  open. A later `codex-baseline` cell on one of them would run
+  `gpt-6.3-astra` and count in no window. No line prints for
+  `claude-baseline` or `gemini-baseline`, whose `proc-v27` windows carry no
+  close.
+
+  No judge line prints: the line counts gradings of the closed window's
+  cells, and none of its 18 events has resolved, so none of those cells has
+  been graded. An evaluator digest records and never partitions, so the
+  absence says nothing about the three judge digests the label moved.
+
+  No successor-counted line prints either: no commit followed the registry
+  stamp on `main` at this read, so no cell stamped with the `proc-v28` Codex
+  digest is committed. The reverse case the `proc-v28` entry names, the
+  successor-counted line's four buckets, is therefore unobservable at this
+  read rather than zero, and is not discharged here: a later dated entry
+  quotes the same command once `proc-v28` `codex-baseline` cells have landed
+  on `main`.
