@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9526000857",
+  "run_id": "20261215T030632Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "fedcourts validate"],
+  "helpful": ["statpack applicant-class table for interim applications"],
+  "gaps": ["no query filter for application dockets by applicant class or pro se status", "no base rate for Rule 22.4 renewals and referral"],
+  "notes": "The corpus query returned cert-petition rows even with --include-applications; it gave no comparable pro se stay applications."
+}
