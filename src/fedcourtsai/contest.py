@@ -181,9 +181,14 @@ class ReconcilerConfig(BaseModel):
     # The Messages API model id. Must have a row in `pricing.MODEL_RATES`, since
     # each call's cost is recorded from its usage.
     model: str = "claude-opus-5-5"
-    # A reading is two numbers and a few sentences; a response that reaches the
-    # cap is rejected rather than parsed.
-    max_output_tokens: int = Field(default=700, ge=128, le=4000)
+    # How much the model thinks before it answers. The configured model thinks
+    # on every request and rejects one that turns thinking off, so depth is
+    # set here; a model that does not take an effort fails every call.
+    effort: Literal["low", "medium", "high"] = "low"
+    # The cap on one response, thinking included. A reading is two numbers and
+    # a few sentences, so the cap is room for the thinking before them; a
+    # response that reaches it is rejected rather than parsed.
+    max_output_tokens: int = Field(default=4000, ge=1024, le=16_000)
     # The most calls one run makes. A first run owes one call per predictor per
     # `approximate` question; anything past the cap stays owed for the next run.
     max_calls: int = Field(default=80, ge=1, le=500)
@@ -397,10 +402,17 @@ def render_request(
     return "\n".join(lines) + "\n"
 
 
-def request_digest(prompt: bytes, model: str, text: str) -> str:
-    """The digest a reconciliation is keyed on: the prompt, the model and the request text."""
+def request_digest(prompt: bytes, reconciler: ReconcilerConfig, text: str) -> str:
+    """The digest a reconciliation is keyed on: everything that shapes one request.
+
+    The prompt, the model, its effort and output cap, and the request text. The
+    effort and the cap are in it because a refusal is kept and not asked
+    again: a response cut off at the cap is a refusal, and raising the cap has
+    to make that reading owed again.
+    """
+    settings = f"{reconciler.effort}/{reconciler.max_output_tokens}"
     digest = hashlib.sha256()
-    for part in (prompt, model.encode(), text.encode()):
+    for part in (prompt, reconciler.model.encode(), settings.encode(), text.encode()):
         digest.update(len(part).to_bytes(8, "big"))
         digest.update(part)
     return f"sha256:{digest.hexdigest()}"
@@ -505,7 +517,7 @@ def reconcile_requests(
                     yes_when=question.yes_when,
                     item=item,
                     text=text,
-                    digest=request_digest(prompt, contest.reconciler.model, text),
+                    digest=request_digest(prompt, contest.reconciler, text),
                 )
             )
     return requests

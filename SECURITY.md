@@ -643,7 +643,8 @@ runbook, [docs/security.md](docs/security.md).
   (`run-analytics`' `contest-reconcile` job), twice a day, on the cells'
   workspace and inside its spend limit. No budget, backstop or spend record
   counts it. What bounds it is its own code and config: a request is sent
-  once per prompt, model, reviewed question row and forecast, because a
+  once per prompt, model, effort, output cap, reviewed question row and
+  forecast, because a
   response the harness will not write is committed as a refusal rather than
   asked again, and only a call that failed outright is repeated; each call is
   one tool-less request of one forecast, with its two documents and its
