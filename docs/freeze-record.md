@@ -25791,8 +25791,8 @@ freeze commit is recorded here.
   **The amendment debt.** None is added: `predict.md` names the staged
   document and not the filer's spelling.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-15` (merge
+  commit `bcff317208bb333c2cfa9502084d5ccbe2da392a`, merged `2026-12-15T22:41:10Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run pytest tests/test_document_coverage.py
@@ -25974,8 +25974,8 @@ freeze commit is recorded here.
   relation moves the three predictor digests and is owed to the next
   re-bless.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-15` (merge
+  commit `bcff317208bb333c2cfa9502084d5ccbe2da392a`, merged `2026-12-15T22:41:10Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run pytest tests/test_related_dockets.py -k
@@ -25995,8 +25995,8 @@ freeze commit is recorded here.
 
 - **`proc-v28`, the Codex pair moves to `gpt-6.3-astra`; recorded
   2026-12-14.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/proc-v28`**. Registered under
+  `promotion/2026-12-15` (merge commit `bcff317208bb333c2cfa9502084d5ccbe2da392a`, merged
+  `2026-12-15T22:41:10Z`), to be tagged **`prereg/proc-v28`**. Registered under
   the merge-stamped rule, so its counting instant, its four bless moments and
   the two window edges it moves (one close, one open) are the carrying
   merge's committer time. One
@@ -26319,8 +26319,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-15` (merge
+  commit `bcff317208bb333c2cfa9502084d5ccbe2da392a`, merged `2026-12-15T22:41:10Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_documents.py -k "initials or
@@ -26425,8 +26425,8 @@ freeze commit is recorded here.
   **The amendment debt.** It is unchanged. The prompt edit lands in the
   label that carries it.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-15` (merge
+  commit `bcff317208bb333c2cfa9502084d5ccbe2da392a`, merged `2026-12-15T22:41:10Z`).
 
   The runnable effect check once it is live:
   - on `main`, `uv run fedcourts process-digest --all` prints the three

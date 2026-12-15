@@ -174,8 +174,8 @@
     {
       "label": "proc-v28",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       }
     }
@@ -198,8 +198,8 @@
       "actor_id": "codex-baseline",
       "label": "proc-v28",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       }
     },
@@ -220,8 +220,8 @@
       "actor_id": "claude-judge",
       "label": "proc-v28",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       }
     },
@@ -231,8 +231,8 @@
       "actor_id": "codex-judge",
       "label": "proc-v28",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       }
     },
@@ -242,8 +242,8 @@
       "actor_id": "gemini-judge",
       "label": "proc-v28",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       }
     },
@@ -1189,8 +1189,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       },
       "revoked_at": null
@@ -1212,8 +1212,8 @@
       "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
       "predictor_id": "codex-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-15T22:41:10Z",
+        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       },
       "closes": null,
@@ -1923,24 +1923,24 @@
     },
     {
       "name": "sg-invited-brief-full-filer-name",
-      "merge": null,
-      "at": null,
+      "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+      "at": "2026-12-15T22:41:10Z",
       "predictors": null,
       "reach": "all",
       "gradual": true
     },
     {
       "name": "consolidating-order-related-dockets",
-      "merge": null,
-      "at": null,
+      "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+      "at": "2026-12-15T22:41:10Z",
       "predictors": null,
       "reach": "granted dockets",
       "gradual": false
     },
     {
       "name": "scrub-box-initials",
-      "merge": null,
-      "at": null,
+      "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+      "at": "2026-12-15T22:41:10Z",
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
