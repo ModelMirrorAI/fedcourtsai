@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "The scope of judicial review matters to patent owners seeking to enforce identification of all real parties in interest. The Office already requires disputed identities to be resolved before institution, and the record identifies no time bar or estoppel that turned on the omission in this proceeding."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.4407690181725252,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0037778755988996182
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.0037778755988996182,
+    "total": -0.0037778755988996182
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:38:53.507893Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 6 forward run used a docket ending in September. The web query named Thryv and Cuozzo. Its result was unobserved, so the query supplies the evidence about its scope. The retrieval note reports that the Thryv opinion lookup was rate-limited. The rationale describes the federal response as outstanding and contains no advance report of the December decision.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The United States opposed on October 28, FedEx replied on November 12, and the Court denied the petition on December 14.",
+        "claim": "The Court will deny certiorari in November or December 2026 after the requested briefing concludes.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There were two additional distributions, on November 17 and December 7. The December 3 rescheduling explains the extra entry and supports the forecast's caution about inferring substantive consideration.",
+        "claim": "The expected path is one additional distribution after briefing and then denial.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The October 28 docket entry identifies the United States as a respondent filing in opposition. No CVSG appears.",
+        "claim": "The government will participate through ordinary party briefing without a separate invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The opposition briefs advance those grounds. The bare denial contains no account of why the Justices declined review.",
+        "claim": "The Court is unlikely to take the case given the review bar, the rescinded policy and the limited practical effect of the omitted determination.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket records only \u201cPetition DENIED.\u201d The outcome records no noted dissent.",
+        "claim": "The denial will leave the ruling undisturbed with no reasoned merits opinion, noted dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261006T142731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:38:53.507893Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

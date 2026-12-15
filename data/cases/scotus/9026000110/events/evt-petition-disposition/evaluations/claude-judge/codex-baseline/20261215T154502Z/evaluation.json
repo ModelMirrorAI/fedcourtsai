@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "An as-applied takings challenge to New York rent stabilization by the owner of one small building, reaching the Court from a short intermediate state appellate order on threshold ripeness questions. Five cert-stage amicus briefs and a called-for response show real interest from property-rights groups, and a ruling on final-decision ripeness would have mattered to takings litigants nationally. But the petition was denied without comment after one post-response conference, and the companion petition was denied the same way."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.7664380805314375,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.0020617966807884875
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.995,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.006,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.026
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0020617966807884875,
+    "total": 0.0020617966807884875
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:24:19.679488Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-19; event resolved 2026-12-14. 72 logged calls, 36% result capture. Shell reads of the provisioned record and statpack plus two CourtListener opinion searches bounded to 2024 (74 Pinehurst) and 2021 (Pakdel); the only legible document dates are 2024-02-20 and 2021-06-28. Uncaptured rows graded on their queries: none targets this docket past the run date. The 9 Nov 2026 denial of companion No. 26-107 predates the run and is legitimate forward signal. No sign of this petition's disposition in the log or prose.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, resolved 2026-12-14.",
+        "claim": "The Court will deny the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket (snapshot 2026-12-14): 'Nov 24 2026 DISTRIBUTED for Conference of 12/11/2026'; 'Dec 14 2026 Petition DENIED'. Outcome signals: distribution_count 2; no relist after the 12/11 conference.",
+        "claim": "There will be exactly one more distribution, and the petition will be decided at that conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null; no CVSG entry on the docket.",
+        "claim": "No invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false, votes empty; the docket entry is a bare 'Petition DENIED.'",
+        "claim": "No separate writing on the denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:24:19.679488Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

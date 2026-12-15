@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000500",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed commit 81baa3c7cb09 cleanly, confirming every historical denominator cited by the December 3, 2026 candidate runs",
+    "complete verbatim lower-court opinions and July 8, 2026 en banc rehearing order in record/documents/appendix.txt"
+  ],
+  "gaps": [],
+  "notes": "Clean forward cert-denial evaluation; provisioned filings and fedcourts statpack-at resolved all factual and base-rate checks without needing external queries."
+}

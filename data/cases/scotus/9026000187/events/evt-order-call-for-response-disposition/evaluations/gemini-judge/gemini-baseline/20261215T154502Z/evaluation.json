@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "The petition raises an entrenched, recurring 5-4 circuit split after Kingsley v. Hendrickson over whether pretrial detainees' Fourteenth Amendment medical-care claims are governed by an objective or subjective standard, arising from tragic fatal-childbirth facts in a major county jail. However, as a concrete vehicle it is a narrow single-defendant Section 1983 damages suit encumbered by non-preservation of Kingsley below and an independent qualified-immunity alternative ground, drawing zero amicus briefs and ending in an unnoted denial of certiorari."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.4407690181725252,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0037778755988996182
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.004,
+          "Gorsuch": 0.015,
+          "Jackson": 0.025,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0037778755988996182,
+    "total": -0.0037778755988996182
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:51:32.323902Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (created_at 2026-10-29T18:41:06Z precedes resolved_at 2026-12-14 by 46 days and precedes the 2026-11-04 brief in opposition). Harness-captured retrieval_log.json (40 calls) shows only prompt/schema/doc reads, provisioned 2026-10-06 record files, placement-time statpack reads, structured corpus queries (at which time 26-187 still stood at distribution_count 1 prior to any BIO), and two HTTP 429 throttled CourtListener searches, with no access to other candidates.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "2026-12-14.json and outcome.json (signals.distribution_count = 2, actual_disposition = 'denied') show the BIO filed 2026-11-04, reply filed 2026-11-17, redistribution on 2026-11-24 for the 2026-12-11 conference, and denial on 2026-12-14 at that first post-response conference.",
+        "claim": "The petition will be redistributed for conference once the brief in opposition and any reply are filed, and the most likely trajectory is denial (either at that first post-response conference or after one true relist for vehicle scrutiny).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and 2026-12-14.json contains no CVSG order.",
+        "claim": "The Court will not invite the Solicitor General's views (no CVSG) because this county-jail Section 1983 Fourteenth Amendment damages action implicates no federal statutory, regulatory, or proprietary interest.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14 in an unexplained order, leaving grant-conditioned scope/routing untested and the Court's internal ground unstated on the order's face (though brief-in-opposition.txt pp. i, 7-15 confirms Respondent led with both exact non-preservation and qualified-immunity objections).",
+        "claim": "Conditional on grant, the Court would take the single Kingsley medical-care Question Presented for plenary review rather than summary disposition, though non-preservation below and qualified immunity's second prong make the case a poor vehicle following the brief in opposition.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false and 2026-12-14.json records a bare 'Petition DENIED.' entry with no separate writing.",
+        "claim": "Conditional on denial, the Court will most likely issue no dissent or separate statement respecting denial (assigning only a 0.06 probability to a separate writing, with Sotomayor or Jackson as the likeliest authors if one occurred).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T180303Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:51:32.323902Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

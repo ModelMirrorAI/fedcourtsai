@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "The question (whether Kingsley's objective standard governs pretrial-detainee medical-care claims) is a real, mature circuit split affecting jail litigation nationwide, and the facts are grave. But this was a single section 1983 damages claim against one jail physician, with no cert-stage amici, no CVSG, a brief in opposition pressing non-preservation and qualified immunity, and a denial without noted dissent at the first post-response conference. Important question, low-stakes vehicle."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.4407690181725252,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0037778755988996182
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.004,
+          "Gorsuch": 0.015,
+          "Jackson": 0.025,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0037778755988996182,
+    "total": -0.0037778755988996182
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:37:50.800516Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-29, event resolved 2026-12-14. Log and prose scanned for this petition's own disposition surfacing as decided; none found. No retrieved_doc_date on or after resolution. The log's results are outcome-only (coverage 0.0), so calls are graded on their queries. One CourtListener opinion search on this case's caption ('Congious v. Shaw') was throttled (HTTP 429, also disclosed in the prose) and one corpus query on docket number 26-187 returned the pending row; both ran seven weeks before any disposition existed, so neither could have returned outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot docket: 'Dec 14 2026 Petition DENIED'; outcome.json actual_disposition denied.",
+        "claim": "The Court is likely to deny certiorari after reviewing the brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The brief in opposition (filed Nov 4 2026) leads with exactly these: its counter-questions 1 and 2 are that petitioner 'did not raise her Kingsley-based constitutional challenge in the courts below' and that respondent 'receives qualified immunity no matter how the constitutional question is ultimately decided'. That the Court denied for these reasons is not readable from an unexplained order, but the forecast of what the opposition would say held.",
+        "claim": "The case is a poor vehicle because petitioner did not press the Kingsley objective-standard argument below and qualified immunity's clearly-established prong independently supports the judgment; the response will emphasize both.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: redistributed Nov 24 2026 for the Dec 11 conference and denied Dec 14 2026 with no relist. The first branch of a two-branch forecast held; the hedge keeps this from being fully specific.",
+        "claim": "At least one further distribution is virtually certain; then either denial at the first post-response conference or one true relist followed by denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null.",
+        "claim": "The Court is very unlikely to call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; bare denial on the docket.",
+        "claim": "Conditional on denial, a separate writing is unlikely (0.06), Sotomayor or Jackson the most plausible authors.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T180303Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:37:50.800516Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

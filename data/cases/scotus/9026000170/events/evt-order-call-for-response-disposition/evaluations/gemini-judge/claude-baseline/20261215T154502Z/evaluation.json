@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Moderate-low stakes: whether 35 U.S.C. \u00a7 314(d) bars judicial review when the PTAB declines to resolve a disputed \u00a7 312(a)(2) real-party-in-interest objection raises a clean doctrinal question in the Cuozzo/SAS/Thryv line for the patent bar, but its practical reach was sharply narrowed once the USPTO Director prospectively abandoned the challenged SharkNinja policy in fall 2025. Zero amicus briefs were accepted for filing, and the Court denied review without noted dissent."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": -0.3729325727220454,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": -0.0009778755988996178
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.005,
+          "Gorsuch": 0.05,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0009778755988996178,
+    "total": -0.0009778755988996178
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:36:25.961058Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuinely open forward cell (predicted 2026-10-29, resolved 2026-12-14). Harness log (100% result capture, shell calls only) shows reads of provisioned pre-cutoff inputs and statpack plus generic corpus queries for Thryv and 2020s grants; no CourtListener or web calls and no post-cutoff or outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted 0) and noted_dissent_from_denial false on 2026-12-14; snapshot 2026-12-14.json records a bare 'Petition DENIED.' order.",
+        "claim": "The Court will deny the petition for certiorari without a noted dissent or separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Staged brief-in-opposition.txt shows both Qualcomm (Sep 28, 2026) and the United States (Oct 28, 2026) centered their oppositions on Cuozzo/Thryv barring \u00a7 312(a)(2) review under \u00a7 314(d) and on the USPTO's fall 2025 de-designation of SharkNinja in favor of Corning eliminating ongoing prospective importance.",
+        "claim": "In the requested responses, the government and Qualcomm will concede or acknowledge the prospective \u00a7 312(a)(2) shift while arguing that \u00a7 314(d) bars review under Thryv v. Click-To-Call and that the USPTO's prospective policy change leaves the issue with little continuing importance.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-14.json shows the Solicitor General moved on Sep 25, 2026 for a 30-day extension to Oct 28, 2026 (granted Sep 29), followed by distributions for the Dec 4 and Dec 11, 2026 conferences and denial on Dec 14, 2026.",
+        "claim": "After any extension taken by the Solicitor General, the petition will be redistributed for a November or December 2026 conference and resolved in that window.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-14.json shows the Nov 17, 2026 distribution for the Dec 4 conference was marked 'Rescheduled.' on Dec 3 and redistributed on Dec 7 for the Dec 11, 2026 conference (outcome.json distribution_count 3), where it was denied without a post-conference relist.",
+        "claim": "The petition will be decided at the first post-response conference to which it is distributed, without a further redistribution or relist.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date null, and snapshot 2026-12-14.json records 'Brief of respondent United States in opposition filed.' on Oct 28, 2026.",
+        "claim": "No CVSG will issue because the United States is already a respondent and will file its own brief in opposition.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:36:25.961058Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

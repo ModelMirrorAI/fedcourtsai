@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.27,
+    "notes": "The family's treaty damages suit concerns the preservation of evidence after a death on the Uintah and Ouray Reservation. A ruling on seizure of a third party's evidence could reach other investigations. The nonprecedential affirmance turned on what the FBI knew at this scene, and the denial supplied no new rule."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000515",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026707966807884877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.075,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.009,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0027,
+          "Jackson": 0.0015,
+          "Kagan": 0.0004,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.0008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026707966807884877,
+    "total": 0.0026707966807884877
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:00:48.419558Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward forecast on November 25, before the December 14 denial. The dated CourtListener result is the March 29, 2023 Claims Court ruling. The corpus query names Horton by citation, and the rationale uses the waiver and the upcoming conference. Some transcript rows are unobserved. No evidence points to the disposition reaching the candidate.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 24 entry assigned the petition to that conference. The December 14 entry reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court will deny certiorari after the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records one distribution in total, the one already known on November 25.",
+        "claim": "There will be zero further distributions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes directly from distribution to denial after the waiver. The outcome records no CVSG date.",
+        "claim": "The Court will seek neither a response from the United States nor its views as amicus.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final entry records only the denial, and the outcome records no noted dissent.",
+        "claim": "No Justice will publish a dissent or statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition without taking a question for review.",
+        "claim": "A grant would lead to briefing and argument on the first question narrowed to seizure of the service weapon.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:00:48.419558Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

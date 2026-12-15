@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "A ruling on when firearm restrictions trigger the Sixth Amendment jury right could change how states try a recurring class of domestic-battery misdemeanors. The practical reach depends on which legislature imposed the restriction, its duration and whether the state already provides a jury. The denial leaves those questions open."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.089098288624602,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.0054778755988996175
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.011,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.002,
+          "Sotomayor": 0.009,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0054778755988996175,
+    "total": -0.0054778755988996175
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:06:06.811403Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward log shows the October snapshot, petition and appendix, historical corpus queries and searches for Blanton and Andersen. Three web results were unobserved, but their queries concern those earlier authorities. The rationale treats the Louisiana opposition as forthcoming. Nothing points to retrieval of the December 14 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Louisiana filed its opposition on November 6. The December 14 docket entry reads \u201cPetition DENIED.\u201d The entry records no writing.",
+        "claim": "The Court will deny the petition after Louisiana responds, without an explanation or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After the November 6 opposition and November 13 reply, the Clerk distributed the petition on November 24 for the December 11 conference. The final distribution count was two, and the denial followed on December 14.",
+        "claim": "The most likely course is one more distribution after briefing and a denial in December 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes from the parties\u2019 briefs to distribution and denial. The outcome records a null cvsg_date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. The order therefore leaves the proposed question and route on a grant unresolved.",
+        "claim": "On a grant, the Court would most likely hear plenary argument on how the firearm disabilities and other penalties bear on the Sixth Amendment jury right.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:06:06.811403Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

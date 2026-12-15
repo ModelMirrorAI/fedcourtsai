@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.4,
+    "notes": "A single clean constitutional question (does the unconstitutional-conditions doctrine reach the Pierce right to choose private school) with potential nationwide reach for special-education delivery and state no-aid provisions; it drew a call for a response and seven cert-stage amicus briefs including a 14-State brief. But the concrete dispute is where Massachusetts delivers services, no federal party or statute was at stake, and the Court denied without any noted writing after one post-response conference, leaving the First Circuit ruling in place with no national effect."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -20.966921163552726,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.05497787559889962
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.06,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.003,
+          "Sotomayor": 0.003,
+          "Thomas": 0.07
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.05497787559889962,
+    "total": -0.05497787559889962
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:16:45.986454Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-26; the petition was denied 2026-12-14. Captured rows show provisioned record, statpack, and CourtListener searches for cited precedents (Barrett v. Steubenville; a zero-result Kimmel/Konik query); two hosted web searches are unobserved and, graded on their queries, name Espinoza and Carson, not this case. Nothing targets this petition's disposition. The one qp-topics string in the log is a find -not -path exclusion, which is not a read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, no noted dissent; docket shows BIO Nov 10 and denial Dec 14 2026.",
+        "claim": "The Court will most likely deny the petition without explanation after receiving the requested response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributed Nov 24 for the Dec 11 conference and denied on the next order list; distribution_count = 2.",
+        "claim": "At least one more distribution will occur, most likely the redistribution of the completed briefing rather than a substantive relist; modal path is that redistribution followed by denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null.",
+        "claim": "No call for the views of the Solicitor General is expected.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial = false.",
+        "claim": "No separate writing on the modal denial path.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261026T092709Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:16:45.986454Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

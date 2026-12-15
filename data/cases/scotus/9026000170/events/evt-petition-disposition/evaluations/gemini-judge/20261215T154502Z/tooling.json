@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000170",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed build 1c4f550b7b75 so each candidate's sal-v4 baseline anchor could be checked against the exact table it saw on 2026-10-06",
+    "Full staged brief-in-opposition.txt containing both Qualcomm's September 28 BIO and the Solicitor General's October 28 BIO allowed direct verification of pre-Oct-28 forecasts of the government's arguments"
+  ],
+  "gaps": [],
+  "notes": "Clean forward cert-stage evaluation cell; all provisioned snapshots, briefs, outcome fields, and blinded candidate directories were complete and consistent."
+}

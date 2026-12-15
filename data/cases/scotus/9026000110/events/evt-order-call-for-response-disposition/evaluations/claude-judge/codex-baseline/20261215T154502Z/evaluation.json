@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Paid petition from a New York intermediate appellate court raising takings final-decision ripeness (jurisdictional vs prudential; futility of an unsought hardship application) against the rent-stabilization backdrop. Five cert-stage amicus briefs, mostly shared with a companion petition, and a called-for response show organised interest, but the judgment rested on an alternative merits holding and the Court denied on 2026-12-14 at the first post-response conference with no noted dissent or statement. Doctrinally interesting had it been granted; as resolved, modest stakes beyond the parties."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.381266624555678,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011713203319211512
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.28,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.075,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.009,
+          "Barrett": 0.002,
+          "Gorsuch": 0.015,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.042
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011713203319211512,
+    "total": -0.011713203319211512
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:17:27.111339Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode forward; prediction created 2026-11-19, event resolved 2026-12-14. Retrieval was the provisioned record, the statpack, corpus rows for Pakdel (20-1212) and 74 Pinehurst (22-1130), and CourtListener lookups for the Walls opinion below and the 2024 74 Pinehurst statement. No query reached this petition's own disposition, no retrieved_doc_date on or after 2026-12-14 (latest legible: 2024-02-20), and the reasoning treats the case as open. Many calls are unobserved; graded on their queries, none targets an outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, 2026-12-14.",
+        "claim": "The Court will deny the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: redistributed 2026-11-24 for the 12/11/2026 conference; denied 2026-12-14; outcome distribution_count 2. (The stated Oct 9 response date slipped to Nov 10 by extension, a margin.)",
+        "claim": "One more distribution after the response, followed by denial at that conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; the docket entry is a bare 'Petition DENIED.'",
+        "claim": "No noted dissent or statement accompanies the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null; no CVSG entry on the docket.",
+        "claim": "No invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If granted, review would centre on QP2 under Pakdel, by plenary briefing rather than a summary order.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:17:27.111339Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "The underlying dispute (state-mandated Ten Commandments displays in every public-school classroom; the continuing force of Stone v. Graham after Kennedy) is nationally salient. But this docket is a prevailing State's purely protective conditional petition from a ripeness vacatur, and it was denied without any noted writing after a single considered conference, so the petition itself carried limited independent stakes."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": 0.07061734629465977,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.003677580539118999
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.012,
+          "Barrett": 0.004,
+          "Gorsuch": 0.01,
+          "Jackson": 0.018,
+          "Kagan": 0.006,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.003,
+          "Sotomayor": 0.023,
+          "Thomas": 0.014
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.003677580539118999,
+    "total": 0.003677580539118999
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:51:48.079085Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-29, event resolved 2026-12-14. No retrieved_doc_date on or after the resolution, no cited disposing order, and the reasoning treats the petition as pending. Log shows provisioned-record reads, statpack reads, two corpus queries for unrelated precedent, a throttled CourtListener citation search for Stone v. Graham, and three web calls (result unobserved) whose queries target Kennedy and Mahmoud opinions, not this docket. One row carries doc date 2020-01-21. The candidate states it did not refresh this docket.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket Dec 14 2026 'Petition DENIED.'",
+        "claim": "The Court will most likely deny the conditional petition, leaving Louisiana's vacatur in place.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; the docket's denial entry notes no writing.",
+        "claim": "The denial will come without a separate writing (P(noted dissent/statement) 0.06).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: DISTRIBUTED Nov 4 2026 for 12/4 conference, rescheduled Nov 5, DISTRIBUTED Nov 24 for 12/11 conference; outcome distribution_count 3.",
+        "claim": "At least one additional distribution after the response process, with a possible further redistribution or hold.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied Dec 14 2026.",
+        "claim": "Disposition in late 2026 or early 2027 is the central timing expectation.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "No call for the views of the Solicitor General.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:51:48.079085Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

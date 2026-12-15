@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "The underlying dispute (state-mandated Ten Commandments displays in every public-school classroom; the continuing force of Stone v. Graham after Kennedy) is nationally salient. But this docket is a prevailing State's purely protective conditional petition from a ripeness vacatur, and it was denied without any noted writing after a single considered conference, so the petition itself carried limited independent stakes."
+  },
+  "brier_score": 0.019600000000000003,
+  "brier_skill_score": 0.6236384294912258,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": 0.03247758053911899
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.09,
+          "Barrett": 0.01,
+          "Gorsuch": 0.08,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.09
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.03247758053911899,
+    "total": 0.03247758053911899
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:51:48.079085Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-29, event resolved 2026-12-14. No retrieved_doc_date on or after the resolution, no cited disposing order, and the reasoning treats the petition as pending. Every logged call is outcome_only (coverage 0.0), so graded on queries: provisioned-record reads, statpack/docs reads, and corpus queries for 25A1239, recent SCOTUS rows, a judge name, and this case's own corpus row (25-1360) while the case was open. Nothing in the queries or prose reaches a disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.55,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied; docket Dec 14 2026.",
+        "claim": "The Court will deny Louisiana's conditional petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial order gives no reasons, so the ground itself is unsettled; but the stated premise is contradicted by the staged petition (pp. 1-2) and brief in opposition: Nathan vacated the Texas injunction on the merits and rendered dismissal, and the Nathan petition is the plaintiffs'. The staged BIO does invoke Camreta.",
+        "claim": "The denial follows from the prevailing-party rule (Camreta) and because 'Paxton v. Nathan' \u2014 in which the en banc Fifth Circuit affirmed an injunction against Texas under Stone \u2014 or the Roake plaintiffs' own petition will be the primary vehicle.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: BIO filed Oct 19; distributed Nov 4 for the 12/4 conference, rescheduled Nov 5, redistributed Nov 24 for 12/11, denied Dec 14 after that one considered conference. A further distribution occurred, but no October/November conference and no relist after a conference.",
+        "claim": "After the response, the petition will be redistributed for an October or November 2026 conference and likely relisted or held across two or more conferences.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false.",
+        "claim": "The denial will most likely issue without a noted dissent (about 15% chance of a Thomas/Alito/Gorsuch writing).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:51:48.079085Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

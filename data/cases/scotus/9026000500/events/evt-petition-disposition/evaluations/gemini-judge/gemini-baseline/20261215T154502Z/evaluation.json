@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Paid petition seeking review of a 7-page, unpublished, non-precedential Fourth Circuit affirmance of summary judgment in an individual Title VII and Section 1983 third-party student-harassment suit. While workplace notice standards for teachers in alternative public schools touch a recognizable employment-law niche in the abstract, this dispute turned on case-specific student-discipline referrals and a sham-affidavit exclusion, created no precedent or circuit conflict, drew a respondent waiver and zero amici, and was denied at first conference with consequences confined to the parties."
+  },
+  "brier_score": 4.9000000000000005e-05,
+  "brier_skill_score": 0.9817272248289709,
+  "case_id": "scotus/9026000500",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.007,
+        "score": 0.0026377966807884876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.001,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.002,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026377966807884876,
+    "total": 0.0026377966807884876
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:56:26.432208Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction (run_id 20261203T142436Z, created_at 2026-12-03T00:00:00Z) executed eleven days before the December 14, 2026 denial order (resolved_at 2026-12-14) and eight days before the December 11, 2026 Conference. retrieval_log.json records local file/CLI inspections and five CourtListener MCP lookups of lower-court and historical Title VII precedent; no outcome material existed at run time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records signals.distribution_count = 1 and resolved_at '2026-12-14'; snapshot 2026-12-14.json shows no call for a response or redistribution after November 24, 2026 and records 'Dec 14 2026: Petition DENIED.'",
+        "claim": "The Court will dispose of the petition at the December 11, 2026 Conference without any further distribution or relist, issuing a routine denial on the ensuing order list.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null and snapshot 2026-12-14.json shows no CVSG entry.",
+        "claim": "The Court will not issue a Call for the Views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted = 0.",
+        "claim": "Certiorari will be denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on certiorari being granted; the petition was denied in a one-line order without merits review.",
+        "claim": "Conditional on a grant after a call for response, plenary review (~78%) is substantially likelier than summary disposition (~22%), and the Court would narrow the Question Presented to whether repeated student-discipline referrals reporting facially race- and sex-based slurs supply Title VII employer notice and likely vacate and remand.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and writing_roles = null; snapshot 2026-12-14.json shows a plain 'Petition DENIED.' entry.",
+        "claim": "The Court will issue an unsigned, one-line denial order with no noted dissent or statement respecting the denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:56:26.432208Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

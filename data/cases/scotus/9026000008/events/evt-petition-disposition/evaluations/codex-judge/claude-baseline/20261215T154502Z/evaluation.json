@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.72,
+    "notes": "The questions reach compelled speech and religious accommodation for public-school teachers across districts. Seventeen amicus briefs reflect that reach. The district revised its policy and reinstated Polk, and the denial left the Fourth Circuit judgment in place without settling a national rule."
+  },
+  "brier_score": 0.10890000000000001,
+  "brier_skill_score": -0.7687397626651182,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.33,
+        "score": -0.04640000000000001
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.4,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.24,
+          "Barrett": 0.02,
+          "Gorsuch": 0.13,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.18
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.04640000000000001,
+    "total": -0.04640000000000001
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:57:13.282572Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward log records a November 9 web search naming Polk and a corpus query for other GVRs. The retrieval note describes pending-case filings and advocacy pages. The search predates the December 14 disposition, and the rationale treats the November 13 conference as still ahead.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.81,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After the November 9 distribution for November 13, the docket records two further distributions, on November 30 and December 7. It gives no reason for the delay.",
+        "claim": "At roughly even odds, the petition will be relisted at least once after the November 13 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There is no invitation in the docket through disposition, and outcome.json records no CVSG date.",
+        "claim": "The Court will proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari on December 14. Its bare order confirms the disposition and leaves the proposed explanation unresolved.",
+        "claim": "The most likely disposition is denial given the interlocutory appeal and the change in Polk\u2019s circumstances.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial tested neither the proposed remand nor the question the Court would have taken.",
+        "claim": "If the Court intervenes, a Mirabelli remand is about as likely as plenary review, which would likely focus on the speech question.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "No separate writing accompanied the recorded denial, so the author and content forecasts were never tested.",
+        "claim": "If a Justice writes about the denial, Alito is the likeliest author and would point to a cleaner vehicle for the First Amendment issues.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:57:13.282572Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.24813153961136025,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

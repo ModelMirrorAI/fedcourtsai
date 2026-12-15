@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "The underlying post-Kingsley 5-4 circuit split over whether an objective or subjective standard governs pretrial detainees' Fourteenth Amendment medical-care claims is a substantial, recurring doctrinal issue nationwide, and the facts are tragic. As a concrete vehicle, however, this was a private solo-practitioner damages petition against a single county jail medical director with zero cert-stage amicus briefs, severe forfeiture and qualified-immunity vehicle defects, and a clean denial without relist or noted dissent."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -17.45831569992972,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.04577787559889962
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.04577787559889962,
+    "total": -0.04577787559889962
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:48:16.789855Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-08 against the 2026-10-08 snapshot, more than two months before the 2026-12-14 denial. Audit of all 36 logged calls (32 captured, 4 unobserved hosted web-search attempts on ca4/ca10 appellate opinions) shows reads limited to provisioned inputs, statpack files, and CourtListener lookups of Short v. Hartman (4th Cir. 2023) and Strain v. Regalado (10th Cir. 2020), with no target-case outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted 0 on 2026-12-14, following respondent's BIO on 2026-11-04 and petitioner's reply on 2026-11-17.",
+        "claim": "The Court will deny certiorari after receiving the requested response (predicted disposition denied, 22% grant probability).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The 2026-12-14 docket snapshot shows exactly one post-response distribution on 2026-11-24 for the 2026-12-11 conference followed directly by denial on 2026-12-14, yielding signals.distribution_count = 2.",
+        "claim": "Consideration will move past the October 16 conference and the petition will be redistributed at least once after briefing, with a modal path of one additional distribution followed by denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and no CVSG order appears on the docket.",
+        "claim": "The Court will not invite the Solicitor General to file a brief (CVSG probability 1.5%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Respondent filed a timely BIO on the initial November 4, 2026 deadline and the Court denied certiorari on December 14, 2026.",
+        "claim": "Disposition will most likely occur in December 2026 or January 2027 assuming a timely response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false and the December 14, 2026 docket entry is an unexplained 'Petition DENIED.'",
+        "claim": "Conditional on denial, no Justice will issue a noted dissent or public statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:48:16.789855Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

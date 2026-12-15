@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Underlying Sixth Amendment petty-offense question (whether federal 18 U.S.C. \u00a7 922(g)(9) or state domestic-violence firearm prohibitions render a six-month misdemeanor 'serious' under Blanton v. City of North Las Vegas) has real systemic reach for misdemeanor courts if ever granted and drew a Call for a Response. As an actual Supreme Court proceeding, however, Nguyen v. Louisiana was a low-to-moderate stakes cert petition: local trial counsel, zero amicus briefs, severe vehicle defects (a pending discretionary resentencing remand raising a 28 U.S.C. \u00a7 1257(a) finality obstacle, law-of-the-case disposition below and thin trial-level preservation, petitioner's existing felony probation status, and only a 10-year Louisiana firearm bar rather than Nevada's lifetime state ban in Andersen), and a routine summary denial at the first post-BIO conference with no relist and no noted dissent."
+  },
+  "brier_score": 0.002025,
+  "brier_skill_score": 0.22772542784384953,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.045,
+        "score": 0.0005971244011003822
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.001,
+          "Gorsuch": 0.018,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.028
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0005971244011003822,
+    "total": 0.0005971244011003822
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:13:32.123195Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-10-29 (run_id 20261029T212853Z), before the 2026-11-06 Brief in Opposition and 2026-12-14 denial. All 35 logged tool calls (result_capture_coverage 0.0, standing outcome_only capture shape for this engine) were audited: file reads touched only prompts, schemas, committed docs/statpack, and the cell's provisioned record (no data/qp-topics/ access), corpus queries checked 489 U.S. 538 and five unrelated 2020s denials, and CourtListener lookups examined Chavez (2000), Baginski (2017), Andersen (2019), and Medhin (2024), with no own-case disposition or post-resolution material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' and actual_granted=0; the 2026-12-14 docket snapshot shows Louisiana filed its Brief in Opposition on Nov 6, 2026 and the Court denied certiorari on Dec 14, 2026.",
+        "claim": "The Supreme Court will deny the petition for a writ of certiorari after the State of Louisiana files its requested Brief in Opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=2; the 2026-12-14 docket snapshot shows one post-BIO redistribution on Nov 24 for the Dec 11, 2026 conference and immediate denial on Dec 14, 2026 with no further conference relists (though the document misstated the pre-forecast initial distribution and CFR dates as Sep 15 / Oct 9 rather than Aug 12 / Sep 9).",
+        "claim": "Because of the Call for a Response, the Clerk will redistribute the petition once Louisiana's opposition is filed, raising the terminal distribution count from 1 to at least 2, followed most likely by immediate denial at that post-opposition conference without further relists.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and the 2026-12-14 docket snapshot records no invitation to the Solicitor General.",
+        "claim": "The Court will not call for the views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false, and the 2026-12-14 docket snapshot shows a standard summary denial order with no noted dissent or separate statement.",
+        "claim": "The Court will enter a standard summary denial order without any noted dissent or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14, so conditional forecasts of plenary review versus summary reversal/GVR on grant were never tested.",
+        "claim": "If granted, the Court would set the single Sixth Amendment petty-offense question for plenary briefing and oral argument rather than entering a GVR or summary reversal.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:13:32.123195Z"
+  },
+  "reasoning_quality": 0.35,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

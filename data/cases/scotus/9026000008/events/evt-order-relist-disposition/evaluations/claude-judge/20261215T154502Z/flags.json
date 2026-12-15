@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/9026000008",
+  "flags": [
+    {
+      "category": "provisioning",
+      "event_id": "evt-order-relist-disposition",
+      "message": "gemini-baseline's reasoning cites vehicle facts (petitioner's move to Missouri, administrative deactivation for inactivity) that appear in none of the documents staged for the evaluator (petition, brief in opposition, reply, questions presented). The candidates were given decision-below.txt and lower-court-docket.txt, which the evaluator's record/documents does not carry, so these claims were treated as unverified rather than wrong. Staging the same document set for evaluators would let such claims be checked.",
+      "severity": "info"
+    },
+    {
+      "category": "ambiguous-event",
+      "event_id": "evt-order-relist-disposition",
+      "message": "The event is described as opening at the first relist, but it opened 2026-12-07 with distribution_count 4 already frozen, the fourth being the 12/11 distribution entered that day. gemini-baseline read the frozen four as ending at 12/4 and forecast the 12/11 distribution as a future increment (relist-increment 0.94); the other two read the docket as it stands. The relist-increment claim resolves against the frozen count either way, but the late opening made the starting state easy to misread.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

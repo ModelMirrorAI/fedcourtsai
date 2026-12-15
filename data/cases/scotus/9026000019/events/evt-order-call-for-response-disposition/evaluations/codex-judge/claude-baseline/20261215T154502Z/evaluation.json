@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.43,
+    "notes": "A jury requirement could change how states try domestic-battery misdemeanors that carry firearm disabilities. The duration and source of the disability vary across jurisdictions. The denial left those differences in place."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.3898077454568687,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.001022124401100382
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.01,
+          "Gorsuch": 0.07,
+          "Jackson": 0.03,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.001022124401100382,
+    "total": 0.001022124401100382
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:05:15.741265Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward run predates the December 14 denial. The captured calls read the provisioned snapshot, petition, appendix opening and statpack, and queried the corpus by the Blanton citation and for grants generally. The prose uses the September posture and predicts a November conference. There is no indication the candidate had seen Nguyen\u2019s disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.79,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Redistribution occurred November 24, but the docket explicitly set the conference for December 11. An October 1 extension had moved Louisiana\u2019s response deadline to November 9.",
+        "claim": "The petition will be redistributed for a November conference after the response process.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The November 24 distribution followed the opposition and reply. The December 14 denial followed the December 11 conference with no intervening redistribution.",
+        "claim": "The Court will dispose of the petition on the first post-response conference cycle.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows no invitation, and the outcome has no CVSG date.",
+        "claim": "The Court will not invite the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 14 docket entry says only \u201cPetition DENIED.\u201d The outcome records a standard denial with no noted dissent.",
+        "claim": "The Court will deny certiorari, probably without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The September 9 entry records the request and a due date. Neither that entry nor the denial states a Justice\u2019s reason.",
+        "claim": "Interest in the historical footing of the petty-offense doctrine most plausibly explains the response request.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:05:15.741265Z"
+  },
+  "reasoning_quality": 0.66,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

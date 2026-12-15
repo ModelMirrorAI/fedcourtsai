@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "The abstract constitutional question\u2014whether state or federal firearm-disqualification statutes elevate a six-month misdemeanor domestic-violence offense into a 'serious' crime requiring a Sixth Amendment jury trial under Blanton\u2014touches an active intersection of Sixth and Second Amendment doctrine and prompted a call for a response. However, this specific petition (No. 26-19) was a thin, six-page individual misdemeanor filing with zero amicus support and severe vehicle defects (petitioner's prior felony aggravated-battery plea/probation independently triggering firearm prohibitions, a 10-year rather than permanent state firearm disability under La. R.S. 14:95.10(E) distinguishing Nevada's Andersen ruling, and an errors-patent resentencing remand), and ended in a clean, unexplained denial at its first post-BIO conference with no relist and no noted dissent."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.3898077454568687,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.001022124401100382
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.01,
+          "Gorsuch": 0.07,
+          "Jackson": 0.03,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.001022124401100382,
+    "total": 0.001022124401100382
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:20:22.999849Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-10-29T21:28:53Z from the 2026-09-09 snapshot, prior to the November 6, 2026 BIO and December 14, 2026 cert denial. Audited all 11 logged tool calls in retrieval_log.json (100% result capture): read only staged case files, committed statpack, and two generic fedcourts query calls (no data/qp-topics/ access, no CourtListener or web queries).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court denied certiorari on December 14, 2026 (outcome.json: actual_disposition='denied', actual_granted=0); the Court's summary denial order states no reasons.",
+        "claim": "The Court will deny certiorari because Blanton governs six-month misdemeanors, lower courts largely reject collateral firearm disqualification as overcoming the petty-offense presumption, and Andersen rests on Nevada's statute inside a thin six-page petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After Louisiana received an extension and filed its BIO on November 6, 2026 (with reply on November 13, 2026), the petition was redistributed once on November 24, 2026 for the December 11, 2026 conference (outcome.json: distribution_count=2) and denied at that first post-response conference on December 14, 2026 (one month later than the document's pre-extension November calendar estimate).",
+        "claim": "The petition will be redistributed once Louisiana's response comes in and will most likely be decided at that first post-response conference without a further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records cvsg_date=null.",
+        "claim": "There will be no CVSG in this state criminal prosecution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 14, 2026 denial order carries no noted dissent or separate statement (outcome.json: noted_dissent_from_denial=false).",
+        "claim": "Most likely no Justice will write separately or note a dissent from the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on a grant that did not occur.",
+        "claim": "Conditional on a grant, plenary review is likelier than summary reversal or GVR, reframing whether statutory collateral firearm consequences under 18 U.S.C. \u00a7 922(g)(9) count under Blanton or revisiting the petty-offense exception's original meaning.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:20:22.999849Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

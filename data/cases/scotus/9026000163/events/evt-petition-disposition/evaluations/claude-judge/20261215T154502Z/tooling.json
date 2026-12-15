@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000163",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "file reads of the staged record",
+    "shell (python for JSON summaries)"
+  ],
+  "helpful": [
+    "Blinded staging with retrieval logs and result_capture markers",
+    "The decided-docket snapshot, which settled relist/CVSG/writing claims directly",
+    "Staged briefs for spot-checking candidates' factual claims"
+  ],
+  "gaps": [
+    "decision-below.txt, lower-court-docket.txt and same-question.json, which the candidates cite, are not in the evaluator's record, so claims resting on them could only be checked indirectly through the briefs and appendix"
+  ],
+  "notes": "Forward cert cell with a routine denial; no corpus or external lookup was needed."
+}

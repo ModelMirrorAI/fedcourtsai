@@ -1,0 +1,15 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/9026000110",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "gemini-baseline's reasoning.md quotes statpack figures (amicus 2+ bucket 17.5% n=1,248 with 2,718 unknown; 0 briefs 6.3% n=504; CVSG 36.8% n=144; '(other / state)' 7.1% n=674; CA2 9.9% n=362; 98 of 1,923 for the baseline band) that do not appear in the build statpack-at resolves for it (7ea07eba62d3). Its frozen context figures (5.17%, 16.33%) are correct. Reflected in reasoning_quality only; no score is affected.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

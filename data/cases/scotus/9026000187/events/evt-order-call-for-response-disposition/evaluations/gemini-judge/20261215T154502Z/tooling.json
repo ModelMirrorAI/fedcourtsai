@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000187",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "mcp:courtlistener:search"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "provisioned record/documents (petition, appendix, BIO, cert-reply)",
+    "harness-captured retrieval_log.json",
+    "mcp:courtlistener:search"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly reconstructed the sal-v4 placement-time statpack build (7bcde3b105cb) in force when all three candidates ran, preventing false mismatches against the later sal-v10 committed statpack."
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Two constitutional questions of national reach (whether Smith governs a teacher's religious objection to pronoun and parent-communication rules; whether Garcetti lets a K-12 school compel that speech), a divided published Fourth Circuit opinion, and 17 cert-stage amicus briefs including a multi-state brief. Against that: an interlocutory posture, a substitute teacher since reinstated with an accommodation, a revised policy, and a denial after four distributions with no noted dissent or statement, which leaves the law where it was."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": -0.2733626941500944,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.28,
+        "score": -0.01590000000000001
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.055,
+          "Barrett": 0.006,
+          "Gorsuch": 0.035,
+          "Jackson": 0.003,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.004,
+          "Sotomayor": 0.003,
+          "Thomas": 0.065
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.01590000000000001,
+    "total": -0.01590000000000001
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:00:03.806802Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-11-09; the petition was denied 2026-12-14. The log shows local reads of the provisioned record and statpack, two uncaptured web calls aimed at Mirabelli v. Bonta (graded on their queries: neither targets this petition's disposition), and CourtListener lookups of Vlaming (2023). No document dated on or after the resolution, and the reasoning treats the case as pending.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, 2026-12-14.",
+        "claim": "The Court will deny the petition, leaving the judgment below in place with no merits opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows two further distributions (for the 12/4 and 12/11 conferences); outcome signals record distribution_count 4. The modal call failed, though the conditional 'one or two' matched.",
+        "claim": "The modal path is disposition without a third distribution (42% chance of at least one more); if more occur, one or two rather than a long hold.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No CVSG entry on the docket; outcome signals cvsg_date null.",
+        "claim": "The Court will not call for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; the docket entry reads only 'Petition DENIED.'",
+        "claim": "The denial will be unexplained, with no noted dissent or statement (18% chance of one).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial carries no reasons; the staged record cannot settle why the Court denied.",
+        "claim": "The denial will rest on vehicle problems: changed policies, the accommodation, the interlocutory posture and a weak conflict.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:00:03.806802Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.24813153961136025,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

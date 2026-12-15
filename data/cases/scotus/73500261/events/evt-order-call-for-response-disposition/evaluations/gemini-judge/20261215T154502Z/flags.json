@@ -1,0 +1,27 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/73500261",
+  "flags": [
+    {
+      "category": "other",
+      "event_id": "evt-order-call-for-response-disposition",
+      "issue": null,
+      "message": "Harness check: the judge-level retrieval.md is missing: this cell wrote no retrieval.md in evaluations/gemini-judge/20261215T154502Z/ or under any candidate, and the contract asks for one every run.",
+      "normalised": false,
+      "severity": "warning",
+      "source": "harness"
+    },
+    {
+      "category": "other",
+      "event_id": "evt-order-call-for-response-disposition",
+      "issue": null,
+      "message": "Harness check: the judge-level tooling.json was written into 1 candidate director(ies) instead of evaluations/gemini-judge/20261215T154502Z/. Every copy said the same thing, so the harness moved one there and removed the rest.",
+      "normalised": false,
+      "severity": "info",
+      "source": "harness"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

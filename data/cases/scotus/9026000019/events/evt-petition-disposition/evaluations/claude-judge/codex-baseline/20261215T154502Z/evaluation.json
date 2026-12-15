@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.25,
+    "notes": "Single-QP state misdemeanor petition asking whether firearm disabilities and non-expungeability make a six-month domestic-abuse offense 'serious' under Blanton. A real recurring Sixth Amendment question with potential reach into misdemeanor courts had it been taken, but a thin petition, no amici, a call for response followed by an unexplained denial with no noted dissent. Low-to-modest stakes as realized."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.089098288624602,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.0054778755988996175
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.011,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.002,
+          "Sotomayor": 0.009,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0054778755988996175,
+    "total": -0.0054778755988996175
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:09:06.688060Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-29, event resolved 2026-12-14. The input snapshot (2026-10-29) ended at the 1 Oct 2026 extension order; no logged call queried this docket's later history or disposition, and neither prose document presupposes the result. Captured coverage 0.93; the three unobserved web-search rows are queries for Andersen (Nev. 2019) and Blanton authorities, not this case. Legible retrieved_doc_dates (2026-04-29, 2026-03-20) precede resolution.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, noted_dissent_from_denial false; docket entry 'Dec 14 2026 Petition DENIED.'",
+        "claim": "The Court will most likely deny the petition after receiving Louisiana's response, without written explanation or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: BIO Nov 6, reply Nov 13, 'DISTRIBUTED for Conference of 12/11/2026' Nov 24, denied Dec 14; outcome signals distribution_count 2.",
+        "claim": "The modal path is exactly one further distribution after the response and reply, then denial, probably in December 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "The Court will not invite the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a writing that did not occur; no writing is on the record.",
+        "claim": "If a Justice writes on denial, Thomas or Gorsuch is the most plausible author (low probability; modal forecast is no writing).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:09:06.688060Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

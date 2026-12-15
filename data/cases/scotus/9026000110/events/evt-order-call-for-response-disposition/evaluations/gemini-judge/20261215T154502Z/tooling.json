@@ -1,0 +1,33 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000110",
+  "gaps": [
+    "evaluate.md references 'fedcourts validate-file', which is not an active CLI subcommand (validated individual files directly via fedcourtsai.schemas Pydantic models instead).",
+    "CourtListener MCP read_document calls return 'No text is available for this document' in unauthenticated evaluate cells when checking external opinions cited by candidates, though the provisioned case filings and appendix were complete and sufficient."
+  ],
+  "helpful": [
+    "Provisioned full-text filings (petition.txt, appendix.txt, brief-in-opposition.txt, cert-reply.txt, questions-presented.txt)",
+    "fedcourts statpack-at for reconstructing the exact historical sal-v8 statpack build (7ea07eba62d3) against which the candidates ran",
+    "Blinded harness-captured retrieval_log.json transcripts",
+    "fedcourtsai.schemas Pydantic models for direct per-file schema validation"
+  ],
+  "notes": "Reconstructing statpack build 7ea07eba62d3 via statpack-at and reading appendix.txt in full cleanly separated accurate record/statpack citations (codex-baseline and claude-baseline) from fabricated appendix and statpack figures (gemini-baseline).",
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "glob",
+    "grep_search",
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "mcp_courtlistener_read_document"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}
