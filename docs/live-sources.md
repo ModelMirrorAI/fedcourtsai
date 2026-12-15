@@ -1378,7 +1378,10 @@ read as a bracket, bar or letter, with blanks around its separators, a letter
 read for a digit (`O` for zero, `l` for one) but never opening inside a word,
 or the blank-separated spelling after a telephone label on the same line,
 anywhere in the text; a post-office box with a comma or dash for a dot, a zero
-for the `O`, the words spelled out, or a bare `Box` and number, the box always
+for the `O`, the words spelled out, or a bare `Box` and number, or the three
+initials in capitals (`POB`, or each with its dot and an optional blank,
+`P. O. B.`; never with a comma, a dash or a blank alone between or after
+them, and never plain with a dot after, which ends a sentence), the box always
 carrying a digit; and a street address with a letter glued to its house number
 or with the lower-case connectors (`de`, `la`, `del`) a street name carries. A
 street line ending on `Dr`, `Ct` or `Pl` is read as an address only where a
@@ -1427,7 +1430,10 @@ where the docket serves a value specific enough to key on (an email with its
 `@`, a telephone number of ten or more digits, an address with a digit and
 eight or more significant characters). An address value's street type is read
 in either spelling (`Drive` or `Dr`, `Avenue` or `Ave`), since the docket and
-the filing it copies need not abbreviate alike. Both passes are matched against the
+the filing it copies need not abbreviate alike, and a value that opens on a box
+is read under the box's three initials too (`POB 4417` for the docket's
+`P.O. Box 4417`), plain or dotted and in either case, by the box's own number
+where that has four or more letters and digits. Both passes are matched against the
 original text and overlapping matches are withheld as one span, so adding a
 pass can only widen what is withheld. Where the shape pass ran, the scrubbed
 text is then read once more by a **residual detector**: looser shapes over the
@@ -1443,7 +1449,9 @@ does not read, a state and a ZIP code after a placeholder on the same line
 (the rest of an address written on one line, whichever detail the placeholder
 stands for; a state continuing a dotted abbreviation, as in a code section, is
 not one),
-`box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
+`box` and a number in any case, a box's three initials and a number in any
+case (with blanks or marks between the initials, and a mark, a dash or `No.`
+before the number), and an `@` set hard against letters. It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
 stretches alone, where the shape pass ran: the middle of a document is not
@@ -1512,7 +1520,9 @@ across two lines. The blank-separated telephone spelling (`202 555 0147`) is
 deliberately not read at all: an appendix index and an OCR'd column emit exactly
 that shape, and the scrubbed population is disproportionately the scanned one,
 so reading it would delete legal text from the cells the scrub exists for. Nor
-are a box spelled out in full, a number written with a slash or with no
+are a box spelled out in full, a box's initials in lower case, set apart by a
+comma, a dash or a blank alone, or with `No.` or a dash before the number
+(each of which the residual detector counts on the opening and closing), a number written with a slash or with no
 separators, a street line ending on `Dr`, `Ct` or `Pl` with no "City, State
 ZIP" line directly below it or below a unit line under it, a city/state/ZIP
 line under anything but a withheld street address or box (or under one on a docket the value pass alone scrubs) —
