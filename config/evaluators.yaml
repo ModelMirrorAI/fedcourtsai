@@ -94,9 +94,7 @@ evaluators:
 
   - id: codex-trial-judge
     engine: codex
-    # Pinned: the slice's label registers this model, and the engine default
-    # is a later one. The slice's next label is what un-pins it.
-    model: gpt-6.2-astra
+    model: null
     prompt: .github/prompts/evaluate-trial.md
     enabled: true
     mcp_servers: [courtlistener]

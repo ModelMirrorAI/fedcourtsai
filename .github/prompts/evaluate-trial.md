@@ -433,12 +433,14 @@ changes no score value: `correct` and `brier_score` stand exactly as
 computed. A **null** bit is "not assessed", not "clean", so record the bit
 whenever you have graded the question.
 
-Write **one** `retrieval.md` for this cell, at
+Write **one** `retrieval.md` for this cell every run, whether or not you
+looked anything up, at
 `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/evaluations/$EVALUATOR_ID/$RUN_ID/retrieval.md`:
 your retrieval log, each CourtListener MCP lookup and anything else you
 consulted beyond the provisioned inputs, a failed call included. Free-form
-markdown, not schema-validated. If you consulted nothing, write the one line
-"No retrieval beyond the provisioned inputs."
+markdown, not schema-validated. If you consulted nothing beyond the
+provisioned inputs, the file is still owed: write the one line "No retrieval
+beyond the provisioned inputs."
 
 You may also write **one** optional `flags.json` for this cell (not per
 candidate), at
