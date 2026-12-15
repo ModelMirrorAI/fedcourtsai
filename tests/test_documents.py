@@ -5245,6 +5245,11 @@ def test_the_scrub_leaves_the_shapes_an_extracted_filing_is_full_of(survivor: st
         "Post Office Box 4417",
         "PO BOX 4417",
         "Box 4417",
+        # A box named by its three initials, plain, dotted, or with a zero.
+        "POB 4417",
+        "P.O.B. 4417",
+        "P. O. B. #4417",
+        "P0B 4417",
         # A domain broken by a blank, its dot dropped or misread, `c0m`.
         "jane.doe@g mail .com",
         "jane.doe@mail:com",
@@ -5272,6 +5277,10 @@ def test_the_scrub_withholds_the_shapes_a_scanned_caption_leaves(detail: str) ->
         "Post Office Box 4417",
         "PO BOX 4417",
         "Box 4417",
+        "POB 4417",
+        "P.O.B. 4417",
+        "P. O. B. #4417",
+        "P0B 4417",
     }
     city = CONTACT_PLACEHOLDER if mailing else "Houston, TX 77002"
     assert scrubbed.text == (f"Jane Doe, Petitioner Pro Se\n{CONTACT_PLACEHOLDER}\n{city}\n")
@@ -5334,6 +5343,19 @@ def test_the_widened_shapes_leave_legal_text_alone(survivor: str) -> None:
         # The prison-mailbox rule names the box with no number.
         ("he placed it in the post office box at the prison", None),
         ("P.O. Box was empty", None),
+        # A box's initials with no number behind them, or set apart as a list.
+        ("the POB was empty", None),
+        ("POB, the applicant's place of birth", None),
+        ("Exhibits P, O, B 12", None),
+        ("P O B 12", None),
+        ("see POBA 12", None),
+        # The initials closing a clause or a sentence before a number, as a
+        # survey's point of beginning does, and in lower case.
+        ("to the P.O.B.; 2) thence east", None),
+        ("returning to the POB, 12.5 acres", None),
+        ("to the POB. 3 witnesses", None),
+        ("at p. 0b 12", None),
+        ("pob 4417", None),
         # A colon is read for a domain's dot only set hard between its labels.
         ("the court @ trial: me", None),
     ],
@@ -5870,6 +5892,8 @@ def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) ->
         "P.O. Box 4417, Cedar Hollow, VT 05999",
         "1234 Maple Street, 12th Floor, Cedar Hollow, VT 05999",
         "P.O. BOX 4417, CAPITOL STATION, CEDAR HOLLOW, VERMONT 05999",
+        # A box named by its initials, with the city, state and ZIP behind it.
+        "POB 441712, CEDAR HOLLOW, VT 05999",
         # A state as initials behind a quadrant, and a city opening on a
         # compass letter.
         "1234 Maple Ave., N.W., Washington, D. C. 20530-0001",
@@ -5895,6 +5919,117 @@ def test_the_rest_of_a_one_line_address_behind_an_address_value_is_withheld() ->
 
     assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n"
     assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["POB 441712", "P.O.B. 441712", "P. O. B. #441712", "pob441712", "P0B 441-712"],
+)
+def test_the_value_pass_reads_a_box_value_under_its_initials(line: str) -> None:
+    # The docket spells the box out; the filing abbreviates it to its initials.
+    text = f"Jane Doe\n{line}\nfiled it\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\nfiled it\n"
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # Another box's number, the number inside a longer one, and initials
+        # that only open a longer word.
+        "POB 441713",
+        "POB 4417129",
+        "POBA 441712",
+        "the POB was empty",
+    ],
+)
+def test_the_value_pass_reads_a_box_value_under_its_initials_by_its_number_alone(
+    line: str,
+) -> None:
+    text = f"Jane Doe\n{line}\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",), shape=False)
+
+    assert scrubbed.text == text
+    assert scrubbed.replacements == 0
+
+
+@pytest.mark.parametrize(
+    ("value", "line"),
+    [
+        # A number below the floor, initials set apart as a list, and a value
+        # that only opens like a box.
+        ("Post Office Box 7", "see p. 0b 7 of the record"),
+        ("PO Box 441", "POB 441"),
+        ("P.O. Box 441712", "Exhibits P, O, B 441712"),
+        ("Box Elder Road 1200", "POB Elder Road 1200"),
+        ("PO Boxwood Lane 1200", "POB 1200"),
+    ],
+)
+def test_the_value_pass_adds_no_initials_reading_below_its_floor_or_off_a_box(
+    value: str, line: str
+) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n", (value,), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{line}\n"
+
+
+def test_a_box_value_that_goes_on_to_its_city_is_read_under_its_initials_by_the_number() -> None:
+    text = "Jane Doe\nPOB 4417\nfiled it\n"
+
+    scrubbed = scrub_contact_details(text, ("PO Box 4417, Cedar Hollow, VT 05999",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\nfiled it\n"
+
+
+def test_a_box_by_its_initials_takes_nothing_from_a_box_spelled_out_behind_it() -> None:
+    # The initials pattern is matched beside the box pattern, never in its
+    # place, so a box the scrub withheld without it is withheld with it.
+    text = "see POB 1987-Box 4417, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"see {CONTACT_PLACEHOLDER}\n"
+    assert scrubbed.residuals == 0
+
+
+def test_a_box_value_under_its_initials_takes_its_one_line_tail_with_it() -> None:
+    text = "Jane Doe\nPOB 441712, CEDAR HOLLOW, VT 05999\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",))
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n\nQUESTION PRESENTED\n"
+    assert scrubbed.replacements == 1
+    assert scrubbed.passes == ("value", "shape")
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "box",
+    [
+        "pob #4417",
+        "P O B 4417",
+        "P, O. B: 4417",
+        "P-O-B 4417",
+        "POB No. 4417",
+        "POB - 4417",
+        "POB, 4417",
+    ],
+)
+def test_a_box_named_by_its_initials_is_a_residual_shape(box: str) -> None:
+    # None of these spellings is withheld, so each is what the detector is for.
+    scrubbed = scrub_contact_details(f"Jane Doe\n{box}\n")
+
+    assert scrubbed.replacements == 0
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == ["box"]
+
+
+@pytest.mark.parametrize("line", ["the POB was empty", "POBA 12", "stop ob 12", "pp. 0-12"])
+def test_initials_that_name_no_numbered_box_are_no_residual(line: str) -> None:
+    assert documents_module.contact_residuals(f"Jane Doe\n{line}\n") == 0
 
 
 def test_a_one_line_address_behind_a_value_broken_across_lines_keeps_its_line_count() -> None:

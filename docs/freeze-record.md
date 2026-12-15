@@ -26180,3 +26180,144 @@ freeze commit is recorded here.
   cell is then a later `gpt-6.3-astra` one beside earlier claude and gemini
   cells, is in the successor-counted line's four buckets, which that entry
   quotes too.
+- **A post-office box named by its three initials is withheld, and counted
+  where it is not; recorded 2026-12-15.** A **provisioning** change with a
+  harness boundary, recorded ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict run `20261215T030632Z`, that the
+  staged petition of `scotus/9026000751` (`evt-petition-arrival-disposition`)
+  kept a self-represented petitioner's post-office box and its city, state
+  and ZIP code on its cover page and that page's repeat, while its manifest
+  row read `contact_residuals: 0`. Read from the content store: the filing
+  writes the box as the three initials and a number, with the city, state
+  and ZIP code behind it on the same line. The shape pass read a box by the
+  word `Box` alone, the docket's own box value is spelled with that word and
+  so did not match the abbreviation, and the `box` residual shape read the
+  word too, so nothing reported the miss.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
+  `contact_residuals`):
+  - **The shape pass reads a box by its initials and a number**, as a
+    pattern of its own beside the box pattern, which is unchanged, so what
+    was withheld before is withheld still. The initials are capitals (the
+    `O` read as a zero too), plain or each with its dot and an optional
+    blank; a colon may follow, and the number is read as the box pattern
+    reads it. As a box, the match takes the city line below it and the rest
+    of a one-line address behind it.
+  - **The value pass reads a docket's box value under the initials**, plain
+    or dotted and in either case, keyed on the box's own number (its first
+    token carrying a digit) where that has four or more letters and digits.
+    A value that goes on to the city is read under the initials by the
+    number alone.
+  - **The `box` residual shape counts the initials and a number** in any
+    case, with blanks or marks between the initials and a mark, a dash or
+    `No.` before the number. Like every residual shape it withholds nothing
+    and is read on the opening and closing alone.
+  - **Not withheld**: the initials in lower case, set apart by a comma, a
+    dash or a blank alone, plain with a dot after them, or with `No.` or a
+    spaced dash before the number. The detector counts each on the opening
+    and closing; a line break between the initials and the number is read by
+    neither.
+  - **Withheld beyond a filer's block**: the same initials standing for
+    something else before a number, a place of birth and its year or a
+    survey's point of beginning written with its dots.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v28` with the Court's six digests and
+  `ai-watchlist-v1` with the six trial digests, byte for byte the same with
+  and without the change.
+
+  **The executed check.** `scotus/9026000751`, read from the production
+  content store on 2026-12-15 (its latest live snapshot and its five stored
+  documents; the row's own `last_pulled` is null, and the petition was
+  fetched 2026-12-14), through `unrepresented_sides`, `party_contact_values`
+  and `provision.staged_scrub`: at the parent the petition's scrub withholds
+  4 spans and reports 0 residuals, and 2 of its lines open on the initials
+  and a number; at this commit it withholds 6 spans, reports 0 residuals,
+  and 0 lines carry the form. This commit's detector, read over the parent's
+  scrub, counts 2 `box` residuals where the parent's counted none. The other
+  four documents are the same at both.
+
+  **The population**, over `main`'s corpus pointer (blob
+  `6c139ee1c95330075891920d54354b925eec5c82ea345dafc59b623bb8063dd6`, newest
+  pull 2026-12-15, newest snapshot row the index itself stores 2026-07-13)
+  with `scripts/checks/contact_scrub_residual_census.py --base` the parent:
+  of the 60,324 live-slice SCOTUS rows, 10,305 dockets are read as
+  self-represented and 24,543 of their documents are shape-scrubbed, each
+  shape-scrubbed at the parent too. The scrubbed text differs from the
+  parent's on 33 of them, across 68 lines, with 68 more spans and none
+  fewer. None of the 759 documents scrubbed by the value pass alone
+  differs. By the parent's own detector on the parent's scrub 872 documents
+  are recorded `contact_scrubbed: false`; at this commit 875 are, with 3
+  moving from `true` to `false` (the summary lane then withholds them) and
+  none the other way. Those 3 are the same text at both and move on the
+  widened `box` shape alone. Read with this commit's detector on both
+  scrubs, the documents flagged on their opening or closing are 900 at the
+  parent and 875 here, 50 and 20 of them on a `box` shape.
+
+  **What was read beside the census**, in the session that ran it, from the
+  masked shape (letters and digits replaced, the initials kept) of each of
+  the 68 lines that differ; the committed script reports none of these.
+  They fall in 41 shapes, all read: 49 lines carry the initials and a
+  number, alone, behind a street on the same line, or with a city, a state
+  and a postal code behind them, and 19 are the city line below one. No
+  line read is prose. The 20 documents still flagged on a `box` shape were
+  not read.
+
+  **What is in-sample.** The initials' spellings were set from the flagged
+  filing and the reviewers' synthetic cases before the run quoted here. A
+  first run on an earlier form of the pattern was stopped before it
+  reported, so no figure was read between the two.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-box-initials`: every predictor, reach
+    `self-represented dockets`, not gradual, since provisioning reads the
+    stored documents and the next cell provisioned on an affected docket
+    reads the change. It is registered **pending** in the change's own PR
+    (`fedcourts register-boundary`), under the 2026-10-14 merge-stamping
+    declaration. Its `merge` and `at` stay null until the promotion merge
+    that carries it to `main` stamps them (`promotion-record`); until then
+    it is left out of `process_version.HARNESS_BOUNDARIES`, so no cell has a
+    side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "initials or
+    scanned_caption"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9026000751 --event evt-petition-arrival-disposition`
+    writes `petition.txt` with `contact_replacements: 6` and
+    `contact_residuals: 0` on its manifest row, and `grep -ciE
+    '(^|[^a-z0-9])p\.? ?[o0]\.? ?b\.?[ :#-]*[0-9]'` over that file prints
+    `0`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-box-initials' in {b.name for b in H})"` prints `True`.

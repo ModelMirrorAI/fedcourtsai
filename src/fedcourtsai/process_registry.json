@@ -1932,6 +1932,14 @@
       "predictors": null,
       "reach": "granted dockets",
       "gradual": false
+    },
+    {
+      "name": "scrub-box-initials",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
     }
   ]
 }
