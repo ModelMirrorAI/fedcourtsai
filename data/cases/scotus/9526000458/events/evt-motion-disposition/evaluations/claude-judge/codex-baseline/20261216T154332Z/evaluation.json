@@ -1,0 +1,112 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Emergency application on a nationally watched question (whether a gender-identity sports-participation policy violates Title IX after West Virginia v. B.P.J., plus a parental notice/opt-out claim). Drew a response request, four amicus filings including a State, multiple rounds of supplemental briefing, referral to the full Court, and a written dissent by Justice Alito joined by Justice Thomas. But the Court denied interim relief for one student without an opinion of its own, deciding no merits question; the appeal continues in the Ninth Circuit."
+  },
+  "brier_score": 0.09,
+  "brier_skill_score": -5.560001562499999,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": -0.07628049107267267
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "mask_reason": "signal-before-run",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.07628049107267267,
+    "total": -0.07628049107267267
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:50:33.074457Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction made 2026-10-07, event resolved 2026-12-15. Log shows provisioned-input reads, the statpack, two web searches for general authorities (results unobserved; queries concern Wisconsin Right to Life and the B.P.J. citation, not this application), and a CourtListener lookup of 542 U.S. 1305. The candidate states it did not retrieve this application's live docket. Nothing resolving this application existed or was sought.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, interim_granted 0; Dec 15 2026 docket entry denies the application with no opinion of the Court.",
+        "claim": "The Court will most likely deny the injunction pending appeal (70%), leaving the appeal in the Ninth Circuit without resolving the Title IX or parental-rights questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: response requested Oct 6 2026; 'referred to the Court' Dec 15 2026. outcome interim_signals both true.",
+        "claim": "A response will be requested (85%) and the application referred to the full Court (80%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows four amicus filings Oct 7-9 2026 (outcome amicus_briefs 4): the increment occurred, slightly above the stated central range.",
+        "claim": "At least one additional amicus entry will appear, with one to three the central forecast.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: supplemental briefing Nov 3 through Dec 7 2026; denied Dec 15 2026.",
+        "claim": "Disposition will come during October or early November 2026, before the mid-November wrestling season.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court's order states no reasons. The staged record carries no text of the Court's own explaining the denial; the order as docketed is a denial only and grants no certiorari before judgment.",
+        "claim": "The impediment will be the showing required for affirmative emergency relief on a disputed factual record; no certiorari before judgment.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:50:33.074457Z"
+  },
+  "reasoning_quality": 0.6,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The application raises a recurring question about Title IX in school sports and how far parental rights extend when notice may disclose another student's information. Four amicus filings, including Iowa's, show interest beyond the school district. The requested opt-out concerned one wrestler, and the interim denial established no national rule."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": -7.928891015624998,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.35,
+        "score": -0.10878049107267265
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.10878049107267265,
+    "total": -0.10878049107267265
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:53:29.050270Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-response-requested-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 7 forward log captures all 41 calls. It includes a search for the association, lower-court docket checks, general disposition searches and a separate case, *Mirabelli*. The latest identified document date is October 6. The prose discusses earlier lower-court denials and treats the Supreme Court application as pending. Nothing indicates access to its December 15 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 15 entries record referral and denial. The order grants no certiorari before judgment.",
+        "claim": "Justice Kagan will refer the application to the full Court, which will deny it without taking the case before judgment.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 15 docket identifies a detached dissent by Justice Alito joined by Justice Thomas.",
+        "claim": "At least one Justice will write a dissent, with Alito and Thomas publicly opposing denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order names only Alito and Thomas. It records no public position for Gorsuch or Kavanaugh and does not establish their private votes.",
+        "claim": "Gorsuch will also publicly favor relief, with Kavanaugh a possible additional voice.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 4 WIAA filing describes the season as underway. The Court ruled on December 15.",
+        "claim": "The Court will act before the season begins, most likely October 23 to November 13.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The October 6 snapshot count was zero. The docket shows Iowa on October 7, the Independent Council on Women's Sports on October 8 and two more briefs on October 9. Do No Harm filed on October 9.",
+        "claim": "At least one amicus will file, with Iowa and Do No Harm among the likely participants.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:53:29.050270Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

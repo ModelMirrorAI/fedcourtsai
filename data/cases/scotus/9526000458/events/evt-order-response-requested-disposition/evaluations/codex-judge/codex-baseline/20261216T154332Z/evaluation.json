@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The application raises a recurring question about Title IX in school sports and how far parental rights extend when notice may disclose another student's information. Four amicus filings, including Iowa's, show interest beyond the school district. The requested opt-out concerned one wrestler, and the interim denial established no national rule."
+  },
+  "brier_score": 0.1444,
+  "brier_skill_score": -9.5251580625,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.38,
+        "score": -0.13068049107267266
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.9,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.13068049107267266,
+    "total": -0.13068049107267266
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:53:29.050270Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-response-requested-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 7 forward log shows the October 6 snapshot and application. Four web results were unobserved. Their queries concern the All Writs Act standard and the historical 12A644 opinion, also the target of the captured Cornell request. Neither the queries nor the analysis suggests access to the December 15 disposition of 26A458.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 15 disposition denies the injunction, identifies a detached dissent and gives no merits ruling by the Court.",
+        "claim": "The Court will deny relief by short order without deciding the underlying rights.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 15 referral entry and the text of the denial both confirm referral.",
+        "claim": "Justice Kagan will refer the matter for consideration by the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The October 6 snapshot count was zero. The docket shows Iowa on October 7, the Independent Council on Women's Sports on October 8 and two more briefs on October 9.",
+        "claim": "Amicus participation will rise above zero.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Responses arrived October 13 and the reply October 15, but supplemental filings continued into December. WIAA reported the season underway on December 4. The order came December 15.",
+        "claim": "The Court will likely rule October 16\u201330, before the mid-November start of wrestling season.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The lower courts discussed those issues, but the Supreme Court gave no reasons for denying relief. The dissent notation cannot establish the Court's rationale.",
+        "claim": "Unresolved factual and remedial questions will drive the denial.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:53:29.050270Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

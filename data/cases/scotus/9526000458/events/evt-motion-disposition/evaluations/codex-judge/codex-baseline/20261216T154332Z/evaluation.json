@@ -1,0 +1,112 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "The application raised national questions about Title IX eligibility rules, parental notice and the standard for mandatory injunctions. Four amicus briefs and a two-Justice dissent show interest beyond this student. The unexplained denial left those questions open and gave no general direction to schools."
+  },
+  "brier_score": 0.09,
+  "brier_skill_score": -5.560001562499999,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": -0.07628049107267267
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "mask_reason": "signal-before-run",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.07628049107267267,
+    "total": -0.07628049107267267
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:48:55.208648Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 7 forward log captured 25 of 27 results. The two unobserved searches concern Wisconsin Right to Life and B.P.J., so their content cannot be verified. The remaining calls include the arrival record and opinion 137724. Neither the queries nor the analysis indicate exposure to this application's December 15 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 15 disposition denies interim relief and records no merits ruling or grant of review.",
+        "claim": "The Court will deny the injunction without resolving the merits or granting certiorari before judgment.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The snapshot records Kagan\u2019s October 6 request and the December 15 referral.",
+        "claim": "A response request and referral to the full Court will follow submission to Justice Kagan.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists four briefs on October 7\u20139, one more than the upper end of the central estimate.",
+        "claim": "At least one amicus will make a submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 15 order followed additional filings in November and December, beyond the predicted window.",
+        "claim": "The Court will dispose of the application in October or early November before the anticipated start of wrestling.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court gave no ground for denial in the staged order. The lower courts\u2019 reasoning cannot establish what persuaded the Court.",
+        "claim": "The difficulty of obtaining affirmative relief on disputed facts and the fit of the accommodation will drive denial.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:48:55.208648Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

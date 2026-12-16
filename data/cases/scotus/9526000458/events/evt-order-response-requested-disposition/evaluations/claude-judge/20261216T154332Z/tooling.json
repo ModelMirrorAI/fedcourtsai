@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000458",
+  "run_id": "20261216T154332Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot carried the full disposing entry, which settled the disposition, referral, amicus and dissent claims directly.",
+    "Per-call result_capture markers made the leakage read straightforward."
+  ],
+  "gaps": [
+    "The detached dissenting opinion was not staged; not needed for this interim cell, but one candidate's forecast of the denial's rationale could not be checked."
+  ],
+  "notes": "Interim cell; no base-rate lookups needed since the baseline and skill are stamped by the harness."
+}
