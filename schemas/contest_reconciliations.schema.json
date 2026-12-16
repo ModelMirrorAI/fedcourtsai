@@ -107,8 +107,16 @@
     },
     "ContestRefusal": {
       "additionalProperties": false,
-      "description": "One response the harness would not write as a reconciliation.\n\nKept so the same request is not sent again: a refused digest is not called\nuntil the prompt, the model, the question's row or the forecast changes.\nIts question carries no number meanwhile, which is the signal for a person\nto read the row.",
+      "description": "One response the harness would not write as a reconciliation.\n\nKept so the same request is not sent again: a refused digest is not called\nuntil the prompt, the model, the question's row or the forecast changes,\nexcept that a response refused for its shape is asked for a second time.\nIts question carries no number meanwhile, which once the refusal is final\nis the signal for a person to read the row.",
       "properties": {
+        "asks": {
+          "default": 1,
+          "description": "How many times this request was sent and refused. A response that is not the object asked for, or whose rationale is off the contract, is asked for once more, in the same run where the run's cap and clock allow and at the next run otherwise; any other refusal is final at one",
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Asks",
+          "type": "integer"
+        },
         "event_id": {
           "pattern": "^[a-z0-9][a-z0-9-]*$",
           "title": "Event Id",
@@ -154,7 +162,7 @@
         },
         "usage": {
           "$ref": "#/$defs/CaseSummaryUsage",
-          "description": "The call's token usage and estimated cost"
+          "description": "Token usage and estimated cost, summed over the request's asks"
         }
       },
       "required": [

@@ -646,7 +646,8 @@ runbook, [docs/security.md](docs/security.md).
   once per prompt, model, effort, output cap, reviewed question row and
   forecast, because a
   response the harness will not write is committed as a refusal rather than
-  asked again, and only a call that failed outright is repeated; each call is
+  asked again, except that a response refused for its shape alone is asked
+  for once more, and only a call that failed outright is repeated; each call is
   one tool-less request of one forecast, with its two documents and its
   response capped; and a run makes at most the contest's
   `reconciler.max_calls` calls inside a time budget, so the standing worst

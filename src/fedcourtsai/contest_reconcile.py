@@ -8,8 +8,10 @@ response is two conditionals and a short rationale, and the harness writes it
 as a reconciliation only when it parses, makes Yes strictly likelier on the
 reviewed side, and carries no markup or credential shape. A response that
 fails one of those is written as a refusal instead, so the same request is not
-sent again until one of its inputs changes; a call that failed outright is
-recorded nowhere and is made again next run.
+sent again until one of its inputs changes. The one exception is a response
+refused for its shape alone (not the object asked for, or a rationale off the
+contract), which is asked for a second time before its refusal stands. A call
+that failed outright is recorded nowhere and is made again next run.
 
 The two conditionals are themselves forecasts of how the question resolves:
 drawn from the predictor's documents where they speak to a path, and from the
@@ -40,8 +42,10 @@ from .contest import (
     ReconcileRequest,
     current_reconciliations,
     current_refusals,
+    final_refusals,
     reading_problem,
     reconcile_requests,
+    refusal_is_final,
 )
 from .pricing import estimate_cost_usd
 from .schemas import (
@@ -136,6 +140,8 @@ class ReconcileOutcome:
     refused: list[tuple[str, str]] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
     deferred: int = 0
+    #: Refused for its shape once, with the second ask left for a later run.
+    asked_once: list[tuple[str, str]] = field(default_factory=list)
     cost_usd: float = 0.0
 
 
@@ -153,6 +159,14 @@ def _api_error_type(exc: SummaryCallError) -> str:
     except (ValueError, KeyError, TypeError):
         return ""
     return f" {kind}" if isinstance(kind, str) and re.fullmatch(r"[a-z_]{1,40}", kind) else ""
+
+
+def _summed(first: CaseSummaryUsage, second: CaseSummaryUsage) -> CaseSummaryUsage:
+    return CaseSummaryUsage(
+        input_tokens=first.input_tokens + second.input_tokens,
+        output_tokens=first.output_tokens + second.output_tokens,
+        estimated_cost_usd=round(first.estimated_cost_usd + second.estimated_cost_usd, 6),
+    )
 
 
 def _label(request: ReconcileRequest) -> str:
@@ -229,12 +243,15 @@ def owed_requests(
     dict[tuple[str, str], ContestRefusal],
     list[ReconcileRequest],
 ]:
-    """The committed readings and refusals still current, and the requests neither answers."""
+    """The committed readings and final refusals still current, and the requests neither answers.
+
+    A request whose committed refusal is owed its second ask is among the owed.
+    """
     requests = reconcile_requests(
         contest, data_root=data_root, predictors=predictors, prompt=prompt
     )
     current = current_reconciliations(committed, requests)
-    refused = current_refusals(committed, requests)
+    refused = final_refusals(committed, requests)
     owed = [
         request
         for request in requests
@@ -263,6 +280,10 @@ def reconcile(  # noqa: PLR0913 - the run's inputs, each load-bearing
     never carries a reading or a refusal of a superseded run. ``may_continue``
     is the run's time budget: once it says no, the rest is deferred, so a slow
     run returns what it paid for rather than losing it to the job clock.
+
+    A response refused for its shape is asked for once more, at once where the
+    cap and the clock allow and at the next run otherwise, and every ask is a
+    call the cap counts. A row's usage sums the asks behind it.
     """
     current, refused, owed = owed_requests(
         contest, data_root=data_root, predictors=predictors, prompt=prompt, committed=committed
@@ -274,23 +295,41 @@ def reconcile(  # noqa: PLR0913 - the run's inputs, each load-bearing
     system = prompt.decode("utf-8")
     rows = dict(current)
     refusals = dict(refused)
+    asked = current_refusals(committed, owed)
+    calls = 0
     for index, request in enumerate(owed):
-        if index >= contest.reconciler.max_calls or not may_continue():
-            outcome.deferred = len(owed) - index
-            break
         key = (request.question_id, request.item.predictor_id)
-        row, reason, cost = reconcile_one(
-            contest, request, system=system, client=client, credential=credential, wait=wait
-        )
-        outcome.cost_usd += cost
-        if isinstance(row, ContestReconciliation):
-            rows[key] = row
-            outcome.written.append(_label(request))
-        elif isinstance(row, ContestRefusal):
-            refusals[key] = row
-            outcome.refused.append((_label(request), reason))
-        else:
-            outcome.failed.append((_label(request), reason))
+        before = asked.get(key)
+        while True:
+            if calls >= contest.reconciler.max_calls or not may_continue():
+                outcome.deferred = len(owed) - index
+                break
+            calls += 1
+            row, reason, cost = reconcile_one(
+                contest, request, system=system, client=client, credential=credential, wait=wait
+            )
+            outcome.cost_usd += cost
+            if row is None:
+                outcome.failed.append((_label(request), reason))
+                break
+            if before is not None:
+                row = row.model_copy(update={"usage": _summed(before.usage, row.usage)})
+            if isinstance(row, ContestReconciliation):
+                rows[key] = row
+                outcome.written.append(_label(request))
+                before = None
+                break
+            before = row.model_copy(update={"asks": before.asks + 1 if before else 1})
+            if refusal_is_final(before):
+                outcome.refused.append((_label(request), reason))
+                break
+        if before is not None:
+            # Final, or its second ask still owed: either way the row is kept.
+            refusals[key] = before
+            if not refusal_is_final(before):
+                outcome.asked_once.append((_label(request), before.reason))
+        if outcome.deferred:
+            break
     outcome.reconciliations = ContestReconciliations(
         contest_id=contest.id,
         reconciliations=[rows[key] for key in sorted(rows)],
@@ -321,6 +360,10 @@ def render_outcome(contest: Contest, outcome: ReconcileOutcome) -> str:
     lines.extend(f"- written: {label}" for label in outcome.written)
     lines.extend(
         f"- refused, waits for a person: {label} ({why})" for label, why in outcome.refused
+    )
+    lines.extend(
+        f"- refused once, asked again next run: {label} ({why})"
+        for label, why in outcome.asked_once
     )
     lines.extend(f"- failed, owed next run: {label} ({why})" for label, why in outcome.failed)
     return "\n".join(lines) + "\n"
