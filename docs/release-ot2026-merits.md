@@ -41,9 +41,83 @@ with `--corpus-backend ranged`.
 
 **Timing.** A merits figure needs decided merits cases, and the Court decides
 most argued cases between January and June. Before the end of the Term, the
-only merits evidence is retrospective (section 7). What, if anything, of the
-merits stream an earlier release carries is the maintainer's call, and this
-document does not presume it.
+only merits evidence is retrospective (section 8). The mid-Term release
+carries no merits figure: it may state the coverage census of section 1 and
+nothing scored or graded from the merits stream.
+
+## The registered question and order of evidence
+
+What the merits part asks, what it leads with, and the order its evidence is
+read in are registered in [freeze-record.md](freeze-record.md) (*The
+end-of-Term merits release: its question, its lead and its order of
+evidence*), in an entry that lists the merits events already resolved when it
+landed. This section restates that entry and adds nothing to it.
+
+**The question.** Do the models' forecasts of the Court's merits decisions
+carry case-specific information beyond the Court's ordinary alignment, at the
+level of votes, authorship and grounds?
+
+**The order.**
+
+1. **The lead: per-Justice vote accuracy beside its floors** (section 6).
+   `mean_vote_accuracy` is read beside `unanimity_vote_accuracy` and
+   `majority_alignment_vote_accuracy`, and the figure the release leads with
+   is `vote_accuracy_lift` over the stronger of the two, with the
+   `vote_events_scored` decisions it rests on. The lead rests on those two
+   coding-free floors alone. The coded baselines are a labelled supplement
+   beside it, stated with their `alignment_fit_replay_share`, and are never
+   the floor the lead is read against.
+2. **Beside it: the outcome record** (sections 3 and 4). The binary judgment
+   claim per moment against the merits base rate, with calibration. It is the
+   axis public crowds and published model studies already forecast, and it is
+   not the headline.
+3. **Then: authorship** (section 6). The `majority-author` and
+   `separate-writers` claims against their strictly-prior baselines.
+4. **Then, graded and not scored: the forecast of the Court's reasoning**
+   (section 7). The forecast-document grade and the `semantic-v1` grades, each
+   under its existing reading rule.
+
+**Floors.** Each is a count of distinct decided events, not of cells or
+gradings, taken on the stratum the figure is read on. Below its floor a
+figure is published as coverage only: its counts are stated and no accuracy,
+lift, skill or mean grade is.
+
+| Evidence | Floor |
+|---|---|
+| Vote accuracy, its floors and the lift | 20 `vote_events_scored` |
+| The coded baselines | 20 `alignment_score_events` or `alignment_vote_events`, each for its own figure |
+| The binary judgment claim, per moment | 20 scored events at the moment |
+| Each authorship claim | 20 events on which the claim resolved and its baseline was defined |
+| The forecast-document grade and the semantic grades | 10 graded events, beside each rule's own conditions |
+
+**If the lead is under its floor.** The release leads with the coverage
+census of section 1 and the outcome record, says in its first paragraph that
+the vote evidence is below its floor and by how many decisions, and reports
+the vote counts as coverage.
+
+**The null result.** If `vote_accuracy_lift` is zero or negative, or its
+interval includes zero, the release says so in the place the lead would
+stand, at the same prominence, before any other merits figure. The interval
+is taken over decisions, the unit `vote_events_scored` counts, since a
+decision's votes are clustered and a panel grades one prediction more than
+once.
+
+**Public reference lines.** The release prints a public crowd's or a
+published model's forecast of the outcome binary beside the models' only
+where that forecast was captured, with its timestamp, before the decision it
+covers, in a committed file no cell or contest step reads. It is stated on
+the overlapping cases only, as a description, and enters no skill figure and
+no board. Where no such capture exists the release says so in one sentence.
+
+**The peer-priced pilot.** Its figures appear only if the pilot ran on a case
+set fixed before its decisions, and then as advisory. Otherwise the release
+states that it did not run.
+
+**What the evidence bears on.** The release measures how far model analysis
+of the Court's hardest cases tracks what the Court then does. That bears on
+how much weight AI assistance deserves on hard appellate questions. It is not
+a claim that a model could or should decide a case, and it does not transfer
+to trial-level work, where the task is finding facts.
 
 ## 1. The covered population
 
@@ -128,7 +202,7 @@ cells ([freeze-record.md](freeze-record.md) records the boundary).
 carries per-entry `windows` today, but no process-scope census of the cells
 it excludes.
 
-## 3. The headline: judgment disturbed, per moment
+## 3. The outcome record: judgment disturbed, per moment
 
 **State.** The registered merits claim is the probability that the Court
 disturbs the judgment below: reverses, vacates, or reverses in part. Each
@@ -137,7 +211,7 @@ pooled strictly-prior merits base rate (`merits_base_rate`), which is defined
 only where at least `MERITS_BASE_RATE_MIN_PARSED` parsed judgments pool
 ([decision-model.md](decision-model.md)).
 
-The headline is stated **per moment**, because `merits@grant` and
+The figure is stated **per moment**, because `merits@grant` and
 `merits@briefed` are separate populations and a skill figure means something
 only within one. For each moment and each predictor, the write-up states:
 
@@ -175,13 +249,6 @@ denominator.
   enter no total). `claim-scores` rolls
   up only cert's first moment today.
 
-**Owed:** a dated [freeze-record.md](freeze-record.md) entry fixing what the
-merits part leads with and the order its evidence is read in: this section's
-binary claim, the vote figures of section 6 beside their floors, the
-authorship rows, and the graded forecast of the Court's reasoning. The entry
-lists the merits events already resolved when it lands. Until it exists, this
-section's title names the registered claim, not a settled lead.
-
 **Prose (settled).** A merits figure is never compared with a cert figure.
 The two stages answer different questions against different baselines, and
 the leaderboard keeps every `stage@moment` population apart.
@@ -216,7 +283,7 @@ smoothing rule if one applies.
 **Prose (settled).** The pooled merits baseline rests on hundreds of parsed
 judgments. At that size its estimation error, about `π(1−π)/n`, is a few
 ten-thousandths of a Brier point per claim. That is well below the per-Term
-drift of the rate itself, so the pooled headline does not depend on smoothing.
+drift of the rate itself, so the pooled figure does not depend on smoothing.
 `merits_base_rate` has no fee-class, Term or originating-court cut today. A
 smoothing rule becomes owed only if the release publishes a figure scored
 against such a cut, whose pool can fall toward the floor of 30. There the
@@ -233,9 +300,10 @@ it. Choosing the rule and its strength is the maintainer's pre-registration.
 Until a rule is registered, a cut's figure is published as coverage, never as
 evidence of skill.
 
-## 6. Votes, and cases that end without a decision
+## 6. The lead: votes beside their floors; authorship; cases that end without a decision
 
-**State.** Per-Justice vote accuracy (`mean_vote_accuracy`) for each
+**State.** The release's lead figure (*The registered question and order of
+evidence*, above). Per-Justice vote accuracy (`mean_vote_accuracy`) for each
 predictor. It is scored only on the merits moments and only over complete
 whole-bench records ([decision-model.md](decision-model.md)). That population
 is the signed, parsed opinions that agree with the Granted & Noted list, and a
@@ -276,6 +344,17 @@ gradings, each beside the forecasts' figure on those gradings:
 `alignment_fit_replay_share` of the fits they read (*The coded baselines on
 the board*, same doc).
 
+**Owed:** an interval for `vote_accuracy_lift`, resampled over decisions,
+with its method stated before it is run on the Term's outcomes.
+
+**Authorship.** For each predictor and each merits moment, the write-up
+states the `majority-author` and `separate-writers` claim scores against
+their strictly-prior baselines
+([outcome-decomposition.md](outcome-decomposition.md), *The authorship
+claims*), with the count of events on which each claim resolved and its
+baseline was defined, and the count it was masked on. They are reported
+beside the binary claim and enter no total.
+
 **Terminations.** The write-up also covers the forecast merits events that
 ended without a disposition: a voluntary dismissal, dismissal as moot,
 abatement, or a grant the Court vacated. It states how many there were and
@@ -285,10 +364,27 @@ what happened to their cells. A termination never scores as *undisturbed*.
 de-counted visibly rather than left on an open event.
 
 **Prose (settled).** Vote split and margin are pre-registered as outcomes
-only. Authorship is declared as distribution claims under a set version no
-moment names yet. None of the three is scored.
+only, and neither is scored. Authorship is scored as the two distribution
+claims of `merits-v2`, which every merits moment names.
 
-## 7. Retrospective evidence
+## 7. The graded forecast of the Court's reasoning
+
+**State.** Two graded readings of what each forecast said the Court would
+reason, neither run through the scoring rule and neither a rank key:
+
+- the forecast-document grade (`predicted_reasoning_quality`), per judge,
+  from the `forecast-document-grades` board;
+- the `semantic-v1` grades on the merits moments, with their availability
+  mask.
+
+Each is stated under its existing reading rule
+([outcome-decomposition.md](outcome-decomposition.md), *Grading the forecast
+document* and *The semantic family*; [metrics/README.md](../metrics/README.md)),
+with the count of graded events and the judges' agreement those rules
+require. A grade is a judge's reading, so the write-up names the judges and
+states no grade as a measurement of the Court.
+
+## 8. Retrospective evidence
 
 **State.** Any score from replaying decided cases is retrospective. It is
 reported in its own section, stratified apart (`classify_stratum`), and never
@@ -303,19 +399,19 @@ OT2025.
 **Owed:** this section's report of a replay, with the models it ran: the
 committed run, or a fuller draw of OT2025's argued cases.
 
-## 8. Cost
+## 9. Cost
 
 **State.** What the merits stream cost over the Term, per moment and per
 engine, from the committed `usage.json` records, ‹merits spend›. Also stated:
 the per-cell rate the budget planned against.
 
-## 9. The `stats-reviewer` pass
+## 10. The `stats-reviewer` pass
 
 **State.** The same pass as the long-conference write-up's section 7, run on
 the filled draft. Every figure is checked against the command that produced
 it, at the refresh commit.
 
-## 10. The publishing tag
+## 11. The publishing tag
 
 **State.** That the published figures correspond to an exact commit on `main`.
 The tag follows the long-conference write-up's section 8:
@@ -339,14 +435,17 @@ long-conference public page.
 
 ## Owed before publication
 
-| Item | Section |
-|---|---|
-| Per-argued-case aggregation for consolidated dockets | 1 |
-| Per-window census within a leaderboard stage block | 2 |
-| Merits stage reading rule, accuracy floor and merits claim-score coverage | 3 |
-| The registered lead and order of evidence | 3 |
-| Merits calibration (or a stated absence) | 4 |
-| Smoothing rule, only if a cut is published | 5 |
-| Terminal record for terminated merits events | 6 |
-| The report of a merits replay run | 7 |
-| Public summary | 10 |
+Each item is closed by its target date, or the write-up states its absence
+where the item allows that.
+
+| Item | Section | Target |
+|---|---|---|
+| Per-argued-case aggregation for consolidated dockets | 1 | 2027-03-31 |
+| Per-window census within a leaderboard stage block | 2 | 2027-03-31 |
+| Merits stage reading rule, accuracy floor and merits claim-score coverage | 3 | 2027-02-28 |
+| Merits calibration (or a stated absence) | 4 | 2027-04-30 |
+| Smoothing rule, only if a cut is published | 5 | Before the cut's first counted outcome |
+| An interval for the vote lift, over decisions | 6 | 2027-02-28 |
+| Terminal record for terminated merits events | 6 | 2027-03-31 |
+| The report of a merits replay run | 8 | 2027-05-31 |
+| Public summary | 11 | 2027-06-30 |

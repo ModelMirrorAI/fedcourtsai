@@ -26755,3 +26755,103 @@ freeze commit is recorded here.
   re-forecasts and the arrival draw continue is a separate choice, and a
   moment switched off moves the predict prompt and so rides a process label
   of its own.
+
+- **The end-of-Term merits release: its question, its lead and its order of
+  evidence; recorded 2026-12-16.** A registration of **reporting order and
+  reading rules** only. No predictor or evaluator digest, label, window or
+  counting instant moves, no harness boundary is registered, no committed
+  prediction or grading is de-counted or re-stamped, no scored value is
+  recomputed, and no figure is added to or removed from a board.
+  `docs/release-ot2026-merits.md` restates this entry at its head and is the
+  write-up it binds.
+
+  **Why now.** Which figure a release leads with, chosen after the figures
+  exist, is a forking path. Merits outcomes have begun to arrive, and most
+  of the docket is undecided.
+
+  **What preceded this entry.** Read from the committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`), by listing the event directories and
+  their `outcome.json` files; a count of files, not of counted cells. The
+  tree holds 108 merits events on Supreme Court dockets: 60 at the grant
+  moment (`evt-order-judgment`), 27 briefed (`evt-brief-judgment`) and 21
+  argued (`evt-argument-judgment`). Eleven carry an `outcome.json`:
+  - one forecast case, `scotus/73278510`, decided 2026-12-09 (`reversed`),
+    at all three moments, each holding committed predictions by the three
+    predictors;
+  - eight grant-moment events that hold no committed prediction:
+    `scotus/14557921`, `scotus/62608359`, `scotus/6350889`,
+    `scotus/69779623`, `scotus/72461101`, `scotus/72483576`,
+    `scotus/73265897` and `scotus/73281367`, with decision dates from
+    2018-06-18 to 2026-06-25.
+
+  So this entry follows the outcome of one forecast case and precedes every
+  other. No leaderboard merits block, vote figure, floor, lift, authorship
+  score or grade roll-up was read in writing it.
+
+  **The question.** Do the models' forecasts of the Court's merits decisions
+  carry case-specific information beyond the Court's ordinary alignment, at
+  the level of votes, authorship and grounds?
+
+  **The order of evidence.**
+  1. **The lead.** Per-Justice vote accuracy (`mean_vote_accuracy`) read
+     beside `unanimity_vote_accuracy` and `majority_alignment_vote_accuracy`.
+     The figure the release leads with is `vote_accuracy_lift` over the
+     stronger of those two, with its `vote_events_scored`. The lead rests on
+     the two coding-free floors alone. The coded baselines
+     (`alignment_score_brier`, `alignment_vote_accuracy`, each beside the
+     forecasts' figure on its own gradings) are a labelled supplement stated
+     with their `alignment_fit_replay_share`, and are never the floor the
+     lead is read against.
+  2. **Beside it.** The binary judgment claim per moment against the merits
+     base rate, with calibration, as the outcome record and not the
+     headline.
+  3. **Then.** The authorship claims of `merits-v2`, `majority-author` and
+     `separate-writers`, against their strictly-prior baselines. Every merits
+     moment names `merits-v2`, and both claims are scored.
+  4. **Then, graded and not scored.** The forecast-document grade
+     (`predicted_reasoning_quality`) and the `semantic-v1` grades with their
+     availability mask, each under its existing reading rule.
+
+  **Floors.** Each counts distinct decided events on the stratum the figure
+  is read on. Below its floor a figure is published as coverage only: counts
+  are stated and no accuracy, lift, skill or mean grade is.
+  - Vote accuracy, its floors and the lift: 20 `vote_events_scored`.
+  - A coded baseline: 20 `alignment_score_events` or `alignment_vote_events`,
+    each for its own figure.
+  - The binary judgment claim: 20 scored events at the moment.
+  - An authorship claim: 20 events on which the claim resolved and its
+    baseline was defined.
+  - The forecast-document grade and the semantic grades: 10 graded events,
+    beside whatever each reading rule already requires.
+
+  **If the lead is under its floor,** the release leads with the coverage
+  census and the outcome record, says in its first paragraph that the vote
+  evidence is below its floor and by how many decisions, and reports the
+  vote counts as coverage.
+
+  **The null result.** If `vote_accuracy_lift` is zero or negative, or its
+  interval over decisions includes zero, the release says so in the place
+  the lead would stand, at the same prominence, before any other merits
+  figure. The interval's method is owed and is stated before it is run on
+  the Term's outcomes.
+
+  **The mid-Term release** carries no merits figure. It may state the merits
+  coverage census and nothing scored or graded from the merits stream.
+
+  **Public reference lines.** A public crowd's or a published model's
+  forecast of the outcome binary is printed only where it was captured, with
+  its timestamp, before the decision it covers, in a committed file no cell
+  or contest step reads; on the overlapping cases only; as a description
+  that enters no skill figure and no board. Where no such capture exists the
+  release says so in one sentence. No capture exists at this entry.
+
+  **The peer-priced pilot.** Its figures appear only if it ran on a case set
+  fixed before those cases' decisions, and then as advisory. Otherwise the
+  release states that it did not run.
+
+  **What the evidence bears on.** The release measures how far model
+  analysis of the Court's hardest cases tracks what the Court then does.
+  That bears on how much weight AI assistance deserves on hard appellate
+  questions. It is not a claim that a model could or should decide a case,
+  and it does not transfer to trial-level work, where the task is finding
+  facts.

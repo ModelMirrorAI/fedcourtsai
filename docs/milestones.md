@@ -85,9 +85,10 @@ method work behind them:
    vote, authorship and writing records stamped as opinions issue, since every
    Justice-level figure rests on them.
 2. **The end-of-Term merits release.** What the merits part leads with, and in
-   what order its evidence is read, is owed a dated entry in
+   what order its evidence is read, is registered in a dated entry in
    [freeze-record.md](freeze-record.md), written while most of the merits
-   docket is still undecided; no entry exists yet. The items
+   docket was still undecided, and restated at the head of
+   [release-ot2026-merits.md](release-ot2026-merits.md). The items
    [release-ot2026-merits.md](release-ot2026-merits.md) lists as owed are
    closed before publication, each by the deadline that document gives it.
 3. **Evidence below the outcome.** Whether the Court affirms or reverses is
