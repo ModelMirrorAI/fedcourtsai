@@ -17,7 +17,7 @@ cross-evaluated by three judges, forecasting a salience-ranked slice of the
 paid SCOTUS cert docket and every interim event downstream of it, plus the
 merits events of every plenary grant in predict scope, which sit outside the
 gate ([salience.md](salience.md)),
-at eleven moments across the cert, interim and merits stages
+at ten moments across the cert, interim and merits stages
 ([budget.md](budget.md), *What is forecast*, lists them). Milestone 1 below is
 reached apart from its late-Term moment; milestone 2's watchlist is followed
 and published as a feed, and its district-stage moments are forecast. Measured
@@ -212,11 +212,12 @@ except the late-Term one:
 - **First-relist re-forecast** and **call for response** — the strongest public
   cert-stage signals. Both are declared, parsed and minted. The first relist
   (`evt-order-relist-disposition`, moment `relist`), which fires once per
-  petition rather than at every relist, is forecast, and so is the call for
-  response (`evt-order-call-for-response-disposition`, moment
-  `response-requested` on the cert stage). Both are bounded by the next
-  conference after their trigger, so an event the poll opened for a petition
-  called on long before is never filed: a conference has already sat on it.
+  petition rather than at every relist, is forecast, bounded by the next
+  conference after it. The call for response
+  (`evt-order-call-for-response-disposition`, moment `response-requested` on
+  the cert stage) is declared and switched off: its events open and resolve,
+  its committed cells stay counted, and no new cell is minted at it, which
+  leaves that spend to the interim and merits stages.
 
 These are sized at a few hundred events a Term at most, so the cost is
 engineering rather than inference: each moment is a

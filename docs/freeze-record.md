@@ -26902,3 +26902,85 @@ freeze commit is recorded here.
   questions. It is not a claim that a model could or should decide a case,
   and it does not transfer to trial-level work, where the task is finding
   facts.
+
+- **The cert call-for-response moment is switched off, in `proc-v29`;
+  recorded 2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **fan-out** change: which events are forecast, not
+  what a cell reads. The predict prompt stops naming the moment, which moves
+  the three SCOTUS predictor digests, so the change is the `proc-v29` label
+  and the label is its boundary. No harness boundary is registered. No
+  committed prediction or grading is de-counted or re-stamped, and no scored
+  value is recomputed.
+
+  **Why.** A funding decision, taken by the maintainer on 2026-12-16 with
+  the month's recorded spend in view, to move spend from the cert stage
+  toward the interim and merits stages. It is the second half of the
+  narrowing the entry *The cert rank fill is halved* began, which left this
+  moment as a separate choice. It is not a finding about the moment's skill:
+  no figure from its leaderboard block was read for it, and the block
+  carries no skill figure to read (below).
+
+  **The record it closes**, read from the committed ledger at `origin/main`
+  `42dce88c47` (`2026-12-16T13:24:00Z`) and `metrics/leaderboard.json` as
+  refreshed at `bef6022620`:
+  - 130 `evt-order-call-for-response-disposition` events exist. 94 carry a
+    committed prediction from each of the three predictors, and 36 carry
+    none.
+  - Of the 94, 23 have resolved and 71 are open. Of the 36, 4 have resolved
+    and 32 are open.
+  - The `cert@response-requested` block, frozen scope, holds 17 events
+    scored and 153 gradings, all forward.
+  - Events first forecast at the moment from 2026-11-15 through 2026-12-15:
+    27. Recorded cell spend at the moment from 2026-12-01 through
+    2026-12-16T03:03Z, by the rate table and not by invoice: $286.03, of
+    $1,945.92 over all cells (`usage.json` stamps at `main` `cacabe758`).
+
+  **What changes.**
+  - `pipeline/moments.py` sets `forecastable=False` on the moment, so
+    `store.forecastable_event_ids` admits no event at it and the fan-out
+    mints no cell. The moment was never in `pull.REPREDICT_MOMENTS`, so
+    that list is unchanged.
+  - The missed-forecast monitor (`pipeline/missed.py`) reads the same
+    switch, which carries no date: a call-for-response event that resolved
+    with no forecast inside its lookback, while the moment was on, reads
+    from the carrying merge as declined (`non_forecastable_moment`) and not
+    as a miss or as a closed window.
+  - `.github/prompts/predict.md`: the cert section lists five moments and
+    drops the call-for-response paragraph, its place in the
+    scored-separately sentence, and the sentence on its `relist-increment`
+    mask. A moment is named by the prompt exactly when it is switched on
+    (`tests/test_moments.py`), which is why the two travel together.
+
+  **What does not change.** The moment stays declared: its event still
+  opens when the Court calls for a response and still resolves, so its
+  population stays measurable and switching it on again needs no schema
+  change. The cells already committed stay counted in their windows and are
+  graded as their events resolve, the 71 open events among them, and the
+  `cert@response-requested` block stays on the leaderboard, closed to new
+  events. The 32 open events with no cell earn none. `call_for_response_at`,
+  the relist count's reading of a call, the salience gate, the `cert-v3`
+  claim set, the harness's `relist-increment` mask on the committed cells
+  and the evaluate prompt are not edited. The first-relist re-forecast and
+  the arrival draw continue. Switching the moment on again is a prompt edit
+  and so a new label.
+
+  **What may not be read from the closed block.** Its scored events are the
+  whole record of the moment, selected by which petitions the Court called
+  on between 2026-10-29, when the moment was first forecast, and the
+  carrying merge, and by which of them a conference had not yet reached.
+  It is not pooled with, or differenced against, another cert block, and a
+  figure from before the switch-off is not compared with a later cert
+  figure as if the same petitions were forecast.
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries the switch.
+
+  The runnable effect check once it is live:
+  - `uv run python -c "from fedcourtsai.pipeline.moments import spec_for;
+    print(spec_for('evt-order-call-for-response-disposition').forecastable)"`
+    prints `False` on `main`.
+  - Seven days after the carrying merge, no `prediction.json` under an
+    `evt-order-call-for-response-disposition` event carries a `created_at`
+    later than the merge, while at least one such `event.yaml` was opened
+    after it.

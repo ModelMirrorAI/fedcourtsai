@@ -393,7 +393,8 @@ def test_a_relist_is_judged_on_the_conference_it_was_relisted_for(tmp_path: Path
         resolved_at=resolved,
         entries=_relisted("Nov 12 2026", "11/13/2026")[:1],
     )
-    # A call for a response whose next conference sat the day after it.
+    # A call for a response: the moment is declared and switched off, so its
+    # events are declined whatever their conference did.
     _later_cert_moment(
         db,
         data,
@@ -410,7 +411,7 @@ def test_a_relist_is_judged_on_the_conference_it_was_relisted_for(tmp_path: Path
         {"Date": "Nov 02 2026", "Text": "Response Requested. (Due November 10, 2026)"},
         {"Date": "Nov 12 2026", "Text": "DISTRIBUTED for Conference of 11/13/2026."},
     ]
-    # The same call a week earlier: rounds ran before its conference sat.
+    # The same call a week earlier, declined the same way.
     _later_cert_moment(
         db,
         data,
@@ -430,16 +431,17 @@ def test_a_relist_is_judged_on_the_conference_it_was_relisted_for(tmp_path: Path
         "scotus/4": ("missed", "owed_and_unforecast"),
         "scotus/5": ("missed", "owed_and_unforecast"),
         "scotus/6": ("missed", "owed_and_unforecast"),
-        "scotus/7": ("declined", "moment_window_closed"),
-        "scotus/8": ("missed", "owed_and_unforecast"),
+        "scotus/7": ("declined", "non_forecastable_moment"),
+        "scotus/8": ("declined", "non_forecastable_moment"),
     }
     (closed,) = (e for e in report.events if e.case_id == "scotus/2")
     assert "the conference of 2026-11-13 closed it" in closed.detail
 
 
 def test_an_event_older_than_its_moments_first_forecast_is_declined(tmp_path: Path) -> None:
-    """Events were minted for petitions relisted or called on before any cell
-    could be placed on the moment; no round could have forecast them."""
+    """Events were minted for petitions relisted before any cell could be
+    placed on the moment; no round could have forecast them. A call for a
+    response is declined first as a moment no cell is minted at."""
     db = corpus.corpus_db_path(tmp_path / "corpus")
     data = tmp_path / "data"
     # Relisted, and its conference sat, before the relist moment was forecast.
@@ -454,7 +456,7 @@ def test_an_event_older_than_its_moments_first_forecast_is_declined(tmp_path: Pa
             {"Date": "Oct 05 2026", "Text": "DISTRIBUTED for Conference of 10/9/2026."},
         ],
     )
-    # Called for a response in July and dismissed before the moment was forecast.
+    # Called for a response: declined as a switched-off moment.
     _later_cert_moment(
         db,
         data,
@@ -464,7 +466,7 @@ def test_an_event_older_than_its_moments_first_forecast_is_declined(tmp_path: Pa
         resolved_at=date(2026, 10, 26),
         entries=[{"Date": "Jul 28 2026", "Text": "Response Requested. (Due August 27, 2026)"}],
     )
-    # Called on before the moment was forecast, still open days after it was.
+    # The same, resolved later: declined the same way.
     _later_cert_moment(
         db,
         data,
@@ -479,13 +481,12 @@ def test_an_event_older_than_its_moments_first_forecast_is_declined(tmp_path: Pa
 
     assert _by_case(report) == {
         "scotus/1": ("declined", "moment_window_closed"),
-        "scotus/2": ("declined", "moment_window_closed"),
-        "scotus/3": ("missed", "owed_and_unforecast"),
+        "scotus/2": ("declined", "non_forecastable_moment"),
+        "scotus/3": ("declined", "non_forecastable_moment"),
     }
     details = {e.case_id: e.detail for e in report.events}
     assert "first forecast 2026-10-23 02:37Z" in details["scotus/1"]
     assert "the conference of 2026-10-09 closed it" in details["scotus/1"]
-    assert "first forecast 2026-10-29 14:16Z" in details["scotus/2"]
 
 
 def test_an_application_is_reachable_from_its_docketing_not_its_papers(tmp_path: Path) -> None:

@@ -3310,6 +3310,9 @@ the rendered table) and
 
   **The call-for-response cohort's claim rule** (`cert@response-requested`
   cells, placed the day the Court called for a response to the petition). The
+  block is closed to new events: the moment is declared and switched off
+  (`fedcourtsai.pipeline.moments`), so it holds the cells already committed
+  and gains gradings only as their events resolve. The
   cohort reports its own unranked block and never pools with another cert
   moment. Its disposition baseline is the cell's salience-band rate, and the
   cert bands do not read a called-for response, so the floor ignores the very
