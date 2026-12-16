@@ -13367,7 +13367,7 @@ class StatPackJusticeVotesTerm(_Strict):
         default=None,
         ge=0,
         description="Of `complete`, the decisions in which every sitting Justice voted wholly "
-        "with the judgment; null in a pack built before the count existed",
+        "with the judgment; absent from a pack built before the count existed",
     )
     bloc_coalition: int | None = Field(
         default=None,
@@ -13375,10 +13375,21 @@ class StatPackJusticeVotesTerm(_Strict):
         description="Of `complete`, the decisions in which the sitting Justices with the "
         "judgment were exactly the sitting Justices appointed by a Republican president "
         "(`alignment_baseline.CONSERVATIVE_BLOC`) and no vote was in part: the ideological "
-        "split; null in a pack built before the count existed",
+        "split; absent from a pack built before the count existed",
     )
     justices: list[StatPackJusticeVotesJustice] = Field(default_factory=list)
     pairs: list[StatPackJusticeVotesPair] = Field(default_factory=list)
+
+    @model_serializer(mode="wrap")
+    def _omit_absent_shapes(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # A pack built without the counts serializes without their keys, so its
+        # bytes and its `statpack_digest` are what they were when it was frozen
+        # into a cell's anchor.
+        data: dict[str, Any] = handler(self)
+        for key in ("unanimous", "bloc_coalition"):
+            if data.get(key) is None:
+                data.pop(key, None)
+        return data
 
 
 class StatPackJusticeVotes(_Strict):

@@ -4091,7 +4091,9 @@ def _justice_votes_lines(votes: StatPackJusticeVotes) -> list[str]:
             + "decisions: **unanimous**, every sitting Justice wholly with the judgment, "
             + "and **ideological split**, the sitting Justices appointed by a Republican "
             + "president with the judgment and every other sitting Justice in dissent. "
-            + "Every other complete decision is some other division._"
+            + "Every other complete decision is some other division. Complete decisions "
+            + "leave out the documents whose lineup could not be seated in full, divided "
+            + "ones among them, so the unanimous share is of the decisions seated._"
         ),
     ]
     for term in votes.terms:
@@ -4104,9 +4106,9 @@ def _justice_votes_lines(votes: StatPackJusticeVotes) -> list[str]:
         if term.complete and term.unanimous is not None and term.bloc_coalition is not None:
             lines += [
                 f"Lineup shapes: {term.unanimous} unanimous "
-                f"({_pct(term.unanimous / term.complete)}), {term.bloc_coalition} ideological "
-                f"split ({_pct(term.bloc_coalition / term.complete)}), of {term.complete} "
-                "complete decision(s).",
+                + f"({_pct(term.unanimous / term.complete)}), {term.bloc_coalition} ideological "
+                + f"split ({_pct(term.bloc_coalition / term.complete)}), of {term.complete} "
+                + "complete decision(s).",
                 "",
             ]
         lines += [

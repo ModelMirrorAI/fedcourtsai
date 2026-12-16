@@ -891,12 +891,13 @@ def test_query_offers_the_merits_filters(fixture_corpus: FixtureCorpus) -> None:
         assert "--merits-judgment" in text and "--case-name" in text
     for text in surfaces[1:]:
         assert "The three closed vocabularies" in text
-        assert "any affirmed" in " ".join(text.split())
+        assert "affirmed" in text and "reversed" in text
     # A bad value is refused in one line, without the interface text.
     refused = runner.invoke(app, ["query", "--merits-judgment", "remanded"])
     assert "interface, in full" not in refused.output
     near = runner.invoke(app, ["query", "--merits", "any"])
-    assert near.exit_code == 2 and "--merits-judgment" in near.output
+    assert near.exit_code == 2
+    assert "--merits-judgment" in near.output.split("interface, in full")[0]
 
 
 def test_a_merits_filter_reads_the_cell_term_from_the_environment(

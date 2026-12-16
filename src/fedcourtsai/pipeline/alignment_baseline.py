@@ -213,7 +213,7 @@ def _reading(baseline: Baseline, decisions: Sequence[MeritsLineup]) -> BaselineR
 
 def _term(term: int, members: Sequence[MeritsLineup]) -> AlignmentTerm:
     complete = [lu for lu in members if lu.status == "complete"]
-    unanimous = 0
+    unanimous, _ = vote_shape(complete)
     with_other = 0
     for lu in complete:
         sides = {
@@ -221,7 +221,6 @@ def _term(term: int, members: Sequence[MeritsLineup]) -> AlignmentTerm:
             for v in lu.votes
             if VoteValue(v.vote) not in _ABSENT
         }
-        unanimous += all(side is True for side in sides.values())
         with_other += any(side is True and j in OTHER_BLOC for j, side in sides.items())
     readings = [_reading(baseline, complete) for baseline in BASELINES]
     return AlignmentTerm(

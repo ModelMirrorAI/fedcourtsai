@@ -3425,10 +3425,11 @@ the rendered table) and
   sitting Justices appointed by a Republican president, with no vote in part),
   the two shapes the coding-free alignment baselines call in full, counted as
   `fedcourts merits-alignment-baseline` counts them and rendered under each
-  Term's heading as its "Lineup shapes" line. They are descriptive counts a
+  Term's heading as its "Lineup shapes" line (descriptive counts a
   merits cell reads as a prior on its vote block's shape, pooled strictly
-  before its grant Term like the rest of the section; nothing is scored
-  against them, and they are null in a pack built before they existed; per Justice, `sat`, `majority` (voting
+  before its grant Term like the rest of the section, with nothing scored
+  against them, and absent from a pack built before they existed, whose
+  digest is therefore unchanged); per Justice, `sat`, `majority` (voting
   with the judgment), `in_part` (a vote in part on each side, in `sat` and on
   neither side), `disturb_eligible` and `disturb` (of the whole-side votes on a
   judged decision, those voting to disturb the judgment below); per pair,

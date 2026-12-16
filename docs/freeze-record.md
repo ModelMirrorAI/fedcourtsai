@@ -27015,8 +27015,12 @@ freeze commit is recorded here.
 - **The merits cells are told the lineup shapes, the merits-judgment query
   filters and the case-name search, in `proc-v29`; recorded 2026-12-16.** A
   **prompt and input** change that rides the `proc-v29` registration, whose
-  own entry carries the digests, the windows and the carrying promotion. This
-  entry records what the merits part changes and on what evidence. No
+  own entry carries the digests, the windows and the carrying promotion: the
+  two land in one pull request and one promotion, and this entry registers
+  nothing by itself. This entry records what the merits part changes and on
+  what evidence. Two of its prompt paragraphs are not merits-only: the
+  case-name search and the query filters sit in the retrieval and
+  corpus-tooling text every cert, interim and merits cell reads. No
   committed prediction or grading is re-stamped, no window is revoked, no
   scored value is recomputed, and no merits moment is re-predicted: a merits
   cell already forecast keeps the process it ran under.
@@ -27025,14 +27029,22 @@ freeze commit is recorded here.
   (`uv run fedcourts merits-forecast-audit`, over `main` at `4e01368fb`),
   which reads no outcome, found two things this change answers.
   - Of 225 forward merits forecasts, 44 predicted a unanimous Court (19.6%)
-    and 74 the lineup in which the six Republican appointees are with the
-    judgment and every other sitting Justice dissents (32.9%). Over the
+    and 74 the lineup in which the sitting Justices appointed by a
+    Republican president are with the judgment and every other sitting
+    Justice dissents (32.9%). Both are pooled over the three predictors'
+    cells on shared cases, so they can be one engine's habit; the audit's
+    coherence block carries the cut per predictor and moment. Over the
     corpus's complete lineups for OT2020 to OT2025 (`uv run fedcourts
     merits-alignment-baseline --first-term 2020 --last-term 2025`, corpus
     vintage as that audit states it), 137 of 323 decisions were unanimous
     (42.4%) and 46 were that coalition (14.2%). The cells share cases and the
     forward docket is not the historical one, so the gap is a prior the cells
-    were not shown, not a measured error.
+    were not shown, not a measured error. Those six Terms are this entry's
+    evidence and not the prior a cell pools: a cell pools every Term strictly
+    before its case's grant Term, which reaches Terms whose bench held five
+    such Justices, and complete lineups leave out the decisions the record
+    could not seat in full, so the unanimous share is of the decisions
+    seated. The prompt says both.
   - Counted cells from all three engines noted that `fedcourts query` could
     not filter on a merits judgment or find a named precedent without its
     citation (45 of 135 on a keyword reading of free text, between 21 and 55
@@ -27072,40 +27084,49 @@ freeze commit is recorded here.
     from the build that left them unlisted, including the replay clock: a
     judgment that does not provably precede a replay cell's clock does not
     match, and the filter reads the cell's Term from its environment where
-    the flag is left off. Every cell reads `--help`, so cert and interim
-    cells see the two flags too.
+    the flag is left off. Every cell reads `--help` and the corpus-tooling
+    paragraph, so cert and interim cells are offered the two flags too.
   - **The retrieval paragraph** tells a cell to search CourtListener for an
-    opinion by case name and court, not by citation alone.
+    opinion by case name and court, not by citation alone, at every stage.
 
   **What does not change.** The merits base rate and its anchor rule, the
   per-Justice counts, the vote scoring rule and its floors, the evaluate
   prompt, any moment's trigger or membership, and what a replay cell may
-  retrieve. The statpack model gains two defaulted fields, so the digest of
-  the pack moves at the refresh that first writes them, as it does at any
-  refresh; a cell's frozen anchor reads its own pack's digest as before.
+  retrieve. The statpack model's two new fields are left out of a pack that
+  does not carry them, so every pack already built keeps its bytes and its
+  `statpack_digest`, and a cell's frozen anchor still names the build in
+  force when it was placed. The digest moves only at the refresh that first
+  writes the counts, as it does at any refresh.
 
   **Pre-registered reading.** The lineup shapes are a prior shown to the
   cells and nothing is scored against them. Whether the change did anything
-  is read without outcomes first: the forecast-only audit over the merits
-  cells stamped `proc-v29`, against the same audit's shares over the cells
-  stamped under earlier labels, on predicted unanimity and predicted bloc
-  coalition, per predictor, with counts. That is a before-and-after across
-  labels on different cases and moments, so it describes and does not test.
-  Vote accuracy by label is read from the board's `by_protocol` cut under
-  the merits release's floors, and no difference between labels is quoted
-  as an effect of this change: the labels differ in cases, moments and the
-  other edits `proc-v29` carries.
+  is read without outcomes first: the forecast-only audit's predicted
+  unanimity and predicted bloc coalition, per predictor, with counts, over
+  the merits cells of the `proc-v29` windows against the cells of the
+  earlier windows. The audit's coherence block is cut by predictor and
+  moment and not by window when this is recorded, so that cut is owed
+  before the reading is made, and the audit as it stands reports every
+  window pooled. Either way it is a before-and-after on different cases and
+  moments, so it describes and does not test. Vote accuracy by window is
+  read from the board's `by_protocol` cut under the merits release's
+  floors, and no difference between windows is quoted as an effect of this
+  change, at the merits stage or, for the two paragraphs every cell reads,
+  at the cert and interim stages: the windows differ in cases, moments and
+  the other edits `proc-v29` carries. A case forecast at one merits moment
+  in an earlier window and at a later moment under `proc-v29` carries this
+  change in its movement, so that movement is not read as what the briefing
+  or the argument was worth, on vote shape least of all.
 
   **The runnable effect check once it is live:**
   - `uv run fedcourts query --help` on `main` lists `--merits-judgment` and
     `--case-name`;
   - after the first metrics refresh that follows the carrying promotion,
-    `grep -c '^Lineup shapes:' metrics/statpack.md` on `main` prints one
-    line per Term of the per-Justice votes section that holds a complete
+    `grep -c '^Lineup shapes:' metrics/statpack.md` on `main` prints the
+    number of Terms in the per-Justice votes section that hold a complete
     lineup, and `jq '.justice_votes.terms[0] | [.term, .complete,
     .unanimous, .bloc_coalition]' metrics/statpack.json` prints four
     numbers;
   - on the first forward merits cells stamped `proc-v29`, `uv run fedcourts
-    merits-forecast-audit --counted-only` reports their predicted unanimity
-    and bloc-coalition counts, and their `retrieval_log.json` files show
+    merits-forecast-audit --counted-only` reports predicted unanimity and
+    bloc-coalition counts with those cells among them, and their `retrieval_log.json` files show
     whether a `--merits-judgment` query ran.

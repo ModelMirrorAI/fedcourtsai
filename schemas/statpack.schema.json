@@ -1258,7 +1258,7 @@
             }
           ],
           "default": null,
-          "description": "Of `complete`, the decisions in which the sitting Justices with the judgment were exactly the sitting Justices appointed by a Republican president (`alignment_baseline.CONSERVATIVE_BLOC`) and no vote was in part: the ideological split; null in a pack built before the count existed",
+          "description": "Of `complete`, the decisions in which the sitting Justices with the judgment were exactly the sitting Justices appointed by a Republican president (`alignment_baseline.CONSERVATIVE_BLOC`) and no vote was in part: the ideological split; absent from a pack built before the count existed",
           "title": "Bloc Coalition"
         },
         "complete": {
@@ -1309,7 +1309,7 @@
             }
           ],
           "default": null,
-          "description": "Of `complete`, the decisions in which every sitting Justice voted wholly with the judgment; null in a pack built before the count existed",
+          "description": "Of `complete`, the decisions in which every sitting Justice voted wholly with the judgment; absent from a pack built before the count existed",
           "title": "Unanimous"
         }
       },
