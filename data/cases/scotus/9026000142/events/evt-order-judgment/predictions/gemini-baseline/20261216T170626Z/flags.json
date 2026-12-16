@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-order-judgment",
+      "message": "During an open-web search via mcp_websearch_web_search ('\"United States v. Carroll\" \"26-142\" Westfall'), a December 11, 2026 search snippet from scotusgate.com displayed a cert-stage grant probability ('Grant chance: 71% (SCOTUSGate grant model, December 11, 2026)'). That figure concerned certiorari grant (an earlier event already resolved before this merits cell opened) rather than the merits judgment predicted here; the page was not opened, the number was set aside completely, and it had no effect on this merits forecast."
+    }
+  ]
+}

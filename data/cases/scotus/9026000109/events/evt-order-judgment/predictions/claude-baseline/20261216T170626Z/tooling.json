@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000109",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned record documents"],
+  "helpful": ["statpack merits section per-Term disturbed rates", "staged petition, BIO and appendix", "related/ companion docket snapshot"],
+  "gaps": ["a disturbed-rate cut by originating circuit and by whether the United States is a petitioner", "the en banc dissent text was cut by the appendix cap"],
+  "notes": "fedcourts query has no filter that finds topically similar merits cases, so its priors were not useful here"
+}
