@@ -1725,12 +1725,11 @@ structurally analogous to the scope reconcile — carries the decision:
    documented **salience floor** — set at the grant-rate level of clearly
    cert-worthy cases, ≈ the relist-2 / CVSG band (~25%+ historical grant rate). A
    major case can never fall below the capacity line.
-4. **Rank the remainder** by score and fill to `N`, minus any **interim reserve
-   slots in use** in the current (latest) cohort — the one carve-*in*: a live
-   substantive application's slot displaces the lowest-ranked rank-fill pick,
-   never a carve-out (see *The interim docket* below). **Additive-above-N**
-   otherwise: carve-outs and sticky latches may push the realized count above
-   `N`. This is the simplest policy and never destructive.
+4. **Rank the remainder** by score and fill to `N`. The **interim reserve**
+   is a quota of its own beside `N`: a live substantive application's slot
+   takes no cohort's pick (see *The interim docket* below).
+   **Additive-above-N**: carve-outs and sticky latches may push the realized
+   count above `N`. This is the simplest policy and never destructive.
 5. **Latch `salience_selected = 1`** for the union. The latch is **one-way
    (`0 → 1`, never `1 → 0`) for every pass**: once selected, a case stays
    selected for its lifetime unless the maintainer runs the one sanctioned
@@ -2023,11 +2022,14 @@ salience-ranked slice rather than changing the ranking**. The **OT2026 default**
 sized to the **bootstrapping** budget — the flagship three-engine release, with the
 active scorer's arrival cohort included, fits inside that scenario's $36K/yr
 model-spend envelope at its basis of about $16 per fully predicted event
-([budget.md](budget.md)) — **12 per regular conference and 24
+([budget.md](budget.md)) — **6 per regular conference and 12
 for the long conference** (double, because that one cohort clears the summer
-backlog at once). The caps are sized to **bind**, and the gate replay at this
-capacity (`metrics/salience-replay.json`, sal-v1, OT2022–24) measures that they
-do. At the `distribution-1` cutoff each Term's observable rows average ~36–39
+backlog at once). The caps are sized to **bind**. The gate replay's figures
+below (`metrics/salience-replay.json`, sal-v1, OT2022–24) were measured at
+twice those caps, **12 and 24**, and none has been re-measured at 6 and 12:
+they bound the shipped caps from above, since a smaller rank fill selects a
+subset of a larger one's picks in each cohort and leaves the carve-outs as
+they are. At the `distribution-1` cutoff each Term's observable rows average ~36–39
 to a first-distribution cohort (the long conference's cohort included) against
 a cap of 12, and the cap binds **29 of each Term's 34–36 reconstructable
 first-distribution cohorts**; that early every observable row still reads
@@ -2042,8 +2044,8 @@ supplying most of the grant coverage. Of each Term's rows, 10–11 are blind —
 no reconstructable selection moment, so no gate could select a grant sitting
 on one. The report does not count the grants on those rows, so recall of the
 *selectable* outcomes is at least the figure above and is not stated more
-closely, and what a larger `N` would recover is not measured by the committed
-replay, which runs at the shipped caps only. A per-conference cap
+closely, and what a larger or a smaller `N` would select is not measured by
+the committed replay, which states one pair of caps only. A per-conference cap
 matches the Court's cadence and scopes replay to one conference's candidate pool;
 the long conference carries a larger `N` so a flat cap does not under-serve it. At
 the top of the same dial, `N` = "every eligible event" makes salience purely the
@@ -2575,22 +2577,12 @@ planner; the gate replay passes no date and projects no applications, so it
 ages nothing out.
 `reconcile-salience-selection` lists every occupant with its filing date, its
 age at the pass's date, the snapshot read and why a released one was
-released, so a slot held for months, and one freed by age, is visible. The slots in
-use lower the cert **rank-fill limit** one-for-one in the **latest
-conference cohort of the pass** — never a carve-out — so the reserve is defined
-inside `N`. Whether it *spends* inside `N` depends on the cohort: a lowered
-limit costs a real cert pick wherever the *eligible* non-carve-out remainder
-exceeds it — at the shipped capacity a full reserve leaves a rank fill of 7,
-far below the ~36–39 petitions an average replay-reconstructable cohort holds, so a full
-reserve would displace a pick at essentially every capacity-bound conference;
-the displacement *frequency* itself is unmeasured, because the gate replay
-runs with no reserve occupancy. An
-unfilled reserve lowers nothing. Where it does bite, it bites prospectively, pass by
-pass: a cohort whose rank fill latched *before* a slot was occupied keeps its
-sticky picks, and an application queued in the fail-open window before its
-first scoring pass rides outside the quota for that cycle — both can push a
-conference's realized count transiently above `N`, the same drift-above-`N`
-the carve-outs and sticky latch already produce. The predict trigger is the
+released, so a slot held for months, and one freed by age, is visible. The
+reserve is a quota of its own **beside `N`**: a slot in use lowers no
+cohort's rank-fill limit, so an application never costs a cert pick and the
+gate replay, which runs with no reserve occupancy, replays the cert fill the
+live pass makes. An application queued in the fail-open window before its
+first scoring pass rides outside the quota for that cycle. The predict trigger is the
 interim analogue of the
 distribution transition: an application has no conference calendar, so any
 observed docket change on a still-unresolved substantive application in scope
@@ -3045,15 +3037,16 @@ The knobs are settled for the first release; each is config, so changing one is 
 config edit, not a redesign. `N` **is a guaranteed floor, not a hard ceiling** —
 the posture below keeps selection additive and never destructive:
 
-- **Capacity `N`** — per-conference, OT2026 default 12 / regular conference and
-  24 / long conference (the bootstrapping envelope above). The caps sit well
+- **Capacity `N`** — per-conference, OT2026 default 6 / regular conference and
+  12 / long conference (the bootstrapping envelope above). The caps sit well
   under the raw median ~34-petition paid cohort and well under the pool the
   replay ranks — an average replay-reconstructable conference cohort holds ~36–39
-  petitions — and the gate replay at this capacity measures the cap binding
+  petitions — and the gate replay, at caps of 12 and 24, measures the cap binding
   **29 of each Term's 34–36 reconstructable first-distribution cohorts** across
-  OT2022–24 (`metrics/salience-replay.json`); carve-outs ride
-  above `N` untouched, the interim reserve's slots in use trade inside it, and
-  the cert rank fill is what remains. The Tier-0 IFP filter shapes that pool too,
+  OT2022–24 (`metrics/salience-replay.json`), so a cap of 6 binds at least
+  those; carve-outs ride
+  above `N` untouched, the interim reserve is a quota of its own beside it, and
+  the cert rank fill is `N`. The Tier-0 IFP filter shapes that pool too,
   and it is larger than it sounds — measured on the accumulating OT2026
   long-conference cohort, **roughly two thirds** of the petitions distributed
   are IFP and leave at Tier 0, so the eligible pool is about a third of the

@@ -955,8 +955,8 @@ class SalienceConfig(BaseModel):
 
     model_config = ConfigDict(extra="ignore")
 
-    per_conference_capacity: int = Field(default=12, ge=0)
-    long_conference_capacity: int = Field(default=24, ge=0)
+    per_conference_capacity: int = Field(default=6, ge=0)
+    long_conference_capacity: int = Field(default=12, ge=0)
     floor: float = Field(default=0.28, ge=0.0, le=1.0)
     # The caption-banded arrival cohort's random-slice rate: the fraction of
     # eligible arrivals the deterministic draw (`salience.arrival_draw`,
@@ -1005,12 +1005,11 @@ class SalienceConfig(BaseModel):
     # rather than a constant. Counted in Term *years*, not statpack rows.
     base_rate_lookback_terms: int = Field(default=0, ge=0)
     # Cap on interim-docket tournament slots (stays, injunctions —
-    # docs/salience.md, *The interim docket*), defined inside the per-conference
-    # envelope (same section). Enforced by the selection pass
+    # docs/salience.md, *The interim docket*), a quota of its own beside the
+    # per-conference capacity. Enforced by the selection pass
     # (pipeline.salience.plan_cohorts): pending substantive applications fill up
-    # to this many reserve slots per pass, and the slots in use lower the current
-    # conference cohort's rank-fill limit by the same number — which costs a cert
-    # pick only where the cohort's non-carve-out remainder exceeds that limit.
+    # to this many reserve slots per pass, and a slot in use takes nothing from
+    # a conference cohort's rank fill.
     interim_reserve_slots: int = Field(default=5, ge=0)
     # Age-out horizon for an interim reserve slot, in days from the application's
     # filing date to the selection pass's own date (docs/salience.md, *The

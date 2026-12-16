@@ -3033,11 +3033,11 @@ def unlatch_overselected_cmd(
     sticky latch is additive, so petitions latched under the old caps stay
     latched and keep earning cells the shipped envelope never budgeted. This
     recomputes each pending conference cohort's selection from scratch under the
-    current config (same scorer, same carve-outs, reserve=0 so the clear is
-    never widened) and clears the latch on pending petitions the recomputation
-    would not pick — decided rows, interim applications, and never-distributed
-    petitions are untouched, and a committed prediction on a cleared case stays
-    committed — and still graded: the evaluate matrix never applies the
+    current config (same scorer, same carve-outs, same capacity) and clears the
+    latch on pending petitions the recomputation would not pick — decided
+    rows, interim applications, and never-distributed petitions are untouched,
+    and a committed prediction on a cleared case stays committed — and still
+    graded: the evaluate matrix never applies the
     salience skip. Deliberate maintainer surface, never scheduled: run
     `dedupe-live-rows --apply` first (a merge takes the latch stickily from
     either twin), dry-run by default, run where the corpus is pulled,

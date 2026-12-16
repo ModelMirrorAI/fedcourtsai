@@ -26653,3 +26653,90 @@ freeze commit is recorded here.
   Codex attempt failed or never ran and whose Codex cell is then a later
   `gpt-6.3-astra` one beside earlier claude and gemini cells, is in the
   successor-counted line's four buckets, which that entry quotes too.
+- **The cert rank fill is halved, and the interim reserve stops taking cert
+  picks; recorded 2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **fan-out** change: which petitions are selected
+  for a forecast, not what a cell reads or how a forecast is scored. No
+  digest, label, window or counting instant moves, no harness boundary is
+  registered, no committed prediction or grading is de-counted or re-stamped,
+  and no scored value is recomputed. The scorer (`sal-v10`), the floor, the
+  carve-outs, the arrival draw and its rate, and the declared moments are
+  as they were.
+
+  **What changes.**
+  - `salience.per_conference_capacity` goes from 12 to 6 and
+    `salience.long_conference_capacity` from 24 to 12
+    (`config/tracking.yaml`, with the matching defaults in
+    `config.SalienceConfig`).
+  - The interim reserve becomes a quota of its own beside the capacity.
+    `pipeline.salience.plan_cohorts` no longer lowers the latest conference
+    cohort's rank-fill limit by the reserve slots in use, and
+    `unlatch_overselected` recomputes a cohort at its whole capacity, as the
+    live pass now fills it. `salience.interim_reserve_slots` stays 5 and
+    `salience.interim_reserve_age_out_days` stays 180.
+
+  **Why.** Spend. The cert rank fill is the part of the program the capacity
+  prices, and it is the largest single line. The reserve is taken out of the
+  capacity because at a cap of 6 the old rule would have let pending
+  applications take most of a cohort's rank fill.
+
+  **The evidence**, read from the committed ledger at `origin/main`
+  `cacabe758` (`2026-12-16T03:24:33Z`) by ad hoc scripts over `event.yaml`,
+  `prediction.json` and `usage.json`, not by a registered command, and from
+  the corpus blob `627ad01d…` (latest pull 2026-12-16). The windows are a
+  month and a half-month, and the counts are small.
+  - Events first forecast from 2026-11-15 through 2026-12-15, by the earliest
+    `usage.json` stamp under the event: 72 at the cert first distribution,
+    27 at the call for a response, 17 at the first relist, 12 at cert
+    arrival, 5 at the Solicitor General's brief and 3 at the CVSG; 17 at
+    interim arrival and 4 at the interim response-filed moment, each of the
+    4 before that moment's switch-off reached `main`; 15 at the merits
+    moments; and 22 trial events.
+  - Of the 72 first-distribution events, 55 are on petitions that at this
+    read carry no CVSG date, a score under the floor and no arrival event,
+    which is the rank fill as nearly as the stored row shows it; 16 are on
+    petitions that hold an arrival event; and 1 is at or above the floor.
+  - Recorded cell cost (`estimated_cost_usd`) on cells stamped from
+    2026-12-01 through `2026-12-16T03:03:17Z`: $1,140.65 over predict cells
+    and $805.27 over evaluate cells, $1,945.92 in all. Of that, $726.03 is
+    on first-distribution events, $286.03 on call-for-response events and
+    $230.77 on first-relist events. Summaries and labeling runs are not in
+    these sums. Where all three predictors ran in that window, a
+    first-distribution event cost $7.48 to forecast on average (42 events),
+    and where all three judges ran, $8.50 to grade (17 events).
+  - The interim reserve has not been the binding limit lately: of the 24
+    substantive applications the corpus holds with a filing date on or after
+    2026-11-01, 22 are selected. So taking the reserve out of the capacity
+    is expected to change which petitions are picked and not how many
+    applications are.
+
+  **What it does not change, and what it leaves behind.** The latch is
+  one-way, so every petition selected under the cap of 12 stays selected,
+  keeps its committed forecasts and is still re-forecast at its later
+  moments and graded. `fedcourts unlatch-overselected`, run dry at the new
+  caps over the blob above, would clear 53 of 158 latched pending petitions
+  across 18 cohorts and retain 105; whether to apply it is the maintainer's
+  choice through `run-repair`, and this entry records no apply.
+
+  **Reading across the change.** A conference cohort first filled by a
+  selection pass after the carrying merge is filled to 6, and one filled
+  before it to 12, less the reserve slots then in use. A count or a share
+  stated over selected petitions, or over the rank fill, names which caps
+  its cohorts were filled under where it spans both. A skill figure read
+  within a salience band against that band's base rate is not re-based by
+  the change, since the band and its rate are properties of the petition and
+  not of the cap. The gate replay's committed figures
+  (`metrics/salience-replay.json`) were measured at caps of 12 and 24 and are
+  not re-measured here; a smaller rank fill picks a subset of a larger one's
+  picks in each replayed cohort and leaves the carve-outs alone, so those
+  figures bound the new caps' from above. The selection-recall alarm's
+  threshold (`pipeline.unforecast.RECALL_ALARM_BELOW`, 0.70) was set under
+  the replay's recall at a cap of 12 and is left where it is, so it can now
+  fire on the cap's own cost; re-setting it waits for a replay at the new
+  caps.
+
+  **Not in this entry.** Whether the call-for-response and first-relist
+  re-forecasts and the arrival draw continue is a separate choice, and a
+  moment switched off moves the predict prompt and so rides a process label
+  of its own.

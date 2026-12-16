@@ -6,9 +6,8 @@ function and latches ``salience_selected`` on the fundable slice: each conferenc
 cohort's top-``N`` by score, plus the always-include carve-outs (CVSG petitions
 and anything at/above the salience floor), which sit *above* ``N``, plus the
 **interim reserve** — up to ``interim_reserve_slots`` pending substantive
-applications per pass, which lower the current conference's rank-fill limit by
-the slots in use, so the reserve is defined inside ``N`` (``docs/salience.md``,
-*The interim docket*).
+applications per pass, a quota of its own beside ``N`` that takes nothing
+from a cohort's rank fill (``docs/salience.md``, *The interim docket*).
 
 Two invariants make the pass safe to re-run over a live conference:
 
@@ -1206,7 +1205,6 @@ def _select_cohort(
     capacity: int,
     floor: float,
     *,
-    reserve: int = 0,
     version: SalienceScorer,
 ) -> set[str]:
     """The case ids to hold selected in one conference cohort.
@@ -1214,16 +1212,15 @@ def _select_cohort(
     Carve-outs (:func:`carve_out` — CVSG petitions and anything at/above the
     floor) are selected unconditionally and sit *above* the ``N`` budget; the
     remainder is ranked by score (descending, case_id tie-break) and fills to
-    ``N`` minus ``reserve`` — the interim reserve slots in use this pass, which
-    displace the lowest-ranked rank-fill picks (never a carve-out) so the
-    reserve spends inside ``N``.
+    ``N``. The interim reserve is a quota of its own beside ``N`` and takes
+    nothing from this fill.
     """
     selected = {row.case_id for row in rows if version.carve_out(row, scores[row.case_id], floor)}
     remainder = sorted(
         (row for row in rows if row.case_id not in selected),
         key=lambda row: (-scores[row.case_id], row.case_id),
     )
-    selected.update(row.case_id for row in remainder[: max(0, capacity - reserve)])
+    selected.update(row.case_id for row in remainder[: max(0, capacity)])
     return selected
 
 
@@ -1321,14 +1318,9 @@ def plan_cohorts(
     not contend for a slot, so a freed slot never goes to an application the
     next pass would free again. A row with no filing date, or a call with no
     ``as_of`` (the gate replay), never ages out.
-    The slots in use lower the rank-fill limit in the **latest** conference
-    cohort of the pass — the conference cycle the applications are live in — so
-    the reserve is defined inside ``N``. It is sized to *spend* inside ``N``
-    too: a lowered limit costs a cert pick wherever the eligible non-carve-out
-    remainder exceeds it — near the typical cohort's eligible size, and not
-    yet measured at the shipped capacity (``docs/salience.md``, *The interim
-    docket*). An unfilled
-    reserve lowers nothing.
+    The reserve is a quota of its own beside ``N``: a slot in use lowers no
+    cohort's rank-fill limit, so an application never costs a cert pick
+    (``docs/salience.md``, *The interim docket*).
 
     A slot belongs to an application **number**, the unit the interim base
     rate counts, not to a corpus row: a number the corpus stores under more
@@ -1439,17 +1431,14 @@ def plan_cohorts(
         key=_interim_ladder_key,
     )
     reserve_picks = [row.case_id for row in contenders[:open_slots]]
-    reserve_in_use = len(occupants) + len(reserve_picks)
 
     to_select: list[str] = [*reserve_picks, *arrivals]
-    current_conference = max(cohorts) if cohorts else None
     for conference, cohort_rows in cohorts.items():
         selected = _select_cohort(
             cohort_rows,
             scores,
             _capacity(conference, config),
             config.floor,
-            reserve=reserve_in_use if conference == current_conference else 0,
             version=active,
         )
         # Sticky + additive: latch only the not-yet-selected; never de-select.
@@ -1746,9 +1735,8 @@ def unlatch_overselected(
     pass can never shrink, spending cells the shipped envelope never budgeted.
     This deliberate, maintainer-run migration recomputes each **pending**
     conference cohort's selection from scratch — same scorer, same carve-outs,
-    ``reserve=0`` (the permissive reading: the interim reserve can only shrink
-    a cut, so ignoring it never widens the clear) — and clears the latch on
-    pending petitions the recomputation would not pick.
+    same capacity — and clears the latch on pending petitions the
+    recomputation would not pick.
 
     Deliberately untouched, each counted in the result so the ledger
     reconciles against the corpus: decided rows (their latch is the
@@ -1762,10 +1750,8 @@ def unlatch_overselected(
     shared exclusion reasoning, deliberately not cleared here. A committed
     prediction on a cleared case stays committed **and stays graded**: the
     evaluate matrix reads the scope filter without the salience skip, so
-    clearing a latch never strands a prediction from scoring. Two residuals
-    the recomputation accepts by construction: ``reserve=0`` means the
-    current cohort retains up to ``interim_reserve_slots`` petitions the live
-    pass's own rank fill would not fund, and a stale cohort's from-scratch
+    clearing a latch never strands a prediction from scoring. One residual
+    the recomputation accepts by construction: a stale cohort's from-scratch
     pick ranks its *stragglers* (resolved members are gone), so "retained" is
     top-N of what remains, not what the gate would pick from the original
     pool. Run ``dedupe-live-rows --apply`` first: a merge takes the latch
@@ -1784,7 +1770,6 @@ def unlatch_overselected(
             scores,
             _capacity(conference, config),
             config.floor,
-            reserve=0,
             version=active,
         )
         for row in cohort_rows:

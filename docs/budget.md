@@ -279,10 +279,10 @@ its events open and resolve and no cell is minted at it.
 | Merits | Argued, once the transcript is out | `evt-argument-judgment` |
 
 Which cases reach those moments is the salience gate's choice
-([salience.md](salience.md)): up to 12 petitions of a regular conference's
-cohort and 24 of the long conference's, less the interim reserve's slots in
-use, a 1-in-20 sample of paid petitions at
-arrival, and a reserve of five interim applications at a time. The AI-case
+([salience.md](salience.md)): up to 6 petitions of a regular conference's
+cohort and 12 of the long conference's, a 1-in-20 sample of paid petitions at
+arrival, and a reserve of five interim applications at a time, beside the
+cohort caps. The AI-case
 watchlist's five district-court moments are forecast beside them, by the
 slice's own three predictors and three judges, from the moments' switch-on
 day ([trial-stage.md](trial-stage.md)); this scenario's figures do not cost
@@ -302,6 +302,9 @@ pace comes to roughly 1,400–2,000 events a Term, before the summer's few. The
 range is an extrapolation from six weeks, not a count, and its spread is the
 choice of weekly pace, not an interval: the first relists (15 of the 17 came
 in one week) may be start-up fill, and a full Term on the ledger settles it.
+Every count in this paragraph was taken under per-conference caps of 12 and
+24. The caps are 6 and 12, and the pace under them has not been measured;
+the rank fill is the only part of these counts the caps bound.
 
 | | Monthly | Yearly |
 |---|---:|---:|

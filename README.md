@@ -167,7 +167,7 @@ then three parallel selection arms (design:
    ([`metrics/README.md`](metrics/README.md)).
 4. **The interim reserve** — a substantive stay or injunction application never
    enters either cert cohort (an application is never distributed for
-   conference). Instead a bounded reserve of slots inside `N` holds pending
+   conference). Instead a bounded reserve of slots beside `N` holds pending
    applications, picked in escalation-ladder order: a requested response first
    (the Court's affirmative act of attention), then amicus count. Who the
    applicant is plays no part — party categorization is neither a pick
