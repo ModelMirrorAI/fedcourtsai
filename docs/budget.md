@@ -170,10 +170,11 @@ reconciliation** ([contest.md](contest.md)): one tool-less model call per
 predictor's forecast behind an approximately matched contest question, made
 twice a day behind no hold and counted by no window, backstop or off-ledger
 record. It is bounded by its per-run call cap, its document and output caps,
-and by sending each request once; a first run over the eighteen mapped
+and by sending each request once, or twice where the first response was
+refused for its shape; a first run over the eighteen mapped
 questions is 48 calls, a few dollars at most at the configured model's rate
 with every response at its output cap, and a
-later run pays only for forecasts that changed.
+later run pays only for forecasts that changed and second asks still owed.
 
 - **The replay** (`run-backtest`, `replay: merits`) runs every routable
   predictor on each drawn case at two moments, the grant and the briefed

@@ -657,6 +657,32 @@ def current_refusals(
     return refused
 
 
+#: The refusals of a response's shape, which say nothing of the question: such
+#: a request is asked for once more before its refusal stands. A refusal on
+#: the reading's own values is never asked again, since a second ask there
+#: would be a search for the answer the harness accepts.
+ASKED_AGAIN_REASONS = frozenset({"not-the-object-asked-for", "rationale-off-contract"})
+
+#: The most times one request is sent and refused.
+REFUSAL_ASKS = 2
+
+
+def refusal_is_final(row: ContestRefusal) -> bool:
+    """Whether a refusal stands until its request changes, or is owed one more ask."""
+    return row.reason not in ASKED_AGAIN_REASONS or row.asks >= REFUSAL_ASKS
+
+
+def final_refusals(
+    reconciliations: ContestReconciliations | None, requests: list[ReconcileRequest]
+) -> dict[tuple[str, str], ContestRefusal]:
+    """The committed refusals of today's requests that wait for a person."""
+    return {
+        key: row
+        for key, row in current_refusals(reconciliations, requests).items()
+        if refusal_is_final(row)
+    }
+
+
 def prompt_digest(prompt: bytes) -> str:
     """sha256 of the reconciliation prompt, as a forecast names it."""
     return f"sha256:{hashlib.sha256(prompt).hexdigest()}"
@@ -679,7 +705,7 @@ def build_contest_forecast(
         contest, data_root=data_root, predictors=predictors, prompt=prompt
     )
     current = current_reconciliations(reconciliations, requests)
-    refused = set(current_refusals(reconciliations, requests))
+    refused = set(final_refusals(reconciliations, requests))
     return ContestForecast(
         contest_id=contest.id,
         rule=CONTEST_RULE,
