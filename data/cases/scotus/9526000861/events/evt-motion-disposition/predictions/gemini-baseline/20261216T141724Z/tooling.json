@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000861",
+  "run_id": "20261216T141724Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_analyze_citations",
+    "mcp_courtlistener_search"
+  ],
+  "helpful": [
+    "Full untruncated OCR extraction of the 43-page application and appendices (including the Montana Supreme Court memorandum opinion and lower-court dissolution orders) in record/documents/application.txt.",
+    "Pre-computed OT2016-OT2025 interim finer_* per-Term counts and applicant-class split in metrics/statpack.md and metrics/statpack.json.",
+    "fedcourts query with --decided-before 2026-12-01 for retrieving recent OT2026 substantive interim stay denials and grants without risking post-arrival leakage.",
+    "CourtListener analyze_citations tool for verifying OCR-corrupted citations reliably even when CourtListener's search endpoint returned an HTTP 504 timeout."
+  ],
+  "gaps": [
+    "A --application-kind substantive filter on fedcourts query would allow retrieving substantive interim applications directly without mixing cert grants (when --include-applications is omitted) or time-extension grants (when --include-applications is passed)."
+  ],
+  "notes": "CourtListener's search endpoint returned one HTTP 504 gateway timeout, while citation verification via analyze_citations responded immediately."
+}

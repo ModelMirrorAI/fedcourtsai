@@ -1,0 +1,16 @@
+# Predicted Court Action and Procedural Trajectory (`26A861`)
+
+## Current Docket State Forecast From
+
+At arrival (`2026-12-02.json`), the application (`26A861`) has just been submitted to Justice Kagan as Circuit Justice for the Ninth Circuit (`Dec 01 2026`), with no response requested (`response_requested: false`), no referral to the full Court (`referred_to_court: false`), and zero amicus filings (`amicus_briefs: 0`).
+
+## Procedural & Escalation Trajectory
+
+1. **No call for a response (`response-requested-increment`: 0.015).** Justice Kagan will dispose of the application on the filed papers without requesting a response from Respondent Bruce Calder. The appended Montana Supreme Court Memorandum Opinion (`2026 MT 266N`) and District Court dissolution decree make clear on the face of the application that the dispute is a fact-bound state marital-property apportionment governed by Mont. Code Ann. § 40-4-202, presenting no certworthy federal question requiring adversarial briefing.
+2. **No referral to the full Court (`referral-increment`: 0.02).** Justice Kagan will act alone in chambers rather than referring the application to the full Court. Non-capital *pro se* stay applications seeking to halt state domestic-relations judgments without an underlying federal split or Threshold jurisdictional hook are routinely resolved by the Circuit Justice without full-Court referral.
+3. **No amicus participation (`amicus-increment`: 0.005).** Neither accepted `amicus curiae` docket entries nor submitted-form amicus filings will accrue before disposition; the dispute is strictly private between the divorcing parties and will resolve rapidly.
+4. **Timing and Disposition (`interim-disposition`: 0.005; predicted disposition: `denied`).** Both the request for an immediate administrative stay and the application for a stay pending the filing and disposition of a petition for a writ of certiorari will be **denied** in a single-line order entered by Justice Kagan within roughly **2 to 10 days** of submission (expected by mid-December 2026), with no separate or in-chambers opinion by Justice Kagan or any other Justice.
+
+## Conditional Merits / Stay-Standard Ground
+
+Because Justice Kagan will deny the application via a routine unsigned summary order, no opinion explaining the denial will issue. Under the governing 28 U.S.C. § 2101(f) and *Hollingsworth v. Perry* standard, the application fails at the threshold certiorari-and-reversal prong: the Montana Supreme Court's affirmance of the Cold Creek property distribution rests on an adequate and independent state-law ground (the District Court's statutory mandate under Mont. Code Ann. § 40-4-202 and *In re Marriage of Funk* to equitably apportion all premarital and marital assets upon dissolution, independent of the earlier interim constructive-trust order), and the Montana Supreme Court's use of a noncitable memorandum disposition under its Internal Operating Rules presents no cognizable Fourteenth Amendment Equal Protection conflict. In the vanishingly unlikely event that relief were granted, it would at most take the form of a brief temporary stay conditioned on the timely filing and disposition of a petition for certiorari, rather than any disturbance of the Montana judgment itself.

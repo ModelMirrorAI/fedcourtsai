@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000861",
+  "run_id": "20261216T141724Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-motion-disposition",
+      "message": "The opening address block of the OCR application retains a locality and postal code on a separate line despite zero reported contact residuals. I omitted the details. The scrubber may need to check continuation lines."
+    }
+  ]
+}
