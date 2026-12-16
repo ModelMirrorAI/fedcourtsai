@@ -642,12 +642,13 @@ runbook, [docs/security.md](docs/security.md).
   outside those caps and that budget: the contest reconciliation
   (`run-analytics`' `contest-reconcile` job), twice a day, on the cells'
   workspace and inside its spend limit. No budget, backstop or spend record
-  counts it. What bounds it is its own code and config: a request is sent
-  once per prompt, model, effort, output cap, reviewed question row and
-  forecast, because a
-  response the harness will not write is committed as a refusal rather than
-  asked again, except that a response refused for its shape alone is asked
-  for once more, and only a call that failed outright is repeated; each call is
+  counts it. What bounds it is its own code and config: a request is answered
+  at most once per prompt, model, effort, output cap, reviewed question row and
+  forecast: a response the harness will not write is committed as a refusal
+  rather than asked again, save that one refused for its shape alone, its
+  values in order or unreadable, is sent a second and last time; a call that
+  failed outright is recorded nowhere and repeated; every send, second asks
+  included, counts against the run's cap; each call is
   one tool-less request of one forecast, with its two documents and its
   response capped; and a run makes at most the contest's
   `reconciler.max_calls` calls inside a time budget, so the standing worst
@@ -656,7 +657,9 @@ runbook, [docs/security.md](docs/security.md).
   are maintainer-owned (`.github/CODEOWNERS`). A reading's two numbers are
   bounded in direction by the reviewed side and not in size, so planted text
   in a forecast document can move a contest number, which nothing scores and
-  a person enters by hand, and can reach no other surface. The per-round and daily caps bound **estimated**
+  a person enters by hand, and can reach no other surface; a response
+  malformed on purpose buys such text at most a second draw at those numbers,
+  which the row's `asks` records. The per-round and daily caps bound **estimated**
   spend (the planning rates over the round's own minted matrix, or a summary
   or label plan's upper estimate); actual spend can exceed the estimate, since retries
   spend and the rates price some engines low. The trailing budget projects

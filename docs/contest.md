@@ -120,19 +120,22 @@ the refresh note's list of every number the reconciliation moved, and entry
 by hand.
 
 Any other response is written to the same file as a **refusal**, with a reason
-code and no prose, and is not asked again: the question shows
-`reconciliation-refused` and no number until a person reads the row and
-changes the mapping, the note or the wording. A call that failed outright (an
+code and no prose, and, one kind aside (below), is not asked again: the
+question shows `reconciliation-refused` and no number until a person reads the
+row and changes the mapping, the note or the wording. A call that failed outright (an
 HTTP error after its bounded retries) is written nowhere and is made again at
 the next run.
 
 One kind of refusal is asked for a second time before it stands: a response
-that is not the object asked for, or whose rationale is off the contract. Such
-a response says nothing of the question, and a malformed one would otherwise
-hold a question without a number until a person edited its row. The second
-ask is the same request, made in the same run where the run's cap and clock
-allow and at the next run otherwise, and the row's `asks` counts them. A
-second refusal is final. A refusal on the reading's own values (against the
+that is not the object asked for, or whose values are in order and whose
+rationale is off the contract. The harness has taken no position on such a
+response's numbers, and a malformed one would otherwise hold a question
+without a number until a person edited its row. The second ask is the same
+request, made in the same run where the run's cap and clock allow and at the
+next run otherwise; the row's `asks` counts the asks, on a reading written at
+the second ask as on a refusal, and the run summary marks such a reading. A
+second refusal is final. The values are judged before the rationale, so a
+response wrong on both is refused on its values. A refusal on the reading's own values (against the
 reviewed side, or no dependence on the judgment), on a credential shape, or on
 a response that did not end normally is final at once and never asked again:
 asking again there would be a search for the answer the harness accepts.
@@ -174,7 +177,7 @@ set before the first entry and not tuned on contest results:
 4. A number needs at least two predictors, and on an `approximate` match a
    current reconciliation for every one of them. A question missing one is
    listed as `reconciliation-owed`, or `reconciliation-refused` where a
-   response was refused, with no number rather than built from a mix of
+   refusal is final, with no number rather than built from a mix of
    reconciled and unreconciled forecasts.
 5. The percentage to enter is that mean rounded half up to a whole percent on
    the Yes side and held inside 1 to 99. The bound only moves a number inward,
@@ -286,13 +289,14 @@ however old.
 ## What the reconciliation costs
 
 A request is sent once per predictor per `approximate` question, and again
-only when one of its inputs changes or the call failed outright. A request is
+only when one of its inputs changes, the call failed outright, or the response
+was refused for its shape and is owed its one second ask. A request is
 the prompt and one forecast: over the eighteen mapped questions the request
 text runs from about four to about thirty-three thousand characters, ten
 thousand at the median, beside a prompt of about five thousand. A response is
 a few hundred tokens of answer after the model's thinking, which is billed as
 output and counts toward the cap. A first run over sixteen `approximate`
-questions and three predictors is 48 calls. One run is bounded by `reconciler.max_calls`
+questions and three predictors is 48 calls before any second ask. One run is bounded by `reconciler.max_calls`
 calls, each of at most two documents of `reconciler.max_document_chars` and
 `reconciler.max_output_tokens` of output, and by the command's time budget.
 `contest-reconcile --dry-run` lists what is owed without a credential.

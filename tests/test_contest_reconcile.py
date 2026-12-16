@@ -255,8 +255,13 @@ def test_a_response_refused_for_its_shape_is_asked_for_once_more(ledger: Path) -
     answers = iter([_response(GOOD), _response(fenced_wrong), _response(GOOD), _response(GOOD)])
     outcome = _reconcile(ledger, which, lambda request: next(answers))
     assert (len(outcome.written), outcome.refused, outcome.asked_once) == (3, [], [])
+    assert outcome.second_asks == ["a-v-b / codex-baseline"]
+    assert "- written: a-v-b / codex-baseline (on the second ask)" in (
+        contest_reconcile.render_outcome(which, outcome)
+    )
     assert outcome.reconciliations.refusals == []
     by_predictor = {r.predictor_id: r for r in outcome.reconciliations.reconciliations}
+    assert (by_predictor["codex-baseline"].asks, by_predictor["claude-baseline"].asks) == (2, 1)
     assert by_predictor["codex-baseline"].usage.input_tokens == 8_000
     assert by_predictor["claude-baseline"].usage.input_tokens == 4_000
 
@@ -273,6 +278,11 @@ def test_a_refusal_on_the_readings_own_values_is_never_asked_again(ledger: Path)
 
     outcome = _reconcile(ledger, _contest(APPROXIMATE), handler)
     assert len(calls) == 3
+    # A rationale off the contract does not turn a refusal on the values into one of shape.
+    marked = json.loads(reversed_side) | {"rationale": "A [bracketed] reading."}
+    with pytest.raises(contest_reconcile.ReadingRejected) as caught:
+        contest_reconcile.parse_reading(json.dumps(marked), "disturbed")
+    assert caught.value.reason == "against-the-reviewed-side"
     assert [r.reason for r in outcome.reconciliations.refusals] == ["against-the-reviewed-side"] * 3
     assert [r.asks for r in outcome.reconciliations.refusals] == [1, 1, 1]
 
@@ -280,7 +290,7 @@ def test_a_refusal_on_the_readings_own_values_is_never_asked_again(ledger: Path)
 def test_a_second_ask_the_cap_defers_is_made_at_the_next_run(ledger: Path) -> None:
     which = _contest(APPROXIMATE, max_calls=1)
     first = _reconcile(ledger, which, lambda request: _response("not json"))
-    assert (first.refused, first.deferred) == ([], 3)
+    assert (first.refused, first.deferred) == ([], 2)
     assert first.asked_once == [("a-v-b / claude-baseline", "not-the-object-asked-for")]
     (row,) = first.reconciliations.refusals
     assert (row.asks, contest.refusal_is_final(row)) == (1, False)
@@ -316,6 +326,47 @@ def test_a_second_ask_the_cap_defers_is_made_at_the_next_run(ledger: Path) -> No
     # A failed call leaves the once-refused row as it was.
     failed = _reconcile(ledger, which, lambda request: httpx.Response(400), legacy)
     assert failed.reconciliations.refusals == legacy.refusals
+
+
+def test_a_once_refused_row_a_run_never_reaches_keeps_its_count(ledger: Path) -> None:
+    which = _contest(APPROXIMATE, max_calls=3)
+    answers = iter([httpx.Response(400), httpx.Response(400), _response("not json")])
+    first = _reconcile(ledger, which, lambda request: next(answers)).reconciliations
+    assert [(r.predictor_id, r.asks) for r in first.refusals] == [("gemini-baseline", 1)]
+
+    # The cap, then the clock, stops a run before it reaches the once-refused request.
+    capped = _reconcile(
+        ledger, _contest(APPROXIMATE, max_calls=1), lambda request: _response(GOOD), first
+    )
+    assert (capped.written, capped.asked_once) == (["a-v-b / claude-baseline"], [])
+    assert capped.reconciliations.refusals == first.refusals
+    with httpx.Client(transport=httpx.MockTransport(lambda r: pytest.fail("called"))) as client:
+        timed = contest_reconcile.reconcile(
+            which,
+            data_root=ledger,
+            predictors=PREDICTORS,
+            prompt=PROMPT,
+            committed=first,
+            client=client,
+            credential=ApiKey(FAKE_KEY),
+            may_continue=lambda: False,
+        )
+    assert (timed.deferred, timed.asked_once) == (3, [])
+    assert timed.reconciliations.refusals == first.refusals
+
+    # So the request is sent exactly once more, however many runs passed between.
+    calls: list[int] = []
+
+    def malformed(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return _response("not json")
+
+    last = _reconcile(ledger, which, malformed, capped.reconciliations)
+    # codex-baseline, never answered before, is asked twice; gemini-baseline once more.
+    by_predictor = {r.predictor_id: r for r in last.reconciliations.refusals}
+    final = by_predictor["gemini-baseline"]
+    assert (len(calls), final.asks, final.usage.input_tokens) == (3, 2, 8_000)
+    assert by_predictor["codex-baseline"].asks == 2
 
 
 def test_a_larger_output_cap_or_another_effort_asks_a_refused_reading_again(

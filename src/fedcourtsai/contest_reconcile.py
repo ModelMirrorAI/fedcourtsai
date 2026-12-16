@@ -102,7 +102,8 @@ def parse_reading(text: str, yes_when: str) -> tuple[str, float, float]:
     inside one code fence. The rationale is one paragraph of plain prose; the
     conditionals are probabilities that make Yes strictly likelier on the
     reviewed side (:func:`fedcourtsai.contest.reading_problem`), checked on
-    the rounded values that are stored.
+    the rounded values that are stored, and before the rationale: where both
+    are wrong the refusal names the values.
     """
     body = text.strip()
     if body.startswith("```"):
@@ -113,6 +114,12 @@ def parse_reading(text: str, yes_when: str) -> tuple[str, float, float]:
         raise ReadingRejected("not-the-object-asked-for", "not a JSON object") from exc
     if not isinstance(data, dict) or tuple(data) != _KEYS:
         raise ReadingRejected("not-the-object-asked-for", "not the three keys, in order")
+    # The values are judged first: a refusal on them is final, and a rationale
+    # off the contract must not buy a reading against the reviewed side a second ask.
+    disturbed = _probability(data["yes_given_disturbed"], "yes_given_disturbed")
+    undisturbed = _probability(data["yes_given_undisturbed"], "yes_given_undisturbed")
+    if problem := reading_problem(yes_when, disturbed, undisturbed):
+        raise ReadingRejected(problem, f"{disturbed} disturbed, {undisturbed} undisturbed")
     rationale = data["rationale"]
     if not isinstance(rationale, str) or not rationale.strip():
         raise ReadingRejected("rationale-off-contract", "rationale is empty")
@@ -123,10 +130,6 @@ def parse_reading(text: str, yes_when: str) -> tuple[str, float, float]:
         raise ReadingRejected("rationale-off-contract", "; ".join(problems))
     if any(mark in rationale for mark in "<>`[]"):
         raise ReadingRejected("rationale-off-contract", "carries a bracket or a backtick")
-    disturbed = _probability(data["yes_given_disturbed"], "yes_given_disturbed")
-    undisturbed = _probability(data["yes_given_undisturbed"], "yes_given_undisturbed")
-    if problem := reading_problem(yes_when, disturbed, undisturbed):
-        raise ReadingRejected(problem, f"{disturbed} disturbed, {undisturbed} undisturbed")
     return rationale, disturbed, undisturbed
 
 
@@ -140,8 +143,10 @@ class ReconcileOutcome:
     refused: list[tuple[str, str]] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
     deferred: int = 0
-    #: Refused for its shape once, with the second ask left for a later run.
+    #: Refused for its shape once in this run, with the second ask left for a later one.
     asked_once: list[tuple[str, str]] = field(default_factory=list)
+    #: Written on the second ask, after a first response refused for its shape.
+    second_asks: list[str] = field(default_factory=list)
     cost_usd: float = 0.0
 
 
@@ -294,15 +299,22 @@ def reconcile(  # noqa: PLR0913 - the run's inputs, each load-bearing
     )
     system = prompt.decode("utf-8")
     rows = dict(current)
-    refusals = dict(refused)
-    asked = current_refusals(committed, owed)
+    asked = {
+        key: row for key, row in current_refusals(committed, owed).items() if key not in refused
+    }
+    # Every current refusal is carried, reached this run or not, so a request's
+    # asks are counted across runs.
+    refusals = {**refused, **asked}
     calls = 0
     for index, request in enumerate(owed):
         key = (request.question_id, request.item.predictor_id)
         before = asked.get(key)
+        refused_now = stopped = False
         while True:
             if calls >= contest.reconciler.max_calls or not may_continue():
-                outcome.deferred = len(owed) - index
+                # A request refused once in this run is counted there, not here.
+                outcome.deferred = len(owed) - index - (1 if refused_now else 0)
+                stopped = True
                 break
             calls += 1
             row, reason, cost = reconcile_one(
@@ -312,23 +324,26 @@ def reconcile(  # noqa: PLR0913 - the run's inputs, each load-bearing
             if row is None:
                 outcome.failed.append((_label(request), reason))
                 break
-            if before is not None:
-                row = row.model_copy(update={"usage": _summed(before.usage, row.usage)})
+            asks = (before.asks if before is not None else 0) + 1
+            usage = _summed(before.usage, row.usage) if before is not None else row.usage
+            row = row.model_copy(update={"asks": asks, "usage": usage})
             if isinstance(row, ContestReconciliation):
                 rows[key] = row
+                refusals.pop(key, None)
+                refused_now = False
                 outcome.written.append(_label(request))
-                before = None
+                if asks > 1:
+                    outcome.second_asks.append(_label(request))
                 break
-            before = row.model_copy(update={"asks": before.asks + 1 if before else 1})
-            if refusal_is_final(before):
+            before = refusals[key] = row
+            refused_now = True
+            if refusal_is_final(row):
                 outcome.refused.append((_label(request), reason))
+                refused_now = False
                 break
-        if before is not None:
-            # Final, or its second ask still owed: either way the row is kept.
-            refusals[key] = before
-            if not refusal_is_final(before):
-                outcome.asked_once.append((_label(request), before.reason))
-        if outcome.deferred:
+        if refused_now:
+            outcome.asked_once.append((_label(request), reason))
+        if stopped:
             break
     outcome.reconciliations = ContestReconciliations(
         contest_id=contest.id,
@@ -353,11 +368,15 @@ def render_outcome(contest: Contest, outcome: ReconcileOutcome) -> str:
     """The run's result as Markdown: ids, counts and reason codes, never model prose."""
     summary = (
         f"{outcome.kept} kept, {len(outcome.written)} written, {len(outcome.refused)} "
-        + f"refused, {len(outcome.failed)} failed, {outcome.deferred} deferred. "
+        + f"refused, {len(outcome.failed)} failed, {outcome.deferred} deferred, "
+        + f"{len(outcome.asked_once)} refused once and owed a second ask. "
         + f"Estimated cost ${outcome.cost_usd:.2f} on `{contest.reconciler.model}`."
     )
     lines = [f"### Contest reconciliation: {contest.id}", "", summary]
-    lines.extend(f"- written: {label}" for label in outcome.written)
+    lines.extend(
+        f"- written: {label}" + (" (on the second ask)" if label in outcome.second_asks else "")
+        for label in outcome.written
+    )
     lines.extend(
         f"- refused, waits for a person: {label} ({why})" for label, why in outcome.refused
     )

@@ -19988,7 +19988,9 @@ def contest_reconcile_command(
     and its rationale is one plain paragraph with no markup or credential
     shape. Any other response is written as a refusal with its reason code, so
     the request is not repeated until an input changes and its question waits
-    for a person. A call that failed outright is written nowhere and is owed
+    for a person; a response refused for its shape alone (not the object asked
+    for, or a rationale off the contract) is asked for once more before its
+    refusal stands. A call that failed outright is written nowhere and is owed
     again next run. A run makes at most the contest's ``reconciler.max_calls``
     calls and starts none after ``--budget-minutes``.
 

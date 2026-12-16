@@ -18451,7 +18451,16 @@ class ContestReconciliation(_Strict):
         "angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot "
         "carry markup or a link",
     )
-    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+    asks: int = Field(
+        default=1,
+        ge=1,
+        le=2,
+        description="How many times the request was sent: 2 where a first response was "
+        "refused for its shape and this reading is the second",
+    )
+    usage: CaseSummaryUsage = Field(
+        description="Token usage and estimated cost, summed over the request's asks"
+    )
 
     @model_validator(mode="after")
     def _rationale_is_plain(self) -> Self:
