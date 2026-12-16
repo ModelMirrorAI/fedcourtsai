@@ -1897,12 +1897,13 @@ def sg_brief_event_for(row: CorpusRow, open_event_ids: list[str]) -> corpus.Corp
 def call_for_response_event_for(
     row: CorpusRow, open_event_ids: list[str]
 ) -> corpus.CorpusEvent | None:
-    """The cert stage's call-for-response forecast moment, or ``None``.
+    """The cert stage's call-for-response moment, or ``None``.
 
     A call for a response is the Court's first sign that someone in chambers
     has read a petition the respondent was content to waive, and it arrives
-    while the petition is pending — so the same disposition is forecast again
-    from the docket as it stands at the call. The date is latched at ingest
+    while the petition is pending. The moment is declared and switched off
+    (:mod:`fedcourtsai.pipeline.moments`): the event opens and resolves, and
+    no cell is minted at it. The date is latched at ingest
     (:func:`~fedcourtsai.pipeline.cert_signals.call_for_response_date`); the
     trigger stays true forever, so it re-fires on every poll behind the CVSG
     moment's two guards: the cert baseline must still be open, and the row must

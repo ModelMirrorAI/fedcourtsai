@@ -226,7 +226,7 @@ transcripts) move the registered process version. On the ledger so far
 (`main` at `d7840ec19`, 2026-11-11) the call for response holds 65 events, 52
 of them the backlog open when the moment was first forecast, the first relist
 17, the argued moment 10 and the Solicitor General's brief 3. The call for
-response is the largest of them, with 13 new events in the 11 days since.
+response was the largest of them, with 13 new events in the 11 days since.
 
 ### 2. The AI-case watchlist — within bootstrapping (≈$43K / yr)
 

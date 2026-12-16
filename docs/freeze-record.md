@@ -26918,23 +26918,38 @@ freeze commit is recorded here.
   toward the interim and merits stages. It is the second half of the
   narrowing the entry *The cert rank fill is halved* began, which left this
   moment as a separate choice. It is not a finding about the moment's skill:
-  no figure from its leaderboard block was read for it, and the block
-  carries no skill figure to read (below).
+  no figure from its leaderboard block was read for it, and the block's
+  skill columns are not claimable in any case (`metrics/README.md`, *The
+  call-for-response cohort's claim rule*): its floor is the salience-band
+  rate, which does not read the call. No paired comparison against the
+  first-distribution cell was made.
 
   **The record it closes**, read from the committed ledger at `origin/main`
   `42dce88c47` (`2026-12-16T13:24:00Z`) and `metrics/leaderboard.json` as
   refreshed at `bef6022620`:
   - 130 `evt-order-call-for-response-disposition` events exist. 94 carry a
-    committed prediction from each of the three predictors, and 36 carry
-    none.
+    committed prediction from each of the three predictors (three of them
+    two runs each), and 36 carry none.
   - Of the 94, 23 have resolved and 71 are open. Of the 36, 4 have resolved
     and 32 are open.
-  - The `cert@response-requested` block, frozen scope, holds 17 events
-    scored and 153 gradings, all forward.
+  - By `event.yaml` `opened_at`, 69 of the 94 were called on before
+    2026-10-29, when the moment was first forecast, the earliest in 2025,
+    and 25 on or after it. All 23 resolved ones are among the 69: no
+    petition called on after the moment was first forecast has resolved.
+    Of the 36 with no cell, 27 were called on before that day and 9 after.
+    Whether any of the 36 was a miss while the moment was on was not
+    established.
+  - The `cert@response-requested` block, frozen scope, as refreshed on
+    2026-12-14, holds 17 events scored and 153 gradings, all forward. Six
+    more events resolved between that refresh and the ledger read above;
+    how they are scored is unread until the next refresh.
   - Events first forecast at the moment from 2026-11-15 through 2026-12-15:
-    27. Recorded cell spend at the moment from 2026-12-01 through
-    2026-12-16T03:03Z, by the rate table and not by invoice: $286.03, of
-    $1,945.92 over all cells (`usage.json` stamps at `main` `cacabe758`).
+    27. Recorded spend on cells at the moment's events, predict and
+    evaluate together, from 2026-12-01 through 2026-12-16T03:03Z, by the
+    rate table and not by invoice: $286.03, of $1,945.92 over all cells
+    (`usage.json` stamps at `main` `cacabe758`). Both are sums by ad hoc
+    scripts, not a registered command. No expected saving is registered:
+    the committed cells of the 71 open events are still graded.
 
   **What changes.**
   - `pipeline/moments.py` sets `forecastable=False` on the moment, so
@@ -26957,21 +26972,32 @@ freeze commit is recorded here.
   population stays measurable and switching it on again needs no schema
   change. The cells already committed stay counted in their windows and are
   graded as their events resolve, the 71 open events among them, and the
-  `cert@response-requested` block stays on the leaderboard, closed to new
-  events. The 32 open events with no cell earn none. `call_for_response_at`,
+  `cert@response-requested` block stays on the leaderboard, with no new
+  cell placed. The 32 open events with no cell earn none. `call_for_response_at`,
   the relist count's reading of a call, the salience gate, the `cert-v3`
   claim set, the harness's `relist-increment` mask on the committed cells
   and the evaluate prompt are not edited. The first-relist re-forecast and
   the arrival draw continue. Switching the moment on again is a prompt edit
   and so a new label.
 
-  **What may not be read from the closed block.** Its scored events are the
-  whole record of the moment, selected by which petitions the Court called
-  on between 2026-10-29, when the moment was first forecast, and the
-  carrying merge, and by which of them a conference had not yet reached.
-  It is not pooled with, or differenced against, another cert block, and a
-  figure from before the switch-off is not compared with a later cert
-  figure as if the same petitions were forecast.
+  **What may not be read from the block.** Its population is petitions
+  with a call still open on or after 2026-10-29 whose next conference had
+  not sat, most of them called on earlier, so most cells were placed days
+  to months after the call and not on the call day. Every event scored so
+  far is such a backlog cell. Until the 71 open events resolve, the scored
+  set is the early resolvers: a figure read before then names its
+  `events_scored` out of 94 and is not the moment's record. The block's
+  skill columns stay not claimable, and its accuracy, Brier and counts are
+  coverage. It is not pooled with, or differenced against, another cert
+  block.
+
+  **Reading across the change.** The per-moment blocks never blend, and no
+  cell reads another moment's cell, so the first-distribution and relist
+  blocks are selected as before. The surfaces that pool cert cells across
+  moments by design (evaluator agreement, the big-case table, the ops
+  calibration block, tool-usage rows and the per-stage roll-up of the
+  forecast-document grades) lose this moment's new cells at the carrying
+  merge: a figure on one of them that spans the merge names it.
 
   **The amendment debt.** It is unchanged. The prompt edit lands in the
   label that carries the switch.
@@ -26982,5 +27008,6 @@ freeze commit is recorded here.
     prints `False` on `main`.
   - Seven days after the carrying merge, no `prediction.json` under an
     `evt-order-call-for-response-disposition` event carries a `created_at`
-    later than the merge, while at least one such `event.yaml` was opened
-    after it.
+    later than the first predict round after the merge. Where the Court
+    called for a response in those days, such an `event.yaml` was opened
+    with no cell under it; over a recess there may be none to read.

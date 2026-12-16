@@ -149,6 +149,8 @@ MOMENT_FIRST_FORECAST_UTC: Mapping[tuple[Stage, Moment], datetime] = MappingProx
         (Stage.cert, Moment.sg_brief): datetime(2026, 10, 23, 2, 37, 11),
         (Stage.cert, Moment.relist): datetime(2026, 10, 23, 2, 37, 11),
         (Stage.merits, Moment.argued): datetime(2026, 10, 23, 2, 37, 11),
+        # Unread while the moment is switched off: its events are declined
+        # before the window rule is asked.
         (Stage.cert, Moment.response_requested): datetime(2026, 10, 29, 14, 16, 26),
     }
 )

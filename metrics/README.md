@@ -3309,10 +3309,12 @@ the rendered table) and
   `None`) — its skill column is empty, not zero, and supports no claim.
 
   **The call-for-response cohort's claim rule** (`cert@response-requested`
-  cells, placed the day the Court called for a response to the petition). The
-  block is closed to new events: the moment is declared and switched off
-  (`fedcourtsai.pipeline.moments`), so it holds the cells already committed
-  and gains gradings only as their events resolve. The
+  cells, placed on petitions with a call for a response whose next
+  conference had not sat: most were called on before the moment was first
+  forecast, so a cell is days to months after its call). No new cell is
+  placed: the moment is declared and switched off
+  (`fedcourtsai.pipeline.moments`), so the block holds the cells already
+  committed, and its `events_scored` rises only as their events resolve. The
   cohort reports its own unranked block and never pools with another cert
   moment. Its disposition baseline is the cell's salience-band rate, and the
   cert bands do not read a called-for response, so the floor ignores the very

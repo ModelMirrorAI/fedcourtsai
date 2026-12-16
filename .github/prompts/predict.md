@@ -581,8 +581,7 @@ masking per moment: on a CVSG or sg-brief cell the `cvsg-increment` claim is
 vacuous by construction (the CVSG is already on the docket), so the harness
 masks it; on a relist cell `relist-increment` asks whether the petition is
 distributed **again**, since the first relist is already in your count (a
-further relist or a reschedule both count); on
-an arrival cell the `relist-increment` prediction-time count is the record's
+further relist or a reschedule both count); on an arrival cell the `relist-increment` prediction-time count is the record's
 zero-distribution state (where the snapshot discloses proceedings at all — a
 context with `signals_observable: false` masks the increment claims exactly as
 on any other cell) — state your claims from that state, and the harness

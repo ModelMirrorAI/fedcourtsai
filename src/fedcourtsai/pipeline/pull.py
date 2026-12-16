@@ -916,7 +916,8 @@ def _last_observed(row: corpus.CorpusRow) -> date | None:
 #: * **interim / response_filed** — declared and switched off
 #:   (:mod:`fedcourtsai.pipeline.moments`), so the fan-out mints no cell at it
 #:   and there is nothing to re-owe.
-#: * **cert / relist, sg_brief, response_requested** — each forecasts the next
+#: * **cert / response_requested** — declared and switched off the same way.
+#: * **cert / relist, sg_brief** — each forecasts the next
 #:   conference, and the fan-out stops admitting a first cell once that
 #:   conference has sat
 #:   (:func:`fedcourtsai.store._conference_bounded_cell_closed`). A re-predict
