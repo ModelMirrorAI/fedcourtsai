@@ -303,7 +303,10 @@ of a precedent the petition or the decision below turns on, read there rather
 than recalled; a decision below or a lower-court docket that `record/documents/`
 does not carry; and how other courts have ruled on the same question, which
 is the evidence for or against a claimed split. A forecast that rests on what
-an opinion or a lower-court record says should rest on a reading of it. In
+an opinion or a lower-court record says should rest on a reading of it.
+Search for an opinion by its case name and court, not by its citation alone:
+a citation-only search can return an unrelated case where the name finds the
+right one. In
 `replay` mode the rules below bound what you may look up about this case. The
 one thing it is thin on is this Court's dockets: a SCOTUS docket query there
 often returns nothing, so this docket's own state comes from your provisioned
@@ -414,7 +417,15 @@ cases-citing-authority search) and lives on SCOTUS rows, `--topic` is an
 exact nature-of-suit string on circuit rows only — both are sparse, and an
 empty result through them prints a `note:` line naming the coverage gap
 rather than meaning "no such precedent". Don't burn turns retrying sparse
-filters. Add `--full` to hydrate a returned prior's opinion body where the
+filters. For this Court's own merits decisions, `--merits-judgment` (one
+judgment label, or `any`) returns the rows the Court decided on the merits,
+newest judgment first, and `--disposition granted` beside it leaves the
+summary dispositions out; `--case-name` with it keeps the decided cases whose
+caption contains the text you give, which finds how the Court ruled in a
+precedent the briefs name without its citation. Both read only the rows that
+carry a parsed judgment, which reach back a limited number of Terms, so an
+empty result there prints a `note:` line too and is a coverage gap, not the
+absence of the case. Add `--full` to hydrate a returned prior's opinion body where the
 corpus holds one (`has_opinion` on the row says so) — it costs real extra
 egress per opinion-bearing row, and the `ranged corpus reads` line does not
 count a body served from the content store, so on a `--full` query treat that
@@ -882,6 +893,23 @@ or the argument, was worth.
   Where the section is absent or no Term before your grant Term is in it, say
   so in `reasoning.md` and forecast the votes without it rather than borrowing
   a Term the rule excludes.
+- **The same section counts the lineup shapes: read your whole vote block
+  against them.** Under each Term's heading a **"Lineup shapes"** line counts,
+  of that Term's complete decisions, how many were **unanimous** (every
+  sitting Justice wholly with the judgment) and how many were the
+  **ideological split** (the sitting Justices appointed by a Republican
+  president with the judgment and every other sitting Justice in dissent);
+  every other decision divided some other way. Pool the counts over the Terms
+  strictly before your case's grant Term, exactly as above, and before you
+  commit your votes check the shape they make against those pooled shares.
+  The counts say how often each shape occurs, and recollection does not:
+  closely divided decisions are the ones most written about. This is a prior
+  for the bench as a whole and not a call on your case. A granted case is not
+  a random decision, and the record, the briefs and the argument are what
+  move you off the prior; say in `reasoning.md` which shape your block makes
+  and what in this case put it there. Where a Term's heading carries no such
+  line, the pack was built before the count existed: go without it and say
+  so.
 - **What the record shows at this stage — and what it does not.** Your
   snapshot is the granted docket: the petition and its questions presented, the
   distributions and any CVSG that preceded the grant, the grant order itself,

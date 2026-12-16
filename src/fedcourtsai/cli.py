@@ -23906,6 +23906,12 @@ Filters — every one optional, none of them positional:
   --citation TEXT        repeatable, e.g. '597 U.S. 1' — this case's own
                          parallel cite, not a cases-citing-it search
   --disposition TEXT     one realized outcome label, listed below
+  --merits-judgment TEXT rows the Court decided on the merits: one judgment
+                         label, listed below, or 'any'; newest judgment
+                         first. Add --disposition granted to leave the
+                         summary dispositions (GVRs) out
+  --case-name TEXT       with --merits-judgment: keep the judged rows whose
+                         caption contains this text, e.g. a party's name
   --era TEXT             one decade token, listed below
   --decided-before CLOCK a bare four-digit October-Term year (2025) sets the
                          TERM bar: priors whose best-known year precedes it.
@@ -23919,9 +23925,11 @@ Filters — every one optional, none of them positional:
                          environment sets this, so leave it alone
   --include-open, --include-applications, --full   take no value
 
-The two closed vocabularies:
+The three closed vocabularies:
   --disposition
 {dispositions}
+  --merits-judgment
+{judgments}
   --era
 {eras}
 
@@ -24096,6 +24104,7 @@ def _query_interface_help() -> str:
 
     return _QUERY_INTERFACE_HELP.format(
         dispositions=block(d.value for d in Disposition),
+        judgments=block(corpus.merits_judgment_tokens()),
         eras=block(corpus.era_tokens()),
     )
 
@@ -24153,14 +24162,8 @@ class _TeachingQueryCommand(TyperCommand):
 def _merits_filters_or_exit(merits_judgment: str, case_name: str) -> tuple[str | None, str | None]:
     """The two merits filters as the query takes them, or a usage exit.
 
-    ``--merits-judgment`` and ``--case-name`` are accepted and not offered:
-    they are hidden from ``--help``, absent from the interface text a usage
-    error prints, and unnamed in the command's docstring (which is its help).
-    A filter a cell is told about changes what a registered process retrieves,
-    so these are offered when a prompt names them, under that prompt's own
-    registration. Hence a bad value is refused with the filter's own
-    vocabulary rather than with the interface text, which would explain
-    nothing about a flag it does not list.
+    A bad value is refused with the filter's own vocabulary and one line,
+    which says more about it than the whole interface text would.
     """
     if merits_judgment and merits_judgment not in corpus.merits_judgment_tokens():
         choices = ", ".join(corpus.merits_judgment_tokens())
@@ -24220,7 +24223,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     merits_judgment: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Restrict to rows carrying a merits judgment: one judgment "
             "label (reversed, vacated, affirmed, ...) or 'any'. Ranks by the "
             "judgment's date, newest first. Add --disposition granted to leave "
@@ -24231,7 +24233,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     case_name: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Keep the judged rows whose caption contains this text, "
             "case-insensitively — a known-case lookup by a party's name. "
             "Needs --merits-judgment (use 'any').",

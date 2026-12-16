@@ -236,6 +236,34 @@ def _term(term: int, members: Sequence[MeritsLineup]) -> AlignmentTerm:
     )
 
 
+def vote_shape(complete: Sequence[MeritsLineup]) -> tuple[int, int]:
+    """How many of ``complete`` were unanimous, and how many split on the blocs.
+
+    The two realized lineup shapes the coding-free baselines call in full,
+    counted as :func:`alignment_readout` counts them: a decision is unanimous
+    where every sitting Justice voted wholly with the judgment, and a bloc
+    coalition where the sitting Justices with the judgment are exactly the
+    sitting members of :data:`CONSERVATIVE_BLOC` and no vote is in part. A
+    lineup seating a Justice neither bloc names is no bloc coalition, where
+    the readout refuses it.
+    """
+    unanimous = 0
+    bloc = 0
+    for lineup in complete:
+        sides = {
+            v.justice: _side(VoteValue(v.vote))
+            for v in lineup.votes
+            if VoteValue(v.vote) not in _ABSENT
+        }
+        unanimous += all(side is True for side in sides.values())
+        bloc += (
+            all(side is not None for side in sides.values())
+            and all(j in CONSERVATIVE_BLOC or j in OTHER_BLOC for j in sides)
+            and {j for j, side in sides.items() if side} == set(sides) & CONSERVATIVE_BLOC
+        )
+    return unanimous, bloc
+
+
 def alignment_readout(
     lineups: Sequence[MeritsLineup], *, first_term: int, last_term: int
 ) -> AlignmentReadout:

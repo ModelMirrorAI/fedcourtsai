@@ -10,8 +10,13 @@ import pytest
 from typer.testing import CliRunner
 
 from fedcourtsai import corpus
-from fedcourtsai.analytics import build_statpack, render_statpack_markdown
+from fedcourtsai.analytics import (
+    _justice_votes_lines,
+    build_statpack,
+    render_statpack_markdown,
+)
 from fedcourtsai.cli import app
+from fedcourtsai.pipeline.alignment_baseline import alignment_readout
 from fedcourtsai.pipeline.justice_priors import (
     case_judgments,
     justice_priors,
@@ -225,3 +230,31 @@ def test_a_record_without_a_complete_lineup_has_no_section(tmp_path: Path) -> No
     with corpus.connect(db) as conn:
         assert justice_votes_section(conn) is None
     assert "justice_votes" not in build_statpack(corpus_db_path=db).model_dump()
+
+
+def test_lineup_shapes_count_unanimous_and_bloc_decisions_as_the_readout_does() -> None:
+    bloc = {name: M for name in ("Roberts", "Thomas", "Alito", "Gorsuch", "Kavanaugh", "Barrett")}
+    other = ("Sotomayor", "Kagan", "Jackson")
+    lineups = [
+        _lineup(2024, "1", {**bloc, **dict.fromkeys(other, M)}),
+        _lineup(2024, "2", {**bloc, **dict.fromkeys(other, D)}),
+        _lineup(2024, "3", {**bloc, "Sotomayor": D, "Kagan": M, "Jackson": D}),
+        # A vote in part is on neither side: not unanimous, and no bloc split.
+        _lineup(2024, "4", {**bloc, "Sotomayor": D, "Kagan": P, "Jackson": D}),
+    ]
+    (term,) = justice_priors(lineups, {}).terms
+    assert (term.complete, term.unanimous, term.bloc_coalition) == (4, 1, 1)
+    (readout,) = alignment_readout(lineups, first_term=2024, last_term=2024).terms
+    assert (readout.unanimous, readout.bloc_coalition) == (term.unanimous, term.bloc_coalition)
+
+
+def test_the_statpack_markdown_states_the_lineup_shapes_only_where_a_pack_carries_them() -> None:
+    bloc = {name: M for name in ("Roberts", "Thomas", "Alito", "Gorsuch", "Kavanaugh", "Barrett")}
+    full = {**bloc, "Sotomayor": M, "Kagan": M, "Jackson": M}
+    votes = justice_priors([_lineup(2024, "1", full), _lineup(2024, "2", full)], {})
+    text = "\n".join(_justice_votes_lines(votes))
+    assert "Lineup shapes: 2 unanimous (100.0%), 0 ideological split (0.0%), of 2" in text
+    older = votes.model_copy(
+        update={"terms": [votes.terms[0].model_copy(update={"unanimous": None})]}
+    )
+    assert "Lineup shapes:" not in "\n".join(_justice_votes_lines(older)).split("###", 1)[1]

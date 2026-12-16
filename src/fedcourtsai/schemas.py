@@ -13363,6 +13363,20 @@ class StatPackJusticeVotesTerm(_Strict):
         description="Of `complete`, those whose case row carries a plain affirmed, "
         "reversed or vacated judgment",
     )
+    unanimous: int | None = Field(
+        default=None,
+        ge=0,
+        description="Of `complete`, the decisions in which every sitting Justice voted wholly "
+        "with the judgment; null in a pack built before the count existed",
+    )
+    bloc_coalition: int | None = Field(
+        default=None,
+        ge=0,
+        description="Of `complete`, the decisions in which the sitting Justices with the "
+        "judgment were exactly the sitting Justices appointed by a Republican president "
+        "(`alignment_baseline.CONSERVATIVE_BLOC`) and no vote was in part: the ideological "
+        "split; null in a pack built before the count existed",
+    )
     justices: list[StatPackJusticeVotesJustice] = Field(default_factory=list)
     pairs: list[StatPackJusticeVotesPair] = Field(default_factory=list)
 

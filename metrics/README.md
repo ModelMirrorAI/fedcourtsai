@@ -3417,9 +3417,18 @@ the rendered table) and
   whose writings seat every Justice on a filled bench row. Per curiams and
   lineups the record could not seat are in each Term's `documents` and nowhere
   else, and they are not missing at random (summary reversals, which lean
-  toward disturbing, are among them). Per Term: `documents`, `complete`, and
+  toward disturbing, are among them). Per Term: `documents`, `complete`,
   `judged` (complete lineups whose case row carries a plain `affirmed`,
-  `reversed` or `vacated` judgment); per Justice, `sat`, `majority` (voting
+  `reversed` or `vacated` judgment), and two lineup shapes counted of
+  `complete`: `unanimous` (every sitting Justice wholly with the judgment) and
+  `bloc_coalition` (the sitting Justices with the judgment are exactly the
+  sitting Justices appointed by a Republican president, with no vote in part),
+  the two shapes the coding-free alignment baselines call in full, counted as
+  `fedcourts merits-alignment-baseline` counts them and rendered under each
+  Term's heading as its "Lineup shapes" line. They are descriptive counts a
+  merits cell reads as a prior on its vote block's shape, pooled strictly
+  before its grant Term like the rest of the section; nothing is scored
+  against them, and they are null in a pack built before they existed; per Justice, `sat`, `majority` (voting
   with the judgment), `in_part` (a vote in part on each side, in `sat` and on
   neither side), `disturb_eligible` and `disturb` (of the whole-side votes on a
   judged decision, those voting to disturb the judgment below); per pair,

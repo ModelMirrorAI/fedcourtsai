@@ -879,29 +879,24 @@ def test_query_merits_filters_are_refused_with_their_own_vocabulary(
     assert short.exit_code == 2
 
 
-def test_query_does_not_offer_the_merits_filters(fixture_corpus: FixtureCorpus) -> None:
-    """They are accepted and unlisted until a registered prompt names them.
-
-    A filter a cell is told about changes what a registered process retrieves,
-    so neither `--help` nor the interface text a usage error prints may name
-    these, and a refusal of one must not print that text either.
-    """
+def test_query_offers_the_merits_filters(fixture_corpus: FixtureCorpus) -> None:
+    """`--help` and the interface text a usage error prints both name them,
+    with the judgment vocabulary, and a near miss suggests them."""
     surfaces = [
         runner.invoke(app, ["query", "--help"]).output,
         runner.invoke(app, ["query", "free text"]).output,
         runner.invoke(app, ["query", "--era", "Roberts Court"]).output,
     ]
     for text in surfaces:
-        assert "merits-judgment" not in text and "case-name" not in text
+        assert "--merits-judgment" in text and "--case-name" in text
+    for text in surfaces[1:]:
+        assert "The three closed vocabularies" in text
+        assert "any affirmed" in " ".join(text.split())
+    # A bad value is refused in one line, without the interface text.
     refused = runner.invoke(app, ["query", "--merits-judgment", "remanded"])
     assert "interface, in full" not in refused.output
-    # A near-miss suggestion draws on every option, so the hidden ones are
-    # taken out of it; a listed neighbour is still suggested.
-    for guess in ("--judgment", "--case", "--merits"):
-        near = runner.invoke(app, ["query", guess, "any"])
-        assert near.exit_code == 2
-        assert "merits-judgment" not in near.output and "case-name" not in near.output
-    assert "--judge" in runner.invoke(app, ["query", "--judgment", "any"]).output
+    near = runner.invoke(app, ["query", "--merits", "any"])
+    assert near.exit_code == 2 and "--merits-judgment" in near.output
 
 
 def test_a_merits_filter_reads_the_cell_term_from_the_environment(

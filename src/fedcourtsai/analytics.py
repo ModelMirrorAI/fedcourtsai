@@ -4086,7 +4086,12 @@ def _justice_votes_lines(votes: StatPackJusticeVotes) -> list[str]:
             + "judgment are left out, so this axis is narrower than the merits section's "
             + "disturbed rate and not comparable with it. A merits forecast pools only "
             + "the Terms **strictly before** its case's grant Term. Pairwise agreement "
-            + "counts are in `statpack.json` (`justice_votes.terms[].pairs`)._"
+            + "counts are in `statpack.json` (`justice_votes.terms[].pairs`). Under each "
+            + "Term's heading, **lineup shapes** counts two shapes among its complete "
+            + "decisions: **unanimous**, every sitting Justice wholly with the judgment, "
+            + "and **ideological split**, the sitting Justices appointed by a Republican "
+            + "president with the judgment and every other sitting Justice in dissent. "
+            + "Every other complete decision is some other division._"
         ),
     ]
     for term in votes.terms:
@@ -4095,6 +4100,16 @@ def _justice_votes_lines(votes: StatPackJusticeVotes) -> list[str]:
             f"### OT{term.term}: {term.complete} of {term.documents} document(s) complete, "
             f"{term.judged} with a plain judgment",
             "",
+        ]
+        if term.complete and term.unanimous is not None and term.bloc_coalition is not None:
+            lines += [
+                f"Lineup shapes: {term.unanimous} unanimous "
+                f"({_pct(term.unanimous / term.complete)}), {term.bloc_coalition} ideological "
+                f"split ({_pct(term.bloc_coalition / term.complete)}), of {term.complete} "
+                "complete decision(s).",
+                "",
+            ]
+        lines += [
             "| Justice | Sat | With judgment | In part | Disturb |",
             "| --- | ---: | ---: | ---: | ---: |",
         ]
