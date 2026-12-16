@@ -5559,9 +5559,12 @@ class EngineMeanReference(_Strict):
     the vote value that more than half of the engines called, and makes no call
     where no value has that majority. It is scored by the participating-bench
     rule every engine's vote block is scored by, so a Justice with no call is a
-    miss. A majority call is not bounded by its members' accuracy in either
-    direction, so it too is read against the best single engine
-    (``engine_vote_accuracy``).
+    miss. The vote line needs three or more engines: with two a majority is
+    both, and its hits are a subset of each engine's own. From three a majority
+    call is not bounded by its members' accuracy in either direction, so it too
+    is read against the best single engine (``engine_vote_accuracy``). An event
+    on which an engine's qualifying gradings name more than one scored run has
+    no single ballot for that engine and is outside the vote line.
     """
 
     events: int = Field(
@@ -5590,9 +5593,10 @@ class EngineMeanReference(_Strict):
     vote_events: int | None = Field(
         default=None,
         ge=1,
-        description="Merits stage blocks only: the events among `events` whose outcome carries "
-        "a complete vote record, which the vote line is over; omitted elsewhere and while "
-        "there is none",
+        description="Merits stage blocks with three or more engines only: the events among "
+        "`events` whose outcome carries a complete vote record and on which each engine's "
+        "qualifying gradings name one scored run, which the vote line is over; omitted "
+        "elsewhere and while there is none",
     )
     vote_accuracy: float | None = Field(
         default=None,
@@ -5611,7 +5615,11 @@ class EngineMeanReference(_Strict):
 
     @model_serializer(mode="wrap")
     def _omit_empty_vote_line(self, handler: SerializerFunctionWrapHandler) -> Any:
-        """Drop the vote line's three fields while the reference carries none."""
+        """Drop the vote line's three fields while the reference carries none.
+
+        All three key on ``vote_events``: the line is present or absent as a
+        whole, and a ``vote_accuracy`` of 0.0 is a figure, not an empty field.
+        """
         return _omit_empty(
             handler(self),
             vote_events=self.vote_events,
@@ -5743,7 +5751,8 @@ class PairedEvents(_Strict):
         description="The mean of the engines' probabilities on the paired events, as an "
         "unranked reference line (see EngineMeanReference). Cert populations and merits "
         "stage blocks with two or more engines only; omitted otherwise, and while no paired "
-        "event carries outcome facts for every engine",
+        "event carries, for every engine, the outcome facts of a cert cell or the scored "
+        "prediction and outcome of a merits cell",
     )
 
     amicus_line: AmicusLineReference | None = Field(

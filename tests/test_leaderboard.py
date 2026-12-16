@@ -4600,7 +4600,9 @@ def _merits_forecast(
         record = {
             "votes": [JusticeVote(justice=name, vote=vote) for name, vote in actual.items()],
             "vote_provenance": VoteProvenance(
-                source="supremecourt-opinions", participating=len(actual), complete=True
+                source="supremecourt-opinions",
+                participating=sum(vote != VoteValue.recused for vote in actual.values()),
+                complete=True,
             ),
         }
     return MeritsForecast(
@@ -4706,6 +4708,86 @@ def test_the_engine_mean_vote_line_is_omitted_without_a_complete_vote_record() -
     assert paired.engine_mean.vote_events is None
     dumped = paired.engine_mean.model_dump(mode="json")
     assert not {"vote_events", "vote_accuracy", "engine_vote_accuracy"} & set(dumped)
+
+
+def _merits_block(
+    calls: Mapping[str, Sequence[Mapping[str, VoteValue]]],
+    actual: Sequence[Mapping[str, VoteValue] | None],
+) -> tuple[list[Cell], dict[Any, MeritsForecast]]:
+    """One forward merits cell per (engine, case), each at P(disturbed) 0.5 on a disturbed case."""
+    cells: list[Cell] = []
+    merits: dict[Any, MeritsForecast] = {}
+    for pid, blocks in calls.items():
+        for index, block in enumerate(blocks):
+            ev = _evaluation(pid, case_id=f"scotus/{index + 1}", event_id=_MERITS_EVENT_ID)
+            cells.append(_forward(ev, Stage.merits))
+            merits[_evaluation_key(ev)] = _merits_forecast(ev, 0.5, 1, block, actual[index])
+    return cells, merits
+
+
+_BENCH = {name: _MAJ for name in ("Roberts", "Thomas", "Alito", "Kagan", "Gorsuch", "Barrett")}
+_MERITS_KEY = stage_moment_key(Stage.merits, first_moment(Stage.merits))
+
+
+def test_the_vote_line_needs_three_engines() -> None:
+    """With two engines a majority is both, which can never beat the weaker one."""
+    cells, merits = _merits_block({"alpha": [_BENCH], "beta": [_BENCH]}, [_BENCH])
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.engine_mean is not None
+    assert paired.engine_mean.events == 1
+    assert paired.engine_mean.vote_events is None
+
+
+def test_the_vote_line_is_over_the_events_with_a_complete_record_only() -> None:
+    blocks = {pid: [_BENCH, _BENCH] for pid in ("alpha", "beta", "gamma")}
+    cells, merits = _merits_block(blocks, [_BENCH, None])
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.engine_mean is not None
+    assert (paired.engine_mean.events, paired.engine_mean.vote_events) == (2, 1)
+
+
+def test_the_vote_line_keeps_a_zero_and_leaves_a_recused_justice_out() -> None:
+    """Every engine wrong on every sitting Justice is a 0.0, serialized; a call
+    on a Justice who took no part scores nothing."""
+    actual = {**_BENCH, "Jackson": VoteValue.recused}
+    wrong = {**{name: _DIS for name in _BENCH}, "Jackson": _MAJ}
+    cells, merits = _merits_block({pid: [wrong] for pid in ("alpha", "beta", "gamma")}, [actual])
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.engine_mean is not None
+    assert paired.engine_mean.vote_accuracy == 0.0
+    dumped = paired.engine_mean.model_dump(mode="json")
+    assert dumped["vote_accuracy"] == 0.0
+    assert dumped["engine_vote_accuracy"] == {"alpha": 0.0, "beta": 0.0, "gamma": 0.0}
+
+
+def test_the_vote_line_leaves_out_an_event_an_engine_is_graded_on_two_runs_of() -> None:
+    """Two scored runs are two vote blocks: the probabilities still average,
+    and the event has no single ballot."""
+    cells, merits = _merits_block({pid: [_BENCH] for pid in ("alpha", "beta", "gamma")}, [_BENCH])
+    second = _evaluation(
+        "alpha", case_id="scotus/1", event_id=_MERITS_EVENT_ID, evaluator_id="eval-b"
+    )
+    rerun = _merits_forecast(second, 0.9, 1, _BENCH, _BENCH)
+    merits[_evaluation_key(second)] = MeritsForecast(
+        prediction=rerun.prediction.model_copy(update={"run_id": "p2"}), outcome=rerun.outcome
+    )
+    cells.append(_forward(second, Stage.merits))
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.engine_mean is not None
+    mean = paired.engine_mean
+    assert mean.events == 1
+    assert mean.grants_forecast == pytest.approx((0.7 + 0.5 + 0.5) / 3)
+    assert mean.vote_events is None
+
+
+def test_the_engine_mean_leaves_out_a_merits_event_an_engine_has_no_forecast_on() -> None:
+    blocks = {pid: [_BENCH, _BENCH] for pid in ("alpha", "beta", "gamma")}
+    cells, merits = _merits_block(blocks, [_BENCH, _BENCH])
+    dropped = next(key for key in merits if key[0] == "scotus/2")
+    del merits[dropped]
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.engine_mean is not None
+    assert (paired.events, paired.engine_mean.events, paired.engine_mean.vote_events) == (2, 1, 1)
 
 
 def test_a_merits_block_carries_no_engine_mean_without_its_forecasts() -> None:

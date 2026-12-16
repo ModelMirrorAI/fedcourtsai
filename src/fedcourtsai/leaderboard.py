@@ -1237,8 +1237,13 @@ def _engine_mean(
     :class:`MeritsForecast`. An event enters only where every one of those
     gradings carries one or the other, so every figure is over one event set.
     ``None`` with fewer than two engines (one engine's mean is itself), with
-    neither mapping, or with no such event. The vote line
-    (:func:`_majority_vote_line`) is over the merits events among them.
+    neither mapping, or with no such event.
+
+    The vote line (:func:`_majority_vote_line`) is over the merits events
+    among them on which every engine's qualifying gradings name **one** scored
+    run: an engine graded on two runs of one event has two vote blocks and no
+    single ballot, so the event stays in the Brier figures, where its
+    probabilities average, and out of the vote line.
     """
     if (facts is None and merits is None) or len(engines) < 2:
         return None
@@ -1248,6 +1253,7 @@ def _engine_mean(
         forecasts: dict[str, float] = {}
         target: int | None = None
         scored: dict[str, Prediction] = {}
+        runs: dict[str, set[str]] = defaultdict(set)
         outcome: Outcome | None = None
         for pid in engines:
             points: list[tuple[float, int]] = []
@@ -1262,6 +1268,7 @@ def _engine_mean(
                         (forecast.prediction.probability, forecast.outcome.actual_granted)
                     )
                     scored.setdefault(pid, forecast.prediction)
+                    runs[pid].add(forecast.prediction.run_id)
                     outcome = forecast.outcome
             if len(points) != len(qualifying[pid][event]):
                 break
@@ -1270,7 +1277,8 @@ def _engine_mean(
         else:
             if target is not None:
                 rows.append((forecasts, target))
-                if outcome is not None and len(scored) == len(engines):
+                one_run_each = all(len(runs[pid]) == 1 for pid in engines)
+                if outcome is not None and one_run_each:
                     ballots.append((scored, outcome))
     if not rows:
         return None
@@ -1290,6 +1298,11 @@ def _engine_mean(
         vote_accuracy=vote_accuracy,
         engine_vote_accuracy=engine_vote_accuracy,
     )
+
+
+#: The fewest paired engines the majority vote call is built over. With two a
+#: majority is unanimity, whose hits are a subset of each engine's own.
+MAJORITY_CALL_MIN_ENGINES: Final = 3
 
 
 def majority_votes(predictions: Sequence[Prediction]) -> list[JusticeVote]:
@@ -1331,8 +1344,16 @@ def _majority_vote_line(
     Over the ballots whose outcome the bench rule scores (a declared merits
     moment with a complete vote record), the majority call
     (:func:`majority_votes`) is scored exactly as each engine's own vote block
-    is, on the same events. All ``None`` while no ballot is scorable.
+    is, on the same events. All ``None`` while no ballot is scorable, and with
+    fewer than three engines: with two the call needs both, so it can never
+    score above the weaker of them and the comparison would be decided by
+    arithmetic.
+
+    Each figure is a mean **per event**, one ballot an engine; a stratum's
+    ``mean_vote_accuracy`` is grading-weighted and is a different average.
     """
+    if len(engines) < MAJORITY_CALL_MIN_ENGINES:
+        return None, None, None
     scores: list[tuple[float, dict[str, float]]] = []
     for scored, outcome in ballots:
         own = {pid: bench_vote_accuracy(scored[pid], outcome) for pid in engines}
@@ -2960,6 +2981,11 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
         is what ``mean_vote_accuracy`` and the floor fields average
         (``vote_cells_scored`` counts the cells).
         Unsupplied, every vote mean is null and every count zero.
+
+    ``merits`` (from :func:`merits_forecasts` over the same cells) is each
+        merits cell's scored prediction and outcome: what the mean-of-engines
+        reference on a merits stage block's paired figure is taken over
+        (:func:`_engine_mean`). Unsupplied, a merits block carries no reference.
 
     ``cell_windows`` (``store.StratifiedRun.cell_windows`` from the same pass)
         names the counting window each cell's scored prediction sits in: what each
