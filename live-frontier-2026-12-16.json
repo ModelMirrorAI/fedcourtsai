@@ -702,7 +702,7 @@
     },
     {
       "conference": "2026-11-06",
-      "petitions": 31
+      "petitions": 30
     },
     {
       "conference": "2026-11-13",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 190
+      "petitions": 200
     }
   ],
   "discovery": {
@@ -745,7 +745,7 @@
         "alarms": [],
         "checked_on": "2026-12-16",
         "cursor": 6434,
-        "frontier": 6431,
+        "frontier": 6434,
         "holes": 2,
         "holes_reprobed": 1,
         "holes_serving": [],
@@ -781,8 +781,8 @@
   "documents_provisioned": 168,
   "generated_on": "2026-12-16",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 190,
+  "next_conference_petitions": 200,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 767
+  "watchlist": 776
 }
