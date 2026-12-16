@@ -26902,3 +26902,97 @@ freeze commit is recorded here.
   questions. It is not a claim that a model could or should decide a case,
   and it does not transfer to trial-level work, where the task is finding
   facts.
+- **The merits stage blocks carry the mean of the engines' probabilities and
+  the engines' majority vote call as unranked references; recorded
+  2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **reading-rule** registration that adds one
+  reference figure to the paired figure of each merits stage block. No
+  predictor or evaluator digest, label, window or counting instant moves, no
+  harness boundary is registered, no committed prediction or grading is
+  de-counted or re-stamped, and no scored figure of any predictor is
+  recomputed.
+
+  **Why now.** A reference chosen after the figures exist is a forking path,
+  which is the reason the merits release's own entry of this date gives for
+  fixing its lead. The cert paired figure has carried the mean of the
+  engines' probabilities since its entry of 2026-11-11; the merits blocks
+  carried none, and the contest track submits the mean of the three
+  predictors' probabilities on the same cases, so the ledger should score
+  the figure it enters.
+
+  **What preceded this entry.** The committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`) holds 11 merits events with an
+  `outcome.json`, as the merits release's entry counts them, and no merits
+  `evaluation.json`: `find data/cases/scotus -path
+  '*evt-*-judgment/evaluations/*' -name evaluation.json` lists none. One
+  forecast case is decided (`scotus/73278510`, reversed), and its outcome
+  carries no vote record. A board built from that tree with this change has
+  no merits stage block, so no value of either line existed when this was
+  recorded. The author had read the three predictors' probabilities on that
+  one case (0.72 to 0.78 at the argued moment) and the forecast-only audit
+  of the merits vote blocks, which reads no outcome.
+
+  **The fields.** `paired.engine_mean` on each `merits@` stage block with
+  two or more paired engines, built exactly as the cert one is: on each
+  paired event every engine's forecast enters once, at the mean of its
+  qualifying gradings' scored-prediction `probability`, which on a merits
+  cell is P(disturbed); the reference forecast is the unweighted mean of
+  those across the engines; `brier` is per event against the disturbed
+  binary, beside `engine_brier` over the same events. `grants` counts
+  disturbed judgments there.
+
+  The same object carries the **vote line** on a merits block:
+  `vote_events`, `vote_accuracy` and `engine_vote_accuracy`. On each of the
+  reference's events whose outcome holds a complete vote record, the
+  reference's call for a Justice is the vote value that **more than half of
+  the paired engines** called, each engine's call read as the
+  participating-bench rule reads it (names through the roster's surnames, a
+  Justice an engine names twice with different votes having no call from
+  that engine). Where no value has that majority the reference makes no
+  call. The call is scored by `bench_vote_accuracy`, the rule
+  `mean_vote_accuracy` rests on, so a sitting Justice with no call is a
+  miss, and each engine's own block is scored on the same events beside it.
+  There is no weight, tie-break or other constant to set: with three
+  engines the call needs two, with two it needs both.
+
+  **The reading rule** (`metrics/README.md`, beside the cert line's).
+  - **References, never predictors.** Neither takes a rank, a headline or a
+    place in the merits release's registered order of evidence. The lead of
+    that release is each predictor's own `vote_accuracy_lift` and stays so.
+    A write-up may state either line as a labelled supplement beside the
+    outcome record, after the predictors' own figures.
+  - **The mean is read only against the lowest `engine_brier`**, as on cert:
+    a mean's Brier is never above the average of its members', so that
+    comparison is not a finding, and a tie with the best engine is not a
+    gain.
+  - **The majority call is read only against the highest
+    `engine_vote_accuracy`.** It has no bound in either direction. It is not
+    differenced against the unanimity or majority-alignment floors: those
+    are paired with `mean_vote_accuracy` on a stratum's gradings, a
+    different average over a possibly different event set.
+  - **Under the release's floors.** A write-up quotes the mean's Brier only
+    from 20 `events` and the vote line only from 20 `vote_events`, per
+    block, and states counts alone below them. The three moments cover
+    largely the same decisions and are not three readings.
+  - **Bounded by dependence.** The engines read the same record and can
+    surface the same sources, so a gain likely understates what independent
+    forecasters would give and the absence of one may reflect shared
+    information.
+
+  **What does not move.** The cert reference line, every predictor's
+  figure, every floor and every rank. The first build with this change, from
+  the `staging` checkout at `39a2ec512` over `origin/main` `cf5f77287`'s
+  data under the frozen scope, prints the cert reference unchanged in shape
+  (221 events, 19 grants).
+
+  **The runnable effect check once it is live:**
+  - `uv run pytest tests/test_leaderboard.py -k "engine_mean or
+    majority_call or merits_forecasts"` is green;
+  - on `main`, once a metrics refresh follows the first graded merits event
+    on which two or more engines hold a counted forward cell, `jq -c
+    '.stages | to_entries[] | select(.key | startswith("merits@")) | [.key,
+    .value.paired.events, .value.paired.engine_mean]'
+    metrics/leaderboard.json` prints each merits block's paired event count
+    and its reference, and the reference carries `vote_events` only where
+    an outcome among its events holds a complete vote record.

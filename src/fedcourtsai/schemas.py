@@ -5551,6 +5551,17 @@ class EngineMeanReference(_Strict):
     forecasts are not independent draws, so a gain likely understates what
     independent forecasters would give and the absence of one may reflect
     shared information.
+
+    On a **merits** stage block the binary target is the disturbed judgment and
+    ``probability`` is P(disturbed), so ``grants`` counts disturbed judgments.
+    There the reference also carries a vote line: on each of its events whose
+    outcome holds a complete vote record, the reference calls for each Justice
+    the vote value that more than half of the engines called, and makes no call
+    where no value has that majority. It is scored by the participating-bench
+    rule every engine's vote block is scored by, so a Justice with no call is a
+    miss. A majority call is not bounded by its members' accuracy in either
+    direction, so it too is read against the best single engine
+    (``engine_vote_accuracy``).
     """
 
     events: int = Field(
@@ -5560,7 +5571,8 @@ class EngineMeanReference(_Strict):
     )
     grants: int = Field(
         ge=0,
-        description="Events among `events` whose binary target (`Outcome.actual_granted`) is 1",
+        description="Events among `events` whose binary target (`Outcome.actual_granted`) is 1: "
+        "grants on a cert population, disturbed judgments on a merits stage block",
     )
     grants_forecast: float = Field(
         ge=0.0, description="The sum of the reference forecast over `events`"
@@ -5575,6 +5587,37 @@ class EngineMeanReference(_Strict):
         description="Each paired engine's own per-event Brier over the same `events`, by "
         "`predictor_id`: the figures `brier` is read against, the lowest of them first of all",
     )
+    vote_events: int | None = Field(
+        default=None,
+        ge=1,
+        description="Merits stage blocks only: the events among `events` whose outcome carries "
+        "a complete vote record, which the vote line is over; omitted elsewhere and while "
+        "there is none",
+    )
+    vote_accuracy: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="Mean, over `vote_events`, of the participating-bench vote accuracy of the "
+        "majority call: for each Justice the vote value more than half of the engines called, "
+        "a Justice with no such value counting as a miss",
+    )
+    engine_vote_accuracy: dict[str, Annotated[float, Field(ge=0.0, le=1.0)]] | None = Field(
+        default=None,
+        description="Each paired engine's own mean participating-bench vote accuracy over the "
+        "same `vote_events`, by `predictor_id`: the figures `vote_accuracy` is read against, "
+        "the highest of them first of all",
+    )
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_vote_line(self, handler: SerializerFunctionWrapHandler) -> Any:
+        """Drop the vote line's three fields while the reference carries none."""
+        return _omit_empty(
+            handler(self),
+            vote_events=self.vote_events,
+            vote_accuracy=self.vote_events,
+            engine_vote_accuracy=self.vote_events,
+        )
 
 
 class AmicusLineReference(_Strict):
@@ -5698,9 +5741,9 @@ class PairedEvents(_Strict):
     engine_mean: EngineMeanReference | None = Field(
         default=None,
         description="The mean of the engines' probabilities on the paired events, as an "
-        "unranked reference line (see EngineMeanReference). Cert populations with two or "
-        "more engines only; omitted otherwise, and while no paired event carries outcome "
-        "facts for every engine",
+        "unranked reference line (see EngineMeanReference). Cert populations and merits "
+        "stage blocks with two or more engines only; omitted otherwise, and while no paired "
+        "event carries outcome facts for every engine",
     )
 
     amicus_line: AmicusLineReference | None = Field(

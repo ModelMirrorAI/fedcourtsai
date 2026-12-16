@@ -1025,8 +1025,26 @@ stays outside the gate:
   few, and is bounded by the engines' dependence: forward cells can surface
   the same sources, so a gain likely understates what independent forecasters
   would give and the absence of one may reflect shared information. The line
-  is on cert populations with two or more paired engines and omitted
-  elsewhere.
+  is on cert populations and on the merits stage blocks, with two or more
+  paired engines, and omitted elsewhere.
+
+  On a merits stage block the binary target is the disturbed judgment, so
+  `grants` counts disturbed judgments and `brier` is over P(disturbed). There
+  the reference also carries a **vote line**. On each of its events whose
+  outcome holds a complete vote record (`vote_events`), the reference calls
+  for each Justice the vote value that more than half of the paired engines
+  called, and makes no call where no value has that majority: an even split,
+  three different values, or too few engines naming the Justice. The call is
+  scored by the participating-bench rule `mean_vote_accuracy` uses, so a
+  Justice with no call is a miss, and `vote_accuracy` is its mean over
+  `vote_events` beside each engine's own mean over the same events
+  (`engine_vote_accuracy`). A majority call has no bound like the mean's: it
+  can score above every engine or below every engine. The reading is against
+  the **highest** `engine_vote_accuracy`, quoted with `vote_events`, and a tie
+  is not a gain. It is not read against the unanimity or majority-alignment
+  floors here: those are paired with `mean_vote_accuracy` on a stratum's own
+  gradings, a different average. The registered lead figure of a merits
+  release is a predictor's own, never this line.
 
   None of this is the registered historical figure per band. The registered
   band rates of the cell's frozen salience version are the **skill anchor**:
