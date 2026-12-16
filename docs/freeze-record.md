@@ -26804,8 +26804,14 @@ freeze commit is recorded here.
      every predictor's lift, in the order `claude-baseline`,
      `codex-baseline`, `gemini-baseline`, each beside its own floors, the
      stronger floor chosen on each predictor's own gradings as the floors'
-     own entry registers. `merits@briefed` and `merits@argued` are stated
-     beside the lead, never pooled with it or with each other and never in
+     own entry registers. The predictors are the board's paired set as it
+     stands at the refresh commit the write-up reads: a predictor registered
+     later joins it and narrows the paired events to its own coverage, a
+     retired one has no row and the write-up says so in its place, and the
+     write-up states `paired.predictors` and each predictor's
+     `unpaired_events` beside the lead. `merits@briefed` and `merits@argued`
+     are stated beside the lead on the same cell definition, each block's
+     own `paired.entries[].forward` under the same floor, never pooled with it or with each other and never in
      its place: the three moments cover largely the same decisions and are
      not three readings. The lead rests on the two coding-free floors alone.
      The coded baselines (`alignment_score_brier`,
@@ -26855,14 +26861,20 @@ freeze commit is recorded here.
 
   **The null result.** For each predictor whose `vote_accuracy_lift` is zero
   or negative, or whose interval includes zero, the release says so beside
-  that predictor's figure. Where that is so for every predictor, the first
+  that predictor's figure. A lift printed with no interval is stated as not
+  distinguished from zero and takes the same wording. Where that is so for every predictor, the first
   sentence of the merits part says no predictor's vote forecast beat the
   stronger floor, before any other merits figure.
 
   **The interval.** A 95% percentile interval from 10,000 bootstrap
   resamples of argued cases, consolidated dockets drawn together, per
   predictor on the lead's cell, with the stronger floor chosen again inside
-  each resample. The command that prints it is owed; the method is this
+  each resample. Which dockets one argued case holds is read from the
+  per-argued-case aggregation the release document owes, and from nothing
+  else, so the command lands with or after it. The command prints its seed,
+  and a bound within the resampling's own Monte Carlo error of zero is read
+  as including zero. The write-up gives the count of argued cases in the
+  same sentence as the interval. The command that prints it is owed; the method is this
   paragraph, fixed here because the weekly refresh will print the lifts
   before the command exists.
 

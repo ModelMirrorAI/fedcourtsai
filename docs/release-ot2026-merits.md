@@ -71,7 +71,8 @@ level of votes, authorship and grounds?
    other:
    - the `merits@grant` stage block, the earliest moment and the one every
      forecast case holds; `merits@briefed` and `merits@argued` are stated
-     beside it, never pooled with it or with each other, and never in its
+     beside it on the same cell definition, each block's own
+     `paired.entries[].forward` under the same floor, never pooled with it or with each other, and never in its
      place, since the three moments cover largely the same decisions;
    - the **forward** stratum, over counted cells, at the board's default
      process scope, pooled across windows;
@@ -80,7 +81,12 @@ level of votes, authorship and grounds?
    - **every predictor's** lift, in the order `claude-baseline`,
      `codex-baseline`, `gemini-baseline`, each beside its own floors. The
      stronger floor is chosen on each predictor's own gradings, so it can
-     differ between them.
+     differ between them. The predictors are the board's paired set as it
+     stands at the refresh commit the write-up reads: a predictor registered
+     later joins it and narrows the paired events to its own coverage, and a
+     retired one has no row, which the write-up says in its place. The
+     write-up states `paired.predictors` and each predictor's
+     `unpaired_events` beside the lead.
 
    The lead rests on those two coding-free floors alone. The coded baselines
    are a labelled supplement beside it, stated with the
@@ -123,7 +129,8 @@ why the vote evidence is not read and how far it falls short.
 
 **The null result.** For each predictor whose `vote_accuracy_lift` is zero
 or negative, or whose interval includes zero, the release says so beside
-that predictor's figure. Where that is so for every predictor, the first
+that predictor's figure. A lift printed with no interval is stated as not
+distinguished from zero and takes the same wording. Where that is so for every predictor, the first
 sentence of the merits part says no predictor's vote forecast beat the
 stronger floor, before any other merits figure.
 
@@ -131,7 +138,11 @@ stronger floor, before any other merits figure.
 of argued cases, consolidated dockets drawn together, per predictor on the
 lead's cell, with the stronger floor chosen again inside each resample. A
 decision's votes are clustered and a panel grades one prediction more than
-once, so no smaller unit is resampled.
+once, so no smaller unit is resampled. Which dockets one argued case holds
+is read from the per-argued-case aggregation of section 1 and from nothing
+else. The command prints its seed, and a bound within the resampling's own
+Monte Carlo error of zero is read as including zero. The write-up gives the
+count of argued cases in the same sentence as the interval.
 
 **Public reference lines.** The release prints a public crowd's or a
 published model's forecast of the outcome binary beside the models' only
@@ -489,7 +500,7 @@ where the item allows that.
 | Merits stage reading rule, accuracy floor and merits claim-score coverage | 3 | 2027-02-28 |
 | Merits calibration (or a stated absence) | 4 | 2027-04-30 |
 | Smoothing rule, only if a cut is published | 5 | Before the cut's first counted outcome |
-| The command for the vote lift's registered interval | 6 | 2027-02-28 |
+| The command for the vote lift's registered interval, with its reading rule in `metrics/README.md` | 6 | 2027-03-31 |
 | Census of outcomes masked on decision method, before any author figure | 6 | 2027-03-31 |
 | Distinct-case count for the semantic grades | 7 | 2027-03-31 |
 | Terminal record for terminated merits events | 6 | 2027-03-31 |
