@@ -26486,3 +26486,170 @@ freeze commit is recorded here.
   read rather than zero, and is not discharged here: a later dated entry
   quotes the same command once `proc-v28` `codex-baseline` cells have landed
   on `main`.
+- **`ai-watchlist-v2`, the AI-watchlist slice's Codex pair moves to
+  `gpt-6.3-astra`, and its evaluate prompt asks for the judge's retrieval
+  note every run; recorded 2026-12-16.** Carried to `main` by the promotion
+  tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`), to be tagged **`prereg/ai-watchlist-v2`**. The
+  slice's second label, registered under the merge-stamped rule, so its
+  counting instant, its four bless moments and the two window edges it moves
+  (one close, one open) are the carrying merge's committer time. It is the
+  later label the `proc-v28` entry left to the slice. No SCOTUS digest,
+  label, window or counting instant moves, no harness boundary is registered
+  here, no committed prediction or grading is re-stamped, no window is
+  revoked, and no scored value is recomputed.
+
+  **What changes.**
+  - *The slice's Codex pair's model.* `codex-trial` and `codex-trial-judge`
+    no longer name a model in the registries, so both run the codex engine's
+    default, `gpt-6.3-astra`, as `codex-baseline` and `codex-judge` have
+    since `proc-v28`. No registered actor names a model of its own after
+    this. The engine default, its rate row and the Codex CLI pin (0.177.4)
+    are `proc-v28`'s and do not move here. No committed `codex-trial` cell
+    ran on that pin, though: at the read below, the `usage.json` records of
+    the 22 committed cells carry `engine_version` 0.172.0 (20 cells) and
+    0.174.0 (2 cells), so the slice's Codex predictor changes model and CLI
+    release together across this label, as `codex-baseline` did across
+    `proc-v28`.
+  - *The trial evaluate prompt's retrieval paragraph.*
+    `.github/prompts/evaluate-trial.md` asks for `retrieval.md` "every run,
+    whether or not you looked anything up" and says of a run that consulted
+    nothing beyond the provisioned inputs that "the file is still owed", the
+    wording `proc-v28` gave the SCOTUS evaluate prompt. The paragraph asked
+    for the file before; the edit says what an empty lookup owes. All three
+    trial judges read the prompt, so all three judge digests move.
+  - *Unchanged.* The trial predict prompt, the tool manifest, the claude and
+    gemini trial predictors, the slice's moments and resolver rules, and the
+    planning rates.
+
+  **Why.** The maintainer moved the Codex pair to `gpt-6.3-astra` at
+  `proc-v28`, and a promotion carries one new label, so the slice's Codex
+  actors were held on `gpt-6.2-astra` until a label of their own. This is
+  that label. The prompt edit rides it so the slice's judges are asked for
+  the note in the words the SCOTUS judges are, at a label that moves a judge
+  digest anyway. No score motivates either change.
+
+  **Pre-registered.** No direction of skill movement is predicted for
+  `codex-trial`. Across this label it changes model and CLI release
+  together (`gpt-6.2-astra` on 0.172.0 and 0.174.0 in the closing window,
+  `gpt-6.3-astra` on 0.177.4 in the opening one), so a movement between its
+  windows is not split between them. `claude-trial` and `gemini-trial` do
+  not change, and their
+  `ai-watchlist-v1` windows stay open across this label's instant: from it
+  on, a cell of theirs is stamped `ai-watchlist-v2`, the slice's current
+  label, and counts in the window named `ai-watchlist-v1` that holds its
+  digest. An event open at the instant keeps the `codex-trial` forecast it
+  has: the `ai-watchlist-v1` Codex window closes and is not revoked, so
+  nothing is re-owed, and that event's counted Codex cell is a
+  `gpt-6.2-astra` one, on an earlier CLI release, beside claude and gemini
+  cells of the same days. No movement in any grade is predicted either. An
+  evaluator digest records and never partitions, and at the read below the
+  three `ai-watchlist-v1` judge digests hold no grading, so no per-rubric
+  reading spans this label. The reworded paragraph was not run before
+  registration and the wording it replaces never ran on a trial grading, so
+  the label can show that a trial judge writes the note and cannot show an
+  effect of the rewording. When the open events resolve, their
+  `gpt-6.2-astra` `codex-trial` forecasts are graded by a `gpt-6.3-astra`
+  `codex-trial-judge`, while the claude and gemini forecasts meet judges of
+  their own model generation; that touches the judge-authored grades
+  (`reasoning_quality`, `predicted_reasoning_quality`, and a claim a judge
+  grades) and no mechanical score. The slice has no skill-over-base-rate
+  figure and no published board reads it, so the label moves no published
+  number.
+
+  **What is not verified at registration.** No slice cell has run on
+  `gpt-6.3-astra`. The model is served to the pinned CLI under the
+  production sign-in for the SCOTUS docket: at `origin/main` `cacabe758`
+  the one committed `proc-v28` `codex-baseline` cell
+  (`scotus/9526000859`, `evt-motion-disposition`, run `20261216T030317Z`)
+  lists `gpt-6.3-astra` alone in `served_models` with `engine_version`
+  `0.177.4`. That a `codex-trial` cell is served it is owed to the first
+  such cell after the carrying merge. No trial rehearsal was run on this
+  change. Two effect checks the `proc-v28` entry carries for the slice, that
+  the first `codex-trial` cell after its merge lists `gpt-6.2-astra` alone
+  and that its `retrieval_log.json` on 0.177.4 holds tool calls, are
+  observable only if a `codex-trial` cell runs between that merge and this
+  label's; if none does, they are unobservable rather than failed, and the
+  retrieval-log check below is the first read of a slice rollout on 0.177.4.
+
+  **What it costs.** The rate does not move and the planning rates are not
+  edited.
+
+  **The registration.** `uv run fedcourts register-process --population
+  ai-watchlist --label ai-watchlist-v2` was run on 2026-12-16 over `staging`
+  at `f17021924`, with `proc-v28` stamped. Four digests move.
+
+  | Actor | Before | `ai-watchlist-v2` |
+  | --- | --- | --- |
+  | `claude-trial` | `sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595` (`ai-watchlist-v1`) | unchanged (carried) |
+  | `codex-trial` | `sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3` (`ai-watchlist-v1`) | `sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192` (new) |
+  | `gemini-trial` | `sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6` (`ai-watchlist-v1`) | unchanged (carried) |
+  | `claude-trial-judge` | `sha256:a13a262f8efeece0faf5e8f1909f2f38dcd2da55eb2fa3d5b911a57ed01bb0ba` (`ai-watchlist-v1`) | `sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9` (new) |
+  | `codex-trial-judge` | `sha256:e2a74c7a57a3a95476fa3f19f6786119c39c496da72f556f097834817ca428d1` (`ai-watchlist-v1`) | `sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077` (new) |
+  | `gemini-trial-judge` | `sha256:656e90b9930605ab0c0841cdf0ee7ad4907f0512f57d2daaef57a0678ccd8cb7` (`ai-watchlist-v1`) | `sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3` (new) |
+
+  **What was made under the retiring digests.** At `origin/main`
+  `cacabe758` (`2026-12-16T03:24:33Z`), 22 committed files under
+  `data/cases` name the `ai-watchlist-v1` `codex-trial` digest: 22
+  `prediction.json` records on 22 events, each naming `gpt-6.2-astra`, and
+  none of those events holds a committed outcome. Those cells, and any made
+  between that read and this label's instant, count in the
+  `ai-watchlist-v1` Codex window. At the same read, no committed file names
+  any of the three retiring trial judge digests: no trial event had
+  resolved, so no trial grading existed. A trial event graded between that
+  read and this label's instant would change that, so the follow-up entry
+  below counts the three retiring judge digests again at the stamped
+  instant.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the four
+  digests this label blesses, and **6029** files there carry a
+  `process_version` stamp.
+
+  **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
+
+  | Predictor | Label | Opens | Closes |
+  | --- | --- | --- | --- |
+  | `claude-trial` (`2f022331…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | open (unchanged) |
+  | `codex-trial` (`db9f38bd…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | this label's instant (was open) |
+  | `gemini-trial` (`18ea23c9…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | open (unchanged) |
+  | `codex-trial` (`25263792…`) | `ai-watchlist-v2` | this label's instant | open (new) |
+
+  The registry holds 59 windows where it held 58, four of them the
+  `ai-watchlist` slice's. The SCOTUS docket's 55 are untouched.
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run fedcourts process-digest --all` prints
+    `ai-watchlist-v2` beside all six trial actors (the label a cell is
+    stamped with, not the label that blessed its digest), the four new
+    digests above for `codex-trial` and the three trial judges, the other
+    two byte-equal to the *Before* column, and the six SCOTUS rows as they
+    read before the carrying merge;
+  - `jq '.labels[] | select(.label == "ai-watchlist-v2")'
+    src/fedcourtsai/process_registry.json` on `main` shows the carrying
+    merge's hash and committer time;
+  - on the first `codex-trial` cell after the carrying merge,
+    `prediction.json` carries `"model": "gpt-6.3-astra"` with the digest
+    above and `usage.json` lists `gpt-6.3-astra` alone in `served_models`,
+    and its `retrieval_log.json` holds tool calls;
+  - `uv run fedcourts predict-plan` on `main` after the carrying merge owes
+    no `codex-trial` cell on an event that already holds one;
+  - on the first trial grading, whenever a trial event resolves, each trial
+    judge's cell holds a `retrieval.md`.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  ai-watchlist-v1 --successor ai-watchlist-v2` finds no closed
+  `ai-watchlist-v1` window while the close is pending, so it is run once
+  the carrying merge has stamped the registry, and a dated follow-up entry
+  quotes it, with the count of files naming the three retiring judge
+  digests at the stamped instant, before any `ai-watchlist-v1` Codex window
+  figure is quoted anywhere. Its split-event line will print 0 whatever
+  happened and is not a count of mixed-model events: only `codex-trial`'s
+  window closes, a predictor holds one counted cell an event, and the open
+  claude and gemini windows run beside both Codex windows. The figure that
+  counts them is the closed `ai-watchlist-v1` `codex-trial` line's events
+  pending at its close, each an open event whose counted Codex forecast is
+  a `gpt-6.2-astra` one. The reverse case, an event whose `ai-watchlist-v1`
+  Codex attempt failed or never ran and whose Codex cell is then a later
+  `gpt-6.3-astra` one beside earlier claude and gemini cells, is in the
+  successor-counted line's four buckets, which that entry quotes too.
