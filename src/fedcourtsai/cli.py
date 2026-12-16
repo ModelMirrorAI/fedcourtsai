@@ -276,6 +276,7 @@ from .leaderboard import (
     entry_name,
     evaluator_agreement,
     leaderboard_set_aside_sensitivity,
+    merits_forecasts,
     set_aside_record,
     skill_components,
     vote_scores,
@@ -11949,6 +11950,9 @@ def leaderboard(
     # complete vote record: what `mean_vote_accuracy` averages, counted as
     # `vote_cells_scored`.
     votes = vote_scores(over, settings.data_root)
+    # Each merits cell's scored prediction and outcome: what the mean-of-engines
+    # reference line on a merits stage block's paired figure is taken over.
+    merits = merits_forecasts(over, settings.data_root)
     # Each cell's side of every harness boundary that admits it, by ancestry of
     # its `pipeline_sha` in this checkout (full history required); frozen builds
     # only, since only a pooled frozen figure lists the boundaries.
@@ -11971,6 +11975,7 @@ def leaderboard(
             superseded_gradings=run.superseded,
             facts=facts,
             vote_scores=votes,
+            merits=merits,
             cell_windows=run.cell_windows,
             boundaries=boundaries,
             provisioning=provisioning,
