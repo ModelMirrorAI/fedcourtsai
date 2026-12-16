@@ -1056,7 +1056,7 @@ jobs:
           require-rules: "true"
           codex-output-dir: data/cases/${{ matrix.court }}/${{ matrix.docket }}/events/${{ matrix.event_id }}/evaluations/${{ matrix.evaluator_id }}
 
-      # The cells' federated sign-in, where the bound environment holds the
+      # The cells' federated sign-in, which reads the bound environment's
       # OpenAI federation variables (the predict cell's step carries the
       # rationale in full).
       - name: Sign Codex in by workload identity

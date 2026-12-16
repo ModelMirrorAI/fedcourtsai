@@ -43,12 +43,9 @@ runbook, [docs/security.md](docs/security.md).
   replays and the integration suite's engine-smoke cascade — federate the same
   way, from a token file the `claude-federation` composite keeps fresh, and
   its bare-CLI Codex cells sign in through the same federated proxy as the
-  codex-action cells wherever the environment federates Codex, holding the
-  key only where it does not. The
-  engines this repo drives directly — Gemini everywhere, and Codex
-  in the back-test and the integration suite's engine smoke in an environment
-  that does not federate it — are the
-  exception: their key is a scoped step env on the agent
+  codex-action cells, holding no key. Gemini, which this repo drives
+  directly everywhere, is the
+  exception: its key is a scoped step env on the agent
   step, so the control there is the Gemini
   CLI's own sanitizer, which strips every env var it has not been asked to
   allowlist and **refuses to allowlist** any name matching
@@ -183,10 +180,10 @@ runbook, [docs/security.md](docs/security.md).
   closed: a hit, a misconfigured scan, or a kept entry that is not a regular
   file withholds the artifact while the run's report still lands. Two gaps in
   that gate are accepted rather than closed. The scanner runs from the
-  checkout the cells held, with all three engine keys in its environment, so
+  checkout the cells held, with the Gemini key in its environment, so
   its import path is not a fresh tree; and a process a cell left behind can
   swap a scanned file before the upload step reads it. Neither reaches a
-  credential a cell lacked: a replay cell's parent carries those keys and the
+  credential a cell lacked: a replay cell's parent carries that key and the
   job's read-only corpus credentials throughout (the same-user residual in
   [docs/security.md](docs/security.md)), and the cell holds web tools under
   the replay contract, so it already has egress. What the gaps defeat is the

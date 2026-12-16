@@ -4026,6 +4026,7 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
                 assert len(signed_in) == 1, f"{where}: no single federated sign-in precedes it"
                 ((at, sign_in),) = signed_in
                 assert sign_in.get("env") == CODEX_FEDERATION_ENV, where
+                assert "continue-on-error" not in sign_in, where
                 assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), where
                 setup = steps[at - 1]
                 assert setup.get("uses") == "./.github/actions/codex-user-setup", where
@@ -4063,6 +4064,7 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
         ]
         assert sign_in["uses"] == "./.github/actions/codex-federation", name
         assert sign_in.get("env") == CODEX_FEDERATION_ENV, name
+        assert "continue-on-error" not in sign_in, name
         assert sign_in["with"] == {"cli-prefix": f"${{{{ steps.{cli_id}.outputs.prefix }}}}"}, name
         assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
         [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
@@ -4086,7 +4088,9 @@ def test_no_workflow_or_action_names_the_openai_key() -> None:
     as an environment name, so there is none for an environment to hold and no
     sign-in a Codex step could take in place of the federated one."""
     for path in [*sorted(WORKFLOWS.glob("*.yml")), *sorted(ACTIONS.rglob("*.yml"))]:
-        assert "OPENAI_API_KEY" not in path.read_text(), path.name
+        text = path.read_text()
+        assert "OPENAI_API_KEY" not in text, path.name
+        assert not re.search(r"secrets\.[A-Z0-9_]*(OPENAI|CODEX)", text), path.name
 
 
 def test_the_codex_sign_in_fails_without_its_variables() -> None:
@@ -6136,8 +6140,8 @@ def test_the_merits_forecasts_leave_without_their_record_and_only_after_a_scan()
     provisioned record holds stored snapshot and document text, which never
     leaves the runner: the kept tree is the harness's allowlist, so the upload
     reads it and nothing else, and refuses a tree holding anything but regular
-    files and directories. The cells ran with the engine keys in their
-    environment and wrote free text, so the upload waits on a scan for the keys
+    files and directories. The cells ran with their engine's credential in
+    reach and wrote free text, so the upload waits on a scan for the key
     and for credential shapes, and a fault there withholds the forecasts
     without failing the job that hands off the report."""
     steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]

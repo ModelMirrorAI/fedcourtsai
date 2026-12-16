@@ -30,8 +30,7 @@ description: >-
   The sign-in reads the bound environment's three federation variables,
   passed in this step's env: the provider, the service account and the
   audience. With all three it starts the proxy or fails the job; with any of
-  them missing it fails the job too. No caller holds an OpenAI key, so there
-  is nothing a proxy that does not start could be replaced by.
+  them missing it fails the job too: no caller has another sign-in.
 
   The job needs `id-token: write`. The request credential GitHub gives the job
   for minting OIDC tokens goes to the proxy on stdin and is taken out of its

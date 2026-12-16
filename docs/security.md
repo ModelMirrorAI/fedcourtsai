@@ -1840,7 +1840,7 @@ among them, and which dies with the job. And any process on the runner can
 call the proxy's port, the back-test's Claude and Gemini cells included:
 that is OpenAI spend on the mapped service account and nothing else.
 
-**What still holds a key.** No environment and no workflow. The runner seam
+**What holds a key.** No workflow reads one, so no environment needs one. The runner seam
 keeps its key path for a run outside the workflows, where a developer
 supplies a key of their own (*Local iteration* in `docs/cli.md`).
 

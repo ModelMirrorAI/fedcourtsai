@@ -1247,9 +1247,10 @@ jobs:
       # the settled open-event case (a resolved event would also replay
       # evaluator cells — the input description says so). A trial rehearsal
       # is one predict cell and nothing else: its event is open, so no
-      # evaluator runs. The engine keys
+      # evaluator runs. The engine credentials
       # resolve from the deployment environment like every other secret, so a
-      # dispatch naming an environment without the keys gets an empty key and
+      # dispatch naming an environment without them gets an empty key or a
+      # refused sign-in and
       # the cell fails closed regardless of step ordering. Output lands only in the
       # runner's throwaway checkout.
       # The Claude cell signs in the way the back-test's do, by federation
@@ -1749,7 +1750,7 @@ jobs:
           require-rules: "true"
           codex-output-dir: data/cases/${{ steps.repro.outputs.court }}/${{ steps.repro.outputs.docket }}/events/${{ steps.repro.outputs.event }}/evaluations/${{ steps.repro.outputs.evaluator }}
 
-      # The cells' federated sign-in, where the bound environment holds the
+      # The cells' federated sign-in, which reads the bound environment's
       # OpenAI federation variables (the predict cell's step carries the
       # rationale in full).
       - name: Sign Codex in by workload identity
@@ -2240,7 +2241,7 @@ jobs:
           grant-workspace-read: "true"
           require-rules: "true"
 
-      # The cells' federated sign-in, where the bound environment holds the
+      # The cells' federated sign-in, which reads the bound environment's
       # OpenAI federation variables (the predict cell's step carries the
       # rationale in full).
       - name: Sign Codex in by workload identity
