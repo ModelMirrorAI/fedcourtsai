@@ -109,6 +109,13 @@ case at the Supreme Court, and forecasts in the feed) rank after these four.
 The mid-Term release reads the ledger as it stands and needs none of the
 scaling steps.
 
+The cert stage is narrowed over the same period: the salience gate's
+capacity is 6 petitions a regular conference and 12 the long conference
+([salience.md](salience.md), *Capacity `N`*), half of what milestone 1 was
+reached at. The merits stream sits outside that gate, so the narrowing
+removes no merits forecast, and the interim reserve is a quota of its own
+beside the capacity.
+
 The reason for holding is that scale would not add to what the merits part of
 that release can say, and that part carries the evidence item 3 describes.
 The merits stream forecasts every plenary grant in predict scope, at each
