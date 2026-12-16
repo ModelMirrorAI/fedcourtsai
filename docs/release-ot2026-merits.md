@@ -5,9 +5,10 @@ project's end-of-Term release. [milestones.md](milestones.md) calls that
 release Release 4, the end-of-Term retrospective, once the OT2026 merits
 docket resolves (about June–July 2027). The release's cert retrospective has
 its own sections and is outside this document. This document defines when
-the merits part is done. It is written before any merits outcome exists, so
-the claims are bounded by the process rather than by what the numbers turn
-out to be.
+the merits part is done. It was written before any merits outcome existed,
+and what it leads with was registered after the first forecast case was
+decided and before every other, so the claims are bounded by the process
+rather than by what the numbers turn out to be.
 
 It follows the conventions of the long-conference write-up,
 [release-ot2026-long-conference.md](release-ot2026-long-conference.md) (*How to
@@ -40,10 +41,12 @@ command can be run from any checkout with the corpus pulled, or read in place
 with `--corpus-backend ranged`.
 
 **Timing.** A merits figure needs decided merits cases, and the Court decides
-most argued cases between January and June. Before the end of the Term, the
-only merits evidence is retrospective (section 8). The mid-Term release
-carries no merits figure: it may state the coverage census of section 1 and
-nothing scored or graded from the merits stream.
+most argued cases between January and June. Until enough of them are decided
+to clear the floors below, the merits evidence a write-up can quote is
+retrospective (section 8). The mid-Term release's write-up quotes no merits
+figure: it may state the coverage census of section 1 and nothing scored or
+graded from the merits stream. The committed boards print their merits
+blocks at any count; the rule binds what a write-up quotes.
 
 ## The registered question and order of evidence
 
@@ -51,7 +54,8 @@ What the merits part asks, what it leads with, and the order its evidence is
 read in are registered in [freeze-record.md](freeze-record.md) (*The
 end-of-Term merits release: its question, its lead and its order of
 evidence*), in an entry that lists the merits events already resolved when it
-landed. This section restates that entry and adds nothing to it.
+landed. This section restates that entry, with pointers to the sections
+below.
 
 **The question.** Do the models' forecasts of the Court's merits decisions
 carry case-specific information beyond the Court's ordinary alignment, at the
@@ -63,10 +67,25 @@ level of votes, authorship and grounds?
    `mean_vote_accuracy` is read beside `unanimity_vote_accuracy` and
    `majority_alignment_vote_accuracy`, and the figure the release leads with
    is `vote_accuracy_lift` over the stronger of the two, with the
-   `vote_events_scored` decisions it rests on. The lead rests on those two
-   coding-free floors alone. The coded baselines are a labelled supplement
-   beside it, stated with their `alignment_fit_replay_share`, and are never
-   the floor the lead is read against.
+   `vote_events_scored` behind it. It is read on one cell of the board and no
+   other:
+   - the `merits@grant` stage block, the earliest moment and the one every
+     forecast case holds; `merits@briefed` and `merits@argued` are stated
+     beside it, never pooled with it or with each other, and never in its
+     place, since the three moments cover largely the same decisions;
+   - the **forward** stratum, over counted cells, at the board's default
+     process scope, pooled across windows;
+   - the **paired** events (`paired.entries[].forward`), the events on which
+     every predictor holds a counted, graded forward cell;
+   - **every predictor's** lift, in the order `claude-baseline`,
+     `codex-baseline`, `gemini-baseline`, each beside its own floors. The
+     stronger floor is chosen on each predictor's own gradings, so it can
+     differ between them.
+
+   The lead rests on those two coding-free floors alone. The coded baselines
+   are a labelled supplement beside it, stated with the
+   `alignment_fit_replay_share` of the fits they read, and are never the
+   floor the lead is read against.
 2. **Beside it: the outcome record** (sections 3 and 4). The binary judgment
    claim per moment against the merits base rate, with calibration. It is the
    axis public crowds and published model studies already forecast, and it is
@@ -77,30 +96,42 @@ level of votes, authorship and grounds?
    (section 7). The forecast-document grade and the `semantic-v1` grades, each
    under its existing reading rule.
 
-**Floors.** Each is a count of distinct decided events, not of cells or
-gradings, taken on the stratum the figure is read on. Below its floor a
-figure is published as coverage only: its counts are stated and no accuracy,
-lift, skill or mean grade is.
+**Floors.** Each is a count on the stratum the figure is read on, never of
+cells or gradings. The board counts a decided docket at a moment, so a
+consolidated decision counts once for each of its dockets and a floor of 20
+can be fewer than 20 argued cases; the write-up states the argued-case count
+beside it once the aggregation section 1 owes exists. Below its floor a
+figure is quoted as coverage only: the write-up states its counts and no
+accuracy, lift, skill or mean grade. The floors bind what the write-up
+quotes, not what a board prints.
 
 | Evidence | Floor |
 |---|---|
 | Vote accuracy, its floors and the lift | 20 `vote_events_scored` |
 | The coded baselines | 20 `alignment_score_events` or `alignment_vote_events`, each for its own figure |
-| The binary judgment claim, per moment | 20 scored events at the moment |
-| Each authorship claim | 20 events on which the claim resolved and its baseline was defined |
-| The forecast-document grade and the semantic grades | 10 graded events, beside each rule's own conditions |
+| The binary judgment claim, per moment | 20 `events_scored` on the forward stratum |
+| Each authorship claim | 20 dockets on which the claim resolved and its baseline was defined, a count the claim-score coverage section 3 owes will report |
+| The forecast-document grade | 10 distinct `cases`, beside the board's own minimum of cells |
+| The semantic grades | the summary's own minimum of graded units, and 10 distinct cases, a count that is owed |
 
-**If the lead is under its floor.** The release leads with the coverage
-census of section 1 and the outcome record, says in its first paragraph that
-the vote evidence is below its floor and by how many decisions, and reports
-the vote counts as coverage.
+**If the lead cannot be read.** Where a predictor's `vote_events_scored` is
+under the floor, or its lift is null because a grading lacks a floor, the
+write-up says which, for that predictor, in the place its lift would stand.
+Where that is so for every predictor, the release leads with the coverage
+census of section 1 and the outcome record, and says in its first paragraph
+why the vote evidence is not read and how far it falls short.
 
-**The null result.** If `vote_accuracy_lift` is zero or negative, or its
-interval includes zero, the release says so in the place the lead would
-stand, at the same prominence, before any other merits figure. The interval
-is taken over decisions, the unit `vote_events_scored` counts, since a
+**The null result.** For each predictor whose `vote_accuracy_lift` is zero
+or negative, or whose interval includes zero, the release says so beside
+that predictor's figure. Where that is so for every predictor, the first
+sentence of the merits part says no predictor's vote forecast beat the
+stronger floor, before any other merits figure.
+
+**The interval.** A 95% percentile interval from 10,000 bootstrap resamples
+of argued cases, consolidated dockets drawn together, per predictor on the
+lead's cell, with the stronger floor chosen again inside each resample. A
 decision's votes are clustered and a panel grades one prediction more than
-once.
+once, so no smaller unit is resampled.
 
 **Public reference lines.** The release prints a public crowd's or a
 published model's forecast of the outcome binary beside the models' only
@@ -109,9 +140,12 @@ covers, in a committed file no cell or contest step reads. It is stated on
 the overlapping cases only, as a description, and enters no skill figure and
 no board. Where no such capture exists the release says so in one sentence.
 
-**The peer-priced pilot.** Its figures appear only if the pilot ran on a case
-set fixed before its decisions, and then as advisory. Otherwise the release
-states that it did not run.
+**The peer-priced pilot.** A proposed claim family in which a forecast's
+stated propositions about the opinion are priced against the other
+predictors' propositions on the same case. It is designed and not built or
+registered. Its figures appear only if a pilot ran on a case set fixed before
+those cases' decisions, and then as advisory. Otherwise the release states
+that it did not run.
 
 **What the evidence bears on.** The release measures how far model analysis
 of the Court's hardest cases tracks what the Court then does. That bears on
@@ -211,8 +245,8 @@ pooled strictly-prior merits base rate (`merits_base_rate`), which is defined
 only where at least `MERITS_BASE_RATE_MIN_PARSED` parsed judgments pool
 ([decision-model.md](decision-model.md)).
 
-The figure is stated **per moment**, because `merits@grant` and
-`merits@briefed` are separate populations and a skill figure means something
+The figure is stated **per moment**, because `merits@grant`,
+`merits@briefed` and `merits@argued` are separate populations and a skill figure means something
 only within one. For each moment and each predictor, the write-up states:
 
 - n, the number of counted cells;
@@ -234,8 +268,8 @@ denominator.
   ‹cert_order_excluded› order-riding rows removed.
 - *Per-cell scores:* the `stamp-cell` Brier and skill on each graded merits
   evaluation.
-- *The per-moment figures:* the leaderboard's `merits@grant` and
-  `merits@briefed` stage blocks. The leaderboard keys its non-cert stages
+- *The per-moment figures:* the leaderboard's `merits@grant`,
+  `merits@briefed` and `merits@argued` stage blocks. The leaderboard keys its non-cert stages
   `<stage>@<moment>`, so these blocks appear once a merits evaluation exists.
 
 **Owed:**
@@ -344,8 +378,8 @@ gradings, each beside the forecasts' figure on those gradings:
 `alignment_fit_replay_share` of the fits they read (*The coded baselines on
 the board*, same doc).
 
-**Owed:** an interval for `vote_accuracy_lift`, resampled over decisions,
-with its method stated before it is run on the Term's outcomes.
+**Owed:** the command that prints the registered interval for
+`vote_accuracy_lift` (*The interval*, above).
 
 **Authorship.** For each predictor and each merits moment, the write-up
 states the `majority-author` and `separate-writers` claim scores against
@@ -353,7 +387,14 @@ their strictly-prior baselines
 ([outcome-decomposition.md](outcome-decomposition.md), *The authorship
 claims*), with the count of events on which each claim resolved and its
 baseline was defined, and the count it was masked on. They are reported
-beside the binary claim and enter no total.
+beside the binary claim and enter no total. A cell stamped under a process
+label before `proc-v12` was asked the predecessor set and carries no
+authorship row: it is counted as not asked, never as masked.
+
+**Owed:** the census of stamped outcomes masked for an unclassified or
+disagreeing decision method, by stamped kind, which
+[outcome-decomposition.md](outcome-decomposition.md) (*The authorship
+claims*) requires before any `majority-author` figure is quoted.
 
 **Terminations.** The write-up also covers the forecast merits events that
 ended without a disposition: a voluntary dismissal, dismissal as moot,
@@ -445,7 +486,9 @@ where the item allows that.
 | Merits stage reading rule, accuracy floor and merits claim-score coverage | 3 | 2027-02-28 |
 | Merits calibration (or a stated absence) | 4 | 2027-04-30 |
 | Smoothing rule, only if a cut is published | 5 | Before the cut's first counted outcome |
-| An interval for the vote lift, over decisions | 6 | 2027-02-28 |
+| The command for the vote lift's registered interval | 6 | 2027-02-28 |
+| Census of outcomes masked on decision method, before any author figure | 6 | 2027-03-31 |
+| Distinct-case count for the semantic grades | 7 | 2027-03-31 |
 | Terminal record for terminated merits events | 6 | 2027-03-31 |
 | The report of a merits replay run | 8 | 2027-05-31 |
 | Public summary | 11 | 2027-06-30 |
