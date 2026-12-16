@@ -3031,7 +3031,10 @@ the rendered table) and
   fill is a functional of the replayed cohort**, which holds each stored
   petition once, and each cell's `largest_weighted_cohort` is a row count:
   the most rank-fill candidates any one cohort holds, the figure to read
-  against the capacity beside `capacity_bound_cohorts`. Read the provenance mix before the rates: a `truncated`
+  against the capacity beside `capacity_bound_cohorts`. The report records no
+  capacity: its cells were cut at the `salience` caps in `config/tracking.yaml`
+  at the commit that wrote the file, which can differ from the caps shipped
+  now, so read the caps from that commit. Read the provenance mix before the rates: a `truncated`
   projection cannot detect an entry back-filled later but dated earlier (an
   accepted residual a `dated` snapshot does not carry), and the blind causes
   read differently under recall — `blind-no-moment` is a faithful gate miss

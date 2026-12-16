@@ -542,12 +542,14 @@ salience:
   # the resolution cutoff.
   #
   # The shipped cap is half that, 6: the rank fill is the part of the cert
-  # program the cap prices, so it halves, and the carve-outs, which ride above
-  # the cap and supply most of the grant coverage, are untouched. It costs
-  # coverage on the rank fill, and the committed replay
-  # (metrics/salience-replay.json) states its figures at whichever caps it
-  # last ran under, so read its capacity before quoting a figure against this
-  # value. Raise both caps as funding lifts, keeping the ratio below.
+  # program the cap prices, and it falls to between half and all of what it
+  # was (a cohort the cap of 12 bound gives up half its fill, a smaller one
+  # less), while the carve-outs, which ride above the cap and supply most of
+  # the grant coverage, are untouched. It costs coverage on the rank fill.
+  # The replay figures above are at caps of 12 and 24; the report
+  # (metrics/salience-replay.json) records no capacity, so a figure quoted
+  # from it is dated against this value's history. Raise both caps as funding
+  # lifts, keeping the ratio below.
   per_conference_capacity: 6
   # The Term's opening conference clears the summer backlog at once — ~180
   # petitions against a regular conference's ~34 — so it carries a larger cap.

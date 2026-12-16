@@ -304,7 +304,8 @@ choice of weekly pace, not an interval: the first relists (15 of the 17 came
 in one week) may be start-up fill, and a full Term on the ledger settles it.
 Every count in this paragraph was taken under per-conference caps of 12 and
 24. The caps are 6 and 12, and the pace under them has not been measured;
-the rank fill is the only part of these counts the caps bound.
+the caps bound the rank fill and, through it, the later cert moments its
+petitions reach.
 
 | | Monthly | Yearly |
 |---|---:|---:|

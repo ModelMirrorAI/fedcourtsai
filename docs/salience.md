@@ -1981,9 +1981,9 @@ petitions to the state its docket disclosed at a chosen cutoff
 — petition **arrival**, the **first distribution**, or the **last
 pre-resolution distribution** — and runs the same selection core the live pass
 runs (`plan_cohorts`) over the projection, into `metrics/salience-replay.json`.
-The replay reads no stored snapshots and passes the core no reserve release,
-so where the live pass freed an interim reserve slot because the occupant's
-stored docket read as disposed, the replay does not reproduce that fill.
+The replay reads no stored snapshots and projects no applications; the
+interim reserve takes nothing from a cohort's fill, so the replayed cert
+selection does not depend on it.
 
 The projection layer (`fedcourtsai.pipeline.asof`) is the honesty mechanism:
 time-invariant identity (docket number, fee class, originating court, sampling
@@ -2026,10 +2026,13 @@ model-spend envelope at its basis of about $16 per fully predicted event
 for the long conference** (double, because that one cohort clears the summer
 backlog at once). The caps are sized to **bind**. The gate replay's figures
 below (`metrics/salience-replay.json`, sal-v1, OT2022–24) were measured at
-twice those caps, **12 and 24**, and none has been re-measured at 6 and 12:
-they bound the shipped caps from above, since a smaller rank fill selects a
-subset of a larger one's picks in each cohort and leaves the carve-outs as
-they are. At the `distribution-1` cutoff each Term's observable rows average ~36–39
+twice those caps, **12 and 24**, and none has been re-measured at 6 and 12.
+A smaller rank fill selects a subset of a larger one's picks in each replayed
+cohort and leaves the carve-outs as they are, so at 6 and 12 the selected
+count, the rank fill, the selected grants and the recall are at most the
+figures below, the carve-out count is the same, the number of cohorts the cap
+binds is at least the figure below, and the grant rate among the selected is
+not bounded either way. At the `distribution-1` cutoff each Term's observable rows average ~36–39
 to a first-distribution cohort (the long conference's cohort included) against
 a cap of 12, and the cap binds **29 of each Term's 34–36 reconstructable
 first-distribution cohorts**; that early every observable row still reads
@@ -2520,7 +2523,7 @@ the ending band understates what a live application faces. Those are the same tw
 defects the cert program corrected, and the answers carry over: freeze the band as
 at prediction, and pool the rate over a risk set.
 
-**Predict scope is the substantive slice, funded by a bounded reserve inside
+**Predict scope is the substantive slice, funded by a bounded reserve beside
 `N`.** Only a substantive application
 (`interim_signals.is_predictable_application`) is ever predicted — the scope
 rules keep extensions and unreadable asks excluded, and the next run of the

@@ -26697,6 +26697,13 @@ freeze commit is recorded here.
     read carry no CVSG date, a score under the floor and no arrival event,
     which is the rank fill as nearly as the stored row shows it; 16 are on
     petitions that hold an arrival event; and 1 is at or above the floor.
+    The read does not test the federal-petitioner carve-out itself and
+    relies on such a petition holding an arrival event.
+  - By that split the rank fill's share of the first-distribution cost is
+    about 55 of 72, some $555 of the $726.03. A cohort the cap of 12 bound
+    gives up half its fill and a smaller one less, so the change removes at
+    most about half of that, before the later cert moments those petitions
+    would have reached. No expected saving is registered.
   - Recorded cell cost (`estimated_cost_usd`) on cells stamped from
     2026-12-01 through `2026-12-16T03:03:17Z`: $1,140.65 over predict cells
     and $805.27 over evaluate cells, $1,945.92 in all. Of that, $726.03 is
@@ -26723,18 +26730,26 @@ freeze commit is recorded here.
   selection pass after the carrying merge is filled to 6, and one filled
   before it to 12, less the reserve slots then in use. A count or a share
   stated over selected petitions, or over the rank fill, names which caps
-  its cohorts were filled under where it spans both. A skill figure read
-  within a salience band against that band's base rate is not re-based by
-  the change, since the band and its rate are properties of the petition and
-  not of the cap. The gate replay's committed figures
-  (`metrics/salience-replay.json`) were measured at caps of 12 and 24 and are
-  not re-measured here; a smaller rank fill picks a subset of a larger one's
-  picks in each replayed cohort and leaves the carve-outs alone, so those
-  figures bound the new caps' from above. The selection-recall alarm's
+  its cohorts were filled under where it spans both. The band rate a cert
+  cell is scored against does not move: it is a property of the petition's
+  band over prior Terms, not of the cap. The cells scored within a band do
+  move: the rank fill orders a band's petitions by score, so after the
+  change they are a narrower top-ranked slice of it. A within-band figure
+  that spans the change therefore names both caps, and a pooled forward
+  figure moves with the band mix, which shifts toward the carve-outs, and is
+  read on the per-band cut (`metrics/README.md`). The gate replay's
+  committed figures (`metrics/salience-replay.json` as written at
+  `d3fdce3ec`) were measured at caps of 12 and 24 and are not re-measured
+  here. A smaller rank fill picks a subset of a larger one's picks in each
+  replayed cohort and leaves the carve-outs alone, so at the new caps the
+  selected count, the rank fill, the selected grants and the recall are at
+  most those figures, the carve-out count is the same, the count of cohorts
+  the cap binds is at least that figure, and the grant rate among the
+  selected is not bounded either way. The selection-recall alarm's
   threshold (`pipeline.unforecast.RECALL_ALARM_BELOW`, 0.70) was set under
   the replay's recall at a cap of 12 and is left where it is, so it can now
-  fire on the cap's own cost; re-setting it waits for a replay at the new
-  caps.
+  fire on the cap's own cost. Re-setting it waits for a replay at the new
+  caps, and until then a recall alarm is read against this entry.
 
   **Not in this entry.** Whether the call-for-response and first-relist
   re-forecasts and the arrival draw continue is a separate choice, and a
