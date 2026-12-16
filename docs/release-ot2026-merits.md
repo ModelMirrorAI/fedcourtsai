@@ -152,6 +152,9 @@ of the Court's hardest cases tracks what the Court then does. That bears on
 how much weight AI assistance deserves on hard appellate questions. It is not
 a claim that a model could or should decide a case, and it does not transfer
 to trial-level work, where the task is finding facts.
+[related-work.md](related-work.md) sets the release beside the other published
+measurements of language models on judicial decisions and says what this
+record holds that they do not.
 
 ## 1. The covered population
 
