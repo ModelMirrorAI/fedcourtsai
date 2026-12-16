@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000163",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Provisioned docket, briefs and blinded retrieval logs",
+    "fedcourts statpack-at",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The single distribution and the verbatim docket order resolved the forecast timing.",
+    "The archived statpack distinguished prediction-time counts from the refreshed tables."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000110",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md",
+    "shell"
+  ],
+  "helpful": [
+    "statpack-at made it possible to check quoted base-rate figures against the build each candidate was placed against",
+    "the decided-docket snapshot settled the forecast documents' procedural-path claims"
+  ],
+  "gaps": [
+    "no staged copy of related-docket records (e.g. the companion's row), so a candidate's use of a companion's disposition can be checked only against its captured log"
+  ],
+  "notes": "Blinded staging outputs were large; reading them took several passes."
+}

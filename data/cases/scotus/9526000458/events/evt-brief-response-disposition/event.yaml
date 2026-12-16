@@ -6,7 +6,7 @@ event_id: evt-brief-response-disposition
 kind: brief
 moment: response-filed
 opened_at: '2026-10-13'
-resolved: false
+resolved: true
 schema_version: '1.0'
 stage: interim
 title: K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington

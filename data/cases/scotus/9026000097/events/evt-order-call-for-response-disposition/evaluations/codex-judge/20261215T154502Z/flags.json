@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000097",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "gemini-baseline bases its probability on zero amicus briefs at the August 21 date cutoff and a five-Term table attributed to the statpack. The staged docket dates seven briefs to August 19\u201320, and statpack-at resolves the run to build 7bcde3b105cb with nine prior Terms and different row values. These discrepancies affect the rationale grade. The log captures call outcomes only, so it cannot establish which values were displayed to the predictor.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

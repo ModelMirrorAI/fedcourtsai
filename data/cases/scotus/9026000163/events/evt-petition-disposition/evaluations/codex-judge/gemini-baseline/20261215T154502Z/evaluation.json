@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "A district-specific foreseeability requirement would affect where prosecutors can charge federal conspiracies that span several districts. The second question turns on the evidence linking the participants in this money-laundering scheme. The denial leaves the disagreement over venue in place."
+  },
+  "brier_score": 0.0025000000000000005,
+  "brier_skill_score": 0.06771555249851269,
+  "case_id": "scotus/9026000163",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.00018679668078848714
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.008,
+          "Jackson": 0.004,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.005,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00018679668078848714,
+    "total": 0.00018679668078848714
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:30:05.160247Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 26 forward run preceded the December 11 conference. The logged reads target the November snapshot, briefs, prior venue cases and corpus comparators. The calls have outcome-only capture, so the query text, timing and rationale support this assessment. Nothing in the rationale reports Almonor\u2019s December 14 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 14 docket entry reads \u201cPetition DENIED.\u201d The outcome records a standard denial. The docket records no intervening briefing or argument.",
+        "claim": "The Court will deny certiorari without further briefing or argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 24 distribution for the December 11 conference is the only one recorded. The next docket entry is the December 14 denial.",
+        "claim": "The petition will most likely be resolved at its first scheduled conference, with a single relist a secondary possibility.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Solicitor General filed the United States\u2019 opposition on November 4. The docket records no invitation and the outcome has no CVSG date.",
+        "claim": "The Court will issue no invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari on both questions. The order provides no evidence about which question or route the Court would have selected on a grant.",
+        "claim": "If the Court grants review, it will most likely order plenary review limited to the venue question.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 14 entry contains only the denial, and the outcome expressly records no noted dissent.",
+        "claim": "The denial will carry no noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:30:05.160247Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

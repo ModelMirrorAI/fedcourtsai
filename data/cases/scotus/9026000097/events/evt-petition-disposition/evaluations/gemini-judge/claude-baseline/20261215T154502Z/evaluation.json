@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Well-lawyered constitutional test case by the Institute for Justice, backed by seven cert-stage amicus briefs (including a 14-state coalition) and an August 20 Call for Response, asking whether the unconstitutional conditions doctrine extends beyond Free Exercise to Pierce substantive due process rights across secular and religious private schooling. Had certiorari been granted, the question could have significantly reshaped state special-education delivery and state anti-aid doctrines nationwide, but the underlying dispute was intertwined with Massachusetts statutory interpretation (ch. 71B) and off-site service logistics, and the Court denied review cleanly at its first post-BIO conference without relist or noted dissent."
+  },
+  "brier_score": 0.028900000000000006,
+  "brier_skill_score": -10.02159759768531,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.17,
+        "score": -0.026277875598899623
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.09,
+          "Barrett": 0.02,
+          "Gorsuch": 0.08,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.026277875598899623,
+    "total": -0.026277875598899623
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:24:53.396522Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode run executed on 2026-10-26, seven weeks before the 2026-12-14 cert denial. Retrieval stayed within provisioned case files and committed metrics/statpack.md (plus a CLI help/syntax check of fedcourts query), with no CourtListener or web queries; no outcome existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' and actual_granted=0 on 2026-12-14.",
+        "claim": "The Court will deny the petition for a writ of certiorari (P(grant) \u2248 0.17).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "snapshots/2026-12-14.json shows the BIO was filed November 10, 2026, the reply was filed November 23, 2026, and the petition was redistributed on November 24, 2026 for the December 11, 2026 conference (outcome.json signals.distribution_count=2), followed immediately by denial on December 14 without a post-BIO relist.",
+        "claim": "After the brief in opposition (due November 10, 2026) and the reply window, the petition is near-certain (~0.96) to be distributed again, most likely for a conference in early December 2026, without post-BIO relists on a denial path.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null and snapshots/2026-12-14.json shows no CVSG order.",
+        "claim": "A Call for the Views of the Solicitor General is unlikely (~0.05) because respondents are state officials administering a state special-education program.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false and snapshots/2026-12-14.json records a standard unexplained denial order on December 14, 2026.",
+        "claim": "On a denial, a separate writing is less likely than not (~0.18), so the order will most likely issue without a noted dissent or statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Because certiorari was denied without a separate writing (actual_granted=0, noted_dissent_from_denial=false), the conditional grant-route/scope and conditional dissent-author predictions were never tested by the outcome.",
+        "claim": "If granted, the Court would take the single question presented for plenary review rather than GVR or summary reversal (~0.05 conditional on grant); if a separate writing accompanied denial, it would most likely come from Justice Alito, Justice Gorsuch, or Justice Thomas.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261026T092709Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:24:53.396522Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

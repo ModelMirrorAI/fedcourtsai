@@ -1,0 +1,32 @@
+# Evaluation of `claude-baseline` — *Allison Nguyen v. Louisiana* (`scotus/9026000019`, `evt-petition-disposition`)
+
+## Outcome & Quantitative Summary
+
+This is a **cert-stage** evaluation (`stage: cert`, `moment: distribution`). On December 14, 2026, the Supreme Court denied certiorari in a standard order without noted dissent (`actual_disposition: "denied"`, `actual_granted: 0`, `noted_dissent_from_denial: false`), after two total distributions (`signals.distribution_count: 2` under `dist-v3`) and no CVSG (`signals.cvsg_date: null`).
+
+`claude-baseline` predicted `"denied"` (`granted: 0`) with a grant probability of `0.05`, yielding `correct = 1` and `brier_score = 0.0025`. As required on cert cells, `segment_base_rate`, `brier_skill_score`, `base_rate_basis`, and `claim_scores` are left to the harness stamp against the stamped segment base rate, and `vote_accuracy` and `semantic_grades` are omitted.
+
+## Assessment of `reasoning.md` (`reasoning_quality = 0.78`)
+
+`claude-baseline` produced a concise, well-calibrated, and epistemically honest rationale grounded accurately in the provisioned record and the placement-time statpack.
+
+1. **Base-rate discipline (verified against placement build `7bcde3b105cb`):** Checked via `uv run fedcourts statpack-at` against the placement-time build `7bcde3b105cb212283905eda17b827efc188e80c` (`sha256:84feb6798b6407fea2a17fed92c36d8a8db71d12850a967d840f018295ba4641`, distinct from the currently committed pack), `claude-baseline` accurately pooled the `sal-v4` `baseline` risk-set (`reached`) rate across all nine strictly-prior Terms (OT2017–OT2025) and cross-checked the paid-segment relist and no-CVSG cuts from that build without conflating terminal cuts with the prospective risk set.
+2. **Accurate record reading and vehicle diagnosis:** Every factual statement about the docket and appendix in `reasoning.md` was accurate. Working before Louisiana's Brief in Opposition was filed, `claude-baseline` caught the single biggest jurisdictional hazard in `appendix.txt` — that the Louisiana Fifth Circuit affirmed the conviction but **remanded for resentencing** (`App. 40a–42a`), inviting a finality objection under 28 U.S.C. § 1257 — alongside the discretionary law-of-the-case disposition below (`App. 39a–40a`) and the thinness of the petition's three-page argument and fact-laden question presented. Balancing the upward signal of the September 9 Call for a Response against those vehicle defects to land at `P(grant) = 0.05` (right near the stamped segment base rate) showed strong quantitative judgment.
+3. **Epistemic candor vs. omitted legal research:** `claude-baseline` included a dedicated *"Where to discount me"* note candidly disclosing that it relied on unverified general legal recall rather than CourtListener lookups for both the state-court split around *Andersen* and a remembered Gorsuch writing on the petty-offense exception. That candor is a credit to the cell's integrity, though skipping available CourtListener research left two analytical gaps compared to `codex-baseline`: (a) `claude-baseline` did not examine *Andersen*, *Chavez*, or *Medhin* or notice that Louisiana's domestic-violence firearm disability (La. R.S. 14:95.10) is a ten-year bar rather than Nevada's lifetime state ban, nor did it note petitioner's felony-probation averment on the face of the bare trial-court Motion for Jury Trial (`App. 78a`); and (b) leaning on an unverified recollection of a prior Gorsuch petty-offense dissent led it to assign a relatively high `0.20` conditional probability to a dissent from denial (`Gorsuch: 0.16`) despite a pending resentencing remand that made the case an unattractive vehicle even for a separate statement.
+
+## Predicted reasoning (`predicted_reasoning_quality = 0.83`)
+
+`claude-baseline`'s forecast document (`predicted_reasoning.md`) was crisp, accurate on the pre-forecast posture, and borne out on every testable claim:
+
+1. **Denial at a December 2026 or early January 2027 conference (central, borne out):** Forecast that the Court would deny certiorari once the State's response was filed, most likely at a December 2026 or early January 2027 conference. Matched the November 6 BIO and December 14, 2026 denial following the December 11 conference.
+2. **One forced post-response redistribution and immediate first-conference denial with no further relist (central, borne out):** Correctly tracked the September 28 conference distribution, August 5 waiver, September 9 response request, and November 9 extension, and forecast exactly one forced redistribution after the response with no further conference relist (`signals.distribution_count: 2`, single post-BIO distribution on November 24 for December 11, denied December 14).
+3. **No CVSG (central, borne out):** Committed unequivocally to no CVSG in a state criminal prosecution where § 922(g)(9) is a collateral consequence rather than a federal party or regulatory dispute (`cvsg_date: null`).
+4. **Modal absence of a separate writing on denial (secondary, borne out):** Forecast most likely no separate writing (`noted_dissent_from_denial: false`), while hedging more heavily than the other forecasts toward a roughly one-in-five chance of a Gorsuch dissent or statement respecting denial.
+5. **Conditional grant scope and plenary route (unresolved):** Forecast plenary review over GVR or summary reversal on a generalized *Blanton* question if granted; untested given denial.
+
+With all four testable claims specific, accurately grounded in the docket timeline, and borne out — tempered only by the heavier one-in-five hedge on a Gorsuch dissent from denial — `predicted_reasoning_quality` is `0.83`.
+
+## Leakage & Big-Case Notes
+
+- **Leakage (`leakage_suspected = false`, `influenced_prediction = not_applicable`):** Forward cell executed October 29, 2026 while the case was genuinely open. Auditing all 18 logged tool calls (`result_capture_coverage: 1.0`, every call captured) confirmed reads of only prompts, schemas, committed statpack files, and the cell's provisioned record, plus four harmless corpus queries and zero CourtListener or web lookups.
+- **Big-case read (`evaluator_score = 0.35`):** While the underlying *Blanton* / § 922(g)(9) constitutional issue would carry substantial operational consequences for misdemeanor courts if ever taken on the merits, this thin, amicus-free petition suffered from severe finality and vehicle defects and ended in a routine post-BIO denial.

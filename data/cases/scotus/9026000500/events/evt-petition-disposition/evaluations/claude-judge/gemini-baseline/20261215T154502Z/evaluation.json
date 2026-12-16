@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "Fact-bound Title VII employer-notice dispute (student-on-teacher harassment at an alternative school) on a summary-judgment record, from an unpublished unanimous Fourth Circuit affirmance; response waived, no amici, no CVSG, denied at first conference without noted dissent. Stakes largely confined to the parties; a merits ruling on what counts as notice would have had modest reach in employment litigation."
+  },
+  "brier_score": 4.9000000000000005e-05,
+  "brier_skill_score": 0.9817272248289709,
+  "case_id": "scotus/9026000500",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.007,
+        "score": 0.0026377966807884876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.001,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.002,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026377966807884876,
+    "total": 0.0026377966807884876
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:52:40.315869Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction made 2026-12-03, eleven days before the 2026-12-14 denial. No retrieved_doc_date on or after resolution, no call touching data/qp-topics/, no query seeking this petition's disposition, and the reasoning treats the Dec 11 conference as still ahead. Result capture coverage is 0.0 (rows outcome_only/unobserved), so calls are graded on their queries: provisioned files, statpack, fedcourts queries on cited authorities, and two CourtListener opinion searches (Webster v. Chesterfield; Title VII student-teacher notice) aimed at the existence of a circuit split, not at this docket. None seeks the petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, resolved_at 2026-12-14, distribution_count 1.",
+        "claim": "The Court will dispose of the petition at the December 11, 2026 conference without further distribution or relist, by routine denial on the ensuing order list.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition denied, actual_granted 0.",
+        "claim": "Certiorari will be denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals: cvsg_date null.",
+        "claim": "The Court will not issue a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; votes empty.",
+        "claim": "An unsigned one-line denial with no noted dissent or statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; earns neither credit nor penalty.",
+        "claim": "If granted, plenary review on a narrowed QP is likelier than summary disposition, and the Court would likely vacate and remand under an objective totality-of-the-circumstances notice inquiry.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:52:40.315869Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

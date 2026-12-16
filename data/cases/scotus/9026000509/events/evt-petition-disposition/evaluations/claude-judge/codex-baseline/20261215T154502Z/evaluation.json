@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "Self-represented petitioner seeking fact-bound error correction of a summary judgment in a single-employee Title VII / section 1981 retaliation suit, plus a Rule 6(b) extension and a limitations ruling that does not change the result on the record's dates. Unpublished Fifth Circuit affirmance, no alleged split, no amicus, one respondent waived, denied on first conference without a response or a noted dissent. No significance beyond the parties."
+  },
+  "brier_score": 1e-06,
+  "brier_skill_score": 0.9996270862209994,
+  "case_id": "scotus/9026000509",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": 0.0026857966807884875
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.0002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 6e-05,
+          "Barrett": 3e-05,
+          "Gorsuch": 7e-05,
+          "Jackson": 0.00022,
+          "Kagan": 4e-05,
+          "Kavanaugh": 4e-05,
+          "Roberts": 2e-05,
+          "Sotomayor": 0.00028,
+          "Thomas": 0.00014
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026857966807884875,
+    "total": 0.0026857966807884875
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:57:01.082743Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward and the prediction was made 2026-11-25 on the 2026-11-25 snapshot, before the 2026-12-11 conference and the 2026-12-14 denial. Scanned the log and prose for this petition's own disposition surfacing as decided: none. No retrieved_doc_date on or after 2026-12-14; reasoning treats the conference as future. Most rows are unobserved inner calls of batched shell invocations (coverage 0.26), graded on their queries: provisioned record, statpack, a corpus citation lookup for 541 U.S. 369, CourtListener searches for the Fifth Circuit opinion (docket 25-11255, May 2026) and for Jones v. R.R. Donnelley, and a direct fetch of the Fifth Circuit's own posted May 11, 2026 unpublished opinion. All of that is the decision below or precedent, predating the event; disclosed in retrieval.md. Nothing queried reaches this petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.68,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, resolved 2026-12-14; docket entry 'Dec 14 2026 Petition DENIED.'",
+        "claim": "The Court will deny the petition after the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 1; single distribution on the decided docket.",
+        "claim": "Zero further distributions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "No call for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome noted_dissent_from_denial false.",
+        "claim": "No dissent or statement respecting denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; earns neither credit nor penalty.",
+        "claim": "If granted, the Court would narrow QP 1 to the reasonable-belief question and a summary reversal is likelier than plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:57:01.082743Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

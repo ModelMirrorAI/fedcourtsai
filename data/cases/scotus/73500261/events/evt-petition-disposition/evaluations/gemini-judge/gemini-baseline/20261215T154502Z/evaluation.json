@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Mandatory classroom Ten Commandments displays (H.B. 71) implicate a major national Religion Clauses question (Stone v. Graham after Kennedy v. Bremerton) across several states, but No. 25-1360 itself was a protective conditional petition by state officials who had already won vacatur of the preliminary injunction on ripeness grounds en banc, drew zero cert-stage amicus briefs, and ended in an unremarked cert denial without reaching the constitutional merits."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": -8.409039262719354,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.7,
+        "score": -0.43792241946088095
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.43792241946088095,
+    "total": -0.43792241946088095
+  },
+  "correct": 0,
+  "created_at": "2026-12-15T15:59:45.861518Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction recorded on 2026-10-06, over two months before the 2026-12-14 cert denial. All tool calls carry result_capture='unobserved' (0.0 coverage, standing telemetry shape for that engine); inspecting logged queries shows one pre-decision web search on the Fifth Circuit decision and local file/statpack reads, with no data/qp-topics/ access or outcome material. Hygiene discrepancy: retrieval.md lists 'fedcourts query (via statpack lookup)', whereas retrieval_log.json shows shell greps of metrics/statpack.md and no fedcourts query invocation.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.18,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records signals.distribution_count=3 (up from 1 at prediction time), reflecting redistributions on Nov. 4 and Nov. 24, 2026 following the Oct. 19 BIO.",
+        "claim": "The petition will record at least one further distribution (relist) after respondents' brief in opposition is filed in October 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition='denied' and actual_granted=0 on 2026-12-14; moreover, as cert-reply.txt (p. 1) confirms, the Roake plaintiffs filed no main petition for certiorari from the H.B. 71 judgment.",
+        "claim": "The Court will likely grant Louisiana's conditional cross-petition alongside the plaintiffs' main petition so that justiciability and ripeness are considered together with the First Amendment challenge to H.B. 71.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and the 2026-12-14 docket snapshot contains no CVSG entry.",
+        "claim": "No CVSG will be issued because the dispute involves state law and does not implicate federal administrative interests.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14 (actual_granted=0), so the conditional route upon grant was never tested.",
+        "claim": "Conditional on grant, plenary review rather than summary disposition is a near certainty given the gravity of the constitutional questions.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "No main petition on H.B. 71 was filed or granted, so the stated condition did not occur; on the Dec. 14, 2026 denial order itself, outcome.json records noted_dissent_from_denial=false.",
+        "claim": "Conditional on denying the cross-petition while granting the main petition, a dissent from denial by a conservative Justice is possible.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261005T231540Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:59:45.861518Z"
+  },
+  "reasoning_quality": 0.24,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

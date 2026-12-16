@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Underlying Sixth Amendment petty-offense question (whether federal 18 U.S.C. \u00a7 922(g)(9) or state domestic-violence firearm prohibitions render a six-month misdemeanor 'serious' under Blanton v. City of North Las Vegas) has real systemic reach for misdemeanor courts if ever granted and drew a Call for a Response. As an actual Supreme Court proceeding, however, Nguyen v. Louisiana was a low-to-moderate stakes cert petition: local trial counsel, zero amicus briefs, severe vehicle defects (a pending discretionary resentencing remand raising a 28 U.S.C. \u00a7 1257(a) finality obstacle, law-of-the-case disposition below and thin trial-level preservation, petitioner's existing felony probation status, and only a 10-year Louisiana firearm bar rather than Nevada's lifetime state ban in Andersen), and a routine summary denial at the first post-BIO conference with no relist and no noted dissent."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.089098288624602,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.0054778755988996175
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.011,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.002,
+          "Sotomayor": 0.009,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0054778755988996175,
+    "total": -0.0054778755988996175
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:13:32.123195Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-10-29 (run_id 20261029T212853Z), before the 2026-11-06 Brief in Opposition and 2026-12-14 denial. All 29 logged tool calls (result_capture_coverage 0.9286; two hosted web-search fetches of the 2019 Nevada Reports PDF for Andersen were unobserved) were audited: find explicitly excluded data/qp-topics/* via -not -path before opening files, corpus queries checked unrelated pre-2026 priors, and CourtListener/web lookups targeted only published authorities (Blanton, Baldwin, Nachtigal, Lewis, Andersen, Medhin, Strohson, Chavez) with no own-case disposition or post-cutoff outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', actual_granted=0, and noted_dissent_from_denial=false; the 2026-12-14 docket snapshot records a bare 'Petition DENIED.' order on Dec 14, 2026 with no written explanation or separate statement.",
+        "claim": "The Court will deny the petition for a writ of certiorari after receiving Louisiana's response, without a written explanation or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=2; the 2026-12-14 docket snapshot shows Brief in Opposition filed Nov 6, 2026, reply filed Nov 13, 2026, a single post-response distribution on Nov 24 for the Dec 11, 2026 conference, and immediate denial on Dec 14, 2026 with no further relists.",
+        "claim": "Following the September 9 response request and November 9 response deadline, the petition will be distributed once more after the response and any reply, with the modal path being one further distribution and immediate denial in December 2026 or January 2027 rather than multiple post-response conferences.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and the 2026-12-14 docket snapshot shows no Call for the Views of the Solicitor General.",
+        "claim": "The Court will not invite the Solicitor General to file a brief (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14, so conditional forecasts of plenary versus summary review and the narrowed Blanton question on grant were never tested by the outcome.",
+        "claim": "Conditional on a grant, the Court would likely order full briefing and argument rather than a summary cert-order disposition, taking a focused version of the Blanton firearm-disability jury-trial question.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:13:32.123195Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

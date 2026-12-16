@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "The dispute mattered directly to the employee who lost his job. The judgment turned on the evidence behind one workplace grievance. The proposed change in the limitations period would still leave the discharge claim late, and the appellate judgment announced no rule for other cases."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000509",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026707966807884877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026707966807884877,
+    "total": 0.0026707966807884877
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:57:58.767570Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward. All eight logged calls were captured on November 25. The candidate read the November snapshot and used a broad corpus query for recent denials. Its retrieval note identifies five unrelated rows, and its rationale treats the December conference as upcoming. The first disposing entry is December 14.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 24 docket entry distributed the petition for the December 11 conference. The next entry, on December 14, reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court would deny certiorari on the order list following the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The resolved outcome counts one distribution, the same one already on the docket on November 25. The docket runs from Local 745\u2019s waiver through distribution to denial without an intervening response request.",
+        "claim": "The Court would neither relist the petition nor call for a response from TForce.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records a null CVSG date, and the docket contains no invitation.",
+        "claim": "The Court would not invite the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. It selected no question for review and issued no merits disposition.",
+        "claim": "If the Court intervened, the \u00a7 1981 limitations question was the plausible issue and a summary disposition was more likely than plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 14 entry records only \u201cPetition DENIED.\u201d The outcome also records no noted dissent from denial.",
+        "claim": "The denial would draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:57:58.767570Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

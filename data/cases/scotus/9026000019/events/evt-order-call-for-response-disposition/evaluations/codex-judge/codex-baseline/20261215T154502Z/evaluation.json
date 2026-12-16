@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.43,
+    "notes": "A jury requirement could change how states try domestic-battery misdemeanors that carry firearm disabilities. The duration and source of the disability vary across jurisdictions. The denial left those differences in place."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.4917302908881815,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011777875598899618
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.02,
+          "Barrett": 0.008,
+          "Gorsuch": 0.04,
+          "Jackson": 0.012,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.003,
+          "Sotomayor": 0.012,
+          "Thomas": 0.045
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011777875598899618,
+    "total": -0.011777875598899618
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:05:15.741265Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward run preceded the December 14 denial. The logged case reads target the September snapshot and petition materials. The external queries concern Blanton and Andersen. The two hosted web-search results were unobserved, but their queries concern earlier authority. Neither the log nor the rationale refers to Nguyen\u2019s disposition as known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.91,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Louisiana filed its opposition November 6. Nguyen replied November 13. The December 14 docket entry says \u201cPetition DENIED.\u201d",
+        "claim": "The Court will deny certiorari after receiving Louisiana\u2019s response and allowing time for a reply.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 24 distribution for the December 11 conference was the second and last. The denial followed on December 14.",
+        "claim": "One more distribution is expected, with a decision on that cycle or one relist later, most likely between late October and December.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket proceeds from the state response and reply to distribution and denial. The outcome records no CVSG date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records only the denial, and the outcome records no noted dissent.",
+        "claim": "The most likely denial order will carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:05:15.741265Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

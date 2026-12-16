@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.24,
+    "notes": "If granted, the petition would have marked the Court's fourth 35 U.S.C. 314(d) judicial-review decision, testing whether an agency's refusal to adjudicate a mandatory section 312(a)(2) real-party-in-interest threshold condition is reviewable when the agency later concedes error. However, the USPTO's October 2025 de-designation of SharkNinja and restoration of Corning sharply curtailed prospective systemic impact, no circuit split or accepted cert-stage amicus briefs existed, neither time-bar nor estoppel was implicated below, and the petition was denied without noted dissent."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.4407690181725252,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0037778755988996182
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.0037778755988996182,
+    "total": -0.0037778755988996182
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:41:22.728160Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-10-06, over two months before the 2026-12-14 denial. retrieval_log.json (coverage 0.962) shows local reads excluding data/qp-topics/*, one general web search for Thryv/Cuozzo precedent, and one throttled CourtListener lookup for Thryv; no outcome material existed or was accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "After the Oct 28 federal BIO and Nov 12 reply, the Court denied certiorari on December 14, 2026 (outcome.json actual_disposition 'denied', actual_granted 0).",
+        "claim": "The Court will deny certiorari in November or December 2026 after the requested response briefing concludes, leaving the Federal Circuit ruling undisturbed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Directionally right that distribution_count rose past 1 without a post-conference relist streak, but the specific point call of one additional distribution missed the Dec 3 reschedule and Dec 7 third distribution (Nov 17 for 12/4 conference, Dec 3 Rescheduled, Dec 7 for 12/11 conference; distribution_count 3).",
+        "claim": "The petition will receive one additional distribution after briefing completes\u2014reflecting completion of briefing rather than multi-conference grant deliberation\u2014and then be denied.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and the United States filed a party brief in opposition on October 28, 2026.",
+        "claim": "The Court will not issue a separate CVSG because the United States is already a party respondent with a requested response outstanding.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false and the December 14, 2026 denial entry records no separate writing.",
+        "claim": "If review is denied, there will be no noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261006T142731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:41:22.728160Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

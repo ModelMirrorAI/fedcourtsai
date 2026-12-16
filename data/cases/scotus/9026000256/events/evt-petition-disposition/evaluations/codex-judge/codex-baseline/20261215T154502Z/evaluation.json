@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.74,
+    "notes": "Louisiana prescribes religious text for every public-school classroom. A decision on the Establishment Clause question could guide other states with similar mandates. Dier's judgment concerned the ripeness of one teacher's pre-enforcement challenge, and the dismissal without prejudice leaves room for a suit on a developed classroom record. The denial settled neither question nationally."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": -28.23644027364664,
+  "case_id": "scotus/9026000256",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.28,
+        "score": -0.07571320331921153
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.62,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.055,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.009,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.0008,
+          "Sotomayor": 0.012,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.07571320331921153,
+    "total": -0.07571320331921153
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:47:02.072328Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward run was on November 26. Its requests concerned Dier's November 24 reply, the pending companion petitions, Stone and the Arkansas litigation. Some individual call results were unobserved. The query targets, dated filings and rationale give no indication that Dier's December 14 denial surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 14 docket entry reads \u201cPetition DENIED.\u201d The order records no writing, and the outcome records no noted dissent.",
+        "claim": "The Court will deny Dier\u2019s petition without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 24 distribution for the December 11 conference was the only one. The next order denied the petition on December 14.",
+        "claim": "The Court will distribute Dier once more while considering the related petitions.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket proceeds from briefing and distribution to denial without an invitation to the Solicitor General, and outcome.json records a null cvsg_date.",
+        "claim": "The Court will not call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial at the first conference left no grant or remand to examine.",
+        "claim": "If Dier obtains review, the likeliest route is a hold followed by vacatur and remand in light of a related ruling.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The denial ended the case at the petition stage without a question set for argument.",
+        "claim": "If the case goes to argument, the Court will take the ripeness question as written.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:47:02.072328Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

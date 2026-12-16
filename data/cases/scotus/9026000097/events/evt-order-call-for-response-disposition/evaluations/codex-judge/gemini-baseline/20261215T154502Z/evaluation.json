@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.57,
+    "notes": "The site rule affects whether children can receive special-education services alongside their classmates. A ruling on the scope of Pierce could also affect how states attach conditions to existing benefits. The denial leaves the First Circuit\u2019s judgment in place and supplies no nationwide rule."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.3898077454568687,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.001022124401100382
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.005,
+          "Gorsuch": 0.04,
+          "Jackson": 0.005,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.005,
+          "Thomas": 0.07
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.001022124401100382,
+    "total": 0.001022124401100382
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:11:23.745027Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward log records call outcomes only. Its queries target the staged August record, lower-court docket 25-1417, other precedents and Foote (No. 25-77). The CourtListener call was logged as throttled. The rationale identifies Foote as a different petition and gives no indication that the December 14 disposition of this case was available.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 10 opposition and November 23 reply were followed by the second distribution on November 24.",
+        "claim": "The initial distribution will give way to redistribution after the opposition and reply.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The only post-response distribution set the December 11 conference. The next entry is the December 14 denial.",
+        "claim": "The Court will most likely deny review on the first post-response conference cycle.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the outcome gives no CVSG date.",
+        "claim": "The Court will proceed without a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied review and issued no merits ruling.",
+        "claim": "On a grant the Court would hear the single Pierce question on plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The order entry states only \u201cPetition DENIED.\u201d and the outcome records no noted dissent.",
+        "claim": "The most likely public disposition is an unsigned denial without separate comment.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:11:23.745027Z"
+  },
+  "reasoning_quality": 0.33,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
