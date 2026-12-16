@@ -26755,3 +26755,150 @@ freeze commit is recorded here.
   re-forecasts and the arrival draw continue is a separate choice, and a
   moment switched off moves the predict prompt and so rides a process label
   of its own.
+
+- **The end-of-Term merits release: its question, its lead and its order of
+  evidence; recorded 2026-12-16.** A registration of **reporting order and
+  reading rules** only. No predictor or evaluator digest, label, window or
+  counting instant moves, no harness boundary is registered, no committed
+  prediction or grading is de-counted or re-stamped, no scored value is
+  recomputed, and no figure is added to or removed from a board.
+  `docs/release-ot2026-merits.md` restates this entry at its head and is the
+  write-up it binds.
+
+  **Why now.** Which figure a release leads with, chosen after the figures
+  exist, is a forking path. Merits outcomes have begun to arrive, and most
+  of the docket is undecided.
+
+  **What preceded this entry.** Read from the committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`), by listing the event directories and
+  their `outcome.json` files; a count of files, not of counted cells. The
+  tree holds 108 merits events on Supreme Court dockets: 60 at the grant
+  moment (`evt-order-judgment`), 27 briefed (`evt-brief-judgment`) and 21
+  argued (`evt-argument-judgment`). Eleven carry an `outcome.json`:
+  - one forecast case, `scotus/73278510`, decided 2026-12-09 (`reversed`),
+    at all three moments, each holding committed predictions by the three
+    predictors;
+  - eight grant-moment events that hold no committed prediction:
+    `scotus/14557921`, `scotus/62608359`, `scotus/6350889`,
+    `scotus/69779623`, `scotus/72461101`, `scotus/72483576`,
+    `scotus/73265897` and `scotus/73281367`, with decision dates from
+    2018-06-18 to 2026-06-25.
+
+  So this entry follows the outcome of one forecast case and precedes every
+  other. No leaderboard merits block, vote figure, floor, lift, authorship
+  score or grade roll-up was read in writing it.
+
+  **The question.** Do the models' forecasts of the Court's merits decisions
+  carry case-specific information beyond the Court's ordinary alignment, at
+  the level of votes, authorship and grounds?
+
+  **The order of evidence.**
+  1. **The lead.** Per-Justice vote accuracy (`mean_vote_accuracy`) read
+     beside `unanimity_vote_accuracy` and `majority_alignment_vote_accuracy`.
+     The figure the release leads with is `vote_accuracy_lift` over the
+     stronger of those two, with its `vote_events_scored`, read on one cell
+     of the board and no other: the `merits@grant` stage block; the forward
+     stratum, over counted cells, at the board's default process scope,
+     pooled across windows; the paired events (`paired.entries[].forward`),
+     on which every predictor holds a counted, graded forward cell; and
+     every predictor's lift, in the order `claude-baseline`,
+     `codex-baseline`, `gemini-baseline`, each beside its own floors, the
+     stronger floor chosen on each predictor's own gradings as the floors'
+     own entry registers. The predictors are the board's paired set as it
+     stands at the refresh commit the write-up reads: a predictor registered
+     later joins it and narrows the paired events to its own coverage, a
+     retired one has no row and the write-up says so in its place, and the
+     write-up states `paired.predictors` and each predictor's
+     `unpaired_events` beside the lead. `merits@briefed` and `merits@argued`
+     are stated beside the lead on the same cell definition, each block's
+     own `paired.entries[].forward` under the same floor, never pooled with it or with each other and never in
+     its place: the three moments cover largely the same decisions and are
+     not three readings. The lead rests on the two coding-free floors alone.
+     The coded baselines (`alignment_score_brier`,
+     `alignment_vote_accuracy`, each beside the forecasts' figure on its own
+     gradings) are a labelled supplement stated with the
+     `alignment_fit_replay_share` of the fits they read, and are never the
+     floor the lead is read against.
+  2. **Beside it.** The binary judgment claim per moment against the merits
+     base rate, with calibration, as the outcome record and not the
+     headline.
+  3. **Then.** The authorship claims of `merits-v2`, `majority-author` and
+     `separate-writers`, against their strictly-prior baselines. Every merits
+     moment names `merits-v2`, and both claims are scored.
+  4. **Then, graded and not scored.** The forecast-document grade
+     (`predicted_reasoning_quality`) and the `semantic-v1` grades with their
+     availability mask, each under its existing reading rule.
+
+  **Floors.** Each is a count on the stratum the figure is read on, never
+  of cells or gradings. The board counts a decided docket at a moment, so a
+  consolidated decision counts once for each of its dockets, and the
+  write-up states the argued-case count beside a floor once the
+  per-argued-case aggregation it owes exists. Below its floor a figure is
+  quoted as coverage only: the write-up states counts and no accuracy, lift,
+  skill or mean grade. The floors bind what a write-up quotes, not what a
+  board prints.
+  - Vote accuracy, its floors and the lift: 20 `vote_events_scored`.
+  - A coded baseline: 20 `alignment_score_events` or `alignment_vote_events`,
+    each for its own figure.
+  - The binary judgment claim, per moment: 20 `events_scored` on the forward
+    stratum.
+  - An authorship claim: 20 dockets on which the claim resolved and its
+    baseline was defined. No roll-up reports that count yet; it comes with
+    the merits claim-score coverage the write-up owes. No `majority-author`
+    figure is quoted before the census of outcomes masked on decision
+    method that `docs/outcome-decomposition.md` requires.
+  - The forecast-document grade: 10 distinct `cases`, beside the board's own
+    minimum of cells.
+  - The semantic grades: the summary's own minimum of graded units, and 10
+    distinct cases, a count that is owed.
+
+  **If the lead cannot be read.** Where a predictor's `vote_events_scored`
+  is under the floor, or its lift is null because a grading lacks a floor,
+  the write-up says which, for that predictor, in the place its lift would
+  stand. Where that is so for every predictor, the release leads with the
+  coverage census and the outcome record and says in its first paragraph why
+  the vote evidence is not read and how far it falls short.
+
+  **The null result.** For each predictor whose `vote_accuracy_lift` is zero
+  or negative, or whose interval includes zero, the release says so beside
+  that predictor's figure. A lift printed with no interval is stated as not
+  distinguished from zero and takes the same wording. Where that is so for every predictor, the first
+  sentence of the merits part says no predictor's vote forecast beat the
+  stronger floor, before any other merits figure.
+
+  **The interval.** A 95% percentile interval from 10,000 bootstrap
+  resamples of argued cases, consolidated dockets drawn together, per
+  predictor on the lead's cell, with the stronger floor chosen again inside
+  each resample. Which dockets one argued case holds is read from the
+  per-argued-case aggregation the release document owes, and from nothing
+  else, so the command lands with or after it. The command prints its seed,
+  and a bound within the resampling's own Monte Carlo error of zero is read
+  as including zero. The write-up gives the count of argued cases in the
+  same sentence as the interval. The command that prints it is owed; the method is this
+  paragraph, fixed here because the weekly refresh will print the lifts
+  before the command exists.
+
+  **The mid-Term release's** write-up quotes no merits figure. It may state
+  the merits coverage census and nothing scored or graded from the merits
+  stream. The committed boards print their merits blocks at any count.
+
+  **Public reference lines.** A public crowd's or a published model's
+  forecast of the outcome binary is printed only where it was captured, with
+  its timestamp, before the decision it covers, in a committed file no cell
+  or contest step reads; on the overlapping cases only; as a description
+  that enters no skill figure and no board. Where no such capture exists the
+  release says so in one sentence. No capture exists at this entry.
+
+  **The peer-priced pilot.** A proposed claim family in which a forecast's
+  stated propositions about the opinion are priced against the other
+  predictors' propositions on the same case; designed, and neither built
+  nor registered. Its figures appear only if a pilot ran on a case set fixed
+  before those cases' decisions, and then as advisory. Otherwise the release
+  states that it did not run.
+
+  **What the evidence bears on.** The release measures how far model
+  analysis of the Court's hardest cases tracks what the Court then does.
+  That bears on how much weight AI assistance deserves on hard appellate
+  questions. It is not a claim that a model could or should decide a case,
+  and it does not transfer to trial-level work, where the task is finding
+  facts.
