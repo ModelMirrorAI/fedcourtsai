@@ -67,7 +67,8 @@ _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 # ai-watchlist-v2 replaces four blessings of ai-watchlist-v1, the codex
 # predictor's and the three judges', with its own pending four, which bless
 # nothing until the carrying merge stamps them, so the carried map holds
-# proc-v28's six and the slice's other two.
+# the SCOTUS docket's six (two of them carried from proc-v27) and the slice's
+# other two.
 GOLDEN_DIGESTS: dict[str, datetime] = {
     "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945": _V27,
     "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153": _V28,

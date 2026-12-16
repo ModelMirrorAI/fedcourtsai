@@ -32,7 +32,7 @@ event every lower-court docket carries earns no cell by being listed.
 Admitting a slice's cases is only the scope half. A slice is switched on
 together with its own moments, prompts and decision model, and under its own
 process version (``docs/process-version.md``), so that no SCOTUS digest moves
-when a slice opens. ``ai-watchlist`` is switched on that way, under the label
+when a slice opens. ``ai-watchlist`` is switched on that way, first under the label
 ``ai-watchlist-v1`` and with the trial stage's moments.
 """
 

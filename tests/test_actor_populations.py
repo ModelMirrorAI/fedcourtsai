@@ -185,6 +185,17 @@ def test_a_slice_actor_that_pins_a_model_runs_it_rather_than_the_engine_default(
     assert models["slice-actor"] == "gpt-6.2-astra" != DEFAULT_MODELS["codex"]
     assert models["codex-baseline"] == DEFAULT_MODELS["codex"]
 
+    evaluators = _with_slice_actor(tmp_path, EVALUATORS, "evaluators")
+    data = yaml.safe_load(evaluators.read_text())
+    data["evaluators"][-1].update(engine="codex", model="gpt-6.2-astra")
+    evaluators.write_text(yaml.safe_dump(data))
+
+    graded = evaluate_matrix(evaluators, cases, "RID", slices=SLICE)["include"]
+
+    judges = {r["evaluator_id"]: r["model"] for r in graded}
+    assert judges["slice-actor"] == "gpt-6.2-astra"
+    assert judges["codex-judge"] == DEFAULT_MODELS["codex"]
+
 
 def test_a_request_may_not_narrow_a_docket_to_another_populations_predictor(
     tmp_path: Path,

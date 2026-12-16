@@ -279,7 +279,8 @@ What the step adds:
 - **The AI-cases feed before any forecast.** The feed carries new filings and
   rulings on watchlist dockets, with links to the public record; forecasts are
   added from the district moments' switch-on day. The feed is live and the
-  district stage is registered under the slice's label `ai-watchlist-v1`, with
+  district stage is registered under the slice's own labels, from
+  `ai-watchlist-v1`, with
   its moments switched on from the day `TRIAL_SWITCH_ON` names
   (`pipeline/moments.py`); apart from the slice's forecast and grading cells,
   the step's model spend is the ruling summaries, a few cents each.
