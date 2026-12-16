@@ -1265,12 +1265,10 @@ jobs:
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
       # The Codex cell signs in the way the cells' codex-action steps do,
-      # through the `codex-federation` action's proxy, wherever the bound
-      # environment holds the three federation variables: the cascade step is
-      # then given the proxy's port and no key, and the runner seam points
-      # `codex exec` at it. An environment that holds none of them has the
-      # action report `started=false`, and on that report alone the cell
-      # takes the key.
+      # through the `codex-federation` action's proxy, which reads the bound
+      # environment's three federation variables: the cascade step is given
+      # the proxy's port and no key, and the runner seam points `codex exec`
+      # at it. An environment that does not hold all three fails the sign-in.
       - name: Sign Codex in by workload identity for the cascade cell
         id: cascade-codex-federation
         if: ${{ matrix.scenario == 'engine-smoke' && matrix.engine == 'codex' }}
@@ -1309,7 +1307,6 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ matrix.engine == 'codex' && steps.cascade-codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.cascade-codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ matrix.engine == 'gemini' && secrets.GEMINI_API_KEY || '' }}
           # Pin codex's home to the workspace dir the MCP config was written
@@ -1797,12 +1794,11 @@ jobs:
           # reads; that step keeps `CODEX_HOME` there.
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          # A placeholder under federation: the proxy the `codex-federation`
-          # step started is already signed in, the action finds it and starts
-          # none of its own, and this value only switches on the steps that
-          # point codex at that proxy. The key is passed only where the bound
-          # environment holds no federation variables.
-          openai-api-key: ${{ steps.repro-codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
+          # A placeholder, never a key: the proxy the `codex-federation` step
+          # started is already signed in, the action finds it and starts none
+          # of its own, and this value only switches on the steps that point
+          # codex at that proxy.
+          openai-api-key: workload-identity
           prompt: |
             Read ${{ steps.repro.outputs.prompt }}, then score every predictor's
             prediction for this cell against its outcome.json:
@@ -2469,12 +2465,11 @@ jobs:
           UV_NO_SYNC: "1"
         with:
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          # A placeholder under federation: the proxy the `codex-federation`
-          # step started is already signed in, the action finds it and starts
-          # none of its own, and this value only switches on the steps that
-          # point codex at that proxy. The key is passed only where the bound
-          # environment holds no federation variables.
-          openai-api-key: ${{ steps.codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
+          # A placeholder, never a key: the proxy the `codex-federation` step
+          # started is already signed in, the action finds it and starts none
+          # of its own, and this value only switches on the steps that point
+          # codex at that proxy.
+          openai-api-key: workload-identity
           # DEVIATION, as on the claude leg above: a probe, not a cell.
           prompt: ${{ steps.probe.outputs.prompt }}
           model: ${{ steps.cell.outputs.model }}

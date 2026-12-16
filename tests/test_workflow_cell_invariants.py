@@ -3986,8 +3986,7 @@ def test_the_claude_cells_sign_in_by_federation() -> None:
 
 # The federated sign-in of a codex-action step: the `codex-federation` action
 # starts the Responses API proxy under the bound environment's three OpenAI
-# federation variables, and the step is handed the key only where that action
-# reports it started nothing.
+# federation variables, and the step is handed a placeholder, never a key.
 CODEX_FEDERATION_ENV = {
     "OPENAI_IDENTITY_PROVIDER_ID": "${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}",
     "OPENAI_SERVICE_ACCOUNT_ID": "${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}",
@@ -4002,8 +4001,8 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
     started with the CLI that action installs, so the sign-in follows a setup
     step and reads its prefix; it runs under the setup step's condition, which
     the engine step's includes, so no other leg mints an OpenAI token; and the
-    engine step passes the key only on the sign-in's `started` output, so an
-    environment that holds the federation variables never sends one.
+    engine step passes the action a placeholder where a key would go, so
+    nothing but the federated proxy can sign it in.
     """
     seen = 0
     for name in ("run-predict.yml", "run-evaluate.yml", "integration-test.yml"):
@@ -4015,18 +4014,16 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
                 seen += 1
                 where = f"{name}:{job_name}:{step.get('id')}"
                 assert job["permissions"].get("id-token") == "write", where
-                key = str(step["with"]["openai-api-key"])
+                assert step["with"]["openai-api-key"] == "workload-identity", where
                 signed_in = [
                     (at, earlier)
                     for at, earlier in enumerate(steps[:index])
                     if earlier.get("uses") == "./.github/actions/codex-federation"
-                    and key
-                    == (
-                        f"${{{{ steps.{earlier.get('id')}.outputs.started == 'true' "
-                        "&& 'workload-identity' || secrets.OPENAI_API_KEY }}"
-                    )
+                    and earlier.get("if") == steps[at - 1].get("if")
+                    and str(earlier["if"]).strip("${} ") in str(step["if"])
+                    and (earlier.get("with") or {}).get("codex-user")
                 ]
-                assert len(signed_in) == 1, f"{where}: the key is not gated on a federated sign-in"
+                assert len(signed_in) == 1, f"{where}: no single federated sign-in precedes it"
                 ((at, sign_in),) = signed_in
                 assert sign_in.get("env") == CODEX_FEDERATION_ENV, where
                 assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), where
@@ -4047,27 +4044,17 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
     the federation action too.
 
     The back-test's replay steps and the engine-smoke cascade hand the seam
-    `OPENAI_API_KEY`. Each is preceded by one `codex-federation` step that
+    the proxy's port. Each is preceded by one `codex-federation` step that
     names no codex account and starts the proxy from the CLI `engine-cli`
-    installed; the step gets the proxy's port, and the key only on the
-    sign-in's own report that it started nothing (`started == 'false'`), so
-    an environment that holds the federation variables never sends one and a
-    run whose sign-in step was skipped, which reports nothing, reads none.
-    The merits scan looks for the key on the same report: a lane that held
-    none leaves none to find, and the scan refuses to run on a key name that
-    is unset.
+    installed; the step gets the port and no key. The merits scan names no
+    OpenAI key either: no lane held one, and the scan refuses to run on a key
+    name that is unset.
     """
     lanes = {
-        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", "", 3),
-        "integration-test.yml": (
-            "scenario",
-            "cascade-codex-federation",
-            "engine-cli",
-            "matrix.engine == 'codex' && ",
-            1,
-        ),
+        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", 3),
+        "integration-test.yml": ("scenario", "cascade-codex-federation", "engine-cli", 1),
     }
-    for name, (job_name, sign_in_id, cli_id, guard, expected) in lanes.items():
+    for name, (job_name, sign_in_id, cli_id, expected) in lanes.items():
         job = _load(name)["jobs"][job_name]
         steps = job["steps"]
         assert job["permissions"].get("id-token") == "write", name
@@ -4080,48 +4067,40 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
         assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
         [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
         assert install < at, f"{name}: the proxy starts from a CLI not yet installed"
-        key = (
-            f"${{{{ {guard}steps.{sign_in_id}.outputs.started == 'false' "
-            "&& secrets.OPENAI_API_KEY || '' }}"
-        )
         port = f"${{{{ steps.{sign_in_id}.outputs.port }}}}"
-        keyed = [
+        cells = [
             (index, step)
             for index, step in enumerate(steps)
-            if "OPENAI_API_KEY" in (step.get("env") or {})
+            if "FEDCOURTS_CODEX_PROXY_PORT" in (step.get("env") or {})
         ]
-        cells = [(index, step) for index, step in keyed if step.get("id") != "forecasts"]
-        assert len(cells) == expected, f"{name}: {len(cells)} keyed codex step(s)"
-        for index, step in keyed:
+        assert len(cells) == expected, f"{name}: {len(cells)} codex step(s) given the port"
+        for index, step in cells:
             where = f"{name}:{step.get('name')}"
             assert at < index, where
-            assert step["env"]["OPENAI_API_KEY"] == key, where
-        for _index, step in cells:
-            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, f"{name}:{step.get('name')}"
-    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
-    [scan] = [step for step in steps if step.get("id") == "forecasts"]
-    keyed_report = "${{ steps.codex-federation.outputs.started == 'false' }}"
-    assert scan["env"]["CODEX_KEYED"] == keyed_report
-    run = str(scan["run"])
-    assert 'if [ "$CODEX_KEYED" = true ]; then' in run
-    assert run.index('"$CODEX_KEYED" = true') < run.index("--known-secret-env OPENAI_API_KEY")
-    assert '"${known[@]}"' in run
+            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, where
+            assert "OPENAI_API_KEY" not in step["env"], where
 
 
-def test_no_workflow_names_the_openai_key_outside_a_federation_gate() -> None:
-    """Every place a workflow reads the OpenAI key is one a federated sign-in
-    switches off, so the key can leave an environment that federates."""
-    for path in sorted(WORKFLOWS.glob("*.yml")):
-        for line in path.read_text().splitlines():
-            if "secrets.OPENAI_API_KEY" not in line:
-                continue
-            gated = (
-                "federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || ''" in line
-                or "federation.outputs.started == 'true' && 'workload-identity' "
-                "|| secrets.OPENAI_API_KEY"
-                in line
-            )
-            assert gated, f"{path.name}: {line.strip()}"
+def test_no_workflow_or_action_names_the_openai_key() -> None:
+    """No workflow and no composite action reads an OpenAI key, as a secret or
+    as an environment name, so there is none for an environment to hold and no
+    sign-in a Codex step could take in place of the federated one."""
+    for path in [*sorted(WORKFLOWS.glob("*.yml")), *sorted(ACTIONS.rglob("*.yml"))]:
+        assert "OPENAI_API_KEY" not in path.read_text(), path.name
+
+
+def test_the_codex_sign_in_fails_without_its_variables() -> None:
+    """The federation action has no unconfigured outcome: an environment that
+    does not hold all three variables fails the step, and the action reports
+    a port and nothing a caller could read as leave to sign in another way."""
+    action = yaml.safe_load((ACTIONS / "codex-federation" / "action.yml").read_text())
+    assert set(action["outputs"]) == {"port"}
+    [start] = action["runs"]["steps"]
+    run = str(start["run"])
+    refusal = 'if [ -z "$provider" ] || [ -z "$account" ] || [ -z "$audience" ]; then'
+    assert refusal in run
+    assert "exit 1" in run[run.index(refusal) : run.index(refusal) + 400]
+    assert "exit 0" not in run
 
 
 RUNNER_FEDERATION_ENV = {
@@ -6171,8 +6150,8 @@ def test_the_merits_forecasts_leave_without_their_record_and_only_after_a_scan()
     assert run.index("! -type f ! -type d") < run.index("scan-diff-for-secrets")
     assert "uv run fedcourts scan-diff-for-secrets" in run
     assert '--run-id "$run_id"' in run
-    for key in ("OPENAI_API_KEY", "GEMINI_API_KEY"):
-        assert f"--known-secret-env {key}" in run
+    assert "--known-secret-env GEMINI_API_KEY" in run
+    assert "OPENAI_API_KEY" not in run, "the codex lane held a proxy port, not a key"
     assert "ANTHROPIC_API_KEY" not in run, "the claude lane held a token file, not a key"
     assert run.index("scan-diff-for-secrets") < run.index('echo "present=true"')
     assert steps[collect].get("continue-on-error") is True

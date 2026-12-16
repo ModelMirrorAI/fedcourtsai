@@ -30,10 +30,9 @@ runbook, [docs/security.md](docs/security.md).
   and grants only what each job needs.
 - **No static key in the runner's process env where untrusted code runs.** The
   Codex engine action keeps its model credential behind a localhost proxy so
-  the CLI never holds it, and where the bound environment holds the OpenAI
-  federation variables that credential is not a key at all: the proxy signs in
-  by workload identity federation, from the job's OIDC token, and the step is
-  handed no key (*Codex cells sign in by workload identity federation* in
+  the CLI never holds it, and that credential is not a key at all: the proxy
+  signs in by workload identity federation, from the job's OIDC token, and no
+  workflow reads an OpenAI key (*Codex cells sign in by workload identity federation* in
   [docs/security.md](docs/security.md)); the Claude engine action would hand a key to the CLI's
   environment, so no workflow gives it one: the Claude cells, and
   the engine-actions-smoke leg that invokes them, sign in by workload identity

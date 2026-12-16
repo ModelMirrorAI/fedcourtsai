@@ -27,13 +27,11 @@ description: >-
   (`pipeline/runner.py`) points each `codex exec` at that port as a model
   provider of its own, and the step is given no key.
 
-  The switch is the bound environment's three federation variables, passed in
-  this step's env: the provider, the service account and the audience. With
-  none of them set the action does nothing and reports `started=false`, and
-  the caller passes the key; with some but not all it fails, since a half-set
-  environment is a mistake rather than a choice. With all three it starts the
-  proxy or fails the job: a proxy that does not start is never replaced by
-  the key.
+  The sign-in reads the bound environment's three federation variables,
+  passed in this step's env: the provider, the service account and the
+  audience. With all three it starts the proxy or fails the job; with any of
+  them missing it fails the job too. No caller holds an OpenAI key, so there
+  is nothing a proxy that does not start could be replaced by.
 
   The job needs `id-token: write`. The request credential GitHub gives the job
   for minting OIDC tokens goes to the proxy on stdin and is taken out of its
@@ -61,15 +59,10 @@ inputs:
     required: true
 
 outputs:
-  started:
-    description: >-
-      "true" when the federated proxy is up and codex-action will use it;
-      "false" when the environment holds no federation variables.
-    value: ${{ steps.start.outputs.started }}
   port:
     description: >-
-      The localhost port the federated proxy answers on; empty when it did
-      not start. A bare-CLI caller hands it to the runner seam.
+      The localhost port the federated proxy answers on. A bare-CLI caller
+      hands it to the runner seam.
     value: ${{ steps.start.outputs.port }}
 
 runs:
@@ -86,16 +79,8 @@ runs:
         provider="${OPENAI_IDENTITY_PROVIDER_ID:-}"
         account="${OPENAI_SERVICE_ACCOUNT_ID:-}"
         audience="${OPENAI_WIF_AUDIENCE:-}"
-        if [ -z "$provider" ] && [ -z "$account" ] && [ -z "$audience" ]; then
-          {
-            echo "started=false"
-            echo "port="
-          } >> "$GITHUB_OUTPUT"
-          echo "Codex federation is not configured for this environment; the codex step signs in with the key"
-          exit 0
-        fi
         if [ -z "$provider" ] || [ -z "$account" ] || [ -z "$audience" ]; then
-          echo "::error::Codex federation needs the provider, the service account and the audience together; the bound environment holds only some of them"
+          echo "::error::Codex federation needs the provider, the service account and the audience together; the bound environment does not hold all three, and the codex step has no other sign-in"
           exit 1
         fi
         if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
@@ -217,8 +202,5 @@ runs:
         }
         sudo chown root "$server_info"
         sudo chmod 444 "$server_info"
-        {
-          echo "started=true"
-          echo "port=$port"
-        } >> "$GITHUB_OUTPUT"
+        echo "port=$port" >> "$GITHUB_OUTPUT"
         echo "Codex federation configured: Responses API proxy signed in by workload identity"

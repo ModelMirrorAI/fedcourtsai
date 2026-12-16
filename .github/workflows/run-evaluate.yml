@@ -1368,12 +1368,11 @@ jobs:
           # held in lockstep with run-predict, past codex-action's write-access
           # check, which a bot installation fails.
           allow-bot-users: "fedcourtsai-data[bot],fedcourtsai-dispatch[bot]"
-          # A placeholder under federation: the proxy the `codex-federation`
-          # step started is already signed in, the action finds it and starts
-          # none of its own, and this value only switches on the steps that
-          # point codex at that proxy. The key is passed only where the bound
-          # environment holds no federation variables.
-          openai-api-key: ${{ steps.codex-federation.outputs.started == 'true' && 'workload-identity' || secrets.OPENAI_API_KEY }}
+          # A placeholder, never a key: the proxy the `codex-federation` step
+          # started is already signed in, the action finds it and starts none
+          # of its own, and this value only switches on the steps that point
+          # codex at that proxy.
+          openai-api-key: workload-identity
           # The same kickoff prompt as the Claude and Gemini steps (identifiers
           # inline — the engines' methodology stays comparable, and the contract
           # never depends on env passthrough); the agent reads the template
