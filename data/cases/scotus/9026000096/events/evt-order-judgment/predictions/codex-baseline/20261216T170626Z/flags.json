@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000096",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "event_id": "evt-order-judgment",
+      "category": "other",
+      "severity": "info",
+      "message": "The web search for the status of the proposed congressional ratification of the Blackrock exchange was cancelled because interactive approval was unavailable in headless mode. The forecast treats ratification as an unresolved contingency based on the opposition and reply."
+    }
+  ]
+}

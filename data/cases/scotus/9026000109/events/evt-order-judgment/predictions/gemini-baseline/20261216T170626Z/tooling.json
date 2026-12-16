@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned cert-stage filings (petition.txt, brief-in-opposition.txt, cert-reply.txt, questions-presented.txt, appendix.txt) and companion Vide snapshot (record/related/26-96.json) gave complete framing of the dispute.",
+    "CourtListener MCP read_document recovered the full April 21, 2026 Ninth Circuit en banc rehearing dissents and statement omitted by appendix.txt's 150,000-character cap, plus Exxon Mobil Corp. v. Corporacion CIMEX (2026) and Ames v. Ohio Dept. of Youth Services (2025).",
+    "metrics/statpack.json allowed exact pooling of strictly-prior (<2026) merits disturbed base rates, per-Justice vote rates, and OT2022-OT2025 natural-court pairwise agreement counts.",
+    "Web search clarified the exact December 2026 status of the FY2027 NDAA Blackrock Land Exchange rider flagged in Respondents' BIO."
+  ],
+  "gaps": [
+    "In consolidated cases where the United States is petitioner on a companion Vide docket (here No. 26-96), staging the companion petition text (or Solicitor General petition) alongside record/related/26-96.json would give predictors both consolidated petitioners' framing directly on disk.",
+    "A corpus query filter on merits_judgment (e.g. reversed vs. vacated) in fedcourts query would make comparing post-grant disposition forms faster without falling back to CourtListener full-text searches."
+  ],
+  "notes": "Smooth forward merits-at-grant run; no data-quality or blinding issues encountered."
+}

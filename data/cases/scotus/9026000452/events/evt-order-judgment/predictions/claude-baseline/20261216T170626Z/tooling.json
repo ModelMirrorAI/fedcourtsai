@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000452",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query --docket-number", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["docket-number lookup for held and companion petitions", "statpack merits table", "web search for argument coverage of the related AR-15 cases"],
+  "gaps": ["argument transcript of the related AR-15 cases (25-238, 25-566) was not staged", "the decision below was not provisioned as its own document", "corpus rows for the held magazine petitions were three days stale on the grant day"],
+  "notes": "Corpus query output is one very long JSON line per row; a --fields option would help."
+}
