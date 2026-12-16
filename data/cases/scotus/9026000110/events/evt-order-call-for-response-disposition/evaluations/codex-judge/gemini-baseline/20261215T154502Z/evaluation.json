@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.46,
+    "notes": "A ruling on finality could affect when property owners nationwide may sue over land-use restrictions. This petition concerns hardship relief for one building, and a separate holding on the sufficiency of its takings claim limits what a ripeness ruling could accomplish. The denial created no new precedent."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.026962476312569,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.0054132033192115115
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.38,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.001,
+          "Gorsuch": 0.03,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.075
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0054132033192115115,
+    "total": -0.0054132033192115115
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:20:47.778286Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All logged calls are outcome_only, which records execution status without result bodies. The November 19 forward run preceded the December 14 denial. The log includes a Tedford\u2019s caption search. The candidate\u2019s retrieval note identifies the May 2025 Appellate Division opinion as the result, and its rationale treats the cert petition as pending. Neither the query record nor the prose indicates access to this petition\u2019s later disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.65,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Both respondents filed November 10, Tedford\u2019s replied November 20, the Court distributed the petition November 24, and the December 14 order denied it.",
+        "claim": "The Court would deny certiorari after the opposition briefs and reply prompted another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 24 distribution for December 11 was the last. The docket records no intervening relist before denial, and the outcome counts two distributions in total.",
+        "claim": "After the post-opposition distribution, the Court would relist the petition for one or two additional conferences.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket runs from the state and city opposition briefs through reply, distribution and denial without an invitation. The outcome records no CVSG date.",
+        "claim": "The Court would proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. It never selected a question for review or issued a merits disposition.",
+        "claim": "A plenary grant would be limited to the second question and would address hardship relief under Pakdel.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 14 docket entry reads \u201cPetition DENIED.\u201d The outcome records a standard denial and no noted dissent, and the entry identifies no separate statement.",
+        "claim": "A denial would most likely draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:20:47.778286Z"
+  },
+  "reasoning_quality": 0.43,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

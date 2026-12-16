@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1630716134598792,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.88,
+    "notes": "Texas prescribes a religious text for display in every public-school classroom, reaching roughly 5.5 million students. Litigation over similar measures in Arkansas and Louisiana gives the dispute reach beyond Texas. A merits ruling could have settled the force of Stone v. Graham after Kennedy. The denial leaves the Fifth Circuit judgments in place and the national question open."
+  },
+  "brier_score": 0.17639999999999997,
+  "brier_skill_score": -64.78199061570491,
+  "case_id": "scotus/9026000257",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.42,
+        "score": -0.17371320331921147
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.38,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.06,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.005,
+          "Sotomayor": 0.13,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.17371320331921147,
+    "total": -0.17371320331921147
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:49:26.764722Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 26 run preceded the December 14 denial. The log records call outcomes only. Queries identify the Fifth Circuit ruling, pre-conference amicus briefs, Brumley\u2019s scheduling, the Arkansas litigation and the Texas election. The rationale uses those subjects prospectively and cites no order disposing of this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.53,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 24 distribution for the December 11 conference was the only one. The next docket entry is the December 14 denial.",
+        "claim": "The petition will be relisted at least once, probably for one to three further conferences extending into January.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 14 entry reads \u201cPetition DENIED.\u201d It gives no reason for the decision.",
+        "claim": "The Court will most likely deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes directly from distribution to denial, and the outcome records no CVSG date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition, so it never selected questions for review or a route to a merits decision.",
+        "claim": "A grant would bring plenary argument, likely on both questions presented.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 14 entry records only the denial, and the outcome records no noted dissent. The possible public writing did not appear.",
+        "claim": "A separate writing is a substantial possibility on denial, most plausibly from Justice Sotomayor or Justice Jackson.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:49:26.764722Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

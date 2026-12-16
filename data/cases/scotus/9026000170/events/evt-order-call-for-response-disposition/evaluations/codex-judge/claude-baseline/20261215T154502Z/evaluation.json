@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.38,
+    "notes": "The Federal Circuit\u2019s exclusive jurisdiction gives its reviewability rule nationwide reach in patent challenges. Identifying real parties in interest can affect later estoppel disputes. The Patent Office\u2019s return to deciding contested identifications limits how often this particular refusal should recur."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": -0.3729325727220454,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": -0.0009778755988996178
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.005,
+          "Gorsuch": 0.05,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0009778755988996178,
+    "total": -0.0009778755988996178
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:34:22.487625Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward log captures reads of the August snapshot and petition, a reporter-citation query and a general search for other grants. The reasoning describes the respondents\u2019 positions as expectations. There is no query for or reference to this petition\u2019s December 14 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 14 docket entry records denial of the petition.",
+        "claim": "The Court will deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The timing window was right, but the first post-briefing distribution was for December 4. The Court rescheduled the case on December 3 and denied it after the December 11 conference. No substantive relist is shown.",
+        "claim": "After briefing, the case will return to a November or December conference and be decided at that next scheduled conference without a relist.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The government obtained an extension and filed its opposition October 28. The outcome records no CVSG.",
+        "claim": "The Solicitor General will file an opposition as a party, and the Court will dispense with a separate invitation for the government\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Both staged oppositions invoke Cuozzo and Thryv and describe the changed practice. The government expressly agrees the Director should resolve disputed identifications while defending the Federal Circuit\u2019s judgment.",
+        "claim": "Both respondents will defend the review bar under Thryv and argue that the Office\u2019s policy change reduced the need for review.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 14 entry reports only the denial, and the outcome records no noted dissent.",
+        "claim": "The denial will most likely carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:34:22.487625Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

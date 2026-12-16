@@ -1,0 +1,23 @@
+# Evaluation: `codex-baseline` (`scotus/9026000509`, `evt-petition-disposition`)
+
+## Outcome & Quantitative Summary
+
+On December 14, 2026, the Supreme Court denied certiorari (`actual_disposition = "denied"`, `actual_granted = 0`) on its initial distribution (`distribution_count = 1`, `cvsg_date = null`, `noted_dissent_from_denial = false`).
+
+`codex-baseline` predicted `denied` (`granted = 0`) with grant probability `0.001`, earning `correct = 1` and `brier_score = 0.000001`, substantially improving over the stamped segment base rate.
+
+## Reasoning Quality (`0.84`)
+
+`codex-baseline`'s `reasoning.md` demonstrates thorough engagement with the staged filings, the lower-court disposition, and the prediction-time statpack, with two notable analytical omissions holding it slightly below the top tier:
+
+- **Base-rate verification:** Checked against the rebuilt prediction-time statpack (`a0d62ae61654`, digest `sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19`), every quantitative figure `codex-baseline` cited matches exactly: `12,668` reached baseline petitions across OT2017–OT2025, `10,350` petitions in the zero-amicus arm (`cert_amicus_line`), identical prior-Term private-petitioner floor rates across `sal-v8` and `sal-v9` in `statpack.json`, `10,311` resolved zero-relist paid petitions (`96.8%` denied), and `166` of `13,840` resolved paid petitions with known CVSG status receiving an invitation. `codex-baseline` also explicitly distinguished terminal signal counts from forward increments.
+- **Substantive record analysis:** Unlike a surface read of the questions presented, `codex-baseline` inspected the district court orders (`App. D–F, H–I`) and the Fifth Circuit's one-page unpublished Rule 47.6 affirmance. In particular, it pinpointed why Question Presented 4's invocation of *Jones v. R.R. Donnelley & Sons Co.*, 541 U.S. 369 (2004), could not rescue the petition: using the October 23, 2017 discharge accrual date and the August 15, 2022 filing date, even a four-year limitations period had already expired, while the March 2021 EEOC response turned on whether an administrative defense submission is an actionable reprisal at all, and a sex-discrimination grievance left no clear basis for a 42 U.S.C. § 1981 race-retaliation claim.
+- **Omissions and soft spots:** First, `reasoning.md` never mentions that petitioner Efrain Areizaga is proceeding **pro se** (`IsCounselofRecord: false` with contact details scrubbed on the petition and snapshot), describing the case only as a `"paid, private petition"`—omitting one of the sharpest structural reasons a paid `baseline` petition warrants a `0.1%` forecast rather than a ~1–2% counseled error-correction floor. Second, treating Question Presented 1 as presenting `"a concrete argument for a jury"` and the primary candidate for a summary reversal overstates the plausibility of summary-judgment error correction without engaging the district court's *Clark County School District v. Breeden*, 532 U.S. 268 (2001), objective-reasonableness analysis (including the coworker's own statement denying sex discrimination), and slightly blurs the sequence on Question Presented 3 (`App. E` granted TForce's July 10 extension motion the next day before a response to that motion was filed, whereas petitioner's reply pertained to the earlier show-cause sequence).
+
+## Predicted reasoning
+
+`predicted_reasoning.md` (`0.76`) commits unconditionally in its opening paragraph to the four core procedural facts resolved by the order list: denial after the December 11 conference (`borne-out`), zero further distributions (`borne-out`), no CVSG (`borne-out`), and no dissent or statement respecting denial (`borne-out`). Its second paragraph is explicitly conditional (`"If the Court grants review..."`) and therefore `unresolved`, earning neither credit nor penalty. Every testable commitment held, though the forecast was slightly less specific on the immediate post-conference order-list timing and no-CFR posture than the crispest possible cert-denial account, and—as an unopposed first-distribution *pro se* denial—faced no non-obvious procedural turn that a competent reader would plausibly have called otherwise.
+
+## Leakage Check
+
+Forward-mode prediction (`run_id = 20261125T011516Z`, snapshot `2026-11-25.json`) placed on November 25, 2026 while the petition was awaiting its December 11 conference. Although `result_capture_coverage` is `0.264` due to sub-command wrapper logging, every shell batch and external query is visible in `retrieval_log.json` and `retrieval.md` and was confined to `541 U.S. 369` and the Fifth Circuit's May 11, 2026 unpublished Rule 47.6 affirmance; no outcome material existed at prediction time (`leakage_suspected = false`).

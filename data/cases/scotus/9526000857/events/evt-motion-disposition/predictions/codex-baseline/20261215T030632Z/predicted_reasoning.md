@@ -1,0 +1,3 @@
+Justice Jackson will likely deny Pidge’s request in a short order within a week of receiving the papers in chambers. The state appeals turned on proof of service, and the state court also explained why it would deny relief even if service were proper. Pausing the dismissal would do little to protect Pidge from the eviction she fears.
+
+At submission there has been no request for a response, no referral to the full Court, and no friend-of-the-court filing. I expect Jackson to act on the application herself, without calling for a response. I expect zero additional outside briefs and no separate writing.

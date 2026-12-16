@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000019",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-order-call-for-response-disposition",
+      "message": "gemini-baseline\u2019s rationale and retrieval note identify the pretrial and posttrial rulings as 25-K-267 and 25-K-572. The staged petition and appendix identify them as 25-K-255 and 25-KP-312. The discrepancy matters because the rationale attributes a comparison of firearm statutes to an order that does not contain it. The qualitative grades use the staged orders.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

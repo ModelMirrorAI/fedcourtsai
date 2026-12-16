@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Hellman v. Craven attracted notable cert-stage advocacy\u2014Institute for Justice representation, a Call for Response after an initial waiver, and seven amicus briefs including a 14-state coalition\u2014around an effort to extend unconstitutional-conditions scrutiny to the Pierce parental right. Post-decision context nonetheless confirms modest institutional and doctrinal significance: the dispute turned on an idiosyncratic Massachusetts statutory special-education scheme that already exceeded federal IDEA floors and still provided free services at public or neutral sites, pleaded no Free Exercise claim, involved no genuine federal circuit split, and ended in a clean first-conference denial without relist or noted dissent."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": -28.899420472613436,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.28,
+        "score": -0.07577787559889963
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.16,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.025,
+          "Barrett": 0.012,
+          "Gorsuch": 0.031,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.007,
+          "Roberts": 0.003,
+          "Sotomayor": 0.004,
+          "Thomas": 0.038
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.07577787559889963,
+    "total": -0.07577787559889963
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:24:52.986792Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created 2026-10-29, nearly seven weeks before the 2026-12-14 denial (and prior to the Nov 10 BIO). All 59 calls in retrieval_log.json (94.9% capture coverage) were audited: reads of provisioned inputs/statpack, prior-case corpus queries, a throttled CourtListener lookup for the 1971 Michigan Traverse City case, and unobserved web lookups solely targeting general precedent PDFs (Koontz and Espinoza), with explicit exclusion of data/qp-topics.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (standard basis) on 2026-12-14, and the docket snapshot records 'Petition DENIED.' with no opinion or explanation.",
+        "claim": "The Court will most likely deny the petition after receiving a response, without explaining its reasons.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-14.json and outcome.json (distribution_count: 2) show one post-response distribution on Nov 24, 2026 for the Dec 11, 2026 conference, followed immediately by denial on Dec 14, 2026 with zero post-conference relists.",
+        "claim": "The petition will be redistributed once the requested-response briefing is complete and resolved without an extended series of post-conference relists.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and no CVSG order appears on the docket.",
+        "claim": "The Court will not invite the Solicitor General's views (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14, so conditional grant-route and merits-framing claims were not tested.",
+        "claim": "If certiorari were granted, the Court would set the case for plenary briefing and argument rather than summary disposition or GVR, addressing the single question presented through the narrower service-location circumstances.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false, and the Dec 14, 2026 denial entry carries no separate writing.",
+        "claim": "Conditional on denial, no separate dissent or statement is the clear modal outcome (84% conditional chance of silence).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:24:52.986792Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

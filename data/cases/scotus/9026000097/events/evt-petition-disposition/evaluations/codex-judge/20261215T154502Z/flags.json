@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000097",
+  "flags": [
+    {
+      "category": "provisioning",
+      "event_id": "evt-petition-disposition",
+      "message": "A file-write query in gemini-baseline\u2019s blinded retrieval_log.json retains a literal provider value inside a serialized engine object. The adjacent model value was masked. The provider value played no role in grading. Please extend masking to nested provider values in captured query strings.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000110",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command:fedcourts paths",
+    "run_shell_command:fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the historical sal-v8 statpack (7ea07eba62d3) matching all three candidates' statpack_digest, allowing exact verification of every base-rate and originating-court count cited on November 19, 2026 after the committed tree had moved to sal-v10.",
+    "Complete provisioned record documents (petition, concatenated City and State oppositions, post-prediction reply, full state-court appendix, and terminal December 14, 2026 docket snapshot) eliminated any need for external corpus or CourtListener retrieval."
+  ],
+  "gaps": [],
+  "notes": " Note for evaluate.md prompt ergonomics: the example `--out-dir /tmp/statpack-at/<alias>` in evaluate.md sits outside the Gemini workspace read_file allowlist, so writing statpack-at output under the project temporary directory (`/home/runner/.gemini/tmp/fedcourtsai/statpack-at/<alias>`) worked smoothly with read_file and grep_search."
+}

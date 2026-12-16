@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Underlying Sixth Amendment petty-offense question (whether federal 18 U.S.C. \u00a7 922(g)(9) or state domestic-violence firearm prohibitions render a six-month misdemeanor 'serious' under Blanton v. City of North Las Vegas) has real systemic reach for misdemeanor courts if ever granted and drew a Call for a Response. As an actual Supreme Court proceeding, however, Nguyen v. Louisiana was a low-to-moderate stakes cert petition: local trial counsel, zero amicus briefs, severe vehicle defects (a pending discretionary resentencing remand raising a 28 U.S.C. \u00a7 1257(a) finality obstacle, law-of-the-case disposition below and thin trial-level preservation, petitioner's existing felony probation status, and only a 10-year Louisiana firearm bar rather than Nevada's lifetime state ban in Andersen), and a routine summary denial at the first post-BIO conference with no relist and no noted dissent."
+  },
+  "brier_score": 0.0025000000000000005,
+  "brier_skill_score": 0.046574602276357235,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.00012212440110038157
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.16,
+          "Jackson": 0.04,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.03,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00012212440110038157,
+    "total": 0.00012212440110038157
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:13:32.123195Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-10-29 (run_id 20261029T212853Z), before the 2026-11-06 Brief in Opposition and 2026-12-14 denial. All 18 logged tool calls (result_capture_coverage 1.0, all captured) were audited: reads touched only .github/prompts/predict.md, schemas, committed statpack files, and the cell's provisioned record (no data/qp-topics/ access), four corpus queries returned zero citation matches or unrelated 2020s grants, and no CourtListener MCP or web searches were run.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.83,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' and resolved_at='2026-12-14'; the 2026-12-14 docket snapshot shows Brief in Opposition filed Nov 6, 2026 and certiorari denied on Dec 14, 2026 following the Dec 11, 2026 conference.",
+        "claim": "The Court will deny certiorari once Louisiana's response is filed, most likely at a December 2026 or early January 2027 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=2; the 2026-12-14 docket snapshot shows exactly one post-response redistribution on Nov 24 for the Dec 11, 2026 conference followed by denial on Dec 14, 2026 with no further relists.",
+        "claim": "The response request will force one redistribution once the response is in, and beyond that single redistribution there will be no further relist, with denial at the first post-response conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and the 2026-12-14 docket snapshot shows no invitation to the Solicitor General.",
+        "claim": "There will be no Call for the Views of the Solicitor General (CVSG) in this state criminal prosecution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false, and the 2026-12-14 docket snapshot records a bare 'Petition DENIED.' entry with no separate statement or dissent.",
+        "claim": "Most likely no separate writing will accompany the denial, though a statement or dissent from denial (most plausibly from Justice Gorsuch) carries roughly a one-in-five chance.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14, so conditional forecasts of plenary review versus GVR/summary reversal and reformulation of the question presented on grant were never tested.",
+        "claim": "If granted, plenary review rather than a GVR or summary reversal would follow on a generalized Blanton firearm-disability question.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:13:32.123195Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

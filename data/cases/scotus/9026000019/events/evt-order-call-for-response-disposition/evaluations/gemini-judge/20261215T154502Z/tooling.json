@@ -1,0 +1,27 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000019",
+  "gaps": [],
+  "helpful": [
+    "courtlistener.read_document (caught gemini-baseline's fabricated holding and pinpoint pages for State v. Acevedo, 307 So. 3d 322)",
+    "fedcourts statpack-at (reconstructed the exact sal-v4 statpack build 7bcde3b105cb in force when the candidates ran)"
+  ],
+  "notes": "CourtListener opinion retrieval and fedcourts statpack-at worked seamlessly together: statpack-at confirmed all three candidates quoted exact sal-v4 figures from build 7bcde3b105cb, while reading State v. Acevedo directly via CourtListener caught a fabricated misdemeanor-firearm holding.",
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts query",
+    "fedcourts paths",
+    "courtlistener.search",
+    "courtlistener.read_document",
+    "courtlistener.get_endpoint_item"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

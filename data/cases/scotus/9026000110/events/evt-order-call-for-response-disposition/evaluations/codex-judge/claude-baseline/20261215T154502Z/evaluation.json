@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.46,
+    "notes": "A ruling on finality could affect when property owners nationwide may sue over land-use restrictions. This petition concerns hardship relief for one building, and a separate holding on the sufficiency of its takings claim limits what a ripeness ruling could accomplish. The denial created no new precedent."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.6636708359652701,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.0017867966807884877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.004,
+          "Gorsuch": 0.03,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.003,
+          "Sotomayor": 0.004,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0017867966807884877,
+    "total": 0.0017867966807884877
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:20:47.778286Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 19 forward log captures queries for both 26-107 and 26-110. The candidate reports the November 9 denial in Walls and expressly uses it to discount a hold. It reports Tedford\u2019s own row as still open with one distribution. Both signals were available before the December 14 Tedford\u2019s denial. The September 10 cutoff bounded the provisioned snapshot.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.94,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 10 oppositions preceded the November 24 distribution for the December 11 conference. The December 14 order denied certiorari.",
+        "claim": "The Court would deny the petition after the response, at the ensuing conference or after at most one relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The September 2 and November 24 distributions are the only two in the docket. The Court denied the petition on the order list following the December 11 conference.",
+        "claim": "The most likely course was one more distribution and no subsequent relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the state and city opposition briefs through reply, distribution and denial without an invitation. The outcome records no CVSG date.",
+        "claim": "The Court would proceed without a Solicitor General invitation.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari. It never selected a question for review or issued a merits disposition.",
+        "claim": "If it granted review, the Court would most likely take the first question for plenary consideration.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 14 docket entry reads \u201cPetition DENIED.\u201d The outcome records a standard denial and no noted dissent, and the entry identifies no separate statement.",
+        "claim": "A denial would most likely draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:20:47.778286Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

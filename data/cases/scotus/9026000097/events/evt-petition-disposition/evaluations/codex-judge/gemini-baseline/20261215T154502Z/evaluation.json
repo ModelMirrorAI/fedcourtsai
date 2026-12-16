@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "The immediate dispute affects where two privately enrolled children can receive state-funded services. A decision on the Pierce question could govern how states condition public benefits on school choice across religious and secular schools. The denial leaves that nationwide question open."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9141917142048721,
+  "case_id": "scotus/9026000097",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.002397124401100382
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.001,
+          "Gorsuch": 0.012,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002397124401100382,
+    "total": 0.002397124401100382
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:16:10.090640Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 26 forward log includes searches for this caption and docket 26-97. All call results are unobserved. The prose describes a still-pending petition, and even its mistaken expectation of an immediate denial predates the December 14 order. There is no indication that the disposition surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 14 entry reads \u201cPetition DENIED.\u201d The outcome records no noted dissent.",
+        "claim": "The Court will deny certiorari without comment.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The August 19 distribution was followed by an August 20 response request. After the opposition and reply, the Clerk distributed the petition again on November 24 for the December 11 conference.",
+        "claim": "The Court will dispose of the petition at or shortly after its initial conference, with a further distribution only a modest possibility.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket runs through denial without an invitation, and the outcome records a null CVSG date.",
+        "claim": "The Court is very unlikely to invite the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial left the choice between grant routes untested.",
+        "claim": "If the Court grants the petition, it will probably order plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261026T092709Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:16:10.090640Z"
+  },
+  "reasoning_quality": 0.25,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

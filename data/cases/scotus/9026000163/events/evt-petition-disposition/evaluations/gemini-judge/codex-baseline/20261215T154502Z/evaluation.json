@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "Paid criminal petition by specialist Supreme Court counsel raising an acknowledged 4-1 circuit split over whether conspiracy venue founded on a co-conspirator's overt act requires reasonable foreseeability of in-district conduct. While a merits decision would affect charging choices in multi-district federal conspiracy prosecutions, this petition arose from an unpublished, non-argued Fourth Circuit per curiam affirmance with contested record and vehicle facts, drew zero amicus briefs, and was denied cleanly after a single distribution with no noted dissent, matching repeated prior denials on the same split."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.827277517102915,
+  "case_id": "scotus/9026000163",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.002213203319211513
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.18,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.18,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.018,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.0008,
+          "Gorsuch": 0.005,
+          "Jackson": 0.002,
+          "Kagan": 0.0007,
+          "Kavanaugh": 0.0007,
+          "Roberts": 0.0003,
+          "Sotomayor": 0.0025,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.002213203319211513,
+    "total": -0.002213203319211513
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:35:01.265942Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-26 (run 20261126T141900Z), eighteen days before the December 14, 2026 denial order. The 25 logged calls (88% result-captured) inspect provisioned files, statpack base rates, Renteria (No. 18-1052) via fedcourts query, and Abouammo v. United States (retrieved_doc_date 2026-06-11) on CourtListener, with no post-resolution or outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted 0 on resolved_at 2026-12-14, the Monday order list immediately following the December 11, 2026 conference.",
+        "claim": "The Court will deny the petition after the December 11, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count 1; snapshots/2026-12-14.json shows no distribution entries after November 24, 2026 before the December 14, 2026 denial.",
+        "claim": "There will be zero further distributions (no relists beyond the single November 24 distribution).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date null; the Solicitor General had already filed a Brief in Opposition for the United States.",
+        "claim": "There will be no invitation to the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial false and writing_roles null; snapshots/2026-12-14.json shows a bare 'Petition DENIED.' order with no dissent or statement respecting the denial.",
+        "claim": "There will be no noted dissent or statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied (actual_disposition 'denied'), so the conditional comparison between plenary review on Question 1 and summary reversal or an Abouammo remand was never tested.",
+        "claim": "If the Court grants relief, plenary review limited to Question 1 is likelier than summary reversal under Kotteakos or a GVR remand under Abouammo.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:35:01.265942Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

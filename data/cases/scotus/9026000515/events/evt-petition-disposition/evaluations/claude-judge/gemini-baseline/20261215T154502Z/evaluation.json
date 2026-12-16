@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "Private treaty 'bad men' damages suit arising from a 2007 fatal shooting on the Uintah and Ouray Reservation; the questions presented reach the Court only through a discretionary spoliation-sanctions ruling affirmed in a nonprecedential Federal Circuit decision. The United States waived response, no amicus briefs, no split alleged, denied at first conference without comment. Real human stakes for the family and Tribe; negligible doctrinal or national reach."
+  },
+  "brier_score": 6.4e-05,
+  "brier_skill_score": 0.9761335181439619,
+  "case_id": "scotus/9026000515",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.008,
+        "score": 0.002622796680788488
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.008,
+          "Jackson": 0.001,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002622796680788488,
+    "total": 0.002622796680788488
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:00:11.745433Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-25; the petition was denied 2026-12-14, so the outcome did not exist when the prediction was made. Every log row is outcome_only (results not captured), so graded on queries: provisioned-record, prompt and statpack reads, three corpus queries, and CourtListener searches and reads aimed at the Court of Federal Claims 2023 spoliation opinion, the Federal Circuit docket 24-2053, and the 2015 Tenth Circuit related case. None targets the Supreme Court docket or its disposition. No qp-topics read. Reasoning relies only on pre-decision material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: single Nov 24 distribution, then 'Dec 14 2026 Petition DENIED.'",
+        "claim": "Zero further distributions (no relist, no call for a response) and a summary denial on the routine order list from the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; bare denial entry.",
+        "claim": "The denial will be unsigned with no noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur.",
+        "claim": "If granted, the Court would narrow review to Question 1, and plenary review would be likelier than a summary disposition.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "No separate writing appeared; the condition never arose.",
+        "claim": "If any separate writing appeared, Justice Gorsuch would be the likeliest author.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:00:11.745433Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.3504587155963303,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.77,
+    "notes": "Both questions could affect how public schools nationwide accommodate teachers\u2019 religious objections and direct classroom speech. The divided Fourth Circuit and 17 amicus filings show substantial interest. The policy revision and Polk\u2019s individual accommodation narrowed the immediate stakes. Denial left the Fourth Circuit judgment standing without a new nationwide rule."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": 0.6021230157541428,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.07200277984985927
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.36,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.62,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.34,
+          "Barrett": 0.01,
+          "Gorsuch": 0.06,
+          "Jackson": 0.01,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.15
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.07200277984985927,
+    "total": 0.07200277984985927
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T15:56:15.674141Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 81 December 7 calls are marked outcome_only. The queries concern earlier orders in other cases, Polk\u2019s district-court proceedings and the open event on her docket. The candidate reports that the event was open. The queries and prose give no indication of access to the December 14 denial. Result contents cannot be independently checked from these markers.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 14 docket entry reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court would deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Both the frozen and final distribution counts are four. The December 7 distribution already covered December 11 and was followed by the denial.",
+        "claim": "The petition would be distributed again, likely two to five more times into January or February.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The denial entry contains no separate writing and the outcome records no noted dissent.",
+        "claim": "A dissent or statement would likely accompany the denial, most likely from Justice Alito.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket has no invitation and the outcome records a null CVSG date.",
+        "claim": "The Court would forgo a call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition and selected no question for argument.",
+        "claim": "Plenary review would most likely include the first question, on its own or together with the second.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T15:56:15.674141Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3487773487773488,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.45,
+    "notes": "The petition presents an acknowledged 9-to-1 federal circuit split on whether the First Amendment requires a reasonable mistake-of-age affirmative defense in 18 U.S.C. \u00a7 2251(a) child-pornography production prosecutions carrying a 15-year mandatory minimum. A merits decision would establish a uniform national constitutional rule refining Ferber and X-Citement Video, but practical reach is narrow because even the Ninth Circuit's clear-and-convincing standard rarely applies in in-person production cases, no amici appeared, the Solicitor General waived a response, and the Court denied certiorari on the first conference order list without a separate writing."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.827277517102915,
+  "case_id": "scotus/9026000606",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.002213203319211513
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.27,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0007,
+          "Barrett": 0.0008,
+          "Gorsuch": 0.0042,
+          "Jackson": 0.0029,
+          "Kagan": 0.0006,
+          "Kavanaugh": 0.0008,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0026,
+          "Thomas": 0.0013
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.002213203319211513,
+    "total": -0.002213203319211513
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:13:09.008101Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-25, nineteen days before the 2026-12-14 certiorari denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.actual_disposition is \"denied\" (actual_granted = 0) and the 2026-12-14 docket snapshot records \"Dec 14 2026: Petition DENIED.\" following the December 11, 2026 conference.",
+        "claim": "The Court will most likely deny the petition after the December 11, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.distribution_count is 1 (dist-v3), matching the single November 24, 2026 distribution entry with no call for response or relist.",
+        "claim": "Zero further distributions or relists will occur.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false, outcome.writing_roles is null, and the December 14, 2026 order entry reads simply \"Petition DENIED.\" with no separate writing.",
+        "claim": "No Justice will note a dissent from denial or issue a separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and no CVSG entry appears on the December 14, 2026 docket snapshot.",
+        "claim": "No CVSG invitation will issue because the United States is already the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied (outcome.actual_granted = 0), so conditional grant scope and plenary-versus-summary routing were not tested.",
+        "claim": "Conditional on a grant, the Court would set plenary briefing and oral argument on the single First Amendment question presented rather than issue a summary remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:13:09.008101Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

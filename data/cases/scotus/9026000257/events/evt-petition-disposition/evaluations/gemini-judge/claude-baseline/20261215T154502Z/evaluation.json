@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1630716134598792,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "If decided on the merits, Nathan v. Alamo Heights ISD would resolve major national First Amendment questions\u2014whether compulsory K-12 public-school classroom Ten Commandments mandates are constitutional, whether Stone v. Graham survives Kennedy v. Bremerton, and whether Mahmoud v. Taylor extends to passive scriptural displays\u2014affecting roughly 5.5 million Texas students and parallel legislation across nearly a dozen states. Post-decision context (a clean first-conference denial alongside companion Brumley v. Roake with zero relists and no noted dissent, while parallel appellate review remains pending in the Eighth Circuit and Texas undergoes an Attorney General transition) confirms this petition functioned as an early single-circuit vehicle rather than the definitive merits showdown, placing its stakes high on the Term's docket (0.82) though slightly below once-in-a-generation structural blockbusters."
+  },
+  "brier_score": 0.16000000000000003,
+  "brier_skill_score": -58.66620464009519,
+  "case_id": "scotus/9026000257",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.4,
+        "score": -0.15731320331921153
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.6,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.06,
+          "Barrett": 0.04,
+          "Gorsuch": 0.06,
+          "Jackson": 0.24,
+          "Kagan": 0.08,
+          "Kavanaugh": 0.05,
+          "Roberts": 0.01,
+          "Sotomayor": 0.3,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.15731320331921153,
+    "total": -0.15731320331921153
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:01:39.761696Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Prediction ran in forward mode on 2026-11-26 (run 20261126T141900Z) with full tool-result capture (result_capture_coverage = 1.0), 18 days before the December 11, 2026 Conference and December 14, 2026 denial order. External retrieval checked only the pending corpus row and supremecourt.gov HTML docket for companion No. 25-1360 and a web search confirming no Eighth Circuit decision had issued in Stinson. No outcome material or third-party forecasts surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.45,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court disposed of the petition from its initial December 11, 2026 Conference on December 14, 2026 with no relist (signals.distribution_count = 1).",
+        "claim": "The Court will not dispose of the petition at the December 11, 2026 Conference and will relist it at least once, more likely two to four times.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No CVSG order was issued prior to disposition (signals.cvsg_date = null).",
+        "claim": "The Court will not call for the Solicitor General's views (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 14, 2026 (actual_disposition = 'denied', actual_granted = 0).",
+        "claim": "Denial of certiorari is slightly more likely than a grant (about 60/40).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied (actual_granted = 0), so commitments conditioned on a grant were never tested.",
+        "claim": "If granted, the Court will take the first question presented (Establishment Clause and Stone v. Graham) via plenary briefing and argument rather than summary disposition, while holding or granting Brumley v. Roake in tandem.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Certiorari was denied on December 14, 2026 without any noted dissent or separate statement (noted_dissent_from_denial = false).",
+        "claim": "If the Court denies certiorari, expect a dissent from denial or a statement respecting denial (about 60%), most likely authored by Justice Sotomayor or Justice Jackson.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:01:39.761696Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

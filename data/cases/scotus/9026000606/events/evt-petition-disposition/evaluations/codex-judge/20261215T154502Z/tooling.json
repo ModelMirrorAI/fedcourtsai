@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000606",
+  "actor_id": "codex-judge",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged docket and petition appendix",
+    "Blinded retrieval logs",
+    "Frozen prediction contexts and committed statpack",
+    "Local JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated docket entries settle the timing, response and relist forecasts. The petition appendix gives the jury instruction and the scope of Judge Kelly’s concurrence."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.38,
+    "notes": "The Federal Circuit\u2019s exclusive jurisdiction gives its reviewability rule nationwide reach in patent challenges. Identifying real parties in interest can affect later estoppel disputes. The Patent Office\u2019s return to deciding contested identifications limits how often this particular refusal should recur."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.4917302908881815,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011777875598899618
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.003,
+          "Gorsuch": 0.03,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011777875598899618,
+    "total": -0.011777875598899618
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:34:22.487625Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 log records a forward run using the August 29 snapshot and petition. Corpus queries selected other petitions. The CourtListener search for Thryv was throttled. The unobserved web call can be assessed only from its query about Thryv and SAS. Neither the queries nor the reasoning show the December 14 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Qualcomm and the United States filed oppositions. The December 14 entry reads \u201cPetition DENIED.\u201d It lists no writing, and the outcome records no noted dissent.",
+        "claim": "The Court will deny certiorari after receiving the requested response, without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists two post-briefing distributions, November 17 for December 4 and December 7 for December 11. A December 3 rescheduling accounts for the extra distribution.",
+        "claim": "The petition will be distributed once more after the responses are processed.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 3 rescheduling preceded the December 4 conference. Denial followed the December 11 conference directly, with no post-consideration relist apparent on the docket.",
+        "claim": "There will be at most one genuine post-consideration relist before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The United States filed its own opposition on October 28. The outcome records no CVSG.",
+        "claim": "The Court will proceed without a separate invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari and never selected a question or a merits route.",
+        "claim": "If granted, the petition will most likely receive plenary review on the statutory reviewability question.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:34:22.487625Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

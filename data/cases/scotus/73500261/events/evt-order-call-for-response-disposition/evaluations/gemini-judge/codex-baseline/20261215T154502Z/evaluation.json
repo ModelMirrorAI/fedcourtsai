@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "The underlying constitutional conflict \u2014 whether a State may require permanent Ten Commandments displays in every public-school classroom, testing whether Stone v. Graham survives Kennedy v. Bremerton School District alongside Free Exercise claims after Mahmoud v. Taylor \u2014 carries high national salience across multiple states. This specific docket (No. 25-1360), however, was Louisiana's protective conditional petition from an en banc Fifth Circuit per curiam ruling that had already vacated the preliminary injunction against H.B. 71 on pre-enforcement Article III ripeness grounds, and the Court denied review without comment, leaving the substantive First Amendment merits to cleaner vehicles or post-implementation litigation."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": 0.07061734629465977,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.003677580539118999
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.012,
+          "Barrett": 0.004,
+          "Gorsuch": 0.01,
+          "Jackson": 0.018,
+          "Kagan": 0.006,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.003,
+          "Sotomayor": 0.023,
+          "Thomas": 0.014
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.003677580539118999,
+    "total": 0.003677580539118999
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:00:44.647333Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29, more than six weeks before the 2026-12-14 denial order. retrieval_log.json (50 calls, 0.94 capture coverage) shows only local reads of the staged 2026-07-28 record and statpack, one strictly-prior 2010s corpus query (retrieved_doc_date 2020-01-21), a throttled CourtListener lookup of Stone v. Graham (449 U.S. 39), and web open attempts on the 2022 Kennedy and 2025 Mahmoud opinions. No post-cutoff docket refresh or outcome material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted 0) on 2026-12-14, leaving the en banc Fifth Circuit's vacatur of the preliminary injunction against H.B. 71 undisturbed without reaching the First Amendment merits.",
+        "claim": "The Court will deny Louisiana's conditional petition, leaving the Fifth Circuit's vacatur of the preliminary injunction in place rather than issuing a judgment on classroom Ten Commandments displays.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-14.json and outcome.json record two further distributions after the July 8 initial distribution and October 19 brief in opposition \u2014 on November 4 (rescheduled November 5) and November 24 for the December 11 conference (distribution_count 3) \u2014 culminating in disposition on December 14, 2026.",
+        "claim": "From the single July 8 distribution and July 28 call for a response, the petition will receive at least one additional post-response distribution (with possible further redistribution to coordinate related litigation) and resolve in late 2026 or early 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and 2026-12-14.json contains no Solicitor General invitation.",
+        "claim": "The Court will not issue a CVSG (P = 0.04) because the dispute turns on state classroom-display constitutionality and Article III threshold jurisdiction rather than federal administrative questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14 (actual_disposition 'denied'), so the grant-conditional questions and summary-versus-plenary route were never tested.",
+        "claim": "Conditional on a grant, review will center on QP 1 (ripeness/nonjusticiability and dismissal) potentially alongside Nathan, with a 45% conditional probability of summary disposition in the certiorari order versus 55% plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false, and 2026-12-14.json records a bare 'Petition DENIED.' entry with no separate statement or dissent.",
+        "claim": "Conditional on denial, the order will issue without a noted dissent or separate statement (P = 0.06) because denying the State's protective petition does not reject the parents' constitutional claims on the merits.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:00:44.647333Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

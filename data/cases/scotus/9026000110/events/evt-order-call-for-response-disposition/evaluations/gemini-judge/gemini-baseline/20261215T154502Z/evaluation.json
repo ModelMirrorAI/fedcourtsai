@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Recurring Fifth Amendment takings-ripeness and administrative-futility questions against the backdrop of New York City's Rent Stabilization Law, backed by five institutional cert-stage amicus briefs and a call for a response, lift this above routine error-correction petitions. However, the First Department's unchallenged alternative merits holding under Lucas and Penn Central, severe preservation gaps on both questions presented, weak building-specific facts, and the Court's clean denial without relist, CVSG, or separate statement confirm modest actual doctrinal and public significance."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.026962476312569,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.0054132033192115115
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.38,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.001,
+          "Gorsuch": 0.03,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.075
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0054132033192115115,
+    "total": -0.0054132033192115115
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:31:25.696539Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-19 while the petition was genuinely open (certiorari was denied on 2026-12-14). The harness-captured retrieval_log.json (outcome_only capture shape) shows local reads, prior-case corpus queries, a legitimate forward check on companion docket 26-107 (denied 2026-11-09), and CourtListener lookups of lower-court and historical opinions; no outcome existed for 26-110 at run time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and noted_dissent_from_denial = false; the 2026-12-14 docket snapshot records a routine 'Petition DENIED.' order with no separate opinion or noted dissent.",
+        "claim": "The Court will deny the petition for a writ of certiorari as a routine one-line order-list denial without separate opinion or noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Respondents obtained an extension to November 10 and filed City and State BIOs that day; petitioner filed its reply November 24; the petition was distributed a second time on November 25 for the December 11 conference (distribution_count = 2) and denied on Monday, December 14 without an additional relist.",
+        "claim": "After the City and State respondents file their brief(s) in opposition (subject to routine extension) and petitioner replies, the petition will be distributed a second time for conference and denied on the ensuing Monday order list without an additional relist (total distributions = 2).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null and the 2026-12-14 docket snapshot contains no CVSG order.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No Justice noted a dissent or issued a statement respecting denial on the December 14, 2026 order.",
+        "claim": "Silent denial with no separate writing is the modal outcome, ahead of a statement or dissent respecting denial by Justice Thomas and/or Justice Gorsuch.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so the conditional grant vehicle (plenary review on QP2 versus summary GVR) was never tested.",
+        "claim": "Conditional on a grant, the modal vehicle is plenary review limited to Question Presented 2 on administrative futility under Pakdel rather than a summary GVR.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:31:25.696539Z"
+  },
+  "reasoning_quality": 0.32,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

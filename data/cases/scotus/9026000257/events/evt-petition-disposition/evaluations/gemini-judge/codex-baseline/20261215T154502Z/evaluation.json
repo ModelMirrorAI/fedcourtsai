@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1630716134598792,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "If decided on the merits, Nathan v. Alamo Heights ISD would resolve major national First Amendment questions\u2014whether compulsory K-12 public-school classroom Ten Commandments mandates are constitutional, whether Stone v. Graham survives Kennedy v. Bremerton, and whether Mahmoud v. Taylor extends to passive scriptural displays\u2014affecting roughly 5.5 million Texas students and parallel legislation across nearly a dozen states. Post-decision context (a clean first-conference denial alongside companion Brumley v. Roake with zero relists and no noted dissent, while parallel appellate review remains pending in the Eighth Circuit and Texas undergoes an Attorney General transition) confirms this petition functioned as an early single-circuit vehicle rather than the definitive merits showdown, placing its stakes high on the Term's docket (0.82) though slightly below once-in-a-generation structural blockbusters."
+  },
+  "brier_score": 0.36,
+  "brier_skill_score": -133.24896044021415,
+  "case_id": "scotus/9026000257",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.6,
+        "score": -0.3573132033192115
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.7,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.28,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.003,
+          "Gorsuch": 0.009,
+          "Jackson": 0.025,
+          "Kagan": 0.015,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.003,
+          "Sotomayor": 0.065,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.3573132033192115,
+    "total": -0.3573132033192115
+  },
+  "correct": 0,
+  "created_at": "2026-12-15T17:01:39.761696Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Prediction ran in forward mode on 2026-11-26 (run 20261126T141900Z), 18 days before the December 11, 2026 Conference and December 14, 2026 denial order. External retrieval checked only corpus priors (25-1360 and 449 U.S. 39), CourtListener opinions/RECAP entries for Eighth Circuit No. 26-1722 through 2026-11-26, and supremecourt.gov's JSON docket for 25-1360. Partial capture coverage (0.3239) reflects the engine's standing wrapper-call logging shape; no outcome material or external forecasts surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.22,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Certiorari was denied on December 14, 2026 (actual_disposition = 'denied', actual_granted = 0).",
+        "claim": "The Court will grant certiorari review.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The petition was denied from its initial December 11, 2026 Conference without any relist (signals.distribution_count = 1).",
+        "claim": "Disposition will follow one further conference distribution (relist) beyond the December 11, 2026 Conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No CVSG order was issued prior to disposition (signals.cvsg_date = null).",
+        "claim": "The Court will proceed without inviting the Solicitor General's views (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied (actual_granted = 0), so the scope and route of a grant were never tested.",
+        "claim": "If granted, review will focus on the first question presented (whether Stone v. Graham still governs under the Establishment Clause) while leaving the Free Exercise question aside, via full briefing and oral argument rather than a summary order.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Certiorari was denied on December 14, 2026 without any noted dissent or separate statement (noted_dissent_from_denial = false).",
+        "claim": "If the Court denies review, there will be no public dissent or separate statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:01:39.761696Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Mature, acknowledged circuit split on the constitutional standard for pretrial detainees' medical-care claims, with grave facts; but a private-party petition with no amicus support and vehicle problems, denied without comment or noted dissent. Meaningful doctrinal question, low realized significance."
+  },
+  "brier_score": 0.0121,
+  "brier_skill_score": -3.61457892498243,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.11,
+        "score": -0.009477875598899618
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.009477875598899618,
+    "total": -0.009477875598899618
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:42:24.378423Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-10-08; petition denied 2026-12-14. Every row in this log is unobserved (result_capture_coverage 0.0), so calls are graded on their queries: provisioned record reads, statpack greps, corpus queries on 'pretrial detainee'/'medical care', and one CourtListener search on the Kingsley split generally. No query targets this petition's docket or disposition; no qp-topics read. Reasoning treats the outcome as unknown.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.45,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: BIO Nov 4, redistributed Nov 24 for the Dec 11 conference; outcome distribution_count 2.",
+        "claim": "At least one further distribution will follow once the brief in opposition is filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date null; no CVSG entry on the docket.",
+        "claim": "No CVSG is expected.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; the record cannot settle it.",
+        "claim": "A summary disposition is unlikely; a grant would mean plenary review of the single question as written.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The document's lean is no dissent; outcome.noted_dissent_from_denial false and the denial entry carries no writing.",
+        "claim": "If review is denied, there is a moderate (0.15) chance of a dissent from denial, likely from Justice Sotomayor or Justice Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:42:24.378423Z"
+  },
+  "reasoning_quality": 0.45,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

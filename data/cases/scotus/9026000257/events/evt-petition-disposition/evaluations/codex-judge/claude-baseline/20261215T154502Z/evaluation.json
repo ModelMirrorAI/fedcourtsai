@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1630716134598792,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.88,
+    "notes": "Texas prescribes a religious text for display in every public-school classroom, reaching roughly 5.5 million students. Litigation over similar measures in Arkansas and Louisiana gives the dispute reach beyond Texas. A merits ruling could have settled the force of Stone v. Graham after Kennedy. The denial leaves the Fifth Circuit judgments in place and the national question open."
+  },
+  "brier_score": 0.16000000000000003,
+  "brier_skill_score": -58.66620464009519,
+  "case_id": "scotus/9026000257",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.4,
+        "score": -0.15731320331921153
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.6,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.06,
+          "Barrett": 0.04,
+          "Gorsuch": 0.06,
+          "Jackson": 0.24,
+          "Kagan": 0.08,
+          "Kavanaugh": 0.05,
+          "Roberts": 0.01,
+          "Sotomayor": 0.3,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.15731320331921153,
+    "total": -0.15731320331921153
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:49:26.764722Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 26 log has captured results for all 16 calls. The external queries concern the Eighth Circuit\u2019s Stinson case and Louisiana\u2019s No. 25-1360. The rationale uses the September argument and November rescheduling to discuss future contingencies. Neither the transcript nor the prose shows the December 14 disposition of this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.43,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The only distribution was for December 11. The denial appeared December 14 with no intervening docket entry.",
+        "claim": "The Court will pass over the petition at the first conference and redistribute it, probably two to four more times.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The resolved docket contains no invitation, and the outcome\u2019s CVSG date is null.",
+        "claim": "The Court will proceed without a call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 14 docket entry denies certiorari without giving reasons.",
+        "claim": "Denial is more likely than a grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was denied, so the Court never selected a merits question or set the case for argument.",
+        "claim": "On a grant, the Court would take the Establishment Clause question for plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket entry is a bare denial. It identifies no writing or author, and the outcome records no noted dissent.",
+        "claim": "A denial will probably draw a public dissent or statement, most likely from Justice Sotomayor or Justice Jackson.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:49:26.764722Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,3 @@
+The docket shows zero distributions. I expect one distribution for conference, followed by denial, with no relist, noted dissent or statement respecting denial. The Solicitor General already represents the federal respondents, so I expect no invitation to file a separate brief giving the government’s views.
+
+If the Court grants review, I expect it to narrow Trimble’s question to whether proof of delivery addressed to the U.S. attorney satisfies Rule 4(i)’s civil-process-clerk requirement and whether dismissal was permissible after counsel offered to accept service. I would expect full briefing on that question. The hiring decision and the asserted entitlement to default would fall outside it.

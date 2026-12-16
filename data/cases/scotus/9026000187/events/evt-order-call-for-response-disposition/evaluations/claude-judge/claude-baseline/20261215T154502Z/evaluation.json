@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "The question (whether Kingsley's objective standard governs pretrial-detainee medical-care claims) is a real, mature circuit split affecting jail litigation nationwide, and the facts are grave. But this was a single section 1983 damages claim against one jail physician, with no cert-stage amici, no CVSG, a brief in opposition pressing non-preservation and qualified immunity, and a denial without noted dissent at the first post-response conference. Important question, low-stakes vehicle."
+  },
+  "brier_score": 0.0025000000000000005,
+  "brier_skill_score": 0.046574602276357235,
+  "case_id": "scotus/9026000187",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.00012212440110038157
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.005,
+          "Gorsuch": 0.01,
+          "Jackson": 0.04,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.05,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00012212440110038157,
+    "total": 0.00012212440110038157
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:37:50.800516Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-10-29, event resolved 2026-12-14. Log and prose scanned for this petition's own disposition surfacing as decided; none found. No retrieved_doc_date on or after resolution. One web search on the Kingsley medical-care split (captured); the candidate's retrieval note discloses it returned this petition's own PDF and earlier petitions on the same split, and that no result claimed a disposition of this petition. The petition is provisioned input and predates the event. Corpus queries were unrelated citation and disposition filters.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot docket: 'Dec 14 2026 Petition DENIED'; outcome.json actual_disposition denied.",
+        "claim": "The Court will deny certiorari once the response is in.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: reply filed Nov 17, distributed Nov 24 2026 for the Conference of 12/11/2026, denied Dec 14 2026; outcome signals distribution_count 2. Timing and no-relist path both matched.",
+        "claim": "The petition will be distributed again once the response or reply is in, most likely for a late-November or December 2026 conference, with denial at that first post-response conference and no further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The brief in opposition's counter-questions 2 and 3 are that respondent receives qualified immunity however the constitutional question is decided and that his conduct passes under either standard. Why the Court denied is not stated in the order; the forecast of the opposition's argument held. The document did not anticipate the opposition's lead argument, non-preservation of Kingsley below.",
+        "claim": "The case is a weak vehicle: an alternative qualified-immunity ground and facts that may fail under either standard; the response will press the immunity point.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null.",
+        "claim": "No CVSG is expected.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false.",
+        "claim": "A dissent from or statement respecting denial is unlikely.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:37:50.800516Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

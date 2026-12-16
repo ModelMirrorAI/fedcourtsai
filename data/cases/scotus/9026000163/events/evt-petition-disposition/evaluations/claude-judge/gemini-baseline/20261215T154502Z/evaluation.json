@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.25,
+    "notes": "Criminal-procedure question (whether co-conspirator overt-act venue under the Venue and Vicinage Clauses requires foreseeability to the defendant) on an acknowledged but lopsided and long-standing 1-4 split. A merits ruling would matter to multi-district conspiracy charging, but the petition arose from an unpublished per curiam, drew no cert-stage amicus brief, and was denied at its first conference with no noted dissent or statement."
+  },
+  "brier_score": 0.0025000000000000005,
+  "brier_skill_score": 0.06771555249851269,
+  "case_id": "scotus/9026000163",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.00018679668078848714
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.008,
+          "Jackson": 0.004,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.005,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00018679668078848714,
+    "total": 0.00018679668078848714
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:25:39.090814Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward and the docket was open when the prediction ran (created 2026-11-26; petition distributed 2026-11-24 for the 2026-12-11 conference; denied 2026-12-14). No call queries this docket's disposition, no retrieved_doc_date falls on or after 2026-12-14, no read under data/qp-topics/, and the reasoning treats the conference as still ahead. Every call is outcome_only (coverage 0.0), so results were not seen in the log; graded on queries: provisioned record files, statpack, two corpus queries (2020s SCOTUS rows; reporter citations for Hyde/Kotteakos/Whitfield), and CourtListener lookups for Abouammo (June 2026) and earlier denials on the same split (Tang Yuk, Iossifov, Renteria, Ebersole). All predate the event's resolution and are legitimate forward signal.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket entry Dec 14 2026 'Petition DENIED.'",
+        "claim": "The Court will deny the petition without further briefing or argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows one distribution (Nov 24 for the 12/11 conference) and denial on the next order list; outcome signals distribution_count 1.",
+        "claim": "The petition will most likely resolve at its first scheduled conference (Dec 11, 2026) without a relist, with a single relist a secondary possibility.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no invitation on the docket.",
+        "claim": "No CVSG will issue because the United States is already the respondent and has filed a brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false, votes empty.",
+        "claim": "The denial will most likely issue without any noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; the staged record cannot settle it.",
+        "claim": "If granted, review would be plenary and limited to Question 1, not a GVR under Abouammo or a summary reversal on Question 2.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:25:39.090814Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

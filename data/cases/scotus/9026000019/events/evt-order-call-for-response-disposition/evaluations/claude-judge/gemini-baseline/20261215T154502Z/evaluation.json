@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "A one-question petition from a Louisiana intermediate court's supervisory-writ ruling on whether firearm disabilities lift a six-month domestic-abuse misdemeanor out of Blanton's petty-offense presumption. The issue would matter to misdemeanor dockets if decided, but the petition drew no cert-stage amicus, the State's opposition showed the petitioner was already firearm-disabled by a prior felony, and the Court denied without comment after a single post-response conference."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": -0.3729325727220454,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": -0.0009778755988996178
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.012,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.004,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0009778755988996178,
+    "total": -0.0009778755988996178
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:01:11.385704Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-29, about six weeks before the 2026-12-14 denial. Every call is outcome_only or unobserved in capture, so the grade rests on queries: provisioned-record reads, corpus queries by citation and by era/disposition, and CourtListener searches and opinion reads on Blanton, Andersen, Acevedo, Chavez and related authorities. No query targets this petition's docket or caption. Nothing in the log or prose shows this petition's disposition surfacing as decided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Decided docket: response extended to Nov 9, BIO filed Nov 6, reply Nov 13, second distribution Nov 24 for the 12/11/2026 conference, denied Dec 14; outcome signals distribution_count 2, cvsg_date null. The timing ('autumn conference') did not anticipate the extension but the path matched.",
+        "claim": "After Louisiana's brief in opposition and the reply window, the petition will be distributed a second time and denied at that conference without any further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Petition DENIED on 2026-12-14 in a standard order with no noted dissent or statement (outcome.json: actual_disposition denied, noted_dissent_from_denial false).",
+        "claim": "The Court will deny certiorari in a standard summary order without opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Split. The staged brief in opposition argues the ten-year cleansing period, Chavez, and that 18 U.S.C. 922(g)(9) is irrelevant (Parts II-III), but its vehicle argument (Part I) is the petitioner's prior aggravated-battery felony, and it never invokes law of the case. What moved the Court is not stated in the order.",
+        "claim": "The brief in opposition will surface two decisive obstacles: the law-of-the-case posture below, and the 10-year (not permanent) state firearm restriction distinguishing Andersen with the federal ban irrelevant under Blanton.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null.",
+        "claim": "The Court will not issue a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false.",
+        "claim": "The denial will issue without any noted dissent or separate statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:01:11.385704Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

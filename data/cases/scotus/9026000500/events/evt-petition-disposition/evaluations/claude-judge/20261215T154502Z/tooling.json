@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000500",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Blinded staging with prediction, both prose documents, retrieval.md and the captured log in one directory per alias",
+    "outcome.json signals block (distribution_count, cvsg_date, noted_dissent_from_denial) settled every forecast claim without the docket"
+  ],
+  "gaps": [],
+  "notes": "Routine first-conference denial; all three candidates forward and clean. Checked the petition and appendix text only to verify candidates' characterisations of the split argument and the rehearing order."
+}

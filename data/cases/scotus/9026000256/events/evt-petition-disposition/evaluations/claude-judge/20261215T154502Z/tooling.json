@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000256",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots/ settled the relist, CVSG and writing claims directly.",
+    "retrieval_log.json timestamps and result_capture markers made the forward-mode check quick."
+  ],
+  "gaps": [
+    "The companion petitions' dispositions (Nos. 26-257, 25-1360) are not in the staged record, so forecast claims tying this petition's fate to theirs stay unresolved."
+  ],
+  "notes": "All three candidates were forward cells with the same call (denied); the grading turned on calibration and the missed relist lean."
+}
