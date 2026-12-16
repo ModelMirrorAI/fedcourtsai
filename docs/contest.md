@@ -101,8 +101,8 @@ what the mapped side alone would give.
 A reading is also one sample. The request pins no sampling setting, so reading
 the same forecast again can return somewhat different conditionals. A reading
 is therefore made once per set of inputs and kept (below); how far a repeat
-reading moves a number has not been measured, and is one of the checks owed
-before a first entry (*Before the first entry*).
+reading moves a number is one of the checks made before a first entry
+(*Before the first entry*).
 
 **What the harness writes.** A response becomes a reconciliation only if it
 ended normally, is the JSON object asked for with exactly its three keys,
@@ -120,11 +120,25 @@ the refresh note's list of every number the reconciliation moved, and entry
 by hand.
 
 Any other response is written to the same file as a **refusal**, with a reason
-code and no prose, and is not asked again: the question shows
-`reconciliation-refused` and no number until a person reads the row and
-changes the mapping, the note or the wording. A call that failed outright (an
+code and no prose, and, one kind aside (below), is not asked again: the
+question shows `reconciliation-refused` and no number until a person reads the
+row and changes the mapping, the note or the wording. A call that failed outright (an
 HTTP error after its bounded retries) is written nowhere and is made again at
-the next run. A refused response is never retried.
+the next run.
+
+One kind of refusal is asked for a second time before it stands: a response
+that is not the object asked for, or whose values are in order and whose
+rationale is off the contract. The harness has taken no position on such a
+response's numbers, and a malformed one would otherwise hold a question
+without a number until a person edited its row. The second ask is the same
+request, made in the same run where the run's cap and clock allow and at the
+next run otherwise; the row's `asks` counts the asks, on a reading written at
+the second ask as on a refusal, and the run summary marks such a reading. A
+second refusal is final. The values are judged before the rationale, so a
+response wrong on both is refused on its values. A refusal on the reading's own values (against the
+reviewed side, or no dependence on the judgment), on a credential shape, or on
+a response that did not end normally is final at once and never asked again:
+asking again there would be a search for the answer the harness accepts.
 
 **When a reading is owed.** A reading or a refusal is keyed on a digest of the
 prompt, the model id, the effort and output cap, and the request text, which holds the question's title,
@@ -136,7 +150,8 @@ prompt edit, a model change or a change of effort or output cap each owe a new
 reading; an `entries` addition
 does not. A re-read can move a number with no new forecast behind it. The
 file holds current rows only; a row for a superseded run is dropped at the
-next write. Each row carries its call's token usage and estimated cost.
+next write. Each row carries the token usage and estimated cost of the asks
+behind it.
 
 After a first entry, an edit to the prompt, the reconciler's model or a
 question's note changes numbers under the same rule name. Such an edit says
@@ -162,7 +177,7 @@ set before the first entry and not tuned on contest results:
 4. A number needs at least two predictors, and on an `approximate` match a
    current reconciliation for every one of them. A question missing one is
    listed as `reconciliation-owed`, or `reconciliation-refused` where a
-   response was refused, with no number rather than built from a mix of
+   refusal is final, with no number rather than built from a mix of
    reconciled and unreconciled forecasts.
 5. The percentage to enter is that mean rounded half up to a whole percent on
    the Yes side and held inside 1 to 99. The bound only moves a number inward,
@@ -208,8 +223,8 @@ rule, not a barrier, so each input carries whether its cell disclosed one
 | `unreviewed` | The mapping awaits its hand review. |
 | `unmapped` | Reviewed as `match: none`: no ledger forecast answers it. |
 | `too-few-forecasts` | Fewer than two predictors hold a merits forecast of the case. |
-| `reconciliation-owed` | An `approximate` match where a predictor's newest forecast has no current reconciliation. |
-| `reconciliation-refused` | One of those forecasts drew a response the harness would not write; it waits for a person. |
+| `reconciliation-owed` | An `approximate` match where a predictor's newest forecast has no current reconciliation, a response refused once for its shape and owed its second ask included. |
+| `reconciliation-refused` | One of those forecasts drew a final refusal; it waits for a person. |
 | `resolved` | A merits outcome is committed for the case. |
 
 Each row lists the cells its number came from: predictor, event, run, harness
@@ -274,26 +289,27 @@ however old.
 ## What the reconciliation costs
 
 A request is sent once per predictor per `approximate` question, and again
-only when one of its inputs changes or the call failed outright. A request is
+only when one of its inputs changes, the call failed outright, or the response
+was refused for its shape and is owed its one second ask. A request is
 the prompt and one forecast: over the eighteen mapped questions the request
 text runs from about four to about thirty-three thousand characters, ten
 thousand at the median, beside a prompt of about five thousand. A response is
 a few hundred tokens of answer after the model's thinking, which is billed as
 output and counts toward the cap. A first run over sixteen `approximate`
-questions and three predictors is 48 calls. One run is bounded by `reconciler.max_calls`
+questions and three predictors is 48 calls before any second ask. One run is bounded by `reconciler.max_calls`
 calls, each of at most two documents of `reconciler.max_document_chars` and
 `reconciler.max_output_tokens` of output, and by the command's time budget.
 `contest-reconcile --dry-run` lists what is owed without a credential.
 
 This spend runs twice a day behind no hold. A written row or refusal carries
-its call's usage and estimated cost; a failed call's cost is in the reconcile
+its asks' usage and estimated cost; a failed call's cost is in the reconcile
 job's run summary alone. No budget, backstop, spend board or off-ledger record
 counts any of it ([budget.md](budget.md)).
 
 ## Before the first entry
 
-No model call of this lane has run. Until these have, with their results on
-the tracking issue, a number built from a reconciliation is unverified:
+Until each of these has run, with its result on the tracking issue, a number
+built from a reconciliation is unverified:
 
 - a rehearsal of the lane on the reviewed questions
   (`gh workflow run run-analytics.yml --ref staging -f mode=contest-forecast`),

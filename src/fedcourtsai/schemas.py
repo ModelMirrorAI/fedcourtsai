@@ -18451,7 +18451,16 @@ class ContestReconciliation(_Strict):
         "angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot "
         "carry markup or a link",
     )
-    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+    asks: int = Field(
+        default=1,
+        ge=1,
+        le=2,
+        description="How many times the request was sent: 2 where a first response was "
+        "refused for its shape and this reading is the second",
+    )
+    usage: CaseSummaryUsage = Field(
+        description="Token usage and estimated cost, summed over the request's asks"
+    )
 
     @model_validator(mode="after")
     def _rationale_is_plain(self) -> Self:
@@ -18464,9 +18473,10 @@ class ContestRefusal(_Strict):
     """One response the harness would not write as a reconciliation.
 
     Kept so the same request is not sent again: a refused digest is not called
-    until the prompt, the model, the question's row or the forecast changes.
-    Its question carries no number meanwhile, which is the signal for a person
-    to read the row.
+    until the prompt, the model, the question's row or the forecast changes,
+    except that a response refused for its shape is asked for a second time.
+    Its question carries no number meanwhile, which once the refusal is final
+    is the signal for a person to read the row.
     """
 
     question_id: str = Field(pattern=_CONTEST_ID)
@@ -18488,7 +18498,18 @@ class ContestRefusal(_Strict):
         "`no-dependence-on-the-judgment`: its two conditionals were equal, so the "
         "predictor's forecast would not have moved the number at all"
     )
-    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+    asks: int = Field(
+        default=1,
+        ge=1,
+        le=2,
+        description="How many times this request was sent and refused. A response that is "
+        "not the object asked for, or whose rationale is off the contract, is asked for "
+        "once more, in the same run where the run's cap and clock allow and at the next "
+        "run otherwise; any other refusal is final at one",
+    )
+    usage: CaseSummaryUsage = Field(
+        description="Token usage and estimated cost, summed over the request's asks"
+    )
 
 
 class ContestReconciliations(_Strict):
