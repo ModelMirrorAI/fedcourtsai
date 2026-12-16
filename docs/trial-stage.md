@@ -653,7 +653,7 @@ The label half is built too: the registry's label rows name their population,
 a slice's label is `<slice>-vN` with a counting instant of its own, and
 `register-process --population` registers it over the slice's actors alone
 (*A prediction slice is its own process* in
-[process-version.md](process-version.md)). The slice's label is
+[process-version.md](process-version.md)). The slice's labels run from
 `ai-watchlist-v1`.
 The freeze-record entry that registers the label states the moments switched
 on, the references above, the motions already open that day, and the opener

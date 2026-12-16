@@ -170,8 +170,9 @@ def test_a_slice_actor_that_pins_a_model_runs_it_rather_than_the_engine_default(
     blessed it, while the engine default moves for the other population's.
     No committed actor pins one; the slice's actors run the engine defaults.
     """
-    committed = [*load_predictors(PREDICTORS), *load_evaluators(EVALUATORS)]
-    assert [a.id for a in committed if a.model is not None] == []
+    pinned = [p.id for p in load_predictors(PREDICTORS) if p.model is not None]
+    pinned += [e.id for e in load_evaluators(EVALUATORS) if e.model is not None]
+    assert pinned == []
     predictors = _with_slice_actor(tmp_path, PREDICTORS, "predictors")
     data = yaml.safe_load(predictors.read_text())
     data["predictors"][-1].update(engine="codex", model="gpt-6.2-astra")

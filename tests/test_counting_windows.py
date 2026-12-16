@@ -707,8 +707,46 @@ def test_proc_v28_closes_the_codex_window_alone_and_opens_one_for_it() -> None:
         assert carried.closes is None
         assert ("proc-v28", predictor) not in by_label
     assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 55
-    # The rest are a prediction slice's, three under its first label.
-    assert len(rows) == 58
+    # The rest are a prediction slice's: three under its first label and one
+    # under its second.
+    assert len(rows) == 59
+
+
+AI_WATCHLIST_V1_PREDICTOR_DIGESTS = {
+    "claude-trial": "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595",
+    "codex-trial": "sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3",
+    "gemini-trial": "sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6",
+}
+
+
+def test_ai_watchlist_v2_closes_the_codex_trial_window_alone_and_opens_one_for_it() -> None:
+    """ai-watchlist-v2's registry shape, as the freeze record's entry registers it.
+
+    ai-watchlist-v2 lets ``codex-trial`` run the codex engine's default model,
+    so of the slice's three predictors only its digest moves: its
+    ai-watchlist-v1 window closes at the ai-watchlist-v2 instant and an
+    ai-watchlist-v2 window opens there for its live digest, while the other two
+    predictors' ai-watchlist-v1 windows stay open on the digests they still
+    compute. Pending rows compare by their null instants until the merge stamps
+    them.
+    """
+    v2 = _label_since("ai-watchlist-v2")
+    live = {
+        predictor: process_version.digest_for_actor(REPO, CONFIG, "predictor", predictor)
+        for predictor in AI_WATCHLIST_V1_PREDICTOR_DIGESTS
+    }
+    by_label = {(w.label, w.predictor_id): w for w in process_version._REGISTRY.windows}
+    closed = by_label[("ai-watchlist-v1", "codex-trial")]
+    assert closed.digest == AI_WATCHLIST_V1_PREDICTOR_DIGESTS["codex-trial"]
+    assert closed.closes is not None and closed.closes.at == v2
+    opened = by_label[("ai-watchlist-v2", "codex-trial")]
+    assert opened.digest == live["codex-trial"] != closed.digest
+    assert opened.opens.at == v2 and opened.closes is None
+    for predictor in ("claude-trial", "gemini-trial"):
+        carried = by_label[("ai-watchlist-v1", predictor)]
+        assert carried.digest == live[predictor] == AI_WATCHLIST_V1_PREDICTOR_DIGESTS[predictor]
+        assert carried.closes is None
+        assert ("ai-watchlist-v2", predictor) not in by_label
 
 
 def _populations() -> dict[str, str]:
