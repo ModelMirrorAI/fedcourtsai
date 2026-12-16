@@ -102,6 +102,13 @@ courts:
     in_force: 2023-05-08
     opposition_days: 14
     reply_days: null
+  rid:
+    cite: "D.R.I. LR Cv 7(a)(3), (4)"
+    source: https://www.rid.uscourts.gov/local-rules-and-procedures
+    read_on: 2026-12-16
+    in_force: 2017-12-01
+    opposition_days: 14
+    reply_days: 7
   txed:
     cite: "E.D. Tex. Local Rule CV-7(e), (f)"
     source: https://www.txed.uscourts.gov/?q=civil-rules
