@@ -26981,10 +26981,11 @@ freeze commit is recorded here.
     information.
 
   **What does not move.** The cert reference line, every predictor's
-  figure, every floor and every rank. The first build with this change, from
-  the `staging` checkout at `39a2ec512` over `origin/main` `cf5f77287`'s
-  data under the frozen scope, prints the cert reference unchanged in shape
-  (221 events, 19 grants).
+  figure, every floor and every rank. A board built with this change over
+  `origin/main` `cf5f77287`'s data under the frozen scope is byte-identical
+  to one built from `staging` at `39a2ec512` over the same data (`uv run
+  fedcourts leaderboard --out`, compared with `cmp`): the cert reference
+  reads 221 events and 19 grants in both, and neither holds a merits block.
 
   **The runnable effect check once it is live:**
   - `uv run pytest tests/test_leaderboard.py -k "engine_mean or
