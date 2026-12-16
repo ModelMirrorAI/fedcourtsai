@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000458",
+  "run_id": "20261216T154332Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots, which settled the referral, amicus, timing and dissent claims in the forecast documents",
+    "The blinded retrieval logs with result_capture markers"
+  ],
+  "gaps": [
+    "The detached dissenting opinion noted in the December 15 order is not staged, so nothing in the record states any Justice's reasons"
+  ],
+  "notes": "All three candidates were forward cells predicted on 2026-10-07; grading needed only the outcome, the docket snapshot and the staged candidates."
+}

@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "A rule on parental notice or opt-outs in interscholastic sports could reach school districts nationwide and affect other students' privacy. State participation as amicus and a two-Justice dissent underscore the stakes. The immediate dispute concerned one wrestler's upcoming matches, and the denial announced no rule on eligibility."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.88337775,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.012119508927327332
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.25,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": 0.012119508927327332,
+    "total": 0.012119508927327332
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:48:53.426496Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All eight calls on October 14 were captured. They show local work with the October 13 snapshot, application, opposition, statpack and file listings. The rationale describes a pending application with no reply yet. Neither the log nor the prose shows access to the December 15 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.63,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 15 entry states the denial in one sentence and identifies a detached dissent.",
+        "claim": "The Court will deny the injunction pending appeal in a brief order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows additional party submissions through December 7 and denial on December 15, 63 days after the responses.",
+        "claim": "The denial will likely come within one to two weeks of October 13, before wrestling starts in mid-November.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Both December 15 entries record referral, and the denial identifies Kagan as the referring Justice.",
+        "claim": "Justice Kagan is slightly more likely to dispose of the application without full Court referral.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The later submissions came from parties. The final interim signals still count four amicus briefs.",
+        "claim": "The four existing amicus filings will probably be the last.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket identifies Alito as dissenting with Thomas joining. It does not establish the subject or length of the detached opinion.",
+        "claim": "On referral, a separate statement or dissent from one or more of Alito, Thomas and Gorsuch is plausible.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261014T142540Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:48:53.426496Z"
+  },
+  "reasoning_quality": 0.83,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

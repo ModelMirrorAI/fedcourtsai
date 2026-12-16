@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000458",
+  "run_id": "20261216T154332Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "mcp:courtlistener:search",
+    "mcp:websearch:web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the October 13, 2026 statpack build (886549a3ac32) so all three candidates' 53/549 base-rate citations could be verified against the exact pack in force when they ran.",
+    "Validating evaluation.json directly against schemas/evaluation.schema.json caught schema and path requirements immediately before completion."
+  ],
+  "gaps": [
+    "Staging detached opinions relating to interim/cert orders under record/opinion/writings/ when available would allow forecast_document claims about the reasoning of a noted dissent from denial to be settled from the staged record rather than left unresolved beyond the docket entry."
+  ],
+  "notes": null
+}

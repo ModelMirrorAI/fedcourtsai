@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "High-profile emergency application testing post-B.P.J. Title IX athletics rules and post-Mirabelli parental opt-out claims, attracting four amicus briefs, three oppositions, supplemental briefing around Washington Initiative 638, full-Court referral, and a detached dissent by Justice Alito joined by Justice Thomas; bounded below major argued merits cases because the Court denied interlocutory single-student relief without reaching the merits."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": -7.928891015624998,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.35,
+        "score": -0.10878049107267265
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.10878049107267265,
+    "total": -0.10878049107267265
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T16:00:11.421429Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-response-requested-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction (created 2026-10-07T14:37:21Z at run_id 20261007T142810Z) placed more than two months before the Court's 2026-12-15 disposition; all CourtListener and corpus queries predate resolution.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', actual_granted=0, and interim_granted=0; record/snapshots/2026-12-16.json records on Dec 15, 2026 that Application 26A458 was denied with no grant of certiorari before judgment.",
+        "claim": "The Court will deny the application for an injunction pending appeal (P(unqualified grant) = 0.35) without construing it as a petition for certiorari before judgment.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "record/snapshots/2026-12-16.json records 'Justice Alito, which whom Justice Thomas joins, dissenting. (Detached Opinion)' on Dec 15, 2026\u2014confirming a written dissent by Alito joined by Thomas, but contradicting the unconditional forecast that Gorsuch would also note a vote to grant.",
+        "claim": "The denial order will include at least one written dissent, with Justices Thomas, Alito, and Gorsuch (and plausibly Kavanaugh) noting they would grant the application.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "record/snapshots/2026-12-16.json confirms no administrative injunction was entered, but outcome.json (resolved_at='2026-12-15') and the docket show the Court held the application through November and December supplemental briefing on Washington Initiative 638 before denying it on December 15, 2026.",
+        "claim": "Justice Kagan will enter no administrative injunction, and the Court will dispose of the application before the mid-November wrestling season opens, most likely between October 23 and November 13, 2026.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court=true and interim_signals.amicus_briefs=4; record/snapshots/2026-12-16.json records four amicus briefs submitted/filed Oct 7-9 (including State of Iowa and Do No Harm) and full-Court referral on Dec 15, 2026.",
+        "claim": "After the October 6 snapshot, Justice Kagan will refer the application to the full Court (0.88) and at least one amicus brief will be submitted so the amicus count rises above zero (0.85).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional branch untested because the Court denied the application (outcome.json actual_disposition='denied').",
+        "claim": "If the Court grants relief, it will issue a narrow opt-out injunction grounded in parental rights under Mirabelli and Mahmoud rather than Title IX or the mandatory-injunction split.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T16:00:11.421429Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

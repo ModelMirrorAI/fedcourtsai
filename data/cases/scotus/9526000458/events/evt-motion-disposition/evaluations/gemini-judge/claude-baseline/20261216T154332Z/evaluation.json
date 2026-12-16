@@ -1,0 +1,112 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Application 26A458 directly pressed the open post-West Virginia v. B.P.J. (2026) Title IX question (whether Title IX requires excluding transgender girls from girls' contact sports) alongside Fourteenth Amendment parental-rights claims after Mahmoud (2025) and Mirabelli (2026). Despite its party-specific interlocutory posture and disputed factual/mootness record around Washington Initiative 638, it drew ADF representation, four amicus briefs, three oppositions, two supplemental-briefing rounds, full-Court referral, and a detached dissent from denial by Justice Alito joined by Justice Thomas."
+  },
+  "brier_score": 0.04000000000000001,
+  "brier_skill_score": -1.9155562500000003,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": -0.026280491072672676
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "mask_reason": "signal-before-run",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.75,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.026280491072672676,
+    "total": -0.026280491072672676
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:57:52.334660Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run on 2026-10-07 while Application 26A458 was genuinely unresolved (decided 2026-12-15). Candidate retrieved the live SCOTUS docket (`26a458.html`) showing Justice Kagan's Oct. 6 response request (after the Oct. 3 arrival baseline cut) and read sibling `evt-order-response-requested-disposition/event.yaml`, honestly disclosing both. Under the forward-mode contract, `context.cutoff` bounds only the provisioned baseline, not retrieval on an open case; pre-resolution docket entries and honest disclosure are legitimate forward signal, not leakage.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "On Dec. 15, 2026, the full Court denied Application 26A458 without granting certiorari before judgment, and Justice Alito, joined by Justice Thomas, dissented from the denial (albeit in a detached opinion rather than a bare noted dissent).",
+        "claim": "The order will most likely deny the application (and deny certiorari before judgment) without a majority opinion, with Justices Alito and Thomas (and possibly Gorsuch) dissenting from denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Kagan requested a response on Oct. 6, 2026 (already visible on the live docket when this forward prediction ran on Oct. 7) and referred the application to the full Court on Dec. 15, 2026.",
+        "claim": "Justice Kagan will call for a response rather than deny in chambers and, after response and reply, refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Four amicus briefs were filed inside the Oct. 7-9 response window (`amicus_briefs: 4`), including one by the State of Iowa and one by Independent Council on Women's Sports alongside Do No Harm and Jessica & Soleil Hoefer.",
+        "claim": "At least one amicus brief will arrive inside the response window, including a State coalition, a women's-sports organization, or both.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Although the reply arrived Oct. 15, two rounds of supplemental briefing over Washington Initiative 638 (passed Nov. 3, enjoined Dec. 3) delayed disposition until December 15, 2026.",
+        "claim": "Disposition will follow in the second half of October or the first days of November 2026, before the mid-November wrestling season.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Explicitly conditioned on a counterfactual grant that did not occur, and the Dec. 15 denial order states no majority doctrinal reasoning.",
+        "claim": "If the Court grants relief, it will rest on narrow parental-rights opt-out/notice grounds under Mirabelli rather than extending B.P.J. under Title IX.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:57:52.334660Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
