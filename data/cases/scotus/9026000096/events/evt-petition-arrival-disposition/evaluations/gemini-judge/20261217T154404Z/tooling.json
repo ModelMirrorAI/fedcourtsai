@@ -1,0 +1,20 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000096",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the historical sal-v3 statpack build (ab6fb84c09a6) in force at the 2026-08-16 prediction run, verifying that gemini-baseline's two single-Term figures came from that build while exposing its incomplete two-Term pooling.",
+    "Full provisioned cert-stage filings (petition.txt, brief-in-opposition.txt, cert-reply.txt) and the 2026-12-17 docket snapshot made every procedural and substantive forecast claim directly checkable."
+  ],
+  "notes": "All three blinded candidates ran forward on 2026-08-16, four months before the 2026-12-16 cert grant; no flags needed.",
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "read_file",
+    "write_file",
+    "run_shell_command (fedcourts statpack-at, fedcourts paths)"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

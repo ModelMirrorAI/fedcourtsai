@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Third trip to the Court for Alabama's congressional map; four QPs on how Section 2 and intentional-discrimination claims operate after Callais, with direct effect on a State's congressional delegation and wide national attention. Tempered because the vehicle was an interlocutory preliminary injunction for an election already held, and the Court ended it with a Munsingwear vacatur (Jackson dissenting) that makes no law on the questions presented."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.8153221996055475,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.3480207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.40363868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.07,
+          "Barrett": 0.02,
+          "Gorsuch": 0.04,
+          "Jackson": 0.1,
+          "Kagan": 0.07,
+          "Kavanaugh": 0.05,
+          "Roberts": 0.02,
+          "Sotomayor": 0.12,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.7516593935651341,
+    "total": 0.7516593935651341
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:00:47.047659Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: predicted 2026-11-09 (context.cutoff 2026-11-10), event resolved 2026-12-16. Coverage 0.0: every row is outcome_only, so results were not seen and calls are graded on their queries. Queries are local file reads, corpus lookups of the companions 26-117/26-118 and the earlier petition 25-243, and CourtListener searches for Callais and Abbott v. LULAC bounded filed_before 2026-11-10. Nothing queries this petition's disposition, no data/qp-topics read, and the reasoning treats the outcome as open. Companion and prior-petition history predates the resolution and is legitimate forward signal.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 16 2026 docket entry: petition granted, district-court judgment vacated, case remanded; outcome.json actual_disposition gvr.",
+        "claim": "The likeliest outcome is a grant of certiorari before judgment, vacatur of the May 26, 2026 injunction and remand (gvr), in the cert order itself rather than after plenary review.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order remands with instructions to dismiss the appeal as moot and cites Munsingwear; disposition_basis mootness. The document named this ground as one of two and did not choose between them.",
+        "claim": "The vacatur will rest either on Callais and the June 2026 stay opinion or on mootness under Munsingwear now that the November 2026 election has been held.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Two further distributions (Nov 30 for 12/4, Dec 7 for 12/11) before the Dec 16 order; no CVSG on the docket.",
+        "claim": "Expect one to two additional relists before the order issues; no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: 'Justice Jackson, dissenting' with a detached opinion.",
+        "claim": "On a summary vacatur, Sotomayor, Jackson or Kagan are the likeliest authors of a dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 16 order notes only Justice Jackson's dissent; no concurrence is recorded. The claim was hedged ('may').",
+        "claim": "Thomas, Alito or Kavanaugh may author a brief concurrence explaining why vacatur or reversal is warranted.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:00:47.047659Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

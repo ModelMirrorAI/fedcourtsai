@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Solicitor General petition on whether FLPMA's exchange authority reaches lands ceded under the 1900 Fort Hall cession act; granted plenary and consolidated with No. 26-109 for one hour of argument. Real stakes for Interior's disposal authority over ceded lands under comparable cession statutes (breadth disputed by the Tribes), tribal interests, five cert-stage amici including western governors and industry groups, seven judges dissenting from en banc denial below. A statutory, regionally concentrated dispute with no circuit split and no constitutional question: mid-tier nationally."
+  },
+  "brier_score": 0.03240000000000002,
+  "brier_skill_score": 0.5518049861495842,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.82,
+        "score": 0.03988996084015662
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.53,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.07215270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.002,
+          "Gorsuch": 0.007,
+          "Jackson": 0.012,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.11204266853442069,
+    "total": 0.11204266853442069
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:46:41.785613Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-12-07; the petition was granted 2026-12-16. No logged call carries a document date on or after the resolution, no call touched data/qp-topics/, and neither prose document treats the petition as decided. 48 of 67 calls unobserved, graded on queries: one websearch query on the NDAA rider (reported as refused), direct fetches of govinfo bill status/text and congressional committee pages (legislative status, legitimate forward signal, disclosed in retrieval.md), and one corpus lookup of a 2015-era comparator. None targets this petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 16 2026: 'Petition GRANTED', no limitation; outcome.json disposition_route plenary.",
+        "claim": "The Court will grant Interior's petition for briefing and argument on its single question as presented.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json distribution_count 2; the grant followed the Dec 11 conference with no third distribution.",
+        "claim": "One further distribution is expected, narrowly, while the Court tracks the ratification legislation.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Dec 16 2026 order grants No. 26-109 and consolidates the cases.",
+        "claim": "The Court will consider Simplot's companion petition alongside Interior's.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json cvsg_date null. Low discriminating content: the United States is the petitioner.",
+        "claim": "No call for the views of the Solicitor General.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:46:41.785613Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "file reads of the staged record",
+    "shell (python for JSON inspection and schema validation)"
+  ],
+  "helpful": [
+    "The decided snapshot's docket entries gave the exact grant/consolidation order text to check forecasts against",
+    "result_capture markers and doc dates in the staged retrieval logs"
+  ],
+  "gaps": [
+    "The staged retrieval logs are long; a per-candidate summary of out-of-record calls (web, corpus, MCP) would speed the forward-leakage check"
+  ],
+  "notes": "Straightforward forward cert cell; no flags raised."
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "The choice of congressional map affects Black voters\u2019 opportunity to elect representatives in Alabama and raises recurring questions about race and party affiliation under Section 2. The stay had already allowed use of the State\u2019s map for 2026. Vacatur on mootness grounds left the substantive standard and future elections undecided."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": 0.7114409368836683,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.65,
+        "score": 0.30392070558609474
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.65,
+        "score": 0.3036386879790395
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.15,
+          "Kagan": 0.15,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.35,
+          "Thomas": 0.05
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.6075593935651342,
+    "total": 0.6075593935651342
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:05:48.273292Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 74 calls in the November 9 forward log are outcome_only, so the assessment relies on queries, timing and prose. The Allen v. Caster search used the caption, and the outcome file read was for docket 73275185, identified in the retrieval note as the prior petition 25-243. The analysis discusses that May vacatur and the June stay as background. Nothing indicates access to the December 16 disposition of 26-116.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.67,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 docket entry expressly grants the petition before judgment.",
+        "claim": "The Court will grant certiorari before judgment in Caster.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order cites Munsingwear, vacates the district court judgment and remands for dismissal of the appeal as moot without plenary review.",
+        "claim": "The Court will most likely dispose of the case in the grant order, with post-election Munsingwear vacatur among the proposed routes.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged 26-116 order does not report the dispositions or dates of the two direct appeals.",
+        "claim": "The Court will act alongside its dispositions of both Milligan and Singleton.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket shows further distributions for the December 4 and December 11 conferences.",
+        "claim": "The petition will likely resolve from the November 13 conference without another distribution.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No invitation appears on the docket and the outcome records a null CVSG date.",
+        "claim": "The Court will not invite the Solicitor General's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:05:48.273292Z"
+  },
+  "reasoning_quality": 0.56,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

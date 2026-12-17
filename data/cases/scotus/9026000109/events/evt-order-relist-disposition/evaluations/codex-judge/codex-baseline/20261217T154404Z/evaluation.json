@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The Blackrock exchange affects the Tribes\u2019 continued use of ceded lands and the future of Simplot\u2019s fertilizer plant. The rule for reconciling FLPMA with earlier disposal limits could reach other federal land exchanges. Differences among the cession statutes make the geographic reach uncertain (opposition pp. 17\u201321, reply pp. 8\u201310)."
+  },
+  "brier_score": 0.10889999999999997,
+  "brier_skill_score": 0.806141089965398,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.67,
+        "score": 0.4536
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.59,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.31,
+        "score": 0.024452707694264053
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.002,
+          "Gorsuch": 0.012,
+          "Jackson": 0.004,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.009
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.47805270769426406,
+    "total": 0.47805270769426406
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:52:45.836536Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 7 forward log captured results for 22 of 78 calls. The three legible document dates precede the grant. The other queries include July and November filings in No. 26-96, earlier paired petitions and congressional materials. I assessed unobserved calls by their queries. Neither the log nor the prose indicates the December 16 disposition was known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 order grants both petitions and consolidates them for argument. The next docket entry confirms joint briefing.",
+        "claim": "The Court will grant Simplot\u2019s petition and hear it together with Interior\u2019s No. 26-96.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 grant followed the second distribution, for the December 11 conference. The final distribution count remained two.",
+        "claim": "The Court will distribute the case once more, likely in January, while waiting for congressional action.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation and the outcome records no CVSG date.",
+        "claim": "There will be no invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court granted the single statutory question without adding any of the alternative grounds. The order supplies no new wording specific to Fort Hall.",
+        "claim": "Review will focus on the applicability of FLPMA exchange authority to the Fort Hall lands, leaving appraisal and environmental review outside the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome identifies plenary review. The December 16 entries provide for consolidated briefing and an hour of argument.",
+        "claim": "A grant will most likely lead to full briefing and argument.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:52:45.836536Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

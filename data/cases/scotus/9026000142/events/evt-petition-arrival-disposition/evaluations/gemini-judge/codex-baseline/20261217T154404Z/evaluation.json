@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.78,
+    "notes": "Plenary Supreme Court grant on a Solicitor General petition testing whether the Westfall Act, 28 U.S.C. 2679(d)(2), bars post-trial recertification and substitution of the United States in an $83.3 million defamation judgment against the sitting President arising from first-term White House statements. High national visibility and significant executive-branch institutional stakes regarding official-act tort liability and three-administration certification reversals, tempered by the narrow procedural posture of post-trial recertification after pre-trial removal rather than a broad constitutional ruling."
+  },
+  "brier_score": 0.06760000000000001,
+  "brier_skill_score": 0.05167814876033039,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.74,
+        "score": 0.0036838156282401613
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.38,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.10983652332250422,
+    "total": 0.10983652332250422
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:30:49.389206Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-08-16, four months before the 2026-12-16 grant order. Full result capture (1.0) shows reads of provisioned arrival inputs, committed statpack files, local schema/validation code, and one pre-cutoff CourtListener search that returned HTTP 429; no outcome material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The 2026-12-17 docket snapshot shows distribution on Nov 17, 2026 after the Oct 30 BIO and Nov 16 reply, exactly one relist on Dec 7, 2026 (outcome.json signals.distribution_count = 2), and cert disposition on Dec 16, 2026 during the first part of OT2026.",
+        "claim": "The petition is distributed for an initial conference after the response period, receives one relist (with a second possible), and is disposed of during the first part of October Term 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'granted', disposition_route 'plenary', and disposition_basis 'standard'; the Dec 16, 2026 docket entry reads 'Petition GRANTED.'",
+        "claim": "The Court grants plenary review rather than denying certiorari or issuing a cert-order summary disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 16, 2026 grant order on the docket states simply 'Petition GRANTED.' without narrowing, limiting, or reformulating the petition's Question Presented.",
+        "claim": "On grant, the Court probably narrows or reformulates the Question Presented to ask specifically whether 28 U.S.C. 2679(d)(2) permits post-trial recertification and substitution after timely pre-trial removal.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no CVSG order appears on the docket.",
+        "claim": "The Court does not issue a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "This event resolves only certiorari disposition; no merits opinion or judgment exists in the staged record.",
+        "claim": "On the merits, the Court will refrain from deciding scope of presidential office in the first instance and, if the government prevails, will vacate and remand rather than terminate the suit.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T111104Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:30:49.389206Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

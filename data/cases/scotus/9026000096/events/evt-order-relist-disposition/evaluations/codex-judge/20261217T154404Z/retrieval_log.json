@@ -1,0 +1,252 @@
+{
+  "actor_id": "codex-judge",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "bf2be74636ff81ff",
+      "query": "text((await tools.exec_command({cmd:\"cat .github/prompts/evaluate.md\"})).output)",
+      "result_capture": "captured",
+      "result_digest": "735f69b6dd8693df",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:45:58.918Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "3463ce0eaabc563d",
+      "query": "{cmd:\"cat .github/prompts/evaluate.md\"}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:45:58.918Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "431313fc92586038",
+      "query": "store(\"sh\",`async (cmd,max_output_tokens=11000)=>{let a=await tools.exec_command({cmd,max_output_tokens});text(a.output);if(a.session_id)text(a.session_id)}`);await eval(load(\"sh\"))(\"sed -n '305,803p' .github/prompts/evaluate.md\")",
+      "result_capture": "captured",
+      "result_digest": "2698c1a80702dc6e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:01.882Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "c725a467190e7932",
+      "query": "{cmd,max_output_tokens}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:01.882Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "137d34834aa85288",
+      "query": "await eval(load(\"sh\"))(\"cat schemas/evaluation.schema.json schemas/agent_tooling.schema.json\")",
+      "result_capture": "captured",
+      "result_digest": "76998f1bde30bcd4",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:03.448Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ba8b5938c33891e1",
+      "query": "await eval(load(\"sh\"))(\"sed -n '385,605p' schemas/evaluation.schema.json\")",
+      "result_capture": "captured",
+      "result_digest": "dddc7c6b09ed4131",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:05.565Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "7dd196aad5faee10",
+      "query": "store('p',`c=data/cases/scotus/9026000096\nr=$c/record\ne=$c/events/evt-order-relist-disposition\nb=$r/blinded\n`); store(\"run\",`async (cmd,n)=>await (${load('sh')})(load('p')+cmd,n)`); await eval(load(\"run\"))(`cat \"$e/event.yaml\" \"$e/outcome.json\"\nls -la \"$b\"\ndu -ah \"$r\" | head -100`)",
+      "result_capture": "captured",
+      "result_digest": "d787030bf6bf65fa",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:09.286Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "53d1fb74bd999c11",
+      "query": "await eval(load(\"run\"))(`for d in \"$b\"/*; do cat \"$d/prediction.json\" \"$d/reasoning.md\"; done`)",
+      "result_capture": "captured",
+      "result_digest": "231b71410f9d3753",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:11.346Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a3f650ee5ab62494",
+      "query": "await eval(load(\"run\"))(`for d in \"$b\"/*; do echo \"$d\"; cat \"$d/predicted_reasoning.md\"; done\ncat \"$r\"/context.json \"$r\"/snapshots/*.json \"$r\"/documents/questions-presented.txt`)",
+      "result_capture": "captured",
+      "result_digest": "87727e9e5597be90",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:13.956Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "80678e49d72fa00f",
+      "query": "await eval(load(\"run\"))(`cat \"$b\"/*/retrieval.md\npython -B - <<'PY'\nimport json,pathlib\nfor f in sorted(pathlib.Path('data/cases/scotus/9026000096/record/blinded').glob('*/retrieval_log.json')):\n x=json.loads(f.read_text());print({k:v if not isinstance(v,list) else len(v) for k,v in x.items()}); print(x['calls'][0])\nPY`)",
+      "result_capture": "captured",
+      "result_digest": "505d747c780ecb1f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:16.768Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "7061b6fee76ef25f",
+      "query": "store('log',`python -B - <<'PY'\nimport json,pathlib,collections\nfor f in sorted(pathlib.Path('data/cases/scotus/9026000096/record/blinded').glob('*/retrieval_log.json')):\n x=json.loads(f.read_text());a=x['actor_id'][-1]\n if a not in 'ALIASES': continue\n print(a,collections.Counter((v['result_capture'],v['result_status'],v['retrieved_doc_date'],v['timestamp'][:10]) for v in x['calls']))\n for i,v in enumerate(x['calls']):\n  q=(v['query'] or '').replace('/home/runner/work/fedcourtsai/fedcourtsai','",
+      "result_capture": "captured",
+      "result_digest": "87af96c50ef12c06",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:20.959Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d7a036e42a66b89b",
+      "query": "await eval(load(\"run\"))(load('log').replace('ALIASES','c'))",
+      "result_capture": "captured",
+      "result_digest": "d9c8d23699a1ca29",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:22.722Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2b1623413ca81691",
+      "query": "await eval(load('run'))(`cd \"$r/documents\"\nrg -in 'Repsis|D.C. Cir|1958|Crow Tribe|Rehear|35 other|million acres|72,000|eleven|1292\\\\(b\\\\)|Bumatay|Tung|[Cc]ollins|Exxon|consolida|Munsingwear|similarly worded' brief-in-opposition.txt petition.txt cert-reply.txt\ntail -110 cert-reply.txt\ntail -140 brief-in-opposition.txt`)",
+      "result_capture": "captured",
+      "result_digest": "f3a430c2c9edc372",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:27.573Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6c16673bf3ecc3ea",
+      "query": "await eval(load('run'))(`sed -n '700,747p;854,964p;990,1020p' \"$r/documents/brief-in-opposition.txt\"; sed -n '580,622p;876,902p;1110,1142p' \"$r/documents/petition.txt\"; sed -n '255,320p' \"$r/documents/cert-reply.txt\"\nrg -n '(^##.*(relist|Relist|band|amicus)|^\\\\| federal )' metrics/statpack.md | head -22\nls -l .venv/bin/python; python -B -c 'import importlib.util;print(importlib.util.find_spec(\"jsonschema\"))'`)",
+      "result_capture": "captured",
+      "result_digest": "dfb8e546d2a21301",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:31.810Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "88982c8d2bbd78a1",
+      "query": "await eval(load(\"run\"))(`sed -n '110,161p;209,237p' metrics/statpack.md\nrg -n -i 'no.*implied repeal|impli.*repeal|shall be construed as repealing|by implication|groundwater|cultural resources|alternativ.*design|public interest' \"$r\"/documents/petition.txt | head -40\nsed -n '923,943p' \"$r/documents/petition.txt\"\n.venv/bin/python -B -c 'import jsonschema;print(jsonschema.Draft202012Validator)'`)",
+      "result_capture": "captured",
+      "result_digest": "dabd2bb1c620e413",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:38.421Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "dd002e7b3c2b9685",
+      "query": "await eval(load(\"run\"))(`sed -n '480,535p;2485,2514p' \"$r/documents/petition.txt\"; sed -n '634,696p' \"$r/documents/brief-in-opposition.txt\"; date -u`)",
+      "result_capture": "captured",
+      "result_digest": "a8fd348793cab083",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:46:44.828Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c3a239fc58854da5",
+      "query": "await eval(load('run'))(`.venv/bin/python -B - <<'PY'\nfrom datetime import datetime, timezone\nfrom decimal import Decimal\nfrom pathlib import Path\nimport json\n\ncase_id = 'scotus/9026000096'\nevent_id = 'evt-order-relist-disposition'\nrun_id = '20261217T154404Z'\nactor = 'codex-judge'\ncase = Path('data/cases')/case_id\nevent = case/'events'/event_id\noutcome = json.loads((event/'outcome.json').read_text())\nroot = event/'evaluations'/actor\nblinded = case/'record/blinded'\nassert {d.name for d in blinded",
+      "result_capture": "captured",
+      "result_digest": "272405f7ce09c6ad",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:47:40.638Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "268ea061f3556453",
+      "query": "await eval(load('run'))(`.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport json\nfrom decimal import Decimal\nfrom jsonschema import Draft202012Validator, FormatChecker\ncase = Path('data/cases/scotus/9026000096')\nevent = case/'events/evt-order-relist-disposition'\nrun = '20261217T154404Z'\nroot = event/'evaluations/codex-judge'\naliases = {p.name for p in (case/'record/blinded').iterdir()}\ndef read(p):return json.loads(p.read_text())\ndef check(p, name):\n    schema=read(Path('schemas')/(nam",
+      "result_capture": "captured",
+      "result_digest": "da919d91d5194d8f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:47:50.378Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e34568dc2923f651",
+      "query": "await eval(load('run'))(`.venv/bin/python -B - <<'PY'\nfrom pathlib import Path\nimport json, jsonschema\nbase=Path('data/cases/scotus/9026000096/events/evt-order-relist-disposition/evaluations/codex-judge')\ndoc=base/'claude-baseline/20261217T154404Z/evaluation.md'\ndoc.write_text(doc.read_text().replace('The seven dissents from denial of rehearing','The opposition of seven judges to the denial of rehearing'))\nfor f in base.glob('*/20261217T154404Z/evaluation.json'):\n    data=json.loads(f.read_text())\n ",
+      "result_capture": "captured",
+      "result_digest": "2a74043cc605806a",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-17T16:47:55.146Z",
+      "tool": "exec"
+    }
+  ],
+  "case_id": "scotus/9026000096",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 0,
+    "queries_ok": 0
+  },
+  "engine": "codex",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": null,
+  "result_capture_coverage": 0.8947368421052632,
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

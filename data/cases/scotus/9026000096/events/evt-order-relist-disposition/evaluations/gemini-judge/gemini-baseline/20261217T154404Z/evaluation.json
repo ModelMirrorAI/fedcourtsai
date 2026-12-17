@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "Plenary Supreme Court grant on a Solicitor General petition testing whether FLPMA's general public-land exchange authority overrides disposal-restriction language ('only') in an Indian land-cession ratification statute (the 1900 Fort Hall Act), backed by a seven-judge Ninth Circuit en banc dissent, a companion corporate petition, and five cert-stage amicus briefs from Western States and major industry groups. Significant regional public-lands, Superfund-remediation, and Indian-treaty statutory consequences across Western federal lands, though bounded by statutory specificity and potential legislative ratification rather than constitutional or nationwide structural reach."
+  },
+  "brier_score": 0.05289999999999999,
+  "brier_skill_score": 0.26822480763311807,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.77,
+        "score": 0.01938996084015665
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": 0.08815270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.001,
+          "Gorsuch": 0.011,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.009
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.10754266853442071,
+    "total": 0.10754266853442071
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:54:37.332505Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuine forward prediction placed on 2026-12-07T17:07:31Z, nine days before the 2026-12-16 grant order. Retrieval log (30 calls; result_capture_coverage=0.0 per engine telemetry shape) shows pre-resolution corpus lookups, CourtListener searches of the Ninth Circuit rulings below (153 F.4th 748; 173 F.4th 1012) and companion docket 26-109, and five websearch queries on S. 4784 / FY2027 NDAA and Dec. 7 relist status; no outcome material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Outcome signals record distribution_count=2; the Court did not relist the petition a second time after the December 11 conference, instead granting certiorari on 2026-12-16.",
+        "claim": "The single likeliest immediate procedural step after the December 11, 2026 conference is at least one additional relist (pushing distribution_count to 3 or more) to monitor FY2027 NDAA \u00a7 1091(b).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Outcome records actual_disposition='granted', disposition_route='plenary', disposition_basis='standard', and writing_roles=null; the 2026-12-16 docket entry reads 'Petition GRANTED.'",
+        "claim": "Absent prior enactment of \u00a7 1091(b), the Court will enter a standard unsigned plenary grant order setting No. 26-96 for merits briefing and oral argument on the Solicitor General's single question presented, rather than summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Outcome records signals.cvsg_date=null and writing_roles=null on the 2026-12-16 plenary grant order.",
+        "claim": "No Call for the Views of the Solicitor General and no separate Justice statement will accompany the cert-stage grant order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No. 26-96's 2026-12-16 docket entry shows no consolidation notation, but companion docket No. 26-109's post-grant disposition is not part of the staged record.",
+        "claim": "The Court will either consolidate companion petition No. 26-109 with No. 26-96 or grant No. 26-96 and hold No. 26-109 pending the merits disposition.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Pre-grant legislative enactment did not occur, and post-argument merits disposition lies beyond this cert-stage event.",
+        "claim": "If Congress enacts \u00a7 1091(b) before cert disposition the Court will issue a Munsingwear GVR, and if argued on the merits the Court is likely to reverse 7-2 or 6-3 and remand remaining FLPMA and NEPA claims.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:54:37.332505Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

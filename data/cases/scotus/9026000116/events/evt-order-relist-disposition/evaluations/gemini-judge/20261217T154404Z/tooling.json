@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000116",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts query"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "fedcourts query --docket-number",
+    "provisioned docket snapshot and cert-stage filings"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly reconstructed the 2026-11-09 statpack build (ca0c9e1a49e2, sal-v8) so every candidate's base-rate citations could be checked without false mismatches against the checked-out sal-v10 statpack, and fedcourts query --docket-number 25A1316 verified stay-stage United States amicus participation."
+}

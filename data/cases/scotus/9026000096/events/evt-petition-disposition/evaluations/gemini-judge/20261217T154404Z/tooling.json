@@ -1,0 +1,19 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000096",
+  "gaps": [],
+  "helpful": [
+    "uv run fedcourts statpack-at",
+    "provisioned 2026-12-17 docket snapshot and cert filings",
+    "harness-captured retrieval_log.json per blinded candidate"
+  ],
+  "notes": "statpack-at cleanly reconstructed build ca0c9e1a49e2 (sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653) for all three candidates, enabling exact verification of sal-v8 base-rate citations after the repository migrated to sal-v10.",
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

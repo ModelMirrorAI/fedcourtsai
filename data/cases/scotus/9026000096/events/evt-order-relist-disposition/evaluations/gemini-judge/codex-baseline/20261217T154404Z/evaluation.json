@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "Plenary Supreme Court grant on a Solicitor General petition testing whether FLPMA's general public-land exchange authority overrides disposal-restriction language ('only') in an Indian land-cession ratification statute (the 1900 Fort Hall Act), backed by a seven-judge Ninth Circuit en banc dissent, a companion corporate petition, and five cert-stage amicus briefs from Western States and major industry groups. Significant regional public-lands, Superfund-remediation, and Indian-treaty statutory consequences across Western federal lands, though bounded by statutory specificity and potential legislative ratification rather than constitutional or nationwide structural reach."
+  },
+  "brier_score": 0.03240000000000002,
+  "brier_skill_score": 0.5518049861495842,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.82,
+        "score": 0.03988996084015662
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.53,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.07215270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.002,
+          "Gorsuch": 0.007,
+          "Jackson": 0.012,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.11204266853442069,
+    "total": 0.11204266853442069
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:54:37.332505Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuine forward prediction placed on 2026-12-07T17:07:31Z, nine days before the 2026-12-16 grant order. Retrieval log (36 calls, result_capture_coverage=0.3056) shows pre-resolution statpack/corpus checks and direct XML/HTML fetches from govinfo.gov, rules.house.gov, and armedservices.house.gov on Dec. 7, 2026 verifying S. 4784 and H.R. 8800 bill text and status; no post-resolution or outcome material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Outcome records actual_disposition='granted', disposition_route='plenary', and disposition_basis='standard'; the 2026-12-16 docket entry reads 'Petition GRANTED.'",
+        "claim": "The Court will grant Interior's petition for plenary briefing and argument on its single question as presented before the district court selects a remedy.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Outcome signals record distribution_count=2 (the Dec. 4 and Dec. 11 distributions only); the Court granted review on 2026-12-16 without a third distribution.",
+        "claim": "The petition will receive one further conference distribution after December 11, 2026 while the Court tracks pending ratification legislation.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Outcome signals record cvsg_date=null.",
+        "claim": "There will be no Call for the Views of the Solicitor General because the Solicitor General filed Interior's petition and reply.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Neither congressional enactment prior to the 2026-12-16 grant order nor a denial of certiorari occurred.",
+        "claim": "If Congress ratifies the exchange before the Court acts, the Court will GVR (22% conditional on grant), and if the Court denies review it will enter an unsigned denial without dissent.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:54:37.332505Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

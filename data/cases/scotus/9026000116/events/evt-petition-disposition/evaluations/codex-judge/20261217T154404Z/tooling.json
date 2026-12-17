@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000116",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Local file inspection",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Dated docket entries",
+    "Blinded retrieval logs",
+    "Staged briefs and appendix"
+  ],
+  "notes": "The snapshot supplied the full dispositive entry, including the named dissent. I used the frozen prediction contexts without a separate statpack lookup."
+}

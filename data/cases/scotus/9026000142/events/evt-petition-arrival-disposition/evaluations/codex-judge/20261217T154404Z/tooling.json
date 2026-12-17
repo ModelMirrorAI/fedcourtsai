@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged docket and filings",
+    "Blinded retrieval logs",
+    "metrics/statpack.md",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Dated conference entries",
+    "Petition appendix",
+    "Per-Term risk set definitions"
+  ],
+  "notes": "The committed table uses sal-v10. I assessed how the candidates used their frozen sal-v3 federal band without treating later figures as corrections."
+}

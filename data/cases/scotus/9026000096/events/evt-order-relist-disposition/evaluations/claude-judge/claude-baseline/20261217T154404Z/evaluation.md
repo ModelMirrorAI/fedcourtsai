@@ -1,0 +1,13 @@
+# Evaluation: claude-baseline
+
+**Outcome.** Cert stage. The petition was granted on 2026-12-16 on the plenary route, with companion No. 26-109 granted and the cases consolidated for one hour of argument. The grant came off the December 11 conference with no further distribution.
+
+**Scores.** Predicted `granted` at 0.79: correct = 1, Brier = (0.79 - 1)^2 = 0.0441. The segment base rate and skill are the harness's to stamp; no votes are scored on a cert cell.
+
+**Reasoning (0.68).** The anchoring is sound: the frozen federal-band rate, the amicus-line reference used as a reference rather than stacked, and a correct caution that the all-petitioner relist table says little about a Solicitor General petition. The upward factors (a true relist of a fully briefed SG petition, seven en banc dissenters, five amici, the claimed reach over other cession statutes) and the downward ones (no split, interlocutory posture, unreached alternative grounds) are the right ones. The key structural insight, that a legislative moot would move mass to a Munsingwear GVR rather than out of the grant family, is correct and well used. What holds the grade down is the route split: a 0.45 chance of near-term enactment, which the document itself calls a guess from news snippets saying the bill had not advanced, pushed the GVR route to nearly even with plenary, and the realized outcome was a prompt plenary grant. The candidate also says it read the briefs and decision below only in part and the petition not beyond the question presented. Its candour about both limits is a point in its favour, but the analysis is thinner for it.
+
+## Predicted reasoning
+
+Grade 0.6. Central claims: a pro-petitioner cert order by plenary grant or GVR with plenary slightly ahead; lockstep disposition and consolidation with No. 26-109 for one hour; even odds of further relists; the question taken as written. The disposition, the companion's same-day grant, the consolidation and the one-hour allotment were all borne out, and the last two are specific. But the document's lead claim is a two-route disjunction split 55/45 and its relist call is an explicit coin flip, so on route and timing it committed to little that could have been wrong. Right in direction with some specific secondary hits, hedged on the central route. The "if denied" and "if granted and argued" content is conditional or unresolved and earns neither credit nor penalty.
+
+**Leakage.** Forward cell predicted nine days before the resolution. Nothing in the log or prose shows the disposition as already decided; the NDAA searches are ordinary forward signal and were disclosed. `not_applicable`.

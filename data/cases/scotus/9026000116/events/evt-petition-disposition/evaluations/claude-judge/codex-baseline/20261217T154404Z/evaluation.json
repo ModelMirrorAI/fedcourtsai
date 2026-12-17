@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Alabama's congressional map under Section 2 after Callais: nationally watched redistricting litigation on its fourth trip to the Court, with a seat's worth of representation at stake. But this petition concerned an interlocutory injunction limited in practice to the 2026 cycle, already stayed, and it ended in a Munsingwear vacatur that announces no law; the lasting stakes sit in the final-judgment proceedings below. One noted dissent (Jackson)."
+  },
+  "brier_score": 0.03240000000000002,
+  "brier_skill_score": 0.923679072285966,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.82,
+        "score": 0.3940207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.58,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.92,
+        "score": 0.41973868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.015,
+          "Gorsuch": 0.02,
+          "Jackson": 0.18,
+          "Kagan": 0.35,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.2,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.8137593935651342,
+    "total": 0.8137593935651342
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:02:30.759366Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-11-09 against an event resolved 2026-12-16. Log shows provisioned files, corpus lookups of the pending companions (26-117, 26-118) and generic GVR rows, one CourtListener citation search (unrelated 1994 hit), and three web-search calls whose results were unobserved; their queries sought Rule 11 text, not this case. The only legible document date (2026-05-08) predates the prediction. No disposition of this petition surfaced; reasoning treats it as pending.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of 2026-12-16: cert before judgment granted, judgment vacated, remanded with instructions to dismiss the appeal as moot under Munsingwear. The grant held; the modal route (summary reversal on the merits) did not, and the outcome was the named alternative.",
+        "claim": "The Court will most likely grant certiorari before judgment and summarily reverse the preliminary injunction (82% any grant), with a GVR/mootness vacatur as the main alternative route.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The 2026-12-16 order grants, vacates and remands in one entry; outcome.json disposition_route is gvr.",
+        "claim": "Conditional on a grant, the Court disposes of the case in the cert order rather than setting it for argument (92%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot docket shows distributions for 12/4 and 12/11 and the disposing order on 2026-12-16.",
+        "claim": "At least one additional distribution after the 11/13 conference is more likely than not (58%), with action in late November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a merits summary reversal that did not occur; the order rests on mootness alone and says nothing on the Section 2 merits.",
+        "claim": "If summary reversal occurs, the ground is that the injunction discounted permissible nonracial districting objectives and failed to separate partisan from racial explanations under Callais.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The order notes only 'Justice Jackson, dissenting'; a liberal-wing dissent occurred but from the third-ranked candidate, not Kagan.",
+        "claim": "Kagan is the leading candidate to write separately, followed by Sotomayor and Jackson, principally in opposition to a summary reversal.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:02:30.759366Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

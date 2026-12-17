@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Statutory public-lands/Indian-law question (FLPMA exchange authority vs. a 1900 cession-ratification act's 'only' clause). The Solicitor General petitioned in parallel (No. 26-96), seven Ninth Circuit judges dissented from denial of rehearing en banc, five cert-stage amici including western States and national business groups, and the government says dozens of similar statutes covering millions of acres are implicated. Granted and consolidated for argument. Significant for western land management and tribal ceded-land rights, but a technical statutory case rather than a constitutional or nationally salient one."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": 0.7942140495867769,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": 0.4469
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.56,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.32,
+        "score": 0.018152707694264053
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.002,
+          "Gorsuch": 0.009,
+          "Jackson": 0.005,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.4650527076942641,
+    "total": 0.4650527076942641
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:56:40.263034Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-12-07, nine days before the 2026-12-16 grant. About 29% of the log's calls carry captured results; the rest were graded on their queries: provisioned-record reads, two corpus lookups, fetches of the companion petition and reply from the Court's site, and congressional bill-status and bill-text pages. No query, document date or passage in the reasoning shows this petition's disposition as already decided; the candidate's searches for a grant order on the two dockets are ordinary forward checks and its prose records that none had issued.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.65,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 16 2026 docket entry in record/snapshots/2026-12-17.json: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-96 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.'",
+        "claim": "The Court will grant Simplot's petition and hear it with Interior's petition in No. 26-96.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No distribution after Dec 7; the Court acted on Dec 16, 2026. outcome.json signals.distribution_count = 2.",
+        "claim": "There will be one more distribution, with action in January after Congress has had a chance to settle the fate of the exchange.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route = plenary; the order allots one hour of argument.",
+        "claim": "Full briefing and argument is the likeliest route on a grant; a vacatur follows only if Congress ratifies the exchange first.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant order is unlimited and reformulates nothing; both petitions present the same question, so the order does not show whose framing or what scope the Court will adopt.",
+        "claim": "The Court will keep the question focused on this exchange, tracking Interior's formulation.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date = null. Low discriminating weight: the United States was already a petitioner.",
+        "claim": "No invitation to the Solicitor General.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:56:40.263034Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact 2026-12-07 statpack build (17af8b835a9e) to audit candidate base-rate citations cleanly",
+    "provisioned 2026-12-17 docket snapshot and full cert-stage briefs/appendix settled every procedural and doctrinal claim without external calls"
+  ],
+  "gaps": [],
+  "notes": null
+}

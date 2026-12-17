@@ -1,0 +1,21 @@
+{
+  "case_id": "scotus/9026000116",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged snapshot's docket entries settled the disposition, the relist count and the noted dissent directly.",
+    "result_capture markers in the staged retrieval logs made the forward leakage check quick."
+  ],
+  "gaps": [
+    "No staged view of the companion dockets (26-117, 26-118), so tandem-handling claims in the forecasts could not be checked.",
+    "The detached dissent is not staged, so forecasts of what a separate writing would say are unresolvable on this cell."
+  ],
+  "notes": "Scored from provisioned inputs only; no corpus, statpack, CourtListener or web lookups."
+}

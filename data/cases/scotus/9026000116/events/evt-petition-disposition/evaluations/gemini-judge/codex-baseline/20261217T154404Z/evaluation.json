@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "The underlying Alabama VRA Section 2 / post-Callais congressional redistricting litigation is nationally prominent, and the Court's order drew a detached dissent from Justice Jackson, but this specific cert-before-judgment petition challenged only a 2026-election-cycle preliminary injunction that had already been stayed on June 2, 2026, drew zero cert-stage amicus briefs, and terminated in a procedural Munsingwear vacatur for mootness after the November 2026 election rather than a plenary merits decision."
+  },
+  "brier_score": 0.03240000000000002,
+  "brier_skill_score": 0.923679072285966,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.82,
+        "score": 0.3940207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.58,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.92,
+        "score": 0.41973868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.015,
+          "Gorsuch": 0.02,
+          "Jackson": 0.18,
+          "Kagan": 0.35,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.2,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.8137593935651342,
+    "total": 0.8137593935651342
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:13:00.128357Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created 2026-11-09, five weeks before the 2026-12-16 disposition. The harness-captured retrieval_log.json (92.3% result capture) shows only local record/statpack reads, three pre-run GVR corpus queries, pending companion checks for Nos. 26-117 and 26-118, an unrelated CourtListener search, and three failed web-tool attempts; no outcome material existed or was accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.48,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "On December 16, 2026, the Court granted certiorari before judgment and disposed of the petition in the cert order itself without plenary briefing or argument (outcome.json: actual_granted=1, disposition_route=gvr, resolved_at=2026-12-16).",
+        "claim": "The Court will grant certiorari before judgment and dispose of the petition summarily in the cert order (92% conditional probability) rather than setting it for plenary briefing and argument, most likely in late November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Rather than summarily reversing on the Section 2 merits, the December 16, 2026 order vacated the district court's judgment and remanded to the Eleventh Circuit with instructions to dismiss the appeal as moot under United States v. Munsingwear, Inc., 340 U.S. 36 (1950) (actual_disposition=gvr, disposition_basis=mootness).",
+        "claim": "The Court's dispositive order will summarily reverse the preliminary injunction on the merits under the post-Callais Section 2 standard rather than vacating on mootness grounds.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 docket snapshot records exactly two additional distributions after November 9, 2026 (for the 12/4/2026 and 12/11/2026 conferences, bringing distribution_count to 5) and no CVSG (cvsg_date=null).",
+        "claim": "The petition will most likely receive one or two additional conference distributions beyond the three already recorded (58% probability of at least one more) and will not receive a CVSG (1%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 docket entry notes only 'Justice Jackson, dissenting. (Detached Opinion)' and records no separate writing authored by Justice Kagan or Justice Sotomayor.",
+        "claim": "Justice Kagan (35%) is the likeliest author of a separate writing on the dispositive order, ahead of Justices Sotomayor (20%) and Jackson (18%).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:13:00.128357Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

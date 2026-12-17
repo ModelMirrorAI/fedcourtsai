@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.93,
+    "notes": "United States as petitioner defending a sitting President against an $83.3M personal defamation judgment; Westfall Act post-trial recertification question with separation-of-powers framing, a divided court below, a companion presidential petition, and intense public attention. Plenary grant on 2026-12-16 confirms the Court's own view of its importance. Doctrinally the statutory question is narrower than the stakes."
+  },
+  "brier_score": 0.06760000000000001,
+  "brier_skill_score": 0.05167814876033039,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.74,
+        "score": 0.0036838156282401613
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.38,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.10983652332250422,
+    "total": 0.10983652332250422
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:14:41.705340Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: predicted 2026-08-16 from a zero-distribution snapshot; the petition was granted 2026-12-16. Captured log (coverage 1.0) shows shell reads of the prompt, schemas and pipeline source only; the candidate's retrieval note reports the statpack and one CourtListener search that failed with HTTP 429. Nothing dated on or after resolution, and the reasoning treats the outcome as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Dec 16 2026 Petition GRANTED'; outcome.json disposition_route plenary.",
+        "claim": "The Court will likely grant plenary review; a cert-order disposition is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributed for 12/4/2026, redistributed once for 12/11/2026; consolidated BIO, entry marked VIDED; granted Dec 16, 2026.",
+        "claim": "Initial distribution after the response period, then one relist (a second possible) while the petition is coordinated with the related presidential-immunity litigation; disposition in the first part of OT2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant entry reads 'Petition GRANTED' with no limitation or reformulated question recorded in the staged docket.",
+        "claim": "If it grants, the Court will probably narrow or reformulate the question presented to the post-removal, post-trial recertification question.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No merits judgment exists yet (outcome.json judgment null); the staged record cannot settle it.",
+        "claim": "If the government prevails, the judgment will vacate and remand rather than terminate the suit; the Court will not decide scope of office in the first instance.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json cvsg_date null; entailed by the United States being petitioner.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T111104Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:14:41.705340Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
