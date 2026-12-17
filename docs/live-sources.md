@@ -1387,8 +1387,10 @@ or with the lower-case connectors (`de`, `la`, `del`) a street name carries. A
 street line ending on `Dr`, `Ct` or `Pl` is read as an address only where a
 "City, State ZIP" line sits directly below it (or below a unit line under
 it), since on their own those words are far more often a doctor, the court and a plaintiff; and the "City, State
-ZIP" line directly below any withheld street address or box, the docket's own
-address value included, is withheld with it, as a placeholder of its own — a
+ZIP" line directly below any line holding a withheld street address or box,
+the docket's own address value included, is withheld with it, as a placeholder
+of its own, whatever that line goes on to behind the address (a scan's stray
+characters, a unit in a word the unit list lacks, the rest of a sentence) — a
 court or clerk street address takes its city line with it too. Where the block
 sets its unit on a line of its own between the two (`Suite 12`), the unit line
 is withheld with the city line. A double-spaced filing sets blank lines
@@ -1433,7 +1435,15 @@ in either spelling (`Drive` or `Dr`, `Avenue` or `Ave`), since the docket and
 the filing it copies need not abbreviate alike, and a value that opens on a box
 is read under the box's three initials too (`POB 4417` for the docket's
 `P.O. Box 4417`), plain or dotted and in either case, by the box's own number
-where that has four or more letters and digits. Both passes are matched against the
+where that has four or more letters and digits. An email value is also read
+where the scan set a blank for its `@` (`jdoe example.com` for the docket's
+`jdoe@example.com`): the local part, one to three blanks where the `@` was,
+then the domain with a dot or a comma set hard between each two of its labels
+(or a dot behind one blank), and only for a value of eight or more letters and
+digits with two or more before the `@` and a dotted domain. That reading is a
+pattern of its own beside the value's, so it takes nothing from it. The shape
+pass reads no such spelling, since a word and a dotted word side by side is
+prose as often as an address. Both passes are matched against the
 original text and overlapping matches are withheld as one span, so adding a
 pass can only widen what is withheld. Where the shape pass ran, the scrubbed
 text is then read once more by a **residual detector**: looser shapes over the
@@ -1443,7 +1453,8 @@ telephone number in any 3-3-4 grouping of blanks, dots, hyphens or a slash, a
 street address opening its line with lower-case name words, a street line
 ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
-below a withheld line (or below a unit line under one), directly or past one
+below a line holding a placeholder within 120 characters of its end (or below
+a unit line under one), directly or past one
 or two blank lines of the scrubbed text, that the scrub's own city-line shape
 does not read, a state and a ZIP code after a placeholder on the same line
 (the rest of an address written on one line, whichever detail the placeholder
@@ -1451,7 +1462,11 @@ stands for; a state continuing a dotted abbreviation, as in a code section, is
 not one),
 `box` and a number in any case, a box's three initials and a number in any
 case (with blanks or marks between the initials, and a mark, a dash or `No.`
-before the number), and an `@` set hard against letters. It withholds nothing, since
+before the number), an `@` set hard against letters, and an address whose `@`
+is a blank where the text labels it (`Email` or `E-mail`, with `address` after
+either or not, and a colon, then a word, one to three blanks and a dotted
+domain on a top-level label the email shapes read, never one opening on
+`www.`). It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
 stretches alone, where the shape pass ran: the middle of a document is not
@@ -1538,10 +1553,16 @@ detector counts each on the opening and closing, within 80 characters of the
 placeholder), a one-line address whose street is set in capitals past the
 opening (counted as a street where it opens its line on the closing), one
 whose street ends on `Dr`, `Ct` or `Pl`, whose state is two capitals that are
-no postal code or a code in lower case, whose ZIP code the line break took,
-or whose unit is in words the unit list does not hold with the city on the
-line below, and any one-line tail on a docket the value pass alone scrubs
-(none of which the detector counts), or an incarcerated filer's register number beside an
+no postal code or a code in lower case, or whose ZIP code the line break took,
+a street line ending on `Dr`, `Ct` or `Pl` with anything but punctuation
+between it and its line's end, a unit in a word the unit list lacks left
+beside a withheld street with the city on the line below,
+an email whose `@` the scan dropped with no blank left, set as a line break,
+more than three blanks or another mark, or spelled `at`, and any one-line tail on a docket the value pass alone scrubs
+(none of which the detector counts), an email whose `@` is a blank where the
+docket serves no such value, the value is below the blank reading's floor or
+a blank follows the mark between its domain's labels (counted on the opening
+and closing behind an email label and its colon alone), or an incarcerated filer's register number beside an
 institution name, which has no shape at all.
 
 **The staged snapshot gets the same withholding, by key rather than by shape.**
