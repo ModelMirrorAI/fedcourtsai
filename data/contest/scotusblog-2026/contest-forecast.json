@@ -271,10 +271,10 @@
           "judgment": "vacated",
           "predictor_id": "claude-baseline",
           "probability_disturbed": 0.85,
-          "probability_yes": null,
+          "probability_yes": 0.085,
           "run_id": "20261205T010909Z",
-          "yes_given_disturbed": null,
-          "yes_given_undisturbed": null
+          "yes_given_disturbed": 0.1,
+          "yes_given_undisturbed": 0.0
         },
         {
           "clock": "2026-12-05T01:41:48.535396Z",
@@ -283,10 +283,10 @@
           "judgment": "vacated",
           "predictor_id": "codex-baseline",
           "probability_disturbed": 0.8,
-          "probability_yes": null,
+          "probability_yes": 0.048,
           "run_id": "20261205T010909Z",
-          "yes_given_disturbed": null,
-          "yes_given_undisturbed": null
+          "yes_given_disturbed": 0.06,
+          "yes_given_undisturbed": 0.0
         },
         {
           "clock": "2026-12-05T01:57:11.008678Z",
@@ -295,20 +295,20 @@
           "judgment": "vacated",
           "predictor_id": "gemini-baseline",
           "probability_disturbed": 0.6,
-          "probability_yes": null,
+          "probability_yes": 0.12,
           "run_id": "20261205T010909Z",
-          "yes_given_disturbed": null,
-          "yes_given_undisturbed": null
+          "yes_given_disturbed": 0.2,
+          "yes_given_undisturbed": 0.0
         }
       ],
       "match": "approximate",
       "mixed_moments": false,
       "note": "The court below upheld the forfeiture. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive, and the resolution text closes No on a decision that does not reach the question's issue.",
-      "percent_yes": null,
-      "percent_yes_on_the_binary": null,
-      "probability_yes": null,
+      "percent_yes": 8,
+      "percent_yes_on_the_binary": 75,
+      "probability_yes": 0.084333,
       "question_id": "jouppi-alaska",
-      "status": "reconciliation-refused",
+      "status": "forecast",
       "title": "Jouppi v. Alaska",
       "yes_when": "disturbed"
     },
