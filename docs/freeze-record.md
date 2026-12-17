@@ -27021,3 +27021,77 @@ freeze commit is recorded here.
     and its reference, and the reference carries `vote_events` only on a
     block with three or more paired engines where an outcome among its
     events holds a complete vote record.
+- **Readings the `ai-watchlist-v2` entry owes, recorded 2026-12-17.** No rule
+  moves here. The `ai-watchlist-v2` entry (dated 2026-12-16), carried to
+  `main` by `promotion/2026-12-17` (merge `5638148c7`, registry stamped by
+  `3f3487921`) and tagged `prereg/ai-watchlist-v2`, owed a
+  `successor-disclosures` run once the carrying merge had stamped the
+  registry, with the count of files naming the three retiring trial judge
+  digests at the stamped instant, before any `ai-watchlist-v1` Codex window
+  figure is quoted anywhere. That entry is not otherwise edited.
+
+  The reads are of the stamped registry and the committed files at
+  `origin/main`'s `3f3487921` (`2026-12-17T04:40:23Z`).
+
+  **The command does not read the slice.** `uv run fedcourts
+  successor-disclosures --closed ai-watchlist-v1 --successor
+  ai-watchlist-v2` prints:
+
+  ```
+  successor ai-watchlist-v2 closes ai-watchlist-v1 at 2026-12-17T04:39:26+00:00
+    closed ai-watchlist-v1 (no cells): 0 counted event(s) — 0 resolved, 0 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+  ```
+
+  The instant is the stamped one. The closed-window line is not a count of
+  the slice: the command reads the SCOTUS docket's ledger
+  (`store.iter_predictions` at its default population), which holds no
+  AI-watchlist cell, so it finds the closed `codex-trial` window in the
+  registry and no cell to place in it. Its zero says nothing about how many
+  events the window holds, and the `ai-watchlist-v2` entry's expectation
+  that this line would carry the events pending at the close is not met by
+  the command as it stands. The same holds for the lines it does not print:
+  a successor-counted line and a judge line would read empty for the slice
+  whatever was committed.
+
+  **The same quantities, by file count.** At that commit, 22 committed
+  files under `data/cases` name the closed `ai-watchlist-v1` `codex-trial`
+  digest (`sha256:db9f38bd…`): 22 `prediction.json` records, one on each of
+  22 events, each naming `gpt-6.2-astra`, with run ids from
+  `20261201T022713Z` to `20261208T014323Z`. They are the only committed
+  `codex-trial` predictions. None of the 22 events holds a committed
+  `outcome.json`. Nineteen were open at the close, `2026-12-17T04:39:26Z`,
+  and three carry `resolved: true` in `event.yaml` with no outcome
+  (`cand/72199828` `evt-motion-trial-dismissal-103`, `paed/73583744`
+  `evt-order-trial-judgment` and `txed/69450881`
+  `evt-order-trial-judgment`): events closed with no outcome, which the
+  trial stage's rule leaves out of every `n` and which owe no grading. So
+  the quantity the `ai-watchlist-v2` entry asked for, the open events whose
+  counted Codex forecast is a `gpt-6.2-astra` one, is 19, each beside claude
+  and gemini cells whose windows stay open. The command's pending line
+  counts an event with no outcome as pending, so once it reads the slice it
+  would print 22 pending for this window, not 19. This is a count of files,
+  not the ledger's counting rule applied to the slice: with one
+  `codex-trial` prediction an event the two cannot differ on which events
+  hold a cell, and a file count does not test whether each cell would
+  count.
+
+  **The retiring judge digests.** No committed file names any of the three
+  retiring trial judge digests (`a13a262f…`, `e2a74c7a…`, `656e90b9…`), and
+  no file exists under any `evaluations/*-trial-judge/` directory: no
+  AI-watchlist event holds a committed outcome, the three closed with no
+  outcome owe no grading, and so no trial grading was made under them.
+
+  **What stays owed.** No committed file names the `ai-watchlist-v2`
+  `codex-trial` digest (`sha256:25263792…`) at this read, so the reverse
+  case the `ai-watchlist-v2` entry names, the successor-counted line's four
+  buckets, is unobservable rather than zero. It is not discharged here: a
+  later dated entry states it once `gpt-6.3-astra` `codex-trial` cells have
+  landed on `main`, from the command if it then reads the slice's
+  population, which takes a code change (`_read_ledger` passes no
+  population), and otherwise by a file read as here. The two slice checks
+  the `proc-v28` entry carried, that the first `codex-trial` cell after its
+  merge lists `gpt-6.2-astra` alone in `served_models` and that its
+  `retrieval_log.json` on CLI 0.177.4 holds tool calls, are unobservable:
+  no committed `codex-trial` cell has a run id between that entry's
+  carrying merge (`2026-12-15T22:41:10Z`) and this label's instant.
