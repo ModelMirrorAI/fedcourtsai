@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Plenary consolidated grant testing whether FLPMA's uniform public-land exchange authority overcomes disposal-limiting provisos in the 1900 Fort Hall Cession Act (and roughly two dozen similarly worded pre-1976 land/cession statutes) and how far the Indian canon constrains statutory harmonization. Backed by a Solicitor General companion petition, a 7-judge Ninth Circuit en banc dissent, and five cert-stage amicus briefs including three western Governors and the U.S. Chamber, it is a consequential federal public-lands and Indian-law statutory case, though well short of a landmark constitutional or nationwide blockbuster."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": 0.7942140495867769,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": 0.4469
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.56,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.32,
+        "score": 0.018152707694264053
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.002,
+          "Gorsuch": 0.009,
+          "Jackson": 0.005,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.4650527076942641,
+    "total": 0.4650527076942641
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:05:09.457306Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-07 (run 20261207T170731Z), nine days before the petition was granted on 2026-12-16. Audit of all 85 entries in retrieval_log.json (provisioned record reads, corpus lookups of prior citations, 1 web search on S. 4784, and direct fetches of official congressional XML/floor schedules and companion docket 26-96 filings from supremecourt.gov as of 2026-12-07) confirms the case was genuinely open, no data/qp-topics/ paths were accessed, and no outcome or external forecast material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='granted', disposition_route='plenary', and signals.cvsg_date=null; the December 16, 2026 order grants both No. 26-109 and No. 26-96 and consolidates them for one hour of oral argument.",
+        "claim": "The Court will grant Simplot's petition for plenary review and hear it together with the Department of the Interior's petition in No. 26-96, with no CVSG and no summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=2 (zero additional relists beyond the December 7 distribution, satisfying 'at most one more relist'), and the December 16, 2026 grant order carries no separate writing.",
+        "claim": "The Court will act after at most one more relist and will issue no separate writing at the cert stage.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 order granted both No. 26-109 and No. 26-96 unconditionally without narrowing or rewriting Simplot's question presented at the cert stage, while how the Court frames and resolves the competing statutory arguments on the merits is not yet decided.",
+        "claim": "The Court will focus the question on whether FLPMA authorized exchanging lands ceded under the 1900 Fort Hall Act rather than adopting Simplot's broader textual reading of 'only'.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Conditional contingencies whose triggers (pre-grant legislative mootness or cert denial) did not occur before the December 16, 2026 plenary grant.",
+        "claim": "If Congress ratifies the exchange and moots the dispute first, the Court will GVR; if the Court denies review, it will enter a bare denial with no noted dissent or statement.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:05:09.457306Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

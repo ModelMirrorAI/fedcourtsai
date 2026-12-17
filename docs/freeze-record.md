@@ -26489,8 +26489,8 @@ freeze commit is recorded here.
 - **`ai-watchlist-v2`, the AI-watchlist slice's Codex pair moves to
   `gpt-6.3-astra`, and its evaluate prompt asks for the judge's retrieval
   note every run; recorded 2026-12-16.** Carried to `main` by the promotion
-  tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/ai-watchlist-v2`**. The
+  tagged `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`), to be tagged **`prereg/ai-watchlist-v2`**. The
   slice's second label, registered under the merge-stamped rule, so its
   counting instant, its four bless moments and the two window edges it moves
   (one close, one open) are the carrying merge's committer time. It is the
@@ -26655,8 +26655,8 @@ freeze commit is recorded here.
   successor-counted line's four buckets, which that entry quotes too.
 - **The cert rank fill is halved, and the interim reserve stops taking cert
   picks; recorded 2026-12-16.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **fan-out** change: which petitions are selected
+  `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`). A **fan-out** change: which petitions are selected
   for a forecast, not what a cell reads or how a forecast is scored. No
   digest, label, window or counting instant moves, no harness boundary is
   registered, no committed prediction or grading is de-counted or re-stamped,
@@ -26902,6 +26902,363 @@ freeze commit is recorded here.
   questions. It is not a claim that a model could or should decide a case,
   and it does not transfer to trial-level work, where the task is finding
   facts.
+- **The merits stage blocks carry the mean of the engines' probabilities and
+  the engines' majority vote call as unranked references; recorded
+  2026-12-16.** Carried to `main` by the promotion tagged
+  `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`). A **reading-rule** registration that adds one
+  reference figure to the paired figure of each merits stage block. No
+  predictor or evaluator digest, label, window or counting instant moves, no
+  harness boundary is registered, no committed prediction or grading is
+  de-counted or re-stamped, and no scored figure of any predictor is
+  recomputed.
+
+  **Why now.** A reference chosen after the figures exist is a forking path,
+  which is the reason the merits release's own entry of this date gives for
+  fixing its lead. The cert paired figure has carried the mean of the
+  engines' probabilities since its entry of 2026-11-11; the merits blocks
+  carried none. The contest track submits the mean of the three predictors'
+  probabilities on the same cases, which is the board's reference wherever
+  all three are paired on an event, so the ledger scores the figure it
+  enters there.
+
+  **What preceded this entry.** The committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`) holds 11 merits events with an
+  `outcome.json`, as the merits release's entry counts them, and no merits
+  `evaluation.json`: `find data/cases/scotus -path
+  '*evt-*-judgment/evaluations/*' -name evaluation.json` lists none. One
+  forecast case is decided (`scotus/73278510`, reversed), and its outcome
+  carries no vote record. A board built from that tree with this change has
+  no merits stage block, so no value of either line existed when this was
+  recorded. The author had read the three predictors' probabilities on that
+  one case (0.72 to 0.78 at the argued moment) and the forecast-only audit
+  of the merits vote blocks, which reads no outcome.
+
+  **The fields.** `paired.engine_mean` on each `merits@` stage block with
+  two or more paired engines, built exactly as the cert one is: on each
+  paired event every engine's forecast enters once, at the mean of its
+  qualifying gradings' scored-prediction `probability`, which on a merits
+  cell is P(disturbed); the reference forecast is the unweighted mean of
+  those across the engines; `brier` is per event against the disturbed
+  binary, beside `engine_brier` over the same events. `grants` counts
+  disturbed judgments there.
+
+  The same object carries the **vote line** on a merits block with **three
+  or more** paired engines: `vote_events`, `vote_accuracy` and
+  `engine_vote_accuracy`. On each of the reference's events whose outcome
+  holds a complete vote record, the reference's call for a Justice is the vote value that **more than half of
+  the paired engines** called, each engine's call read as the
+  participating-bench rule reads it (names through the roster's surnames, a
+  Justice an engine names twice with different votes having no call from
+  that engine). Where no value has that majority the reference makes no
+  call. The call is scored by `bench_vote_accuracy`, the rule
+  `mean_vote_accuracy` rests on, so a sitting Justice with no call is a
+  miss, and each engine's own block is scored on the same events beside it.
+  With three engines the call needs two. With two paired engines a majority
+  is both, so its hits are a subset of each engine's own and it could never
+  score above the weaker of them: no vote line is built there, and a block
+  whose paired set falls to two carries the mean alone. An event on which
+  an engine's qualifying gradings name more than one scored run has no
+  single ballot for that engine, so it stays in `events`, where the
+  probabilities average, and is outside `vote_events`. A Justice the
+  complete record shows not sitting is outside the bench rule's denominator
+  whatever the engines called. Each vote figure is a mean per event, one
+  ballot an engine, and need not equal a stratum's grading-weighted
+  `mean_vote_accuracy`. There is no weight or tie-break to set, and the one
+  constant is the three-engine minimum.
+
+  **The reading rule** (`metrics/README.md`, under the cert line's).
+  - **References, never predictors.** Neither takes a rank, a headline or a
+    place in the merits release's registered order of evidence. The lead of
+    that release is each predictor's own `vote_accuracy_lift` and stays so.
+    A write-up may state either line as a labelled supplement beside the
+    outcome record, after the predictors' own figures, read on the
+    `merits@grant` block as the lead is, with `merits@briefed` and
+    `merits@argued` stated beside it and never pooled with it or in its
+    place. `docs/release-ot2026-merits.md` carries the supplement and its
+    floors.
+  - **The mean is read only against the lowest `engine_brier`**, as on cert:
+    a mean's Brier is never above the average of its members', so that
+    comparison is not a finding, and a tie with the best engine is not a
+    gain.
+  - **No interval, so no finding of a difference.** Neither line has an
+    interval. A difference from the best engine, in either direction and on
+    either line, is stated as not distinguished from zero. The best engine
+    is picked after the fact on the same events, which makes the comparison
+    a hard one for the reference.
+  - **The majority call is read only against the highest
+    `engine_vote_accuracy`.** From three engines it has no bound in either
+    direction. It is not differenced against the unanimity or majority-alignment floors: those
+    are paired with `mean_vote_accuracy` on a stratum's gradings, a
+    different average over a possibly different event set.
+  - **Under the release's floors.** A write-up quotes the mean's Brier only
+    from 20 `events` and the vote line only from 20 `vote_events`, per
+    block, and states counts alone below them. Both count a decided docket
+    at a moment, so a consolidated decision counts once for each of its
+    dockets, and the write-up states the argued-case count beside them once
+    the aggregation the release document owes exists. The three moments
+    cover largely the same decisions and are not three readings.
+  - **Bounded by dependence.** The engines read the same record and can
+    surface the same sources, so a gain likely understates what independent
+    forecasters would give and the absence of one may reflect shared
+    information.
+
+  **What does not move.** The cert reference line, every predictor's
+  figure, every floor and every rank. A board built with this change over
+  `origin/main` `cf5f77287`'s data under the frozen scope is byte-identical
+  to one built from `staging` at `39a2ec512` over the same data (`uv run
+  fedcourts leaderboard --out`, compared with `cmp`): the cert reference
+  reads 221 events and 19 grants in both, and neither holds a merits block.
+
+  **The runnable effect check once it is live:**
+  - `uv run pytest tests/test_leaderboard.py -k "engine_mean or
+    majority_call or merits_forecasts or vote_line"` is green;
+  - on `main`, once a metrics refresh follows the first graded merits event
+    on which two or more engines hold a counted forward cell, `jq -c
+    '.stages | to_entries[] | select(.key | startswith("merits@")) | [.key,
+    .value.paired.events, .value.paired.engine_mean]'
+    metrics/leaderboard.json` prints each merits block's paired event count
+    and its reference, and the reference carries `vote_events` only on a
+    block with three or more paired engines where an outcome among its
+    events holds a complete vote record.
+- **Readings the `ai-watchlist-v2` entry owes, recorded 2026-12-17.** No rule
+  moves here. The `ai-watchlist-v2` entry (dated 2026-12-16), carried to
+  `main` by `promotion/2026-12-17` (merge `5638148c7`, registry stamped by
+  `3f3487921`) and tagged `prereg/ai-watchlist-v2`, owed a
+  `successor-disclosures` run once the carrying merge had stamped the
+  registry, with the count of files naming the three retiring trial judge
+  digests at the stamped instant, before any `ai-watchlist-v1` Codex window
+  figure is quoted anywhere. That entry is not otherwise edited.
+
+  The reads are of the stamped registry and the committed files at
+  `origin/main`'s `3f3487921` (`2026-12-17T04:40:23Z`).
+
+  **The command does not read the slice.** `uv run fedcourts
+  successor-disclosures --closed ai-watchlist-v1 --successor
+  ai-watchlist-v2` prints:
+
+  ```
+  successor ai-watchlist-v2 closes ai-watchlist-v1 at 2026-12-17T04:39:26+00:00
+    closed ai-watchlist-v1 (no cells): 0 counted event(s) — 0 resolved, 0 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+  ```
+
+  The instant is the stamped one. The closed-window line is not a count of
+  the slice: the command reads the SCOTUS docket's ledger
+  (`store.iter_predictions` at its default population), which holds no
+  AI-watchlist cell, so it finds the closed `codex-trial` window in the
+  registry and no cell to place in it. Its zero says nothing about how many
+  events the window holds, and the `ai-watchlist-v2` entry's expectation
+  that this line would carry the events pending at the close is not met by
+  the command as it stands. The same holds for the lines it does not print:
+  a successor-counted line and a judge line would read empty for the slice
+  whatever was committed.
+
+  **The same quantities, by file count.** At that commit, 22 committed
+  files under `data/cases` name the closed `ai-watchlist-v1` `codex-trial`
+  digest (`sha256:db9f38bd…`): 22 `prediction.json` records, one on each of
+  22 events, each naming `gpt-6.2-astra`, with run ids from
+  `20261201T022713Z` to `20261208T014323Z`. They are the only committed
+  `codex-trial` predictions. None of the 22 events holds a committed
+  `outcome.json`. Nineteen were open at the close, `2026-12-17T04:39:26Z`,
+  and three carry `resolved: true` in `event.yaml` with no outcome
+  (`cand/72199828` `evt-motion-trial-dismissal-103`, `paed/73583744`
+  `evt-order-trial-judgment` and `txed/69450881`
+  `evt-order-trial-judgment`): events closed with no outcome, which the
+  trial stage's rule leaves out of every `n` and which owe no grading. So
+  the quantity the `ai-watchlist-v2` entry asked for, the open events whose
+  counted Codex forecast is a `gpt-6.2-astra` one, is 19, each beside claude
+  and gemini cells whose windows stay open. The command's pending line
+  counts an event with no outcome as pending, so once it reads the slice it
+  would print 22 pending for this window, not 19. This is a count of files,
+  not the ledger's counting rule applied to the slice: with one
+  `codex-trial` prediction an event the two cannot differ on which events
+  hold a cell, and a file count does not test whether each cell would
+  count.
+
+  **The retiring judge digests.** No committed file names any of the three
+  retiring trial judge digests (`a13a262f…`, `e2a74c7a…`, `656e90b9…`), and
+  no file exists under any `evaluations/*-trial-judge/` directory: no
+  AI-watchlist event holds a committed outcome, the three closed with no
+  outcome owe no grading, and so no trial grading was made under them.
+
+  **What stays owed.** No committed file names the `ai-watchlist-v2`
+  `codex-trial` digest (`sha256:25263792…`) at this read, so the reverse
+  case the `ai-watchlist-v2` entry names, the successor-counted line's four
+  buckets, is unobservable rather than zero. It is not discharged here: a
+  later dated entry states it once `gpt-6.3-astra` `codex-trial` cells have
+  landed on `main`, from the command if it then reads the slice's
+  population, which takes a code change (`_read_ledger` passes no
+  population), and otherwise by a file read as here. The two slice checks
+  the `proc-v28` entry carried, that the first `codex-trial` cell after its
+  merge lists `gpt-6.2-astra` alone in `served_models` and that its
+  `retrieval_log.json` on CLI 0.177.4 holds tool calls, are unobservable:
+  no committed `codex-trial` cell has a run id between that entry's
+  carrying merge (`2026-12-15T22:41:10Z`) and this label's instant.
+- **The city line below a line holding a withheld address is withheld, and an
+  email value is read with a blank for its `@`; recorded 2026-12-17.** A
+  **provisioning** change with a harness boundary, recorded ahead of the
+  promotion that carries it.
+
+  **Why.** A predictor flagged, in predict runs `20261216T141724Z` and
+  `20261217T010626Z`, two staged filings on self-represented dockets that
+  kept a contact detail while their manifest rows read
+  `contact_residuals: 0`. Read from the content store: the application of
+  `scotus/9526000861` sets stray scan characters behind its street address,
+  so the line did not end on the withheld address and the city, state and
+  ZIP line below it stayed; and the supplemental brief of
+  `scotus/9026000562` reproduces an email header in which the scan read the
+  `@` of the docket's own email value as a blank, a spelling neither pass
+  read. No residual shape read either line.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`,
+  `contact_residuals`):
+  - **The city line is withheld below any line on which a withheld street
+    address or box ends**, whatever that line goes on to behind it: a scan's
+    stray characters, a floor or a suite in a spelling the street shape does
+    not take, the rest of a sentence. Before, only punctuation and a compass
+    quadrant could follow. The unit line between the two and the blank lines
+    of a double-spaced block are read as before.
+  - **The value pass reads an email value whose `@` is a blank**: the local
+    part, one to three blanks, then the domain with a dot or a comma set
+    hard between each two of its labels (or a dot behind one blank). It is a
+    pattern of its own beside the value's, so it takes nothing from it, and
+    it is added only for a value of eight or more letters and digits with
+    two or more before the `@` and a dotted domain. The shape pass reads no
+    such spelling.
+  - **The `city-line` residual shape reads a postal-code line below a line
+    holding a placeholder** within 120 characters of that line's end, where
+    it read only a line ending on one; and **an `email` residual shape
+    counts a blank-`@` address behind an email label and its colon**. Like
+    every residual shape they withhold nothing and are read on the opening
+    and closing alone.
+  - **Not withheld**: an email whose `@` the scan dropped with no blank
+    left, set as a line break, more than three blanks or another mark, or
+    spelled `at`; a blank-`@` email where the docket serves no such value or
+    a blank follows the mark between its domain's labels (counted behind an
+    email label alone); a street line ending on `Dr`, `Ct` or `Pl` with
+    anything but punctuation behind it; a unit in a word the unit list lacks
+    left beside the withheld street.
+  - **Withheld beyond a filer's block**: the city line below a sentence that
+    names a street address and runs on to the end of its line, a court's or
+    an opposing counsel's among them.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v28` with the Court's six digests and
+  `ai-watchlist-v2` with the six trial digests, byte for byte the same with
+  and without the change.
+
+  **The executed check.** Both dockets, read from the production content
+  store on 2026-12-17 (each one's latest live snapshot, stored 2026-12-17,
+  and its stored documents), through `unrepresented_sides`,
+  `party_contact_values` and `provision.staged_scrub`. The application of
+  `scotus/9526000861` (fetched 2026-12-16): at the parent the scrub
+  withholds 8 spans and reports 0 residuals, and the city line stands below
+  the street line; at this change it withholds 9, reports 0, and that one
+  line is the only one that differs. The supplemental brief of
+  `scotus/9026000562` (fetched 2026-11-23): 10 spans and 0 residuals at the
+  parent, 11 and 0 here, and the one line that differs is the header line
+  holding the email value with a blank for its `@`. That docket's other
+  three documents are the same at both.
+
+  **The population**, over the checkout's corpus pointer (blob
+  `a9e23264e27b4e621e6ed38af24e29d7c84277115d9f580b511123306a270621`, newest
+  pull 2026-12-17, newest snapshot row the index itself stores 2026-07-13;
+  `main`'s pointer had moved on by one pull when it was read) with
+  `scripts/checks/contact_scrub_residual_census.py --base` the parent: of
+  the 60,381 live-slice SCOTUS rows, 10,309 dockets are read as
+  self-represented and 24,550 of their documents are shape-scrubbed, each
+  shape-scrubbed at the parent too. The scrubbed text differs from the
+  parent's on 1,065 of them, across 1,596 lines, with 1,596 more spans and
+  none fewer. None of the 764 documents scrubbed by the value pass alone
+  differs. By the parent's own detector on the parent's scrub 875 documents
+  are recorded `contact_scrubbed: false`; at this change 992 are, with 117
+  moving from `true` to `false` (the summary lane then withholds them) and
+  none the other way. Read with this change's detector on both scrubs, the
+  documents flagged on their opening or closing are 992 at the parent and
+  992 here: the lines the scrub newly withholds were city lines in the
+  shape the detector leaves on purpose, so withholding them clears no flag.
+
+  **What was read beside the census**, in the session that ran it, from the
+  masked shape (letters and digits replaced) of each of the 1,596 lines
+  that differ and of the line above it; the committed script reports none
+  of these. 1,547 are a city, state and ZIP line, 48 are a unit line with
+  the city line below it, and 1 is the flagged email line, the only line
+  in the population the blank-`@` reading takes. The lines above were
+  grouped by what follows the placeholder: the commonest are a numbered
+  floor, a suite or a unit number, a quadrant with a suite behind it, and
+  stray marks; the groups were read, not each of the 1,596 lines, and no
+  group read is prose. Of the 117 documents that move to `false`, 115 carry
+  the widened `city-line` shape and 3 the labelled email shape (1 carries
+  both); the 130 masked matches behind the 115 were each read, and all
+  but a handful are an address that wraps from a placeholder's line onto
+  the next (a city behind the street, the state and ZIP code below), with
+  the rest a scan's debris around a block.
+
+  **What is in-sample.** The two readings were set from the two flagged
+  filings and the reviewers' synthetic cases before the run quoted here;
+  the blank-`@` reading was narrowed after review (a pattern of its own, a
+  mark set hard between labels) and before that run. No earlier run
+  reported.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-city-line-held-blank-at`: every
+    predictor, reach `self-represented dockets`, not gradual, since
+    provisioning reads the stored documents and the next cell provisioned on
+    an affected docket reads the change. It is registered **pending** in the
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration. Its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "holding_a_withheld or
+    at_sign"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9526000861 --event evt-motion-disposition` writes
+    `application.txt` with `contact_replacements: 9` and
+    `contact_residuals: 0` on its manifest row, and no line of that file
+    under a line holding the placeholder reads as a city, a state code and
+    a ZIP code; and the same command on docket `9026000562` and event
+    `evt-petition-disposition` writes
+    `supplemental-brief.txt` with `contact_replacements: 11` and
+    `contact_residuals: 0`, with no line holding the local part of the
+    docket's email value;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-city-line-held-blank-at' in {b.name for b in H})"` prints
+    `True`.
+
 
 - **The cert call-for-response moment is switched off, in `proc-v29`;
   recorded 2026-12-16.** Carried to `main` by the promotion tagged

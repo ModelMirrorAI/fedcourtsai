@@ -296,6 +296,16 @@ cases:
     related:
       - {court: ca3, docket_id: 74794686, docket_number: "26-3299", relation: appeal}
 
+  - name: State of Rhode Island v. OpenAI Foundation
+    court: rid
+    docket_id: 75520540
+    docket_number: "1:26-cv-00944"
+    category: government
+    why: Four states' claims that nine developers build and release high-risk AI models unsafely, with a children's privacy count, seeking court-supervised safety monitoring.
+    developers: [OpenAI, Meta, Anthropic, Google, xAI, DeepSeek, Alibaba, Moonshot AI, Z.ai]
+    added: 2026-12-16
+    related: []
+
 # The public case query of each court below sits behind a check that admits
 # people and not programs, so its register is read by hand (docs/data-sources.md).
 state_courts:

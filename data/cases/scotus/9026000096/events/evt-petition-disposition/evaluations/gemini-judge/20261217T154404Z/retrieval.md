@@ -1,0 +1,1 @@
+No retrieval beyond the provisioned inputs (reconstructed each candidate's prediction-time statpack build `ca0c9e1a49e2` via `uv run fedcourts statpack-at` into `/tmp/statpack-at/`; no `fedcourts query`, `fedcourts open-events`, CourtListener MCP, or web search calls were made).

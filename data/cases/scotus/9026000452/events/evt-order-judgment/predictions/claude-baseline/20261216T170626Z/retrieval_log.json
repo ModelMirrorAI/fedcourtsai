@@ -1,0 +1,230 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "107d98c6ace1e27e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:12.352Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2704e786f174fd1e",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000452; find . -type f | head -100; cat record/context.json | head -c 3000",
+      "result_capture": "captured",
+      "result_digest": "50c3f8f105624b08",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:13.404Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "772821c3c7265cd0",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\", \"limit\": 700, \"offset\": 909}",
+      "result_capture": "captured",
+      "result_digest": "8555db90e5d2e341",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:15.405Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "289e23433e03728a",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat data/cases/scotus/9026000452/events/evt-order-judgment/event.yaml; cat data/cases/scotus/9026000452/record/documents/documents.json; cat data/cases/scotus/9026000452/record/documents/questions-presented.txt; python3 -I -c \"\nimport json\nd=json.load(open('data/cases/scotus/9026000452/record/snapshots/2026-12-16.json'))\nprint(json.dumps(d,indent=1)[:6000])\"",
+      "result_capture": "captured",
+      "result_digest": "01bc314b29209c1e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:17.239Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "be65c1bde0306f75",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000452/record/documents; wc -c $D/*.txt; head -c 30000 $D/petition.txt",
+      "result_capture": "captured",
+      "result_digest": "74f68243e5491675",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:21.084Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f9ef77aa707c7c58",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat data/cases/scotus/9026000452/record/documents/brief-in-opposition.txt",
+      "result_capture": "captured",
+      "result_digest": "7f937df22b30d920",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:21.987Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f3ef58fd99474718",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; grep -n \"merits docket\" -A 45 metrics/statpack.md | head -120; grep -n \"Per-Justice merits votes\" -A 60 metrics/statpack.md | head -150",
+      "result_capture": "captured",
+      "result_digest": "d275ad4a5857d1ca",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:23.290Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "5ae18d3536c51384",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nimport json\ns=json.load(open('schemas/prediction.schema.json'))\nprint(json.dumps(s)[:7000])\"; cat schemas/agent_tooling.schema.json | head -c 2500; uv run fedcourts query --help | head -60",
+      "result_capture": "captured",
+      "result_digest": "984da7b9695b6945",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:24.710Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8b1477b5b9f23e80",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; for d in 25-238 25-566 25-198 25-153 25-421; do echo \"== $d\"; uv run fedcourts query --court scotus --docket-number $d 2>&1 | cut -c1-3000; done",
+      "result_capture": "captured",
+      "result_digest": "2351cff5df8846de",
+      "result_status": "ok",
+      "retrieved_doc_date": "2025-11-12",
+      "timestamp": "2026-12-16T17:22:34.012Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3d39c5955b895fe4",
+      "query": "Supreme Court grants New Jersey large capacity magazine ban Davenport v. Association of New Jersey Rifle and Pistol Clubs",
+      "result_capture": "captured",
+      "result_digest": "8d64346f7da9cbd6",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:34.747Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6cd5f9dfd7fb327d",
+      "query": "Viramontes v. Cook County Supreme Court oral argument AR-15 ban justices",
+      "result_capture": "captured",
+      "result_digest": "7d5c378ddc22a279",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:35.210Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "693371ecf826da57",
+      "query": "Supreme Court agrees to hear magazine ban case New Jersey Duncan v. Bonta December 16 2026",
+      "result_capture": "captured",
+      "result_digest": "5d4240ec32892c69",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:53.102Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e8304b7f0344e179",
+      "query": "Khaya v. Cook County argument analysis justices skeptical assault weapons ban magazines Kavanaugh Barrett Roberts",
+      "result_capture": "captured",
+      "result_digest": "ba4376c38537a992",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:22:53.737Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "dc54e014675d5af9",
+      "query": "Supreme Court takes up large-capacity magazine ban New Jersey certiorari granted limited to question 2",
+      "result_capture": "captured",
+      "result_digest": "e3c8c92463457dee",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:23:22.077Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "5227136393c25ed5",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --disposition granted --era 2020s 2>&1 | cut -c1-400 | head -20; python3 -I -c \"\nimport json\ns=json.load(open('schemas/prediction.schema.json'))\nprint(json.dumps(s['properties'].get('votes')), json.dumps(s['\\$defs'].get('JusticeVote',s['\\$defs'].get('Vote')))[:1500]); print([k for k in s['\\$defs']]); print(s.get('required'))\nprint(json.dumps(s['\\$defs'].get('SemanticClaim'))[:600])\nf=json.load(open('schemas/agent",
+      "result_capture": "captured",
+      "result_digest": "414991e096164b19",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:23:24.715Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3b2e6d06bc9b399f",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nimport json\ns=json.load(open('schemas/prediction.schema.json'))\nfor k in ('VoteValue','WritingRole','Judgment','Engine'): print(k, s['\\$defs'][k].get('enum'))\nprint(list(s['properties']))\nf=json.load(open('schemas/agent_flags.schema.json')); print(list(f['properties']), f['\\$defs']['AgentFlag']['required'])\nt=json.load(open('schemas/agent_tooling.schema.json')); print(list(t['properties']), t.get('required'))\"",
+      "result_capture": "captured",
+      "result_digest": "0dda06805df7e068",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:23:34.998Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "263ffcd81d96c110",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000452/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z; mkdir -p $O; cd $O\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000452\",\n  \"event_id\": \"evt-order-judgment\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261216T170626Z\",\n  \"created_at\": \"2026-12-16T17:30:00Z\",\n  \"input_snapshot\": \"2026-12-16.json",
+      "result_capture": "captured",
+      "result_digest": "f3e3480505340af0",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:24:30.940Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000452",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 6,
+    "queries_ok": 6
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261216T170626Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

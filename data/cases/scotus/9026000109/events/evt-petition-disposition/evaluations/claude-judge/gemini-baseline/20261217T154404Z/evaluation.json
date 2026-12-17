@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Statutory public-lands/Indian-law question (FLPMA exchange authority vs. a 1900 cession-ratification act's 'only' clause). The Solicitor General petitioned in parallel (No. 26-96), seven Ninth Circuit judges dissented from denial of rehearing en banc, five cert-stage amici including western States and national business groups, and the government says dozens of similar statutes covering millions of acres are implicated. Granted and consolidated for argument. Significant for western land management and tribal ceded-land rights, but a technical statutory case rather than a constitutional or nationally salient one."
+  },
+  "brier_score": 0.10239999999999996,
+  "brier_skill_score": 0.8177120992879409,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.68,
+        "score": 0.46010000000000006
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.001,
+          "Gorsuch": 0.007,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.012
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.5662527076942642,
+    "total": 0.5662527076942642
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:56:40.263034Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-12-07, nine days before the 2026-12-16 grant. The log's results are outcome-only (coverage 0.0), so calls were graded on their queries: corpus lookups of the companion docket and of older decided analog pairs, and web searches on the docket status and the pending NDAA rider. No query, document date or passage in the reasoning shows this petition's disposition as already decided; the candidate's searches for a grant order on the two dockets are ordinary forward checks and its prose records that none had issued.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 16 2026 docket entry in record/snapshots/2026-12-17.json: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-96 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.' No distribution after the Dec 7 entry; outcome.json signals.distribution_count = 2, disposition_route = plenary.",
+        "claim": "The Court will grant plenary review and consolidate No. 26-109 with No. 26-96 directly out of the December 11, 2026 conference, without a further relist, leaving the distribution count at two.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant order is unlimited, adds no question, consolidates the cases and allots a total of one hour.",
+        "claim": "The Court takes the single question presented as framed, consolidating the two cases for one hour of argument without adding the unreached APA/NEPA issues.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route = plenary; this docket was granted itself, not held.",
+        "claim": "Plenary review is far likelier than a summary disposition; a GVR would arise only if Congress ratified the exchange or the Court held this docket behind No. 26-96.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date = null; no CVSG entry on the docket. Low discriminating weight: the United States was already a petitioner.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The merits event (evt-order-judgment) is unresolved; no opinion is staged.",
+        "claim": "If granted, the Court is likely to reverse the Ninth Circuit on the ground that FLPMA supplements the earlier disposal list.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:56:40.263034Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

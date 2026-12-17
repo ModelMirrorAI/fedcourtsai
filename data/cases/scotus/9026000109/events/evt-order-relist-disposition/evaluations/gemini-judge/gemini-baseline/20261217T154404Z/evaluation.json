@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Plenary cert grant consolidated with the Solicitor General's petition in No. 26-96 over BLM's FLPMA section 206 exchange authority across public lands subject to historic disposal-method clauses in the 1900 Fort Hall cession statute and roughly two dozen comparable western cession and military-reservation enactments. Substantial statutory public-lands, administrative, and Indian-law stakes affecting domestic phosphate production and millions of acres of western federal lands, though specialized compared with major constitutional or nationwide structural blockbusters."
+  },
+  "brier_score": 0.09000000000000002,
+  "brier_skill_score": 0.8397860247647917,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": 0.4725
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.48,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.17,
+        "score": 0.09165270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.18,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.014,
+          "Barrett": 0.001,
+          "Gorsuch": 0.015,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.016
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.5641527076942641,
+    "total": 0.5641527076942641
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:01:37.370791Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-12-07 (run_id 20261207T170731Z), nine days before the Court's 2026-12-16 grant order. Inspection of retrieval_log.json confirms all tool calls executed on 2026-12-07 against pre-decision filings, public Solicitor General briefs in No. 26-96, and pre-conference FY2027 NDAA legislative status.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted' and disposition_route 'plenary'; the Dec. 16, 2026 docket entry in record/snapshots/2026-12-17.json states: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-96 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.'",
+        "claim": "The Court will grant certiorari in No. 26-109 for plenary review and consolidate it with the federal government's companion petition in No. 26-96, allotting one hour for oral argument, rather than holding No. 26-109 behind No. 26-96.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 and resolved_at '2026-12-16', and record/snapshots/2026-12-17.json shows no distribution after Dec. 7, 2026 before the Dec. 16, 2026 grant order out of the Dec. 11 conference.",
+        "claim": "Slightly more likely than not (52% vs. 48%), the Court will act directly out of the December 11, 2026 conference after a single relist rather than adding further distributions into January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route 'plenary' and actual_disposition 'granted', and the Dec. 16, 2026 order allots one hour for oral argument.",
+        "claim": "Conditional on a grant, the Court will set the case for plenary briefing and oral argument rather than issuing a summary merits reversal or a cert-stage GVR order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec. 16, 2026 grant order in record/snapshots/2026-12-17.json enters an unqualified grant of both petitions without adding or reformulating any question, and outcome.json records disposition_basis 'standard'.",
+        "claim": "The Court will grant Simplot's single Question Presented as framed alongside the Solicitor General's single Question Presented in No. 26-96 without expanding the grant to add the NEPA or FLPMA equal-value appraisal issues.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record ends with the Dec. 16, 2026 cert grant order (record/snapshots/2026-12-17.json); merits briefing, argument, and decision have not yet occurred.",
+        "claim": "On plenary review, the Court is likely to reverse the Ninth Circuit and hold that the ceded lands are 'public lands' under 43 U.S.C. 1702(e) subject to FLPMA 1716(a) exchange authority notwithstanding Section 5 of the 1900 Act and Indian treaty canons.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:01:37.370791Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

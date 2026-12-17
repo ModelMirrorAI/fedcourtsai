@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "Plenary Supreme Court grant on an Acting Solicitor General petition seeking post-trial Westfall Act substitution under 28 U.S.C. 2679(d)(2) to displace an $83.3 million defamation judgment against the sitting President over first-term White House statements. Institutional stakes for presidential tort exposure and cross-administration Attorney General certification reversals are exceptionally high, tempered slightly because the immediate Question Presented turns on statutory recertification timing and waiver rather than a standalone constitutional immunity holding."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": -5.778257925515542,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.3,
+        "score": -0.4177100391598433
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.08,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.31155733146557923,
+    "total": -0.31155733146557923
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:27:53.690458Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-18 (run 20261118T010747Z) at distribution_count = 1, nearly four weeks before the December 16, 2026 grant order. retrieval_log.json (13 calls, result_capture_coverage 1.0) shows local contract/record/statpack reads, corpus queries for open companion docket 26-141 and prior decided docket 25-573 (Carroll II, denied June 29, 2026), and one web-fetch of supremecourt.gov's docket page for 25-573, with no queries for 26-142's outcome and no reads of data/qp-topics/.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.17,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "snapshots/2026-12-17.json confirms the Court did not dispose of the petition at the December 4 conference and relisted it once on December 7 for the December 11 conference (distribution_count = 2), though it granted review on December 16 rather than relisting several times like No. 25-573.",
+        "claim": "The Court will not dispose of the petition at the December 4, 2026 conference and will reschedule or relist it at least once, and probably several times, alongside No. 26-141.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'granted' and actual_granted 1, and snapshots/2026-12-17.json records 'Petition GRANTED.' on December 16, 2026.",
+        "claim": "The Court will ultimately deny certiorari.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and snapshots/2026-12-17.json contains no CVSG entry (non-discriminating given the United States is the petitioner).",
+        "claim": "There will be no call for the views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Condition activated by the grant: outcome.json records disposition_route 'plenary' and disposition_basis 'standard', and snapshots/2026-12-17.json records an unqualified 'Petition GRANTED.' order taking the question as written for plenary review rather than summary disposition (with no consolidation noted on this docket; No. 26-141's own disposition is outside the staged record).",
+        "claim": "If the Court grants review, it will take the Westfall Act question as the government wrote it (most likely together with No. 26-141) and set the case for plenary argument rather than summary disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditioned on denial of certiorari, which did not occur because the Court granted review.",
+        "claim": "If the Court denies certiorari, the denial will most likely come without any noted dissent or statement.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261118T010747Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:27:53.690458Z"
+  },
+  "reasoning_quality": 0.56,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

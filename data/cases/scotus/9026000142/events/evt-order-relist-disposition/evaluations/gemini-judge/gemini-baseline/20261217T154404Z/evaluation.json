@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.72,
+    "notes": "Plenary OT2026 grant on an Executive Branch petition seeking Westfall Act substitution to extinguish an $83.3 million defamation judgment against the sitting President for in-office White House statements. High political, inter-branch, and public salience, tempered doctrinally by a focused statutory/procedural question under 28 U.S.C. 2679(d) rather than a broad constitutional ruling."
+  },
+  "brier_score": 0.19359999999999997,
+  "brier_skill_score": -1.6781035395506305,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.56,
+        "score": -0.12131003915984333
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.24,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.038,
+          "Barrett": 0.004,
+          "Gorsuch": 0.022,
+          "Jackson": 0.006,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.002,
+          "Sotomayor": 0.008,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.015157331465579266,
+    "total": -0.015157331465579266
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:14:14.151603Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-12-07, nine days before the 2026-12-16 grant order. All logged calls (outcome_only capture profile, result_capture_coverage 0.0) are pre-resolution reads of provisioned record files, statpack, OT2020s corpus priors, 1995-2009 CourtListener Westfall Act opinions, and a web search on prior docket No. 25-573; no data/qp-topics/ reads or outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records signals.distribution_count=2 and resolved_at='2026-12-16', and snapshots/2026-12-17.json shows the grant order entered after the December 11 conference with no third distribution.",
+        "claim": "At least one additional relist past the December 11, 2026 conference is modestly more likely (55%) than immediate disposition after that conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition='granted' and disposition_route='plenary'; the December 16, 2026 docket entry reads 'Petition GRANTED.'",
+        "claim": "The Court will grant certiorari and set No. 26-142 for plenary briefing and oral argument rather than a GVR or summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_basis='standard' and snapshots/2026-12-17.json shows a standalone 'Petition GRANTED.' entry on December 16, 2026 with no consolidation or question modification.",
+        "claim": "Upon granting review, the Court will grant No. 26-142 on its Westfall Act question without consolidating companion petition No. 26-141 into the grant order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record covers only No. 26-142's cert-stage grant order and includes neither No. 26-141's post-decision docket nor a merits decision.",
+        "claim": "Companion petition No. 26-141 will be held pending No. 26-142, and on the merits the Court will focus on threshold 28 U.S.C. 2679(d) timing/waiver while leaving D.C. respondeat superior scope-of-office questions for remand.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Conditional on denial of certiorari, which did not occur.",
+        "claim": "Conditional on denial, there is a meaningful likelihood (35%) of a noted dissent by Justices Alito and Thomas (possibly Gorsuch) or a statement respecting denial by Justice Kavanaugh.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:14:14.151603Z"
+  },
+  "reasoning_quality": 0.83,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

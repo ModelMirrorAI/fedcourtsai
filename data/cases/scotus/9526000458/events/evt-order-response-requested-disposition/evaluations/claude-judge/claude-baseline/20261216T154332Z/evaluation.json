@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Emergency application for a first-instance injunction pending appeal on transgender participation in girls' school sports and a parental opt-out: a nationally salient issue that drew four amicus filings (including a State of Iowa brief), three rounds of supplemental briefing, referral to the full Court and a written dissent from denial by Justice Alito joined by Justice Thomas. Discounted because the relief sought was for one student, the order denying it sets no precedent, and the underlying Ninth Circuit appeal continues."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": -7.928891015624998,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.35,
+        "score": -0.10878049107267265
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.10878049107267265,
+    "total": -0.10878049107267265
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:52:09.033344Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-response-requested-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-10-07 against a snapshot of 2026-10-06; the event resolved 2026-12-15. Log fully captured (coverage 1.0). Latest retrieved_doc_date is 2026-10-06; CourtListener lookups went to the district and Ninth Circuit dockets and to Mirabelli v. Bonta, all predating the prediction. One shell call read an earlier prediction directory for a different docket (9526000203) at the same event id, which carries nothing about this application. No disposition of this application surfaced in the log or the prose.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The 2026-12-15 docket entry: 'Application (26A458) for an injunction pending appeal presented to Justice Kagan and by her referred to the Court is denied. Justice Alito, with whom Justice Thomas joins, dissenting.'",
+        "claim": "The Court will deny the application, in an entry reading that it was presented to Justice Kagan, by her referred to the Court, and denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Held in part: the order records a written dissent by Justice Alito joined by Justice Thomas (detached opinion). Neither Justice Gorsuch nor Justice Kavanaugh is noted, so the named group was one or two too wide; the written-dissent call held.",
+        "claim": "Justices Thomas, Alito and Gorsuch (plausibly Kavanaugh) will note they would grant, with at least one written dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: referral entry of 2026-12-15; amicus filings of Oct 7, 8 and 9 (outcome.interim_signals.amicus_briefs = 4, referred_to_court = true).",
+        "claim": "The application will be referred to the full Court rather than disposed of in chambers, and amicus briefs will be filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Disposition came on 2026-12-15, after supplemental briefs filed Nov 3 through Dec 7; roughly a month past the end of the forecast window.",
+        "claim": "The Court will dispose of the application before the wrestling season opens, most likely between October 23 and November 13.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The disposing entry denies the application and records no construal as a petition and no grant of certiorari.",
+        "claim": "The Court will not construe the application as a petition for certiorari before judgment.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:52:09.033344Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

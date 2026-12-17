@@ -182,8 +182,8 @@
     {
       "label": "ai-watchlist-v2",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       },
       "population": "ai-watchlist"
@@ -273,8 +273,8 @@
       "actor_id": "codex-trial",
       "label": "ai-watchlist-v2",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       }
     },
@@ -295,8 +295,8 @@
       "actor_id": "claude-trial-judge",
       "label": "ai-watchlist-v2",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       }
     },
@@ -306,8 +306,8 @@
       "actor_id": "codex-trial-judge",
       "label": "ai-watchlist-v2",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       }
     },
@@ -317,8 +317,8 @@
       "actor_id": "gemini-trial-judge",
       "label": "ai-watchlist-v2",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       }
     }
@@ -1066,8 +1066,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       },
       "revoked_at": null
@@ -1237,8 +1237,8 @@
       "digest": "sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192",
       "predictor_id": "codex-trial",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-17T04:39:26Z",
+        "merge": "5638148c74478a48953c3263ebae07db01b7c010",
         "source": "merge"
       },
       "closes": null,
@@ -1975,6 +1975,14 @@
       "name": "scrub-box-initials",
       "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
       "at": "2026-12-15T22:41:10Z",
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
+    },
+    {
+      "name": "scrub-city-line-held-blank-at",
+      "merge": null,
+      "at": null,
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false

@@ -1,16 +1,16 @@
 {
-  "cases": 494,
-  "cases_at_court_next_conference": 33,
+  "cases": 497,
+  "cases_at_court_next_conference": 39,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 457,
+      "cases": 461,
       "n": 3
     },
     {
-      "cases": 35,
+      "cases": 34,
       "n": 2
     },
     {
@@ -18,18 +18,18 @@
       "n": 1
     }
   ],
-  "current_reads": 1479,
-  "declared_no_view": 27,
+  "current_reads": 1488,
+  "declared_no_view": 26,
   "frozen_process": {
     "digests": [
-      "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
-      "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+      "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+      "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
       "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
-      "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
-      "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
-      "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81"
+      "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+      "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+      "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153"
     ],
-    "since": "2026-12-10T23:42:00Z",
+    "since": "2026-12-15T22:41:10Z",
     "windows": [
       {
         "closes": "2026-10-11T12:00:00Z",
@@ -448,7 +448,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-15T22:41:10Z",
         "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
         "label": "proc-v27",
         "opens": "2026-12-10T23:42:00Z",
@@ -461,6 +461,14 @@
         "label": "proc-v27",
         "opens": "2026-12-10T23:42:00Z",
         "predictor_id": "gemini-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+        "label": "proc-v28",
+        "opens": "2026-12-15T22:41:10Z",
+        "predictor_id": "codex-baseline",
         "revoked_at": null
       }
     ]
@@ -483,7 +491,7 @@
     "leakage_note": "A leakage-flagged read is worse here than on a board that drops it. A stakes read is partly a read of the disposition, so a predictor that saw its own outcome may have read the stakes off it too \u2014 and on this board that cell is not one point inside a coefficient, it is the published number. Every read and every row carries `leakage_suspected`, set where any committed grading of that run recorded the bit. Read a marked row as evidence about the cell, not about the case. The **row** mark is moment-scoped like every other row figure: it covers the reads the row publishes, so a flagged read on an earlier moment leaves the row unmarked while staying visible, and marked, under its own event.",
     "no_time_series": "The committed ledger spans a boundary at which `big_case_score` became required with an explicit null escape (`docs/freeze-record.md`). Cells either side of it are two populations \u2014 the ask changed, so which cells carry a read changed with it \u2014 and **this build spans it**, so the board publishes no trend and no history. Nor is a movement between two consecutive builds a measurement: a row's mean, `n` and rank also move when its `moment` does, which is the **docket** advancing and the whole panel switching question at once, not a predictor changing its mind. A movement across any of these boundaries measures nothing.",
     "population": "Every case in the committed ledger carrying at least one **in-scope** scored read on its current moment, pending and decided alike. `cases_without_score` counts the predicted cases whose in-scope reads carry no number at all and which are therefore absent \u2014 including a case whose current moment drew only declining reads whilst an earlier moment carried scores, which are history here and never promoted back into a row. The list is the predictions', never the corpus's \u2014 and the predictions' list is the salience gate's deliberately non-representative selection (`docs/salience.md`), so the board inherits that gate and is **not** a sample of the docket or of any conference. `status` says only whether a committed `outcome.json` sits on the case's predicted events: `pending` means the ledger records no outcome, which is not a statement about what the Court has done.",
-    "process_label": "proc-v27",
+    "process_label": "proc-v28",
     "rank_resolution": "The `#` column is a coarse band, never an ordering. Neighbouring rows sit far closer together than the predictors inside a single row sit to each other, so the difference between two adjacent ranks is smaller than the disagreement the ranks are built from. `median_adjacent_gap` and `median_score_range` are published beside each other so that comparison can be made rather than assumed. The moment-first collapse sharpens this rather than settling it: each row is one moment, so a row's mean **is** comparable across its own predictors, but two rows on different moments are not comparable to each other and the `#` column orders across moments anyway. The panel reads stakes systematically higher at later moments, so a row's position reflects which question its panel answered as well as how big its case is.",
     "reading_rule": "A stakes read is neither scored nor ranked: it resolves against nothing, so no **stakes** figure here is an accuracy, a calibration or an ordering of predictors, and none may be quoted as one. The per-cell `probability` carried beside it **is** a forecast \u2014 the cell's raw value, unstratified, unexcluded and unscored \u2014 and it is not a claimable one either; scored forecast performance lives on the leaderboard and nowhere else. Like the leaderboard's big-case views, this board reads the ledger directly, so neither the forward-claim exclusion nor the leakage exclusion applies; it is wider still than those, since it also reads cells no judge has graded and every process version. A wider population than the scored boards, deliberately, and a caveat that has to travel with a quoted number. The mean is a panel opinion about which cases matter, and it says nothing about how likely any of them is to be granted.",
     "schedule_rule": "`schedule` and `scheduled` are joined by case id from the committed `data/schedule/schedule.json`, which the live poll writes from what each pending public docket's entries name: the conference its newest 'DISTRIBUTED for Conference of ...' entry names while it is undecided, the day its newest 'SET FOR ARGUMENT on ...' entry names while a granted case awaits decision and has not been argued on or after that day, and the newest stated response deadline while the docket is undecided and no response or waiver has followed it. `schedule` lists each such date still ahead on the day the schedule was built, earliest first; `scheduled` is its conference entry alone, or null. The row carries no build day, so the board moves only when a case's date does; a reader rendering on a later day drops a date that has since passed rather than show it as upcoming. A schedule moves on every relist, reschedule and extension, so the fields are display-only and never a ledger record: nothing predicts, evaluates or scores on them, and no cell is provisioned with them. Above the rows, `court_next_conference` is that schedule's own court-wide field, the first conference on or after the day the schedule was built in the Court's published case distribution schedule, set whether or not any case on the board is distributed for it, and null where the schedule carries none; `cases_at_court_next_conference` counts the rows whose `scheduled` conference is that day: the board's rows distributed for it so far, not the Court's conference list, since a case off the board is not counted and a relisted case joins only once its redistribution is docketed. Both follow the same reader rule: a day that has since passed is dropped, not shown as upcoming.",
@@ -2601,6 +2609,113 @@
       "status": "pending"
     },
     {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Jennifer Davenport, Attorney General of New Jersey, et al. v. Association of New Jersey Rifle and Pistol Clubs, Inc., et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000452",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "First merits ruling on whether States may ban magazines over ten rounds; governs laws in roughly a dozen States and resolves an en banc CA3/CA9 split.",
+          "big_case_score": 0.9,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "The Court can resolve a direct circuit conflict over a widely contested form of state gun regulation and define how common use affects Second Amendment protection nationwide.",
+          "big_case_score": 0.91,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "Resolves a 6-to-1 federal circuit split over the constitutionality of state bans on large-capacity ammunition magazines (>10 rounds), directly governing laws in roughly 14 states and D.C. and hundreds of millions of civilian-owned magazines.",
+          "big_case_score": 0.88,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        }
+      ],
+      "docket_id": 9026000452,
+      "docket_number": "26-452",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-452.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "First merits ruling on whether States may ban magazines over ten rounds; governs laws in roughly a dozen States and resolves an en banc CA3/CA9 split.",
+              "big_case_score": 0.9,
+              "cell_path": "data/cases/scotus/9026000452/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000452/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.36,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "The Court can resolve a direct circuit conflict over a widely contested form of state gun regulation and define how common use affects Second Amendment protection nationwide.",
+              "big_case_score": 0.91,
+              "cell_path": "data/cases/scotus/9026000452/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000452/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.41,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "Resolves a 6-to-1 federal circuit split over the constitutionality of state bans on large-capacity ammunition magazines (>10 rounds), directly governing laws in roughly 14 states and D.C. and hundreds of millions of civilian-owned magazines.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000452/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000452/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "confidence": 0.62,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.58,
+              "run_id": "20261216T170626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Jennifer Davenport, Attorney General of New Jersey, et al. v. Association of New Jersey Rifle and Pistol Clubs, Inc., et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8967,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.91,
+      "score_min": 0.88,
+      "score_range": 0.03,
+      "short_caption": null,
+      "status": "pending"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Department of Homeland Security",
       "caption": "Department of Homeland Security, et al. v. D. V. D., et al.",
@@ -3266,6 +3381,279 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "United States",
+      "caption": "United States v. E. Jean Carroll, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000142",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A sitting President's $83.3 million personal defamation judgment turns on it, along with whether a new administration can substitute the United States for a federal officer after trial; heavy national press interest regardless of the narrow statutory question.",
+          "big_case_score": 0.85,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "A sitting President faces an $83.3 million defamation award. The ruling could let a new administration revive a federal defense for an official after a jury has returned its verdict.",
+          "big_case_score": 0.92,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "High-stakes dispute over whether the Attorney General may certify and substitute the United States on appeal under the Westfall Act to displace an $83.3 million defamation verdict against the sitting President while avoiding constitutional presidential-immunity questions.",
+          "big_case_score": 0.88,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        }
+      ],
+      "docket_id": 9026000142,
+      "docket_number": "26-142",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-142.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "A sitting President's $83.3 million personal defamation judgment turns on it, along with whether a new administration can substitute the United States for a federal officer after trial; heavy national press interest regardless of the narrow statutory question.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.84,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "A sitting President faces an $83.3 million defamation award. The ruling could let a new administration revive a federal defense for an official after a jury has returned its verdict.",
+              "big_case_score": 0.92,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.77,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "High-stakes dispute over whether the Attorney General may certify and substitute the United States on appeal under the Westfall Act to displace an $83.3 million defamation verdict against the sitting President while avoiding constitutional presidential-immunity questions.",
+              "big_case_score": 0.88,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "confidence": 0.78,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.84,
+              "run_id": "20261216T170626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "United States v. E. Jean Carroll, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Sitting President's personal liability on an $83.3M defamation judgment; the United States itself petitions; heavy public attention, though the Westfall Act timing question is legally narrow.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.58,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The timing of federal substitution could determine whether an $83.3 million defamation judgment against a sitting President survives and when the government can take over suits against other federal officials.",
+              "big_case_score": 0.91,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.68,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "High-profile Executive Branch petition seeking to substitute the United States under the Westfall Act to extinguish an $83.3 million defamation judgment against the sitting President for in-office White House statements, implicating both FTCA statutory timing limits and Article II official-scope boundaries.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.56,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "United States v. E. Jean Carroll, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A sitting President's ~$100M personal defamation liability turns on whether the Westfall Act permits posttrial recertification; the decision would shape the scope-of-office shield for every future President.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
+              "confidence": 0.5,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.65,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": "Review would affect presidential tort exposure, the finality of Westfall Act certifications, and a nationally prominent judgment.",
+              "big_case_score": 0.96,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
+              "confidence": 0.7,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.74,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": "High-stakes constitutional issue involving the scope of presidential immunity and the Westfall Act.",
+              "big_case_score": 0.95,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.82,
+              "run_id": "20260816T111104Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "United States v. E. Jean Carroll, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Solicitor General asks the Court to wipe out an $83.3M defamation judgment against the sitting President via Westfall Act substitution; enormous public salience, modest doctrinal reach.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/claude-baseline/20261118T010747Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/claude-baseline/20261118T010747Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.3,
+              "run_id": "20261118T010747Z"
+            },
+            {
+              "big_case_rationale": "Presidential liability and the durability of federal employee protections across administrations give the statutory timing question substantial institutional and public significance.",
+              "big_case_score": 0.79,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/codex-baseline/20261118T141837Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/codex-baseline/20261118T141837Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.62,
+              "run_id": "20261118T141837Z"
+            },
+            {
+              "big_case_rationale": "DOJ seeks posttrial Westfall Act substitution to extinguish an $83.3M defamation judgment against the sitting President for in-office White House statements alongside companion petition No. 26-141, though the standalone QP turns on a narrow 28 U.S.C. 2679(d)(2) timing posture.",
+              "big_case_score": 0.82,
+              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/gemini-baseline/20261118T010747Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/gemini-baseline/20261118T010747Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.38,
+              "run_id": "20261118T010747Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "United States v. E. Jean Carroll, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.8833,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": "Carroll",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "The United States wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "Carroll wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.92,
+      "score_min": 0.85,
+      "score_range": 0.07,
+      "short_caption": "United States v. Carroll",
+      "status": "partly_resolved"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Walid bin \u2018Atash",
       "caption": "Walid bin \u2018Atash v. United States",
       "caption_event_id": "evt-petition-disposition",
@@ -3893,224 +4281,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "United States",
-      "caption": "United States v. E. Jean Carroll, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000142",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Sitting President's personal liability on an $83.3M defamation judgment; the United States itself petitions; heavy public attention, though the Westfall Act timing question is legally narrow.",
-          "big_case_score": 0.82,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The timing of federal substitution could determine whether an $83.3 million defamation judgment against a sitting President survives and when the government can take over suits against other federal officials.",
-          "big_case_score": 0.91,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "High-profile Executive Branch petition seeking to substitute the United States under the Westfall Act to extinguish an $83.3 million defamation judgment against the sitting President for in-office White House statements, implicating both FTCA statutory timing limits and Article II official-scope boundaries.",
-          "big_case_score": 0.86,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000142,
-      "docket_number": "26-142",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-142.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Sitting President's personal liability on an $83.3M defamation judgment; the United States itself petitions; heavy public attention, though the Westfall Act timing question is legally narrow.",
-              "big_case_score": 0.82,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.58,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The timing of federal substitution could determine whether an $83.3 million defamation judgment against a sitting President survives and when the government can take over suits against other federal officials.",
-              "big_case_score": 0.91,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.68,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "High-profile Executive Branch petition seeking to substitute the United States under the Westfall Act to extinguish an $83.3 million defamation judgment against the sitting President for in-office White House statements, implicating both FTCA statutory timing limits and Article II official-scope boundaries.",
-              "big_case_score": 0.86,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.56,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. E. Jean Carroll, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A sitting President's ~$100M personal defamation liability turns on whether the Westfall Act permits posttrial recertification; the decision would shape the scope-of-office shield for every future President.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
-              "confidence": 0.5,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.65,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": "Review would affect presidential tort exposure, the finality of Westfall Act certifications, and a nationally prominent judgment.",
-              "big_case_score": 0.96,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
-              "confidence": 0.7,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.74,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": "High-stakes constitutional issue involving the scope of presidential immunity and the Westfall Act.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.82,
-              "run_id": "20260816T111104Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. E. Jean Carroll, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Solicitor General asks the Court to wipe out an $83.3M defamation judgment against the sitting President via Westfall Act substitution; enormous public salience, modest doctrinal reach.",
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/claude-baseline/20261118T010747Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/claude-baseline/20261118T010747Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.3,
-              "run_id": "20261118T010747Z"
-            },
-            {
-              "big_case_rationale": "Presidential liability and the durability of federal employee protections across administrations give the statutory timing question substantial institutional and public significance.",
-              "big_case_score": 0.79,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/codex-baseline/20261118T141837Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/codex-baseline/20261118T141837Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.62,
-              "run_id": "20261118T141837Z"
-            },
-            {
-              "big_case_rationale": "DOJ seeks posttrial Westfall Act substitution to extinguish an $83.3M defamation judgment against the sitting President for in-office White House statements alongside companion petition No. 26-141, though the standalone QP turns on a narrow 28 U.S.C. 2679(d)(2) timing posture.",
-              "big_case_score": 0.82,
-              "cell_path": "data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/gemini-baseline/20261118T010747Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000142/events/evt-petition-disposition/predictions/gemini-baseline/20261118T010747Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.38,
-              "run_id": "20261118T010747Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "United States v. E. Jean Carroll, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.8633,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": "Carroll",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up the United States' case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "The United States' petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.91,
-      "score_min": 0.82,
-      "score_range": 0.09,
-      "short_caption": "United States v. Carroll",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Zeldin",
       "caption": "Lee M. Zeldin, Administrator, Environmental Protection Agency, et al. v. Climate United Fund, et al.",
       "caption_event_id": "evt-petition-arrival-disposition",
@@ -4219,12 +4389,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.9,
       "score_min": 0.8,
@@ -5746,7 +5911,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-116.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "gvr",
           "event_id": "evt-order-relist-disposition",
           "reads": [
             {
@@ -5792,11 +5957,11 @@
               "run_id": "20261109T171058Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-16",
           "title": "Wes Allen, Alabama Secretary of State, et al. v. Marcus Caster, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "gvr",
           "event_id": "evt-petition-disposition",
           "reads": [
             {
@@ -5842,7 +6007,7 @@
               "run_id": "20261109T171058Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-16",
           "title": "Wes Allen, Alabama Secretary of State, et al. v. Marcus Caster, et al."
         }
       ],
@@ -5870,7 +6035,7 @@
       "score_min": 0.78,
       "score_range": 0.16,
       "short_caption": "Allen v. Caster",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": "short_form",
@@ -12156,182 +12321,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Saadeh",
-      "caption": "Rajeh A. Saadeh v. New Jersey State Bar Association",
-      "caption_event_id": "evt-order-cvsg-disposition",
-      "case_id": "scotus/73281042",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Whether Dale-style expressive association shields race- and sex-conscious DEI selection from antidiscrimination law would reach private universities, bar groups, and corporate programs nationwide; eighteen States and the leading anti-DEI litigants are already amici.",
-          "big_case_score": 0.72,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20260918T174135Z"
-        },
-        {
-          "big_case_rationale": "The boundary between expressive association and antidiscrimination law could affect private associations and diversity programs well beyond this voluntary bar's leadership seats. National amicus participation supports substantial stakes, although the particular policy and vehicle could limit the decision's reach.",
-          "big_case_score": 0.74,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20260918T174135Z"
-        },
-        {
-          "big_case_rationale": null,
-          "big_case_score": 0.8,
-          "event_id": "evt-order-cvsg-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20260918T174135Z"
-        }
-      ],
-      "docket_id": 73281042,
-      "docket_number": "25-1002",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1002.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-cvsg-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Whether Dale-style expressive association shields race- and sex-conscious DEI selection from antidiscrimination law would reach private universities, bar groups, and corporate programs nationwide; eighteen States and the leading anti-DEI litigants are already amici.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/claude-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/claude-baseline/20260918T174135Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.42,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": "The boundary between expressive association and antidiscrimination law could affect private associations and diversity programs well beyond this voluntary bar's leadership seats. National amicus participation supports substantial stakes, although the particular policy and vehicle could limit the decision's reach.",
-              "big_case_score": 0.74,
-              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/codex-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/codex-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.46,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.65,
-              "run_id": "20260918T174135Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Rajeh A. Saadeh v. New Jersey State Bar Association"
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "First Amendment expressive-association defense to antidiscrimination law for race-based leadership set-asides; 18-State amicus brief, SG participation, DEI implications well beyond bar associations.",
-              "big_case_score": 0.62,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.72,
-              "run_id": "20261213T030909Z"
-            },
-            {
-              "big_case_rationale": "A ruling could affect how private associations nationwide select their leaders and how states enforce civil rights laws against them.",
-              "big_case_score": 0.81,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.73,
-              "run_id": "20261213T030909Z"
-            },
-            {
-              "big_case_rationale": "Major post-SFFA collision between civil-rights laws and First Amendment expressive association over whether Boy Scouts v. Dale shields demographic DEI quotas.",
-              "big_case_score": 0.76,
-              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
-              "confidence": 0.72,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.68,
-              "run_id": "20261213T030909Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Rajeh A. Saadeh v. New Jersey State Bar Association"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7533,
-      "moment": "evt-order-cvsg-disposition",
-      "moment_opened_at": "2026-06-22",
-      "n": 3,
-      "other_party": "New Jersey State Bar Association",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Saadeh's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Saadeh's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-08",
-          "kind": "conference"
-        }
-      ],
-      "scheduled": {
-        "date": "2027-01-08",
-        "kind": "conference"
-      },
-      "score_max": 0.8,
-      "score_min": 0.72,
-      "score_range": 0.08,
-      "short_caption": "Saadeh v. New Jersey State Bar Association",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Oklahoma",
       "caption": "Oklahoma, et al. v. United States, et al.",
       "caption_event_id": "evt-order-relist-disposition",
@@ -13901,12 +13890,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.78,
       "score_min": 0.65,
@@ -16233,6 +16217,232 @@
       "score_min": 0.45,
       "score_range": 0.44,
       "short_caption": null,
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Saadeh",
+      "caption": "Rajeh A. Saadeh v. New Jersey State Bar Association",
+      "caption_event_id": "evt-brief-sg-disposition",
+      "case_id": "scotus/73281042",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Whether expressive association shields race- and sex-based leadership quotas from antidiscrimination law; 18 States and the United States weighed in, but the decision below is unpublished and a summary disposition would be narrow.",
+          "big_case_score": 0.6,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T070937Z"
+        },
+        {
+          "big_case_rationale": "A ruling could shape how private associations nationwide select leaders under civil rights laws, although the Court could confine it to explicit quotas for particular seats.",
+          "big_case_score": 0.79,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T070937Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, the case defines whether First Amendment expressive association under Boy Scouts of America v. Dale shields private associations' race-, sex-, and orientation-based leadership set-asides from state and federal antidiscrimination laws.",
+          "big_case_score": 0.72,
+          "event_id": "evt-brief-sg-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T070937Z"
+        }
+      ],
+      "docket_id": 73281042,
+      "docket_number": "25-1002",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1002.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-sg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether expressive association shields race- and sex-based leadership quotas from antidiscrimination law; 18 States and the United States weighed in, but the decision below is unpublished and a summary disposition would be narrow.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/claude-baseline/20261216T070937Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/claude-baseline/20261216T070937Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "summary-reversal",
+              "predictor_id": "claude-baseline",
+              "probability": 0.84,
+              "run_id": "20261216T070937Z"
+            },
+            {
+              "big_case_rationale": "A ruling could shape how private associations nationwide select leaders under civil rights laws, although the Court could confine it to explicit quotas for particular seats.",
+              "big_case_score": 0.79,
+              "cell_path": "data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/codex-baseline/20261216T070937Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/codex-baseline/20261216T070937Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "summary-reversal",
+              "predictor_id": "codex-baseline",
+              "probability": 0.62,
+              "run_id": "20261216T070937Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case defines whether First Amendment expressive association under Boy Scouts of America v. Dale shields private associations' race-, sex-, and orientation-based leadership set-asides from state and federal antidiscrimination laws.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261216T070937Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-brief-sg-disposition/predictions/gemini-baseline/20261216T070937Z",
+              "confidence": 0.78,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.68,
+              "run_id": "20261216T070937Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Rajeh A. Saadeh v. New Jersey State Bar Association"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-cvsg-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Whether Dale-style expressive association shields race- and sex-conscious DEI selection from antidiscrimination law would reach private universities, bar groups, and corporate programs nationwide; eighteen States and the leading anti-DEI litigants are already amici.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/claude-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/claude-baseline/20260918T174135Z",
+              "confidence": 0.55,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.42,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": "The boundary between expressive association and antidiscrimination law could affect private associations and diversity programs well beyond this voluntary bar's leadership seats. National amicus participation supports substantial stakes, although the particular policy and vehicle could limit the decision's reach.",
+              "big_case_score": 0.74,
+              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/codex-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/codex-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.46,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-order-cvsg-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.65,
+              "run_id": "20260918T174135Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Rajeh A. Saadeh v. New Jersey State Bar Association"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "First Amendment expressive-association defense to antidiscrimination law for race-based leadership set-asides; 18-State amicus brief, SG participation, DEI implications well beyond bar associations.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/claude-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "A ruling could affect how private associations nationwide select their leaders and how states enforce civil rights laws against them.",
+              "big_case_score": 0.81,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/codex-baseline/20261213T030909Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.73,
+              "run_id": "20261213T030909Z"
+            },
+            {
+              "big_case_rationale": "Major post-SFFA collision between civil-rights laws and First Amendment expressive association over whether Boy Scouts v. Dale shields demographic DEI quotas.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281042/events/evt-petition-disposition/predictions/gemini-baseline/20261213T030909Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.68,
+              "run_id": "20261213T030909Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Rajeh A. Saadeh v. New Jersey State Bar Association"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7033,
+      "moment": "evt-brief-sg-disposition",
+      "moment_opened_at": "2026-11-24",
+      "n": 3,
+      "other_party": "New Jersey State Bar Association",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Saadeh's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Saadeh's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.79,
+      "score_min": 0.6,
+      "score_range": 0.19,
+      "short_caption": "Saadeh v. New Jersey State Bar Association",
       "status": "pending"
     },
     {
@@ -19839,7 +20049,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a458.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-brief-response-disposition",
           "reads": [
             {
@@ -19885,11 +20095,11 @@
               "run_id": "20261015T142602Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -19935,11 +20145,11 @@
               "run_id": "20261007T142810Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-response-requested-disposition",
           "reads": [
             {
@@ -19985,7 +20195,7 @@
               "run_id": "20261007T142810Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         }
       ],
@@ -20013,7 +20223,7 @@
       "score_min": 0.55,
       "score_range": 0.24,
       "short_caption": "K.M.K. v. Washington Interscholastic Activities Association",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -24327,8 +24537,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.7,
       "score_min": 0.55,
       "score_range": 0.15,
@@ -26260,163 +26478,6 @@
       "status": "pending"
     },
     {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000109",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Federal public-lands exchange authority versus a 1900 tribal cession statute; SG petition, three governors and national industry amici, but a statute-specific question.",
-          "big_case_score": 0.5,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The exchange affects tribal use of the Fort Hall lands and an Idaho fertilizer plant. A ruling could also govern federal land exchanges under other cession statutes.",
-          "big_case_score": 0.68,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "Major Western public-lands and Indian-treaty statutory dispute governing BLM's FLPMA \u00a7 206 exchange authority across millions of acres of ceded former reservation lands and domestic phosphate supply chains, backed by a companion Solicitor General petition, three Western Governors, national industry groups, and a seven-judge Ninth Circuit en banc dissent.",
-          "big_case_score": 0.58,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000109,
-      "docket_number": "26-109",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-109.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Federal public-lands exchange authority versus a 1900 tribal cession statute; SG petition, three governors and national industry amici, but a statute-specific question.",
-              "big_case_score": 0.5,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.8,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The exchange affects tribal use of the Fort Hall lands and an Idaho fertilizer plant. A ruling could also govern federal land exchanges under other cession statutes.",
-              "big_case_score": 0.68,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.67,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Major Western public-lands and Indian-treaty statutory dispute governing BLM's FLPMA \u00a7 206 exchange authority across millions of acres of ceded former reservation lands and domestic phosphate supply chains, backed by a companion Solicitor General petition, three Western Governors, national industry groups, and a seven-judge Ninth Circuit en banc dissent.",
-              "big_case_score": 0.58,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.7,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Federal public-lands statute (FLPMA) versus an Indian-cession ratification act; Solicitor General co-petition, five cert-stage amici including three States' executives and national business groups, tribal treaty-rights stakes; but the holding concerns one parcel and Congress may resolve it by legislation.",
-              "big_case_score": 0.5,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.72,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The exchange affects the Tribes\u2019 use of ceded lands and the future of a phosphate fertilizer plant. A broad ruling could change how the Bureau handles exchanges across the West.",
-              "big_case_score": 0.67,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.66,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Significant federal public-lands and Indian-law statutory dispute testing whether FLPMA's uniform land-exchange authority reaches millions of acres acquired under pre-1976 disposal-restricted tribal cession acts, though technical and regionally concentrated rather than a constitutional blockbuster.",
-              "big_case_score": 0.52,
-              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.68,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.5867,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.68,
-      "score_min": 0.5,
-      "score_range": 0.18,
-      "short_caption": null,
-      "status": "pending"
-    },
-    {
       "asking_declined": null,
       "asking_party": "Young",
       "caption": "Joshua F. Young v. Colorado Department of Corrections, et al.",
@@ -26749,12 +26810,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.64,
       "score_min": 0.5,
@@ -27324,6 +27380,263 @@
       "status": "resolved"
     },
     {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000096",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Federal public-lands disposal authority over millions of acres of ceded Indian lands, tribal usufructuary rights, SG petition with five cert-stage amicus briefs; important to the West and Indian law but a statutory, non-constitutional question.",
+          "big_case_score": 0.42,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "The exchange affects tribal access to ancestral land and waste storage for an Idaho fertilizer plant. The decision could guide other western land exchanges, though the terms of individual cession laws vary.",
+          "big_case_score": 0.69,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "Major Western public-lands and Indian-cession statutory dispute governing BLM's FLPMA exchange and disposal authority over 72,000 ceded Fort Hall acres and potentially more than 4 million federal acres under 35+ historical disposal statutes, though non-constitutional.",
+          "big_case_score": 0.62,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        }
+      ],
+      "docket_id": 9026000096,
+      "docket_number": "26-96",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-96.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Federal public-lands disposal authority over millions of acres of ceded Indian lands, tribal usufructuary rights, SG petition with five cert-stage amicus briefs; important to the West and Indian law but a statutory, non-constitutional question.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.75,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "The exchange affects tribal access to ancestral land and waste storage for an Idaho fertilizer plant. The decision could guide other western land exchanges, though the terms of individual cession laws vary.",
+              "big_case_score": 0.69,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.68,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "Major Western public-lands and Indian-cession statutory dispute governing BLM's FLPMA exchange and disposal authority over 72,000 ceded Fort Hall acres and potentially more than 4 million federal acres under 35+ historical disposal statutes, though non-constitutional.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "confidence": 0.7,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.79,
+              "run_id": "20261216T170626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Federal public-lands disposal authority over ceded tribal lands (the government says 4M+ acres under similar statutes), tribal treaty-era rights, five cert-stage amici including Idaho and the Chamber; regionally major, nationally mid-tier.",
+              "big_case_score": 0.45,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.79,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The decision would govern exchanges of ceded Fort Hall land, affect the Tribes\u2019 use of that land, and guide Interior where other cession laws contain comparable restrictions.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.82,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Statutory FLPMA and Federal Indian cession-act dispute governing federal exchange authority across millions of acres of Western ceded public lands and a major Superfund-adjacent tribal land dispute, though technical rather than a headline constitutional case.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.77,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A divided-CA9 public-lands/Indian-law dispute the government says clouds FLPMA disposal authority over 4M+ acres under 35+ turn-of-the-century statutes; major for federal land management and tribal treaty-era rights, modest general-public salience.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
+              "confidence": 0.7,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.78,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": "The petition affects federal control of millions of Western acres and tribal interests, but presents a specialized land-management question.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
+              "confidence": 0.72,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.72,
+              "run_id": "20260816T111104Z"
+            },
+            {
+              "big_case_rationale": "Significant statutory interpretation case involving federal public lands authority under FLPMA versus historical Indian land acquisition acts.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.65,
+              "run_id": "20260816T111104Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Federal land-disposal authority over ~4M acres of former reservation land and Indian-law canons; regionally significant, nationally mid-tier.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.66,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "Substantial implications for federal land exchanges, tribal land-use rights, and western development, although the reach beyond the Fort Hall lands is contested.",
+              "big_case_score": 0.64,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.79,
+              "run_id": "20261110T032227Z"
+            },
+            {
+              "big_case_rationale": "Significant statutory question for western public-lands administration under FLPMA and 19th/early-20th century Indian land-cession statutes, with multi-state, mining, and fertilizer industry implications, though primarily affecting western federal land exchanges rather than broad national constitutional law.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.67,
+              "run_id": "20261110T032227Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5767,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.69,
+      "score_min": 0.42,
+      "score_range": 0.27,
+      "short_caption": null,
+      "status": "partly_resolved"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Parker",
       "caption": "Andrew D. Parker, et al. v. Bill Gates, as a Member of the Maricopa County Board of Supervisors, et al.",
@@ -27844,6 +28157,213 @@
       "score_range": 0.25,
       "short_caption": "NHK Spring v. Seagate Technology",
       "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al.",
+      "caption_event_id": "evt-order-judgment",
+      "case_id": "scotus/9026000109",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Public-lands disposal authority under FLPMA versus a tribe-specific 1900 cession statute; matters to federal land management, industry and Indian law, but limited general-public salience.",
+          "big_case_score": 0.5,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "The exchange affects tribal access to ancestral land and waste storage for an Idaho fertilizer plant. The ruling could also affect federal land exchanges across the West, though other cession laws differ.",
+          "big_case_score": 0.64,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        },
+        {
+          "big_case_rationale": "Consolidated federal-government and industry challenge governing BLM's FLPMA exchange authority over Western public lands subject to turn-of-the-century 'only' disposal clauses and testing how Indian cession statutes interact with comprehensive public-land laws.",
+          "big_case_score": 0.58,
+          "event_id": "evt-order-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T170626Z"
+        }
+      ],
+      "docket_id": 9026000109,
+      "docket_number": "26-109",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-109.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Public-lands disposal authority under FLPMA versus a tribe-specific 1900 cession statute; matters to federal land management, industry and Indian law, but limited general-public salience.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.83,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "The exchange affects tribal access to ancestral land and waste storage for an Idaho fertilizer plant. The ruling could also affect federal land exchanges across the West, though other cession laws differ.",
+              "big_case_score": 0.64,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-judgment/predictions/codex-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.72,
+              "run_id": "20261216T170626Z"
+            },
+            {
+              "big_case_rationale": "Consolidated federal-government and industry challenge governing BLM's FLPMA exchange authority over Western public lands subject to turn-of-the-century 'only' disposal clauses and testing how Indian cession statutes interact with comprehensive public-land laws.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-judgment/predictions/gemini-baseline/20261216T170626Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.8,
+              "run_id": "20261216T170626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-order-relist-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Federal public-lands exchange authority versus a 1900 tribal cession statute; SG petition, three governors and national industry amici, but a statute-specific question.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.8,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The exchange affects tribal use of the Fort Hall lands and an Idaho fertilizer plant. A ruling could also govern federal land exchanges under other cession statutes.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.67,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Major Western public-lands and Indian-treaty statutory dispute governing BLM's FLPMA \u00a7 206 exchange authority across millions of acres of ceded former reservation lands and domestic phosphate supply chains, backed by a companion Solicitor General petition, three Western Governors, national industry groups, and a seven-judge Ninth Circuit en banc dissent.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.7,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Federal public-lands statute (FLPMA) versus an Indian-cession ratification act; Solicitor General co-petition, five cert-stage amici including three States' executives and national business groups, tribal treaty-rights stakes; but the holding concerns one parcel and Congress may resolve it by legislation.",
+              "big_case_score": 0.5,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "The exchange affects the Tribes\u2019 use of ceded lands and the future of a phosphate fertilizer plant. A broad ruling could change how the Bureau handles exchanges across the West.",
+              "big_case_score": 0.67,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/codex-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/codex-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.66,
+              "run_id": "20261207T170731Z"
+            },
+            {
+              "big_case_rationale": "Significant federal public-lands and Indian-law statutory dispute testing whether FLPMA's uniform land-exchange authority reaches millions of acres acquired under pre-1976 disposal-restricted tribal cession acts, though technical and regionally concentrated rather than a constitutional blockbuster.",
+              "big_case_score": 0.52,
+              "cell_path": "data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000109/events/evt-petition-disposition/predictions/gemini-baseline/20261207T170731Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.68,
+              "run_id": "20261207T170731Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "J.R. Simplot Company, LLC v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5733,
+      "moment": "evt-order-judgment",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.64,
+      "score_min": 0.5,
+      "score_range": 0.14,
+      "short_caption": null,
+      "status": "partly_resolved"
     },
     {
       "asking_declined": null,
@@ -28690,12 +29210,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.68,
       "score_min": 0.48,
@@ -29449,213 +29964,6 @@
       "status": "pending"
     },
     {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al.",
-      "caption_event_id": "evt-order-relist-disposition",
-      "case_id": "scotus/9026000096",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Federal public-lands disposal authority over ceded tribal lands (the government says 4M+ acres under similar statutes), tribal treaty-era rights, five cert-stage amici including Idaho and the Chamber; regionally major, nationally mid-tier.",
-          "big_case_score": 0.45,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "The decision would govern exchanges of ceded Fort Hall land, affect the Tribes\u2019 use of that land, and guide Interior where other cession laws contain comparable restrictions.",
-          "big_case_score": 0.65,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        },
-        {
-          "big_case_rationale": "Statutory FLPMA and Federal Indian cession-act dispute governing federal exchange authority across millions of acres of Western ceded public lands and a major Superfund-adjacent tribal land dispute, though technical rather than a headline constitutional case.",
-          "big_case_score": 0.58,
-          "event_id": "evt-order-relist-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261207T170731Z"
-        }
-      ],
-      "docket_id": 9026000096,
-      "docket_number": "26-96",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-96.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-relist-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Federal public-lands disposal authority over ceded tribal lands (the government says 4M+ acres under similar statutes), tribal treaty-era rights, five cert-stage amici including Idaho and the Chamber; regionally major, nationally mid-tier.",
-              "big_case_score": 0.45,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/claude-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.79,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "The decision would govern exchanges of ceded Fort Hall land, affect the Tribes\u2019 use of that land, and guide Interior where other cession laws contain comparable restrictions.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/codex-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.82,
-              "run_id": "20261207T170731Z"
-            },
-            {
-              "big_case_rationale": "Statutory FLPMA and Federal Indian cession-act dispute governing federal exchange authority across millions of acres of Western ceded public lands and a major Superfund-adjacent tribal land dispute, though technical rather than a headline constitutional case.",
-              "big_case_score": 0.58,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-order-relist-disposition/predictions/gemini-baseline/20261207T170731Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.77,
-              "run_id": "20261207T170731Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A divided-CA9 public-lands/Indian-law dispute the government says clouds FLPMA disposal authority over 4M+ acres under 35+ turn-of-the-century statutes; major for federal land management and tribal treaty-era rights, modest general-public salience.",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/claude-baseline/20260816T111104Z",
-              "confidence": 0.7,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.78,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": "The petition affects federal control of millions of Western acres and tribal interests, but presents a specialized land-management question.",
-              "big_case_score": 0.72,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/codex-baseline/20260816T111104Z",
-              "confidence": 0.72,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.72,
-              "run_id": "20260816T111104Z"
-            },
-            {
-              "big_case_rationale": "Significant statutory interpretation case involving federal public lands authority under FLPMA versus historical Indian land acquisition acts.",
-              "big_case_score": 0.4,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20260816T111104Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.65,
-              "run_id": "20260816T111104Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
-        },
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Federal land-disposal authority over ~4M acres of former reservation land and Indian-law canons; regionally significant, nationally mid-tier.",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/claude-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.66,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "Substantial implications for federal land exchanges, tribal land-use rights, and western development, although the reach beyond the Fort Hall lands is contested.",
-              "big_case_score": 0.64,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/codex-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.79,
-              "run_id": "20261110T032227Z"
-            },
-            {
-              "big_case_rationale": "Significant statutory question for western public-lands administration under FLPMA and 19th/early-20th century Indian land-cession statutes, with multi-state, mining, and fertilizer industry implications, though primarily affecting western federal land exchanges rather than broad national constitutional law.",
-              "big_case_score": 0.42,
-              "cell_path": "data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000096/events/evt-petition-disposition/predictions/gemini-baseline/20261110T032227Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.67,
-              "run_id": "20261110T032227Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Department of the Interior, et al. v. Shoshone-Bannock Tribes of the Fort Hall Reservation, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.56,
-      "moment": "evt-order-relist-disposition",
-      "moment_opened_at": "2026-12-07",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.65,
-      "score_min": 0.45,
-      "score_range": 0.2,
-      "short_caption": null,
-      "status": "pending"
-    },
-    {
       "asking_declined": null,
       "asking_party": "Guerrero",
       "caption": "Eric Guerrero, Director, Texas Department of Criminal Justice, Correctional Institutions Division v. Dexter Johnson",
@@ -30274,8 +30582,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.58,
       "score_min": 0.52,
       "score_range": 0.06,
@@ -31722,8 +32038,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.66,
       "score_min": 0.4,
       "score_range": 0.26,
@@ -34272,7 +34596,7 @@
       ],
       "schedule": [
         {
-          "date": "2026-12-30",
+          "date": "2027-01-29",
           "kind": "response_due"
         }
       ],
@@ -35283,8 +35607,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.65,
       "score_min": 0.3,
       "score_range": 0.35,
@@ -52396,6 +52728,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Samuel Collin Robinson",
+      "caption": "Samuel Collin Robinson v. Katherine Lyman Freeman",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000538",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se, fact-bound challenge to one Colorado civil protection order; the 922(g)(8)(C)(ii) question left open in Rahimi matters in the abstract but is not genuinely presented here.",
+          "big_case_score": 0.05,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        },
+        {
+          "big_case_rationale": "A ruling on when courts must hear both sides before requiring firearm surrender could affect emergency protection orders nationwide. The appeal concerns a narrow dispute over a temporary Colorado order.",
+          "big_case_score": 0.49,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits rather than its threshold mootness defect, resolving whether the Second Amendment and Due Process Clause permit ex parte civil-protection firearm relinquishment without a credible-threat finding would affect domestic-relations statutes nationwide.",
+          "big_case_score": 0.42,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        }
+      ],
+      "docket_id": 9026000538,
+      "docket_number": "26-538",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-538.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Private, pro se dispute from a Colorado Supreme Court original proceeding; no sign of issues reaching beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261022T190915Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261022T190915Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261022T190915Z"
+            },
+            {
+              "big_case_rationale": "No question presented, petition text, or lower-court opinion is provisioned; the caption and docket skeleton do not establish the subject or stakes.",
+              "big_case_score": null,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261022T190915Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261022T190915Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261022T190915Z"
+            },
+            {
+              "big_case_rationale": "Pro se petition from a Colorado Supreme Court original proceeding arising out of a recurrent private domestic-relations and parenting-time dispute; no national legal significance or broad public stakes.",
+              "big_case_score": 0.01,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261022T190915Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261022T190915Z",
+              "confidence": 0.95,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261022T190915Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Samuel Collin Robinson v. Katherine Lyman Freeman"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se, fact-bound challenge to one Colorado civil protection order; the 922(g)(8)(C)(ii) question left open in Rahimi matters in the abstract but is not genuinely presented here.",
+              "big_case_score": 0.05,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/claude-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/claude-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261217T010626Z"
+            },
+            {
+              "big_case_rationale": "A ruling on when courts must hear both sides before requiring firearm surrender could affect emergency protection orders nationwide. The appeal concerns a narrow dispute over a temporary Colorado order.",
+              "big_case_score": 0.49,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/codex-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/codex-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261217T010626Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits rather than its threshold mootness defect, resolving whether the Second Amendment and Due Process Clause permit ex parte civil-protection firearm relinquishment without a credible-threat finding would affect domestic-relations statutes nationwide.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/gemini-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-disposition/predictions/gemini-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261217T010626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Samuel Collin Robinson v. Katherine Lyman Freeman"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.32,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-22",
+      "n": 3,
+      "other_party": "Katherine Lyman Freeman",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Samuel Collin Robinson's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Samuel Collin Robinson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.49,
+      "score_min": 0.05,
+      "score_range": 0.44,
+      "short_caption": "Samuel Collin Robinson v. Katherine Lyman Freeman",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Erik Charles Maund",
       "caption": "Erik Charles Maund, aka Erik Moore v. United States",
       "caption_event_id": "evt-petition-disposition",
@@ -61980,6 +62488,171 @@
       "status": "resolved"
     },
     {
+      "asking_declined": "short_form",
+      "asking_party": null,
+      "caption": "James C. \"Chris\" McNeil, et al. v. Court of Common Pleas of South Carolina, Ninth Judicial Circuit, Charleston County",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000562",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se challenge to attorney-only e-filing arising from a declined state mandamus petition; an access-to-courts theme of some general interest but no split, no amici, and a fact-bound vehicle.",
+          "big_case_score": 0.06,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        },
+        {
+          "big_case_rationale": "A constitutional minimum for preserving exhibits could affect many people who file without counsel, though the alleged harm depends on local scanning practices.",
+          "big_case_score": 0.36,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        },
+        {
+          "big_case_rationale": "Pro se state-court mandamus dispute arising out of a residential lease action with zero institutional participation, though a merits ruling on attorney-only court e-filing portals and paper-intake scanning would affect trial-court administration nationwide.",
+          "big_case_score": 0.12,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261217T010626Z"
+        }
+      ],
+      "docket_id": 9026000562,
+      "docket_number": "26-562",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-562.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se challenge to one county's attorney-only e-filing access, arising from a state supreme court's refusal to entertain mandamus; narrow, local, interlocutory.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261030T230229Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261030T230229Z",
+              "confidence": 0.97,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261030T230229Z"
+            },
+            {
+              "big_case_rationale": "A constitutional decision on unequal electronic filing and preservation of self-represented litigants' evidence could affect many state courts, although this petition arises from a narrow mandamus proceeding in a private civil dispute.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261030T230229Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261030T230229Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261030T230229Z"
+            },
+            {
+              "big_case_rationale": "Routine pro se state-court procedural dispute arising out of a residential security-deposit and landlord-tenant lawsuit dismissed under state Rule 11; minimal broader legal or public significance even if reached.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T230229Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T230229Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261030T230229Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "James C. \"Chris\" McNeil, et al. v. Court of Common Pleas of South Carolina, Ninth Judicial Circuit, Charleston County"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se challenge to attorney-only e-filing arising from a declined state mandamus petition; an access-to-courts theme of some general interest but no split, no amici, and a fact-bound vehicle.",
+              "big_case_score": 0.06,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/claude-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/claude-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261217T010626Z"
+            },
+            {
+              "big_case_rationale": "A constitutional minimum for preserving exhibits could affect many people who file without counsel, though the alleged harm depends on local scanning practices.",
+              "big_case_score": 0.36,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/codex-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/codex-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261217T010626Z"
+            },
+            {
+              "big_case_rationale": "Pro se state-court mandamus dispute arising out of a residential lease action with zero institutional participation, though a merits ruling on attorney-only court e-filing portals and paper-intake scanning would affect trial-court administration nationwide.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/gemini-baseline/20261217T010626Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-disposition/predictions/gemini-baseline/20261217T010626Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261217T010626Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "James C. \"Chris\" McNeil, et al. v. Court of Common Pleas of South Carolina, Ninth Judicial Circuit, Charleston County"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.18,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-10-28",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.36,
+      "score_min": 0.06,
+      "score_range": 0.3,
+      "short_caption": null,
+      "status": "pending"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Redding",
       "caption": "Stephanie M. Redding v. Markwayne Mullin, Secretary of Homeland Security",
@@ -65008,113 +65681,6 @@
       "score_range": 0.2,
       "short_caption": "Hou v. Commissioner of Internal Revenue",
       "status": "resolved"
-    },
-    {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "James C. \"Chris\" McNeil, et al. v. Court of Common Pleas of South Carolina, Ninth Judicial Circuit, Charleston County",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000562",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Pro se challenge to one county's attorney-only e-filing access, arising from a state supreme court's refusal to entertain mandamus; narrow, local, interlocutory.",
-          "big_case_score": 0.03,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261030T230229Z"
-        },
-        {
-          "big_case_rationale": "A constitutional decision on unequal electronic filing and preservation of self-represented litigants' evidence could affect many state courts, although this petition arises from a narrow mandamus proceeding in a private civil dispute.",
-          "big_case_score": 0.35,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261030T230229Z"
-        },
-        {
-          "big_case_rationale": "Routine pro se state-court procedural dispute arising out of a residential security-deposit and landlord-tenant lawsuit dismissed under state Rule 11; minimal broader legal or public significance even if reached.",
-          "big_case_score": 0.02,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261030T230229Z"
-        }
-      ],
-      "docket_id": 9026000562,
-      "docket_number": "26-562",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-562.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Pro se challenge to one county's attorney-only e-filing access, arising from a state supreme court's refusal to entertain mandamus; narrow, local, interlocutory.",
-              "big_case_score": 0.03,
-              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261030T230229Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261030T230229Z",
-              "confidence": 0.97,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.003,
-              "run_id": "20261030T230229Z"
-            },
-            {
-              "big_case_rationale": "A constitutional decision on unequal electronic filing and preservation of self-represented litigants' evidence could affect many state courts, although this petition arises from a narrow mandamus proceeding in a private civil dispute.",
-              "big_case_score": 0.35,
-              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261030T230229Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261030T230229Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.003,
-              "run_id": "20261030T230229Z"
-            },
-            {
-              "big_case_rationale": "Routine pro se state-court procedural dispute arising out of a residential security-deposit and landlord-tenant lawsuit dismissed under state Rule 11; minimal broader legal or public significance even if reached.",
-              "big_case_score": 0.02,
-              "cell_path": "data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T230229Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000562/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261030T230229Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.002,
-              "run_id": "20261030T230229Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "James C. \"Chris\" McNeil, et al. v. Court of Common Pleas of South Carolina, Ninth Judicial Circuit, Charleston County"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.1333,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-28",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.35,
-      "score_min": 0.02,
-      "score_range": 0.33,
-      "short_caption": null,
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -70107,6 +70673,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Gupta",
+      "caption": "Anesh Gupta v. Walt Disney Company, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000859",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se stay application against a vexatious-litigant filing injunction; no stakes beyond the applicant.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        },
+        {
+          "big_case_rationale": "The scope of filing restrictions matters for access to federal courts, but this stay would directly affect one litigant's ability to pursue related claims in one division.",
+          "big_case_score": 0.12,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        },
+        {
+          "big_case_rationale": "Pro se stay application challenging a single-division vexatious-litigant pre-filing injunction arising out of two decades of personal employment and immigration litigation, with negligible broader doctrinal or public impact.",
+          "big_case_score": 0.04,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        }
+      ],
+      "docket_id": 9526000859,
+      "docket_number": "26A859",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a859.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se stay application against a vexatious-litigant filing injunction; no stakes beyond the applicant.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/claude-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/claude-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261216T030317Z"
+            },
+            {
+              "big_case_rationale": "The scope of filing restrictions matters for access to federal courts, but this stay would directly affect one litigant's ability to pursue related claims in one division.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/codex-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/codex-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261216T030317Z"
+            },
+            {
+              "big_case_rationale": "Pro se stay application challenging a single-division vexatious-litigant pre-filing injunction arising out of two decades of personal employment and immigration litigation, with negligible broader doctrinal or public impact.",
+              "big_case_score": 0.04,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/gemini-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/gemini-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261216T030317Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Anesh Gupta v. Walt Disney Company, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0633,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-04",
+      "n": 3,
+      "other_party": "Walt Disney",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Gupta gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gupta does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.12,
+      "score_min": 0.03,
+      "score_range": 0.09,
+      "short_caption": "Gupta v. Walt Disney",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Sanders",
       "caption": "Leslie Sanders v. City of Long Beach, California",
       "caption_event_id": "evt-petition-disposition",
@@ -71763,6 +72447,124 @@
       "status": "resolved"
     },
     {
+      "asking_declined": null,
+      "asking_party": "Russell",
+      "caption": "Julie Russell v. Bruce Calder",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000861",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A self-represented party's stay request in a private Montana marital-property dispute decided by a noncitable memorandum opinion; no stakes beyond the two parties.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T141724Z"
+        },
+        {
+          "big_case_rationale": "Losing possession of a home has serious personal consequences. The immediate order would govern one former couple and one property under a nonprecedential state decision.",
+          "big_case_score": 0.06,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T141724Z"
+        },
+        {
+          "big_case_rationale": "Routine pro se application to stay enforcement of a Montana marital-dissolution decree affirmed by noncitable state-law memorandum opinion, with no national policy, institutional, or doctrinal reach.",
+          "big_case_score": 0.02,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T141724Z"
+        }
+      ],
+      "docket_id": 9526000861,
+      "docket_number": "26A861",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a861.html",
+      "events": [
+        {
+          "actual_disposition": "denied",
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A self-represented party's stay request in a private Montana marital-property dispute decided by a noncitable memorandum opinion; no stakes beyond the two parties.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/claude-baseline/20261216T141724Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/claude-baseline/20261216T141724Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261216T141724Z"
+            },
+            {
+              "big_case_rationale": "Losing possession of a home has serious personal consequences. The immediate order would govern one former couple and one property under a nonprecedential state decision.",
+              "big_case_score": 0.06,
+              "cell_path": "data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/codex-baseline/20261216T141724Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/codex-baseline/20261216T141724Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261216T141724Z"
+            },
+            {
+              "big_case_rationale": "Routine pro se application to stay enforcement of a Montana marital-dissolution decree affirmed by noncitable state-law memorandum opinion, with no national policy, institutional, or doctrinal reach.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/gemini-baseline/20261216T141724Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000861/events/evt-motion-disposition/predictions/gemini-baseline/20261216T141724Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261216T141724Z"
+            }
+          ],
+          "resolved_at": "2026-12-16",
+          "title": "Julie Russell v. Bruce Calder"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0333,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-01",
+      "n": 3,
+      "other_party": "Calder",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Russell gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Russell does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.06,
+      "score_min": 0.02,
+      "score_range": 0.04,
+      "short_caption": "Russell v. Calder",
+      "status": "resolved"
+    },
+    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "Katherine L. Hobbins Forester, et al. v. Adam Gerol, et al.",
@@ -72402,124 +73204,6 @@
       "score_min": 0.02,
       "score_range": 0.01,
       "short_caption": "Alejandro Evaristo Perez v. Disney",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Samuel Collin Robinson",
-      "caption": "Samuel Collin Robinson v. Katherine Lyman Freeman",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000538",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Private, pro se dispute from a Colorado Supreme Court original proceeding; no sign of issues reaching beyond the parties.",
-          "big_case_score": 0.03,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261022T190915Z"
-        },
-        {
-          "big_case_rationale": "No question presented, petition text, or lower-court opinion is provisioned; the caption and docket skeleton do not establish the subject or stakes.",
-          "big_case_score": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261022T190915Z"
-        },
-        {
-          "big_case_rationale": "Pro se petition from a Colorado Supreme Court original proceeding arising out of a recurrent private domestic-relations and parenting-time dispute; no national legal significance or broad public stakes.",
-          "big_case_score": 0.01,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261022T190915Z"
-        }
-      ],
-      "docket_id": 9026000538,
-      "docket_number": "26-538",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-538.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Private, pro se dispute from a Colorado Supreme Court original proceeding; no sign of issues reaching beyond the parties.",
-              "big_case_score": 0.03,
-              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261022T190915Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261022T190915Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.01,
-              "run_id": "20261022T190915Z"
-            },
-            {
-              "big_case_rationale": "No question presented, petition text, or lower-court opinion is provisioned; the caption and docket skeleton do not establish the subject or stakes.",
-              "big_case_score": null,
-              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261022T190915Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261022T190915Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.02,
-              "run_id": "20261022T190915Z"
-            },
-            {
-              "big_case_rationale": "Pro se petition from a Colorado Supreme Court original proceeding arising out of a recurrent private domestic-relations and parenting-time dispute; no national legal significance or broad public stakes.",
-              "big_case_score": 0.01,
-              "cell_path": "data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261022T190915Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000538/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261022T190915Z",
-              "confidence": 0.95,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.002,
-              "run_id": "20261022T190915Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Samuel Collin Robinson v. Katherine Lyman Freeman"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.02,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-10-22",
-      "n": 2,
-      "other_party": "Katherine Lyman Freeman",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Samuel Collin Robinson's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Samuel Collin Robinson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.03,
-      "score_min": 0.01,
-      "score_range": 0.02,
-      "short_caption": "Samuel Collin Robinson v. Katherine Lyman Freeman",
       "status": "pending"
     },
     {
@@ -73896,5 +74580,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1443
+  "scored_reads": 1453
 }

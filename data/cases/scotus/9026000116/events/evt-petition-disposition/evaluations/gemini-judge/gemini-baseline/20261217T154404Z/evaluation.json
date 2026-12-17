@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "The underlying Alabama VRA Section 2 / post-Callais congressional redistricting litigation is nationally prominent, and the Court's order drew a detached dissent from Justice Jackson, but this specific cert-before-judgment petition challenged only a 2026-election-cycle preliminary injunction that had already been stayed on June 2, 2026, drew zero cert-stage amicus briefs, and terminated in a procedural Munsingwear vacatur for mootness after the November 2026 election rather than a plenary merits decision."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": 0.7114409368836683,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.65,
+        "score": 0.30392070558609474
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.65,
+        "score": 0.3036386879790395
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.15,
+          "Kagan": 0.15,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.35,
+          "Thomas": 0.05
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.6075593935651342,
+    "total": 0.6075593935651342
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:13:00.128357Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created 2026-11-09, five weeks before the 2026-12-16 disposition. retrieval_log.json (outcome_only capture) shows local file reads, corpus queries on companion dockets 26-117/26-118 and prior round 25-243, CourtListener searches for pre-petition May/June 2026 rulings, and a local read of prior-case outcome data/cases/scotus/73275185/events/evt-petition-disposition/outcome.json (No. 25-243, decided May 11, 2026). No outcome material for No. 26-116 existed at run time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.52,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "On December 16, 2026, the Court granted certiorari before judgment and disposed of the petition in the cert order without plenary briefing or oral argument (outcome.json: actual_granted=1, disposition_route=gvr).",
+        "claim": "The Court will grant certiorari before judgment and most likely (65% conditional probability) dispose of the petition summarily in the cert order rather than setting it for plenary briefing and oral argument (35%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 order took the first branch of this hedged disjunction, vacating the district court's judgment and remanding with instructions to dismiss the appeal as moot under United States v. Munsingwear, Inc., 340 U.S. 36 (1950) (actual_disposition=gvr, disposition_basis=mootness).",
+        "claim": "A cert-order summary disposition will either vacate and remand (under Munsingwear after the 2026 election or in light of Callais) or summarily reverse on the grounds of the June 2, 2026 stay opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Although no CVSG issued (cvsg_date=null), the petition did not resolve from the November 13 conference; it was redistributed twice more (for the 12/4/2026 and 12/11/2026 conferences, distribution_count=5) before resolving on December 16, 2026.",
+        "claim": "The petition will likely resolve from the November 13, 2026 conference without further relists (assigning only a 25% probability to any additional distribution) and without a CVSG (0.5%).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court entered a Munsingwear mootness vacatur rather than a merits reversal, and the December 16, 2026 docket entry records Justice Jackson, not Justice Sotomayor, as the dissenting author.",
+        "claim": "If a dissent accompanies a summary disposition, Justice Sotomayor is the likeliest author (35%), dissenting from a summary reversal on the merits.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:13:00.128357Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

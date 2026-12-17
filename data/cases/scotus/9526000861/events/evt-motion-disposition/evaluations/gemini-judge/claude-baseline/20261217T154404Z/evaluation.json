@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Routine pro se emergency stay application seeking to pause possession enforcement of a Montana state-court marriage-dissolution decree affirmed in a noncitable state-law memorandum opinion (2026 MT 266N). Denied single-Justice by Justice Kagan without a response request, full-Court referral, amicus participation, or separate writing; carries zero doctrinal, institutional, or public-policy significance beyond the two private litigants."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000861",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.003,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:24:13.313609Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward arrival cell with full result capture (result_capture_coverage=1.0 across 8 calls). Snapshot 2026-12-02.json was truncated to the December 1 submission entry; retrieval consisted solely of local statpack reads and two generic 2020s denied-application corpus queries, with no web or CourtListener lookups and no post-arrival outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16, 2026 docket entry reads 'Application (26A861) denied by Justice Kagan.' and outcome.json records interim_reading='denied' and interim_granted=0.",
+        "claim": "Justice Kagan will deny the stay application herself in a one-line order with no explanation, without granting either an administrative stay or a stay pending certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested=false, and the docket snapshot contains only the December 1 submission and December 16 denial.",
+        "claim": "No response will be called for prior to disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court=false; Justice Kagan disposed of the application alone in chambers.",
+        "claim": "The matter will most likely conclude with the Circuit Justice's chambers denial without referral to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs=0, writing_roles=null, and noted_dissent_from_denial=null.",
+        "claim": "No amicus briefs will be filed and no Justice will write separately.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The application was submitted December 1, 2026 and denied December 16, 2026 \u2014 15 days (two weeks and one day) after submission and well before January 8, 2027.",
+        "claim": "Denial will occur within roughly two to three weeks of submission, and in any event before the January 8, 2027 threatened removal date.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T141724Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:24:13.313609Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

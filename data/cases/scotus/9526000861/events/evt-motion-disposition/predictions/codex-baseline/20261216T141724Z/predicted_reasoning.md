@@ -1,0 +1,5 @@
+I expect Justice Kagan to deny the application herself in a brief order in December, before the threatened January removal. I expect neither a temporary administrative pause nor a stay while Russell seeks Supreme Court review. No Justice is likely to write separately.
+
+At submission the docket shows no request for a response, no referral to the full Court and zero amicus submissions. I expect no call for Calder to respond, no referral and zero additional amicus entries. The Montana courts' account of the hearings gives Justice Kagan enough information to assess the prospects for review without further briefing. The narrow dispute over possession gives outside groups little reason to intervene.
+
+Forced relocation could cause lasting harm. But the state court found that Russell had opportunities to contest the evidence and declined more time. The separate objection to how removal would take place turns on an anticipated enforcement step. Neither issue appears likely to draw the votes needed for review and reversal.

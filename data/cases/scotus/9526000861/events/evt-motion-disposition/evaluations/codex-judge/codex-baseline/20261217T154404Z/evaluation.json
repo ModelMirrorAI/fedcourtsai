@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "The threatened loss of a home matters greatly to Russell. The stay would affect possession of one residence after a divorce. Montana designated its decision nonprecedential, and the single-Justice denial supplies no broader rule."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000861",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0002,
+          "Barrett": 0.0001,
+          "Gorsuch": 0.0003,
+          "Jackson": 0.0005,
+          "Kagan": 0.0007,
+          "Kavanaugh": 0.0001,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:21:35.974516Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward log shows an arrival snapshot, the filing, historical corpus searches and research on Hollingsworth. The unobserved search rows are assessed from their queries and surrounding calls, which concern the 2010 stay precedent. The only dated result is from 2010. The run and denial share a date, with no decision time recorded. Neither the queries nor the prose shows exposure to this denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.97,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 entry records a one-sentence denial by Kagan. The outcome confirms there was no referral.",
+        "claim": "Justice Kagan will deny the application herself in a brief December order before the threatened January removal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The only docket action after submission is the denial, and the outcome records no interim relief.",
+        "claim": "Russell will obtain neither an administrative pause nor a stay pending Supreme Court review.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 17 snapshot records no separate writing or link alongside the denial.",
+        "claim": "No Justice will write separately.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "All three interim signals are negative or zero at disposition.",
+        "claim": "There will be no request for a response, referral or further amicus entry.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial supplies no reasons or assessment of the prospects for review or reversal.",
+        "claim": "The hearing record and prospective nature of enforcement will leave too little prospect of review and reversal to warrant relief.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T141724Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:21:35.974516Z"
+  },
+  "reasoning_quality": 0.96,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

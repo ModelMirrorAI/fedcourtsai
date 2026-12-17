@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The Blackrock exchange affects the Tribes\u2019 continued use of ceded lands and the future of Simplot\u2019s fertilizer plant. The rule for reconciling FLPMA with earlier disposal limits could reach other federal land exchanges. Differences among the cession statutes make the geographic reach uncertain (opposition pp. 17\u201321, reply pp. 8\u201310)."
+  },
+  "brier_score": 0.03999999999999998,
+  "brier_skill_score": 0.9287937887843519,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.8,
+        "score": 0.5225
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.33,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": 0.11565270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.02,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.638152707694264,
+    "total": 0.638152707694264
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:52:45.836536Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All nine calls in the December 7 forward log have captured results. One shell query included a wildcard for event-level JSON, but the grant came nine days later. The other queries concern the snapshot, briefs, statpack, companion No. 26-96 and historical grants. No result date or passage in the rationale or retrieval note indicates access to a decided case here.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 entry expressly grants both and provides for one consolidated argument.",
+        "claim": "The Court will grant both petitions and consolidate Simplot\u2019s case with No. 26-96 for argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The second distribution was for December 11. The next docket action was the December 16 grant, with no third distribution.",
+        "claim": "The Court will act following the December 11 conference without another relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation before disposition and the outcome records no CVSG date.",
+        "claim": "The Court will not seek the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 grant is unqualified. The staged petition poses one question about FLPMA and earlier disposal limits.",
+        "claim": "The Court will grant the exchange question as presented without adding an issue because of the interlocutory appeal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records a plenary grant and the docket expressly provides for briefing and oral argument.",
+        "claim": "The divided statutory dispute will receive plenary review.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:52:45.836536Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

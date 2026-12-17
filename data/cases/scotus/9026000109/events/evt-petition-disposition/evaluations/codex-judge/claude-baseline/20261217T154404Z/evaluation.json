@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The exchange affects the Tribes\u2019 continued use of ceded Fort Hall land and space for the Don Plant\u2019s operations. A ruling on how FLPMA interacts with earlier disposal limits could affect federal land exchanges across the West. The wording of \u00a7 5 and the different terms of other cession laws leave room for a narrower decision. See the opposition at 17\u201321 and Simplot\u2019s reply at 8\u201310."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.8604358260173297,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.4841
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": 0.03055270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.01,
+          "Gorsuch": 0.07,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.03,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.5146527076942641,
+    "total": 0.5146527076942641
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:57:33.011983Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 13 calls in the December 7 forward log were captured. The only extracted document date is July 21, 2026, on the call querying No. 26-96 and the statpack. The candidate reports a pending companion relisted for December 11 and December 3 reporting on proposed legislation. Neither the case searches nor the prose indicates knowledge of the December 16 grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 docket entry grants both petitions, consolidates Nos. 26-109 and 26-96 and allots one hour total for argument. The outcome records the plenary route.",
+        "claim": "The likeliest path is a plenary grant of both petitions with consolidation for one hour of argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 4 and December 7 entries set the December 4 and 11 conferences. The next entry is the December 16 grant. The final distribution count is two. The first of the two alternatives occurred.",
+        "claim": "The grant will most likely follow the December 11 conference or one more relist in January.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the second distribution to the grant with no invitation, and outcome.json records a null cvsg_date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Simplot\u2019s petition at i presents one question about FLPMA exchange authority despite earlier statutory limits. The grant neither reformulates it nor adds issues. The opposition at 32 confirms that neither petition seeks review of the three alternative grounds.",
+        "claim": "Review will concern FLPMA exchange authority under the 1900 Act without adding the alternative FLPMA and NEPA grounds.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 order sets the cases for argument. There is no merits judgment in this record.",
+        "claim": "The Court will likely reverse on the theory that FLPMA supplements the earlier disposal methods.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:57:33.011983Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

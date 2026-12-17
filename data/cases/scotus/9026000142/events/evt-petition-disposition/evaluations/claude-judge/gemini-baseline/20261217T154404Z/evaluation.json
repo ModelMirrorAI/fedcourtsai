@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "United States petition seeking Westfall Act substitution that would displace an $83.3M defamation judgment against a sitting President for first-term statements; three-judge dissent from en banc denial; companion petition by the President; the Court granted plenary review. Very high public and institutional salience, with a comparatively narrow statutory question (timing of recertification/substitution under 28 U.S.C. 2679(d))."
+  },
+  "brier_score": 0.3844,
+  "brier_skill_score": -4.317474176669744,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.38,
+        "score": -0.31211003915984337
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.16,
+        "score": 0.09495270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.28,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.065,
+          "Barrett": 0.004,
+          "Gorsuch": 0.025,
+          "Jackson": 0.01,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.003,
+          "Sotomayor": 0.02,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.2171573314655793,
+    "total": -0.2171573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:16:30.839827Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-18, before the 2026-12-16 grant. Log: 93 calls, capture coverage 0.0 (no results captured; every row graded on its query, none credited as returning nothing). Queries: local record/statpack/metrics reads, corpus queries (companion 26-141, sibling 25-573, 2020s denied/granted/gvr priors, a Menashi judge filter, 26-210), and six CourtListener opinion searches on precedent citations and the June 2026 Carroll II denial. No query targets this petition's own disposition, no legible document date, no qp-topics read, no outcome path. The prediction (denied, 0.38) does not presuppose the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.2,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, route plenary; docket Dec 16 2026 'Petition GRANTED.' A grant needs four votes, so 'at least six decline' also failed.",
+        "claim": "Following relists, the Court will deny the petition (together with No. 26-141); at least six Justices will decline plenary or summary intervention.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: exactly one further distribution (Dec 7, for 12/11), then granted Dec 16. The relist itself occurred; the committed count (two to five) and the January tail did not.",
+        "claim": "The Court will relist the petition past the December 4 conference, most likely for two to five additional conferences across December 2026 and January 2027.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null. Low discriminating content: the United States is the petitioner.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Condition occurred. outcome.json disposition_route plenary; grant entry carries no limitation or reformulation.",
+        "claim": "If the Court instead grants, plenary briefing and argument is far likelier than a summary disposition or GVR, on the petition's sole question as written.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261118T010747Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:16:30.839827Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

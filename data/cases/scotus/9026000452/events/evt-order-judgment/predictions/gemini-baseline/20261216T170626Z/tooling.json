@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000452",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_get_endpoint_schema",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "metrics/statpack.md and metrics/statpack.json for ten-Term strictly-prior merits disturbed rates, authorship tallies, and natural-court pairwise Justice vote agreement",
+    "CourtListener read_document and search_document for reading the omitted 222k-character appendix portion of the Third Circuit en banc separate opinions (183 F.4th 211) and Kavanaugh's Heller II dissent footnote 20",
+    "CourtListener audio endpoint stt_transcript for reading the December 2, 2026 oral argument in Viramontes v. Cook County (No. 25-238)",
+    "fedcourts query --docket-number and --disposition granted for checking companion Second Amendment dockets (25-198, 25-153, 25-238, 25-566) and same-day December 16, 2026 cert grants"
+  ],
+  "gaps": [
+    "Slip-opinion text for United States v. Hemani (June 18, 2026, opinion_id 11344434) returned empty text on CourtListener, requiring a SCOTUSblog metadata lookup for the exact concurring lineup",
+    "petition.txt hit the 150,000-character extraction cap mid-way through the Third Circuit en banc opinion, though CourtListener covered the omitted pages cleanly"
+  ],
+  "notes": "Provisioned inputs and forward-mode legal research tools worked smoothly together."
+}

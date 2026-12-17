@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000096",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp__courtlistener__search",
+    "mcp__courtlistener__get_endpoint_item",
+    "mcp__courtlistener__read_document",
+    "mcp__courtlistener__search_document",
+    "mcp__websearch__web_search",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Provisioned cert-stage filings and complete en banc opinions in decision-below.txt",
+    "metrics/statpack.md and metrics/statpack.json merits, per-Justice vote, and authorship tables",
+    "mcp__websearch__web_search for verifying Dec 2026 legislative status of the FY2027 NDAA land-patent rider",
+    "mcp__courtlistener__* for verifying recent SCOTUS syllabi, dispositions, and Indian-law vote lineups"
+  ],
+  "gaps": [
+    "fedcourts query lacks full-text or outbound-citation search (--like / cited-case filter) over SCOTUS merits opinions"
+  ],
+  "notes": "Provisioned inputs at record/ were complete and cleanly cut for moment: grant. While petition.txt truncated Appendix B at 150k chars, decision-below.txt contained the full April 21, 2026 en banc order, dissents, and panel response."
+}

@@ -20,7 +20,8 @@ text. The base's own verdict on its own scrub (its detector, not the
 checkout's) is counted beside it, with the documents whose `contact_scrubbed`
 moves either way between the two, and the documents and lines whose scrubbed
 text differs between the two (a span widened in place withholds more without
-adding a span). As a
+adding a span), the documents scrubbed by the value pass alone among them,
+counted on their own line. As a
 comparison population it runs the checkout's shape pass and the detector over
 the documents of rows read as represented, where no scrub runs: a flag there
 is either a represented filer's professional detail the shape pass misses or
@@ -190,6 +191,17 @@ def main() -> int:  # noqa: PLR0912, PLR0915 - one linear census
                     counts["documents scrubbed"] += 1
                     if current.SCRUB_PASS_SHAPE not in now.passes:
                         counts["documents scrubbed by the value pass alone"] += 1
+                        if base is not None:
+                            then = _staged(
+                                base,
+                                doc.text,
+                                base.party_contact_values(
+                                    payload, base.unrepresented_sides(payload)
+                                ),
+                                base.unrepresented_sides(payload),
+                            )
+                            if then is None or then.text != now.text:
+                                counts["  whose scrubbed text differs from the base's"] += 1
                         continue
                     counts["documents shape-scrubbed"] += 1
                     if not now.clean:

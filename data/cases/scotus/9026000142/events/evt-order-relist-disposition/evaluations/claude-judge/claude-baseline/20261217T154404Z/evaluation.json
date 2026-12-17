@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "The United States seeks to substitute itself for a sitting President under the Westfall Act after an $83.3M defamation verdict, which would extinguish the judgment; the Court granted plenary review. Very high public and institutional salience and real consequences for when the government may take over suits against federal officers, though the statutory timing question itself is narrow and the posture is close to one-off."
+  },
+  "brier_score": 0.17640000000000003,
+  "brier_skill_score": -1.440172853185596,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.58,
+        "score": -0.10411003915984339
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.13,
+        "score": 0.10365270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.11,
+          "Barrett": 0.02,
+          "Gorsuch": 0.05,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.06,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.1
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.00045733146557933035,
+    "total": -0.00045733146557933035
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:08:50.995567Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-12-07, context.cutoff 2026-12-08; event resolved 2026-12-16). Checked log and prose for this petition's own disposition surfacing as decided: none. All calls captured. The one dated row (2026-06-29) is a corpus query for No. 25-573, a different docket decided before the snapshot. Three pipeline web searches, including one for the Dec 7 order list on this case; its retrieval.md and reasoning report only conference previews and no disposition, and the queries predate the Dec 16 grant by nine days. The June 2026 denial in the sibling case is disclosed and is legitimate forward signal.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: granted, resolved 2026-12-16; docket 'Dec 16 2026 Petition GRANTED.' with no intervening distribution.",
+        "claim": "The Court more likely than not (about 58%) grants review, most likely right after the Dec 11 conference by order list or standalone order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record for this docket does not show the disposition of No. 26-141 or any consolidation entry.",
+        "claim": "The grant comes together with No. 26-141, consolidated or with one granted and the other held.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "disposition_route plenary.",
+        "claim": "Summary disposition is unlikely (about 13%); review will be plenary.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry is a plain 'Petition GRANTED.' with no limitation or added question recorded; the hedge about an added direction did not materialise.",
+        "claim": "If granted, the Court takes the Westfall Act question as written, possibly adding a direction on the waiver and forfeiture grounds.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "A 50/50 call commits to neither side; distribution_count stayed at 2 and cvsg_date is null, the latter entailed by the petitioner's identity.",
+        "claim": "Further relists are about even; no CVSG.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:08:50.995567Z"
+  },
+  "reasoning_quality": 0.62,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,15 @@
+case_id: scotus/9026000556
+decision_target: disposition
+description: Disposition of the petition, forecast after the Court called for a response
+  to it.
+docket_entry_id: null
+event_id: evt-order-call-for-response-disposition
+kind: order
+moment: response-requested
+opened_at: '2026-12-16'
+resolved: false
+schema_version: '1.0'
+stage: cert
+title: St. David's Healthcare Partnership, L.P., L.L.P. v. Melissa Hickson, Individually
+  and as the Independent Administrator of the Estate of Michael Hickson, Deceased,
+  and as Next Friend of M. H., M. H., and M. H., et al.
