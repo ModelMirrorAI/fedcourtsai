@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "staging",
+  "estimated_cost_usd": 0.484336,
+  "lane": "engine-actions-smoke",
+  "leg": "engine-actions-smoke-claude-code",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 48416,
+      "cache_read_input_tokens": 0,
+      "engine": "claude-code",
+      "estimated_cost_usd": 0.484336,
+      "input_tokens": 2,
+      "model": "claude-fable-5-2",
+      "output_tokens": 4,
+      "priced_as": null,
+      "records": null,
+      "source": "claude-execution-file"
+    }
+  ],
+  "recorded_at": "2026-12-16T23:30:52.568244Z",
+  "ref": "promote/2026-12-16",
+  "run_attempt": 1,
+  "run_id": "49931963923",
+  "schema_version": "1.0",
+  "selection": "gate",
+  "workflow": "integration-test"
+}

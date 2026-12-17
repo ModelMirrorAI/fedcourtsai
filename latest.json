@@ -1,12 +1,12 @@
 {
   "cost": {
     "actions_cost_usd": 0.0,
-    "actions_minutes": 1034.2,
+    "actions_minutes": 1089.8,
     "actions_monthly_usd": 0.0,
-    "estimated_monthly_usd": 1651.64,
+    "estimated_monthly_usd": 1663.22,
     "fixed_monthly_usd": 115.0,
-    "model_cost_usd": 7965.008875,
-    "model_monthly_usd": 1536.64,
+    "model_cost_usd": 8063.606497,
+    "model_monthly_usd": 1548.22,
     "window_days": 1.0
   },
   "data_health": {
@@ -21,15 +21,15 @@
           "problems": []
         },
         {
-          "checked": 2154793,
-          "detail": "2154793 rows vs baseline 2154793",
+          "checked": 2154819,
+          "detail": "2154819 rows vs baseline 2154819",
           "failures": 0,
           "name": "row_count_monotonic",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 4313126,
+          "checked": 4313185,
           "detail": "",
           "failures": 0,
           "name": "required_columns_non_empty",
@@ -37,7 +37,7 @@
           "problems": []
         },
         {
-          "checked": 2154793,
+          "checked": 2154819,
           "detail": "no marked docket numbers stored (1 ***-shaped string(s) are legitimate separators)",
           "failures": 0,
           "name": "docket_numbers_carry_no_capital_marking",
@@ -45,7 +45,7 @@
           "problems": []
         },
         {
-          "checked": 2154793,
+          "checked": 2154819,
           "detail": "every stored weight is 1 or unset",
           "failures": 0,
           "name": "sample_weights_are_unit",
@@ -54,23 +54,23 @@
         },
         {
           "checked": 3073,
-          "detail": "as of 2026-12-16",
+          "detail": "as of 2026-12-17",
           "failures": 0,
           "name": "snapshot_not_future_dated",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 647,
-          "detail": "granted before 2024-12-16 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
+          "checked": 651,
+          "detail": "granted before 2024-12-17 (730 days); 14 resolved by termination (1 abated, 1 grant-vacated, 3 judgment-issued, 9 voluntary-dismissal)",
           "failures": 0,
           "name": "no_stale_unparsed_grants",
           "passed": true,
           "problems": []
         },
         {
-          "checked": 2154793,
-          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-16); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
+          "checked": 2154819,
+          "detail": "0 future-dated, 75 decided-before-filed (21 docket rows vs accepted baseline 30, 54 SCOTUS application rows vs accepted baseline 70; as of 2026-12-17); faithful upstream data \u2014 investigate the climb upstream before raising a baseline",
           "failures": 75,
           "name": "case_dates_ordered",
           "passed": true,
@@ -98,7 +98,7 @@
           ]
         },
         {
-          "checked": 4310053,
+          "checked": 4310112,
           "detail": "",
           "failures": 0,
           "name": "domain_values_valid",
@@ -106,7 +106,7 @@
           "problems": []
         },
         {
-          "checked": 4313126,
+          "checked": 4313185,
           "detail": "",
           "failures": 0,
           "name": "no_duplicate_cases_or_events",
@@ -114,7 +114,7 @@
           "problems": []
         },
         {
-          "checked": 20967,
+          "checked": 21033,
           "detail": "",
           "failures": 0,
           "name": "ledger_references_exist",
@@ -122,7 +122,7 @@
           "problems": []
         },
         {
-          "checked": 452,
+          "checked": 459,
           "detail": "",
           "failures": 0,
           "name": "minted_moments_defined_in_ledger",
@@ -130,7 +130,7 @@
           "problems": []
         },
         {
-          "checked": 30734,
+          "checked": 30768,
           "detail": "",
           "failures": 0,
           "name": "event_dirs_hold_only_ledger_entries",
@@ -138,7 +138,7 @@
           "problems": []
         },
         {
-          "checked": 3549,
+          "checked": 3579,
           "detail": "",
           "failures": 0,
           "name": "evaluation_targets_prediction",
@@ -146,7 +146,7 @@
           "problems": []
         },
         {
-          "checked": 2703,
+          "checked": 2706,
           "detail": "",
           "failures": 0,
           "name": "base_rate_basis_carries_version",
@@ -154,7 +154,7 @@
           "problems": []
         },
         {
-          "checked": 5394,
+          "checked": 5442,
           "detail": "",
           "failures": 0,
           "name": "prediction_docs_exist",
@@ -162,7 +162,7 @@
           "problems": []
         },
         {
-          "checked": 2492,
+          "checked": 2516,
           "detail": "",
           "failures": 0,
           "name": "prediction_claims_scoreable",
@@ -170,7 +170,7 @@
           "problems": []
         },
         {
-          "checked": 270,
+          "checked": 282,
           "detail": "",
           "failures": 0,
           "name": "prediction_semantic_claims_conform",
@@ -186,7 +186,7 @@
           "problems": []
         },
         {
-          "checked": 3549,
+          "checked": 3579,
           "detail": "",
           "failures": 0,
           "name": "predicted_reasoning_grade_only_under_a_prompt_that_asks",
@@ -194,7 +194,7 @@
           "problems": []
         },
         {
-          "checked": 264,
+          "checked": 276,
           "detail": "",
           "failures": 0,
           "name": "merits_predictions_carry_judgment",
@@ -202,7 +202,7 @@
           "problems": []
         },
         {
-          "checked": 3549,
+          "checked": 3579,
           "detail": "",
           "failures": 0,
           "name": "vote_accuracy_only_on_merits_events",
@@ -210,7 +210,7 @@
           "problems": []
         },
         {
-          "checked": 14516,
+          "checked": 14528,
           "detail": "",
           "failures": 0,
           "name": "outcome_votes_await_a_registered_source",
@@ -218,7 +218,7 @@
           "problems": []
         },
         {
-          "checked": 1160,
+          "checked": 1169,
           "detail": "",
           "failures": 0,
           "name": "evaluation_correct_agrees",
@@ -226,7 +226,7 @@
           "problems": []
         },
         {
-          "checked": 14505,
+          "checked": 14517,
           "detail": "",
           "failures": 0,
           "name": "judgment_only_on_merits_outcomes",
@@ -234,14 +234,14 @@
           "problems": []
         }
       ],
-      "corpus_events": 2155260,
-      "corpus_rows": 2154793,
+      "corpus_events": 2155293,
+      "corpus_rows": 2154819,
       "ok": true,
       "schema_version": "1.0",
       "skipped": false
     },
     "ledger": {
-      "checked": 52096,
+      "checked": 52303,
       "invalid": 0,
       "ok": true,
       "problems": []
@@ -249,13 +249,211 @@
     "ok": true
   },
   "flags": {
-    "archived": 1222,
+    "archived": 1228,
     "blockers": 0,
-    "cells": 118,
-    "harness": 13,
-    "infos": 114,
+    "cells": 122,
+    "harness": 15,
+    "infos": 118,
     "normalised_cells": 0,
     "recent": [
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9026000562",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "The OCR supplement cover reads 26-542, while the snapshot and the supplement's own Appendix B identify 26-562. The petition's extracted filing stamp also reads 2025 despite the 2026 docket entry and internal chronology. I used the docket identifiers and dates. The captions and subject matter match.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          },
+          {
+            "category": "data-quality",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "The supplemental brief's Appendix B contains apparent residual contact information in an embedded email header and signature despite zero reported contact residuals. Please check scrub coverage for OCR correspondence inside appendices. No contact details were reproduced.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261217T010626Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/9026000142",
+        "flags": [
+          {
+            "category": "forecast-exposure",
+            "event_id": "evt-order-judgment",
+            "issue": null,
+            "message": "During an open-web search via mcp_websearch_web_search ('\"United States v. Carroll\" \"26-142\" Westfall'), a December 11, 2026 search snippet from scotusgate.com displayed a cert-stage grant probability ('Grant chance: 71% (SCOTUSGate grant model, December 11, 2026)'). That figure concerned certiorari grant (an earlier event already resolved before this merits cell opened) rather than the merits judgment predicted here; the page was not opened, the number was set aside completely, and it had no effect on this merits forecast.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9026000142",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-order-judgment",
+            "issue": null,
+            "message": "The brief-in-opposition row in documents.json takes its October 15 date from the word-limit application (26A528) bundled first in the file. The substantive opposition starts under the October 30 header, as the snapshot confirms. Both precede this cutoff, so the date mismatch did not affect the forecast.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9026000096",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-order-judgment",
+            "issue": null,
+            "message": "The web search for the status of the proposed congressional ratification of the Blackrock exchange was cancelled because interactive approval was unavailable in headless mode. The forecast treats ratification as an unresolved contingency based on the opposition and reply.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "claude-baseline",
+        "case_id": "scotus/9026000096",
+        "flags": [
+          {
+            "category": "provisioning",
+            "event_id": "evt-order-judgment",
+            "issue": null,
+            "message": "record/documents/decision-below.txt carries only the 2026-04-21 order denying rehearing en banc with its dissents and statements (cluster 10846227); the 2025-08-22 panel opinion (cluster 10658688, 153 F.4th 748) that the petition asks the Court to review was not staged, though lower-court-docket.txt lists it.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9526000458",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-brief-response-disposition",
+            "issue": null,
+            "message": "Executed post-resolution lookups (CourtListener opinion search, websearch MCP, and web_fetch on supremecourt.gov/opinions/26pdf/26a458_4gd5.pdf) for the December 15, 2026 detached dissent noted on the docket before re-verifying the staged-record-only rule for predicted_reasoning_quality. Disregarded the external PDF text and settled every predicted_reasoning_review claim strictly against the staged outcome.json and record/snapshots/2026-12-16.json.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261216T154332Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9526000458",
+        "flags": [
+          {
+            "category": "capture-gap",
+            "event_id": "evt-motion-disposition",
+            "issue": null,
+            "message": "The Dec. 15, 2026 disposing docket entry in `record/snapshots/2026-12-16.json` notes a detached dissenting opinion with a clerical typo in the Supreme Court's docket text (`\"Justice Alito, which whom Justice Thomas joins, dissenting.  (Detached Opinion)\"`). `outcome.json` currently has `noted_dissent_from_denial: null` and `writing_roles: null`, and no detached dissent text is staged under `record/opinion/`. None of the three 2026-10-07 predictions declared `order-writers`, so no mechanical claim score is affected; for `predicted_reasoning_quality`, the docket entry establishes the existence and Alito/Thomas lineup of the dissent while leaving its internal text unresolved.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261216T154332Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9526000458",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-order-response-requested-disposition",
+            "issue": null,
+            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
+            "normalised": false,
+            "severity": "info",
+            "source": "harness"
+          },
+          {
+            "category": "other",
+            "event_id": "evt-order-response-requested-disposition",
+            "issue": null,
+            "message": "Harness check: the judge-level retrieval.md is missing: this cell wrote no retrieval.md in evaluations/gemini-judge/20261216T154332Z/ or under any candidate, and the contract asks for one every run.",
+            "normalised": false,
+            "severity": "warning",
+            "source": "harness"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261216T154332Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "gemini-judge",
+        "case_id": "scotus/9026000256",
+        "flags": [
+          {
+            "category": "other",
+            "event_id": "evt-petition-disposition",
+            "issue": null,
+            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
+            "normalised": false,
+            "severity": "info",
+            "source": "harness"
+          }
+        ],
+        "role": "evaluator",
+        "run_id": "20261216T154332Z",
+        "schema_version": "1.0"
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9526000861",
+        "flags": [
+          {
+            "category": "data-quality",
+            "event_id": "evt-motion-disposition",
+            "issue": null,
+            "message": "The opening address block of the OCR application retains a locality and postal code on a separate line despite zero reported contact residuals. I omitted the details. The scrubber may need to check continuation lines.",
+            "normalised": false,
+            "severity": "info",
+            "source": "agent"
+          }
+        ],
+        "role": "predictor",
+        "run_id": "20261216T141724Z",
+        "schema_version": "1.0"
+      },
       {
         "actor_id": "gemini-judge",
         "case_id": "scotus/9026000257",
@@ -444,273 +642,75 @@
         "role": "evaluator",
         "run_id": "20261215T154502Z",
         "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73500261",
-        "flags": [
-          {
-            "category": "other",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "Harness check: the judge-level retrieval.md is missing: this cell wrote no retrieval.md in evaluations/gemini-judge/20261215T154502Z/ or under any candidate, and the contract asks for one every run.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "harness"
-          },
-          {
-            "category": "other",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "Harness check: the judge-level tooling.json was written into 1 candidate director(ies) instead of evaluations/gemini-judge/20261215T154502Z/. Every copy said the same thing, so the harness moved one there and removed the rest.",
-            "normalised": false,
-            "severity": "info",
-            "source": "harness"
-          }
-        ],
-        "role": "evaluator",
-        "run_id": "20261215T154502Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73500261",
-        "flags": [
-          {
-            "category": "other",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
-            "normalised": false,
-            "severity": "info",
-            "source": "harness"
-          }
-        ],
-        "role": "evaluator",
-        "run_id": "20261215T154502Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9526000857",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-motion-disposition",
-            "issue": null,
-            "message": "The snapshot lists SJC-13984 as one of the lower-court numbers. The application and the October 22 state opinion on CourtListener (opinion 11510697) agree on SJC-13894, alongside SJC-13902 and SJC-13905. The matching caption, other numbers, and decision identify the case.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261215T030632Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9026000751",
-        "flags": [
-          {
-            "category": "data-quality",
-            "event_id": "evt-petition-arrival-disposition",
-            "issue": null,
-            "message": "The self-represented petitioner\u2019s mailing address remains visible on the cover pages of petition.txt although documents.json reports contact_scrubbed true and zero residuals. The detail was excluded from the forecast.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261215T030632Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/73277388",
-        "flags": [
-          {
-            "category": "other",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
-            "normalised": false,
-            "severity": "info",
-            "source": "harness"
-          },
-          {
-            "category": "other",
-            "event_id": "evt-order-call-for-response-disposition",
-            "issue": null,
-            "message": "Harness check: the judge-level retrieval.md is missing: this cell wrote no retrieval.md in evaluations/gemini-judge/20261213T154357Z/ or under any candidate, and the contract asks for one every run.",
-            "normalised": false,
-            "severity": "warning",
-            "source": "harness"
-          }
-        ],
-        "role": "evaluator",
-        "run_id": "20261213T154357Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-judge",
-        "case_id": "scotus/73277388",
-        "flags": [
-          {
-            "category": "scope",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "claude-baseline's captured October 17 shell call used a wildcard over SCOTUS prediction directories and piped the first matching prediction.json path to cat. The masked query and result digest do not establish the selected docket, authorship or content. The entry warrants a scope note. It provides no evidence that the December Ford disposition was retrieved.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "evaluator",
-        "run_id": "20261213T154357Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/73281042",
-        "flags": [
-          {
-            "category": "provisioning",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The June 22 invitation and November 24 United States amicus filing appear in the snapshot, but documents.json omits the invited brief. Its docket-linked PDF was readable and the forecast uses it directly.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261213T030909Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "claude-baseline",
-        "case_id": "scotus/73281042",
-        "flags": [
-          {
-            "category": "provisioning",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "The Solicitor General's invited amicus brief (docket entry of 2026-11-24) is on the snapshot but sg-invited-brief.txt was not staged in record/documents/. Its recommendation (summary reversal, alternatively plenary review) was taken second-hand from the parties' supplemental briefs.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261213T030909Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/9026000201",
-        "flags": [
-          {
-            "category": "other",
-            "event_id": "evt-petition-disposition",
-            "issue": null,
-            "message": "Harness check: the judge wrote its candidate directories as `evaluations/<evaluator>/<run_id>/<alias>/` rather than `evaluations/<evaluator>/<alias>/<run_id>/`. The harness renamed 3 director(ies) onto the contract path before un-aliasing, with every file's contents as the judge wrote them.",
-            "normalised": false,
-            "severity": "info",
-            "source": "harness"
-          }
-        ],
-        "role": "evaluator",
-        "run_id": "20261212T154333Z",
-        "schema_version": "1.0"
-      },
-      {
-        "actor_id": "claude-baseline",
-        "case_id": "scotus/9026000348",
-        "flags": [
-          {
-            "category": "provisioning",
-            "event_id": "evt-order-judgment",
-            "issue": null,
-            "message": "The grant order consolidates this case with No. 26-304 and is marked VIDED, but context.json has vide_links empty and no record/related/ was staged. I confirmed the companion's grant from the corpus and forecast without its filings.",
-            "normalised": false,
-            "severity": "info",
-            "source": "agent"
-          }
-        ],
-        "role": "predictor",
-        "run_id": "20261211T230444Z",
-        "schema_version": "1.0"
       }
     ],
-    "total": 135,
-    "warnings": 21,
+    "total": 141,
+    "warnings": 23,
     "window_days": 14
   },
-  "generated_at": "2026-12-16T08:09:45.745170+00:00",
+  "generated_at": "2026-12-17T08:08:45.528946+00:00",
   "health": [
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-15T15:42:57Z",
-      "median_seconds": 88,
-      "p95_seconds": 88,
-      "runs_considered": 1,
+      "last_run_at": "2026-12-16T15:42:57Z",
+      "median_seconds": 123,
+      "p95_seconds": 151,
+      "runs_considered": 4,
       "success_rate": 1.0,
-      "successes": 1,
+      "successes": 4,
       "workflow": "Dependabot Updates"
     },
     {
       "failures": 9,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:40:40Z",
-      "median_seconds": 109,
-      "p95_seconds": 588,
-      "runs_considered": 51,
-      "success_rate": 0.8235294117647058,
-      "successes": 42,
+      "last_run_at": "2026-12-17T07:23:58Z",
+      "median_seconds": 111,
+      "p95_seconds": 582,
+      "runs_considered": 50,
+      "success_rate": 0.82,
+      "successes": 41,
       "workflow": "ci"
     },
     {
-      "failures": 4,
+      "failures": 2,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:40:40Z",
-      "median_seconds": 292,
-      "p95_seconds": 360,
-      "runs_considered": 56,
-      "success_rate": 0.9285714285714286,
-      "successes": 52,
+      "last_run_at": "2026-12-17T07:23:58Z",
+      "median_seconds": 286,
+      "p95_seconds": 366,
+      "runs_considered": 58,
+      "success_rate": 0.9655172413793104,
+      "successes": 56,
       "workflow": "codeql"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:50:13Z",
-      "median_seconds": 35,
-      "p95_seconds": 39,
+      "last_run_at": "2026-12-17T07:50:18Z",
+      "median_seconds": 36,
+      "p95_seconds": 61,
       "runs_considered": 48,
       "success_rate": 1.0,
       "successes": 48,
       "workflow": "corpus-check"
     },
     {
-      "failures": 0,
+      "failures": 1,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-15T21:32:27Z",
-      "median_seconds": 130,
-      "p95_seconds": 778,
+      "last_run_at": "2026-12-17T03:29:31Z",
+      "median_seconds": 455,
+      "p95_seconds": 483,
       "runs_considered": 2,
-      "success_rate": 1.0,
-      "successes": 2,
+      "success_rate": 0.5,
+      "successes": 1,
       "workflow": "integration-test"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T04:10:32Z",
-      "median_seconds": 27,
-      "p95_seconds": 31,
+      "last_run_at": "2026-12-17T04:39:31Z",
+      "median_seconds": 26,
+      "p95_seconds": 43,
       "runs_considered": 6,
       "success_rate": 1.0,
       "successes": 6,
@@ -719,51 +719,51 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:28:07Z",
-      "median_seconds": 51,
-      "p95_seconds": 104,
-      "runs_considered": 23,
+      "last_run_at": "2026-12-17T07:28:30Z",
+      "median_seconds": 61,
+      "p95_seconds": 105,
+      "runs_considered": 22,
       "success_rate": 1.0,
-      "successes": 23,
+      "successes": 22,
       "workflow": "promotion-prep"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:40:40Z",
-      "median_seconds": 20,
-      "p95_seconds": 30,
+      "last_run_at": "2026-12-17T07:23:58Z",
+      "median_seconds": 22,
+      "p95_seconds": 45,
       "runs_considered": 26,
       "success_rate": 1.0,
       "successes": 26,
       "workflow": "promotion-record"
     },
     {
-      "failures": 1,
+      "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T05:27:51Z",
-      "median_seconds": 298,
-      "p95_seconds": 731,
-      "runs_considered": 8,
-      "success_rate": 0.875,
-      "successes": 7,
+      "last_run_at": "2026-12-17T05:27:23Z",
+      "median_seconds": 102,
+      "p95_seconds": 623,
+      "runs_considered": 5,
+      "success_rate": 1.0,
+      "successes": 5,
       "workflow": "run-analytics"
     },
     {
-      "failures": 1,
-      "last_conclusion": "failure",
-      "last_run_at": "2026-12-15T15:44:16Z",
-      "median_seconds": 5736,
-      "p95_seconds": 5736,
+      "failures": 0,
+      "last_conclusion": "success",
+      "last_run_at": "2026-12-16T15:42:49Z",
+      "median_seconds": 1534,
+      "p95_seconds": 1534,
       "runs_considered": 1,
-      "success_rate": 0.0,
-      "successes": 0,
+      "success_rate": 1.0,
+      "successes": 1,
       "workflow": "run-evaluate"
     },
     {
       "failures": 0,
       "last_conclusion": null,
-      "last_run_at": "2026-12-16T08:08:29Z",
+      "last_run_at": "2026-12-17T08:07:25Z",
       "median_seconds": null,
       "p95_seconds": null,
       "runs_considered": 1,
@@ -774,31 +774,31 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:08:41Z",
-      "median_seconds": 184,
-      "p95_seconds": 1925,
-      "runs_considered": 5,
+      "last_run_at": "2026-12-17T03:07:45Z",
+      "median_seconds": 1083,
+      "p95_seconds": 6819,
+      "runs_considered": 6,
       "success_rate": 1.0,
-      "successes": 5,
+      "successes": 6,
       "workflow": "run-predict"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T07:19:02Z",
-      "median_seconds": 908,
-      "p95_seconds": 1147,
-      "runs_considered": 15,
+      "last_run_at": "2026-12-17T07:20:09Z",
+      "median_seconds": 801,
+      "p95_seconds": 1067,
+      "runs_considered": 14,
       "success_rate": 1.0,
-      "successes": 15,
+      "successes": 14,
       "workflow": "run-pull"
     },
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T02:34:37Z",
-      "median_seconds": 1047,
-      "p95_seconds": 1109,
+      "last_run_at": "2026-12-17T02:34:23Z",
+      "median_seconds": 954,
+      "p95_seconds": 990,
       "runs_considered": 3,
       "success_rate": 1.0,
       "successes": 3,
@@ -807,9 +807,9 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T03:44:21Z",
-      "median_seconds": 1123,
-      "p95_seconds": 1123,
+      "last_run_at": "2026-12-17T03:44:25Z",
+      "median_seconds": 1143,
+      "p95_seconds": 1143,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -818,9 +818,9 @@
     {
       "failures": 0,
       "last_conclusion": "success",
-      "last_run_at": "2026-12-16T03:17:26Z",
-      "median_seconds": 984,
-      "p95_seconds": 984,
+      "last_run_at": "2026-12-17T03:17:01Z",
+      "median_seconds": 652,
+      "p95_seconds": 652,
       "runs_considered": 1,
       "success_rate": 1.0,
       "successes": 1,
@@ -828,20 +828,20 @@
     }
   ],
   "leakage": {
-    "assessed": 888,
+    "assessed": 891,
     "flagged": [],
     "likely": 0,
     "none": 6,
-    "not_applicable": 882,
+    "not_applicable": 885,
     "possible": 0,
     "window_days": 14
   },
   "measured_spend": {
-    "cells": 1006,
-    "cells_usd": 2389.627933,
+    "cells": 1007,
+    "cells_usd": 2444.137955,
     "labeler_usd": 53.919306,
-    "summaries_usd": 93.882592,
-    "total_usd": 2537.429831,
+    "summaries_usd": 93.953188,
+    "total_usd": 2592.010449,
     "window_days": 30
   },
   "open_triggers": [],
@@ -853,21 +853,21 @@
           "27 4 * * 4"
         ],
         "day": {
-          "delivered": 0,
+          "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": null,
-          "lateness_p50_min": null,
-          "slots": 0
+          "lateness_max_min": 3,
+          "lateness_p50_min": 3,
+          "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-10T04:36:06Z",
+        "last_scheduled_at": "2026-12-17T04:30:07Z",
         "week": {
           "delivered": 1,
           "dropped": 0,
           "hours": 168,
-          "lateness_max_min": 9,
-          "lateness_p50_min": 9,
+          "lateness_max_min": 3,
+          "lateness_p50_min": 3,
           "slots": 1
         },
         "workflow": "codeql"
@@ -880,18 +880,18 @@
           "delivered": 48,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 20,
-          "lateness_p50_min": 3,
+          "lateness_max_min": 18,
+          "lateness_p50_min": 1,
           "slots": 48
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T07:50:13Z",
+        "last_scheduled_at": "2026-12-17T07:50:18Z",
         "week": {
           "delivered": 333,
           "dropped": 3,
           "hours": 168,
-          "lateness_max_min": 29,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 28,
+          "lateness_p50_min": 3,
           "slots": 336
         },
         "workflow": "corpus-check"
@@ -909,7 +909,7 @@
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-15T11:54:03Z",
+        "last_scheduled_at": "2026-12-16T11:54:06Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -952,12 +952,12 @@
           "delivered": 24,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 19,
-          "lateness_p50_min": 6,
+          "lateness_max_min": 15,
+          "lateness_p50_min": 2,
           "slots": 24
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T07:28:07Z",
+        "last_scheduled_at": "2026-12-17T07:28:30Z",
         "week": {
           "delivered": 168,
           "dropped": 0,
@@ -987,18 +987,18 @@
           "delivered": 6,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 10,
-          "lateness_p50_min": 5,
+          "lateness_max_min": 4,
+          "lateness_p50_min": 3,
           "slots": 6
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T05:27:51Z",
+        "last_scheduled_at": "2026-12-17T05:27:23Z",
         "week": {
-          "delivered": 40,
-          "dropped": 3,
+          "delivered": 42,
+          "dropped": 1,
           "hours": 168,
           "lateness_max_min": 11,
-          "lateness_p50_min": 7,
+          "lateness_p50_min": 6,
           "slots": 43
         },
         "workflow": "run-analytics"
@@ -1035,12 +1035,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 5,
-          "lateness_p50_min": 5,
+          "lateness_max_min": 3,
+          "lateness_p50_min": 3,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-15T15:44:16Z",
+        "last_scheduled_at": "2026-12-16T15:42:49Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1059,12 +1059,12 @@
           "delivered": 1,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 9,
-          "lateness_p50_min": 9,
+          "lateness_max_min": 8,
+          "lateness_p50_min": 8,
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T08:08:29Z",
+        "last_scheduled_at": "2026-12-17T08:07:25Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1084,18 +1084,18 @@
           "delivered": 2,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 9,
-          "lateness_p50_min": 6,
+          "lateness_max_min": 4,
+          "lateness_p50_min": 2,
           "slots": 2
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-15T17:35:06Z",
+        "last_scheduled_at": "2026-12-16T17:33:35Z",
         "week": {
           "delivered": 14,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 10,
-          "lateness_p50_min": 4,
+          "lateness_p50_min": 3,
           "slots": 14
         },
         "workflow": "run-predict"
@@ -1110,18 +1110,18 @@
           "delivered": 16,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 13,
-          "lateness_p50_min": 4,
+          "lateness_max_min": 4,
+          "lateness_p50_min": 3,
           "slots": 16
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T07:19:02Z",
+        "last_scheduled_at": "2026-12-17T07:20:09Z",
         "week": {
           "delivered": 112,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 23,
-          "lateness_p50_min": 5,
+          "lateness_p50_min": 4,
           "slots": 112
         },
         "workflow": "run-pull"
@@ -1137,12 +1137,12 @@
           "delivered": 4,
           "dropped": 0,
           "hours": 24,
-          "lateness_max_min": 12,
-          "lateness_p50_min": 6,
+          "lateness_max_min": 5,
+          "lateness_p50_min": 4,
           "slots": 4
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T02:34:37Z",
+        "last_scheduled_at": "2026-12-17T02:34:23Z",
         "week": {
           "delivered": 28,
           "dropped": 0,
@@ -1166,7 +1166,7 @@
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T03:44:21Z",
+        "last_scheduled_at": "2026-12-17T03:44:25Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
@@ -1190,13 +1190,13 @@
           "slots": 1
         },
         "flags": [],
-        "last_scheduled_at": "2026-12-16T03:17:26Z",
+        "last_scheduled_at": "2026-12-17T03:17:01Z",
         "week": {
           "delivered": 7,
           "dropped": 0,
           "hours": 168,
           "lateness_max_min": 13,
-          "lateness_p50_min": 11,
+          "lateness_p50_min": 10,
           "slots": 7
         },
         "workflow": "sync-staging"
@@ -1205,11 +1205,11 @@
   },
   "schema_version": "1.0",
   "spend": {
-    "estimated_cost_usd": 7965.008875,
-    "mean_cost_usd_per_run": 1.946008,
-    "runs": 4093,
-    "total_tokens": 6679706282,
-    "window_days": 155.50157407407409
+    "estimated_cost_usd": 8063.606497,
+    "mean_cost_usd_per_run": 1.955288,
+    "runs": 4124,
+    "total_tokens": 6750416579,
+    "window_days": 156.24936342592594
   },
   "substance": {
     "calibration": {
@@ -1267,15 +1267,15 @@
       ]
     },
     "cells": {
-      "evaluations_forward": 2886,
-      "evaluations_forward_delta": 411,
+      "evaluations_forward": 2916,
+      "evaluations_forward_delta": 342,
       "evaluations_retrospective": 51,
       "evaluations_retrospective_delta": 0,
-      "events_predicted": 795,
-      "predicted_resolved": 396,
-      "predicted_resolved_delta": 43,
-      "predictions": 2839,
-      "predictions_delta": 105
+      "events_predicted": 802,
+      "predicted_resolved": 407,
+      "predicted_resolved_delta": 52,
+      "predictions": 2860,
+      "predictions_delta": 81
     },
     "forward_claim": {
       "by_predictor": {
@@ -1283,12 +1283,12 @@
         "codex-baseline": 6,
         "gemini-baseline": 6
       },
-      "claimed_forward": 3159,
+      "claimed_forward": 3189,
       "excluded": 18,
       "policy": "exclude"
     },
     "leakage_exclusion": {
-      "assessed": 3159,
+      "assessed": 3189,
       "by_predictor": {
         "gemini-baseline": 4
       },
@@ -1986,7 +1986,7 @@
         },
         {
           "conference": "2026-09-28",
-          "petitions": 43
+          "petitions": 40
         },
         {
           "conference": "2026-10-09",
@@ -2010,11 +2010,11 @@
         },
         {
           "conference": "2026-12-11",
-          "petitions": 53
+          "petitions": 48
         },
         {
           "conference": "2027-01-08",
-          "petitions": 200
+          "petitions": 233
         }
       ],
       "discovery": {
@@ -2022,14 +2022,14 @@
         "streams": [
           {
             "alarms": [],
-            "checked_on": "2026-12-16",
-            "cursor": 757,
-            "frontier": 757,
+            "checked_on": "2026-12-17",
+            "cursor": 763,
+            "frontier": 763,
             "holes": 1,
             "holes_reprobed": 1,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-15",
+            "newest_filed": "2026-12-16",
             "outside_serial": 641,
             "outside_source": "order-list 2026-12-14",
             "problems": [],
@@ -2039,14 +2039,14 @@
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-16",
-            "cursor": 6434,
-            "frontier": 6434,
-            "holes": 2,
-            "holes_reprobed": 1,
+            "checked_on": "2026-12-17",
+            "cursor": 6446,
+            "frontier": 6446,
+            "holes": 0,
+            "holes_reprobed": 4,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-15",
+            "newest_filed": "2026-12-16",
             "outside_serial": 6349,
             "outside_source": "miscellaneous-order 2026-12-10",
             "problems": [],
@@ -2056,14 +2056,14 @@
           },
           {
             "alarms": [],
-            "checked_on": "2026-12-16",
-            "cursor": 867,
-            "frontier": 867,
+            "checked_on": "2026-12-17",
+            "cursor": 873,
+            "frontier": 873,
             "holes": 2,
             "holes_reprobed": 2,
             "holes_serving": [],
             "lookahead_hits": [],
-            "newest_filed": "2026-12-15",
+            "newest_filed": "2026-12-16",
             "outside_serial": 815,
             "outside_source": "miscellaneous-order 2026-12-10",
             "problems": [],
@@ -2074,19 +2074,19 @@
         ],
         "term": 26
       },
-      "documents_provisioned": 168,
-      "generated_on": "2026-12-16",
+      "documents_provisioned": 166,
+      "generated_on": "2026-12-17",
       "next_conference": "2027-01-08",
-      "next_conference_petitions": 200,
+      "next_conference_petitions": 233,
       "schema_version": "1.0",
       "skipped": false,
-      "watchlist": 776
+      "watchlist": 801
     },
     "predictor_scores": [
       {
-        "accuracy": 0.911,
-        "accuracy_scored": 977,
-        "evaluations": 980,
+        "accuracy": 0.9119,
+        "accuracy_scored": 987,
+        "evaluations": 990,
         "median": 0.82,
         "p25": 0.77,
         "p75": 0.88,
@@ -2124,6 +2124,11 @@
             "n": 34
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 31
@@ -2157,6 +2162,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 34
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 3
           },
           {
             "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -2219,6 +2229,11 @@
             "n": 38
           },
           {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 4
+          },
+          {
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 7
@@ -2251,12 +2266,12 @@
         ],
         "windows": [
           {
-            "n": 516,
+            "n": 522,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
           {
-            "n": 102,
+            "n": 105,
             "opens": "2026-10-11T12:00:00Z",
             "process_window": "proc-v9"
           },
@@ -2316,7 +2331,7 @@
             "process_window": "proc-v23"
           },
           {
-            "n": 68,
+            "n": 69,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           },
@@ -2333,9 +2348,9 @@
         ]
       },
       {
-        "accuracy": 0.9045,
-        "accuracy_scored": 974,
-        "evaluations": 977,
+        "accuracy": 0.9055,
+        "accuracy_scored": 984,
+        "evaluations": 987,
         "median": 0.88,
         "p25": 0.8,
         "p75": 0.92,
@@ -2373,6 +2388,11 @@
             "n": 34
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 31
@@ -2406,6 +2426,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 34
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 3
           },
           {
             "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -2468,6 +2493,11 @@
             "n": 37
           },
           {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 4
+          },
+          {
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 7
@@ -2500,7 +2530,7 @@
         ],
         "windows": [
           {
-            "n": 588,
+            "n": 597,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
@@ -2565,7 +2595,7 @@
             "process_window": "proc-v23"
           },
           {
-            "n": 68,
+            "n": 69,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           },
@@ -2582,10 +2612,10 @@
         ]
       },
       {
-        "accuracy": 0.8864,
-        "accuracy_scored": 977,
-        "evaluations": 980,
-        "median": 0.61,
+        "accuracy": 0.8845,
+        "accuracy_scored": 987,
+        "evaluations": 990,
+        "median": 0.6,
         "p25": 0.5,
         "p75": 0.8,
         "predictor_id": "gemini-baseline",
@@ -2622,6 +2652,11 @@
             "n": 34
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 31
@@ -2655,6 +2690,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 34
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 3
           },
           {
             "digest": "sha256:5c7cc4e6cce5add4d77984ca6f6413bd3e54f43d88549e373589c63d7c5e319a",
@@ -2717,6 +2757,11 @@
             "n": 38
           },
           {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 4
+          },
+          {
             "digest": "sha256:8966bfb25d509c1f2d11386404a14291724b8f361f6aabd38c30d059382948f9",
             "evaluator_id": "gemini-judge",
             "n": 7
@@ -2749,7 +2794,7 @@
         ],
         "windows": [
           {
-            "n": 588,
+            "n": 597,
             "opens": "2026-09-16T00:26:04Z",
             "process_window": "proc-v8"
           },
@@ -2814,7 +2859,7 @@
             "process_window": "proc-v23"
           },
           {
-            "n": 68,
+            "n": 69,
             "opens": "2026-11-18T22:03:05Z",
             "process_window": "proc-v24"
           },
@@ -2833,9 +2878,9 @@
     ],
     "predictor_scores_by_protocol": [
       {
-        "accuracy": 0.9186,
-        "accuracy_scored": 516,
-        "evaluations": 516,
+        "accuracy": 0.9195,
+        "accuracy_scored": 522,
+        "evaluations": 522,
         "median": 0.85,
         "p25": 0.82,
         "p75": 0.9,
@@ -2868,6 +2913,11 @@
             "n": 5
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 2
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 10
@@ -2891,6 +2941,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 5
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 2
           },
           {
             "digest": "sha256:9670e1c147a723e68534d88ec494cb2c7b7463dcf18dbadecadf3108f08383b1",
@@ -2943,6 +2998,11 @@
             "n": 5
           },
           {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 2
+          },
+          {
             "digest": "sha256:b29afb1d2d63a06932fc4d49782a2dccc6bd1a68ebfe2d3c426bbc4e627544f5",
             "evaluator_id": "gemini-judge",
             "n": 10
@@ -2960,11 +3020,11 @@
         ]
       },
       {
-        "accuracy": 0.8529,
-        "accuracy_scored": 102,
-        "evaluations": 102,
+        "accuracy": 0.8571,
+        "accuracy_scored": 105,
+        "evaluations": 105,
         "median": 0.8,
-        "p25": 0.75,
+        "p25": 0.76,
         "p75": 0.85,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v9",
@@ -2990,6 +3050,11 @@
             "n": 1
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 1
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 13
@@ -3001,6 +3066,11 @@
           },
           {
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+            "evaluator_id": "codex-judge",
+            "n": 1
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
             "evaluator_id": "codex-judge",
             "n": 1
           },
@@ -3043,6 +3113,11 @@
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 4
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -3614,11 +3689,11 @@
         ]
       },
       {
-        "accuracy": 0.9077,
-        "accuracy_scored": 65,
-        "evaluations": 68,
+        "accuracy": 0.9091,
+        "accuracy_scored": 66,
+        "evaluations": 69,
         "median": 0.78,
-        "p25": 0.74,
+        "p25": 0.73,
         "p75": 0.83,
         "predictor_id": "claude-baseline",
         "process_window": "proc-v24",
@@ -3657,6 +3732,11 @@
             "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
             "evaluator_id": "gemini-judge",
             "n": 10
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -3725,9 +3805,9 @@
         ]
       },
       {
-        "accuracy": 0.898,
-        "accuracy_scored": 588,
-        "evaluations": 588,
+        "accuracy": 0.8995,
+        "accuracy_scored": 597,
+        "evaluations": 597,
         "median": 0.88,
         "p25": 0.82,
         "p75": 0.92,
@@ -3760,6 +3840,11 @@
             "n": 6
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 21
@@ -3788,6 +3873,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 6
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 3
           },
           {
             "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
@@ -3843,6 +3933,11 @@
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 8
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 3
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -4476,11 +4571,11 @@
         ]
       },
       {
-        "accuracy": 0.8615,
-        "accuracy_scored": 65,
-        "evaluations": 68,
+        "accuracy": 0.8636,
+        "accuracy_scored": 66,
+        "evaluations": 69,
         "median": 0.85,
-        "p25": 0.76,
+        "p25": 0.75,
         "p75": 0.93,
         "predictor_id": "codex-baseline",
         "process_window": "proc-v24",
@@ -4519,6 +4614,11 @@
             "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
             "evaluator_id": "gemini-judge",
             "n": 10
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -4587,9 +4687,9 @@
         ]
       },
       {
-        "accuracy": 0.8673,
-        "accuracy_scored": 588,
-        "evaluations": 588,
+        "accuracy": 0.8643,
+        "accuracy_scored": 597,
+        "evaluations": 597,
         "median": 0.55,
         "p25": 0.45,
         "p75": 0.65,
@@ -4622,6 +4722,11 @@
             "n": 6
           },
           {
+            "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+            "evaluator_id": "claude-judge",
+            "n": 3
+          },
+          {
             "digest": "sha256:b9a5d8408b80383c6332b1000913ceb2ded3db8e2af508ed1db3a63978e59768",
             "evaluator_id": "claude-judge",
             "n": 21
@@ -4650,6 +4755,11 @@
             "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
             "evaluator_id": "codex-judge",
             "n": 6
+          },
+          {
+            "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+            "evaluator_id": "codex-judge",
+            "n": 3
           },
           {
             "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
@@ -4705,6 +4815,11 @@
             "digest": "sha256:71a3fe8733351fddf55686da800b6043c79ce53273e944eaa5c5e8a4df674d5a",
             "evaluator_id": "gemini-judge",
             "n": 8
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 3
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -5353,9 +5468,9 @@
         ]
       },
       {
-        "accuracy": 0.9077,
-        "accuracy_scored": 65,
-        "evaluations": 68,
+        "accuracy": 0.9091,
+        "accuracy_scored": 66,
+        "evaluations": 69,
         "median": 0.84,
         "p25": 0.75,
         "p75": 0.88,
@@ -5396,6 +5511,11 @@
             "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
             "evaluator_id": "gemini-judge",
             "n": 10
+          },
+          {
+            "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+            "evaluator_id": "gemini-judge",
+            "n": 1
           },
           {
             "digest": "sha256:a6a0e47c21708e4132f1e0adc246dc2b9c25ec366548be935c09bb5c0b7920bf",
@@ -5506,8 +5626,8 @@
     }
   },
   "tooling": {
-    "base_rate_uses": 546,
-    "corpus_query_uses": 341,
+    "base_rate_uses": 560,
+    "corpus_query_uses": 356,
     "gaps": [
       {
         "count": 2,
@@ -5531,6 +5651,10 @@
       },
       {
         "count": 1,
+        "label": "A --application-kind substantive filter on fedcourts query would allow retrieving substantive interim applications directly without mixing cert grants (when --include-applications is omitted) or time-extension grants (when --include-applications is passed)."
+      },
+      {
+        "count": 1,
         "label": "A --capital-case or --application-kind filter on fedcourts query would let interim cells pull substantive capital application priors directly without post-filtering."
       },
       {
@@ -5544,19 +5668,15 @@
       {
         "count": 1,
         "label": "A --counsel or --originating-court filter on fedcourts query would let predictors retrieve repeat-advocate or same-circuit cert comparators directly without first finding the docket number via CourtListener."
-      },
-      {
-        "count": 1,
-        "label": "A --cvsg filter flag on fedcourts query would allow retrieving historical CVSG priors directly without scanning broader era slices."
       }
     ],
     "helpful": [
       {
-        "count": 18,
+        "count": 17,
         "label": "fedcourts statpack-at"
       },
       {
-        "count": 13,
+        "count": 14,
         "label": "cert_anchor and cert_amicus_line in context.json"
       },
       {
@@ -5565,11 +5685,11 @@
       },
       {
         "count": 11,
-        "label": "frozen cert_anchor in context.json"
+        "label": "Frozen cert_anchor and cert_amicus_line in record/context.json"
       },
       {
-        "count": 10,
-        "label": "Frozen cert_anchor and cert_amicus_line in record/context.json"
+        "count": 11,
+        "label": "frozen cert_anchor in context.json"
       },
       {
         "count": 10,
@@ -5581,11 +5701,11 @@
       },
       {
         "count": 8,
-        "label": "frozen cert_anchor and cert_amicus_line in context.json"
+        "label": "statpack relist-count cut"
       },
       {
-        "count": 8,
-        "label": "statpack relist-count cut"
+        "count": 7,
+        "label": "frozen cert_anchor and cert_amicus_line in context.json"
       },
       {
         "count": 6,
@@ -5595,136 +5715,52 @@
     "recent": [
       {
         "actor_id": "gemini-baseline",
-        "case_id": "scotus/73281042",
+        "case_id": "scotus/9026000562",
         "gaps": [
-          "A statpack split of the CVSG cut by Solicitor General recommendation (grant, summary reversal, GVR, deny, hold) over strictly-prior Terms would sharpen sg-brief anchoring",
-          "CourtListener MCP hit transient 25/min HTTP 429 throttling on parallel opinion lookups"
+          "A direct --originating-court or --pro-se filter flag on fedcourts query would allow rapid retrieval of paid pro se state-court cert petitions without scanning broad era slices."
         ],
         "helpful": [
-          "Provisioned sg-invited-brief.txt, petition.txt, brief-in-opposition.txt, cert-reply.txt, and party-letter.txt",
-          "context.json cert_anchor and cert_amicus_line alongside metrics/statpack.md CVSG table",
-          "fedcourts query forward-mode check showing post-cutoff distribution_count=3 for 2027-01-08 Conference",
-          "mcp_websearch_web_search locating Dec. 8-9, 2026 Rule 15.8 supplemental briefs on supremecourt.gov"
+          "Full untruncated appendix.txt provisioning exposed both the two-paragraph May 21, 2026 South Carolina Supreme Court mandamus refusal (Rule 245, SCACR; Key v. Currie) and the post-mandamus August 3, 2026 circuit court Rule 11 dismissal order.",
+          "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md and metrics/statpack.json originating-court buckets.",
+          "CourtListener MCP read_document quickly retrieved full texts of Key v. Currie, 305 S.C. 115 (1991), and Folse v. Hoffman, 122 F.4th 80 (4th Cir. 2024)."
         ],
-        "notes": "All provisioned filings under record/documents/ were complete and legible (empty_text=false, truncated=false). Forward-mode supremecourt.gov search surfaced both post-SG Rule 15.8 supplemental briefs without encountering any third-party forecasts.",
+        "notes": "All provisioned record files and documents were complete and readable; ranged corpus queries and MCP lookups worked smoothly.",
         "role": "predictor",
-        "run_id": "20261216T070937Z",
+        "run_id": "20261217T010626Z",
         "schema_version": "1.0",
-        "tool_manifest": [
-          "courtlistener",
-          "websearch"
-        ],
+        "tool_manifest": null,
         "tools_used": [
           "fedcourts paths",
           "fedcourts query",
           "fedcourts validate",
-          "mcp_websearch_web_search",
-          "mcp_courtlistener_search"
+          "mcp_courtlistener_search",
+          "mcp_courtlistener_read_document",
+          "mcp_courtlistener_search_document",
+          "mcp_websearch_web_search"
         ],
         "used_base_rates": true,
         "used_corpus_query": true
       },
       {
         "actor_id": "codex-baseline",
-        "case_id": "scotus/73281042",
+        "case_id": "scotus/9026000562",
         "gaps": [
-          "CVSG outcomes grouped by the Solicitor General's recommended route"
+          "The extracted text cannot show the photographic differences central to the petition."
         ],
         "helpful": [
-          "Invited brief text",
-          "Petition appendix",
-          "Frozen high-band rate",
-          "CourtListener opinion excerpts"
-        ],
-        "notes": "The docket-number filter found Calcutt despite sparse reporter citations. Some CourtListener calls were throttled, and web search required unavailable interactive approval.",
-        "role": "predictor",
-        "run_id": "20261216T070937Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "fedcourts query",
-          "metrics/statpack.md",
-          "metrics/statpack.json",
-          "CourtListener MCP",
-          "websearch MCP (cancelled)"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": true
-      },
-      {
-        "actor_id": "claude-baseline",
-        "case_id": "scotus/73281042",
-        "gaps": [
-          "A base-rate cut of CVSG petitions by the Solicitor General's recommendation",
-          "Respondent's supplemental brief was not staged"
-        ],
-        "helpful": [
-          "sg-invited-brief.txt",
-          "statpack CVSG cut",
-          "context.json cert_anchor"
-        ],
-        "notes": "The corpus query by disposition printed only its transfer line in my first run.",
-        "role": "predictor",
-        "run_id": "20261216T070937Z",
-        "schema_version": "1.0",
-        "tool_manifest": null,
-        "tools_used": [
-          "fedcourts query",
-          "statpack.md",
-          "websearch"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": true
-      },
-      {
-        "actor_id": "gemini-baseline",
-        "case_id": "scotus/9526000859",
-        "gaps": [
-          "A dedicated --application-kind substantive filter on fedcourts query would let interim cells pull substantive application priors directly without cert petitions interleaved in general --court scotus queries"
-        ],
-        "helpful": [
-          "Provisioned OCR full text of application.txt (including the Eleventh Circuit opinion and Middle District of Florida filing-injunction order in Appendices B and C)",
-          "metrics/statpack.md and metrics/statpack.json interim-docket finer_granted/finer_resolved tables and applicant-class cuts",
-          "fedcourts query --docket-number 26-5900 to inspect the linked certiorari docket's waiver and conference-distribution status",
-          "CourtListener MCP opinion search and read_document to verify cited vexatious-litigant precedent (Procup v. Strickland, De Long v. Hennessey)"
-        ],
-        "notes": "Ranged corpus queries and CourtListener MCP worked smoothly with zero errors.",
-        "role": "predictor",
-        "run_id": "20261216T030317Z",
-        "schema_version": "1.0",
-        "tool_manifest": [
-          "courtlistener",
-          "websearch"
-        ],
-        "tools_used": [
-          "fedcourts paths",
-          "fedcourts query",
-          "fedcourts validate",
-          "courtlistener MCP (search, read_document)"
-        ],
-        "used_base_rates": true,
-        "used_corpus_query": true
-      },
-      {
-        "actor_id": "codex-baseline",
-        "case_id": "scotus/9526000859",
-        "gaps": [
-          "A substantive-application filter by originating circuit would help estimate referral rates without retrieving unrelated cert petitions."
-        ],
-        "helpful": [
-          "Applicant class counts",
-          "Docket-number lookup for prior applications",
-          "CourtListener opinion text"
+          "Frozen band and amicus rates",
+          "State orders in the appendix",
+          "CourtListener opinion text for the state jurisdiction rule"
         ],
         "notes": null,
         "role": "predictor",
-        "run_id": "20261216T030317Z",
+        "run_id": "20261217T010626Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
+          "fedcourts paths",
           "fedcourts query",
-          "metrics/statpack.md",
-          "metrics/statpack.json",
+          "statpack",
           "CourtListener search",
           "CourtListener read_document"
         ],
@@ -5733,42 +5769,42 @@
       },
       {
         "actor_id": "claude-baseline",
-        "case_id": "scotus/9526000859",
+        "case_id": "scotus/9026000562",
         "gaps": [
-          "an interim cut for pro se applicants",
-          "a rate of renewed applications (Rule 22.4) leading to referral"
+          "A statpack cut for paid pro se petitioners would give a direct anchor for cells like this one."
         ],
         "helpful": [
-          "applicant-class table in the interim section",
-          "docket-number lookup of the linked petition"
+          "cert_anchor and cert_amicus_line in context.json",
+          "provisioned appendix with the order below"
         ],
-        "notes": "The interim per-Term table prints the older granted/resolved columns; the finer pool had to be read off the applicant-class table's bottom-right cell.",
+        "notes": "Corpus query has no way to filter on pro se status or lower-court posture, so it added nothing here.",
         "role": "predictor",
-        "run_id": "20261216T030317Z",
+        "run_id": "20261217T010626Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
           "fedcourts query",
           "metrics/statpack.md",
-          "provisioned application text"
+          "record/context.json cert_anchor"
         ],
         "used_base_rates": true,
         "used_corpus_query": true
       },
       {
-        "actor_id": "gemini-judge",
-        "case_id": "scotus/9026000606",
-        "gaps": [],
-        "helpful": [
-          "fedcourts statpack-at",
-          "fedcourts cell-outputs",
-          "courtlistener.search_document",
-          "courtlistener.search",
-          "provisioned petition.txt with full appendix"
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/9026000538",
+        "gaps": [
+          "Full-text or topic search over SCOTUS petition questions presented in fedcourts query (since --citation matches a case's own reporter cite rather than authorities cited in petitions)"
         ],
-        "notes": "fedcourts statpack-at reproduced the exact prediction-time statpack (a0d62ae61654), confirming all three candidates' cited relist, amicus, originating-circuit, and sal-v8/sal-v9 numbers; CourtListener MCP verified cited appellate precedents (Kantor, 858 F.2d 534; Deschambault, 176 F.4th 9).",
-        "role": "evaluator",
-        "run_id": "20261215T154502Z",
+        "helpful": [
+          "Provisioned petition.txt and appendix.txt carrying the state appellate orders and full C.A.R. 21 petition",
+          "Frozen cert_anchor and cert_amicus_line in record/context.json",
+          "CourtListener search and read_document verifying post-Rahimi 922(g)(8)(C)(ii) circuit consensus and Colorado protection-order finality precedent",
+          "Committed statpack base-rate cuts by salience band, relist count, and originating court"
+        ],
+        "notes": "Provisioned inputs and CourtListener opinion retrieval provided complete visibility into both the state-law jurisdictional/mootness disposition and the absence of any federal circuit split on 18 U.S.C. 922(g)(8)(C)(ii).",
+        "role": "predictor",
+        "run_id": "20261217T010626Z",
         "schema_version": "1.0",
         "tool_manifest": [
           "courtlistener",
@@ -5776,39 +5812,125 @@
         ],
         "tools_used": [
           "fedcourts paths",
-          "fedcourts statpack-at",
-          "fedcourts cell-outputs",
-          "fedcourts finalize-validates",
-          "fedcourts finalize-complete",
-          "courtlistener.search_document",
-          "courtlistener.search"
+          "fedcourts query",
+          "metrics/statpack.md",
+          "metrics/statpack.json",
+          "courtlistener:search",
+          "courtlistener:read_document"
         ],
         "used_base_rates": true,
-        "used_corpus_query": false
+        "used_corpus_query": true
       },
       {
-        "actor_id": "codex-judge",
-        "case_id": "scotus/9026000606",
-        "gaps": [],
-        "helpful": [
-          "The dated docket entries settle the timing, response and relist forecasts. The petition appendix gives the jury instruction and the scope of Judge Kelly\u2019s concurrence."
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9026000538",
+        "gaps": [
+          "A paid petition rate conditional on first distribution without a response or waiver would sharpen calibration."
         ],
-        "notes": null,
-        "role": "evaluator",
-        "run_id": "20261215T154502Z",
+        "helpful": [
+          "Frozen baseline and amicus rates",
+          "State court orders in the separate appendix",
+          "CourtListener opinion excerpts"
+        ],
+        "notes": "The corpus docket-number filter found Rahimi when the citation filter did not.",
+        "role": "predictor",
+        "run_id": "20261217T010626Z",
         "schema_version": "1.0",
         "tool_manifest": null,
         "tools_used": [
-          "Staged docket and petition appendix",
-          "Blinded retrieval logs",
-          "Frozen prediction contexts and committed statpack",
-          "Local JSON Schema validation"
+          "fedcourts query",
+          "metrics/statpack.md",
+          "metrics/statpack.json",
+          "CourtListener MCP search, search_document and read_document"
         ],
         "used_base_rates": true,
-        "used_corpus_query": false
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "claude-baseline",
+        "case_id": "scotus/9026000538",
+        "gaps": [
+          "A base-rate cut for self-represented paid petitions",
+          "Corpus query filter for pro se filers or lower-court type"
+        ],
+        "helpful": [
+          "context.json cert_anchor and amicus line",
+          "questions-presented.txt"
+        ],
+        "notes": "The --era modern value was rejected with a usage dump; the valid era values were not obvious from the first screen of help.",
+        "role": "predictor",
+        "run_id": "20261217T010626Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts query",
+          "metrics/statpack.md",
+          "fedcourts validate"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "gemini-baseline",
+        "case_id": "scotus/9026000452",
+        "gaps": [
+          "Slip-opinion text for United States v. Hemani (June 18, 2026, opinion_id 11344434) returned empty text on CourtListener, requiring a SCOTUSblog metadata lookup for the exact concurring lineup",
+          "petition.txt hit the 150,000-character extraction cap mid-way through the Third Circuit en banc opinion, though CourtListener covered the omitted pages cleanly"
+        ],
+        "helpful": [
+          "metrics/statpack.md and metrics/statpack.json for ten-Term strictly-prior merits disturbed rates, authorship tallies, and natural-court pairwise Justice vote agreement",
+          "CourtListener read_document and search_document for reading the omitted 222k-character appendix portion of the Third Circuit en banc separate opinions (183 F.4th 211) and Kavanaugh's Heller II dissent footnote 20",
+          "CourtListener audio endpoint stt_transcript for reading the December 2, 2026 oral argument in Viramontes v. Cook County (No. 25-238)",
+          "fedcourts query --docket-number and --disposition granted for checking companion Second Amendment dockets (25-198, 25-153, 25-238, 25-566) and same-day December 16, 2026 cert grants"
+        ],
+        "notes": "Provisioned inputs and forward-mode legal research tools worked smoothly together.",
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts paths",
+          "fedcourts query",
+          "fedcourts validate",
+          "mcp_courtlistener_search",
+          "mcp_courtlistener_read_document",
+          "mcp_courtlistener_search_document",
+          "mcp_courtlistener_get_endpoint_schema",
+          "mcp_courtlistener_get_endpoint_item",
+          "mcp_websearch_web_search"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
+      },
+      {
+        "actor_id": "codex-baseline",
+        "case_id": "scotus/9026000452",
+        "gaps": [
+          "The petition appendix cap cut off the analysis of the only question granted.",
+          "The related oral argument machine transcript ended mid-answer."
+        ],
+        "helpful": [
+          "The grant order identified the precise issue.",
+          "CourtListener recovered the cut portion of the appellate opinion."
+        ],
+        "notes": null,
+        "role": "predictor",
+        "run_id": "20261216T170626Z",
+        "schema_version": "1.0",
+        "tool_manifest": null,
+        "tools_used": [
+          "fedcourts paths",
+          "fedcourts query",
+          "metrics/statpack.md",
+          "metrics/statpack.json",
+          "CourtListener MCP",
+          "fedcourts validate"
+        ],
+        "used_base_rates": true,
+        "used_corpus_query": true
       }
     ],
-    "reports": 629,
+    "reports": 645,
     "window_days": 14
   }
 }
