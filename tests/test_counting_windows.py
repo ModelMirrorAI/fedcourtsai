@@ -709,6 +709,8 @@ def test_proc_v28_closed_the_codex_window_alone_and_opened_one_for_it() -> None:
     assert opened.digest == PROC_V28_PREDICTOR_DIGESTS["codex-baseline"] != closed.digest
     assert opened.opens.at == v28
     for predictor in ("claude-baseline", "gemini-baseline"):
+        carried = by_label[("proc-v27", predictor)]
+        assert carried.closes is None or carried.closes.at != v28
         assert ("proc-v28", predictor) not in by_label
 
 

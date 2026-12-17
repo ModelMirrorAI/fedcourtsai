@@ -26902,7 +26902,6 @@ freeze commit is recorded here.
   questions. It is not a claim that a model could or should decide a case,
   and it does not transfer to trial-level work, where the task is finding
   facts.
-
 - **The merits stage blocks carry the mean of the engines' probabilities and
   the engines' majority vote call as unranked references; recorded
   2026-12-16.** Carried to `main` by the promotion tagged
@@ -27269,14 +27268,19 @@ freeze commit is recorded here.
   moves (three closes, three opens) are the carrying merge's committer time.
   The predict prompt is edited in two ways, each with its own entry below:
   the cert section stops naming the call-for-response moment, and three
-  sentences tell a cell about the lineup shapes, the merits-judgment query
+  additions tell a cell about the lineup shapes, the merits-judgment query
   filters and the case-name search. Both edits are in the one prompt every
   SCOTUS predictor reads, so the three predictor digests move together and
-  the label is the boundary of both. No harness boundary is registered
+  the label is the boundary of both prompt edits. The lineup-shape counts
+  themselves reach a cell only from the first metrics refresh after the
+  carrying merge, as their entry says, so `statpack_digest` and not the
+  label is the cut for a cell that had the counts. No harness boundary is registered
   here. No committed prediction or grading is re-stamped, no window is
   revoked, and no scored value is recomputed.
 
-  **The digests.**
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v29` was run on 2026-12-17 over `staging` at `aecd522a7` with `proc-v28`
+  and `ai-watchlist-v2` stamped. Three digests move.
 
   | Predictor | Closes at this label's instant | Opens |
   | --- | --- | --- |
@@ -27284,16 +27288,56 @@ freeze commit is recorded here.
   | `codex-baseline` | `proc-v28`, `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` | `sha256:f74ca0b632931c27a7caf0d462f75e4c2106457d73c87e5c61b7f33da62bfbf1` |
   | `gemini-baseline` | `proc-v27`, `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` | `sha256:9c3f41ace7d3ec274b57068c90008201574b3b87b66f50640e64b7261c541e90` |
 
-  The evaluate prompt is not edited, so the three judge digests are carried
-  under their `proc-v28` blessings and gain `proc-v29` among their blessing
-  labels. The AI-watchlist slice's rows are not touched.
+  The evaluate prompt is not edited, so the three judge digests
+  (`claude-judge` `935bf238…`, `codex-judge` `39c02530…`, `gemini-judge`
+  `78a32575…`) are carried under their `proc-v28` blessings and gain
+  `proc-v29` among their blessing labels. The AI-watchlist slice's rows are
+  not touched. Earlier windows keep the closes earlier labels gave them, and
+  the registry holds 62 windows where it held 59, four of them the
+  `ai-watchlist` slice's.
+
+  **What was made under the retiring digests.** At `origin/main`
+  `25b12f2a14` (`2026-12-17T21:03:53Z`), 27 committed files under
+  `data/cases` name the `proc-v27` `claude-baseline` digest, 27 the
+  `proc-v27` `gemini-baseline` digest and 9 the `proc-v28` `codex-baseline`
+  digest. Those cells, and any made between that read and this label's
+  instant, count in the windows that close here. The Codex window opened on
+  2026-12-15, so it is a small one and a figure from it says so.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the three
+  digests in the Opens column, and **6182** files there carry a
+  `process_version` stamp.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures` finds
+  no window to read while the closes are pending (`--closed proc-v27
+  --successor proc-v29` and `--closed proc-v28 --successor proc-v29` both
+  refuse), so it is run twice once the carrying merge has stamped the
+  registry, once for each closed label, and a dated follow-up entry quotes
+  both before any figure from a window closing here is quoted outside the
+  committed board. All three predictors close at one instant, so the
+  split-event line is informative here, as it was not at `proc-v28`. The
+  `proc-v27` label also holds the Codex window that closed at the
+  `proc-v28` instant; what the `proc-v27` run prints for it could not be
+  observed while the rows are pending, and the follow-up entry says which
+  of its lines belong to this close.
 
   **Unchanged.** The models, the CLI pins, the tool manifest, the evaluate
   prompt, the claim sets and the salience gate.
 
   **Pre-registered.** No direction of skill movement is predicted for any
-  predictor at any stage. Two prompt edits land in one label, so a movement
-  in a `proc-v29` window is not split between them. The cert edit removes a
+  predictor at any stage, and no figure from a window closing here informed
+  the close. Two prompt edits land in one label, so a movement
+  in a `proc-v29` window is not split between them. An event open at the
+  instant keeps the forecast it has: the closing windows are not revoked,
+  nothing is re-owed and no re-prediction is declared, so the `proc-v29`
+  windows hold the events earlier windows did not reach and later moments
+  of events they did, a selected population. The closing spans are unequal,
+  claude's and gemini's open since 2026-12-10 and codex's since 2026-12-15,
+  so a cross-engine read of the window before this label does not compare
+  the same events. The call-for-response fan-out stops at the same instant,
+  so a pooled cert figure spanning it changes composition as well as
+  prompt. The cert edit removes a
   moment's paragraph and changes nothing a cell at another cert moment is
   told about its own moment. Two of the three added sentences are read by
   cert and interim cells as well as merits cells, as their entry says, so a
@@ -27305,10 +27349,13 @@ freeze commit is recorded here.
   **The amendment debt.** It is unchanged.
 
   The runnable effect check once it is live:
-  - `uv run fedcourts process-digest --all` on `main` prints the three
-    digests in the Opens column for the three SCOTUS predictors.
-  - The first SCOTUS `prediction.json` committed after the carrying merge
-    carries `process_version.label` `proc-v29`.
+  - `uv run fedcourts process-digest --all` on `main` prints `proc-v29`
+    beside all six SCOTUS actors, the three digests in the Opens column for
+    the predictors, the three judge digests above unchanged, and the six
+    `ai-watchlist-v2` rows unchanged.
+  - A SCOTUS `prediction.json` from the first predict round started after
+    the carrying merge carries `process_version.label` `proc-v29` and its
+    predictor's digest from the Opens column.
 
 - **The cert call-for-response moment is switched off, in `proc-v29`;
   recorded 2026-12-16.** Carried to `main` by the promotion tagged
