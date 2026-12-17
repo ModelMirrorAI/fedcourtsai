@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000142",
+  "flags": [
+    {
+      "category": "other",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "The codex-baseline transcript ends after preliminary checks on August 16. Its retrieval.md reports a date-limited CourtListener search and HTTP 429, but no corresponding call appears in retrieval_log.json despite full capture of the listed calls. This limits verification of the retrieval note. There is no indication of exposure to the December grant.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0"
+}

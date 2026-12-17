@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.87,
+    "notes": "Substitution could extinguish an $83.3 million judgment against a sitting President because the FTCA preserves immunity for defamation (petition appendix 20a\u201321a). The timing rule could affect federal employees generally, though a withdrawal followed by renewed certification on appeal is unusual. The grant leaves those merits questions open."
+  },
+  "brier_score": 0.19359999999999997,
+  "brier_skill_score": -1.6781035395506305,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.56,
+        "score": -0.12131003915984333
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.24,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.038,
+          "Barrett": 0.004,
+          "Gorsuch": 0.022,
+          "Jackson": 0.006,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.002,
+          "Sotomayor": 0.008,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.015157331465579266,
+    "total": -0.015157331465579266
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:11:03.179137Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The 82 calls on December 7 are all marked outcome_only, so the assessment rests on query text, timing and the staged prose. Searches cover No. 25-573, the open companion No. 26-141, Westfall Act precedents and other federal petitions. The reported June denial belongs to No. 25-573. The analysis treats No. 26-142 as pending, with no indication that its December 16 grant surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket ends with a December 16 grant immediately after the entry for the December 11 conference. The outcome records only two distributions.",
+        "claim": "The petition will probably be relisted beyond December 11 into January, most likely ending with three to five distributions.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the CVSG date is null.",
+        "claim": "The Court will dispense with a call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 grant is classified as plenary in the outcome. The Court did not order the alternative remand requested in the reply.",
+        "claim": "A grant is slightly more likely than denial, and the Court will most likely take the plenary route if it grants.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The entry for No. 26-142 mentions no consolidation. The joint opposition shows the petitions were related, but this docket does not establish a hold in No. 26-141.",
+        "claim": "The Court will likely grant No. 26-142 alone and hold No. 26-141.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The grant contains no merits ruling or information about any division within the Court.",
+        "claim": "The Court will likely reject a categorical pretrial bar under \u00a7 2679(d)(1) while dividing over forfeiture.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:11:03.179137Z"
+  },
+  "reasoning_quality": 0.69,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000116",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "file reads of the staged record",
+    "shell (python) for schema validation"
+  ],
+  "helpful": [
+    "The as-stored snapshot docket, whose disposing entry settled the route, the Munsingwear basis and the noted dissent",
+    "retrieval_log result_capture markers"
+  ],
+  "gaps": [
+    "The detached dissent is not staged, so who (if anyone) joined Justice Jackson is not checkable from the record"
+  ],
+  "notes": "Forward cert cell with three candidates; no lookups were needed beyond the staged record."
+}

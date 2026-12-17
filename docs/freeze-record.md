@@ -26489,8 +26489,8 @@ freeze commit is recorded here.
 - **`ai-watchlist-v2`, the AI-watchlist slice's Codex pair moves to
   `gpt-6.3-astra`, and its evaluate prompt asks for the judge's retrieval
   note every run; recorded 2026-12-16.** Carried to `main` by the promotion
-  tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/ai-watchlist-v2`**. The
+  tagged `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`), to be tagged **`prereg/ai-watchlist-v2`**. The
   slice's second label, registered under the merge-stamped rule, so its
   counting instant, its four bless moments and the two window edges it moves
   (one close, one open) are the carrying merge's committer time. It is the
@@ -26655,8 +26655,8 @@ freeze commit is recorded here.
   successor-counted line's four buckets, which that entry quotes too.
 - **The cert rank fill is halved, and the interim reserve stops taking cert
   picks; recorded 2026-12-16.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **fan-out** change: which petitions are selected
+  `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`). A **fan-out** change: which petitions are selected
   for a forecast, not what a cell reads or how a forecast is scored. No
   digest, label, window or counting instant moves, no harness boundary is
   registered, no committed prediction or grading is de-counted or re-stamped,
@@ -26905,8 +26905,8 @@ freeze commit is recorded here.
 - **The merits stage blocks carry the mean of the engines' probabilities and
   the engines' majority vote call as unranked references; recorded
   2026-12-16.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **reading-rule** registration that adds one
+  `promotion/2026-12-17` (merge commit `5638148c74478a48953c3263ebae07db01b7c010`, merged
+  `2026-12-17T04:39:26Z`). A **reading-rule** registration that adds one
   reference figure to the paired figure of each merits stage block. No
   predictor or evaluator digest, label, window or counting instant moves, no
   harness boundary is registered, no committed prediction or grading is

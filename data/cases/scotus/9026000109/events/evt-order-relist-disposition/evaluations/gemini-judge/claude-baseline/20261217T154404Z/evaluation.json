@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Plenary cert grant consolidated with the Solicitor General's petition in No. 26-96 over BLM's FLPMA section 206 exchange authority across public lands subject to historic disposal-method clauses in the 1900 Fort Hall cession statute and roughly two dozen comparable western cession and military-reservation enactments. Substantial statutory public-lands, administrative, and Indian-law stakes affecting domestic phosphate production and millions of acres of western federal lands, though specialized compared with major constitutional or nationwide structural blockbusters."
+  },
+  "brier_score": 0.03999999999999998,
+  "brier_skill_score": 0.9287937887843519,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.8,
+        "score": 0.5225
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.33,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": 0.11565270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.02,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.005,
+          "Sotomayor": 0.02,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.638152707694264,
+    "total": 0.638152707694264
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:01:37.370791Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-12-07 (run_id 20261207T170731Z), nine days before the Court's 2026-12-16 grant order. Inspection of retrieval_log.json confirms only local file reads, statpack inspection, and two local fedcourts query CLI calls on 2026-12-07, with no web or CourtListener queries.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted' and resolved_at '2026-12-16', and record/snapshots/2026-12-17.json shows the Dec. 16, 2026 order following the Dec. 11 conference granting both No. 26-109 and No. 26-96 and consolidating them for one hour of oral argument.",
+        "claim": "The Court will grant certiorari in No. 26-96 and in No. 26-109 and consolidate the two for argument, most likely on the order list or a miscellaneous order following the December 11 conference so the case can be argued this Term.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2, and record/snapshots/2026-12-17.json confirms no distribution occurred after the Dec. 7, 2026 distribution for the Dec. 11 conference.",
+        "claim": "More likely than not there will be no further relists, because one relist followed by a grant is the Court's ordinary practice.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec. 16, 2026 grant order in record/snapshots/2026-12-17.json enters an unqualified grant of both petitions without reformulating or adding any question, and outcome.json records disposition_basis 'standard'.",
+        "claim": "If granted, the Court will take the question as the petitioners frame it without reformulation and without adding a question on the section 1292(b) interlocutory posture.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route 'plenary' and actual_disposition 'granted', and the Dec. 16, 2026 order allots one hour for oral argument.",
+        "claim": "The Court will set the case for plenary review rather than summary disposition or an immediate cert-stage GVR.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record ends with the Dec. 16, 2026 cert grant order (record/snapshots/2026-12-17.json); no merits decision or opinion exists yet.",
+        "claim": "If granted, the likelier merits result is reversal on the ground that FLPMA's general exchange authority supplements without repealing the 1900 Act's disposal methods, with Indian-canon and implied-repeal arguments drawing a dissent.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:01:37.370791Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

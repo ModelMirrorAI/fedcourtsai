@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Routine pro se emergency stay application seeking to pause possession enforcement of a Montana state-court marriage-dissolution decree affirmed in a noncitable state-law memorandum opinion (2026 MT 266N). Denied single-Justice by Justice Kagan without a response request, full-Court referral, amicus participation, or separate writing; carries zero doctrinal, institutional, or public-policy significance beyond the two private litigants."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000861",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.0005,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:24:13.313609Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward arrival cell (result_capture_coverage=0.0 across 46 outcome_only calls; every logged query was inspected). Corpus queries all carried --decided-before 2026-12-01, CourtListener calls verified pre-existing case citations from the application and appellate rules (Nken, Hollingsworth, Montana family-law precedents, Hart v. Massanari, Anastasoff), and zero web searches or queries for 26A861 or its parties were made.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records interim_signals.response_requested=false, and the docket snapshot contains no response request.",
+        "claim": "Justice Kagan will dispose of the application on the filed papers without requesting a response from Respondent Bruce Calder.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court=false, and the December 16 docket entry reads 'Application (26A861) denied by Justice Kagan.'",
+        "claim": "Justice Kagan will act alone in chambers rather than referring the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs=0.",
+        "claim": "No amicus curiae filings will accrue before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Kagan denied the application in a one-line order on December 16, 2026 with no administrative stay entered, writing_roles=null, and noted_dissent_from_denial=null.",
+        "claim": "Both the request for an immediate administrative stay and the stay pending certiorari will be denied in a single-line order by Justice Kagan with no separate or in-chambers opinion by any Justice.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Although the December 16, 2026 denial fell in mid-December (and one day after December 15 docketing), it landed 15 days after the December 1, 2026 submission, outside the stated 2-to-10-day window from submission.",
+        "claim": "The denial order will be entered within roughly 2 to 10 days of submission (expected by mid-December 2026).",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T141724Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:24:13.313609Z"
+  },
+  "reasoning_quality": 0.52,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

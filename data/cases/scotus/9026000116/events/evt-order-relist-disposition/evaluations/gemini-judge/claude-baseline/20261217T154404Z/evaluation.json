@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "Part of the nationally prominent Alabama VRA Section 2 redistricting litigation (Milligan/Singleton/Caster) testing post-Callais standards on its third trip to the Court and drawing a detached dissent from Justice Jackson, tempered by Caster's auxiliary single-judge preliminary-injunction posture bounded to the 2026 election and its procedural Munsingwear mootness disposition while the permanent-injunction remand remains pending below."
+  },
+  "brier_score": 0.04839999999999999,
+  "brier_skill_score": 0.8859897252666902,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.78,
+        "score": 0.37802070558609474
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.40363868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.12,
+          "Barrett": 0.04,
+          "Gorsuch": 0.06,
+          "Jackson": 0.45,
+          "Kagan": 0.3,
+          "Kavanaugh": 0.1,
+          "Roberts": 0.03,
+          "Sotomayor": 0.4,
+          "Thomas": 0.15
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.7816593935651341,
+    "total": 0.7816593935651341
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:12:51.198792Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-09, 37 days before the 2026-12-16 resolution. All 18 logged tool calls carry result_capture: captured (coverage 1.0) and cover only provisioned case inputs, statpack.md, a generic corpus GVR query, and the open companion docket 26-117 on supremecourt.gov showing the same three distributions through 2026-11-13.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.58,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court granted certiorari before judgment and disposed of the petition in the cert order rather than granting plenary review or denying cert, but it did not summarily reverse on the merits; instead it vacated the judgment and remanded to the Eleventh Circuit to dismiss the appeal as moot under United States v. Munsingwear, Inc., 340 U.S. 36 (1950) (actual_disposition: gvr, disposition_basis: mootness).",
+        "claim": "The Court will grant certiorari before judgment and dispose of Caster in the cert order itself, most likely by summarily reversing the May 2026 preliminary injunction on the merits under Callais and the June 2026 stay opinion (with Munsingwear vacatur ranked second).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "After the three distributions through the 11/13/2026 conference, the petition was relisted twice more (distributed Nov 30 for 12/4/2026 and Dec 7 for 12/11/2026, reaching distribution_count: 5) before the December 16, 2026 order issued with a detached dissent.",
+        "claim": "The petition has roughly even odds of further relists after the November 13, 2026 conference, and a summary order accompanied by a dissent often takes more than one additional conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No CVSG was issued before disposition (outcome.json signals.cvsg_date is null; the 2026-12-16 docket snapshot shows no invitation to the Solicitor General).",
+        "claim": "The Court will not issue a Call for the Views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Although the Court took the secondary one-sentence Munsingwear vacatur-and-remand-to-dismiss-as-moot form rather than a Callais per curiam, the order drew a detached dissenting opinion authored by Justice Jackson ('Justice Jackson, dissenting. (Detached Opinion)').",
+        "claim": "A summary order disturbing the injunction will carry a short Callais per curiam (or one sentence citing Munsingwear if the Court takes the mootness path) and draw a dissent from Justices Sotomayor, Kagan, and/or Jackson, most likely written by Justice Jackson or Justice Sotomayor.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:12:51.198792Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

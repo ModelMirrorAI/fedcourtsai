@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command",
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "mcp:websearch:web_search"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the exact 2026-12-07 statpack build (17af8b835a9e) each blinded candidate ran against, confirming that small count differences versus the current committed statpack came from a post-prediction metrics refresh rather than arithmetic errors.",
+    "Provisioned blinded directories with full tool-call retrieval_log.json transcripts and complete cert-stage briefing texts made leakage verification and record fact-checking straightforward."
+  ],
+  "gaps": [
+    "In .github/prompts/evaluate.md, the suggested fedcourts paths command passes --actor and --run-id, which the CLI currently rejects (fedcourts paths only accepts --court, --docket, --event, and --role)."
+  ],
+  "notes": "Clean forward cert-stage evaluation across three blinded candidates; no flags.json required."
+}

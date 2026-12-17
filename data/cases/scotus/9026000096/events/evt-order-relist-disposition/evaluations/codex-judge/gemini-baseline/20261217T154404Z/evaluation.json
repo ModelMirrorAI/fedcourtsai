@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.61,
+    "notes": "The 713-acre exchange affects tribal access to culturally significant land and Simplot\u2019s plans for waste storage. Interior estimates that over 72,000 ceded acres remain federally owned at Fort Hall. Its wider concern about 35 other laws matters for federal land management, though differences in their wording limit how far a ruling would travel (petition 6\u20138, 24\u201326, opposition 8\u201310, 18\u201320)."
+  },
+  "brier_score": 0.05289999999999999,
+  "brier_skill_score": 0.26822480763311807,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.77,
+        "score": 0.01938996084015665
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": 0.08815270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.001,
+          "Gorsuch": 0.011,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.009
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.10754266853442071,
+    "total": 0.10754266853442071
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:48:12.809296Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 87 calls on December 7 were logged as outcome_only. The queries include No. 26-96 itself, No. 26-109, relist coverage, lower-court decisions and the defense bill. The log records call status only. The retrieval note reports an open docket and the rationale treats congressional action and certiorari as pending. These forward searches preceded the December 16 decision, with no evidence that the grant surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 entry schedules the December 11 conference. The next entry is the December 16 grant, and the final distribution count is two.",
+        "claim": "The Court will most likely act out of the December 11 conference without a third distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the December 7 redistribution directly to the grant. The outcome records no CVSG date.",
+        "claim": "The Court will proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 order grants certiorari and allots time for oral argument. The outcome records a plenary grant.",
+        "claim": "The Court will grant certiorari for plenary review and oral argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 order expressly grants both petitions, consolidates them and allots one hour in total for argument.",
+        "claim": "The Court will likely consolidate No. 26-96 with No. 26-109 for one hour of argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition presents one question about FLPMA and \u00a7 5 of the 1900 Act. The December 16 grant neither reformulates it nor adds the alternative grounds left open at Pet. App. 33a.",
+        "claim": "The grant will take the government\u2019s single question as written without adding the other three grounds.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:48:12.809296Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

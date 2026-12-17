@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Solicitor General petition on whether FLPMA's exchange authority reaches lands ceded under the 1900 Fort Hall cession act; granted plenary and consolidated with No. 26-109 for one hour of argument. Real stakes for Interior's disposal authority over ceded lands under comparable cession statutes (breadth disputed by the Tribes), tribal interests, five cert-stage amici including western governors and industry groups, seven judges dissenting from en banc denial below. A statutory, regionally concentrated dispute with no circuit split and no constitutional question: mid-tier nationally."
+  },
+  "brier_score": 0.044099999999999986,
+  "brier_skill_score": 0.38995678670360134,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.79,
+        "score": 0.028189960840156653
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": -0.08194729230573596
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.02,
+          "Gorsuch": 0.08,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0537573314655793,
+    "total": -0.0537573314655793
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:46:41.785613Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-12-07; the petition was granted 2026-12-16. No logged call carries a document date on or after the resolution, no call touched data/qp-topics/, and neither prose document treats the petition as decided. All 13 calls captured; two websearch queries on the NDAA ratification rider (legislative status, legitimate forward signal, disclosed in reasoning.md and retrieval.md).",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.6,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of Dec 16 2026: 'Petition GRANTED'; outcome.json records granted on the plenary route. The call held, though the document split the route near evenly.",
+        "claim": "The Court will act in petitioners' favor on the cert order, by either a plenary grant or a Munsingwear GVR, with plenary slightly likelier (about 55/45).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 16 2026 order grants No. 26-109, consolidates the cases and allots a total of one hour for oral argument.",
+        "claim": "Companion No. 26-109 will be disposed of the same way on the same day, and on a plenary grant the two cases will be consolidated for one hour of argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Stated as a coin flip, so the record cannot confirm or refute it; in fact the grant came off the Dec 11 conference with distribution_count staying at 2.",
+        "claim": "About even odds of at least one more distribution, possibly one to three more conferences into January.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The grant order carries no limitation or added question.",
+        "claim": "If review is granted, the Court takes the government's question as written without adding the alternative NEPA/FLPMA grounds.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: cvsg_date null, disposition_route plenary. Low discriminating content: the United States is the petitioner.",
+        "claim": "No CVSG; a summary merits reversal is unlikely.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:46:41.785613Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

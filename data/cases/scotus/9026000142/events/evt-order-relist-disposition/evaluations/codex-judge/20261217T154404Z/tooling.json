@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Frozen statpack digests",
+    "Dated docket entries",
+    "Result capture markers"
+  ],
+  "notes": "The historical tables explain the change in relist counts since prediction. The grant entry resolves timing but leaves the companion petition’s treatment open."
+}

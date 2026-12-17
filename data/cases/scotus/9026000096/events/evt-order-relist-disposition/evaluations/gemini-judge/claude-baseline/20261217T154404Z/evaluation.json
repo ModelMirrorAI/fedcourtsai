@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.68,
+    "notes": "Plenary Supreme Court grant on a Solicitor General petition testing whether FLPMA's general public-land exchange authority overrides disposal-restriction language ('only') in an Indian land-cession ratification statute (the 1900 Fort Hall Act), backed by a seven-judge Ninth Circuit en banc dissent, a companion corporate petition, and five cert-stage amicus briefs from Western States and major industry groups. Significant regional public-lands, Superfund-remediation, and Indian-treaty statutory consequences across Western federal lands, though bounded by statutory specificity and potential legislative ratification rather than constitutional or nationwide structural reach."
+  },
+  "brier_score": 0.044099999999999986,
+  "brier_skill_score": 0.38995678670360134,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.79,
+        "score": 0.028189960840156653
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": -0.08194729230573596
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.02,
+          "Gorsuch": 0.08,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.04,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0537573314655793,
+    "total": -0.0537573314655793
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:54:37.332505Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Genuine forward prediction placed on 2026-12-07T17:07:31Z, nine days before the 2026-12-16 grant order. Retrieval log (8 calls, result_capture_coverage=1.0) shows only pre-resolution corpus checks and four websearch queries on FY2027 NDAA legislative status; no post-resolution or outcome-revealing material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Outcome records actual_disposition='granted', disposition_route='plenary', disposition_basis='standard', and writing_roles=null; the 2026-12-16 docket entry reads 'Petition GRANTED.' with no reframed question or summary action.",
+        "claim": "The Court will issue an unsigned plenary grant order setting No. 26-96 for briefing and argument on the single question presented, without reframing the question or summary merits disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Outcome signals record distribution_count=2 (distributions for the Dec. 4 and Dec. 11 conferences only), and the Court granted review on 2026-12-16 without a third distribution, though the order issued on Dec. 16 rather than the Dec. 11 miscellaneous list or Dec. 14 order list.",
+        "claim": "An order granting certiorari directly out of the December 11, 2026 conference (without a second relist) is slightly more likely than a second relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Outcome signals record cvsg_date=null.",
+        "claim": "A Call for the Views of the Solicitor General will not occur because the United States is the petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No. 26-96's 2026-12-16 docket entry ('Petition GRANTED.') carries no consolidation order, which is consistent with a hold, but companion docket No. 26-109's post-grant entries are not in the staged record.",
+        "claim": "The Court is somewhat more likely to hold companion private petition No. 26-109 pending the merits disposition of No. 26-96 than to consolidate the two petitions.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Conditional contingencies that did not occur before the 2026-12-16 plenary grant order.",
+        "claim": "If Congress enacts FY2027 NDAA \u00a7 1091(b) before cert disposition, the Court will issue a Munsingwear GVR; if review is denied, it will be a clean unsigned denial.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:54:37.332505Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
