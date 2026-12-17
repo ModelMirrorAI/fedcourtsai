@@ -1,0 +1,241 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "107d98c6ace1e27e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:28.014Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "61ec38905eb28f97",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142; find . -type f | head -100; cat record/context.json | head -c 3000",
+      "result_capture": "captured",
+      "result_digest": "f114e0525373080e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:28.950Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "772821c3c7265cd0",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\", \"limit\": 700, \"offset\": 909}",
+      "result_capture": "captured",
+      "result_digest": "8555db90e5d2e341",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:30.908Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4398720ede2705d7",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/schemas/prediction.schema.json\"}",
+      "result_capture": "captured",
+      "result_digest": "45ef60031ddb8856",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:31.407Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8523221f93cf4824",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142; cat events/evt-order-judgment/event.yaml; cat record/documents/documents.json | head -c 2500; echo; cat record/documents/questions-presented.txt; echo; cat record/related/related.json; python3 -I -c \"\nimport json\nd=json.load(open('record/snapshots/2026-12-16.json'))\nprint(list(d.keys()))\nfor k,v in d.items():\n    if k!='ProceedingsandOrder': print(k, json.dumps(v)[:600])\nfor p in d.get('ProceedingsandOrder',[]): print(p.g",
+      "result_capture": "captured",
+      "result_digest": "ee422d1fb00a74c1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:36.102Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e908c6b53f669665",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142/record; python3 -I -c \"\nimport json\nd=json.load(open('related/26-141.json'))\nprint(d.get('PetitionerTitle'),d.get('RespondentTitle'),d.get('LowerCourtCaseNumbers'),d.get('QPLink'))\nfor p in d.get('ProceedingsandOrder',[]): print(p.get('Date'),'|',p.get('Text')[:500])\n\"; head -c 30000 documents/petition.txt",
+      "result_capture": "captured",
+      "result_digest": "f9f40e9700edaaa3",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:41.083Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6554b765f9001bcb",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142/record; python3 -I -c \"\nt=open('documents/petition.txt').read()\nimport re\nt=re.sub(r'[ \\t]+',' ',t); t=re.sub(r'\\n\\s*\\n+','\\n',t)\nprint(t[2500:42000])\n\"",
+      "result_capture": "captured",
+      "result_digest": "5c8519878604d329",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:44.552Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "407dec9f61e578fb",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142/record; python3 -I -c \"\nt=open('documents/brief-in-opposition.txt').read()\nimport re\nt=re.sub(r'[ \\t]+',' ',t); t=re.sub(r'\\n\\s*\\n+','\\n',t)\ni=t.find('QUESTIONS PRESENTED'); print(t[i:i+2500]); \nj=t.find('INTRODUCTION'); j=t.find('INTRODUCTION',j+20); print(t[j:j+9000])\nk=t.find('Westfall',j+30000); \nfor m in re.finditer(r'\\n(I{1,3}V?|V|[A-D])\\. [A-Z][^\\n]{20,200}\\n',t[:14000]): print(m.group(0).strip())\n\"",
+      "result_capture": "captured",
+      "result_digest": "a9154354cb2df133",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:48.162Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c3bc80982ae0f1a5",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/398c4312-0d45-4527-a93b-8dfc6870cb22/tool-results/bqhsaisjy.txt\", \"offset\": 150}",
+      "result_capture": "captured",
+      "result_digest": "b7db9035bb5655f7",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:50.054Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "7b4cc2662637e2d7",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000142/record; python3 -I -c \"\nt=open('documents/brief-in-opposition.txt').read()\nimport re\nt=re.sub(r'[ \\t]+',' ',t); t=re.sub(r'\\n\\s*\\n+','\\n',t)\nj=t.find('ii. Westfall Act',6000); print(t[j:j+9000])\nk=t.find('B. This Court should deny certiorari on the',j); print(t[k:k+20000])\n\"; python3 -I -c \"\nt=open('documents/cert-reply.txt').read()\nimport re\nt=re.sub(r'[ \\t]+',' ',t); t=re.sub(r'\\n\\s*\\n+','\\n',t)\nprint(t[1500:22000])\"",
+      "result_capture": "captured",
+      "result_digest": "67b3b658c9e19bba",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:52.613Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "41e5f11a9b03c4a9",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nt=open('/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/398c4312-0d45-4527-a93b-8dfc6870cb22/tool-results/bq2n26jgk.txt').read()\nk=t.find('B. This Court should deny certiorari on the',9000); print(t[k:k+16000])\nprint('=====REPLY')\nk=t.find('=====')\n\"; grep -n \"merits docket\" -A 45 metrics/statpack.md | head -90",
+      "result_capture": "captured",
+      "result_digest": "f45ceda2ac8a631f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:18:57.675Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "92e3af78a20530d5",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nt=open('data/cases/scotus/9026000142/record/documents/cert-reply.txt').read()\nimport re\nt=re.sub(r'[ \\t]+',' ',t); t=re.sub(r'\\n\\s*\\n+','\\n',t)\nprint(t[1800:9000])\"; uv run fedcourts query --help 2>&1 | head -40",
+      "result_capture": "captured",
+      "result_digest": "9235dbcbd123b3af",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:19:01.732Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2d5d64fb58b959f3",
+      "query": "Supreme Court grants certiorari United States v. Carroll Westfall Act Trump December 2026",
+      "result_capture": "captured",
+      "result_digest": "066d134c11fad7aa",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:19:02.192Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "5b8587e09171558d",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --docket-number 26-141 2>&1 | cut -c1-1500; uv run fedcourts query --court scotus --disposition granted --era modern --limit 5 2>&1 | cut -c1-600",
+      "result_capture": "captured",
+      "result_digest": "30bb12af98dba081",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-07-30",
+      "timestamp": "2026-12-16T17:19:09.784Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "11465845de3b1880",
+      "query": "Supreme Court agrees to hear Trump E. Jean Carroll $83 million Westfall Act case granted",
+      "result_capture": "captured",
+      "result_digest": "2cb454ab9adc8934",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:19:10.289Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "184adc90005c0e21",
+      "query": "Supreme Court Carroll Trump December 16 2026 order granted Westfall Act petition immunity petition 26-141 held consolidated argument",
+      "result_capture": "captured",
+      "result_digest": "c26ea14279a994fa",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:19:19.990Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6e0ebaf172c82a6a",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000142/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z; mkdir -p $D; cd $D\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000142\",\n  \"event_id\": \"evt-order-judgment\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261216T170626Z\",\n  \"created_at\": \"2026-12-16T17:30:00Z\",\n  \"input_snapshot\": \"2026-12-16.json",
+      "result_capture": "captured",
+      "result_digest": "d5eddcc65f1d5f7e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:20:22.796Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "895dc4d828c279b6",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000142/events/evt-order-judgment/predictions/claude-baseline/20261216T170626Z; python3 -I -c \"\nimport json,sys\np=sys.argv[1]\nd=json.load(open(p))\nd['notes']=d['notes'][0]\njson.dump(d,open(p,'w'),indent=2)\n\" $D/tooling.json; uv run fedcourts validate data --cell $D 2>&1 | tail -8; ls $D",
+      "result_capture": "captured",
+      "result_digest": "9f47bdfb83806653",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-16T17:20:39.268Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000142",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 1,
+    "queries_ok": 1
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261216T170626Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

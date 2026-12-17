@@ -1,0 +1,29 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000458",
+  "gaps": [
+    "Justice Alito's December 15, 2026 detached dissenting opinion (joined by Justice Thomas) referenced on the docket is not staged in record/opinion/, limiting predicted_reasoning.md verification to the dissent's existence and lineup rather than its text."
+  ],
+  "helpful": [
+    "uv run fedcourts statpack-at cleanly rebuilt the exact 2026-09-28 statpack build (1c4f550b7b75) in force when all three candidates ran on 2026-10-07, confirming their 31/296 (10.47%) interim pool figures were exact rather than mismatched against the expanded December 2026 statpack.",
+    "CourtListener MCP (clusters, opinions, search_document, read_document) allowed fast verification of Mirabelli v. Bonta (146 S. Ct. 797), West Virginia v. B.P.J. (146 S. Ct. 2356), and Wisconsin Right to Life, Inc. v. FEC (542 U.S. 1305)."
+  ],
+  "notes": "Evaluated three blinded forward-mode arrival predictions on an interim injunction-pending-appeal event resolved 2026-12-15.",
+  "role": "evaluator",
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp:courtlistener:call_endpoint",
+    "mcp:courtlistener:search_document",
+    "mcp:courtlistener:read_document"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

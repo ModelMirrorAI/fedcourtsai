@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The application raises a recurring question about Title IX in school sports and how far parental rights extend when notice may disclose another student's information. Four amicus filings, including Iowa's, show interest beyond the school district. The requested opt-out concerned one wrestler, and the interim denial established no national rule."
+  },
+  "brier_score": 0.5625,
+  "brier_skill_score": -40.000009765624995,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.75,
+        "score": -0.5487804910726727
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.9,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.5487804910726727,
+    "total": -0.5487804910726727
+  },
+  "correct": 0,
+  "created_at": "2026-12-16T15:53:29.050270Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-response-requested-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 30 October 7 forward calls have unobserved results, so this assessment rests on the queries and prose. They show an October 6 snapshot request, application excerpts and searches for *B.P.J.* followed by opinion requests. The reasoning treats the Ninth Circuit denial as prior history and Supreme Court action as pending. There is no indication of access to the December 15 outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.2,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 15 docket records Justice Kagan's referral before the denial.",
+        "claim": "The application will go to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The October 6 snapshot count was zero. The docket shows Iowa on October 7, the Independent Council on Women's Sports on October 8 and two more briefs on October 9.",
+        "claim": "The application will attract multiple amicus briefs.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 15 order denied the application outright. No injunction issued or Title IX holding accompanied the denial.",
+        "claim": "The Court will issue the requested injunction in full to enforce B.P.J. and protect the applicant during the appeal.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:53:29.050270Z"
+  },
+  "reasoning_quality": 0.26,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,112 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Emergency application on a nationally watched question (whether a gender-identity sports-participation policy violates Title IX after West Virginia v. B.P.J., plus a parental notice/opt-out claim). Drew a response request, four amicus filings including a State, multiple rounds of supplemental briefing, referral to the full Court, and a written dissent by Justice Alito joined by Justice Thomas. But the Court denied interim relief for one student without an opinion of its own, deciding no merits question; the appeal continues in the Ninth Circuit."
+  },
+  "brier_score": 0.04000000000000001,
+  "brier_skill_score": -1.9155562500000003,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": -0.026280491072672676
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "mask_reason": "signal-before-run",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.75,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.026280491072672676,
+    "total": -0.026280491072672676
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:50:33.074457Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction made 2026-10-07, event resolved 2026-12-15. The candidate fetched this application's live supremecourt.gov docket and read the Oct 6 response request, which it disclosed in reasoning.md, predicted_reasoning.md and retrieval.md. That entry postdates its baseline but long predates resolution: legitimate forward signal, not outcome material. Latest retrieved_doc_date in the log is 2026-06-30 (B.P.J.). Other fetches were the B.P.J. merits docket and the 2023 22A800 application. Nothing resolving this application existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, interim_granted 0; Dec 15 2026 docket entry denies the application with no opinion of the Court.",
+        "claim": "The order will most likely read as a denial of the application (about 80%), a bare order rather than an opinion of the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 15 2026 order: 'Justice Alito, with whom Justice Thomas joins, dissenting. (Detached Opinion)'. Exactly those two; Gorsuch not noted. The dissent was a written opinion rather than a bare notation.",
+        "claim": "Justices Alito and Thomas (possibly Gorsuch) will note they would grant; a denial carries noted dissents.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: response requested Oct 6 2026 (already entered when the document was written, as it discloses); 'referred to the Court' Dec 15 2026.",
+        "claim": "Justice Kagan will request a response and, once briefing is in, refer the application to the full Court (about 85%) rather than deny in chambers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: State of Iowa amicus Oct 7; Independent Council on Women's Sports Oct 8; two more Oct 9. outcome interim_signals amicus_briefs 4.",
+        "claim": "At least one amicus entry will appear inside the response window, from a coalition of States, a women's-sports organization, or both.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: supplemental briefing ran Nov 3 through Dec 7 2026 and the application was denied Dec 15 2026; outcome resolved_at 2026-12-15.",
+        "claim": "Disposition will come in the second half of October or the first days of November, before the mid-November wrestling season.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:50:33.074457Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "While state-mandated Ten Commandments displays in public-school classrooms raise a high-salience Establishment Clause question (testing Stone v. Graham after Kennedy v. Bremerton), Dier v. Landry itself was an auxiliary third-in-line petition from an unopposed Fifth Circuit summary affirmance of a without-prejudice threshold ripeness dismissal in a single teacher's suit omitting his local school governing board. It drew zero amicus briefs and was summarily denied on its first conference without recorded dissent or separate writing, producing no doctrinal or practical shift."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": -28.23644027364664,
+  "case_id": "scotus/9026000256",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.28,
+        "score": -0.07571320331921153
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.62,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.055,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.009,
+          "Kagan": 0.004,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.0008,
+          "Sotomayor": 0.012,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.07571320331921153,
+    "total": -0.07571320331921153
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:55:42.571455Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-26 (18 days prior to the 2026-12-14 denial order) while the petition was genuinely pending for the 2026-12-11 Conference. Audited retrieval_log.json (result_capture_coverage = 0.28125; timestamps 2026-11-26T14:34Z-14:38Z), retrieval.md, and prose: calls covered provisioned record files, statpack tables, corpus lookups for open companions 25-1360 and 26-257 and Stone v. Graham, the petitioner's 2026-11-24 reply brief PDF and official companion HTML dockets on supremecourt.gov, and CourtListener checks on CA8/CA11 Ten Commandments litigation (Stinson argued 2026-09-22); no data/qp-topics/ paths were accessed and no outcome material existed at run time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' (actual_granted = 0) and snapshot 2026-12-14.json records 'Dec 14 2026: Petition DENIED.'",
+        "claim": "The Court will deny Dier's petition for certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and snapshot 2026-12-14.json carries a bare 'Petition DENIED.' entry with no separate opinion or noted dissent.",
+        "claim": "The denial order will issue without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No further distribution occurred; the petition was denied out of its first conference on December 14, 2026 (outcome.json signals.distribution_count = 1).",
+        "claim": "The petition will record one further distribution after December 11 as the Justices consider it alongside Nathan and Roake.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null and snapshot 2026-12-14.json records no CVSG order.",
+        "claim": "The Court will make no call for the U.S. Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied (actual_granted = 0), so neither the post-hold vacate-and-remand route nor plenary argument on Question Presented 1 was tested.",
+        "claim": "If the Court grants review in Dier, the likeliest route is a post-hold vacate-and-remand order after a related ruling, and if instead set for plenary argument the Court will take Question Presented 1 (ripeness).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261126T141900Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:55:42.571455Z"
+  },
+  "reasoning_quality": 0.58,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

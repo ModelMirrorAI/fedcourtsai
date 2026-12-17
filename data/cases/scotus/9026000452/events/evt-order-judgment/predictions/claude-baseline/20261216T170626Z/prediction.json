@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "First merits ruling on whether States may ban magazines over ten rounds; governs laws in roughly a dozen States and resolves an en banc CA3/CA9 split.",
+  "big_case_score": 0.9,
+  "case_id": "scotus/9026000452",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.15,
+        "Barrett": 0.13,
+        "Gorsuch": 0.11,
+        "Jackson": 0.02,
+        "Kagan": 0.03,
+        "Kavanaugh": 0.17,
+        "Roberts": 0.15,
+        "Sotomayor": 0.02,
+        "Thomas": 0.16,
+        "per-curiam": 0.06
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.35,
+        "Barrett": 0.45,
+        "Gorsuch": 0.3,
+        "Jackson": 0.5,
+        "Kagan": 0.3,
+        "Kavanaugh": 0.4,
+        "Roberts": 0.1,
+        "Sotomayor": 0.45,
+        "Thomas": 0.45
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.36
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "state",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-17",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-16",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-16T17:25:02.741118Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-16.json",
+  "judgment": "affirmed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.36,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v28",
+    "pipeline_sha": "20c3fcd4136a4ffa9ad683e1604ec1605da41992",
+    "stamped_at": "2026-12-16T17:25:02.741118Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261216T170626Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that detachable magazines holding more than ten rounds are 'Arms' (not unprotected accoutrements) because they are integral to the operation of common semiautomatic firearms, and that a flat possession ban on them fails at the historical-tradition step because, under Heller and Bruen as applied in the Court's AR-15 decision (Khaya v. Cook County / Grant v. Higgins), there is no tradition of prohibiting arms that are in common use by law-abiding citizens for lawful purposes; the State's gunpowder-storage and Bowie-knife/carry-restriction analogues are rejected as not relevantly similar to a possession ban."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a categorical rule reaching beyond New Jersey's statute: a government may not prohibit law-abiding citizens from possessing magazines of the capacities that come standard with commonly owned firearms, so that every State's ten-round possession ban falls with New Jersey's; the opinion expressly reserves, rather than decides, limits at much higher capacities (e.g., drums) and non-prohibitory regulation such as licensing, sale or carry conditions."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

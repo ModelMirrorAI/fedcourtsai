@@ -1,0 +1,9 @@
+{
+  "case_id": "scotus/9026000096",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {"category": "provisioning", "severity": "info", "event_id": "evt-order-judgment", "message": "record/documents/decision-below.txt carries only the 2026-04-21 order denying rehearing en banc with its dissents and statements (cluster 10846227); the 2025-08-22 panel opinion (cluster 10658688, 153 F.4th 748) that the petition asks the Court to review was not staged, though lower-court-docket.txt lists it."}
+  ]
+}

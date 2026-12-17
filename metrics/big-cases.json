@@ -1,12 +1,12 @@
 {
-  "cases": 494,
-  "cases_at_court_next_conference": 33,
+  "cases": 495,
+  "cases_at_court_next_conference": 36,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 457,
+      "cases": 458,
       "n": 3
     },
     {
@@ -18,18 +18,18 @@
       "n": 1
     }
   ],
-  "current_reads": 1479,
+  "current_reads": 1482,
   "declared_no_view": 27,
   "frozen_process": {
     "digests": [
-      "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
-      "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+      "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+      "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
       "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
-      "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
-      "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
-      "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81"
+      "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+      "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+      "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153"
     ],
-    "since": "2026-12-10T23:42:00Z",
+    "since": "2026-12-15T22:41:10Z",
     "windows": [
       {
         "closes": "2026-10-11T12:00:00Z",
@@ -448,7 +448,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-15T22:41:10Z",
         "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
         "label": "proc-v27",
         "opens": "2026-12-10T23:42:00Z",
@@ -461,6 +461,14 @@
         "label": "proc-v27",
         "opens": "2026-12-10T23:42:00Z",
         "predictor_id": "gemini-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+        "label": "proc-v28",
+        "opens": "2026-12-15T22:41:10Z",
+        "predictor_id": "codex-baseline",
         "revoked_at": null
       }
     ]
@@ -483,7 +491,7 @@
     "leakage_note": "A leakage-flagged read is worse here than on a board that drops it. A stakes read is partly a read of the disposition, so a predictor that saw its own outcome may have read the stakes off it too \u2014 and on this board that cell is not one point inside a coefficient, it is the published number. Every read and every row carries `leakage_suspected`, set where any committed grading of that run recorded the bit. Read a marked row as evidence about the cell, not about the case. The **row** mark is moment-scoped like every other row figure: it covers the reads the row publishes, so a flagged read on an earlier moment leaves the row unmarked while staying visible, and marked, under its own event.",
     "no_time_series": "The committed ledger spans a boundary at which `big_case_score` became required with an explicit null escape (`docs/freeze-record.md`). Cells either side of it are two populations \u2014 the ask changed, so which cells carry a read changed with it \u2014 and **this build spans it**, so the board publishes no trend and no history. Nor is a movement between two consecutive builds a measurement: a row's mean, `n` and rank also move when its `moment` does, which is the **docket** advancing and the whole panel switching question at once, not a predictor changing its mind. A movement across any of these boundaries measures nothing.",
     "population": "Every case in the committed ledger carrying at least one **in-scope** scored read on its current moment, pending and decided alike. `cases_without_score` counts the predicted cases whose in-scope reads carry no number at all and which are therefore absent \u2014 including a case whose current moment drew only declining reads whilst an earlier moment carried scores, which are history here and never promoted back into a row. The list is the predictions', never the corpus's \u2014 and the predictions' list is the salience gate's deliberately non-representative selection (`docs/salience.md`), so the board inherits that gate and is **not** a sample of the docket or of any conference. `status` says only whether a committed `outcome.json` sits on the case's predicted events: `pending` means the ledger records no outcome, which is not a statement about what the Court has done.",
-    "process_label": "proc-v27",
+    "process_label": "proc-v28",
     "rank_resolution": "The `#` column is a coarse band, never an ordering. Neighbouring rows sit far closer together than the predictors inside a single row sit to each other, so the difference between two adjacent ranks is smaller than the disagreement the ranks are built from. `median_adjacent_gap` and `median_score_range` are published beside each other so that comparison can be made rather than assumed. The moment-first collapse sharpens this rather than settling it: each row is one moment, so a row's mean **is** comparable across its own predictors, but two rows on different moments are not comparable to each other and the `#` column orders across moments anyway. The panel reads stakes systematically higher at later moments, so a row's position reflects which question its panel answered as well as how big its case is.",
     "reading_rule": "A stakes read is neither scored nor ranked: it resolves against nothing, so no **stakes** figure here is an accuracy, a calibration or an ordering of predictors, and none may be quoted as one. The per-cell `probability` carried beside it **is** a forecast \u2014 the cell's raw value, unstratified, unexcluded and unscored \u2014 and it is not a claimable one either; scored forecast performance lives on the leaderboard and nowhere else. Like the leaderboard's big-case views, this board reads the ledger directly, so neither the forward-claim exclusion nor the leakage exclusion applies; it is wider still than those, since it also reads cells no judge has graded and every process version. A wider population than the scored boards, deliberately, and a caveat that has to travel with a quoted number. The mean is a panel opinion about which cases matter, and it says nothing about how likely any of them is to be granted.",
     "schedule_rule": "`schedule` and `scheduled` are joined by case id from the committed `data/schedule/schedule.json`, which the live poll writes from what each pending public docket's entries name: the conference its newest 'DISTRIBUTED for Conference of ...' entry names while it is undecided, the day its newest 'SET FOR ARGUMENT on ...' entry names while a granted case awaits decision and has not been argued on or after that day, and the newest stated response deadline while the docket is undecided and no response or waiver has followed it. `schedule` lists each such date still ahead on the day the schedule was built, earliest first; `scheduled` is its conference entry alone, or null. The row carries no build day, so the board moves only when a case's date does; a reader rendering on a later day drops a date that has since passed rather than show it as upcoming. A schedule moves on every relist, reschedule and extension, so the fields are display-only and never a ledger record: nothing predicts, evaluates or scores on them, and no cell is provisioned with them. Above the rows, `court_next_conference` is that schedule's own court-wide field, the first conference on or after the day the schedule was built in the Court's published case distribution schedule, set whether or not any case on the board is distributed for it, and null where the schedule carries none; `cases_at_court_next_conference` counts the rows whose `scheduled` conference is that day: the board's rows distributed for it so far, not the Court's conference list, since a case off the board is not counted and a relisted case joins only once its redistribution is docketed. Both follow the same reader rule: a day that has since passed is dropped, not shown as upcoming.",
@@ -4219,12 +4227,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.9,
       "score_min": 0.8,
@@ -13901,12 +13904,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.78,
       "score_min": 0.65,
@@ -19839,7 +19837,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a458.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-brief-response-disposition",
           "reads": [
             {
@@ -19885,11 +19883,11 @@
               "run_id": "20261015T142602Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -19935,11 +19933,11 @@
               "run_id": "20261007T142810Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         },
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-order-response-requested-disposition",
           "reads": [
             {
@@ -19985,7 +19983,7 @@
               "run_id": "20261007T142810Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-15",
           "title": "K.M.K., By Her Next Friend and Mother, Stephanie Lynne Brown v. Washington Interscholastic Activities Association, et al."
         }
       ],
@@ -20013,7 +20011,7 @@
       "score_min": 0.55,
       "score_range": 0.24,
       "short_caption": "K.M.K. v. Washington Interscholastic Activities Association",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -24327,8 +24325,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.7,
       "score_min": 0.55,
       "score_range": 0.15,
@@ -26749,12 +26755,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.64,
       "score_min": 0.5,
@@ -28690,12 +28691,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-15",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.68,
       "score_min": 0.48,
@@ -31722,8 +31718,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.66,
       "score_min": 0.4,
       "score_range": 0.26,
@@ -35283,8 +35287,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.65,
       "score_min": 0.3,
       "score_range": 0.35,
@@ -70107,6 +70119,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Gupta",
+      "caption": "Anesh Gupta v. Walt Disney Company, et al.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000859",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se stay application against a vexatious-litigant filing injunction; no stakes beyond the applicant.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        },
+        {
+          "big_case_rationale": "The scope of filing restrictions matters for access to federal courts, but this stay would directly affect one litigant's ability to pursue related claims in one division.",
+          "big_case_score": 0.12,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        },
+        {
+          "big_case_rationale": "Pro se stay application challenging a single-division vexatious-litigant pre-filing injunction arising out of two decades of personal employment and immigration litigation, with negligible broader doctrinal or public impact.",
+          "big_case_score": 0.04,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261216T030317Z"
+        }
+      ],
+      "docket_id": 9526000859,
+      "docket_number": "26A859",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a859.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se stay application against a vexatious-litigant filing injunction; no stakes beyond the applicant.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/claude-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/claude-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261216T030317Z"
+            },
+            {
+              "big_case_rationale": "The scope of filing restrictions matters for access to federal courts, but this stay would directly affect one litigant's ability to pursue related claims in one division.",
+              "big_case_score": 0.12,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/codex-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/codex-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.003,
+              "run_id": "20261216T030317Z"
+            },
+            {
+              "big_case_rationale": "Pro se stay application challenging a single-division vexatious-litigant pre-filing injunction arising out of two decades of personal employment and immigration litigation, with negligible broader doctrinal or public impact.",
+              "big_case_score": 0.04,
+              "cell_path": "data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/gemini-baseline/20261216T030317Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000859/events/evt-motion-disposition/predictions/gemini-baseline/20261216T030317Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.005,
+              "run_id": "20261216T030317Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Anesh Gupta v. Walt Disney Company, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0633,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-04",
+      "n": 3,
+      "other_party": "Walt Disney",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Gupta gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Gupta does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.12,
+      "score_min": 0.03,
+      "score_range": 0.09,
+      "short_caption": "Gupta v. Walt Disney",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Sanders",
       "caption": "Leslie Sanders v. City of Long Beach, California",
       "caption_event_id": "evt-petition-disposition",
@@ -73896,5 +74026,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1443
+  "scored_reads": 1446
 }

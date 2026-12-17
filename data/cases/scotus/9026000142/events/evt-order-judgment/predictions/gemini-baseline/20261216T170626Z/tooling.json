@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "CourtListener read_document recovered Senior Judge Chin's full en banc concurrence (opinion_id 11552682) omitted by petition.txt's 150k-char cap",
+    "Provisioned related/26-141.json and fedcourts query immediately confirmed companion petition 26-141 was held when 26-142 was granted",
+    "statpack.md merits and per-Justice vote tables gave clean strictly-prior baselines"
+  ],
+  "gaps": [
+    "A filter on fedcourts query for parsed merits_judgment values (e.g. --merits-judgment reversed/vacated/affirmed) would make retrieving resolved merits priors by judgment label faster"
+  ],
+  "notes": "All provisioned cert-stage filings and lower-court opinions were clean and legible; CourtListener opinion IDs listed in lower-court-docket.txt made retrieving the truncated en banc concurrences seamless."
+}

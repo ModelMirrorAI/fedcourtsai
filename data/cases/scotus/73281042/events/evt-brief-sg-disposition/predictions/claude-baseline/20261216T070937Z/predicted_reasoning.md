@@ -1,0 +1,10 @@
+# Forecast — No. 25-1002, Saadeh v. New Jersey State Bar Association
+
+The docket shows two distributions (conferences of 4/2/2026 and 6/18/2026), a CVSG (June 22, 2026) and the Solicitor General's invited brief (Nov. 24, 2026) recommending summary reversal.
+
+- **Disposition.** The Court will grant the petition in some form (about 84%). The most likely single outcome is a per curiam summary reversal or vacatur of the Appellate Division's First Amendment holding, with a remand for the state-law questions that court left open. A plenary grant is nearly as likely; a denial is the minority outcome (about 15%).
+- **Further distributions.** The petition will be distributed at least once more, for a January 2027 conference, and will then be relisted one or more times (most likely two to four) while a per curiam and any dissent are written, or relisted once before a plenary grant.
+- **CVSG.** Already issued; none further.
+- **Question presented.** If the Court acts, it takes the expressive-association question essentially as the Solicitor General reframed it: whether a private bar association has a First Amendment right to use race- and sex-based quotas for board seats in alleged violation of state antidiscrimination law. If granted, the likely ground is that Dale does not apply because barring quotas forces no unwanted member or leader on the association and quota-setting is conduct, following Hishon, Runyon and Rumsfeld v. FAIR. The Court would say enough on standing to confirm jurisdiction.
+- **Summary route.** Conditional on a grant, a disposition in the cert order itself is slightly likelier than not (55%). No intervening decision supports a plain GVR; the summary route would be a merits per curiam.
+- **Separate writings.** A summary reversal would draw a dissent, most likely from Justice Jackson or Justice Sotomayor, objecting to deciding without briefing and argument or to standing. A denial would likely (60%) draw a dissent or statement, most likely from Justice Thomas or Justice Alito.
