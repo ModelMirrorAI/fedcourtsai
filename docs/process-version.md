@@ -295,8 +295,8 @@ outcomes), so its cells carry digests no SCOTUS cell carries, under a label of
 the slice's own that opens counting windows of its own. That is what keeps a
 slice from moving a SCOTUS figure: switching one on re-blesses no SCOTUS
 digest, and a SCOTUS window never holds a slice cell. Two slices never share a
-label, so they never pool either. One slice process is registered, the
-`ai-watchlist` slice's under `ai-watchlist-v1`. A slice's first label is
+label, so they never pool either. One slice is registered, the `ai-watchlist`
+slice, whose labels run from `ai-watchlist-v1`. A slice's first label is
 registered in the change that switches the slice on, with a dated
 freeze-record entry like any other label.
 

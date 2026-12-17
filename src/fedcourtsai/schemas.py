@@ -5551,6 +5551,20 @@ class EngineMeanReference(_Strict):
     forecasts are not independent draws, so a gain likely understates what
     independent forecasters would give and the absence of one may reflect
     shared information.
+
+    On a **merits** stage block the binary target is the disturbed judgment and
+    ``probability`` is P(disturbed), so ``grants`` counts disturbed judgments.
+    There the reference also carries a vote line: on each of its events whose
+    outcome holds a complete vote record, the reference calls for each Justice
+    the vote value that more than half of the engines called, and makes no call
+    where no value has that majority. It is scored by the participating-bench
+    rule every engine's vote block is scored by, so a Justice with no call is a
+    miss. The vote line needs three or more engines: with two a majority is
+    both, and its hits are a subset of each engine's own. From three a majority
+    call is not bounded by its members' accuracy in either direction, so it too
+    is read against the best single engine (``engine_vote_accuracy``). An event
+    on which an engine's qualifying gradings name more than one scored run has
+    no single ballot for that engine and is outside the vote line.
     """
 
     events: int = Field(
@@ -5560,7 +5574,8 @@ class EngineMeanReference(_Strict):
     )
     grants: int = Field(
         ge=0,
-        description="Events among `events` whose binary target (`Outcome.actual_granted`) is 1",
+        description="Events among `events` whose binary target (`Outcome.actual_granted`) is 1: "
+        "grants on a cert population, disturbed judgments on a merits stage block",
     )
     grants_forecast: float = Field(
         ge=0.0, description="The sum of the reference forecast over `events`"
@@ -5575,6 +5590,42 @@ class EngineMeanReference(_Strict):
         description="Each paired engine's own per-event Brier over the same `events`, by "
         "`predictor_id`: the figures `brier` is read against, the lowest of them first of all",
     )
+    vote_events: int | None = Field(
+        default=None,
+        ge=1,
+        description="Merits stage blocks with three or more engines only: the events among "
+        "`events` whose outcome carries a complete vote record and on which each engine's "
+        "qualifying gradings name one scored run, which the vote line is over; omitted "
+        "elsewhere and while there is none",
+    )
+    vote_accuracy: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description="Mean, over `vote_events`, of the participating-bench vote accuracy of the "
+        "majority call: for each Justice the vote value more than half of the engines called, "
+        "a Justice with no such value counting as a miss",
+    )
+    engine_vote_accuracy: dict[str, Annotated[float, Field(ge=0.0, le=1.0)]] | None = Field(
+        default=None,
+        description="Each paired engine's own mean participating-bench vote accuracy over the "
+        "same `vote_events`, by `predictor_id`: the figures `vote_accuracy` is read against, "
+        "the highest of them first of all",
+    )
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_vote_line(self, handler: SerializerFunctionWrapHandler) -> Any:
+        """Drop the vote line's three fields while the reference carries none.
+
+        All three key on ``vote_events``: the line is present or absent as a
+        whole, and a ``vote_accuracy`` of 0.0 is a figure, not an empty field.
+        """
+        return _omit_empty(
+            handler(self),
+            vote_events=self.vote_events,
+            vote_accuracy=self.vote_events,
+            engine_vote_accuracy=self.vote_events,
+        )
 
 
 class AmicusLineReference(_Strict):
@@ -5698,9 +5749,10 @@ class PairedEvents(_Strict):
     engine_mean: EngineMeanReference | None = Field(
         default=None,
         description="The mean of the engines' probabilities on the paired events, as an "
-        "unranked reference line (see EngineMeanReference). Cert populations with two or "
-        "more engines only; omitted otherwise, and while no paired event carries outcome "
-        "facts for every engine",
+        "unranked reference line (see EngineMeanReference). Cert populations and merits "
+        "stage blocks with two or more engines only; omitted otherwise, and while no paired "
+        "event carries, for every engine, the outcome facts of a cert cell or the scored "
+        "prediction and outcome of a merits cell",
     )
 
     amicus_line: AmicusLineReference | None = Field(
@@ -18451,7 +18503,16 @@ class ContestReconciliation(_Strict):
         "angle bracket, square bracket, backtick, URL or emphasis mark, so it cannot "
         "carry markup or a link",
     )
-    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+    asks: int = Field(
+        default=1,
+        ge=1,
+        le=2,
+        description="How many times the request was sent: 2 where a first response was "
+        "refused for its shape and this reading is the second",
+    )
+    usage: CaseSummaryUsage = Field(
+        description="Token usage and estimated cost, summed over the request's asks"
+    )
 
     @model_validator(mode="after")
     def _rationale_is_plain(self) -> Self:
@@ -18464,9 +18525,10 @@ class ContestRefusal(_Strict):
     """One response the harness would not write as a reconciliation.
 
     Kept so the same request is not sent again: a refused digest is not called
-    until the prompt, the model, the question's row or the forecast changes.
-    Its question carries no number meanwhile, which is the signal for a person
-    to read the row.
+    until the prompt, the model, the question's row or the forecast changes,
+    except that a response refused for its shape is asked for a second time.
+    Its question carries no number meanwhile, which once the refusal is final
+    is the signal for a person to read the row.
     """
 
     question_id: str = Field(pattern=_CONTEST_ID)
@@ -18488,7 +18550,18 @@ class ContestRefusal(_Strict):
         "`no-dependence-on-the-judgment`: its two conditionals were equal, so the "
         "predictor's forecast would not have moved the number at all"
     )
-    usage: CaseSummaryUsage = Field(description="The call's token usage and estimated cost")
+    asks: int = Field(
+        default=1,
+        ge=1,
+        le=2,
+        description="How many times this request was sent and refused. A response that is "
+        "not the object asked for, or whose rationale is off the contract, is asked for "
+        "once more, in the same run where the run's cap and clock allow and at the next "
+        "run otherwise; any other refusal is final at one",
+    )
+    usage: CaseSummaryUsage = Field(
+        description="Token usage and estimated cost, summed over the request's asks"
+    )
 
 
 class ContestReconciliations(_Strict):

@@ -85,9 +85,10 @@ method work behind them:
    vote, authorship and writing records stamped as opinions issue, since every
    Justice-level figure rests on them.
 2. **The end-of-Term merits release.** What the merits part leads with, and in
-   what order its evidence is read, is owed a dated entry in
+   what order its evidence is read, is registered in a dated entry in
    [freeze-record.md](freeze-record.md), written while most of the merits
-   docket is still undecided; no entry exists yet. The items
+   docket was still undecided, and restated at the head of
+   [release-ot2026-merits.md](release-ot2026-merits.md). The items
    [release-ot2026-merits.md](release-ot2026-merits.md) lists as owed are
    closed before publication, each by the deadline that document gives it.
 3. **Evidence below the outcome.** Whether the Court affirms or reverses is
@@ -108,6 +109,13 @@ The watchlist's unbuilt parts under milestone 2 (the appeal stage, a listed
 case at the Supreme Court, and forecasts in the feed) rank after these four.
 The mid-Term release reads the ledger as it stands and needs none of the
 scaling steps.
+
+The cert stage is narrowed over the same period: the salience gate's
+capacity is 6 petitions a regular conference and 12 the long conference
+([salience.md](salience.md), *Capacity `N`*), half of what milestone 1 was
+reached at. The merits stream sits outside that gate, so the narrowing
+removes no merits forecast, and the interim reserve is a quota of its own
+beside the capacity.
 
 The reason for holding is that scale would not add to what the merits part of
 that release can say, and that part carries the evidence item 3 describes.
@@ -279,7 +287,8 @@ What the step adds:
 - **The AI-cases feed before any forecast.** The feed carries new filings and
   rulings on watchlist dockets, with links to the public record; forecasts are
   added from the district moments' switch-on day. The feed is live and the
-  district stage is registered under the slice's label `ai-watchlist-v1`, with
+  district stage is registered under the slice's own labels, from
+  `ai-watchlist-v1`, with
   its moments switched on from the day `TRIAL_SWITCH_ON` names
   (`pipeline/moments.py`); apart from the slice's forecast and grading cells,
   the step's model spend is the ruling summaries, a few cents each.

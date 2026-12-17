@@ -26440,3 +26440,584 @@ freeze commit is recorded here.
     does not show the edit worked: the unedited prompt ran more than
     100 cells in a row without one into mid-November. One such flag is the informative
     outcome and is read as the earlier rate continuing.
+- **Readings the `proc-v28` entry owes, recorded 2026-12-15.** No rule moves
+  here. The `proc-v28` entry (dated 2026-12-14), carried to `main` by
+  `promotion/2026-12-15` (merge `bcff31720`, registry stamped by
+  `46fd3bb71`) and tagged `prereg/proc-v28`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure of the `proc-v27` Codex window is
+  quoted outside the committed board. That entry is not otherwise edited.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `46fd3bb71` (`2026-12-15T22:42:07Z`).
+
+  **`proc-v28` closes `proc-v27`'s `codex-baseline` window.** `uv run
+  fedcourts successor-disclosures --closed proc-v27 --successor proc-v28`
+  prints:
+
+  ```
+  successor proc-v28 closes proc-v27 at 2026-12-15T22:41:10+00:00
+    closed proc-v27 codex-baseline: 18 counted event(s) — 0 resolved, 18 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+  ```
+
+  At the stamped instant, `2026-12-15T22:41:10Z`, the closed `proc-v27`
+  `codex-baseline` window holds 18 counted events, none of them resolved at
+  the close and 18 pending. The window was open for under five days, from
+  `2026-12-10T23:42:00Z`. As the `proc-v28` entry says, the split-event line
+  prints 0 whatever happened and is not a count of mixed-model events. The
+  figure that counts them is the 18 events pending at the close: each holds
+  no committed outcome at this read, and its counted Codex forecast is a
+  `gpt-6.2-astra` one beside claude and gemini cells whose windows stay
+  open. A later `codex-baseline` cell on one of them would run
+  `gpt-6.3-astra` and count in no window. No line prints for
+  `claude-baseline` or `gemini-baseline`, whose `proc-v27` windows carry no
+  close.
+
+  No judge line prints: the line counts gradings of the closed window's
+  cells, and none of its 18 events has resolved, so none of those cells has
+  been graded. An evaluator digest records and never partitions, so the
+  absence says nothing about the three judge digests the label moved.
+
+  No successor-counted line prints either: no commit followed the registry
+  stamp on `main` at this read, so no cell stamped with the `proc-v28` Codex
+  digest is committed. The reverse case the `proc-v28` entry names, the
+  successor-counted line's four buckets, is therefore unobservable at this
+  read rather than zero, and is not discharged here: a later dated entry
+  quotes the same command once `proc-v28` `codex-baseline` cells have landed
+  on `main`.
+- **`ai-watchlist-v2`, the AI-watchlist slice's Codex pair moves to
+  `gpt-6.3-astra`, and its evaluate prompt asks for the judge's retrieval
+  note every run; recorded 2026-12-16.** Carried to `main` by the promotion
+  tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`), to be tagged **`prereg/ai-watchlist-v2`**. The
+  slice's second label, registered under the merge-stamped rule, so its
+  counting instant, its four bless moments and the two window edges it moves
+  (one close, one open) are the carrying merge's committer time. It is the
+  later label the `proc-v28` entry left to the slice. No SCOTUS digest,
+  label, window or counting instant moves, no harness boundary is registered
+  here, no committed prediction or grading is re-stamped, no window is
+  revoked, and no scored value is recomputed.
+
+  **What changes.**
+  - *The slice's Codex pair's model.* `codex-trial` and `codex-trial-judge`
+    no longer name a model in the registries, so both run the codex engine's
+    default, `gpt-6.3-astra`, as `codex-baseline` and `codex-judge` have
+    since `proc-v28`. No registered actor names a model of its own after
+    this. The engine default, its rate row and the Codex CLI pin (0.177.4)
+    are `proc-v28`'s and do not move here. No committed `codex-trial` cell
+    ran on that pin, though: at the read below, the `usage.json` records of
+    the 22 committed cells carry `engine_version` 0.172.0 (20 cells) and
+    0.174.0 (2 cells), so the slice's Codex predictor changes model and CLI
+    release together across this label, as `codex-baseline` did across
+    `proc-v28`.
+  - *The trial evaluate prompt's retrieval paragraph.*
+    `.github/prompts/evaluate-trial.md` asks for `retrieval.md` "every run,
+    whether or not you looked anything up" and says of a run that consulted
+    nothing beyond the provisioned inputs that "the file is still owed", the
+    wording `proc-v28` gave the SCOTUS evaluate prompt. The paragraph asked
+    for the file before; the edit says what an empty lookup owes. All three
+    trial judges read the prompt, so all three judge digests move.
+  - *Unchanged.* The trial predict prompt, the tool manifest, the claude and
+    gemini trial predictors, the slice's moments and resolver rules, and the
+    planning rates.
+
+  **Why.** The maintainer moved the Codex pair to `gpt-6.3-astra` at
+  `proc-v28`, and a promotion carries one new label, so the slice's Codex
+  actors were held on `gpt-6.2-astra` until a label of their own. This is
+  that label. The prompt edit rides it so the slice's judges are asked for
+  the note in the words the SCOTUS judges are, at a label that moves a judge
+  digest anyway. No score motivates either change.
+
+  **Pre-registered.** No direction of skill movement is predicted for
+  `codex-trial`. Across this label it changes model and CLI release
+  together (`gpt-6.2-astra` on 0.172.0 and 0.174.0 in the closing window,
+  `gpt-6.3-astra` on 0.177.4 in the opening one), so a movement between its
+  windows is not split between them. `claude-trial` and `gemini-trial` do
+  not change, and their
+  `ai-watchlist-v1` windows stay open across this label's instant: from it
+  on, a cell of theirs is stamped `ai-watchlist-v2`, the slice's current
+  label, and counts in the window named `ai-watchlist-v1` that holds its
+  digest. An event open at the instant keeps the `codex-trial` forecast it
+  has: the `ai-watchlist-v1` Codex window closes and is not revoked, so
+  nothing is re-owed, and that event's counted Codex cell is a
+  `gpt-6.2-astra` one, on an earlier CLI release, beside claude and gemini
+  cells of the same days. No movement in any grade is predicted either. An
+  evaluator digest records and never partitions, and at the read below the
+  three `ai-watchlist-v1` judge digests hold no grading, so no per-rubric
+  reading spans this label. The reworded paragraph was not run before
+  registration and the wording it replaces never ran on a trial grading, so
+  the label can show that a trial judge writes the note and cannot show an
+  effect of the rewording. When the open events resolve, their
+  `gpt-6.2-astra` `codex-trial` forecasts are graded by a `gpt-6.3-astra`
+  `codex-trial-judge`, while the claude and gemini forecasts meet judges of
+  their own model generation; that touches the judge-authored grades
+  (`reasoning_quality`, `predicted_reasoning_quality`, and a claim a judge
+  grades) and no mechanical score. The slice has no skill-over-base-rate
+  figure and no published board reads it, so the label moves no published
+  number.
+
+  **What is not verified at registration.** No slice cell has run on
+  `gpt-6.3-astra`. The model is served to the pinned CLI under the
+  production sign-in for the SCOTUS docket: at `origin/main` `cacabe758`
+  the one committed `proc-v28` `codex-baseline` cell
+  (`scotus/9526000859`, `evt-motion-disposition`, run `20261216T030317Z`)
+  lists `gpt-6.3-astra` alone in `served_models` with `engine_version`
+  `0.177.4`. That a `codex-trial` cell is served it is owed to the first
+  such cell after the carrying merge. No trial rehearsal was run on this
+  change. Two effect checks the `proc-v28` entry carries for the slice, that
+  the first `codex-trial` cell after its merge lists `gpt-6.2-astra` alone
+  and that its `retrieval_log.json` on 0.177.4 holds tool calls, are
+  observable only if a `codex-trial` cell runs between that merge and this
+  label's; if none does, they are unobservable rather than failed, and the
+  retrieval-log check below is the first read of a slice rollout on 0.177.4.
+
+  **What it costs.** The rate does not move and the planning rates are not
+  edited.
+
+  **The registration.** `uv run fedcourts register-process --population
+  ai-watchlist --label ai-watchlist-v2` was run on 2026-12-16 over `staging`
+  at `f17021924`, with `proc-v28` stamped. Four digests move.
+
+  | Actor | Before | `ai-watchlist-v2` |
+  | --- | --- | --- |
+  | `claude-trial` | `sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595` (`ai-watchlist-v1`) | unchanged (carried) |
+  | `codex-trial` | `sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3` (`ai-watchlist-v1`) | `sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192` (new) |
+  | `gemini-trial` | `sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6` (`ai-watchlist-v1`) | unchanged (carried) |
+  | `claude-trial-judge` | `sha256:a13a262f8efeece0faf5e8f1909f2f38dcd2da55eb2fa3d5b911a57ed01bb0ba` (`ai-watchlist-v1`) | `sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9` (new) |
+  | `codex-trial-judge` | `sha256:e2a74c7a57a3a95476fa3f19f6786119c39c496da72f556f097834817ca428d1` (`ai-watchlist-v1`) | `sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077` (new) |
+  | `gemini-trial-judge` | `sha256:656e90b9930605ab0c0841cdf0ee7ad4907f0512f57d2daaef57a0678ccd8cb7` (`ai-watchlist-v1`) | `sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3` (new) |
+
+  **What was made under the retiring digests.** At `origin/main`
+  `cacabe758` (`2026-12-16T03:24:33Z`), 22 committed files under
+  `data/cases` name the `ai-watchlist-v1` `codex-trial` digest: 22
+  `prediction.json` records on 22 events, each naming `gpt-6.2-astra`, and
+  none of those events holds a committed outcome. Those cells, and any made
+  between that read and this label's instant, count in the
+  `ai-watchlist-v1` Codex window. At the same read, no committed file names
+  any of the three retiring trial judge digests: no trial event had
+  resolved, so no trial grading existed. A trial event graded between that
+  read and this label's instant would change that, so the follow-up entry
+  below counts the three retiring judge digests again at the stamped
+  instant.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the four
+  digests this label blesses, and **6029** files there carry a
+  `process_version` stamp.
+
+  **Windows** (`COUNTING_WINDOWS`, once the carrying merge stamps them):
+
+  | Predictor | Label | Opens | Closes |
+  | --- | --- | --- | --- |
+  | `claude-trial` (`2f022331…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | open (unchanged) |
+  | `codex-trial` (`db9f38bd…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | this label's instant (was open) |
+  | `gemini-trial` (`18ea23c9…`) | `ai-watchlist-v1` | `2026-11-23T20:38:50Z` | open (unchanged) |
+  | `codex-trial` (`25263792…`) | `ai-watchlist-v2` | this label's instant | open (new) |
+
+  The registry holds 59 windows where it held 58, four of them the
+  `ai-watchlist` slice's. The SCOTUS docket's 55 are untouched.
+
+  The runnable effect check once it is live:
+  - on `main`, `uv run fedcourts process-digest --all` prints
+    `ai-watchlist-v2` beside all six trial actors (the label a cell is
+    stamped with, not the label that blessed its digest), the four new
+    digests above for `codex-trial` and the three trial judges, the other
+    two byte-equal to the *Before* column, and the six SCOTUS rows as they
+    read before the carrying merge;
+  - `jq '.labels[] | select(.label == "ai-watchlist-v2")'
+    src/fedcourtsai/process_registry.json` on `main` shows the carrying
+    merge's hash and committer time;
+  - on the first `codex-trial` cell after the carrying merge,
+    `prediction.json` carries `"model": "gpt-6.3-astra"` with the digest
+    above and `usage.json` lists `gpt-6.3-astra` alone in `served_models`,
+    and its `retrieval_log.json` holds tool calls;
+  - `uv run fedcourts predict-plan` on `main` after the carrying merge owes
+    no `codex-trial` cell on an event that already holds one;
+  - on the first trial grading, whenever a trial event resolves, each trial
+    judge's cell holds a `retrieval.md`.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  ai-watchlist-v1 --successor ai-watchlist-v2` finds no closed
+  `ai-watchlist-v1` window while the close is pending, so it is run once
+  the carrying merge has stamped the registry, and a dated follow-up entry
+  quotes it, with the count of files naming the three retiring judge
+  digests at the stamped instant, before any `ai-watchlist-v1` Codex window
+  figure is quoted anywhere. Its split-event line will print 0 whatever
+  happened and is not a count of mixed-model events: only `codex-trial`'s
+  window closes, a predictor holds one counted cell an event, and the open
+  claude and gemini windows run beside both Codex windows. The figure that
+  counts them is the closed `ai-watchlist-v1` `codex-trial` line's events
+  pending at its close, each an open event whose counted Codex forecast is
+  a `gpt-6.2-astra` one. The reverse case, an event whose `ai-watchlist-v1`
+  Codex attempt failed or never ran and whose Codex cell is then a later
+  `gpt-6.3-astra` one beside earlier claude and gemini cells, is in the
+  successor-counted line's four buckets, which that entry quotes too.
+- **The cert rank fill is halved, and the interim reserve stops taking cert
+  picks; recorded 2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **fan-out** change: which petitions are selected
+  for a forecast, not what a cell reads or how a forecast is scored. No
+  digest, label, window or counting instant moves, no harness boundary is
+  registered, no committed prediction or grading is de-counted or re-stamped,
+  and no scored value is recomputed. The scorer (`sal-v10`), the floor, the
+  carve-outs, the arrival draw and its rate, and the declared moments are
+  as they were.
+
+  **What changes.**
+  - `salience.per_conference_capacity` goes from 12 to 6 and
+    `salience.long_conference_capacity` from 24 to 12
+    (`config/tracking.yaml`, with the matching defaults in
+    `config.SalienceConfig`).
+  - The interim reserve becomes a quota of its own beside the capacity.
+    `pipeline.salience.plan_cohorts` no longer lowers the latest conference
+    cohort's rank-fill limit by the reserve slots in use, and
+    `unlatch_overselected` recomputes a cohort at its whole capacity, as the
+    live pass now fills it. `salience.interim_reserve_slots` stays 5 and
+    `salience.interim_reserve_age_out_days` stays 180.
+
+  **Why.** Spend. The cert rank fill is the part of the program the capacity
+  prices, and it is the largest single line. The reserve is taken out of the
+  capacity because at a cap of 6 the old rule would have let pending
+  applications take most of a cohort's rank fill.
+
+  **The evidence**, read from the committed ledger at `origin/main`
+  `cacabe758` (`2026-12-16T03:24:33Z`) by ad hoc scripts over `event.yaml`,
+  `prediction.json` and `usage.json`, not by a registered command, and from
+  the corpus blob `627ad01d…` (latest pull 2026-12-16). The windows are a
+  month and a half-month, and the counts are small.
+  - Events first forecast from 2026-11-15 through 2026-12-15, by the earliest
+    `usage.json` stamp under the event: 72 at the cert first distribution,
+    27 at the call for a response, 17 at the first relist, 12 at cert
+    arrival, 5 at the Solicitor General's brief and 3 at the CVSG; 17 at
+    interim arrival and 4 at the interim response-filed moment, each of the
+    4 before that moment's switch-off reached `main`; 15 at the merits
+    moments; and 22 trial events.
+  - Of the 72 first-distribution events, 55 are on petitions that at this
+    read carry no CVSG date, a score under the floor and no arrival event,
+    which is the rank fill as nearly as the stored row shows it; 16 are on
+    petitions that hold an arrival event; and 1 is at or above the floor.
+    The read does not test the federal-petitioner carve-out itself and
+    relies on such a petition holding an arrival event.
+  - By that split the rank fill's share of the first-distribution cost is
+    about 55 of 72, some $555 of the $726.03. A cohort the cap of 12 bound
+    gives up half its fill and a smaller one less, so the change removes at
+    most about half of that, before the later cert moments those petitions
+    would have reached. No expected saving is registered.
+  - Recorded cell cost (`estimated_cost_usd`) on cells stamped from
+    2026-12-01 through `2026-12-16T03:03:17Z`: $1,140.65 over predict cells
+    and $805.27 over evaluate cells, $1,945.92 in all. Of that, $726.03 is
+    on first-distribution events, $286.03 on call-for-response events and
+    $230.77 on first-relist events. Summaries and labeling runs are not in
+    these sums. Where all three predictors ran in that window, a
+    first-distribution event cost $7.48 to forecast on average (42 events),
+    and where all three judges ran, $8.50 to grade (17 events).
+  - The interim reserve has not been the binding limit lately: of the 24
+    substantive applications the corpus holds with a filing date on or after
+    2026-11-01, 22 are selected. So taking the reserve out of the capacity
+    is expected to change which petitions are picked and not how many
+    applications are.
+
+  **What it does not change, and what it leaves behind.** The latch is
+  one-way, so every petition selected under the cap of 12 stays selected,
+  keeps its committed forecasts and is still re-forecast at its later
+  moments and graded. `fedcourts unlatch-overselected`, run dry at the new
+  caps over the blob above, would clear 53 of 158 latched pending petitions
+  across 18 cohorts and retain 105; whether to apply it is the maintainer's
+  choice through `run-repair`, and this entry records no apply.
+
+  **Reading across the change.** A conference cohort first filled by a
+  selection pass after the carrying merge is filled to 6, and one filled
+  before it to 12, less the reserve slots then in use. A count or a share
+  stated over selected petitions, or over the rank fill, names which caps
+  its cohorts were filled under where it spans both. The band rate a cert
+  cell is scored against does not move: it is a property of the petition's
+  band over prior Terms, not of the cap. The cells scored within a band do
+  move: the rank fill orders a band's petitions by score, so after the
+  change they are a narrower top-ranked slice of it. A within-band figure
+  that spans the change therefore names both caps, and a pooled forward
+  figure moves with the band mix, which shifts toward the carve-outs, and is
+  read on the per-band cut (`metrics/README.md`). The gate replay's
+  committed figures (`metrics/salience-replay.json` as written at
+  `d3fdce3ec`) were measured at caps of 12 and 24 and are not re-measured
+  here. A smaller rank fill picks a subset of a larger one's picks in each
+  replayed cohort and leaves the carve-outs alone, so at the new caps the
+  selected count, the rank fill, the selected grants and the recall are at
+  most those figures, the carve-out count is the same, the count of cohorts
+  the cap binds is at least that figure, and the grant rate among the
+  selected is not bounded either way. The selection-recall alarm's
+  threshold (`pipeline.unforecast.RECALL_ALARM_BELOW`, 0.70) was set under
+  the replay's recall at a cap of 12 and is left where it is, so it can now
+  fire on the cap's own cost. Re-setting it waits for a replay at the new
+  caps, and until then a recall alarm is read against this entry.
+
+  **Not in this entry.** Whether the call-for-response and first-relist
+  re-forecasts and the arrival draw continue is a separate choice, and a
+  moment switched off moves the predict prompt and so rides a process label
+  of its own.
+
+- **The end-of-Term merits release: its question, its lead and its order of
+  evidence; recorded 2026-12-16.** A registration of **reporting order and
+  reading rules** only. No predictor or evaluator digest, label, window or
+  counting instant moves, no harness boundary is registered, no committed
+  prediction or grading is de-counted or re-stamped, no scored value is
+  recomputed, and no figure is added to or removed from a board.
+  `docs/release-ot2026-merits.md` restates this entry at its head and is the
+  write-up it binds.
+
+  **Why now.** Which figure a release leads with, chosen after the figures
+  exist, is a forking path. Merits outcomes have begun to arrive, and most
+  of the docket is undecided.
+
+  **What preceded this entry.** Read from the committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`), by listing the event directories and
+  their `outcome.json` files; a count of files, not of counted cells. The
+  tree holds 108 merits events on Supreme Court dockets: 60 at the grant
+  moment (`evt-order-judgment`), 27 briefed (`evt-brief-judgment`) and 21
+  argued (`evt-argument-judgment`). Eleven carry an `outcome.json`:
+  - one forecast case, `scotus/73278510`, decided 2026-12-09 (`reversed`),
+    at all three moments, each holding committed predictions by the three
+    predictors;
+  - eight grant-moment events that hold no committed prediction:
+    `scotus/14557921`, `scotus/62608359`, `scotus/6350889`,
+    `scotus/69779623`, `scotus/72461101`, `scotus/72483576`,
+    `scotus/73265897` and `scotus/73281367`, with decision dates from
+    2018-06-18 to 2026-06-25.
+
+  So this entry follows the outcome of one forecast case and precedes every
+  other. No leaderboard merits block, vote figure, floor, lift, authorship
+  score or grade roll-up was read in writing it.
+
+  **The question.** Do the models' forecasts of the Court's merits decisions
+  carry case-specific information beyond the Court's ordinary alignment, at
+  the level of votes, authorship and grounds?
+
+  **The order of evidence.**
+  1. **The lead.** Per-Justice vote accuracy (`mean_vote_accuracy`) read
+     beside `unanimity_vote_accuracy` and `majority_alignment_vote_accuracy`.
+     The figure the release leads with is `vote_accuracy_lift` over the
+     stronger of those two, with its `vote_events_scored`, read on one cell
+     of the board and no other: the `merits@grant` stage block; the forward
+     stratum, over counted cells, at the board's default process scope,
+     pooled across windows; the paired events (`paired.entries[].forward`),
+     on which every predictor holds a counted, graded forward cell; and
+     every predictor's lift, in the order `claude-baseline`,
+     `codex-baseline`, `gemini-baseline`, each beside its own floors, the
+     stronger floor chosen on each predictor's own gradings as the floors'
+     own entry registers. The predictors are the board's paired set as it
+     stands at the refresh commit the write-up reads: a predictor registered
+     later joins it and narrows the paired events to its own coverage, a
+     retired one has no row and the write-up says so in its place, and the
+     write-up states `paired.predictors` and each predictor's
+     `unpaired_events` beside the lead. `merits@briefed` and `merits@argued`
+     are stated beside the lead on the same cell definition, each block's
+     own `paired.entries[].forward` under the same floor, never pooled with it or with each other and never in
+     its place: the three moments cover largely the same decisions and are
+     not three readings. The lead rests on the two coding-free floors alone.
+     The coded baselines (`alignment_score_brier`,
+     `alignment_vote_accuracy`, each beside the forecasts' figure on its own
+     gradings) are a labelled supplement stated with the
+     `alignment_fit_replay_share` of the fits they read, and are never the
+     floor the lead is read against.
+  2. **Beside it.** The binary judgment claim per moment against the merits
+     base rate, with calibration, as the outcome record and not the
+     headline.
+  3. **Then.** The authorship claims of `merits-v2`, `majority-author` and
+     `separate-writers`, against their strictly-prior baselines. Every merits
+     moment names `merits-v2`, and both claims are scored.
+  4. **Then, graded and not scored.** The forecast-document grade
+     (`predicted_reasoning_quality`) and the `semantic-v1` grades with their
+     availability mask, each under its existing reading rule.
+
+  **Floors.** Each is a count on the stratum the figure is read on, never
+  of cells or gradings. The board counts a decided docket at a moment, so a
+  consolidated decision counts once for each of its dockets, and the
+  write-up states the argued-case count beside a floor once the
+  per-argued-case aggregation it owes exists. Below its floor a figure is
+  quoted as coverage only: the write-up states counts and no accuracy, lift,
+  skill or mean grade. The floors bind what a write-up quotes, not what a
+  board prints.
+  - Vote accuracy, its floors and the lift: 20 `vote_events_scored`.
+  - A coded baseline: 20 `alignment_score_events` or `alignment_vote_events`,
+    each for its own figure.
+  - The binary judgment claim, per moment: 20 `events_scored` on the forward
+    stratum.
+  - An authorship claim: 20 dockets on which the claim resolved and its
+    baseline was defined. No roll-up reports that count yet; it comes with
+    the merits claim-score coverage the write-up owes. No `majority-author`
+    figure is quoted before the census of outcomes masked on decision
+    method that `docs/outcome-decomposition.md` requires.
+  - The forecast-document grade: 10 distinct `cases`, beside the board's own
+    minimum of cells.
+  - The semantic grades: the summary's own minimum of graded units, and 10
+    distinct cases, a count that is owed.
+
+  **If the lead cannot be read.** Where a predictor's `vote_events_scored`
+  is under the floor, or its lift is null because a grading lacks a floor,
+  the write-up says which, for that predictor, in the place its lift would
+  stand. Where that is so for every predictor, the release leads with the
+  coverage census and the outcome record and says in its first paragraph why
+  the vote evidence is not read and how far it falls short.
+
+  **The null result.** For each predictor whose `vote_accuracy_lift` is zero
+  or negative, or whose interval includes zero, the release says so beside
+  that predictor's figure. A lift printed with no interval is stated as not
+  distinguished from zero and takes the same wording. Where that is so for every predictor, the first
+  sentence of the merits part says no predictor's vote forecast beat the
+  stronger floor, before any other merits figure.
+
+  **The interval.** A 95% percentile interval from 10,000 bootstrap
+  resamples of argued cases, consolidated dockets drawn together, per
+  predictor on the lead's cell, with the stronger floor chosen again inside
+  each resample. Which dockets one argued case holds is read from the
+  per-argued-case aggregation the release document owes, and from nothing
+  else, so the command lands with or after it. The command prints its seed,
+  and a bound within the resampling's own Monte Carlo error of zero is read
+  as including zero. The write-up gives the count of argued cases in the
+  same sentence as the interval. The command that prints it is owed; the method is this
+  paragraph, fixed here because the weekly refresh will print the lifts
+  before the command exists.
+
+  **The mid-Term release's** write-up quotes no merits figure. It may state
+  the merits coverage census and nothing scored or graded from the merits
+  stream. The committed boards print their merits blocks at any count.
+
+  **Public reference lines.** A public crowd's or a published model's
+  forecast of the outcome binary is printed only where it was captured, with
+  its timestamp, before the decision it covers, in a committed file no cell
+  or contest step reads; on the overlapping cases only; as a description
+  that enters no skill figure and no board. Where no such capture exists the
+  release says so in one sentence. No capture exists at this entry.
+
+  **The peer-priced pilot.** A proposed claim family in which a forecast's
+  stated propositions about the opinion are priced against the other
+  predictors' propositions on the same case; designed, and neither built
+  nor registered. Its figures appear only if a pilot ran on a case set fixed
+  before those cases' decisions, and then as advisory. Otherwise the release
+  states that it did not run.
+
+  **What the evidence bears on.** The release measures how far model
+  analysis of the Court's hardest cases tracks what the Court then does.
+  That bears on how much weight AI assistance deserves on hard appellate
+  questions. It is not a claim that a model could or should decide a case,
+  and it does not transfer to trial-level work, where the task is finding
+  facts.
+- **The merits stage blocks carry the mean of the engines' probabilities and
+  the engines' majority vote call as unranked references; recorded
+  2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **reading-rule** registration that adds one
+  reference figure to the paired figure of each merits stage block. No
+  predictor or evaluator digest, label, window or counting instant moves, no
+  harness boundary is registered, no committed prediction or grading is
+  de-counted or re-stamped, and no scored figure of any predictor is
+  recomputed.
+
+  **Why now.** A reference chosen after the figures exist is a forking path,
+  which is the reason the merits release's own entry of this date gives for
+  fixing its lead. The cert paired figure has carried the mean of the
+  engines' probabilities since its entry of 2026-11-11; the merits blocks
+  carried none. The contest track submits the mean of the three predictors'
+  probabilities on the same cases, which is the board's reference wherever
+  all three are paired on an event, so the ledger scores the figure it
+  enters there.
+
+  **What preceded this entry.** The committed tree at `origin/main`
+  `cf5f77287` (`2026-12-16T11:03:30Z`) holds 11 merits events with an
+  `outcome.json`, as the merits release's entry counts them, and no merits
+  `evaluation.json`: `find data/cases/scotus -path
+  '*evt-*-judgment/evaluations/*' -name evaluation.json` lists none. One
+  forecast case is decided (`scotus/73278510`, reversed), and its outcome
+  carries no vote record. A board built from that tree with this change has
+  no merits stage block, so no value of either line existed when this was
+  recorded. The author had read the three predictors' probabilities on that
+  one case (0.72 to 0.78 at the argued moment) and the forecast-only audit
+  of the merits vote blocks, which reads no outcome.
+
+  **The fields.** `paired.engine_mean` on each `merits@` stage block with
+  two or more paired engines, built exactly as the cert one is: on each
+  paired event every engine's forecast enters once, at the mean of its
+  qualifying gradings' scored-prediction `probability`, which on a merits
+  cell is P(disturbed); the reference forecast is the unweighted mean of
+  those across the engines; `brier` is per event against the disturbed
+  binary, beside `engine_brier` over the same events. `grants` counts
+  disturbed judgments there.
+
+  The same object carries the **vote line** on a merits block with **three
+  or more** paired engines: `vote_events`, `vote_accuracy` and
+  `engine_vote_accuracy`. On each of the reference's events whose outcome
+  holds a complete vote record, the reference's call for a Justice is the vote value that **more than half of
+  the paired engines** called, each engine's call read as the
+  participating-bench rule reads it (names through the roster's surnames, a
+  Justice an engine names twice with different votes having no call from
+  that engine). Where no value has that majority the reference makes no
+  call. The call is scored by `bench_vote_accuracy`, the rule
+  `mean_vote_accuracy` rests on, so a sitting Justice with no call is a
+  miss, and each engine's own block is scored on the same events beside it.
+  With three engines the call needs two. With two paired engines a majority
+  is both, so its hits are a subset of each engine's own and it could never
+  score above the weaker of them: no vote line is built there, and a block
+  whose paired set falls to two carries the mean alone. An event on which
+  an engine's qualifying gradings name more than one scored run has no
+  single ballot for that engine, so it stays in `events`, where the
+  probabilities average, and is outside `vote_events`. A Justice the
+  complete record shows not sitting is outside the bench rule's denominator
+  whatever the engines called. Each vote figure is a mean per event, one
+  ballot an engine, and need not equal a stratum's grading-weighted
+  `mean_vote_accuracy`. There is no weight or tie-break to set, and the one
+  constant is the three-engine minimum.
+
+  **The reading rule** (`metrics/README.md`, under the cert line's).
+  - **References, never predictors.** Neither takes a rank, a headline or a
+    place in the merits release's registered order of evidence. The lead of
+    that release is each predictor's own `vote_accuracy_lift` and stays so.
+    A write-up may state either line as a labelled supplement beside the
+    outcome record, after the predictors' own figures, read on the
+    `merits@grant` block as the lead is, with `merits@briefed` and
+    `merits@argued` stated beside it and never pooled with it or in its
+    place. `docs/release-ot2026-merits.md` carries the supplement and its
+    floors.
+  - **The mean is read only against the lowest `engine_brier`**, as on cert:
+    a mean's Brier is never above the average of its members', so that
+    comparison is not a finding, and a tie with the best engine is not a
+    gain.
+  - **No interval, so no finding of a difference.** Neither line has an
+    interval. A difference from the best engine, in either direction and on
+    either line, is stated as not distinguished from zero. The best engine
+    is picked after the fact on the same events, which makes the comparison
+    a hard one for the reference.
+  - **The majority call is read only against the highest
+    `engine_vote_accuracy`.** From three engines it has no bound in either
+    direction. It is not differenced against the unanimity or majority-alignment floors: those
+    are paired with `mean_vote_accuracy` on a stratum's gradings, a
+    different average over a possibly different event set.
+  - **Under the release's floors.** A write-up quotes the mean's Brier only
+    from 20 `events` and the vote line only from 20 `vote_events`, per
+    block, and states counts alone below them. Both count a decided docket
+    at a moment, so a consolidated decision counts once for each of its
+    dockets, and the write-up states the argued-case count beside them once
+    the aggregation the release document owes exists. The three moments
+    cover largely the same decisions and are not three readings.
+  - **Bounded by dependence.** The engines read the same record and can
+    surface the same sources, so a gain likely understates what independent
+    forecasters would give and the absence of one may reflect shared
+    information.
+
+  **What does not move.** The cert reference line, every predictor's
+  figure, every floor and every rank. A board built with this change over
+  `origin/main` `cf5f77287`'s data under the frozen scope is byte-identical
+  to one built from `staging` at `39a2ec512` over the same data (`uv run
+  fedcourts leaderboard --out`, compared with `cmp`): the cert reference
+  reads 221 events and 19 grants in both, and neither holds a merits block.
+
+  **The runnable effect check once it is live:**
+  - `uv run pytest tests/test_leaderboard.py -k "engine_mean or
+    majority_call or merits_forecasts or vote_line"` is green;
+  - on `main`, once a metrics refresh follows the first graded merits event
+    on which two or more engines hold a counted forward cell, `jq -c
+    '.stages | to_entries[] | select(.key | startswith("merits@")) | [.key,
+    .value.paired.events, .value.paired.engine_mean]'
+    metrics/leaderboard.json` prints each merits block's paired event count
+    and its reference, and the reference carries `vote_events` only on a
+    block with three or more paired engines where an outcome among its
+    events holds a complete vote record.

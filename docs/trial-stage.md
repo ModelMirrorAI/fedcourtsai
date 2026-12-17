@@ -7,8 +7,8 @@ rather than minting its own. The first slice to use it is the AI-case watchlist
 (`config/ai-watchlist.yaml`), whose district dockets the corpus already keeps
 current ([data-pipeline.md](data-pipeline.md)).
 
-**Status: registered and switched on.** The stage is registered under the
-watchlist slice's own process label, `ai-watchlist-v1`, in the sequence
+**Status: registered and switched on.** The stage was first registered under the
+watchlist slice's own process label `ai-watchlist-v1`, in the sequence
 *How the stage registers* sets out below, and the slice is enabled
 (`predict.slices` in `config/tracking.yaml`). `trial` is a `Stage` and the
 five moments below are `Moment` values (`schemas.py`). All five are switched
@@ -653,9 +653,9 @@ The label half is built too: the registry's label rows name their population,
 a slice's label is `<slice>-vN` with a counting instant of its own, and
 `register-process --population` registers it over the slice's actors alone
 (*A prediction slice is its own process* in
-[process-version.md](process-version.md)). The slice's label is
+[process-version.md](process-version.md)). The slice's labels run from
 `ai-watchlist-v1`.
-The freeze-record entry that registers the label states the moments switched
+The freeze-record entry that registers the first label states the moments switched
 on, the references above, the motions already open that day, and the opener
 and resolver rule labels in force.
 

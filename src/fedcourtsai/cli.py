@@ -276,6 +276,7 @@ from .leaderboard import (
     entry_name,
     evaluator_agreement,
     leaderboard_set_aside_sensitivity,
+    merits_forecasts,
     set_aside_record,
     skill_components,
     vote_scores,
@@ -3033,11 +3034,11 @@ def unlatch_overselected_cmd(
     sticky latch is additive, so petitions latched under the old caps stay
     latched and keep earning cells the shipped envelope never budgeted. This
     recomputes each pending conference cohort's selection from scratch under the
-    current config (same scorer, same carve-outs, reserve=0 so the clear is
-    never widened) and clears the latch on pending petitions the recomputation
-    would not pick — decided rows, interim applications, and never-distributed
-    petitions are untouched, and a committed prediction on a cleared case stays
-    committed — and still graded: the evaluate matrix never applies the
+    current config (same scorer, same carve-outs, same capacity) and clears the
+    latch on pending petitions the recomputation would not pick — decided
+    rows, interim applications, and never-distributed petitions are untouched,
+    and a committed prediction on a cleared case stays committed — and still
+    graded: the evaluate matrix never applies the
     salience skip. Deliberate maintainer surface, never scheduled: run
     `dedupe-live-rows --apply` first (a merge takes the latch stickily from
     either twin), dry-run by default, run where the corpus is pulled,
@@ -11949,6 +11950,9 @@ def leaderboard(
     # complete vote record: what `mean_vote_accuracy` averages, counted as
     # `vote_cells_scored`.
     votes = vote_scores(over, settings.data_root)
+    # Each merits cell's scored prediction and outcome: what the mean-of-engines
+    # reference line on a merits stage block's paired figure is taken over.
+    merits = merits_forecasts(over, settings.data_root)
     # Each cell's side of every harness boundary that admits it, by ancestry of
     # its `pipeline_sha` in this checkout (full history required); frozen builds
     # only, since only a pooled frozen figure lists the boundaries.
@@ -11971,6 +11975,7 @@ def leaderboard(
             superseded_gradings=run.superseded,
             facts=facts,
             vote_scores=votes,
+            merits=merits,
             cell_windows=run.cell_windows,
             boundaries=boundaries,
             provisioning=provisioning,
@@ -19988,7 +19993,9 @@ def contest_reconcile_command(
     and its rationale is one plain paragraph with no markup or credential
     shape. Any other response is written as a refusal with its reason code, so
     the request is not repeated until an input changes and its question waits
-    for a person. A call that failed outright is written nowhere and is owed
+    for a person; a response refused for its shape alone (not the object asked
+    for, or a rationale off the contract) is asked for once more before its
+    refusal stands. A call that failed outright is written nowhere and is owed
     again next run. A run makes at most the contest's ``reconciler.max_calls``
     calls and starts none after ``--budget-minutes``.
 

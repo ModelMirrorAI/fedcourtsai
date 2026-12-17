@@ -886,10 +886,10 @@ the few names the writer jobs read: *`corpus-write` holds the production
 read-write role* below) — the dev and data Apps'
 credentials (the engine keys have per-environment twins on `staging`,
 recorded where those holders are described, and `staging` also still holds the
-unused `fedcourtsai-staging` App pair until an admin deletes it), the
-Codex/OpenAI key, the three OpenAI federation variables where the environment
-federates its Codex cells (provider, service account and audience: *Codex
-cells sign in by workload identity federation* below), the Gemini API key,
+unused `fedcourtsai-staging` App pair until an admin deletes it), the three
+OpenAI federation variables (provider, service account and audience, on
+`staging` too: *Codex cells sign in by workload identity federation* below),
+the Gemini API key,
 the four Anthropic federation
 variables (rule, organization, service account and workspace, on `staging`
 too: *Claude cells sign in by workload identity federation* below),
@@ -1474,13 +1474,11 @@ real credential is the ambient read-only token that lists and fetches the
 run's own synthetic cell artifacts.
 
 The workflow's three engine scenarios additionally — beyond the role
-variables — hold one engine's credential: the Codex or Gemini API key, chosen
-by expression ternary (or, on the engine-actions-smoke legs and each
-repro-family leg, by the step conditions the legs are partitioned on) so the
-other engine's key never enters the job, or, on a Claude leg, the federated
-sign-in and no secret. A Codex leg in an environment that holds the
-OpenAI federation variables signs in the same way and is passed no key
-(*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
+variables — hold one engine's credential: the Gemini API key, chosen
+by expression ternary (or, on the engine-actions-smoke legs, by the step
+conditions the legs are partitioned on) so the key never enters another
+engine's job, or, on a Claude or a Codex leg, the federated sign-in and no
+secret (*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
 partition: the `qp-labeler-smoke` job, federated under its own resolved
 Claude-only environment, and it is the one agent leg here that runs
 outside the runner-seam scrub — on the labeling lane's own terms, which are
@@ -1499,15 +1497,12 @@ here, since building it is how that lane avoids running the agent's own
 workspace Python. Those tokens are the credential worth a check there: the
 job's own `github.token` is capped at `contents: read` and dies with the job.
 A `gate` dispatch fans one engine-smoke and one engine-actions-smoke leg per
-engine, so a single run reads the Gemini key, mints the Claude
-legs' federated sign-in, and reads the Codex key or, where its environment
-holds the OpenAI federation variables, mints the Codex legs' federated
-sign-in — each confined to its own job — and spends three
+engine, so a single run reads the Gemini key and mints the Claude legs' and
+the Codex legs' federated sign-ins — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
-and the repro leg holds the OpenAI key, or the federated Codex sign-in where
-its environment holds the OpenAI federation variables, each confined to its
+and the repro leg holds the federated Codex sign-in, each confined to its
 own job — and it
 spends the repro's evaluate cell and the labeler's cents on top;
 `all-offline` reads no engine key. The keys live on
@@ -1594,8 +1589,7 @@ sudo) — accepted for the same reason as in the back-test residual below:
 same-user co-residency is already conceded as a non-boundary, the userns knob
 is a runner-wide relaxation on a throwaway runner, and this job holds only the
 read-only role, one engine credential (the Gemini key, the Claude leg's
-federated sign-in, or the Codex leg's federated sign-in or, in an environment
-that does not federate Codex, its key), and the read-only CourtListener token. Within
+federated sign-in, or the Codex leg's federated sign-in), and the read-only CourtListener token. Within
 a run, the engine credential rides the single cascade step's env,
 alongside the corpus sidecar's step-scoped read-only AWS credentials for the
 cascade's own provisioning reads; the spawned agent sees neither, because the
@@ -1739,13 +1733,12 @@ The codex-action steps (`run-predict`'s and `run-evaluate`'s Codex cells, and
 which invoke the action the way the cells do) and the Codex cells the
 repository drives through the bare CLI (the back-test's replays and the
 engine-smoke cascade, below) sign in to the OpenAI API by
-workload identity federation wherever the bound environment holds the three
+workload identity federation, from the bound environment's three
 OpenAI federation **variables**: the workload identity provider, the service
 account and the audience. They are identifiers, not credentials, set on an
-environment and never at repository or organization level. An environment
-that holds none of them leaves its Codex steps on the OpenAI key, so setting
-the variables is the switch and deleting them is the rollback; one that holds
-only some fails the step.
+environment and never at repository or organization level. No workflow reads
+an OpenAI key, so an environment that does not hold all three fails its
+Codex steps at the sign-in.
 
 codex-action never hands the CLI a credential: it starts a localhost proxy
 that adds the credential to each Responses API request. Under federation the
@@ -1758,8 +1751,8 @@ exchanged token never outlives the GitHub token behind it, which is minutes,
 so the proxy's own renewal is what carries a cell that runs for most of an
 hour. The action finds the proxy already announced in its server-info file,
 starts none of its own, and is passed a placeholder where the key would go.
-A proxy that does not start fails the job before the engine step, and a
-federated step never falls back to the key. The proxy reports a refused
+A proxy that does not start fails the job before the engine step: there is
+no key for the step to fall back to. The proxy reports a refused
 exchange as a status code alone, so the failed step then mints one more OIDC
 token, prints the claims a provider and a mapping match on (issuer, audience,
 subject, repository, environment and workflow: identifiers, never the token)
@@ -1768,7 +1761,7 @@ and makes the documented exchange itself to print OpenAI's own error.
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
 are the same, and usage meters to the project of the mapped service account,
-which is the project that environment's key belongs to.
+which is that environment's own OpenAI project.
 
 **Console setup** (an organization owner, OpenAI Platform → *Organization
 settings → Security → Workload Identity Provider*):
@@ -1781,8 +1774,8 @@ settings → Security → Workload Identity Provider*):
 2. A **service account mapping** for `prod` and one for `staging` on that
    provider, and for no other environment (`corpus-check`,
    `corpus-check-auto` and the `claude-` environments must match no mapping),
-   each to a service account of its own in the project that environment's key belongs
-   to (the provider admits one mapping for each service account). Every row
+   each to a service account of its own in that environment's own OpenAI
+   project (the provider admits one mapping for each service account). Every row
    of a mapping must match:
    - `repository_id` equal to `1279067239`, so a renamed or recreated
      repository does not inherit the mapping;
@@ -1805,12 +1798,12 @@ The mapping is held to the environment, and each environment admits only
 its own branches (`staging` also the promotion train's `promote/*`
 candidates), so a PR-branch job matches neither mapping.
 
-**What it changes, and what it does not.** No OpenAI key reaches a federated
+**What it changes, and what it does not.** No OpenAI key reaches a Codex
 step, and the proxy holds no credential that outlives the job. What the proxy
 holds instead is the job's OIDC request credential, on stdin and out of its
 environment, as codex-action passes a key: it runs as the runner user, and
 the agent runs as the separate `codexcell` account, which can call the
-proxy's port (model spend, as on a keyed leg) and cannot read its memory. The job's
+proxy's port (model spend) and cannot read its memory. The job's
 OIDC request pair, the residual SECURITY.md states for every cell job, also
 reaches this mapping: any job that binds the environment and holds
 `id-token: write` (the plan jobs, the Claude and Gemini cells and every
@@ -1829,32 +1822,27 @@ engine-smoke cascade run `codex exec` through the runner seam
 config for them. The same composite starts the same proxy, from the CLI
 `engine-cli` installed, keeps the server-info file in its own directory under
 the runner's temp directory, and reports the proxy's port. The step that runs
-the cells is given that port and an empty key, and the seam points each
+the cells is given that port and no key, and the seam points each
 `codex exec` at the port as a model provider of its own, by command-line
 overrides that carry the provider table codex-action writes and no
 credential; it runs no `codex login`, so no `auth.json` is written, and it
 refuses a cell handed both a port and a key. The proxy's own renewal is what
-carries a replay that runs for hours. These steps read the key only where
-the sign-in step ran and reported that it started nothing; a replay with no
-codex lane, or on the stub, runs no sign-in and reads no key, and the
-back-test's merits scan looks for the OpenAI key on the same report. The
-residual, stated: these cells
+carries a replay that runs for hours. A replay with no codex lane, or on
+the stub, runs no sign-in, and the back-test's merits scan has no OpenAI key
+to look for: an exchanged token a cell dug out is left to its shape and
+entropy rules. The residual, stated: these cells
 run as the runner user, which the proxy does too, so the separate-account
 boundary of the codex-action cells is absent here, as it is for everything
 else in those jobs (*same-user co-residency*, above). A cell that reads the
 proxy's memory carries away the job's OIDC request credential, which every
 step of a job that mints OIDC tokens holds, the cell's own parent process
-among them, and which dies with the job; the key an unfederated
-environment's cell holds does not expire. And any process on the runner can
+among them, and which dies with the job. And any process on the runner can
 call the proxy's port, the back-test's Claude and Gemini cells included:
-that is OpenAI spend on the mapped service account and nothing else, as a
-key in a same-user-readable `auth.json` allows where an environment does not
-federate.
+that is OpenAI spend on the mapped service account and nothing else.
 
-**What still holds the key.** Only an environment that holds no federation
-variables: its Codex steps, codex-action and bare-CLI alike, take the OpenAI
-key. An environment that holds them reads the key nowhere, so the key can be
-removed from it.
+**What holds a key.** No workflow reads one, so no environment needs one. The runner seam
+keeps its key path for a run outside the workflows, where a developer
+supplies a key of their own (*Local iteration* in `docs/cli.md`).
 
 ### Run-time installs are refused in a cell
 
@@ -2376,12 +2364,11 @@ parent, so the same-user non-boundary above is more direct in this job. A
 merits replay publishes from that same job: the cells' forecasts, scanned by
 a scanner run from the tree the cells held, which that non-boundary is why
 SECURITY.md accepts rather than closes.
-(Codex's API-key auth, where an environment does not federate Codex, adds
-one file to that same non-boundary: the pinned CLI
+(Codex's API-key auth, which only a run outside the workflows uses, writes
+one file: the pinned CLI
 only accepts a key via `codex login`, so the runner seam logs in to a
 run-scoped temp `CODEX_HOME` whose `auth.json` holds codex's own key for the
-rest of the job — same-user readable, like the parent's environment already
-is. A federated lane writes no such file. The temp home is what the seam picks when the caller names none; a caller
+rest of the run. The workflows' federated lanes write no such file. The temp home is what the seam picks when the caller names none; a caller
 that pins `CODEX_HOME` keeps it, and the engine-smoke codex leg does pin it —
 to the workspace `.codex`, because that bare-CLI leg runs codex as the runner
 user, so codex reads the MCP config written there and writes its session

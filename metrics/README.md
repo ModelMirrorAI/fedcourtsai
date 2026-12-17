@@ -1025,8 +1025,50 @@ stays outside the gate:
   few, and is bounded by the engines' dependence: forward cells can surface
   the same sources, so a gain likely understates what independent forecasters
   would give and the absence of one may reflect shared information. The line
-  is on cert populations with two or more paired engines and omitted
-  elsewhere.
+  is on cert populations and on the merits stage blocks, with two or more
+  paired engines, and omitted elsewhere.
+
+  On a merits stage block the binary target is the disturbed judgment, so
+  `grants` counts disturbed judgments and `brier` is over P(disturbed). With
+  three or more paired engines the reference there also carries a **vote
+  line**. On each of its events whose outcome holds a complete vote record
+  (`vote_events`), the reference calls for each Justice the vote value that
+  more than half of the paired engines called, and makes no call where no
+  value has that majority: three different values, or too few engines naming
+  the Justice. The call is scored by the participating-bench rule
+  `mean_vote_accuracy` uses, so a sitting Justice with no call is a miss, and
+  `vote_accuracy` is its mean over `vote_events` beside each engine's own
+  mean over the same events (`engine_vote_accuracy`). Those are means per
+  event, one ballot an engine, and need not equal a stratum's grading-weighted
+  `mean_vote_accuracy`. An event on which an engine's gradings name more than
+  one scored run has no single ballot for that engine: it stays in `events`
+  and is outside `vote_events`. With two engines a majority is both, whose
+  hits are a subset of each engine's own, so no vote line is built. From
+  three, a majority call can score above every engine or below every engine.
+
+  How the merits reference is read:
+  - **Against the best engine only.** The mean against the lowest
+    `engine_brier`, the majority call against the highest
+    `engine_vote_accuracy`. The best engine is picked after the fact on the
+    same events, which makes the comparison a hard one for the reference. No
+    interval is computed for either line, so a difference from the best
+    engine in either direction is stated as not distinguished from zero, and
+    a tie is not a gain.
+  - **Not against the vote floors.** The unanimity and majority-alignment
+    floors are paired with `mean_vote_accuracy` on a stratum's own gradings,
+    a different average over a possibly different event set.
+  - **On the release's block and floors.** A write-up reads the reference on
+    `merits@grant`, with `merits@briefed` and `merits@argued` stated beside
+    it and never pooled with it or in its place: the three moments cover
+    largely the same decisions and are not three readings. It quotes the
+    mean's Brier only from 20 `events` and the vote line only from 20
+    `vote_events` on the block, and states counts alone below them. Both
+    count a decided docket, so a consolidated decision counts once for each
+    of its dockets.
+  - **A supplement.** Either line is stated as a labelled supplement beside
+    the outcome record, after the predictors' own figures. The registered
+    lead of a merits release is each predictor's own `vote_accuracy_lift`,
+    never this reference.
 
   None of this is the registered historical figure per band. The registered
   band rates of the cell's frozen salience version are the **skill anchor**:
@@ -3031,7 +3073,10 @@ the rendered table) and
   fill is a functional of the replayed cohort**, which holds each stored
   petition once, and each cell's `largest_weighted_cohort` is a row count:
   the most rank-fill candidates any one cohort holds, the figure to read
-  against the capacity beside `capacity_bound_cohorts`. Read the provenance mix before the rates: a `truncated`
+  against the capacity beside `capacity_bound_cohorts`. The report records no
+  capacity: its cells were cut at the `salience` caps in `config/tracking.yaml`
+  at the commit that wrote the file, which can differ from the caps shipped
+  now, so read the caps from that commit. Read the provenance mix before the rates: a `truncated`
   projection cannot detect an entry back-filled later but dated earlier (an
   accepted residual a `dated` snapshot does not carry), and the blind causes
   read differently under recall — `blind-no-moment` is a faithful gate miss

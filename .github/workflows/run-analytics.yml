@@ -1179,11 +1179,12 @@ jobs:
     # Spend runs unattended, behind no hold, and is bounded in the command:
     # a request is sent once per prompt, model, question row and forecast,
     # because a response the harness will not write is recorded as a refusal
-    # rather than asked again; a run makes at most the contest's
-    # `reconciler.max_calls` calls; and each call's two documents and its
-    # output are capped. A call that failed outright is the one thing asked
-    # again, next run. A written row or refusal carries its call's usage and
-    # estimated cost; a failed call's cost, and a rehearsal's, is in this
+    # rather than asked again, save that one refused for its shape alone is
+    # sent a second and last time; a run makes at most the contest's
+    # `reconciler.max_calls` calls, second asks included; and each call's two
+    # documents and its output are capped. A call that failed outright is
+    # asked again, next run. A written row or refusal carries its asks' usage
+    # and estimated cost; a failed call's cost, and a rehearsal's, is in this
     # job's run summary alone, and no budget, backstop or spend record counts
     # any of it (`docs/budget.md`). While a contest PR stays unmerged the
     # next run reads `main` without its readings and pays for them again,
@@ -2464,7 +2465,7 @@ jobs:
         # and leave nothing to report.
         id: label
         timeout-minutes: 40
-        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           QP_TEXTS: ${{ runner.temp }}/qp-io/qp-texts.json
           LABELS_OUT: ${{ runner.temp }}/qp-io/qp-labels.jsonl

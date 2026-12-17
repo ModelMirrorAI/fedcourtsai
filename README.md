@@ -167,7 +167,7 @@ then three parallel selection arms (design:
    ([`metrics/README.md`](metrics/README.md)).
 4. **The interim reserve** — a substantive stay or injunction application never
    enters either cert cohort (an application is never distributed for
-   conference). Instead a bounded reserve of slots inside `N` holds pending
+   conference). Instead a bounded reserve of slots beside `N` holds pending
    applications, picked in escalation-ladder order: a requested response first
    (the Court's affirmative act of attention), then amicus count. Who the
    applicant is plays no part — party categorization is neither a pick
@@ -411,6 +411,7 @@ docs/               design & operations references (see Documentation below)
 - [Data pipeline](docs/data-pipeline.md) (the corpus & ingestion) · [Live sources](docs/live-sources.md) (the pending-case track's design) · [Document provisioning](docs/document-provisioning.md) (which filings reach a cell, and how coverage is measured) · [Data sources, terms & PII](docs/data-sources.md) (the same sources' terms posture, not their design) · [Corpus store & row schema](corpus/README.md)
 - [Pipeline & triggers](docs/pipeline.md) · [CLI reference](docs/cli.md)
 - [Predicted artifacts](docs/predicted-artifacts.md) (what one prediction consists of, with examples)
+- [Related work](docs/related-work.md) (who else measures AI on judicial decisions, and what this ledger adds)
 - [Metrics & what may be claimed](metrics/README.md) · [Salience gate](docs/salience.md) · [Process version](docs/process-version.md) · [Freeze record](docs/freeze-record.md)
 - [Outcome decomposition](docs/outcome-decomposition.md) (claim scoring: the declared mechanical cert, interim, and merits sets, and the pre-registered rest)
 - [QP topics](docs/qp-topic.md) (`qp-topic-v0`: what petitions ask about, the hand-labeled reference set, and the labeling run)

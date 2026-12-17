@@ -54,8 +54,7 @@ class ModelRate:
 
 # Keyed by the model id the engine actually ran. The production models are
 # claude-fable-5-2 (predict/evaluate), gpt-6.3-astra, and gemini-4-carbon (each
-# engine's frontier tier, the like-for-like comparators), with gpt-6.2-astra
-# for the AI-watchlist slice's codex actors, which pin it. The Carbon and Argon
+# engine's frontier tier, the like-for-like comparators). The Carbon and Argon
 # rows are the $4 / $20 rate in force from 2026-12-01; a run dated before it
 # prices at the introductory rate ``EARLIER_RATES`` keeps. Carbon's row is
 # its rate as reported at release, to be confirmed against a billed cell. The
@@ -133,9 +132,8 @@ EARLIER_RATES: Final[dict[str, tuple[tuple[date, ModelRate], ...]]] = {
 # The model each engine runs when a predictor/evaluator pins no explicit override
 # (registry ``model: null``). These are the predict/evaluate defaults the matrix
 # resolves into each cell (and record-usage falls back on); the superseded
-# claude rates stay so earlier ledger records still price. The only
-# registered overrides are the AI-watchlist slice's two codex actors, pinned
-# to ``gpt-6.2-astra``, so for every other actor this map *is* what runs — and
+# claude rates stay so earlier ledger records still price. No
+# registered actor pins an override, so this map *is* what the fleet runs — and
 # it is a process-digest input through ``process_version._resolved_model``, so
 # moving a value here de-blesses that engine's actors and needs a re-bless in
 # the same commit (``docs/process-version.md``).
