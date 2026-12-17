@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000562",
+  "run_id": "20261217T010626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Full untruncated appendix.txt provisioning exposed both the two-paragraph May 21, 2026 South Carolina Supreme Court mandamus refusal (Rule 245, SCACR; Key v. Currie) and the post-mandamus August 3, 2026 circuit court Rule 11 dismissal order.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md and metrics/statpack.json originating-court buckets.",
+    "CourtListener MCP read_document quickly retrieved full texts of Key v. Currie, 305 S.C. 115 (1991), and Folse v. Hoffman, 122 F.4th 80 (4th Cir. 2024)."
+  ],
+  "gaps": [
+    "A direct --originating-court or --pro-se filter flag on fedcourts query would allow rapid retrieval of paid pro se state-court cert petitions without scanning broad era slices."
+  ],
+  "notes": "All provisioned record files and documents were complete and readable; ranged corpus queries and MCP lookups worked smoothly."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000538",
+  "run_id": "20261217T010626Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener MCP search, search_document and read_document"],
+  "helpful": ["Frozen baseline and amicus rates", "State court orders in the separate appendix", "CourtListener opinion excerpts"],
+  "gaps": ["A paid petition rate conditional on first distribution without a response or waiver would sharpen calibration."],
+  "notes": "The corpus docket-number filter found Rahimi when the citation filter did not."
+}

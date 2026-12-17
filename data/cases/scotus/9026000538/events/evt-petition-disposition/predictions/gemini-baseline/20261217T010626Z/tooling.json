@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000538",
+  "run_id": "20261217T010626Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "courtlistener:search",
+    "courtlistener:read_document"
+  ],
+  "helpful": [
+    "Provisioned petition.txt and appendix.txt carrying the state appellate orders and full C.A.R. 21 petition",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "CourtListener search and read_document verifying post-Rahimi 922(g)(8)(C)(ii) circuit consensus and Colorado protection-order finality precedent",
+    "Committed statpack base-rate cuts by salience band, relist count, and originating court"
+  ],
+  "gaps": [
+    "Full-text or topic search over SCOTUS petition questions presented in fedcourts query (since --citation matches a case's own reporter cite rather than authorities cited in petitions)"
+  ],
+  "notes": "Provisioned inputs and CourtListener opinion retrieval provided complete visibility into both the state-law jurisdictional/mootness disposition and the absence of any federal circuit split on 18 U.S.C. 922(g)(8)(C)(ii)."
+}
