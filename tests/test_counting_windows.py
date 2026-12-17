@@ -681,35 +681,65 @@ def test_proc_v27_closed_every_predictor_window_and_opened_one_for_each() -> Non
         assert opened.opens.at == v27
 
 
-def test_proc_v28_closes_the_codex_window_alone_and_opens_one_for_it() -> None:
+#: The predictor digests open at the proc-v29 instant: the codex one proc-v28
+#: registered, and the two proc-v27 windows proc-v28 left open.
+PROC_V28_PREDICTOR_DIGESTS = {
+    "claude-baseline": PROC_V27_PREDICTOR_DIGESTS["claude-baseline"],
+    "codex-baseline": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+    "gemini-baseline": PROC_V27_PREDICTOR_DIGESTS["gemini-baseline"],
+}
+
+
+def test_proc_v28_closed_the_codex_window_alone_and_opened_one_for_it() -> None:
     """proc-v28's registry shape, as the freeze record's proc-v28 entry registers it.
 
-    proc-v28 moves the codex engine's default model, so of the three SCOTUS
-    predictors only ``codex-baseline``'s digest moves: its proc-v27 window
-    closes at the proc-v28 instant and a proc-v28 window opens there for its
-    live digest, while the other two predictors' proc-v27 windows stay open on
-    the digests they still compute. Pending rows compare by their null instants
-    until the merge stamps them.
+    proc-v28 moved the codex engine's default model, so of the three SCOTUS
+    predictors only ``codex-baseline``'s digest moved: its proc-v27 window
+    closed at the proc-v28 instant and a proc-v28 window opened there for its
+    new digest, while the other two predictors' proc-v27 windows stayed open.
     """
     v28 = _label_since("proc-v28")
-    live = _live_predictor_digests()
+    assert v28 is not None
     rows = process_version._REGISTRY.windows
     by_label = {(w.label, w.predictor_id): w for w in rows}
     closed = by_label[("proc-v27", "codex-baseline")]
     assert closed.digest == PROC_V27_PREDICTOR_DIGESTS["codex-baseline"]
     assert closed.closes is not None and closed.closes.at == v28
     opened = by_label[("proc-v28", "codex-baseline")]
-    assert opened.digest == live["codex-baseline"] != closed.digest
-    assert opened.opens.at == v28 and opened.closes is None
+    assert opened.digest == PROC_V28_PREDICTOR_DIGESTS["codex-baseline"] != closed.digest
+    assert opened.opens.at == v28
     for predictor in ("claude-baseline", "gemini-baseline"):
-        carried = by_label[("proc-v27", predictor)]
-        assert carried.digest == live[predictor] == PROC_V27_PREDICTOR_DIGESTS[predictor]
-        assert carried.closes is None
         assert ("proc-v28", predictor) not in by_label
-    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 55
+
+
+def test_proc_v29_closes_every_predictor_window_and_opens_one_for_each() -> None:
+    """proc-v29's registry shape, as the freeze record's proc-v29 entries register it.
+
+    proc-v29 takes the cert call-for-response moment out of the predict prompt
+    and adds the merits cells' lineup-shape, query-filter and case-name
+    sentences to it, so all three SCOTUS predictor digests move and no judge's
+    does. Each predictor's open window, proc-v27's for two and proc-v28's for
+    codex, closes at the proc-v29 instant, and a proc-v29 window opens there
+    for each live digest. Pending rows compare by their null instants until
+    the merge stamps them.
+    """
+    v29 = _label_since("proc-v29")
+    live = _live_predictor_digests()
+    rows = process_version._REGISTRY.windows
+    by_label = {(w.label, w.predictor_id): w for w in rows}
+    open_before = {"claude-baseline": "proc-v27", "codex-baseline": "proc-v28"}
+    open_before["gemini-baseline"] = "proc-v27"
+    for predictor, digest in PROC_V28_PREDICTOR_DIGESTS.items():
+        closed = by_label[(open_before[predictor], predictor)]
+        assert closed.digest == digest
+        assert closed.closes is not None and closed.closes.at == v29
+        opened = by_label[("proc-v29", predictor)]
+        assert opened.digest == live[predictor] != closed.digest
+        assert opened.opens.at == v29 and opened.closes is None
+    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 58
     # The rest are a prediction slice's: three under its first label and one
     # under its second.
-    assert len(rows) == 59
+    assert len(rows) == 62
 
 
 AI_WATCHLIST_V1_PREDICTOR_DIGESTS = {
