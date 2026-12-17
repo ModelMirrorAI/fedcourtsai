@@ -2,6 +2,7 @@
   "contest_id": "scotusblog-2026",
   "reconciliations": [
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:1bce360d6c207ba0861b7a576871079319c65180154e139f4cde22ea8c3a7c04",
       "model": "claude-opus-5-5",
@@ -18,6 +19,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:1f0d768967a21e726b934100f999edab5666951f9fdf16c2801466f20a550c87",
       "model": "claude-opus-5-5",
@@ -34,6 +36,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:3b44907d76ad2de3cf372c6b0dd609e0987b97c26cd3f837f65014d69230c554",
       "model": "claude-opus-5-5",
@@ -50,6 +53,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:bb6f2d3844d8607e28d4279066f9fc9ba53930540c858b1745ef0e1667e9d0f3",
       "model": "claude-opus-5-5",
@@ -66,6 +70,7 @@
       "yes_given_undisturbed": 0.95
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:2b8f0f0e3afc72ae7fd9d758b4bcc7031fe46e3f21bc6161006c0d7d831aa3b3",
       "model": "claude-opus-5-5",
@@ -82,6 +87,7 @@
       "yes_given_undisturbed": 0.93
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:d4ed93603a5bc157932d937d0c98928c1cbcced647a78939fafa12aa3ee0815c",
       "model": "claude-opus-5-5",
@@ -98,6 +104,7 @@
       "yes_given_undisturbed": 0.95
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:eaa2ac4596af8d7c9b99186c9d87b0099f075a71bcdc7d011829bed38d47987a",
       "model": "claude-opus-5-5",
@@ -114,6 +121,7 @@
       "yes_given_undisturbed": 0.01
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:6419f620b282db1b3e8287588067187b3001ffbb87696cc1f8c5a023f3c5b9a0",
       "model": "claude-opus-5-5",
@@ -130,6 +138,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:1d6dcfcf45f833574759f0ee7379535e098445bc1e64306e6523e9029e6d11c0",
       "model": "claude-opus-5-5",
@@ -146,6 +155,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:cb1235d4cc52a0e5582e74f14bfe3c29368b1c427e0c1834256e2dbee4f382b0",
       "model": "claude-opus-5-5",
@@ -162,6 +172,7 @@
       "yes_given_undisturbed": 0.68
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:d822de339b2bad6f049e1b5d8b13f6c961df302b38e783b50c74e2802e71dbef",
       "model": "claude-opus-5-5",
@@ -178,6 +189,7 @@
       "yes_given_undisturbed": 0.72
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:2d08affc8c2bfabe4e6745bd9602d52774616dac5004617ff441f523585d79f6",
       "model": "claude-opus-5-5",
@@ -194,6 +206,7 @@
       "yes_given_undisturbed": 0.8
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:aab672317ba8c9091881b871ebb32b867c354481198b157064c00cea11254857",
       "model": "claude-opus-5-5",
@@ -210,6 +223,7 @@
       "yes_given_undisturbed": 0.55
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:838965e4b06464bb4d4c214bacc048a7262e6f8c8880cf3b6db322a341292a3a",
       "model": "claude-opus-5-5",
@@ -226,6 +240,7 @@
       "yes_given_undisturbed": 0.83
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:9a90a0050c3d191b542fac2cbd1b6c19982e7ef88a198357ab09a55a47a51058",
       "model": "claude-opus-5-5",
@@ -242,6 +257,7 @@
       "yes_given_undisturbed": 0.65
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:0575d997b1807c0a1ce2c4b31d9325e77cd25ffff5a407ad6e5a86123ec7a02a",
       "model": "claude-opus-5-5",
@@ -258,6 +274,7 @@
       "yes_given_undisturbed": 0.9
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:c5392e187374fea6a029658af41a55db13f15f034431d866f56d315d8d806e19",
       "model": "claude-opus-5-5",
@@ -274,6 +291,7 @@
       "yes_given_undisturbed": 0.8
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:c5a5a37d3d5a6db6ac22c21b620e4dc77cae4711e1645e93374589d361836c23",
       "model": "claude-opus-5-5",
@@ -290,6 +308,7 @@
       "yes_given_undisturbed": 0.85
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:4594c9dd8c29a122d193dbaf749e000a9ad75069320c877b62388b4ce4e0ae3e",
       "model": "claude-opus-5-5",
@@ -306,6 +325,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:9b44f030e378437daed859e983259f445916b2e65238c2ae1e117ddaa06081be",
       "model": "claude-opus-5-5",
@@ -322,6 +342,7 @@
       "yes_given_undisturbed": 0.02
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:6b6d82bc13a82ef99e92587e51b1bcbf41b4a7dbdc742ffce7c803b5506497ef",
       "model": "claude-opus-5-5",
@@ -338,6 +359,7 @@
       "yes_given_undisturbed": 0.02
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:37991223c91b6f201e02abe99d09f9eb87ba73ea460a6cfb77e8c27cd8dd74fb",
       "model": "claude-opus-5-5",
@@ -354,6 +376,7 @@
       "yes_given_undisturbed": 0.03
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:a7e6d9e8ebfe39c3fcbd8effe68312c248bdc43e458da4ee372f48fea189e612",
       "model": "claude-opus-5-5",
@@ -370,6 +393,7 @@
       "yes_given_undisturbed": 0.03
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:d9e0514ac6661ab1293285e78906a0b5dcb51f58c88716920b3f8161730e036a",
       "model": "claude-opus-5-5",
@@ -386,6 +410,7 @@
       "yes_given_undisturbed": 0.02
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:bb234dc1869c67fd10d1ecfff2b645e3a32db0ee8b86cbb1555057a5c4297ebd",
       "model": "claude-opus-5-5",
@@ -402,6 +427,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:e3fcd2164ff966d5c9402f36784f2fc97afa83519af13eb7e37b896c780cb8ad",
       "model": "claude-opus-5-5",
@@ -418,6 +444,7 @@
       "yes_given_undisturbed": 0.01
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:0f6608712fd9b489aca2e27bf65ee98cad35fca0ff11fc82327b90578221e30a",
       "model": "claude-opus-5-5",
@@ -434,6 +461,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:b6eba579a837047b925170526fba19c0c52368bf2d3b0ad9fab6845f9bc3d173",
       "model": "claude-opus-5-5",
@@ -450,6 +478,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:d95edd808075a08e8c5a11ed0b1bb8776539d4810e1895ab57258926a90fa406",
       "model": "claude-opus-5-5",
@@ -466,6 +495,24 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 2,
+      "event_id": "evt-argument-judgment",
+      "input_digest": "sha256:5ea5af55907bc649000644279782d90d11cc6b352bce2b63502877de5f8e242b",
+      "model": "claude-opus-5-5",
+      "predictor_id": "gemini-baseline",
+      "question_id": "jouppi-alaska",
+      "rationale": "On this forecast most disturbed outcomes are vacatur and remand (0.47 of 0.60): the Court corrects the Bajakajian method and leaves excessiveness to the state courts, which does not rule that this forfeiture violated the Clause and so resolves No. Outright reversal (0.12) would likely hold the forfeiture excessive, though not certainly. I gave a small allowance of my own for lenient grading of a vacatur. Affirmance or DIG cannot be Yes.",
+      "run_id": "20261205T010909Z",
+      "usage": {
+        "estimated_cost_usd": 0.124132,
+        "input_tokens": 25478,
+        "output_tokens": 1111
+      },
+      "yes_given_disturbed": 0.2,
+      "yes_given_undisturbed": 0.0
+    },
+    {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:797575d3c0d051aedb5e1346347b0bb0e460ed63da6a10dd50e9eb0b099022e8",
       "model": "claude-opus-5-5",
@@ -482,6 +529,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:9b5369ecfe0ccf11fe2ff01d65aaccc3e80ed3586ee3a1a5dd679326898fea61",
       "model": "claude-opus-5-5",
@@ -498,6 +546,7 @@
       "yes_given_undisturbed": 0.01
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:236e886097343a722a4ccb6aa80a94454fbbd97621db3cc00b67ed100de5a1cf",
       "model": "claude-opus-5-5",
@@ -514,6 +563,7 @@
       "yes_given_undisturbed": 0.01
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:f1e333932b15de81c5f1aef47ce4c140222881335f324bdbac562c90fbe2cb20",
       "model": "claude-opus-5-5",
@@ -530,6 +580,7 @@
       "yes_given_undisturbed": 0.93
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:033bbb1121b9f6bf3af8a46edc1d89a80c4c3235ccf2875141a413f59ec8258d",
       "model": "claude-opus-5-5",
@@ -546,6 +597,7 @@
       "yes_given_undisturbed": 0.86
     },
     {
+      "asks": 1,
       "event_id": "evt-order-judgment",
       "input_digest": "sha256:a89b32efe0e42c125498b518e756f71f339852146ea27d0c468c68d86b37cfad",
       "model": "claude-opus-5-5",
@@ -562,6 +614,7 @@
       "yes_given_undisturbed": 0.78
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:7241741273261d67cb21fbbcc3c9fa8f74d87c350b0b2ced8564a00c3c493f7b",
       "model": "claude-opus-5-5",
@@ -578,6 +631,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:4fc6026881d3c9b65604150d15bac62ae81696550fab260eb99a7244ba04b86b",
       "model": "claude-opus-5-5",
@@ -594,6 +648,7 @@
       "yes_given_undisturbed": 0.01
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:3abb8ec014d14d2b1728b865509f3cc7baa88ba9ca2cd4678d99dd3240cf3843",
       "model": "claude-opus-5-5",
@@ -610,6 +665,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:95173d7fcc454f829cc451c9e38071d3d97dec85ecd26328c7e6f37b3e56bcf0",
       "model": "claude-opus-5-5",
@@ -626,6 +682,7 @@
       "yes_given_undisturbed": 0.03
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:79454b3b1af71d5a07867ec9af9b50298930414b79e5e7bed04370831443fdae",
       "model": "claude-opus-5-5",
@@ -642,6 +699,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:e05c685d9dc82818aa60cc2ce8d93e1ab9c0d17f0fce1408351ac75704f80e80",
       "model": "claude-opus-5-5",
@@ -658,6 +716,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:756d441b2b49c175c0e48b900b1c6cd02fbf3204a16302a19da9fc652637a4fe",
       "model": "claude-opus-5-5",
@@ -674,6 +733,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:13f101dd599c57aa7a2f7a249faaaaa63b90b56d749d1d6fb1a4970d11ab6575",
       "model": "claude-opus-5-5",
@@ -690,6 +750,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:98ffd9752f62d757b964e8431cf1852b2694ec7be73e404a9f7cbd5d215a552b",
       "model": "claude-opus-5-5",
@@ -706,6 +767,7 @@
       "yes_given_undisturbed": 0.0
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:8f531b45a266f7f97393995a0ad504ddc69c967c243a5bd543389497910f5a7a",
       "model": "claude-opus-5-5",
@@ -722,6 +784,7 @@
       "yes_given_undisturbed": 0.28
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:2dd30d36568c5cbc644882ed8808130b42a4033d999a48482bd63aaf07d562e4",
       "model": "claude-opus-5-5",
@@ -738,6 +801,7 @@
       "yes_given_undisturbed": 0.45
     },
     {
+      "asks": 1,
       "event_id": "evt-argument-judgment",
       "input_digest": "sha256:698c7780a45ce343f862491ddb7bca1dfaf1f3589359e0d87c3952598ea5e0db",
       "model": "claude-opus-5-5",
@@ -754,21 +818,6 @@
       "yes_given_undisturbed": 0.38
     }
   ],
-  "refusals": [
-    {
-      "event_id": "evt-argument-judgment",
-      "input_digest": "sha256:5ea5af55907bc649000644279782d90d11cc6b352bce2b63502877de5f8e242b",
-      "model": "claude-opus-5-5",
-      "predictor_id": "gemini-baseline",
-      "question_id": "jouppi-alaska",
-      "reason": "not-the-object-asked-for",
-      "run_id": "20261205T010909Z",
-      "usage": {
-        "estimated_cost_usd": 0.064076,
-        "input_tokens": 12739,
-        "output_tokens": 656
-      }
-    }
-  ],
+  "refusals": [],
   "schema_version": "1.0"
 }
