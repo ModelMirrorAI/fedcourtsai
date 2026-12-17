@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Above-average statutory public-lands and Indian-law certiorari grant brought by the Solicitor General and consolidated for plenary argument with J.R. Simplot Co.'s companion petition (No. 26-109). Resolves whether FLPMA's exchange authority reaches former reservation lands governed by pre-FLPMA disposal clauses ('homestead, town-site, stone and timber, and mining laws ... only'), with concrete stakes for Western BLM land exchanges, domestic phosphate production, and Indian-canon statutory harmonization, though narrower than major constitutional or nationwide structural landmarks."
+  },
+  "brier_score": 0.044099999999999986,
+  "brier_skill_score": 0.38995678670360134,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.79,
+        "score": 0.028189960840156653
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.32,
+        "score": 0.018152707694264053
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.002,
+          "Gorsuch": 0.018,
+          "Jackson": 0.006,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.001,
+          "Sotomayor": 0.008,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.046342668534420706,
+    "total": 0.046342668534420706
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:11:59.271343Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-10, over five weeks before the 2026-12-16 grant order. All 30 logged calls were captured (result_capture_coverage 1.0), consisting of provisioned pre-decision case files, statpack.md/statpack.json, pipeline schema/roster checks, one precedent-citation corpus query (605 U.S. 168 and 601 U.S. 42), and four statutory-text web queries for 43 U.S.C. \u00a7\u00a7 1702/1716 and FLPMA \u00a7 701(f), with no reads of data/qp-topics/.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted' (actual_granted = 1).",
+        "claim": "The Court grants review of the federal petition (P(any grant) = 79%) to resolve the federal land-management question under FLPMA despite the lack of a circuit split and the interlocutory posture.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 (one additional distribution after November 4, 2026); snapshots/2026-12-17.json shows redistribution on December 7, 2026 for the December 11 conference prior to the December 16 grant.",
+        "claim": "The petition receives one or two further distributions beyond the initial December 4, 2026 conference before disposition (72% probability of at least one).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshots/2026-12-17.json contains no CVSG order.",
+        "claim": "The Court will not call for the Solicitor General's views (0.2%) because the federal government is already the petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 order in snapshots/2026-12-17.json grants No. 26-96 and companion No. 26-109 together without modifying or adding questions and consolidates them for one hour of oral argument.",
+        "claim": "On plenary review, the Court takes the federal petition's statutory question substantially as presented\u2014without adding a freestanding constitutional question or the unreached FLPMA-appraisal and NEPA questions\u2014and coordinates companion No. 26-109 with this case.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route 'plenary', and the December 16, 2026 grant order allots one hour of oral argument.",
+        "claim": "Conditional on a grant, plenary review is more likely than a summary disposition (68% plenary versus 32% summary/mootness GVR).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:11:59.271343Z"
+  },
+  "reasoning_quality": 0.92,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

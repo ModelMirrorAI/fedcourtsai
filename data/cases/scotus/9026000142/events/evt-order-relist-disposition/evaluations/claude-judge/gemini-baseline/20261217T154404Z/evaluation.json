@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "The United States seeks to substitute itself for a sitting President under the Westfall Act after an $83.3M defamation verdict, which would extinguish the judgment; the Court granted plenary review. Very high public and institutional salience and real consequences for when the government may take over suits against federal officers, though the statutory timing question itself is narrow and the posture is close to one-off."
+  },
+  "brier_score": 0.19359999999999997,
+  "brier_skill_score": -1.6781035395506305,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.56,
+        "score": -0.12131003915984333
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.24,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.038,
+          "Barrett": 0.004,
+          "Gorsuch": 0.022,
+          "Jackson": 0.006,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.002,
+          "Sotomayor": 0.008,
+          "Thomas": 0.035
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.015157331465579266,
+    "total": -0.015157331465579266
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:08:50.995567Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-12-07, context.cutoff 2026-12-08; event resolved 2026-12-16). Checked log and prose for this petition's own disposition surfacing as decided: none. Every row is outcome_only (coverage 0.0), so graded on queries: local file reads, corpus queries for federal-petitioner priors and Nos. 25-573, 26-141 (open companion), 26-210, a CourtListener search for a 2026 SCOTUS 'Trump v. Carroll' opinion (reported as count 0), a statutory-text search, and one pipeline web search on the June 2026 denial in No. 25-573, a different docket. All queries were issued on 2026-12-07, nine days before resolution; its retrieval.md discloses each and reports nothing about this petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.55,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: granted, disposition_route plenary.",
+        "claim": "The Court is modestly more likely than not (56%) to grant certiorari, by plenary review rather than a summary order (88/12).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 2; granted Dec 16 with no further distribution.",
+        "claim": "The petition is more likely than not (55%) to be relisted at least once more past the Dec 11 conference into January 2027, for a terminal distribution count of 3 to 5.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "cvsg_date null; entailed by the United States being the petitioner.",
+        "claim": "The Court will not issue a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged docket shows 'Petition GRANTED.' with no stated limitation; the disposition of No. 26-141 is not in the staged record.",
+        "claim": "If granted, the Court will likely grant No. 26-142 alone and hold No. 26-141, taking the Westfall Act question as framed or narrowed to the threshold statutory question.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:08:50.995567Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

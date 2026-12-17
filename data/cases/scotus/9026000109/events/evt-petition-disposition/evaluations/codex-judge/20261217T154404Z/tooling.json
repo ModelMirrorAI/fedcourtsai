@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Python",
+    "jsonschema"
+  ],
+  "helpful": [
+    "Dated docket entries",
+    "Frozen prediction contexts",
+    "Per-call result capture markers"
+  ],
+  "notes": "The staged order settled consolidation and argument time. I used the frozen references in the predictions without an independent statpack lookup."
+}

@@ -1,0 +1,1 @@
+Consulted the committed `metrics/statpack.md` for the federal risk set definition and salience version. All case evidence came from the provisioned record and outcome. No corpus queries, CourtListener lookups or web searches.

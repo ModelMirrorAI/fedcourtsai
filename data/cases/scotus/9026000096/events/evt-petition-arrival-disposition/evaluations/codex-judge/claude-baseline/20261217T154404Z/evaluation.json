@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "The immediate dispute concerns a completed Idaho exchange and the Tribes\u2019 interest in restrictions on ceded land. Interior identifies more than four million federal acres under similar laws (petition pp. 23\u201326). The panel reserved other uses and the statutes differ, so the national reach of a ruling on this particular 1900 Act remains uncertain. The consolidated grant gives the issue substantial importance for federal land management."
+  },
+  "brier_score": 0.04839999999999999,
+  "brier_skill_score": 0.3210240000000001,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.78,
+        "score": 0.022883815628240177
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.11965270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.14253652332250424,
+    "total": 0.14253652332250424
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:48:12.829931Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 forward log captures reads of the petition, snapshot and statpack plus a corpus query for three older public-lands precedents. The linked petition and counsel appearances are predecision context. The rationale treats the opposition as forthcoming, and no query, document date or passage indicates access to the December 16 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 docket entry grants the petition and allots one hour for joint oral argument. The outcome records plenary review.",
+        "claim": "The Court will grant certiorari for full briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "A second extension moved the filing to October 21. The November 4 distribution was for the December 4 conference.",
+        "claim": "The opposition will arrive September 21 and the first conference will be in October or early November.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court listed the petition for December 4 and December 11 and granted it on December 16, after one relist.",
+        "claim": "One or two relists will precede a grant by late 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation to the Solicitor General before the grant, and the outcome records a null CVSG date. The petition presents one question (p. I). The December 16 order grants review without limiting or reformulating it. Consolidation adds a companion case.",
+        "claim": "The Court will proceed without a CVSG and take the government\u2019s question without narrowing it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 order expressly grants No. 26-109 alongside No. 26-96 and consolidates the cases for briefing and argument.",
+        "claim": "The Court will likely grant No. 26-109 alongside this petition or hold it for consolidation.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T111104Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:48:12.829931Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

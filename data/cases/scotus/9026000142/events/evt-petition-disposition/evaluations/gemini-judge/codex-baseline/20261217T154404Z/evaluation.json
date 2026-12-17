@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "Plenary Supreme Court grant on an Acting Solicitor General petition seeking post-trial Westfall Act substitution under 28 U.S.C. 2679(d)(2) to displace an $83.3 million defamation judgment against the sitting President over first-term White House statements. Institutional stakes for presidential tort exposure and cross-administration Attorney General certification reversals are exceptionally high, tempered slightly because the immediate Question Presented turns on statutory recertification timing and waiver rather than a standalone constitutional immunity holding."
+  },
+  "brier_score": 0.1444,
+  "brier_skill_score": -0.9975111111111112,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.62,
+        "score": -0.07211003915984336
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.7,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.07215270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.16,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.024,
+          "Barrett": 0.006,
+          "Gorsuch": 0.014,
+          "Jackson": 0.008,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.004,
+          "Sotomayor": 0.006,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 4.2668534420697846e-05,
+    "total": 4.2668534420697846e-05
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:27:53.690458Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-18 (run 20261118T141837Z) at distribution_count = 1, nearly four weeks before the December 16, 2026 grant order. retrieval_log.json (55 calls, result_capture_coverage 0.345) shows only local contract/record/statpack reads, three structured fedcourts query calls (pre-2026 grants, reporter citations 549 U.S. 225 / 515 U.S. 417, and open companion docket 26-141), no web searches, no CourtListener MCP lookups, and no reads of data/qp-topics/.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted', actual_granted 1, and disposition_route 'plenary', and snapshots/2026-12-17.json records an unqualified 'Petition GRANTED.' order on December 16, 2026 rather than the government's alternative GVR.",
+        "claim": "The Court will grant review on the government's Westfall Act question for full plenary briefing and oral argument rather than summary disposition or GVR.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "snapshots/2026-12-17.json records exactly one additional distribution on December 7, 2026 for the December 11, 2026 conference (outcome.json signals.distribution_count = 2), followed by the grant order on December 16, 2026.",
+        "claim": "The petition will receive one or two additional distributions after the December 4, 2026 conference, with a decision on the petition around December 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and snapshots/2026-12-17.json contains no CVSG entry (non-discriminating given the United States is the petitioner).",
+        "claim": "The Court will not call for the Solicitor General's views (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "snapshots/2026-12-17.json records a plain 'Petition GRANTED.' order (disposition_basis 'standard') without a Court-rewritten question limitation at the cert stage, and no merits opinion exists yet to settle how the Court frames or decides the statutory timing, waiver, and scope-of-employment remand issues.",
+        "claim": "On review, the Court will frame the question narrowly around post-trial recertification and substitution timing and waiver under 28 U.S.C. 2679(d)(2), leaving any scope-of-employment determination for remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261118T141837Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:27:53.690458Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

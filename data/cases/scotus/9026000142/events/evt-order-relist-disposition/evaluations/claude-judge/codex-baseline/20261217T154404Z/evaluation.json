@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "The United States seeks to substitute itself for a sitting President under the Westfall Act after an $83.3M defamation verdict, which would extinguish the judgment; the Court granted plenary review. Very high public and institutional salience and real consequences for when the government may take over suits against federal officers, though the statutory timing question itself is narrow and the posture is close to one-off."
+  },
+  "brier_score": 0.10239999999999996,
+  "brier_skill_score": -0.4165175746383498,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.68,
+        "score": -0.030110039159843324
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.41,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": 0.06295270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.035,
+          "Barrett": 0.004,
+          "Gorsuch": 0.012,
+          "Jackson": 0.019,
+          "Kagan": 0.009,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.002,
+          "Sotomayor": 0.022,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.032842668534420735,
+    "total": 0.032842668534420735
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:08:50.995567Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-12-07, context.cutoff 2026-12-08; event resolved 2026-12-16). Checked log and prose for this petition's own disposition surfacing as decided: none. Latest legible retrieved_doc_date values are 2009-02-24 and 2005-11-10 (a D.C. Circuit opinion read via CourtListener); corpus lookups were for Osborn v. Haley. About 40% of calls are captured; the uncaptured rows are sub-calls whose queries are local file reads, corpus queries for an old prior, and writes of its own output. Nothing touches the 2026-12-16 grant.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, disposition_route plenary; docket entry 'Dec 16 2026 Petition GRANTED.'",
+        "claim": "The Court will grant the United States' petition and set it for briefing and argument (plenary).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 2; snapshot shows no distribution after the 12/11 conference and the grant on Dec 16.",
+        "claim": "The Court will decide after the second (Dec 11) conference with no further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; low discriminating value since the United States is the petitioner.",
+        "claim": "No call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged docket records only 'Petition GRANTED.' with no limitation or reformulation; what the Court will focus on, and what happened in No. 26-141, is not in the staged record.",
+        "claim": "The Court will focus the question on whether section 2679(d)(2) permits a renewed post-trial certification, letting it reach the statutory defense before the immunity question in No. 26-141.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "disposition_route plenary; the summary branch is conditional and did not occur.",
+        "claim": "If the Court acts summarily the route is a remand in light of Trump v. United States, but a plenary grant is more likely.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:08:50.995567Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

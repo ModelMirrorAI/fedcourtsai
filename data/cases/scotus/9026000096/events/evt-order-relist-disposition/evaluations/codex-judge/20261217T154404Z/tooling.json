@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000096",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged docket and briefs",
+    "Blinded retrieval logs",
+    "metrics/statpack.md",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The grant entry records both docket numbers and the total argument time.",
+    "The statpack explains how reschedules and amicus filings enter the counts."
+  ]
+}

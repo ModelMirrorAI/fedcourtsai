@@ -1,0 +1,36 @@
+# Evaluation of `codex-baseline` (`scotus/9026000109`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+- **Stage / Axis:** Certiorari petition disposition (`stage: cert`, `moment: distribution`).
+- **Actual outcome (`outcome.json`):** `actual_disposition = "granted"`, `actual_granted = 1`, `disposition_basis = "standard"`, `disposition_route = "plenary"`, `resolved_at = "2026-12-16"`, `signals = {"cvsg_date": null, "distribution_count": 2, "distribution_parse": "dist-v3"}`. On December 16, 2026, following the December 11, 2026 Conference, the Court granted `No. 26-109` alongside the Solicitor General's companion petition in `No. 26-96` (*Department of the Interior v. Shoshone-Bannock Tribes of the Fort Hall Reservation*), consolidated the cases, and allotted one hour total for oral argument (`VIDED`).
+- **Prediction (`codex-baseline`):** `predicted_disposition = "granted"`, `probability = 0.66`.
+- **Quantitative scores:**
+  - `correct = 1` (`"granted"` matches `"granted"`).
+  - `brier_score = 0.1156` (`(0.66 - 1)^2 = 0.1156`), comfortably beating a naive anchor at the stamped segment base rate (which is computed and stamped by the harness alongside `brier_skill_score` and `base_rate_basis`; per stage rules, `vote_accuracy` and `semantic_grades` are omitted on a cert cell, `judgment_correct` is `null`, and `claim_scores` is left to the harness).
+
+## Assessment of `reasoning.md` (`reasoning_quality = 0.91`)
+
+`codex-baseline` produced a crisp, primary-source-driven, and well-reasoned analysis in `reasoning.md`.
+
+1. **Base-rate verification and structural framing:** Because a metrics refresh landed after `codex-baseline` ran on `2026-12-07`, `codex-baseline`'s cited base-rate figures were checked against its reconstructed prediction-time statpack build `17af8b835a9e3084235113a95a265347bd0bd2ba` (`sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5`, landed `2026-12-07T06:02:13+00:00`). Every statpack count and percentage `codex-baseline` cited—the completed prior-Term `sal-v10` `elevated` risk-set pool (`1,996` prior-Term petitions), the `relist >= 1` risk set (`3,513` resolved paid petitions, 20.8% grant+GVR; 13.6% terminal at `relist_bucket = 1`), `cert_amicus = 2+` (`1,460` petitions, 22.7%), `ca9` (`5,671` petitions, 3.2%), and the completed prior-Term `federal` risk-set pool (`212` rows, excluding the in-progress OT2026 partial cohort)—matched build `17af8b835a9e` verbatim. `codex-baseline` cleanly articulated why `No. 26-109` carried the `elevated` band as a private-party docket while its `vide` companion `No. 26-96` brought the Solicitor General's grant signal directly to bear on the same Ninth Circuit judgment.
+2. **Primary-source verification of `No. 26-96` and FY2027 NDAA § 1091(b):** `codex-baseline` stood out for verifying two pivotal external facts directly from primary sources rather than relying solely on Simplot's summaries. First, it retrieved the Solicitor General's actual cert petition and reply in `No. 26-96` from `supremecourt.gov`, confirming firsthand that the Government expressly asked the Court to grant *both* petitions rather than hold Simplot's, and pinpointing where Simplot's secondary reading of `"only"` in the 1900 Act diverged from the Government's and every judge below. Second, it inspected the official XML of `S. 4784` and `H.R. 8800` on `govinfo.gov` plus the December 7 House floor schedule, confirming that § 1091(b)'s ratification of the Blackrock Land Exchange appeared only in the Senate-reported bill, was absent from the House-passed bill, and had no released conference text as of December 7—justifying a modest legislative-mootness discount rather than a dominant GVR forecast.
+3. **Doctrinal and vehicle discounts:** `codex-baseline` rightly discounted the claimed split with *National Coal Ass'n v. Hodel* (D.C. Cir. 1987) as thin, noted the contested reach across 22 versus 35 pre-FLPMA statutes, and weighed the § 1292(b) interlocutory posture and unsettled APA vacatur question below. Its only minor weaknesses were assigning `0.30` to `relist-increment` (slightly high given that the simultaneous December 7 relist of both `26-96` and `26-109` was already the standard pre-grant check; the Court granted out of the December 11 Conference at `distribution_count = 2`) and relying qualitatively on the Solicitor General's joint-grant request without cross-checking historical corpus consolidation rates on federal/intervenor `vide` pairs.
+
+## Predicted reasoning
+
+**Grade: `predicted_reasoning_quality = 0.82`.**
+
+`codex-baseline`'s concise `predicted_reasoning.md` advanced four central propositions:
+
+1. **Outright plenary grant of Simplot's petition heard together with Interior's `No. 26-96`, with no CVSG and no summary reversal:** *Borne out.* The December 16, 2026 order granted both `No. 26-109` and `No. 26-96` for plenary review (`actual_disposition = "granted"`, `disposition_route = "plenary"`, `cvsg_date = null`) and consolidated them for argument.
+2. **At most one more relist and no separate writing at the cert stage:** *Borne out.* Zero additional relists occurred (`distribution_count = 2`, within `"at most one more relist"`), and the December 16 grant order carried no separate writing.
+3. **Focusing the question on the 1900 Fort Hall Act exchange rather than adopting Simplot's broader textual argument on `"only"`:** *Unresolved* (and unreflected in any cert-stage order language). Insofar as `predicted_reasoning.md` suggested narrowing or reframing the question at the cert stage, the December 16 order granted both `No. 26-109` and `No. 26-96` unconditionally without limiting or rewriting Simplot's question presented; insofar as it forecast how the Court will frame and decide the statutory arguments on the merits, no merits ruling exists on this cert-stage record.
+4. **Conditional NDAA mootness GVR and conditional bare-denial branches:** *Unresolved.* Neither pre-grant congressional ratification nor cert denial occurred.
+
+The core disposition, consolidation, procedural-route, and no-writing calls were specific and borne out, placing the forecast solidly above `0.75`. It lands slightly below the very top of the cohort because `"at most one more relist"` hedged across zero or one further relist (and omitted the specific December 11 conference resolution and one-hour argument allotment) and because a substantial share of its brief text focused on an unresolvable merits-framing point rather than testable cert-order terms.
+
+## Leakage and Big-Case Notes
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** Genuine `forward` prediction placed on `2026-12-07` (`run_id = 20261207T170731Z`), nine days before the `2026-12-16` grant order. Audit of all 85 entries in `retrieval_log.json` and `retrieval.md` confirmed zero `data/qp-topics/` access, zero post-resolution material, and zero third-party forecast exposure.
+- **Big-case read (`evaluator_score = 0.55`):** Assessed independently from the case record and December 16 consolidated grant posture—a consequential federal public-lands (FLPMA) and Indian-treaty/cession statutory conflict backed by the Solicitor General, seven Ninth Circuit en banc dissenters, and western Governors, situated in the solid mid-tier of plenary statutory Supreme Court cases rather than constitutional blockbusters.

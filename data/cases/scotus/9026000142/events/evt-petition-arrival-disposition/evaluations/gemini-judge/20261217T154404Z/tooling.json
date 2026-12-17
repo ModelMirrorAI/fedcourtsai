@@ -1,0 +1,23 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000142",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v3 statpack build (ab6fb84c09a6), confirming that claude-baseline and codex-baseline pooled exact prediction-time counts rather than disagreeing with the later sal-v10 statpack.",
+    "Full docket snapshot (2026-12-17.json) and provisioned documents made every procedural forecast claim (BIO extension, distribution dates, relist count, unqualified grant order) directly verifiable."
+  ],
+  "notes": "Clean forward-mode cert arrival evaluation; no corpus queries or external lookups were needed.",
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "read_file",
+    "write_file",
+    "glob",
+    "run_shell_command",
+    "fedcourts statpack-at",
+    "metrics/statpack.md"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

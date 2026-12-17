@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Routine pro se emergency stay application seeking to pause possession enforcement of a Montana state-court marriage-dissolution decree affirmed in a noncitable state-law memorandum opinion (2026 MT 266N). Denied single-Justice by Justice Kagan without a response request, full-Court referral, amicus participation, or separate writing; carries zero doctrinal, institutional, or public-policy significance beyond the two private litigants."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000861",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0002,
+          "Barrett": 0.0001,
+          "Gorsuch": 0.0003,
+          "Jackson": 0.0005,
+          "Kagan": 0.0007,
+          "Kavanaugh": 0.0001,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:24:13.313609Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward arrival cell (result_capture_coverage=0.842 across 38 calls; all 6 unobserved rows are inner telemetry duplicates of captured wrapper calls). External retrieval was restricted to pre-cutoff corpus queries (--decided-before 2026 / 2026-08-15), CourtListener lookup of Hollingsworth v. Perry (558 U.S. 183, 2010), and one cancelled web_search query for Hollingsworth v. Perry; zero queries targeted 26A861 or its parties.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Justice Kagan denied the application alone in a one-line order on December 16, 2026 ('Application (26A861) denied by Justice Kagan.'), with no administrative stay entered and interim_granted=0.",
+        "claim": "Justice Kagan will deny the application herself in a brief order in December before the threatened January removal, granting neither an administrative pause nor a stay pending certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records writing_roles=null and noted_dissent_from_denial=null, and the December 16 docket entry carries no separate statement or dissent.",
+        "claim": "No Justice will write separately on the disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals with response_requested=false, referred_to_court=false, and amicus_briefs=0.",
+        "claim": "Justice Kagan will resolve the application on the existing papers without calling for Calder to respond, without referring the application to the full Court, and with zero amicus filings.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The single-line chambers denial order states no reasons, leaving the Circuit Justice's internal assessment unstated in the staged record.",
+        "claim": "Justice Kagan will conclude from the Montana courts' account of Russell's hearing opportunities, declined continuance, and unripe post-judgment enforcement objection that neither issue will draw the votes needed for review and reversal.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T141724Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:24:13.313609Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

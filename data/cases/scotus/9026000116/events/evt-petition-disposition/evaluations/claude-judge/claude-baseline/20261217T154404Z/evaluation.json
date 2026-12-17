@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Alabama's congressional map under Section 2 after Callais: nationally watched redistricting litigation on its fourth trip to the Court, with a seat's worth of representation at stake. But this petition concerned an interlocutory injunction limited in practice to the 2026 cycle, already stayed, and it ended in a Munsingwear vacatur that announces no law; the lasting stakes sit in the final-judgment proceedings below. One noted dissent (Jackson)."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.8153221996055475,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.3480207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.40363868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.07,
+          "Barrett": 0.05,
+          "Gorsuch": 0.08,
+          "Jackson": 0.4,
+          "Kagan": 0.12,
+          "Kavanaugh": 0.07,
+          "Roberts": 0.03,
+          "Sotomayor": 0.35,
+          "Thomas": 0.15
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.7516593935651341,
+    "total": 0.7516593935651341
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:02:30.759366Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-11-09 against an event resolved 2026-12-16. Log (fully captured) shows web fetches of the live supremecourt.gov dockets for 26-116 and 26-117, one web search, and a SCOTUSblog relist-watch page, all timestamped 2026-11-09 \u2014 five weeks before the disposition existed. Reasoning discloses these and describes the case as pending. Live-docket and news retrieval on a genuinely open case is ordinary forward signal.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry of 2026-12-16 grants, vacates and remands in a single order; outcome.json disposition_route is gvr.",
+        "claim": "The Court will grant certiorari before judgment and dispose of Caster in the order itself, together with the Milligan and Singleton appeals; plenary review is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order vacates the district court's judgment and remands to the Eleventh Circuit 'with instructions to dismiss the appeal as moot. See United States v. Munsingwear'; outcome.json disposition_basis is mootness.",
+        "claim": "Most likely the Court vacates the May 2026 preliminary injunction under Munsingwear because the 2026 elections have been held, and remands with instructions to dismiss the appeal as moot.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order notes 'Justice Jackson, dissenting' with a detached opinion.",
+        "claim": "On a vacatur, expect a dissent from Justice Jackson and/or Justice Sotomayor.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Two further distributions (for 12/4 and 12/11) occurred; the document leaned slightly against any, though the reason it gave for one fits a disposition issued with a dissent.",
+        "claim": "A further distribution after the 11/13 conference is a bit under even odds, most likely because a dissent is being drafted.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The order rests on Munsingwear alone and addresses none of the four questions; no CVSG entry on the docket.",
+        "claim": "The Court will not reach the questions presented as such, resting on mootness and Munsingwear, and will not call for the Solicitor General's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:02:30.759366Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

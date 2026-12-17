@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "glob",
+    "write_file",
+    "run_shell_command (uv run fedcourts statpack-at)"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly rebuilt build 17af8b835a9e from local statpack history, confirming that all three candidates' paid-relist denominators (2530, 498, 485) matched the build in force at 20261207T170731Z rather than being misquotes of the refreshed committed statpack.",
+    "Provisioned docket snapshot (2026-12-17.json), outcome.json, and blinded candidate transcripts provided complete evidence for scoring and leakage verification."
+  ],
+  "gaps": [],
+  "notes": "Clean forward cert-stage evaluation; no flags needed."
+}

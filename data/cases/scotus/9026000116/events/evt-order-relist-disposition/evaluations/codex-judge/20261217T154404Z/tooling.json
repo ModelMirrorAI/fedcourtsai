@@ -1,0 +1,19 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000116",
+  "helpful": [
+    "Dated docket entries",
+    "Frozen candidate contexts",
+    "Retrieval capture markers"
+  ],
+  "notes": "The docket supplied the full disposition and identified the dissenting Justice. The detached dissent was linked only.",
+  "role": "evaluator",
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "Local file inspection",
+    "Python jsonschema"
+  ],
+  "used_base_rates": false,
+  "used_corpus_query": false
+}
