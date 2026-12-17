@@ -62,22 +62,23 @@ _V25 = datetime(2026, 12, 7, 2, 8, 24, tzinfo=UTC)
 _V26 = datetime(2026, 12, 8, 0, 43, 44, tzinfo=UTC)
 _V27 = datetime(2026, 12, 10, 23, 42, 0, tzinfo=UTC)
 _V28 = datetime(2026, 12, 15, 22, 41, 10, tzinfo=UTC)
+_AI_WATCHLIST_V2 = datetime(2026, 12, 17, 4, 39, 26, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# ai-watchlist-v2 replaces four blessings of ai-watchlist-v1, the codex
-# predictor's and the three judges', with its own pending four, which bless
-# nothing until the carrying merge stamps them, so the carried map holds
-# the SCOTUS docket's six (two of them carried from proc-v27) and the slice's
-# other two.
+# proc-v29 replaces the three SCOTUS predictor blessings (two carried from
+# proc-v27, one from proc-v28) with its own pending three, which bless nothing
+# until the carrying merge stamps them, so the carried map holds the SCOTUS
+# docket's three judges and the slice's six.
 GOLDEN_DIGESTS: dict[str, datetime] = {
-    "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945": _V27,
-    "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153": _V28,
-    "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81": _V27,
     "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": _V28,
     "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": _V28,
     "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": _V28,
     "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595": _AI_WATCHLIST_V1,
+    "sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192": _AI_WATCHLIST_V2,
     "sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6": _AI_WATCHLIST_V1,
+    "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": _AI_WATCHLIST_V2,
+    "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": _AI_WATCHLIST_V2,
+    "sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3": _AI_WATCHLIST_V2,
 }
 
 GOLDEN_WINDOWS = (
@@ -407,6 +408,7 @@ GOLDEN_WINDOWS = (
         digest="sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3",
         predictor_id="codex-trial",
         opens=_AI_WATCHLIST_V1,
+        closes=_AI_WATCHLIST_V2,
     ),
     CountingWindow(
         label="ai-watchlist-v1",
@@ -480,6 +482,12 @@ GOLDEN_WINDOWS = (
         digest="sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
         predictor_id="codex-baseline",
         opens=_V28,
+    ),
+    CountingWindow(
+        label="ai-watchlist-v2",
+        digest="sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192",
+        predictor_id="codex-trial",
+        opens=_AI_WATCHLIST_V2,
     ),
 )
 
@@ -567,9 +575,18 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": ("proc-v27",),
     "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d": ("proc-v27",),
     "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": ("proc-v27",),
-    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": ("proc-v28",),
-    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": ("proc-v28",),
-    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": ("proc-v28",),
+    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": (
+        "proc-v28",
+        "proc-v29",
+    ),
+    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": (
+        "proc-v28",
+        "proc-v29",
+    ),
+    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": (
+        "proc-v28",
+        "proc-v29",
+    ),
     "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": ("ai-watchlist-v2",),
     "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": ("ai-watchlist-v2",),
     "sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3": ("ai-watchlist-v2",),
@@ -774,6 +791,7 @@ _GOLDEN_MERGES = frozenset(
         "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
         "6dfeff0042541dc80a692927643d7feef658fa19",
         "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+        "5638148c74478a48953c3263ebae07db01b7c010",
     }
 )
 

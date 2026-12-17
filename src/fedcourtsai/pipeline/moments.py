@@ -185,6 +185,10 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         # waived: the Court's first sign that a petition has a reader. It shares
         # the interim moment's name, as `arrival` does, because the moment is the
         # same act at a different stage; aggregation keys on the pair.
+        # Declared and switched off: the petition already carries its
+        # first-distribution forecast, and the re-forecast is spend the cert
+        # stage no longer makes. The event still opens and resolves, so the
+        # moment's population stays measurable.
         event_id=ids.event_id(EventKind.order.value, "call-for-response-disposition"),
         kind=EventKind.order,
         stage=Stage.cert,
@@ -195,6 +199,7 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
             "Disposition of the petition, forecast after the Court called for a response to it."
         ),
         claim_set_version=CLAIM_SET_CERT_V3,
+        forecastable=False,
     ),
     MomentSpec(
         # The cert stage's first relist: a conference considered the petition and

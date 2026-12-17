@@ -64,6 +64,7 @@ from ..schemas import (
     StatPackJusticeVotesTerm,
     VoteValue,
 )
+from .alignment_baseline import vote_shape
 from .merits_lineups import MeritsLineup, merits_lineups, recorded_terms
 
 #: The votes that side with the judgment.
@@ -205,12 +206,15 @@ def justice_priors(
             for a, b in combinations(sorted(sides), 2):
                 pairs[(a, b)] += 1
                 agrees[(a, b)] += sides[a] == sides[b]
+        unanimous, bloc_coalition = vote_shape(complete)
         terms.append(
             StatPackJusticeVotesTerm(
                 term=term,
                 documents=len(members),
                 complete=len(complete),
                 judged=judged,
+                unanimous=unanimous,
+                bloc_coalition=bloc_coalition,
                 justices=[
                     StatPackJusticeVotesJustice(justice=name, **vars(acc))
                     for name, acc in sorted(accs.items())

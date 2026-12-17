@@ -2295,8 +2295,8 @@ _RELISTED = [
         ),
         # The first conference after the brief has sat: closed.
         ("evt-brief-sg-disposition", EventKind.brief, _RELISTED, date(2026, 10, 19), False),
-        # A call for a response takes the petition off the conference it was
-        # distributed for before the call, which never counts: open.
+        # A call for a response is declared and switched off: no cell is
+        # offered at it, whatever its conference did.
         (
             "evt-order-call-for-response-disposition",
             EventKind.order,
@@ -2305,9 +2305,9 @@ _RELISTED = [
                 {"Date": "Oct 05 2026", "Text": "Response Requested. (Due November 4, 2026)"},
             ],
             date(2026, 10, 19),
-            True,
+            False,
         ),
-        # Redistributed after the call, for a conference that has since sat: closed.
+        # Redistributed after the call, for a conference that has since sat.
         (
             "evt-order-call-for-response-disposition",
             EventKind.order,

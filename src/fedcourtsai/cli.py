@@ -23891,7 +23891,7 @@ def build_index_cmd(
 
 
 #: The whole `query` interface, for an invocation that guessed a different one.
-#: `{dispositions}` / `{eras}` are filled from the live vocabularies at print
+#: `{dispositions}` / `{eras}` / `{judgments}` are filled from the live vocabularies at print
 #: time, so the tokens it offers are the ones the filters accept.
 _QUERY_INTERFACE_HELP = """\
 The `fedcourts query` interface, in full:
@@ -23911,6 +23911,12 @@ Filters — every one optional, none of them positional:
   --citation TEXT        repeatable, e.g. '597 U.S. 1' — this case's own
                          parallel cite, not a cases-citing-it search
   --disposition TEXT     one realized outcome label, listed below
+  --merits-judgment TEXT rows the Court decided on the merits: one judgment
+                         label, listed below, or 'any'; newest judgment
+                         first. Add --disposition granted to leave the
+                         summary dispositions (GVRs) out
+  --case-name TEXT       with --merits-judgment: keep the judged rows whose
+                         caption contains this text, e.g. a party's name
   --era TEXT             one decade token, listed below
   --decided-before CLOCK a bare four-digit October-Term year (2025) sets the
                          TERM bar: priors whose best-known year precedes it.
@@ -23924,9 +23930,11 @@ Filters — every one optional, none of them positional:
                          environment sets this, so leave it alone
   --include-open, --include-applications, --full   take no value
 
-The two closed vocabularies:
+The three closed vocabularies:
   --disposition
 {dispositions}
+  --merits-judgment
+{judgments}
   --era
 {eras}
 
@@ -24101,6 +24109,7 @@ def _query_interface_help() -> str:
 
     return _QUERY_INTERFACE_HELP.format(
         dispositions=block(d.value for d in Disposition),
+        judgments=block(corpus.merits_judgment_tokens()),
         eras=block(corpus.era_tokens()),
     )
 
@@ -24138,18 +24147,6 @@ class _TeachingQueryCommand(TyperCommand):
         try:
             return super().parse_args(ctx, args)
         except UsageError as exc:
-            # A near-miss suggestion is drawn from every option the command
-            # accepts, hidden ones included, so a flag left out of `--help`
-            # would be named here to exactly the caller it is hidden from.
-            possibilities = getattr(exc, "possibilities", None)
-            if possibilities:
-                hidden = {
-                    opt
-                    for param in self.params
-                    if getattr(param, "hidden", False)
-                    for opt in (*param.opts, *param.secondary_opts)
-                }
-                exc.possibilities = [name for name in possibilities if name not in hidden]  # type: ignore[attr-defined]
             raise UsageError(
                 f"{exc.format_message()}\n\n{_query_interface_help()}", ctx=exc.ctx
             ) from exc
@@ -24158,14 +24155,8 @@ class _TeachingQueryCommand(TyperCommand):
 def _merits_filters_or_exit(merits_judgment: str, case_name: str) -> tuple[str | None, str | None]:
     """The two merits filters as the query takes them, or a usage exit.
 
-    ``--merits-judgment`` and ``--case-name`` are accepted and not offered:
-    they are hidden from ``--help``, absent from the interface text a usage
-    error prints, and unnamed in the command's docstring (which is its help).
-    A filter a cell is told about changes what a registered process retrieves,
-    so these are offered when a prompt names them, under that prompt's own
-    registration. Hence a bad value is refused with the filter's own
-    vocabulary rather than with the interface text, which would explain
-    nothing about a flag it does not list.
+    A bad value is refused with the filter's own vocabulary and one line,
+    which says more about it than the whole interface text would.
     """
     if merits_judgment and merits_judgment not in corpus.merits_judgment_tokens():
         choices = ", ".join(corpus.merits_judgment_tokens())
@@ -24225,7 +24216,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     merits_judgment: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Restrict to rows carrying a merits judgment: one judgment "
             "label (reversed, vacated, affirmed, ...) or 'any'. Ranks by the "
             "judgment's date, newest first. Add --disposition granted to leave "
@@ -24236,7 +24226,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     case_name: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Keep the judged rows whose caption contains this text, "
             "case-insensitively — a known-case lookup by a party's name. "
             "Needs --merits-judgment (use 'any').",
@@ -24298,6 +24287,9 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     extension resolves so fast that recency would put them ahead of the
     petitions a cert cell asked for. A substantive application — a stay, an
     injunction — is kept either way, being the interim predict scope.
+    ``--merits-judgment`` reads this Court's own merits decisions by how they
+    came out, newest first, and ``--case-name`` with it narrows them to a
+    caption.
     Prints one compact JSON row per line, ranked, with
     ``opinion_text`` omitted unless ``--full``.
     Reads the pulled file, the blob in place on the remote with
@@ -24312,7 +24304,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     Defects, and what a filter costs to serve, still get fixed.
     """
     settings = get_settings()
-    # The two closed vocabularies are judged before the corpus is looked for:
+    # The closed vocabularies are judged before the corpus is looked for:
     # a caller who spelled a filter wrong needs the interface back whatever the
     # state of the blob, and "no corpus here" would send them to `corpus-pull`
     # for a failure the pull cannot fix.

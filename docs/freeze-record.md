@@ -27258,3 +27258,329 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('scrub-city-line-held-blank-at' in {b.name for b in H})"` prints
     `True`.
+
+- **`proc-v29`, the predict prompt drops the cert call-for-response moment
+  and briefs the merits cells; recorded 2026-12-17.** Carried to `main` by
+  the promotion tagged `<FILL: promotion tag>` (merge commit
+  `<FILL: merge hash>`, merged `<FILL: merged-at>`), to be tagged
+  **`prereg/proc-v29`**. Registered under the merge-stamped rule, so its
+  counting instant, its three bless moments and the six window edges it
+  moves (three closes, three opens) are the carrying merge's committer time.
+  The predict prompt is edited in two ways, each with its own entry below:
+  the cert section stops naming the call-for-response moment, and three
+  additions tell a cell about the lineup shapes, the merits-judgment query
+  filters and the case-name search. Both edits are in the one prompt every
+  SCOTUS predictor reads, so the three predictor digests move together and
+  the label is the boundary of both prompt edits. The lineup-shape counts
+  themselves reach a cell only from the first metrics refresh after the
+  carrying merge, as their entry says, so `statpack_digest` and not the
+  label is the cut for a cell that had the counts. No harness boundary is registered
+  here. No committed prediction or grading is re-stamped, no window is
+  revoked, and no scored value is recomputed.
+
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v29` was run on 2026-12-17 over `staging` at `aecd522a7` with `proc-v28`
+  and `ai-watchlist-v2` stamped. Three digests move.
+
+  | Predictor | Closes at this label's instant | Opens |
+  | --- | --- | --- |
+  | `claude-baseline` | `proc-v27`, `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` | `sha256:44db4de2b3cadbcdf156034e663b1443c750b9514afb89c7c02e97d0880532b7` |
+  | `codex-baseline` | `proc-v28`, `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` | `sha256:f74ca0b632931c27a7caf0d462f75e4c2106457d73c87e5c61b7f33da62bfbf1` |
+  | `gemini-baseline` | `proc-v27`, `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` | `sha256:9c3f41ace7d3ec274b57068c90008201574b3b87b66f50640e64b7261c541e90` |
+
+  The evaluate prompt is not edited, so the three judge digests
+  (`claude-judge` `935bf238…`, `codex-judge` `39c02530…`, `gemini-judge`
+  `78a32575…`) are carried under their `proc-v28` blessings and gain
+  `proc-v29` among their blessing labels. The AI-watchlist slice's rows are
+  not touched. Earlier windows keep the closes earlier labels gave them, and
+  the registry holds 62 windows where it held 59, four of them the
+  `ai-watchlist` slice's.
+
+  **What was made under the retiring digests.** At `origin/main`
+  `25b12f2a14` (`2026-12-17T21:03:53Z`), 27 committed files under
+  `data/cases` name the `proc-v27` `claude-baseline` digest, 27 the
+  `proc-v27` `gemini-baseline` digest and 9 the `proc-v28` `codex-baseline`
+  digest. Those cells, and any made between that read and this label's
+  instant, count in the windows that close here. The Codex window opened on
+  2026-12-15, so it is a small one and a figure from it says so.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the three
+  digests in the Opens column, and **6182** files there carry a
+  `process_version` stamp.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures` finds
+  no window to read while the closes are pending (`--closed proc-v27
+  --successor proc-v29` and `--closed proc-v28 --successor proc-v29` both
+  refuse), so it is run twice once the carrying merge has stamped the
+  registry, once for each closed label, and a dated follow-up entry quotes
+  both before any figure from a window closing here is quoted outside the
+  committed board. All three predictors close at one instant, so the
+  split-event line is informative here, as it was not at `proc-v28`. The
+  `proc-v27` label also holds the Codex window that closed at the
+  `proc-v28` instant; what the `proc-v27` run prints for it could not be
+  observed while the rows are pending, and the follow-up entry says which
+  of its lines belong to this close.
+
+  **Unchanged.** The models, the CLI pins, the tool manifest, the evaluate
+  prompt, the claim sets and the salience gate.
+
+  **Pre-registered.** No direction of skill movement is predicted for any
+  predictor at any stage, and no figure from a window closing here informed
+  the close. Two prompt edits land in one label, so a movement
+  in a `proc-v29` window is not split between them. An event open at the
+  instant keeps the forecast it has: the closing windows are not revoked,
+  nothing is re-owed and no re-prediction is declared, so the `proc-v29`
+  windows hold the events earlier windows did not reach and later moments
+  of events they did, a selected population. The closing spans are unequal,
+  claude's and gemini's open since 2026-12-10 and codex's since 2026-12-15,
+  so a cross-engine read of the window before this label does not compare
+  the same events. The call-for-response fan-out stops at the same instant,
+  so a pooled cert figure spanning it changes composition as well as
+  prompt. The cert edit removes a
+  moment's paragraph and changes nothing a cell at another cert moment is
+  told about its own moment. Two of the three added sentences are read by
+  cert and interim cells as well as merits cells, as their entry says, so a
+  cert or interim figure that spans this instant names it. A predictor's
+  earlier window closes at the instant and its cells from then on count in
+  its `proc-v29` window; a figure pooled across the instant under the
+  default process scope pools two prompts, as at every label.
+
+  **The amendment debt.** It is unchanged.
+
+  The runnable effect check once it is live:
+  - `uv run fedcourts process-digest --all` on `main` prints `proc-v29`
+    beside all six SCOTUS actors, the three digests in the Opens column for
+    the predictors, the three judge digests above unchanged, and the six
+    `ai-watchlist-v2` rows unchanged.
+  - A SCOTUS `prediction.json` from the first predict round started after
+    the carrying merge carries `process_version.label` `proc-v29` and its
+    predictor's digest from the Opens column.
+
+- **The cert call-for-response moment is switched off, in `proc-v29`;
+  recorded 2026-12-16.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **fan-out** change: which events are forecast, not
+  what a cell reads. The predict prompt stops naming the moment, which moves
+  the three SCOTUS predictor digests, so the change is the `proc-v29` label
+  and the label is its boundary. No harness boundary is registered. No
+  committed prediction or grading is de-counted or re-stamped, and no scored
+  value is recomputed.
+
+  **Why.** A funding decision, taken by the maintainer on 2026-12-16 with
+  the month's recorded spend in view, to move spend from the cert stage
+  toward the interim and merits stages. It is the second half of the
+  narrowing the entry *The cert rank fill is halved* began, which left this
+  moment as a separate choice. It is not a finding about the moment's skill:
+  no figure from its leaderboard block was read for it, and the block's
+  skill columns are not claimable in any case (`metrics/README.md`, *The
+  call-for-response cohort's claim rule*): its floor is the salience-band
+  rate, which does not read the call. No paired comparison against the
+  first-distribution cell was made.
+
+  **The record it closes**, read from the committed ledger at `origin/main`
+  `42dce88c47` (`2026-12-16T13:24:00Z`) and `metrics/leaderboard.json` as
+  refreshed at `bef6022620`:
+  - 130 `evt-order-call-for-response-disposition` events exist. 94 carry a
+    committed prediction from each of the three predictors (three of them
+    two runs each), and 36 carry none.
+  - Of the 94, 23 have resolved and 71 are open. Of the 36, 4 have resolved
+    and 32 are open.
+  - By `event.yaml` `opened_at`, 69 of the 94 were called on before
+    2026-10-29, when the moment was first forecast, the earliest in 2025,
+    and 25 on or after it. All 23 resolved ones are among the 69: no
+    petition called on after the moment was first forecast has resolved.
+    Of the 36 with no cell, 27 were called on before that day and 9 after.
+    Whether any of the 36 was a miss while the moment was on was not
+    established.
+  - The `cert@response-requested` block, frozen scope, as refreshed on
+    2026-12-14, holds 17 events scored and 153 gradings, all forward. Six
+    more events resolved between that refresh and the ledger read above;
+    how they are scored is unread until the next refresh.
+  - Events first forecast at the moment from 2026-11-15 through 2026-12-15:
+    27. Recorded spend on cells at the moment's events, predict and
+    evaluate together, from 2026-12-01 through 2026-12-16T03:03Z, by the
+    rate table and not by invoice: $286.03, of $1,945.92 over all cells
+    (`usage.json` stamps at `main` `cacabe758`). Both are sums by ad hoc
+    scripts, not a registered command. No expected saving is registered:
+    the committed cells of the 71 open events are still graded.
+
+  **What changes.**
+  - `pipeline/moments.py` sets `forecastable=False` on the moment, so
+    `store.forecastable_event_ids` admits no event at it and the fan-out
+    mints no cell. The moment was never in `pull.REPREDICT_MOMENTS`, so
+    that list is unchanged.
+  - The missed-forecast monitor (`pipeline/missed.py`) reads the same
+    switch, which carries no date: a call-for-response event that resolved
+    with no forecast inside its lookback, while the moment was on, reads
+    from the carrying merge as declined (`non_forecastable_moment`) and not
+    as a miss or as a closed window.
+  - `.github/prompts/predict.md`: the cert section lists five moments and
+    drops the call-for-response paragraph, its place in the
+    scored-separately sentence, and the sentence on its `relist-increment`
+    mask. A moment is named by the prompt exactly when it is switched on
+    (`tests/test_moments.py`), which is why the two travel together.
+
+  **What does not change.** The moment stays declared: its event still
+  opens when the Court calls for a response and still resolves, so its
+  population stays measurable and switching it on again needs no schema
+  change. The cells already committed stay counted in their windows and are
+  graded as their events resolve, the 71 open events among them, and the
+  `cert@response-requested` block stays on the leaderboard, with no new
+  cell placed. The 32 open events with no cell earn none. `call_for_response_at`,
+  the relist count's reading of a call, the salience gate, the `cert-v3`
+  claim set, the harness's `relist-increment` mask on the committed cells
+  and the evaluate prompt are not edited. The first-relist re-forecast and
+  the arrival draw continue. Switching the moment on again is a prompt edit
+  and so a new label.
+
+  **What may not be read from the block.** Its population is petitions
+  with a call still open on or after 2026-10-29 whose next conference had
+  not sat, most of them called on earlier, so most cells were placed days
+  to months after the call and not on the call day. Every event scored so
+  far is such a backlog cell. Until the 71 open events resolve, the scored
+  set is the early resolvers: a figure read before then names its
+  `events_scored` out of 94 and is not the moment's record. The block's
+  skill columns stay not claimable, and its accuracy, Brier and counts are
+  coverage. It is not pooled with, or differenced against, another cert
+  block.
+
+  **Reading across the change.** The per-moment blocks never blend, and no
+  cell reads another moment's cell, so the first-distribution and relist
+  blocks are selected as before. The surfaces that pool cert cells across
+  moments by design (evaluator agreement, the big-case table, the ops
+  calibration block, tool-usage rows and the per-stage roll-up of the
+  forecast-document grades) lose this moment's new cells at the carrying
+  merge: a figure on one of them that spans the merge names it.
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries the switch.
+
+  The runnable effect check once it is live:
+  - `uv run python -c "from fedcourtsai.pipeline.moments import spec_for;
+    print(spec_for('evt-order-call-for-response-disposition').forecastable)"`
+    prints `False` on `main`.
+  - Seven days after the carrying merge, no `prediction.json` under an
+    `evt-order-call-for-response-disposition` event carries a `created_at`
+    later than the first predict round after the merge. Where the Court
+    called for a response in those days, such an `event.yaml` was opened
+    with no cell under it; over a recess there may be none to read.
+
+- **The merits cells are told the lineup shapes, the merits-judgment query
+  filters and the case-name search, in `proc-v29`; recorded 2026-12-16.** A
+  **prompt and input** change that rides the `proc-v29` registration, whose
+  own entry carries the digests, the windows and the carrying promotion: the
+  two land in one pull request and one promotion, and this entry registers
+  nothing by itself. This entry records what the merits part changes and on
+  what evidence. Two of its prompt paragraphs are not merits-only: the
+  case-name search and the query filters sit in the retrieval and
+  corpus-tooling text every cert, interim and merits cell reads. No
+  committed prediction or grading is re-stamped, no window is revoked, no
+  scored value is recomputed, and no merits moment is re-predicted: a merits
+  cell already forecast keeps the process it ran under.
+
+  **Why.** The audit of the forward merits forecasts posted 2026-12-02
+  (`uv run fedcourts merits-forecast-audit`, over `main` at `4e01368fb`),
+  which reads no outcome, found two things this change answers.
+  - Of 225 forward merits forecasts, 44 predicted a unanimous Court (19.6%)
+    and 74 the lineup in which the sitting Justices appointed by a
+    Republican president are with the judgment and every other sitting
+    Justice dissents (32.9%). Both are pooled over the three predictors'
+    cells on shared cases, so they can be one engine's habit; the audit's
+    coherence block carries the cut per predictor and moment. Over the
+    corpus's complete lineups for OT2020 to OT2025 (`uv run fedcourts
+    merits-alignment-baseline --first-term 2020 --last-term 2025`, corpus
+    vintage as that audit states it), 137 of 323 decisions were unanimous
+    (42.4%) and 46 were that coalition (14.2%). The cells share cases and the
+    forward docket is not the historical one, so the gap is a prior the cells
+    were not shown, not a measured error. Those six Terms are this entry's
+    evidence and not the prior a cell pools: a cell pools every Term strictly
+    before its case's grant Term, which reaches Terms whose bench held five
+    such Justices, and complete lineups leave out the decisions the record
+    could not seat in full, so the unanimous share is of the decisions
+    seated. The prompt says both.
+  - Counted cells from all three engines noted that `fedcourts query` could
+    not filter on a merits judgment or find a named precedent without its
+    citation (45 of 135 on a keyword reading of free text, between 21 and 55
+    as the text is read more or less tightly), and six cells reported that a
+    citation-only CourtListener search returned an unrelated case where the
+    case name found the right one.
+
+  The maintainer chose on 2026-12-16 to register this on that rationale
+  without a replay comparison first. The merits replay cannot yet tell a
+  better process from recall of the outcome, since every replayable case was
+  decided before the engines' training cutoffs, and a comparison run cannot
+  yet take a prompt candidate; a change that waited for both would miss the
+  argued cells of the sittings from January 2027.
+
+  **What preceded this entry.** One forecast merits case was decided when
+  this was recorded (`scotus/73278510`, reversed 2026-12-09), with no vote
+  record on its outcome and no merits `evaluation.json` on `main` at
+  `cf5f77287`. No vote accuracy, floor, lift or lineup of a decided forecast
+  case had been read, so nothing here is fitted to a scored result.
+
+  **What changes.**
+  - **The statpack's per-Justice votes section counts two lineup shapes per
+    Term**: `unanimous` and `bloc_coalition`, of the Term's complete
+    lineups, counted as the alignment readout counts them
+    (`alignment_baseline.vote_shape`), and rendered under each Term's heading
+    as a "Lineup shapes" line. The counts appear on `main` with the first
+    metrics refresh after the carrying promotion; until then a pack carries
+    none and the prompt tells a cell to go without.
+  - **The predict prompt's merits section** tells a cell to pool those
+    counts over the Terms strictly before its case's grant Term, to check
+    the shape of its vote block against the pooled shares before committing
+    it, and to say in `reasoning.md` which shape the block makes and what in
+    the case put it there. It states no figure: the cell reads the counts.
+  - **`fedcourts query` lists `--merits-judgment` and `--case-name`** in its
+    `--help` and in the interface text a usage error prints, and the prompt's
+    corpus-tooling paragraph names them. The filters themselves are unchanged
+    from the build that left them unlisted, including the replay clock: a
+    judgment that does not provably precede a replay cell's clock does not
+    match, and the filter reads the cell's Term from its environment where
+    the flag is left off. Every cell reads `--help` and the corpus-tooling
+    paragraph, so cert and interim cells are offered the two flags too.
+  - **The retrieval paragraph** tells a cell to search CourtListener for an
+    opinion by case name and court, not by citation alone, at every stage.
+
+  **What does not change.** The merits base rate and its anchor rule, the
+  per-Justice counts, the vote scoring rule and its floors, the evaluate
+  prompt, any moment's trigger or membership, and what a replay cell may
+  retrieve. The statpack model's two new fields are left out of a pack that
+  does not carry them, so every pack already built keeps its bytes and its
+  `statpack_digest`, and a cell's frozen anchor still names the build in
+  force when it was placed. The digest moves only at the refresh that first
+  writes the counts, as it does at any refresh.
+
+  **Pre-registered reading.** The lineup shapes are a prior shown to the
+  cells and nothing is scored against them. Whether the change did anything
+  is read without outcomes first: the forecast-only audit's predicted
+  unanimity and predicted bloc coalition, per predictor, with counts, over
+  the merits cells of the `proc-v29` windows against the cells of the
+  earlier windows. The audit's coherence block is cut by predictor and
+  moment and not by window when this is recorded, so that cut is owed
+  before the reading is made, and the audit as it stands reports every
+  window pooled. Either way it is a before-and-after on different cases and
+  moments, so it describes and does not test. Vote accuracy by window is
+  read from the board's `by_protocol` cut under the merits release's
+  floors, and no difference between windows is quoted as an effect of this
+  change, at the merits stage or, for the two paragraphs every cell reads,
+  at the cert and interim stages: the windows differ in cases, moments and
+  the other edits `proc-v29` carries. A case forecast at one merits moment
+  in an earlier window and at a later moment under `proc-v29` carries this
+  change in its movement, so that movement is not read as what the briefing
+  or the argument was worth, on vote shape least of all.
+
+  **The runnable effect check once it is live:**
+  - `uv run fedcourts query --help` on `main` lists `--merits-judgment` and
+    `--case-name`;
+  - after the first metrics refresh that follows the carrying promotion,
+    `grep -c '^Lineup shapes:' metrics/statpack.md` on `main` prints the
+    number of Terms in the per-Justice votes section that hold a complete
+    lineup, and `jq '.justice_votes.terms[0] | [.term, .complete,
+    .unanimous, .bloc_coalition]' metrics/statpack.json` prints four
+    numbers;
+  - on the first forward merits cells stamped `proc-v29`, `uv run fedcourts
+    merits-forecast-audit --counted-only` reports predicted unanimity and
+    bloc-coalition counts with those cells among them, and their `retrieval_log.json` files show
+    whether a `--merits-judgment` query ran.

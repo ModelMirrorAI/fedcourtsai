@@ -392,7 +392,7 @@ column admitted to its retrieval surface without a re-bless.
 a cert petition: the first `Response Requested` entry before any disposition
 (`cert_signals.call_for_response_date`), the entry-initial reading that also
 takes a petition off its conference. It opens the cert stage's
-call-for-response moment and is kept apart from `response_requested_at`, the
+call-for-response moment, at which an event is minted and no cell, and is kept apart from `response_requested_at`, the
 interim stage's request for a response to an application, which the interim
 response-requested moment reads. Live poll only, fill-in latched, withheld
 from the `query` rows, and null on a decided row polled before the column

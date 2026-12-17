@@ -259,17 +259,18 @@ The current state. Three predictors (Anthropic, OpenAI, Google), each graded
 by three judges, forecast a salience-ranked slice of the paid SCOTUS cert
 docket plus every interim and merits event it leads to.
 
-**What is forecast.** Twelve moments are declared and eleven are forecast
+**What is forecast.** Twelve moments are declared and ten are forecast
 (`fedcourtsai.pipeline.moments`); each is its own event, with its own frozen
-record and its own score. The twelfth, the interim moment after a response
-is filed (`evt-brief-response-disposition`), is declared and switched off:
-its events open and resolve and no cell is minted at it.
+record and its own score. Two are declared and switched off, the cert
+moment after the Court calls for a response to a petition
+(`evt-order-call-for-response-disposition`) and the interim moment after a
+response is filed (`evt-brief-response-disposition`): their events open and
+resolve and no cell is minted at them.
 
 | Stage | Moment | Event |
 |---|---|---|
 | Cert | First distribution for conference | `evt-petition-disposition` |
 | Cert | Arrival, for the sampled arrival cohort | `evt-petition-arrival-disposition` |
-| Cert | Call for a response | `evt-order-call-for-response-disposition` |
 | Cert | First relist | `evt-order-relist-disposition` |
 | Cert | Call for the views of the Solicitor General | `evt-order-cvsg-disposition` |
 | Cert | The Solicitor General's invited brief | `evt-brief-sg-disposition` |

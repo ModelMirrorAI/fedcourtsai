@@ -303,7 +303,10 @@ of a precedent the petition or the decision below turns on, read there rather
 than recalled; a decision below or a lower-court docket that `record/documents/`
 does not carry; and how other courts have ruled on the same question, which
 is the evidence for or against a claimed split. A forecast that rests on what
-an opinion or a lower-court record says should rest on a reading of it. In
+an opinion or a lower-court record says should rest on a reading of it.
+Search for an opinion by its case name and court, not by its citation alone:
+a citation-only search can return an unrelated case where the name finds the
+right one. In
 `replay` mode the rules below bound what you may look up about this case. The
 one thing it is thin on is this Court's dockets: a SCOTUS docket query there
 often returns nothing, so this docket's own state comes from your provisioned
@@ -414,7 +417,16 @@ cases-citing-authority search) and lives on SCOTUS rows, `--topic` is an
 exact nature-of-suit string on circuit rows only — both are sparse, and an
 empty result through them prints a `note:` line naming the coverage gap
 rather than meaning "no such precedent". Don't burn turns retrying sparse
-filters. Add `--full` to hydrate a returned prior's opinion body where the
+filters. For this Court's own merits decisions, `--merits-judgment` (one
+judgment label, or `any`) returns the rows the Court decided on the merits,
+newest judgment first, and `--disposition granted` beside it leaves the
+summary dispositions out; `--case-name` with it keeps the decided cases whose
+caption contains the text you give, which finds how the Court ruled in a
+precedent the briefs name without its citation. Both read only the rows that
+carry a parsed judgment, which reach back a limited number of Terms, so an
+empty result there prints a `note:` line too and is a coverage gap, not the
+absence of the case; in a replay cell it can equally be a judgment the clock
+withholds. Add `--full` to hydrate a returned prior's opinion body where the
 corpus holds one (`has_opinion` on the row says so) — it costs real extra
 egress per opinion-bearing row, and the `ranged corpus reads` line does not
 count a body served from the content store, so on a `--full` query treat that
@@ -506,7 +518,7 @@ band), the five-claim `claims` block with its `order-writers` forecast in
 under `predicted_reasoning.md` below all govern a cert-stage cell and only a
 cert-stage cell.
 
-**Six cert cells, six moments.** `event.yaml`'s `moment` says which you are:
+**Five cert cells, five moments.** `event.yaml`'s `moment` says which you are:
 
 - `moment: distribution` — event `evt-petition-disposition`, opened when the
   petition was filed and dispatched once it is first distributed for
@@ -571,19 +583,8 @@ cert-stage cell.
   so both likely read low for a petition the Court truly relisted. The cut
   pools every Term, so on a replay cell it is a shape, not a strictly-prior
   anchor.
-- `moment: response-requested` — event
-  `evt-order-call-for-response-disposition`, opened the day the Court called
-  for a response to the petition, most often after the respondent waived one.
-  It is the Court's first sign that someone read the petition, and the bar
-  for it is low: most such petitions are still denied once the response is in.
-  Your snapshot stops on the call day, so no response is on your record yet;
-  never infer what it will say. The band anchoring above governs as on any
-  cert cell. No committed table conditions on a called-for response, so how
-  far the call moves you off the band's rate is your judgement, and
-  `reasoning.md` should say what it rests on.
 
-Scored separately, never pooled — the CVSG, sg-brief, relist and
-response-requested cells answer
+Scored separately, never pooled — the CVSG, sg-brief and relist cells answer
 the same question as the distribution cell from a strictly better evidence
 base, and the arrival cell from a strictly earlier one. Forecast from what
 this moment's record shows rather than revising an earlier call, and never
@@ -592,10 +593,7 @@ masking per moment: on a CVSG or sg-brief cell the `cvsg-increment` claim is
 vacuous by construction (the CVSG is already on the docket), so the harness
 masks it; on a relist cell `relist-increment` asks whether the petition is
 distributed **again**, since the first relist is already in your count (a
-further relist or a reschedule both count); on a response-requested cell
-`relist-increment` is all but certain (the petition is distributed again once
-the response is in or its time runs out), so the harness masks it too; on
-an arrival cell the `relist-increment` prediction-time count is the record's
+further relist or a reschedule both count); on an arrival cell the `relist-increment` prediction-time count is the record's
 zero-distribution state (where the snapshot discloses proceedings at all — a
 context with `signals_observable: false` masks the increment claims exactly as
 on any other cell) — state your claims from that state, and the harness
@@ -896,6 +894,28 @@ or the argument, was worth.
   Where the section is absent or no Term before your grant Term is in it, say
   so in `reasoning.md` and forecast the votes without it rather than borrowing
   a Term the rule excludes.
+- **The same section counts the lineup shapes: read your whole vote block
+  against them.** Under each Term's heading a **"Lineup shapes"** line counts,
+  of that Term's complete decisions, how many were **unanimous** (every
+  sitting Justice wholly with the judgment) and how many were the
+  **ideological split** (the sitting Justices appointed by a Republican
+  president with the judgment and every other sitting Justice in dissent);
+  every other decision divided some other way. Complete decisions leave out
+  those whose lineup the record could not seat in full, divided ones among
+  them, so the unanimous share is of the decisions seated and runs high
+  against every argued case; and the Terms you pool can span benches with
+  different numbers of Republican appointees, which the per-Justice lines
+  under each heading show. Pool the counts over the Terms
+  strictly before your case's grant Term, exactly as above, and before you
+  commit your votes check the shape they make against those pooled shares.
+  The counts say how often each shape occurs, and recollection does not:
+  closely divided decisions are the ones most written about. This is a prior
+  for the bench as a whole and not a call on your case. A granted case is not
+  a random decision, and the record, the briefs and the argument are what
+  move you off the prior; say in `reasoning.md` which shape your block makes
+  and what in this case put it there. Where a Term's heading carries no such
+  line, the pack was built before the count existed or the Term has no
+  complete decision: go without it and say so.
 - **What the record shows at this stage — and what it does not.** Your
   snapshot is the granted docket: the petition and its questions presented, the
   distributions and any CVSG that preceded the grant, the grant order itself,
