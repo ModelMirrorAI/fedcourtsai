@@ -8815,8 +8815,8 @@ def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
     the source for each item's docket and writes a **link book** (entry dates
     and texts, document labels and addresses on the Court's host), fetching
     docket JSON and no filing; the parse then takes that book as `--links` and
-    lends from it with no credential. No workflow carries the mode: today it
-    runs from a development checkout, as a dry run.
+    lends from it with no credential. `run-repair`'s `document-backfill` pass
+    runs the mode when dispatched with the `link-source` option.
     """
     # Taken before any other work, so the population walk this command opens with
     # is charged to the budget the caller sized.
@@ -8893,7 +8893,9 @@ def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
             typer.echo(f"pre-apply corpus pointer: {ref.read_text().strip()}", err=True)
     with (
         corpus.connect_maintenance(db_path, apply=apply) as conn,
-        _backfill_lending_client(cfg, link_class) as client,
+        # The walk-only re-read takes an empty slice and reads no docket, so
+        # it lends from an empty book and builds no link-source client.
+        _backfill_lending_client(cfg, link_class, LinkBook() if max_cases == 0 else None) as client,
     ):
         result = backfill_documents(
             conn,
@@ -9062,11 +9064,8 @@ def _worklist_link_class(
 @contextmanager
 def _courtlistener_links(cfg: HistoricalConfig) -> Iterator[CourtListenerLinks]:
     """The link source over the `document-links` lane's share of the account."""
-    upstream = _client("document-links")
-    try:
+    with _client("document-links") as upstream:
         yield CourtListenerLinks(upstream, max_entry_pages=cfg.link_source.max_entry_pages)
-    finally:
-        upstream.close()
 
 
 @contextmanager

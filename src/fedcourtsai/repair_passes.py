@@ -175,11 +175,15 @@ INCLUDE_SCORED = "include-scored"
 INCLUDE_FAILED_ATTEMPTS = "include-failed-attempts"
 #: The re-cut's scope option, which a named case list replaces.
 ALL_LIVE = "all-live"
+#: The document back-fill's switch to its link-source mode's class.
+LINK_SOURCE = "link-source"
 
-# The corpus passes' job, and the three jobs each credential-split pass runs:
-# a projection, a credential-free parse, and the writer that lands its plan.
+# The corpus passes' job, and the jobs each credential-split pass runs: a
+# projection, the link-source lend job (which acts on the document back-fill's
+# link-source worklist alone), a credential-free parse, and the writer that
+# lands its plan.
 _CORPUS = ("repair",)
-_HANDOFF = ("handoff-projection", "handoff-parse")
+_HANDOFF = ("handoff-projection", "handoff-lend", "handoff-parse")
 
 
 @dataclass(frozen=True)
@@ -243,6 +247,7 @@ PASSES: Mapping[str, RepairPass] = {
             "--max-cases",
             (*_HANDOFF, "documents"),
             bound_read_on_dry_run=True,
+            options=(LINK_SOURCE,),
         ),
         _bounded(
             "recut",

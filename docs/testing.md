@@ -852,7 +852,8 @@ of any step that applies a fan-out label, the 10-input `workflow_dispatch`
 cap the UI enforces silently, the fail-closed shape every input gate must have
 on a scheduled workflow, the word-for-word pairing between each fail-fast
 validator and the step of record that re-checks it, `run-repair`'s credential
-split — its parse job holding no `id-token`, environment or secret, its two
+split — its parse job holding no `id-token`, environment or secret, its lend
+job holding the link source's token in one step and nothing else, its
 handoff artifacts one-day and named per run, its writers on an apply only,
 fetching nothing and pulling the corpus fresh inside the lock, and the
 application plan's PII carve-out held to its limits (the one artifact, no plan

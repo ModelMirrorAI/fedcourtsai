@@ -951,6 +951,8 @@ def test_the_cli_split_lends_in_its_own_step_and_parses_with_no_link_source(
     assert ledger["recovered"] == 1 and ledger["left_class"] == 0
     witness = runner.invoke(app, [*command, "--link-source", "courtlistener", "--max-cases", "0"])
     assert json.loads(witness.output.strip().splitlines()[-1])["candidates"] == ledger["remaining"]
+    # The walk-only re-read lends from an empty book: the writer holds no token.
+    assert witness.exit_code == 0 and built == ["built"]
 
 
 def test_a_worklist_naming_another_class_than_the_configs_is_refused(
