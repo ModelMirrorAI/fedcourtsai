@@ -249,6 +249,9 @@ def _values(pass_name: str | None = None, handoff: Path | None = None) -> dict[s
     return {
         "HANDOFF_PROJECTION": str(handoff / "projection.json"),
         "HANDOFF_PLAN": str(handoff / "plan.json"),
+        # The document back-fill's link-source mode: the book its lend step
+        # writes and its parse lends from.
+        "HANDOFF_BOOK": str(handoff / "book.json"),
         # The writer that binds its plan to the projection reads it back
         # under this name, from its own download directory.
         "HANDOFF_WORKLIST": str(handoff / "projection.json"),

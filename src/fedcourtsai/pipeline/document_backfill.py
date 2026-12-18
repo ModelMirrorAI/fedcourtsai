@@ -80,7 +80,9 @@ applies the current selector to the cases already past their trigger.
   reading for a closed docket the Court served no PDF on. It is never silent
   either: ``standing_floors`` reports the held-out balance beside
   ``candidates``, so the whole class this route can address is readable off one
-  ledger (``unaddressable`` sits outside both, as it always has).
+  ledger (``unaddressable`` sits outside both, as it always has). The
+  link-source mode takes back the floors stamped before its cut-off
+  (:class:`LinkSourceClass`), since they were read without the link source.
 
   Two floors are **not** stamped. A candidate that raised the modern-docket
   alarm is one this pass may itself be the cause of — a filing shape the
@@ -143,6 +145,7 @@ from ..supremecourt import (
     parse_scotus_application_number,
     parse_scotus_docket_number,
 )
+from .court_links import unsettled
 from .documents import (
     KIND_APPLICATION,
     KIND_MERITS_BRIEF_PETITIONER,
@@ -475,6 +478,44 @@ class DocumentGapScan:
     standing_floors: int = 0
 
 
+@dataclass(frozen=True)
+class LinkSourceClass:
+    """The class the link-source mode walks, in place of the pass's own.
+
+    The mode exists for the Terms whose docket JSON names no document address
+    (:mod:`fedcourtsai.pipeline.court_links`), so its class is the gap rows of
+    ``terms`` and no others: a row of any other Term is the plain mode's, and
+    would spend a slot here on a docket the link source is never asked about.
+
+    Nearly every row of those Terms already carries a floor stamp, written when
+    the plain mode read the Court's JSON alone and found nothing behind the
+    entry. That reading says nothing of what the link source holds, so a row
+    stamped before ``readmit_before`` is taken back as a candidate. A row
+    stamped on or after that day is held out like any standing floor, so the
+    class drains by recovery and by stamp, as the plain mode's does. The
+    cut-off is a date, not a record of which mode stamped: a plain-mode floor
+    stamped on or after it hides its row from this mode, and nothing keeps
+    the plain mode off these Terms, so the cut-off is set to the day this mode
+    first writes. A link-mode run that writes is refused before it.
+    """
+
+    terms: frozenset[int]
+    readmit_before: date | None = None
+
+    def admits(self, address: tuple[int, int, Literal["cert", "application"]] | None) -> bool:
+        """Whether a row at this upstream address belongs to the mode's class."""
+        return address is not None and address[0] in self.terms
+
+    def takes_back(self, row: corpus.CorpusRow) -> bool:
+        """Whether this row's floor stamp predates the cut-off and so does not bind it."""
+        probed = row.document_floor_probed_at
+        return (
+            probed is not None
+            and self.readmit_before is not None
+            and (probed < self.readmit_before)
+        )
+
+
 def _primary_kind(row: corpus.CorpusRow) -> str:
     """The document that opens this docket, keyed on its form.
 
@@ -615,7 +656,9 @@ def floor_probe_standing(row: corpus.CorpusRow) -> bool:
     return row.last_live_polled is not None and probed >= row.last_live_polled
 
 
-def document_gaps(conn: corpus.ReadConnection) -> DocumentGapScan:
+def document_gaps(
+    conn: corpus.ReadConnection, *, link_class: LinkSourceClass | None = None
+) -> DocumentGapScan:
     """Every predict-relevant row holding a reachable document gap, in ``case_id`` order.
 
     Walked case by case rather than queried, because under the corpus-split mode
@@ -641,6 +684,10 @@ def document_gaps(conn: corpus.ReadConnection) -> DocumentGapScan:
     a case whose moment has passed, a primary gap on one that may still be minted
     over. Row order leaves the composition of a slice to the corpus rather than
     encoding a preference here, and the ledger's arm split is what reports it.
+
+    ``link_class`` narrows the walk to the link-source mode's class
+    (:class:`LinkSourceClass`): only gap rows of its Terms are read as gaps, and
+    a floor stamped before the mode's cut-off does not hold its row out.
     """
     rows = [
         row
@@ -669,14 +716,19 @@ def document_gaps(conn: corpus.ReadConnection) -> DocumentGapScan:
                 missing.extend(kind for kind in MERITS_GAP_KINDS if kind not in stored)
             if not missing:
                 continue
-            if floor_probe_standing(row):
+            address = _address(row)
+            if link_class is not None and not link_class.admits(address):
+                continue
+            if floor_probe_standing(row) and not (
+                link_class is not None and link_class.takes_back(row)
+            ):
                 standing_floors += 1
                 continue
             gaps.append(
                 DocumentGap(
                     case_id=case_id,
                     kinds=tuple(missing),
-                    address=_address(row),
+                    address=address,
                     term_year=_term_year(row),
                     stored_urls=tuple(
                         sorted((document.kind, document.url) for document in documents)
@@ -733,7 +785,9 @@ def _fetch_docket(
         payload = client.get_docket(term, serial, form=form)
     except httpx.HTTPError as exc:
         logger.warning(
-            "document-backfill: docket fetch failed for %s: %s", gap.case_id, one_log_line(str(exc))
+            "document-backfill: docket fetch failed for %s: %s",
+            gap.case_id,
+            one_log_line(str(exc))[:400],
         )
         return None, None, "docket-error"
     if payload is None:
@@ -746,7 +800,14 @@ def _fetch_docket(
     return payload, lead.payload, None
 
 
-def backfill_documents(
+def candidate_dockets(
+    client: SupremeCourtClient, gap: DocumentGap
+) -> tuple[Mapping[str, Any] | None, Mapping[str, Any] | None, str | None]:
+    """A candidate's docket JSON and its lead's, as :func:`read_candidate` fetches them."""
+    return _fetch_docket(client, gap)
+
+
+def backfill_documents(  # noqa: PLR0913 - the pass's knobs, each a documented CLI flag
     conn: sqlite3.Connection,
     *,
     client: SupremeCourtClient,
@@ -756,8 +817,15 @@ def backfill_documents(
     max_cases: int | None = None,
     deadline: float | None = None,
     monotonic: Callable[[], float] = time.monotonic,
+    link_class: LinkSourceClass | None = None,
 ) -> DocumentBackfillResult:
     """Re-run provisioning over the queued cases that hold a document gap.
+
+    ``link_class`` runs the pass over the link-source mode's class instead
+    (:class:`LinkSourceClass`); the caller then passes a ``client`` that lends
+    links for those Terms
+    (:class:`~fedcourtsai.pipeline.court_links.LinkLendingClient`), and nothing
+    else of the pass changes.
 
     Both modes take a slice and both spend paced upstream round trips, which is
     what separates this pass from the ones whose dry run is free. The **dry run**
@@ -830,7 +898,7 @@ def backfill_documents(
             fetch_losses=_loss_counts(),
             refused=True,
         )
-    scan = document_gaps(conn)
+    scan = document_gaps(conn, link_class=link_class)
     unaddressable = [gap for gap in scan.gaps if gap.address is None]
     candidates = [gap for gap in scan.gaps if gap.address is not None]
     for gap in unaddressable:
@@ -918,6 +986,11 @@ def read_candidate(
             loss="docket-unserved" if refused == "docket-unserved" else "docket-error"
         )
     refs = [ref for ref in select_documents(payload, lead=lead) if ref.kind in gap.kinds]
+    if not refs and (unsettled(payload) or unsettled(lead)):
+        # The link source held a document the loan did not place on this
+        # docket, so "nothing to fetch" is a disagreement between two sources
+        # and not a floor: the candidate keeps its place, unstamped.
+        return CandidateReading(loss="docket-error")
     if not refs:
         floor, alarmed = _floor_reading(payload, gap, lead=lead)
         return CandidateReading(floor=floor, alarmed=alarmed)

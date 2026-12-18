@@ -392,7 +392,7 @@ column admitted to its retrieval surface without a re-bless.
 a cert petition: the first `Response Requested` entry before any disposition
 (`cert_signals.call_for_response_date`), the entry-initial reading that also
 takes a petition off its conference. It opens the cert stage's
-call-for-response moment and is kept apart from `response_requested_at`, the
+call-for-response moment, at which an event is minted and no cell, and is kept apart from `response_requested_at`, the
 interim stage's request for a response to an application, which the interim
 response-requested moment reads. Live poll only, fill-in latched, withheld
 from the `query` rows, and null on a decided row polled before the column
@@ -412,7 +412,8 @@ brief) is not the relist signal and does not open the moment. An entry dated on
 the conference day itself is not read as a relist. That makes the trigger narrower than the salience
 relist count (`distribution_count − 1`, every further distinct conference,
 reschedules included), so a petition can sit in a relist band without ever
-opening the moment. It opens the cert stage's relist moment, once per
+opening the moment. It opens the cert stage's relist moment, at which an
+event is minted and no cell, once per
 petition: a later relist repeats the same signal. Live poll only, fill-in latched, withheld
 from the `query` rows, and null on a decided row polled before the column
 existed.
@@ -1387,8 +1388,10 @@ or with the lower-case connectors (`de`, `la`, `del`) a street name carries. A
 street line ending on `Dr`, `Ct` or `Pl` is read as an address only where a
 "City, State ZIP" line sits directly below it (or below a unit line under
 it), since on their own those words are far more often a doctor, the court and a plaintiff; and the "City, State
-ZIP" line directly below any withheld street address or box, the docket's own
-address value included, is withheld with it, as a placeholder of its own — a
+ZIP" line directly below any line holding a withheld street address or box,
+the docket's own address value included, is withheld with it, as a placeholder
+of its own, whatever that line goes on to behind the address (a scan's stray
+characters, a unit in a word the unit list lacks, the rest of a sentence) — a
 court or clerk street address takes its city line with it too. Where the block
 sets its unit on a line of its own between the two (`Suite 12`), the unit line
 is withheld with the city line. A double-spaced filing sets blank lines
@@ -1433,7 +1436,15 @@ in either spelling (`Drive` or `Dr`, `Avenue` or `Ave`), since the docket and
 the filing it copies need not abbreviate alike, and a value that opens on a box
 is read under the box's three initials too (`POB 4417` for the docket's
 `P.O. Box 4417`), plain or dotted and in either case, by the box's own number
-where that has four or more letters and digits. Both passes are matched against the
+where that has four or more letters and digits. An email value is also read
+where the scan set a blank for its `@` (`jdoe example.com` for the docket's
+`jdoe@example.com`): the local part, one to three blanks where the `@` was,
+then the domain with a dot or a comma set hard between each two of its labels
+(or a dot behind one blank), and only for a value of eight or more letters and
+digits with two or more before the `@` and a dotted domain. That reading is a
+pattern of its own beside the value's, so it takes nothing from it. The shape
+pass reads no such spelling, since a word and a dotted word side by side is
+prose as often as an address. Both passes are matched against the
 original text and overlapping matches are withheld as one span, so adding a
 pass can only widen what is withheld. Where the shape pass ran, the scrubbed
 text is then read once more by a **residual detector**: looser shapes over the
@@ -1443,7 +1454,8 @@ telephone number in any 3-3-4 grouping of blanks, dots, hyphens or a slash, a
 street address opening its line with lower-case name words, a street line
 ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
-below a withheld line (or below a unit line under one), directly or past one
+below a line holding a placeholder within 120 characters of its end (or below
+a unit line under one), directly or past one
 or two blank lines of the scrubbed text, that the scrub's own city-line shape
 does not read, a state and a ZIP code after a placeholder on the same line
 (the rest of an address written on one line, whichever detail the placeholder
@@ -1451,7 +1463,11 @@ stands for; a state continuing a dotted abbreviation, as in a code section, is
 not one),
 `box` and a number in any case, a box's three initials and a number in any
 case (with blanks or marks between the initials, and a mark, a dash or `No.`
-before the number), and an `@` set hard against letters. It withholds nothing, since
+before the number), an `@` set hard against letters, and an address whose `@`
+is a blank where the text labels it (`Email` or `E-mail`, with `address` after
+either or not, and a colon, then a word, one to three blanks and a dotted
+domain on a top-level label the email shapes read, never one opening on
+`www.`). It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
 stretches alone, where the shape pass ran: the middle of a document is not
@@ -1538,10 +1554,16 @@ detector counts each on the opening and closing, within 80 characters of the
 placeholder), a one-line address whose street is set in capitals past the
 opening (counted as a street where it opens its line on the closing), one
 whose street ends on `Dr`, `Ct` or `Pl`, whose state is two capitals that are
-no postal code or a code in lower case, whose ZIP code the line break took,
-or whose unit is in words the unit list does not hold with the city on the
-line below, and any one-line tail on a docket the value pass alone scrubs
-(none of which the detector counts), or an incarcerated filer's register number beside an
+no postal code or a code in lower case, or whose ZIP code the line break took,
+a street line ending on `Dr`, `Ct` or `Pl` with anything but punctuation
+between it and its line's end, a unit in a word the unit list lacks left
+beside a withheld street with the city on the line below,
+an email whose `@` the scan dropped with no blank left, set as a line break,
+more than three blanks or another mark, or spelled `at`, and any one-line tail on a docket the value pass alone scrubs
+(none of which the detector counts), an email whose `@` is a blank where the
+docket serves no such value, the value is below the blank reading's floor or
+a blank follows the mark between its domain's labels (counted on the opening
+and closing behind an email label and its colon alone), or an incarcerated filer's register number beside an
 institution name, which has no shape at all.
 
 **The staged snapshot gets the same withholding, by key rather than by shape.**
@@ -2169,6 +2191,98 @@ corpus row rather than off a poll.
   from the Court's own host, and their text lands in the access-gated corpus
   under the same no-republication posture as every other extraction
   ([data-sources.md](data-sources.md)).
+
+### Borrowed links below the Court's link window
+
+The Court's docket JSON names a filing's PDF only inside a window of recent
+Terms (`historical.document_floor_term`). Below it the docket still lists every
+entry and the Court still serves each PDF at the address it was posted under,
+but the JSON names no address, so the back-fill reads such a docket at a floor.
+CourtListener's Supreme Court collection kept the addresses: its
+`scotus-docket-entries/` endpoint serves each entry with its documents, each
+carrying the label the Clerk posted it under (`Petition`, `Main Document`,
+`Appendix`) and the Court's own URL.
+
+`backfill-documents --link-source courtlistener` is the back-fill run with
+those addresses **lent** to the docket (`pipeline/court_links.py`):
+
+- **What is borrowed.** The address and the label, and nothing else. A Court
+  entry with no link is paired with the upstream entry of the same date and
+  the same text (repeats on one day pair in docket order), and that entry's
+  documents are written into the Court entry's `Links` in the shape the Court
+  itself serves. An entry the Court already links is left as served. The
+  selector then reads the docket as it reads any other, so which filings are
+  taken, under which kinds and at which stage, is unchanged.
+- **Where the bytes come from.** The Court's host, always. An upstream address
+  is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
+  to HTTPS, and only when its path is the `DocketPDF` folder of the docket it
+  is lent to, so an upstream row cannot point one docket at another's filing.
+  The path must be plain: an address with a query, a fragment, a `.` or `..`
+  segment, a backslash or an encoded dot or separator is not lent, since a
+  client would request it somewhere other than where its text places it. The
+  Court client refuses any other host besides, and a document whose label is
+  empty or longer than 200 characters is not lent. CourtListener's
+  stored copies and its extracted text are not read: a filing of these Terms
+  is fetched and extracted by the same code as a filing of any later Term.
+- **Its class.** The gap rows of `historical.link_source.terms` and no
+  others. Nearly all of them carry a floor stamp from a read of the Court's
+  JSON alone, which says nothing of what the link source holds, so a row
+  stamped before `readmit_floors_probed_before` is taken back as a candidate.
+  A floor stamped on or after that day stands, so the class drains by recovery
+  and by stamp as the plain mode's does. A link-mode run that writes is
+  refused before the cut-off. The cut-off is a date and not a record of which
+  mode stamped, and nothing keeps the plain mode off these Terms: a plain
+  apply on or after it stamps any of these rows it reads at a floor, which
+  hides the row from this mode until the cut-off is moved past that stamp.
+  The cut-off is therefore set to the day this mode first writes. A filing
+  made before electronic filing opened in November 2017 has an entry and no
+  document anywhere, and is such a floor.
+- **What it costs.** One request for the docket's upstream rows and one per
+  page of its entries (twenty a page), against the `document-links` lane of
+  the CourtListener budget; a consolidated member's lead docket costs the
+  same again. A number can name several upstream rows, of which one holds the
+  entries, so each is read and the entries pooled. A failed request, a spent
+  lane share, a response of an unexpected shape, a number naming more than
+  one page of upstream rows, a docket longer than `max_entry_pages` on one
+  row, and an answer holding no entry at all for a docket the Court lists
+  entries on are all the same reading: the link source did not answer, the
+  docket is a **loss** that keeps its place in the class, and nothing is
+  stamped. The class is walked in `case_id` order, so a docket that is a loss
+  on every run (one past the page cap) takes a place in every slice until the
+  cap is raised. Once the share is spent every later docket of the run is
+  that loss without a CourtListener request.
+- **Where the token is.** Reading CourtListener takes a token and the step
+  that parses a filing holds none. Under the split the mode has a step of its
+  own between the projection and the parse: `--worklist --lend-out` reads the
+  source for each item's docket and writes a **link book** (entry dates and
+  texts, document labels and addresses on the Court's host), fetching docket
+  JSON and no filing. The parse takes the book as `--links` and lends from it
+  with no credential; a docket the book does not hold is a loss. The lend
+  step, the parse and the writer each refuse a worklist whose Terms or
+  cut-off are not the configuration's.
+- **What is never a floor.** A floor is stamped only where the link source
+  answered and held no document for the wanted filing. Where it held one the
+  loan did not place, because the two sources word or date the entry
+  differently or because the document's address or label was refused, and
+  the selector then finds nothing to fetch, the docket is a loss that keeps
+  its place, counted with the docket errors.
+- **Where it runs.** `run-repair`'s `document-backfill` pass with the
+  `link-source` option ([data-pipeline.md](data-pipeline.md), *Maintenance
+  passes*): the projection walks this class, the `handoff-lend` job reads the
+  link source and writes the book, the parse lends from it, and the writer's
+  witness re-reads this class. A development checkout runs it as a dry run,
+  which reads the corpus and both upstreams and writes nothing. A writing run
+  goes through the split only: the plain mode refuses `--apply` with the
+  mode, except as the `--max-cases 0` witness re-read, which builds no
+  link-source client, so no one process holds the token, parses filings and
+  writes the corpus.
+- **What it reports.** The pass's own ledger with a `link source:` line (ahead
+  of the ledger, except on the `--plan-out` parse, where it follows the
+  parse's own counts; the lend step prints it too): dockets asked for,
+  CourtListener requests made, entries lent, upstream entries holding a
+  document that matched no link-less Court entry (the two sources disagreeing
+  on a date or a text), upstream documents withheld, and dockets the source
+  could not answer for.
 
 ### Contract for the re-cut pass
 

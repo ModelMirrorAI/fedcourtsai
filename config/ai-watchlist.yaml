@@ -112,6 +112,7 @@ cases:
     added: 2026-10-30
     related:
       - {court: nysd, docket_id: 73641108, docket_number: "1:26-cv-06120", relation: companion}
+      - {court: iasd, docket_id: 75335316, docket_number: "4:26-cv-00528", relation: companion}
 
   - name: Dow Jones v. Perplexity AI
     court: nysd
@@ -304,6 +305,46 @@ cases:
     why: Four states' claims that nine developers build and release high-risk AI models unsafely, with a children's privacy count, seeking court-supervised safety monitoring.
     developers: [OpenAI, Meta, Anthropic, Google, xAI, DeepSeek, Alibaba, Moonshot AI, Z.ai]
     added: 2026-12-16
+    related: []
+
+  - name: New York Times v. SpaceX Super Intelligence
+    court: cand
+    docket_id: 75434550
+    docket_number: "5:26-cv-15533"
+    category: copyright
+    why: Training Grok on a newspaper's articles, and copying them when it answers.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Skyhorse Publishing v. SpaceX Super Intelligence
+    court: cand
+    docket_id: 75500153
+    docket_number: "3:26-cv-15839"
+    category: copyright
+    why: Training Grok on a publisher's books, alleged to come from pirate libraries.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Encyclopaedia Britannica v. Anthropic
+    court: ded
+    docket_id: 75385786
+    docket_number: "1:26-cv-01591"
+    category: copyright
+    why: Training Claude on an encyclopedia publisher's articles and other content.
+    developers: [Anthropic]
+    added: 2026-12-18
+    related: []
+
+  - name: Forman v. Delta Air Lines
+    court: gand
+    docket_id: 75305305
+    docket_number: "1:26-cv-07320"
+    category: privacy
+    why: A class action over an airline feeding customer profiles into AI pricing models, with wiretap, privacy and contract claims.
+    developers: [Fetcherr]
+    added: 2026-12-18
     related: []
 
 # The public case query of each court below sits behind a check that admits

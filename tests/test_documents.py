@@ -6076,8 +6076,6 @@ def test_a_line_keeps_what_follows_a_one_line_address(after: str, kept: str) -> 
         # The ZIP code on the next line, and a page break before the city.
         ", Cedar Hollow, VT\n05999",
         ",\x0cCedar Hollow, VT 05999",
-        # A unit after the street with the city on the line below.
-        ", Lot 52\nCedar Hollow, VT 05999",
     ],
 )
 def test_a_tail_the_one_line_shape_does_not_read_is_left(tail: str) -> None:
@@ -6086,6 +6084,278 @@ def test_a_tail_the_one_line_shape_does_not_read_is_left(tail: str) -> None:
     scrubbed = scrub_contact_details(text)
 
     assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+
+
+@pytest.mark.parametrize(
+    "debris",
+    [
+        # The stray characters a scan sets behind a street address.
+        " 9 Ab 9 ( XYZabcde 9ABCDEFg",
+        " ~~ |",
+        # A unit in a word the unit list does not hold, and a sentence that
+        # runs on to the end of the line.
+        ", Lot 52",
+        " until she moved to",
+    ],
+)
+@pytest.mark.parametrize("address", ["1234 Maple Street", "P.O. Box 4417", "POB 4417"])
+def test_the_city_line_below_a_line_holding_a_withheld_address_is_withheld(
+    address: str, debris: str
+) -> None:
+    text = f"Jane Doe\n{address}{debris}\nCedar Hollow, VT 05999\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER}{debris}\n{CONTACT_PLACEHOLDER}\nPetitioner\n"
+    )
+    assert scrubbed.replacements == 2
+    assert scrubbed.residuals == 0
+
+
+def test_the_city_line_below_an_address_value_with_scan_debris_is_withheld() -> None:
+    # The value pass withholds the street; the line does not end on it.
+    text = "Jane Doe\n12345 Oak Ridge Ln 9 Ab 9 ( XYZabcde\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("12345 Oak Ridge Lane",))
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER} 9 Ab 9 ( XYZabcde\n{CONTACT_PLACEHOLDER}\n"
+    )
+    assert scrubbed.passes == ("value", "shape")
+    assert scrubbed.residuals == 0
+
+
+def test_a_block_with_scan_debris_on_its_street_line_is_read_past_blank_and_unit_lines() -> None:
+    text = "Jane Doe\n1234 Maple Street ~ |\n\nSuite 12\n\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ |\n\n{CONTACT_PLACEHOLDER}\n\n{CONTACT_PLACEHOLDER}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        # A withheld telephone number or email with words behind it, a line
+        # with no detail on it, and a street two lines up with prose between.
+        "Tel. (802) 555-0147 evenings",
+        "jane.doe@example.com (preferred)",
+        "Clerk of the Court",
+        "1234 Maple Street\nwas where she lived, not",
+    ],
+)
+def test_the_city_line_below_a_line_holding_no_withheld_address_is_left(above: str) -> None:
+    text = f"Jane Doe\n{above}\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.endswith("\nCedar Hollow, VT 05999\n")
+
+
+def test_a_street_line_with_scan_debris_leaves_the_line_below_that_is_no_city_line() -> None:
+    text = "Jane Doe\n1234 Maple Street ~ |\nappeals from the judgment below.\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert (
+        scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ |\nappeals from the judgment below.\n"
+    )
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "below",
+    [
+        # A word after the ZIP code, and a city in lower case: lines the
+        # scrub's city-line shape does not read.
+        "Cedar Hollow, VT 05999 USA",
+        "cedar hollow, VT 05999",
+    ],
+)
+def test_a_postal_code_line_below_a_withheld_line_with_scan_debris_is_a_residual(
+    below: str,
+) -> None:
+    text = f"Jane Doe\n1234 Maple Street ~ | 9Ab\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ | 9Ab\n{below}\n"
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "city-line"
+    ]
+
+
+@pytest.mark.parametrize(("rest", "counted"), [(120, 1), (121, 0)])
+def test_the_rest_of_a_placeholder_line_is_read_to_a_bounded_length(
+    rest: int, counted: int
+) -> None:
+    text = f"{CONTACT_PLACEHOLDER}{'x' * rest}\ncedar hollow, VT 05999\n"
+
+    assert documents_module.contact_residuals(text) == counted
+
+
+def test_a_postal_code_line_below_a_line_holding_two_placeholders_is_counted_once() -> None:
+    text = f"{CONTACT_PLACEHOLDER} and {CONTACT_PLACEHOLDER} x\ncedar hollow, VT 05999\n"
+
+    assert documents_module.contact_residuals(text) == 1
+
+
+def test_the_city_line_below_a_street_line_with_scan_debris_and_a_crlf_is_withheld() -> None:
+    text = "Jane Doe\r\n1234 Maple Street ~ |\r\nCedar Hollow, VT 05999\r\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (f"Jane Doe\r\n{CONTACT_PLACEHOLDER} ~ |\r\n{CONTACT_PLACEHOLDER}\r\n")
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "To: jdoe example.com",
+        "To: jdoe  example.com",
+        "To: jdoe\xa0example.com",
+        "To: jdoe example .com",
+        "To: JDoe Example.Com",
+        "To: jdoe example,com",
+        # The spellings read before, with the sign in place.
+        "To: jdoe@example.com",
+        "To: jdoe @example.com",
+    ],
+)
+def test_the_value_pass_reads_an_email_value_whose_at_sign_is_a_blank(line: str) -> None:
+    text = f"From: the clerk\n{line}\nSubject: filing\n"
+
+    scrubbed = scrub_contact_details(text, ("jdoe@example.com",), shape=False)
+
+    assert scrubbed.text == f"From: the clerk\nTo: {CONTACT_PLACEHOLDER}\nSubject: filing\n"
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No blank where the sign was, a line break there, another local part
+        # or domain, the value inside longer words, and three words with no
+        # mark between the domain's labels.
+        "To: jdoeexample.com",
+        "To: jdoe\nexample.com",
+        "To: jroe example.com",
+        "To: jdoe example.org",
+        "To: xjdoe example.com",
+        "To: jdoe example.community",
+        "To: jdoe example com",
+        # A blank behind the mark, another mark, and four blanks for the sign.
+        "To: jdoe example. com",
+        "To: jdoe example, com",
+        "To: jdoe example-com",
+        "To: jdoe    example.com",
+        "To: jdoe at example.com",
+    ],
+)
+def test_the_blank_at_sign_reading_keys_on_the_whole_value(line: str) -> None:
+    text = f"{line}\n"
+
+    scrubbed = scrub_contact_details(text, ("jdoe@example.com",), shape=False)
+
+    assert scrubbed.text == text
+    assert scrubbed.replacements == 0
+
+
+@pytest.mark.parametrize(
+    ("value", "line"),
+    [
+        # Too few letters and digits in all, a one-letter local part, a
+        # domain with no dot, and a firm's name read as three words.
+        ("al@ab.io", "al ab.io"),
+        ("j@example.com", "j example.com"),
+        ("jdoe@localhost", "jdoe localhost"),
+        ("bob@jones.law", "Bob Jones Law"),
+        # A filer's name in prose, with a mark and a blank before the word
+        # the top-level label spells.
+        ("bob@jones.law", "Bob Jones, Law Clerk"),
+        ("john@smith.co", "John Smith & Co."),
+        ("john@smith.co", "John Smith, Co-Petitioner"),
+        ("jane@doe.us", "Jane Doe (US citizen)"),
+        ("mary@roe.me", "Mary Roe. Me and my"),
+    ],
+)
+def test_the_value_pass_adds_no_blank_at_sign_reading_below_its_floor(
+    value: str, line: str
+) -> None:
+    scrubbed = scrub_contact_details(f"see {line} there\n", (value,), shape=False)
+
+    assert scrubbed.text == f"see {line} there\n"
+
+
+@pytest.mark.parametrize(
+    ("value", "text", "scrubbed_text"),
+    [
+        # A local part that is also a label of its domain: the blank reading
+        # starts ahead of the address and ends inside it.
+        ("net@net.net", "net net.net@net.net", CONTACT_PLACEHOLDER),
+        (
+            "com@example.com",
+            "see com example.com@example.com now",
+            f"see {CONTACT_PLACEHOLDER} now",
+        ),
+    ],
+)
+def test_the_blank_at_sign_reading_takes_nothing_from_the_value_set_beside_it(
+    value: str, text: str, scrubbed_text: str
+) -> None:
+    # The two readings are matched as patterns of their own and merged, so
+    # the address with its sign is withheld whole whatever stands before it.
+    scrubbed = scrub_contact_details(text, (value,), shape=False)
+
+    assert scrubbed.text == scrubbed_text
+    assert scrubbed.replacements == 1
+
+
+def test_the_shape_pass_reads_no_email_whose_at_sign_is_a_blank() -> None:
+    # Without the docket's value the spelling is a word and a web address.
+    text = "the notice at uscourts example.com was served\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Email: jdoe example.com",
+        "E-mail address: j.doe mail.example.org",
+        "EMAIL : jdoe example.com",
+    ],
+)
+def test_a_labelled_email_whose_at_sign_is_a_blank_is_a_residual_shape(line: str) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n")
+
+    assert scrubbed.replacements == 0
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "email"
+    ]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No label, no colon behind it, no dotted domain, and a domain on a
+        # top-level label the email shapes do not read.
+        "To: jdoe example.com",
+        "by email from example.com",
+        "Email: served on counsel of record",
+        "Email: jdoe example.pdf",
+        "Email: example.com",
+        "Email: see www.supremecourt.gov for the rules",
+    ],
+)
+def test_an_unlabelled_word_and_web_address_is_no_residual(line: str) -> None:
+    assert documents_module.contact_residuals(f"Jane Doe\n{line}\n") == 0
 
 
 @pytest.mark.parametrize(

@@ -5,7 +5,7 @@ from __future__ import annotations
 import itertools
 import re
 from dataclasses import fields
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import MappingProxyType
 from typing import Literal
@@ -26,6 +26,7 @@ from fedcourtsai.pipeline.pull import _in_predict_scope
 from fedcourtsai.pipeline.salience import (
     _ARRIVAL_EVENT_ID,
     _CIRCUIT_GRANT_RATE,
+    ARRIVAL_SLICE_UNTIL,
     SALIENCE_VERSION,
     SCORERS,
     SalienceScorer,
@@ -1039,8 +1040,8 @@ def test_load_salience_config_reads_the_tracking_section(tmp_path: Path) -> None
 
 def test_load_salience_config_defaults_when_absent(tmp_path: Path) -> None:
     config = load_salience_config(tmp_path)  # no tracking.yaml
-    assert config.per_conference_capacity == 6
-    assert config.long_conference_capacity == 12
+    assert config.per_conference_capacity == 4
+    assert config.long_conference_capacity == 8
     assert config.floor == 0.28
     assert config.base_rate_lookback_terms == 0  # unbounded: every prior Term
 
@@ -2024,6 +2025,14 @@ def test_arrival_draw_is_deterministic_and_rate_honest() -> None:
     assert not arrival_draw("scotus/26000001", 0.05)  # digest head 1265526251733217086
     assert arrival_draw("scotus/26000058", 0.05)  # digest head 69070351232753145
     assert not arrival_draw("scotus/26000001", 0.0)
+    # The two vectors the slice's filing-window test places either side of
+    # the bound, and the federal petition it places past it.
+    assert arrival_draw("scotus/26000086", 0.05)
+    assert arrival_draw("scotus/26000088", 0.05)
+    assert not arrival_draw("scotus/26000006", 0.05)
+    # Registration-fixed: moving either bound changes the slice's population.
+    assert date(2026, 7, 1) == salience_module.ARRIVAL_COHORT_SINCE
+    assert date(2026, 12, 31) == ARRIVAL_SLICE_UNTIL
     assert arrival_draw("scotus/26000001", 1.0)
     ids = [f"scotus/26{n:06d}" for n in range(20_000)]
     realized = sum(arrival_draw(cid, 0.05) for cid in ids) / len(ids)
@@ -2081,8 +2090,32 @@ def test_sal_v2_selects_the_arrival_cohort_by_predicate() -> None:
             petitioner_title="United States",
         ).model_copy(update={"date_filed": None}),
     ]
+    after = {"date_filed": ARRIVAL_SLICE_UNTIL + timedelta(days=1)}
+    rows += [
+        # In the slice by its hash (a second golden vector), filed on the
+        # window's last day: drawn.
+        _petition(
+            "scotus/26000086", distribution_count=None, conference=None, docket="26-86"
+        ).model_copy(update={"date_filed": ARRIVAL_SLICE_UNTIL}),
+        # In the slice by its hash, filed the day after the window: not drawn.
+        _petition(
+            "scotus/26000088", distribution_count=None, conference=None, docket="26-88"
+        ).model_copy(update=after),
+        # Filed after the window, federal petitioner: the carve-in is not
+        # bounded by the slice's window.
+        _petition(
+            "scotus/26000006",
+            distribution_count=None,
+            conference=None,
+            docket="26-6",
+            petitioner_title="United States",
+        ).model_copy(update=after),
+    ]
     _, v2_select, _, _ = plan_cohorts(rows, config, version=SCORERS["sal-v2"])
     assert "scotus/26000058" in v2_select  # the draw
+    assert "scotus/26000086" in v2_select  # the draw, on the window's last day
+    assert "scotus/26000088" not in v2_select  # past the slice's filing window
+    assert "scotus/26000006" in v2_select  # the carve-in, past the window
     assert "scotus/26000002" in v2_select  # the federal carve-in
     assert "scotus/26000001" not in v2_select
     assert "scotus/26000004" not in v2_select  # pre-boundary backlog

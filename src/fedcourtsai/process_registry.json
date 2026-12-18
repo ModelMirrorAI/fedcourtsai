@@ -187,39 +187,47 @@
         "source": "merge"
       },
       "population": "ai-watchlist"
+    },
+    {
+      "label": "proc-v29",
+      "since": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      }
     }
   ],
   "blessings": [
     {
-      "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+      "digest": "sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
       "role": "predictor",
       "actor_id": "claude-baseline",
-      "label": "proc-v27",
+      "label": "proc-v29",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+      "digest": "sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
       "role": "predictor",
       "actor_id": "codex-baseline",
-      "label": "proc-v28",
+      "label": "proc-v29",
       "blessed": {
-        "at": "2026-12-15T22:41:10Z",
-        "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
     {
-      "digest": "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+      "digest": "sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
       "role": "predictor",
       "actor_id": "gemini-baseline",
-      "label": "proc-v27",
+      "label": "proc-v29",
       "blessed": {
-        "at": "2026-12-10T23:42:00Z",
-        "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
+        "at": null,
+        "merge": null,
         "source": "merge"
       }
     },
@@ -1189,7 +1197,11 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1217,7 +1229,11 @@
         "merge": "6dfeff0042541dc80a692927643d7feef658fa19",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1229,7 +1245,11 @@
         "merge": "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "source": "merge"
       },
-      "closes": null,
+      "closes": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
       "revoked_at": null
     },
     {
@@ -1239,6 +1259,42 @@
       "opens": {
         "at": "2026-12-17T04:39:26Z",
         "merge": "5638148c74478a48953c3263ebae07db01b7c010",
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v29",
+      "digest": "sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
+      "predictor_id": "claude-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v29",
+      "digest": "sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
+      "predictor_id": "codex-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
+        "source": "merge"
+      },
+      "closes": null,
+      "revoked_at": null
+    },
+    {
+      "label": "proc-v29",
+      "digest": "sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
+      "predictor_id": "gemini-baseline",
+      "opens": {
+        "at": null,
+        "merge": null,
         "source": "merge"
       },
       "closes": null,
@@ -1396,13 +1452,16 @@
       "proc-v27"
     ],
     "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": [
-      "proc-v28"
+      "proc-v28",
+      "proc-v29"
     ],
     "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": [
-      "proc-v28"
+      "proc-v28",
+      "proc-v29"
     ],
     "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": [
-      "proc-v28"
+      "proc-v28",
+      "proc-v29"
     ],
     "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": [
       "ai-watchlist-v2"
@@ -1978,6 +2037,22 @@
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
+    },
+    {
+      "name": "scrub-city-line-held-blank-at",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
+    },
+    {
+      "name": "link-source-documents-below-link-window",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "replay cells",
+      "gradual": true
     }
   ]
 }

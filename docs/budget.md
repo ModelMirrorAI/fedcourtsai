@@ -259,18 +259,19 @@ The current state. Three predictors (Anthropic, OpenAI, Google), each graded
 by three judges, forecast a salience-ranked slice of the paid SCOTUS cert
 docket plus every interim and merits event it leads to.
 
-**What is forecast.** Twelve moments are declared and eleven are forecast
+**What is forecast.** Twelve moments are declared and nine are forecast
 (`fedcourtsai.pipeline.moments`); each is its own event, with its own frozen
-record and its own score. The twelfth, the interim moment after a response
-is filed (`evt-brief-response-disposition`), is declared and switched off:
-its events open and resolve and no cell is minted at it.
+record and its own score. Three are declared and switched off, the cert
+moment after the Court calls for a response to a petition
+(`evt-order-call-for-response-disposition`), the cert moment at a petition's
+first relist (`evt-order-relist-disposition`) and the interim moment after a
+response is filed (`evt-brief-response-disposition`): their events open and
+resolve and no cell is minted at them.
 
 | Stage | Moment | Event |
 |---|---|---|
 | Cert | First distribution for conference | `evt-petition-disposition` |
-| Cert | Arrival, for the sampled arrival cohort | `evt-petition-arrival-disposition` |
-| Cert | Call for a response | `evt-order-call-for-response-disposition` |
-| Cert | First relist | `evt-order-relist-disposition` |
+| Cert | Arrival, for the arrival cohort | `evt-petition-arrival-disposition` |
 | Cert | Call for the views of the Solicitor General | `evt-order-cvsg-disposition` |
 | Cert | The Solicitor General's invited brief | `evt-brief-sg-disposition` |
 | Interim | Arrival of the application | `evt-motion-disposition` |
@@ -280,9 +281,10 @@ its events open and resolve and no cell is minted at it.
 | Merits | Argued, once the transcript is out | `evt-argument-judgment` |
 
 Which cases reach those moments is the salience gate's choice
-([salience.md](salience.md)): up to 6 petitions of a regular conference's
-cohort and 12 of the long conference's, a 1-in-20 sample of paid petitions at
-arrival, and a reserve of five interim applications at a time, beside the
+([salience.md](salience.md)): up to 4 petitions of a regular conference's
+cohort and 8 of the long conference's, at arrival a 1-in-20 sample of the paid
+petitions filed through 2026-12-31 and every petition the federal government
+files, and a reserve of five interim applications at a time, beside the
 cohort caps. The AI-case
 watchlist's five district-court moments are forecast beside them, by the
 slice's own three predictors and three judges, from the moments' switch-on
@@ -304,9 +306,10 @@ range is an extrapolation from six weeks, not a count, and its spread is the
 choice of weekly pace, not an interval: the first relists (15 of the 17 came
 in one week) may be start-up fill, and a full Term on the ledger settles it.
 Every count in this paragraph was taken under per-conference caps of 12 and
-24. The caps are 6 and 12, and the pace under them has not been measured;
-the caps bound the rank fill and, through it, the later cert moments its
-petitions reach.
+24, with the call-for-response and first-relist moments forecast and the
+arrival sample open. The caps are 4 and 8, and the pace under them has not
+been measured; the caps bound the rank fill and, through it, the later cert
+moments its petitions reach.
 
 | | Monthly | Yearly |
 |---|---:|---:|

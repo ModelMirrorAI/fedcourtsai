@@ -3802,9 +3802,11 @@ _OHIO_REPORTER = (
 # speck read as `?` or `.`). A word or a number after it is another line's
 # shape.
 # On its own the line is left alone, since the Court's own address line is set
-# the same way; it is withheld only as the line below a line ending on a
-# withheld street address or box, directly or past the few blank lines a
-# double-spaced filing sets between the two (`_city_line_spans`), and directly
+# the same way; it is withheld only as the line below a line holding a
+# withheld street address or box (whatever that line goes on to, a scan's
+# stray characters behind the address included), directly or past the few
+# blank lines a double-spaced filing sets between the two
+# (`_city_line_spans`), and directly
 # below one it is what makes a street line ending on `Dr`, `Ct` or `Pl` an
 # address (`_SHORT_SUFFIX_STREET_RE`). A city, state and ZIP code behind a
 # withheld street address or box on the same line are read by a shape of
@@ -3837,15 +3839,10 @@ _CITY_LINE = (
 )
 _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 
-# What may sit on a street line after the withheld street address before its
-# line ends, for the line below to count as the same mailing block: punctuation
-# and a compass quadrant (`1 First Street, N.E.`).
-_STREET_LINE_TAIL_RE = re.compile(r"[ \t.,]*(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)?[ \t.,]*\r?\Z")
-
 # A mailing block's unit set on a line of its own between the street line and
 # the city line (`Suite 12`, `Apt. 4B`, `# 12`), the whole of its line. It is
 # withheld, with the city line below it, only where the line above it (past
-# any blank lines of a double-spaced block) ends on a withheld street address
+# any blank lines of a double-spaced block) holds a withheld street address
 # or box (`_city_line_spans`): on its own a line
 # reading `Room 5` is as often a heading or a caption's courtroom.
 _UNIT_WORDS = (
@@ -4024,6 +4021,18 @@ _EMAIL_ANCHOR_RE = re.compile(r"@|[(\[{][ \t]?at[ \t]?[)\]}]", re.IGNORECASE)
 # the kind of string legal prose can repeat, and the shape pass is left to it —
 # where the shape pass runs at all: on a docket scrubbed by the value pass alone
 # (see `scrub_contact_details`), a value below its floor is not withheld.
+#
+# An email value is also read where the scan set a blank for its `@`
+# (`jdoe example.com` for the docket's `jdoe@example.com`): the local part,
+# one to three blanks where the `@` was, then the domain with a dot or a comma
+# set hard between each two of its labels (`_blank_at_email_pattern`). No
+# shape-pass pattern may read that spelling, since a word, a blank and a
+# dotted word is prose as often as an address; keyed on the docket's own
+# value it is specific, and it is added, as a pattern of its own beside the
+# value's, only where the value has `_MIN_BLANK_AT_EMAIL_CHARS` letters and
+# digits or more, two of them before the `@`, and a dotted domain. A scan
+# that dropped the `@` and left no blank, set a line break or another mark
+# there, or spelled it `at`, is not read.
 
 _VALUE_GAP = r"[\W_]{0,3}"
 # Every character a line split reads as a boundary — a page break in OCR text
@@ -4032,6 +4041,8 @@ _LINE_BOUNDARIES = frozenset("\n\r\f\v\x1c\x1d\x1e\x85\u2028\u2029")
 _VALUE_FIELDS = ("Email", "Phone", "Address")
 _MIN_PHONE_DIGITS = 10
 _MIN_ADDRESS_CHARS = 8
+_MIN_BLANK_AT_EMAIL_CHARS = 8
+_MIN_BLANK_AT_LOCAL_CHARS = 2
 
 SCRUB_PASS_SHAPE = "shape"
 """The pass that withholds every contact-detail shape the patterns above name."""
@@ -4154,6 +4165,44 @@ def _address_token_pattern(token: str) -> str:
     return runs[0] if len(runs) == 1 else "(?:" + "|".join(runs) + ")"
 
 
+def _blank_at_email_pattern(value: str) -> re.Pattern[str] | None:
+    """An email value as a scan spells it with a blank for the `@`, or None.
+
+    A pattern of its own beside the value's (`_value_pattern`), never an
+    alternative inside it: both are matched over the original text and their
+    spans merged, so this reading can only add to what the value's own
+    withholds. It reads the local part's letters and digits as the value pass
+    reads them, one to three blanks where the `@` was, then the domain's
+    labels with a dot or a comma set hard between each two, or a dot behind
+    one blank (`example .com`). A blank after the mark is not read, and no
+    other mark is: `Jane Doe. Us` and `John Smith, Co-Petitioner` are a
+    filer's name in prose. None where the value has more than one `@`, a
+    local part under `_MIN_BLANK_AT_LOCAL_CHARS` letters and digits, a domain
+    with no dot, or fewer than `_MIN_BLANK_AT_EMAIL_CHARS` letters and digits
+    in all: below those a word, a blank and a dotted word is too short to be
+    the filer's alone.
+    """
+    local, at, domain = value.partition("@")
+    if not at or "@" in domain:
+        return None
+    local_chars = [ch for ch in local if ch.isalnum()]
+    labels = [[ch for ch in label if ch.isalnum()] for label in domain.split(".")]
+    labels = [label for label in labels if label]
+    if (
+        len(local_chars) < _MIN_BLANK_AT_LOCAL_CHARS
+        or len(labels) < 2
+        or len(local_chars) + sum(len(label) for label in labels) < _MIN_BLANK_AT_EMAIL_CHARS
+    ):
+        return None
+    run = _VALUE_GAP.join(re.escape(ch) for ch in local_chars)
+    dotted = r"(?:[.,]|[ \t]\.)".join(
+        _VALUE_GAP.join(re.escape(ch) for ch in label) for label in labels
+    )
+    return re.compile(
+        rf"(?<![A-Za-z0-9]){run}[ \t\xa0]{{1,3}}{dotted}(?![A-Za-z0-9])", re.IGNORECASE
+    )
+
+
 def _value_pattern(value: str) -> re.Pattern[str] | None:
     """The fragment-tolerant pattern for one contact value, or None below its floor."""
     if "@" in value:
@@ -4243,7 +4292,8 @@ class ScrubbedText:
 # withheld line, directly or past the blank lines of a double-spaced block,
 # that the scrub's city-line shape does not read (a word
 # after the ZIP code, a city in lower case), which below a withheld street or
-# box is a mailing block's second line the scrub took the first of; a state
+# box is a mailing block's second line the scrub took the first of, whatever
+# the withheld line goes on to behind its placeholder; a state
 # and a ZIP code after a placeholder on the placeholder's own line, which is
 # the rest of an address written on one line;
 # `box` and a number in any case, or a box's three initials and a number in
@@ -4251,7 +4301,8 @@ class ScrubbedText:
 # a dash or `No.` before the number; and an `@` with two letters or digits on
 # one side of it and two letters on the other, a blank allowed on one side
 # only (OCR noise sets a lone `@` between single characters), or opening a
-# dotted domain whose local part a line break took away. The opening is the first
+# dotted domain whose local part a line break took away, or read as a blank
+# behind an email label and its colon. The opening is the first
 # `OPENING_WINDOW_CHARS` characters, which holds the cover page and the
 # questions presented on every petition shape; the closing is as many at the
 # end, not overlapping the opening.
@@ -4284,8 +4335,9 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
     rf"{_CITY_LINE}",
     re.MULTILINE,
 )
-# A postal-code line the scrub left below a line ending on a withheld detail
-# (punctuation or a compass quadrant may follow it), or below a unit line
+# A postal-code line the scrub left below a line holding a withheld detail
+# (whatever the line goes on to behind it, up to a bounded length; a line
+# holding several is counted once), or below a unit line
 # under one, directly or past the blank lines of a double-spaced block
 # (`MAILING_BLOCK_BLANK_LINES`): a state, then a ZIP code as the city line reads it, anywhere
 # on a line of bounded length, whatever else the scan set before or after it.
@@ -4295,13 +4347,16 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
 # telephone number or email, where the scrub leaves it on purpose. The
 # placeholder does not say which detail it stands for, so the line below a
 # withheld telephone number or email is read too.
+# The rest of a line behind a placeholder, of bounded length: what a scan or
+# a sentence set after the withheld detail before the line ends.
+_LINE_REST = r"[^\n]{0,120}+"
 _RESIDUAL_STATE = (
     rf"(?:(?<![A-Za-z])(?:{_STATE_CODES})|[A-Z]\.[ \t]?[A-Z]\."
     rf"|(?<![A-Za-z])(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))"
 )
 _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{re.escape(CONTACT_PLACEHOLDER)}"
-    r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?\r?\n"
+    rf"{_LINE_REST}\n"
     rf"{_BLOCK_BLANK_LINES}"
     rf"(?:{_UNIT_LINE}\r?\n{_BLOCK_BLANK_LINES})?"
     rf"(?!{_CITY_LINE})"
@@ -4331,6 +4386,17 @@ _RESIDUAL_EMAIL_RE = re.compile(
     r"[A-Za-z0-9]{2}[ \t]?@[A-Za-z]{2}|[A-Za-z0-9]{2}@[ \t]?[A-Za-z]{2}"
     r"|(?<!\S)@[ \t]?[A-Za-z][\w-]*[ \t]?\.[ \t]?[A-Za-z]"
 )
+# An address whose `@` the scan read as a blank, counted only where the text
+# labels it: `Email` or `E-mail`, `address` after either or not, a colon, and
+# then a local part, one to three blanks and a dotted domain ending on one of
+# the top-level labels the email shapes read, never opening on `www.`.
+# Without the label and its colon the spelling is a word and a web address,
+# which prose sets side by side.
+_RESIDUAL_LABELLED_EMAIL_RE = re.compile(
+    r"(?i:\be-?mail(?:[ \t]+address)?)[ \t]*+:[ \t]*+"
+    r"[A-Za-z0-9][A-Za-z0-9._%+-]{1,63}[ \t]{1,3}"
+    rf"(?!(?i:www)\.)(?:{_EMAIL_LABEL}\.){{1,4}}(?i:{_EMAIL_TLDS})(?![\w-])"
+)
 
 RESIDUAL_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("phone", _RESIDUAL_PHONE_RE),
@@ -4340,6 +4406,7 @@ RESIDUAL_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("city-line", _RESIDUAL_LINE_TAIL_RE),
     ("box", _RESIDUAL_BOX_RE),
     ("email", _RESIDUAL_EMAIL_RE),
+    ("email", _RESIDUAL_LABELLED_EMAIL_RE),
 )
 """The residual detector's shapes, by name — what a census may count by."""
 
@@ -4403,32 +4470,31 @@ def _merged_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
 
 def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """The "City, State ZIP" lines below a line ending on one of ``spans``.
+    """The "City, State ZIP" lines below a line holding one of ``spans``.
 
     ``spans`` are the withheld street addresses and boxes. A mailing block's
     second line carries the filer's city and ZIP code, and is withheld with the
-    line above it where that line ends on one of them (punctuation or a compass
-    quadrant may follow it). Where the block sets its unit on a line of its own
-    between the two (`_UNIT_LINE_RE`), the unit line and the city line below it
-    are both withheld. A double-spaced filing sets blank lines between the
-    lines of its block, so "the line above" is the nearest line that is not
-    blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines up; a line
-    of anything else between the two ends the block, a page break's form feed
-    included, and a unit line reading `No. 12` is one only with no blank line
-    on either side of it, since a caption's docket number is set that way.
-    Each is withheld as a span of its own, so the block's lines each keep a
-    placeholder rather than one spanning the line break. A city line under
-    anything else is left alone, since the Court's own address line is set the
-    same way with no street line above it; under a court or clerk street
-    address it is withheld like any other.
+    line above it where one of them ends on that line, whatever the line goes
+    on to after it: punctuation, a compass quadrant, or the stray characters a
+    scan sets behind a street address. Where the block sets its unit on a line
+    of its own between the two (`_UNIT_LINE_RE`), the unit line and the city
+    line below it are both withheld. A double-spaced filing sets blank lines
+    between the lines of its block, so "the line above" is the nearest line
+    that is not blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines
+    up; a line of anything else between the two ends the block, a page break's
+    form feed included, and a unit line reading `No. 12` is one only with no
+    blank line on either side of it, since a caption's docket number is set
+    that way. Each is withheld as a span of its own, so the block's lines each
+    keep a placeholder rather than one spanning the line break. A city line
+    under anything else is left alone, since the Court's own address line is
+    set the same way with no street line above it; under a court or clerk
+    street address it is withheld like any other, and so is one under a
+    sentence that names a street address and runs on to the end of its line.
     """
     found: list[tuple[int, int]] = []
 
-    def ends_on_withheld(line_start: int, line_end: int) -> bool:
-        return any(
-            line_start < end <= line_end and _STREET_LINE_TAIL_RE.match(text, end, line_end)
-            for _, end in spans
-        )
+    def holds_withheld(line_start: int, line_end: int) -> bool:
+        return any(line_start < end <= line_end for _, end in spans)
 
     def trimmed(line_start: int, line_end: int) -> tuple[int, int]:
         # A line's leading and trailing blanks stay, as a shape match's do.
@@ -4453,11 +4519,11 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
         above = line_above(line_start)
         if above is None:
             continue
-        if ends_on_withheld(*above):
+        if holds_withheld(*above):
             found.append(trimmed(line_start, line_start + len(match.group())))
         elif _UNIT_LINE_RE.match(text, *above):
             street = line_above(above[0])
-            if street is None or not ends_on_withheld(*street):
+            if street is None or not holds_withheld(*street):
                 continue
             adjacent = street[1] == above[0] - 1 and above[1] == line_start - 1
             if adjacent or not _NUMBER_UNIT_LINE_RE.match(text, *above):
@@ -4512,8 +4578,9 @@ def scrub_contact_details(
     readings a scan makes, and the blank-separated spelling where a label or a
     line of its own says what it is), a post-office box, and a street address
     (house number, name, street type, and any unit after it), with the "City,
-    State ZIP" line below a line ending on a withheld street address or
-    box, or below a unit line (`Suite 12`) below one, which is then
+    State ZIP" line below a line holding a withheld street address or
+    box (whatever the line goes on to behind it), or below a unit line
+    (`Suite 12`) below one, which is then
     withheld too, each read directly below or past the one or two blank lines
     of a double-spaced block — each withheld as a span of its own, so each
     line keeps its placeholder. Where the address is written on one line, the
@@ -4563,17 +4630,20 @@ def scrub_contact_details(
     set in capitals past the opening, which it counts as a street where the
     line opens on it; one whose street ends on `Dr`, `Ct` or `Pl`, whose
     state is two capitals that are no postal code or a code in lower case,
-    whose ZIP code the line break took, or whose unit is in words the unit
-    list does not hold with the city on the line below, none of which it
+    or whose ZIP code the line break took, none of which it
     counts; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
     which it does not;
     and an incarcerated filer's register number beside an institution name,
     which has no shape at all. The value-keyed pass
     closes the first two for the values the docket serves, and only those: a
-    spelling that drops or substitutes a character of a value is still missed,
-    as is a detail the docket does not carry. The scrub narrows what reaches the
-    ledger; it does not make a filing anonymous.
+    spelling that drops or substitutes a character of a value is still missed
+    (save an email's `@` read as a blank, which it reads for a value long
+    enough to be specific; with no such value the detector counts that
+    spelling behind an email label and its colon alone, and an `@` dropped
+    with no blank left, set as a line break or another mark, or spelled
+    `at`, is read by neither), as is a detail the docket does not carry. The
+    scrub narrows what reaches the ledger; it does not make a filing anonymous.
 
     Where the shape pass ran, ``residuals`` counts what the looser residual
     detector (:func:`contact_residuals`) still finds on the scrubbed text's
@@ -4584,6 +4654,9 @@ def scrub_contact_details(
     """
     keyed = [(v, p) for v, p in ((v, _value_pattern(v)) for v in values) if p is not None]
     patterns = [p for _, p in keyed]
+    # An email value's blank-for-`@` spelling, matched beside the value's own
+    # pattern so the two can only add to each other.
+    patterns += [p for p in (_blank_at_email_pattern(v) for v, _ in keyed) if p is not None]
     # The patterns whose match is a street line a city line can sit below: the
     # street and box shapes, and every value that is neither an email nor a
     # run of telephone digits (a number with a lettered extension counts, which

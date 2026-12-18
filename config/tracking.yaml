@@ -347,6 +347,28 @@ historical:
   # ~5-Term window upstream, near-zero before ~OT2021, so older Terms load as
   # metadata+proceedings-only rows. Two-digit Term form.
   document_floor_term: 21
+  # The Terms below that floor whose document addresses are borrowed. The
+  # Court serves those filings at the addresses they were posted under, and
+  # its docket JSON names none of them. `backfill-documents --link-source
+  # courtlistener` reads each docket's addresses from CourtListener's Supreme
+  # Court entries, lends them to the docket, and fetches every document from
+  # the Court's host as any other back-fill does
+  # (src/fedcourtsai/pipeline/court_links.py). Electronic filing opened in
+  # November 2017, so an OT2017 filing made before it has an entry and no
+  # document anywhere.
+  link_source:
+    terms: [20, 19, 18, 17]
+    # The mode takes back the rows whose floor was stamped before this day,
+    # which were read on the Court's JSON alone. A floor stamped on or after it
+    # stands, whichever mode read it: the cut-off is a date, not a record of
+    # which mode stamped. Nothing keeps the plain mode off these Terms, and a
+    # floor it stamps on or after this day hides the row from the link mode,
+    # so this is set to the day the link mode first writes. A link-mode run
+    # that writes is refused before it.
+    readmit_floors_probed_before: 2026-12-19
+    # Pages of entries (twenty a page) one upstream docket row may cost. A
+    # docket longer than this is a loss on every run until the cap is raised.
+    max_entry_pages: 40
   # Per-document cap on extracted text stored in the corpus (see `live:`).
   document_text_cap: 150000
   # Per-window caps on the daily (02:31) window's standing sweeps: the three
@@ -541,23 +563,24 @@ salience:
   # 0.76-0.80 of the Term's replay-reconstructable grant-family outcomes at
   # the resolution cutoff.
   #
-  # The shipped cap is half that, 6: the rank fill is the part of the cert
-  # program the cap prices, and it falls to between half and all of what it
-  # was (a cohort the cap of 12 bound gives up half its fill, a smaller one
-  # less), while the carve-outs, which ride above the cap and supply most of
-  # the grant coverage, are untouched. It costs coverage on the rank fill.
+  # The shipped cap is a third of that, 4: the rank fill is the part of the
+  # cert program the cap prices, and it falls to between a third and all of
+  # what it was (a cohort the cap of 12 bound gives up two thirds of its fill,
+  # a smaller one less), while the carve-outs, which ride above the cap and
+  # supply most of the grant coverage, are untouched. It costs coverage on the
+  # rank fill.
   # The replay figures above are at caps of 12 and 24; the report
   # (metrics/salience-replay.json) records no capacity, so a figure quoted
   # from it is dated against this value's history. Raise both caps as funding
   # lifts, keeping the ratio below.
-  per_conference_capacity: 6
+  per_conference_capacity: 4
   # The Term's opening conference clears the summer backlog at once — ~180
   # petitions against a regular conference's ~34 — so it carries a larger cap.
   # The 2x ratio front-loads deliberately: the opening cohort is where the
   # Term's arrivals concentrate, and at a fixed budget the shift is
   # grant-neutral, so it buys breadth at the moment of highest volume for
   # nothing.
-  long_conference_capacity: 12
+  long_conference_capacity: 8
   # Always-include threshold: a petition at/above this score is selected
   # regardless of rank (the relist-2 / CVSG grant-rate band). What that band
   # measures today, and why a refit of the relist constants cannot move without
@@ -571,14 +594,19 @@ salience:
   # Sized to the
   # slice's real purpose, the unbiased predicted population whose forward
   # skill transfers to live use: 1-in-20 over ~1,500 paid arrivals/Term is
-  # ~75 cases (~$1,275 at the $17/case planning rate), publishable as n=75 with its
-  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate).
+  # ~75 cases (~$1,275 at the $17/case planning rate), which at n=75 carries a
+  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate). The
+  # slice's filing window (below) ends before the Term does, so its realized
+  # n is under 75 and its interval wider.
   # Class rates are census quantities at the population's own n and never
   # size this knob. Effectively
   # frozen once the cohort runs: the draw recomputes at read time against a
   # one-way latch, so a mid-Term rate change makes the realized population a
   # union across rates, not a rate-r sample; changing it is a new arrival
-  # population, declared as such.
+  # population, declared as such. The slice's population is bounded by
+  # filing date (`pipeline.salience.ARRIVAL_SLICE_UNTIL`): the draw is asked only of a
+  # petition filed on or before that date, at this rate, so the realized
+  # slice stays a rate-r sample of its filing window.
   arrival_sample_rate: 0.05
   # Per-cycle cap on the live channel's selection sweep — the path that queues
   # petitions the distribution trigger alone would miss (same-cycle first
@@ -861,6 +889,12 @@ courtlistener_budget:
     order-scan: {per_run: 150, dispatched: true}
     # fetch, one docket by hand.
     fetch: {per_run: 50, dispatched: true}
+    # backfill-documents --link-source: one read of the docket's rows and one
+    # per page of its entries, about two requests for a docket never granted
+    # and five or more for a granted one with its lead, so a run reaches forty
+    # to a hundred dockets before the client stops it. Spent by run-repair's
+    # document-backfill pass when dispatched with the link-source option.
+    document-links: {per_run: 200, dispatched: true}
 
 # The AI watchlist's own refresh (`watchlist-refresh`): the dockets
 # config/ai-watchlist.yaml names, admitted by name rather than by court, stored

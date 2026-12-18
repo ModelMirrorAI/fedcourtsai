@@ -88,6 +88,24 @@ courts:
     reply_days: null
     motions:
       trial-summary-judgment: {opposition_days: 21, reply_days: 7}
+  gand:
+    cite: "N.D. Ga. LR 7.1(B), (C)"
+    source: https://www.gand.uscourts.gov/court-info/local-rules-and-orders/local-rules
+    read_on: 2026-12-18
+    in_force: 2026-08-10
+    opposition_days: 14
+    reply_days: 14
+    motions:
+      trial-summary-judgment: {opposition_days: 21, reply_days: 14}
+  iasd:
+    cite: "S.D. Iowa LR 7(e), (g); LR 56(b), (d)"
+    source: https://www.iasd.uscourts.gov/local-rules
+    read_on: 2026-12-18
+    in_force: 2026-12-09
+    opposition_days: 14
+    reply_days: 7
+    motions:
+      trial-summary-judgment: {opposition_days: 21, reply_days: 7}
   nysd:
     cite: "Local Civil Rule 6.1(b)"
     source: https://www.nysd.uscourts.gov/rules

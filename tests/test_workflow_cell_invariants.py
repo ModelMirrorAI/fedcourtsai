@@ -5519,6 +5519,39 @@ def test_the_parse_job_holds_no_credential_of_any_kind() -> None:
     assert setup.get("with", {}).get("save-cache") == "false", "the parse job must not save a cache"
 
 
+def test_the_lend_job_holds_the_link_source_token_and_nothing_else() -> None:
+    """The one token holder of the link-source split reads JSON and writes the link book."""
+    lend = _repair_job("handoff-lend")
+    for name in SPLIT_PASSES:
+        # The parse needs it, so it runs wherever the parse does.
+        assert f"inputs.repair == '{name}'" in str(lend["if"]), name
+    assert own_needs(lend) == ["validate", "handoff-projection"]
+    assert lend["permissions"] == {"contents": "read"}, "no id-token: no AWS role, no corpus"
+    dumped = yaml.safe_dump(lend)
+    assert "corpus-readonly" not in dumped and "AWS_ROLE" not in dumped
+    assert "create-github-app-token" not in dumped
+    holders = [
+        str(step.get("name")) for step in lend["steps"] if "secrets." in yaml.safe_dump(step)
+    ]
+    assert holders == ["Read the link source"]
+    calls = [
+        argv
+        for step in lend["steps"]
+        for argv in command_argv(str(step.get("run", "")), ("uv", "run", "fedcourts"))
+    ]
+    (call,) = calls
+    assert call[0] == "backfill-documents" and "--lend-out" in call
+    assert "--plan-out" not in call and "--apply" not in call
+    # Every step but the first-party no-op guard is gated on the one pass that lends.
+    for step in lend["steps"]:
+        assert "document-backfill" in str(step.get("if")) or "steps.mode" in str(step.get("if"))
+    # The parse takes the book by the id this job published, and holds no secret.
+    parse = _repair_job("handoff-parse")
+    assert "secrets." not in yaml.safe_dump(parse)
+    book = next(s for s in parse["steps"] if s.get("name") == "Download the link book")
+    assert "needs.handoff-lend.outputs.book-artifact" in str(book["with"]["artifact-ids"])
+
+
 def test_the_split_passes_run_projection_then_parse_then_an_apply_only_writer() -> None:
     """The job graph: projection -> parse -> writer, the writer on an apply only."""
     projection, parse = _repair_job("handoff-projection"), _repair_job("handoff-parse")
@@ -5528,7 +5561,7 @@ def test_the_split_passes_run_projection_then_parse_then_an_apply_only_writer() 
     assert projection["permissions"] == {"contents": "read", "id-token": "write"}
     assert "corpus-readonly" in yaml.safe_dump(projection)
     assert "AWS_ROLE_TO_ASSUME }}" not in yaml.safe_dump(projection), "the projection reads only"
-    assert own_needs(parse) == ["validate", "handoff-projection"]
+    assert own_needs(parse) == ["validate", "handoff-projection", "handoff-lend"]
     for writer in ("votes", "applications", "opinion-record", "documents"):
         job = _repair_job(writer)
         # A writer that binds its plan to the projection needs that job too,
@@ -5574,7 +5607,11 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         for step in job.get("steps", [])
         if str(step.get("uses", "")).startswith("actions/upload-artifact@")
     ]
-    assert {job_id for job_id, _ in uploads} == {"handoff-projection", "handoff-parse"}
+    assert {job_id for job_id, _ in uploads} == {
+        "handoff-projection",
+        "handoff-lend",
+        "handoff-parse",
+    }
     for job_id, step in uploads:
         with_ = step["with"]
         assert with_["retention-days"] == 1, job_id
@@ -5588,7 +5625,10 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         if str(step.get("uses", "")).startswith("actions/download-artifact@")
     ]
     by_name = {str(with_["name"]) for _, with_ in downloads if "name" in with_}
-    assert by_name == {str(step["with"]["name"]) for _, step in uploads}
+    # The plan alone is read by name, by the writers that bind nothing to the
+    # projection. The projection and the link book are read by id, each from
+    # the output of the job that uploaded it.
+    assert by_name == {"repair-plan-${{ github.run_id }}"}
     # A download by id reads another job's output, which a parse cannot forge:
     # the upload step's own id, published by the job that ran it.
     published = {

@@ -160,6 +160,7 @@ COURT_NAMES: Final = {
     "gand": "N.D. Ga.",
     "arwd": "W.D. Ark.",
     "rid": "D.R.I.",
+    "iasd": "S.D. Iowa",
     "cod": "D. Colo.",
     "azd": "D. Ariz.",
     "nvd": "D. Nev.",

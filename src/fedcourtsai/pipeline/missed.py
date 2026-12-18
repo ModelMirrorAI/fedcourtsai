@@ -147,8 +147,10 @@ MISSED_LOOKBACK_DAYS = 7
 MOMENT_FIRST_FORECAST_UTC: Mapping[tuple[Stage, Moment], datetime] = MappingProxyType(
     {
         (Stage.cert, Moment.sg_brief): datetime(2026, 10, 23, 2, 37, 11),
-        (Stage.cert, Moment.relist): datetime(2026, 10, 23, 2, 37, 11),
         (Stage.merits, Moment.argued): datetime(2026, 10, 23, 2, 37, 11),
+        # Unread while the two moments are switched off: their events are
+        # declined before the window rule is asked.
+        (Stage.cert, Moment.relist): datetime(2026, 10, 23, 2, 37, 11),
         (Stage.cert, Moment.response_requested): datetime(2026, 10, 29, 14, 16, 26),
     }
 )

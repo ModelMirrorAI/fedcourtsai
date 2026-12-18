@@ -17,7 +17,7 @@ cross-evaluated by three judges, forecasting a salience-ranked slice of the
 paid SCOTUS cert docket and every interim event downstream of it, plus the
 merits events of every plenary grant in predict scope, which sit outside the
 gate ([salience.md](salience.md)),
-at eleven moments across the cert, interim and merits stages
+at nine moments across the cert, interim and merits stages
 ([budget.md](budget.md), *What is forecast*, lists them). Milestone 1 below is
 reached apart from its late-Term moment; milestone 2's watchlist is followed
 and published as a feed, and its district-stage moments are forecast. Measured
@@ -111,9 +111,11 @@ The mid-Term release reads the ledger as it stands and needs none of the
 scaling steps.
 
 The cert stage is narrowed over the same period: the salience gate's
-capacity is 6 petitions a regular conference and 12 the long conference
-([salience.md](salience.md), *Capacity `N`*), half of what milestone 1 was
-reached at. The merits stream sits outside that gate, so the narrowing
+capacity is 4 petitions a regular conference and 8 the long conference
+([salience.md](salience.md), *Capacity `N`*), a third of what milestone 1 was
+reached at, the call-for-response and first-relist re-forecasts are switched
+off, and the arrival random slice is closed to petitions filed after
+2026-12-31. The merits stream sits outside that gate, so the narrowing
 removes no merits forecast, and the interim reserve is a quota of its own
 beside the capacity.
 
@@ -210,13 +212,13 @@ except the late-Term one:
   against strictly-prior baselines; the late-Term moment still owes the eight
   tests.
 - **First-relist re-forecast** and **call for response** — the strongest public
-  cert-stage signals. Both are declared, parsed and minted. The first relist
-  (`evt-order-relist-disposition`, moment `relist`), which fires once per
-  petition rather than at every relist, is forecast, and so is the call for
-  response (`evt-order-call-for-response-disposition`, moment
-  `response-requested` on the cert stage). Both are bounded by the next
-  conference after their trigger, so an event the poll opened for a petition
-  called on long before is never filed: a conference has already sat on it.
+  cert-stage signals. Both are declared, parsed and minted, and both are
+  switched off: the first relist (`evt-order-relist-disposition`, moment
+  `relist`), which fires once per petition rather than at every relist, and
+  the call for response (`evt-order-call-for-response-disposition`, moment
+  `response-requested` on the cert stage). Their events open and resolve,
+  their committed cells stay counted, and no new cell is minted at them,
+  which leaves that spend to the interim and merits stages.
 
 These are sized at a few hundred events a Term at most, so the cost is
 engineering rather than inference: each moment is a
@@ -225,7 +227,7 @@ transcripts) move the registered process version. On the ledger so far
 (`main` at `d7840ec19`, 2026-11-11) the call for response holds 65 events, 52
 of them the backlog open when the moment was first forecast, the first relist
 17, the argued moment 10 and the Solicitor General's brief 3. The call for
-response is the largest of them, with 13 new events in the 11 days since.
+response was the largest of them, with 13 new events in the 11 days since.
 
 ### 2. The AI-case watchlist — within bootstrapping (≈$43K / yr)
 
