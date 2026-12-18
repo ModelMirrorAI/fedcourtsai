@@ -1,0 +1,7 @@
+# Final judgment for the defendants
+
+Chief Judge McElroy will close the federal case on motions to dismiss, before trial. The court will dismiss the sole federal count under Rule 12(b)(6) and enter judgment for the defense. The states will obtain neither a declaration of liability nor a permanent injunction.
+
+The decisive issue will be the connection between developing powerful models and failing to protect information collected from children under 13. The states expressly limit their federal claim to data security (ECF 1, ¶¶ 204–207 & n.313, 222–229). Even assuming an operator knows it collects children's information, the incidents alleged do not plausibly show how that operator's procedures for safeguarding those records fall short of the reasonableness standard in 16 C.F.R. § 312.8. The court will reject the inference that continuing to develop these models itself establishes a violation.
+
+Once the federal claim falls, the court will decline supplemental jurisdiction under 28 U.S.C. § 1367(c) and dismiss the abnormally dangerous activity, public nuisance and negligence counts without prejudice. Those counts raise unsettled questions under four states' laws about how far a court can go to prevent threatened harm. The states will remain free to pursue them in state court. The federal court will impose neither independent monitoring nor the requested computing limits (ECF 1, ¶¶ 230–250).
