@@ -472,7 +472,8 @@ def test_the_cert_call_for_response_moment_mints_only_on_an_open_petition() -> N
 
 
 def test_the_cert_relist_moment_mints_only_on_an_open_petition() -> None:
-    """The CVSG moment's guards, at the petition's first relist."""
+    """The CVSG moment's guards, at the petition's first relist; the event is
+    minted and no cell is fanned out at it."""
     relisted = date(2026, 10, 13)
     row = CorpusRow(
         case_id="scotus/7",
@@ -498,8 +499,10 @@ def test_the_cert_relist_moment_mints_only_on_an_open_petition() -> None:
     assert relist_event_for(unread, [baseline]) is None
     application = row.model_copy(update={"docket_number": "26A121"})
     assert relist_event_for(application, [baseline]) is None
+    # Declared and switched off: the event opens and resolves, and no cell is
+    # minted at it.
     spec = moments.spec_for("evt-order-relist-disposition")
-    assert spec is not None and spec.forecastable
+    assert spec is not None and not spec.forecastable
 
 
 def test_every_cert_moment_declares_the_same_claim_set() -> None:

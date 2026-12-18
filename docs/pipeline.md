@@ -3218,7 +3218,7 @@ never forecast is either declined by design (out of scope, not a forecastable
 moment, not funded, the predictor not yet producing forecasts, resolved
 before a scheduled round could run, or open across rounds none of which fell
 inside the moment's own window: after its cells were first admitted and, for
-a relist or sg-brief moment, before the conference
+an sg-brief moment, before the conference
 that next considered the petition) or **missed**, and each miss is annotated
 by name — as is a decided event with no outcome record on a selected row (resolved
 in the corpus, or a declared moment left open on a row that records its stage

@@ -2269,6 +2269,24 @@ _RELISTED = [
 ]
 
 
+@pytest.fixture
+def relist_switched_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The relist moment read as switched on.
+
+    The moment is declared and switched off, and the conference bound it keeps
+    for the day it is switched on again is only reachable through an admitted
+    cell, so the tests of that bound read the table with the switch set.
+    """
+    spec = moments.spec_for("evt-order-relist-disposition")
+    assert spec is not None and not spec.forecastable
+    monkeypatch.setattr(
+        moments,
+        "_BY_EVENT_ID",
+        {**moments._BY_EVENT_ID, spec.event_id: dataclasses.replace(spec, forecastable=True)},
+    )
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 @pytest.mark.parametrize(
     ("event_id", "kind", "entries", "today", "admitted"),
     [
@@ -2333,7 +2351,8 @@ def test_a_conference_bounded_cert_cell_closes_once_the_next_conference_sits(
     admitted: bool,
 ) -> None:
     """Each moment forecasts the next conference, so a petition that conference left
-    undecided has moved to another population and earns no cell placed back at it."""
+    undecided has moved to another population and earns no cell placed back at it.
+    The relist rows read the moment as switched on."""
     db = corpus.corpus_db_path(tmp_path)
     _bounded_moment_case(db, event_id, kind, entries)
     with corpus.connect(db) as conn:
@@ -2341,6 +2360,17 @@ def test_a_conference_bounded_cert_cell_closes_once_the_next_conference_sits(
     assert (event_id in offered) is admitted
 
 
+def test_a_relist_earns_no_cell_while_the_moment_is_switched_off(tmp_path: Path) -> None:
+    """Declared and switched off: the event exists and no cell is offered at it,
+    with the relisted-for conference still ahead."""
+    db = corpus.corpus_db_path(tmp_path)
+    _bounded_moment_case(db, "evt-order-relist-disposition", EventKind.order, _RELISTED)
+    with corpus.connect(db) as conn:
+        offered = forecastable_event_ids(conn, "scotus", 91, today=date(2026, 10, 12))
+    assert "evt-order-relist-disposition" not in offered
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 def test_a_relist_cell_refuses_without_a_readable_payload(tmp_path: Path) -> None:
     """No live payload is no evidence the conference has not sat, so the cell waits."""
     db = corpus.corpus_db_path(tmp_path)

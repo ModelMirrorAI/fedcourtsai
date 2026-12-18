@@ -684,7 +684,11 @@ the slice's label, leaves every SCOTUS row and `CURRENT_PROCESS_LABEL` as they
 are, and refuses a digest another population's label already blesses. A
 SCOTUS registration likewise leaves a slice's rows untouched. A label
 registration of either kind waits behind any other still pending, so a
-promotion carries one label. A change that moves the digests of two
+promotion carries one label. A pending label no merge has carried may be
+registered again where a further change joins it: the registry is put back
+to its state before the first run, the command is run again, and the
+label's freeze-record entry dates both runs and states that no committed
+cell names a digest of the first. A change that moves the digests of two
 populations at once (an engine's default model, a shared MCP pin) therefore
 has no single registration while a slice has enabled actors: Step 0 wants
 every enabled actor registered and one new label. The `ai-watchlist` slice

@@ -518,7 +518,7 @@ band), the five-claim `claims` block with its `order-writers` forecast in
 under `predicted_reasoning.md` below all govern a cert-stage cell and only a
 cert-stage cell.
 
-**Five cert cells, five moments.** `event.yaml`'s `moment` says which you are:
+**Four cert cells, four moments.** `event.yaml`'s `moment` says which you are:
 
 - `moment: distribution` — event `evt-petition-disposition`, opened when the
   petition was filed and dispatched once it is first distributed for
@@ -570,30 +570,15 @@ cert-stage cell.
   committed table splits that population by the recommendation, so how much
   the recommendation moves you is your judgement, and `reasoning.md` should
   say what it rests on.
-- `moment: relist` — event `evt-order-relist-disposition`, opened the day the
-  Court first relisted the petition: a conference sat on it and the Court
-  distributed it again for a later one instead of deciding it. Only the first
-  relist opens this moment, so later relists never earn another cell. Your
-  snapshot stops on the relist day, so your `band` and `distribution_count`
-  already include it, and the band anchoring above governs as on any cert
-  cell. Use the statpack's relist-count cut as a cross-check, pooling every
-  bucket from 1 up and reading the `n` beside each bucket and the grant family
-  (`granted` and `gvr`), which is what `granted` resolves to. Both that pool
-  and your band count a reschedule before the first conference as a relist,
-  so both likely read low for a petition the Court truly relisted. The cut
-  pools every Term, so on a replay cell it is a shape, not a strictly-prior
-  anchor.
 
-Scored separately, never pooled — the CVSG, sg-brief and relist cells answer
+Scored separately, never pooled — the CVSG and sg-brief cells answer
 the same question as the distribution cell from a strictly better evidence
 base, and the arrival cell from a strictly earlier one. Forecast from what
 this moment's record shows rather than revising an earlier call, and never
 treat another moment's evidence as owed to you. Claim
 masking per moment: on a CVSG or sg-brief cell the `cvsg-increment` claim is
 vacuous by construction (the CVSG is already on the docket), so the harness
-masks it; on a relist cell `relist-increment` asks whether the petition is
-distributed **again**, since the first relist is already in your count (a
-further relist or a reschedule both count); on an arrival cell the `relist-increment` prediction-time count is the record's
+masks it; on an arrival cell the `relist-increment` prediction-time count is the record's
 zero-distribution state (where the snapshot discloses proceedings at all — a
 context with `signals_observable: false` masks the increment claims exactly as
 on any other cell) — state your claims from that state, and the harness
@@ -1303,8 +1288,8 @@ Write to `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/predictions/$PREDICTO
     guidance under the forecast document below says what the shape does tell
     you. The declaration is
     keyed on the event's declared moment, never on a rule of thumb about its
-    kind — every cert moment (the petition, the CVSG order, the arrival event,
-    the SG's invited brief and the first relist) declares `cert-v3`, both
+    kind — every cert moment a cell is placed at (the petition, the CVSG
+    order, the arrival event and the SG's invited brief) declares `cert-v3`, both
     interim moments (arrival and the requested response) declare
     `interim-v3`, and all three merits moments (the
     judgment order, the respondent-brief re-predict and the post-argument

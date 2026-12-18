@@ -2407,8 +2407,8 @@ def test_the_call_for_response_moment_is_minted_but_never_forecast(tmp_path: Pat
     assert "evt-order-call-for-response-disposition" not in offered
 
 
-def test_the_relist_moment_is_minted_and_forecast(tmp_path: Path) -> None:
-    """A first relist mints its event, and the fan-out offers its cell."""
+def test_the_relist_moment_is_minted_and_not_forecast(tmp_path: Path) -> None:
+    """A first relist mints its event, and the fan-out offers no cell at it."""
     db = _db(tmp_path)
     row = CorpusRow(
         case_id="scotus/9524000212",
@@ -2443,7 +2443,8 @@ def test_the_relist_moment_is_minted_and_forecast(tmp_path: Path) -> None:
         date(2025, 3, 3),
     )
     with corpus.connect(db) as conn:
-        # The relist entry names a conference still ahead, so the moment is open.
+        # The relist entry names a conference still ahead, so only the switch
+        # keeps the cell out.
         corpus.upsert_snapshot(
             conn,
             "scotus/9524000212",
@@ -2455,7 +2456,7 @@ def test_the_relist_moment_is_minted_and_forecast(tmp_path: Path) -> None:
             },
         )
         offered = forecastable_event_ids(conn, "scotus", 9524000212, today=date(2025, 3, 10))
-    assert "evt-order-relist-disposition" in offered
+    assert "evt-order-relist-disposition" not in offered
 
 
 # --- applications: every moment resolves from the one disposition -------------

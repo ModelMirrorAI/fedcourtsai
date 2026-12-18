@@ -955,8 +955,8 @@ class SalienceConfig(BaseModel):
 
     model_config = ConfigDict(extra="ignore")
 
-    per_conference_capacity: int = Field(default=6, ge=0)
-    long_conference_capacity: int = Field(default=12, ge=0)
+    per_conference_capacity: int = Field(default=4, ge=0)
+    long_conference_capacity: int = Field(default=8, ge=0)
     floor: float = Field(default=0.28, ge=0.0, le=1.0)
     # The caption-banded arrival cohort's random-slice rate: the fraction of
     # eligible arrivals the deterministic draw (`salience.arrival_draw`,
@@ -968,7 +968,9 @@ class SalienceConfig(BaseModel):
     # shipped 0.05 over ~1,500 paid arrivals/Term: ~75 cases (~$1,275 at the
     # $17/case planning rate), the reviewed sizing. Effectively frozen once
     # the cohort begins (a mid-Term change makes the realized population a
-    # union across rates); 0 disables the slice (sal-v1 behavior).
+    # union across rates); 0 disables the slice (sal-v1 behavior). The slice's
+    # filing window ends at `salience.ARRIVAL_SLICE_UNTIL`, so the realized n
+    # is the window's, under the Term's ~75.
     arrival_sample_rate: float = Field(default=0.05, ge=0.0, le=1.0)
     # Bounds the live cycle's selection sweep (selected petitions with open,
     # never-predicted events — the rescue/catch-up/retry path). Each swept case

@@ -202,8 +202,8 @@ def test_repo_tracking_yaml_carries_the_salience_spend_controls() -> None:
     drift does — a deliberate diff, never a drift.
     """
     cfg = load_salience_config(Path("config"))
-    assert cfg.per_conference_capacity == 6
-    assert cfg.long_conference_capacity == 12
+    assert cfg.per_conference_capacity == 4
+    assert cfg.long_conference_capacity == 8
     assert cfg.interim_reserve_slots == 5
     assert cfg.interim_reserve_age_out_days == 180
     assert cfg.floor == 0.28

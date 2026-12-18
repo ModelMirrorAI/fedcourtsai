@@ -7,6 +7,7 @@ missing, files it as **declined** by design (with the reason) or **missed**.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 import shutil
@@ -19,6 +20,7 @@ from typer.testing import CliRunner
 from fedcourtsai import cli, corpus
 from fedcourtsai.cli import app
 from fedcourtsai.paths import CasePaths
+from fedcourtsai.pipeline import moments
 from fedcourtsai.pipeline.missed import (
     MOMENT_FIRST_FORECAST_UTC,
     PREDICT_ROUND_TIMES_UTC,
@@ -333,9 +335,28 @@ def _relisted(on: str, conference: str) -> list[dict[str, str]]:
     ]
 
 
+@pytest.fixture
+def relist_switched_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The relist moment read as switched on.
+
+    The moment is declared and switched off, and the conference bound it keeps
+    for the day it is switched on again is only reachable through an admitted
+    cell, so the tests of that bound read the table with the switch set.
+    """
+    spec = moments.spec_for("evt-order-relist-disposition")
+    assert spec is not None and not spec.forecastable
+    monkeypatch.setattr(
+        moments,
+        "_BY_EVENT_ID",
+        {**moments._BY_EVENT_ID, spec.event_id: dataclasses.replace(spec, forecastable=True)},
+    )
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 def test_a_relist_is_judged_on_the_conference_it_was_relisted_for(tmp_path: Path) -> None:
     """The relist cell forecasts the next conference, so the weeks a petition stays
-    pending after it are not time a round could have used."""
+    pending after it are not time a round could have used. Read with the moment
+    switched on."""
     db = corpus.corpus_db_path(tmp_path / "corpus")
     data = tmp_path / "data"
     resolved = date(2026, 12, 7)
@@ -438,10 +459,31 @@ def test_a_relist_is_judged_on_the_conference_it_was_relisted_for(tmp_path: Path
     assert "the conference of 2026-11-13 closed it" in closed.detail
 
 
+def test_a_relist_event_is_declined_while_the_moment_is_switched_off(tmp_path: Path) -> None:
+    """A relist that resolved with no forecast is declined as a moment no cell is
+    minted at, however long rounds ran inside its window."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    data = tmp_path / "data"
+    _later_cert_moment(
+        db,
+        data,
+        1,
+        opened_at=date(2026, 11, 9),
+        resolved_at=date(2026, 12, 7),
+        entries=_relisted("Nov 09 2026", "11/13/2026"),
+    )
+
+    report = _scan(db, data, **_LATE)
+
+    assert _by_case(report) == {"scotus/1": ("declined", "non_forecastable_moment")}
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 def test_an_event_older_than_its_moments_first_forecast_is_declined(tmp_path: Path) -> None:
     """Events were minted for petitions relisted before any cell could be
-    placed on the moment; no round could have forecast them. A call for a
-    response is declined first as a moment no cell is minted at."""
+    placed on the moment; no round could have forecast them. Read with the
+    relist moment switched on; a call for a response is declined first as a
+    moment no cell is minted at."""
     db = corpus.corpus_db_path(tmp_path / "corpus")
     data = tmp_path / "data"
     # Relisted, and its conference sat, before the relist moment was forecast.

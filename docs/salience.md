@@ -162,7 +162,13 @@ coverage — with **two cohorts, never pooled**:
   registration-fixed key — the literal inside `pipeline.salience.arrival_draw`,
   deliberately not `SALIENCE_VERSION` — at
   `salience.arrival_sample_rate: 0.05`, effectively frozen once the cohort
-  runs) plus the **federal-petitioner carve-in** below. The cohort begins at
+  runs, over petitions filed on or before the registration-fixed
+  `ARRIVAL_SLICE_UNTIL`, 2026-12-31) plus the **federal-petitioner carve-in**
+  below, which that bound does not limit. The bound is on the filing date, so
+  a petition filed inside the window and first seen after it is still drawn,
+  and the slice is a rate-0.05 sample of the paid petitions filed in the
+  first half of the OT2026 docket year: a figure from it names that window
+  and its n. The cohort begins at
   the registration-fixed `ARRIVAL_COHORT_SINCE` (the OT2026 docket-year roll)
   and fills forward: a case filed earlier — including the standing
   never-resolved backlog whose distribution count was simply never parsed —
@@ -2022,13 +2028,13 @@ salience-ranked slice rather than changing the ranking**. The **OT2026 default**
 sized to the **bootstrapping** budget — the flagship three-engine release, with the
 active scorer's arrival cohort included, fits inside that scenario's $36K/yr
 model-spend envelope at its basis of about $16 per fully predicted event
-([budget.md](budget.md)) — **6 per regular conference and 12
+([budget.md](budget.md)) — **4 per regular conference and 8
 for the long conference** (double, because that one cohort clears the summer
 backlog at once). The caps are sized to **bind**. The gate replay's figures
 below (`metrics/salience-replay.json`, sal-v1, OT2022–24) were measured at
-twice those caps, **12 and 24**, and none has been re-measured at 6 and 12.
+three times those caps, **12 and 24**, and none has been re-measured at 4 and 8.
 A smaller rank fill selects a subset of a larger one's picks in each replayed
-cohort and leaves the carve-outs as they are, so at 6 and 12 the selected
+cohort and leaves the carve-outs as they are, so at 4 and 8 the selected
 count, the rank fill, the selected grants and the recall are at most the
 figures below, the carve-out count is the same, the number of cohorts the cap
 binds is at least the figure below, and the grant rate among the selected is
@@ -3040,13 +3046,13 @@ The knobs are settled for the first release; each is config, so changing one is 
 config edit, not a redesign. `N` **is a guaranteed floor, not a hard ceiling** —
 the posture below keeps selection additive and never destructive:
 
-- **Capacity `N`** — per-conference, OT2026 default 6 / regular conference and
-  12 / long conference (the bootstrapping envelope above). The caps sit well
+- **Capacity `N`** — per-conference, OT2026 default 4 / regular conference and
+  8 / long conference (the bootstrapping envelope above). The caps sit well
   under the raw median ~34-petition paid cohort and well under the pool the
   replay ranks — an average replay-reconstructable conference cohort holds ~36–39
   petitions — and the gate replay, at caps of 12 and 24, measures the cap binding
   **29 of each Term's 34–36 reconstructable first-distribution cohorts** across
-  OT2022–24 (`metrics/salience-replay.json`), so a cap of 6 binds at least
+  OT2022–24 (`metrics/salience-replay.json`), so a cap of 4 binds at least
   those; carve-outs ride
   above `N` untouched, the interim reserve is a quota of its own beside it, and
   the cert rank fill is `N`. The Tier-0 IFP filter shapes that pool too,

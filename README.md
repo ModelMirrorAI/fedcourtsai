@@ -122,7 +122,7 @@ and retrieval — just not predicted.
 
 A prediction fires when a **new predictable event** appears, or an open one
 **materially changes** — a petition newly docketed into the arrival cohort, a
-petition distributed for an upcoming conference, a relist, a call for the
+petition distributed for an upcoming conference, a call for the
 Solicitor General's views, a fresh development on a pending case. A case is
 predicted once and
 re-forecast only when its facts change, not on a fixed clock. For cert this means
@@ -156,8 +156,9 @@ then three parallel selection arms (design:
 3. **The arrival cohort** — no trajectory feature has moved yet on the day a
    petition is docketed, so ranking cannot separate arrivals; a second cohort
    is instead selected **at arrival** by predicate: a frozen deterministic
-   random slice of new filings (its draw key and cohort start are themselves
-   pre-registered, filling forward from the OT2026 docket-year roll), plus
+   random slice of new filings (its draw key, cohort start and closing
+   filing date are themselves pre-registered: it covers petitions filed from
+   the OT2026 docket-year roll through 2026-12-31), plus
    every petition the federal government files (the `caption-v2` **federal
    petitioner** class). No rank, no capacity — a predicate, not a competition.
    The cohort's results report apart from the escalation cohort's (two moments
@@ -218,7 +219,7 @@ flowchart TD
   D --> S{Selected?<br/>top-ranked up to capacity N, or carve-out:<br/>CVSG / floor / federal petitioner}
   S -- no --> Y[Below the capacity line<br/>scored + banded, not predicted]
   S -- yes --> E[Distributed for conference]
-  E -->|distribution / relist / CVSG| F[Predict — 3-engine tournament<br/>grant/deny + pre-registered big-case score]
+  E -->|distribution / CVSG| F[Predict — 3-engine tournament<br/>grant/deny + pre-registered big-case score]
   F -->|facts change| F
   E --> G[Conference]
   G --> H[Order list: grant / deny]
@@ -231,7 +232,7 @@ predicted, while a case that is eligible but falls below the capacity line
 (**Y**) is still scored and banded, and any prediction it already earned is
 **kept**. An arrival pick (**C**) is predicted at docketing and stays
 selected, so it also receives every later forecast — the distribution moment,
-relist re-forecasts, a CVSG — exactly as an escalation pick does; the cohorts
+a CVSG — exactly as an escalation pick does; the cohorts
 differ in how a
 case gets in, never in what it gets once in. A CVSG works both levers at once:
 it carves an unselected petition into scope *and* mints a fresh forecast on an
