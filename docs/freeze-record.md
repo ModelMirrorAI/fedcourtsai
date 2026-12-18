@@ -27917,3 +27917,88 @@ freeze commit is recorded here.
   - After the first applied slice, the `documents` job's witness re-read
     finds the class smaller by the slice's recovered cases and stamped
     floors, which is the job's own convergence check.
+- **Readings the `proc-v29` entry owes, recorded 2026-12-18.** No rule moves
+  here. The `proc-v29` entry (dated 2026-12-17 and 2026-12-18), carried to
+  `main` by `promotion/2026-12-18` (merge `faaf6b93c`, registry stamped by
+  `798e5688d`) and tagged `prereg/proc-v29`, owed two
+  `successor-disclosures` runs once the carrying merge had stamped the
+  registry, one for each closed label, before any figure from a window
+  closing at the label's instant is quoted outside the committed board. That
+  entry is not otherwise edited.
+
+  The runs read the stamped registry and the ledger at `origin/main`'s
+  `798e5688d` (`2026-12-18T23:39:58Z`).
+
+  **The `proc-v27` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v27 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v27 at 2026-12-18T23:38:29+00:00
+    closed proc-v27 claude-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    closed proc-v27 codex-baseline: 18 counted event(s) — 0 resolved, 18 pending at close
+    closed proc-v27 gemini-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 2 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 2 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 2 grading(s), 0 at or after the instant
+  ```
+
+  The `claude-baseline` and `gemini-baseline` lines belong to this close: at
+  the stamped instant, `2026-12-18T23:38:29Z`, each of the two `proc-v27`
+  windows holds 28 counted events, 2 resolved at the close and 26 pending.
+  The `codex-baseline` line does not. The command lists every window the
+  closed label holds that carries a close, each counted at its own close,
+  and the `proc-v27` Codex window closed at the `proc-v28` instant,
+  `2026-12-15T22:41:10Z`. Its line repeats the figures the `proc-v28`
+  readings entry recorded, 18 counted events with none resolved, and is not
+  a reading of this label's close.
+
+  **The `proc-v28` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v28 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v28 at 2026-12-18T23:38:29+00:00
+    closed proc-v28 codex-baseline: 10 counted event(s) — 1 resolved, 9 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 1 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 1 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 1 grading(s), 0 at or after the instant
+  ```
+
+  The `proc-v28` `codex-baseline` window, open for a little over three days
+  from `2026-12-15T22:41:10Z`, holds 10 counted events, 1 resolved at the
+  close and 9 pending. All three closing windows are small, and their spans
+  are unequal, as the `proc-v29` entry said, so a figure from any of them
+  says so.
+
+  **The split-event line.** Both runs print 0 split events. No commit on
+  `main` at this read follows the registry stamp, so no cell stamped with a
+  `proc-v29` digest is committed and no event can yet hold counted cells on
+  both sides of the instant. The 0 is therefore the count before any
+  successor cell exists, not a finding that no event will be split. The
+  events pending at the close are the ones a later moment's cell could
+  split, and they are one set of 26, not three: the two `proc-v27` windows
+  hold the same 28 events, and the 9 pending in the `proc-v28` window are
+  among their 26.
+
+  **The judge lines.** Each run prints one line for each of the three judge
+  digests, which the label carried forward unmoved. A line pools every
+  closed window in its run and counts one grading for each graded cell. The
+  2 in the `proc-v27` run are one event's two cells, the claude and gemini
+  cells of `scotus/9526000861`'s `evt-motion-disposition`, so each of those
+  two windows holds 1 graded cell of its 2 resolved. The 1 in the `proc-v28`
+  run is the Codex cell of the same event. The other event resolved at the
+  close, `scotus/9526000857`'s `evt-motion-disposition`, resolved on
+  2026-12-18 and holds no committed grading at this read, so its cells will
+  be graded after the instant and the `0 at or after the instant` on each
+  line is this read's count, not a final one. An evaluator digest records
+  and never partitions. At this read each judge has graded the closed
+  windows' cells under one digest, so no closed window's figure pools two
+  rubrics yet.
+
+  **Not yet observable.** No successor-counted line prints in either run,
+  for the same reason the split-event line reads 0: no `proc-v29` cell is
+  committed at this read. The four buckets of that line are unobservable
+  here rather than zero and are not discharged: a later dated entry quotes
+  both commands again once `proc-v29` cells of all three predictors have
+  landed on `main`.
