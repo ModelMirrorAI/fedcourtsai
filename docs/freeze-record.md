@@ -27259,19 +27259,21 @@ freeze commit is recorded here.
     print('scrub-city-line-held-blank-at' in {b.name for b in H})"` prints
     `True`.
 
-- **`proc-v29`, the predict prompt drops the cert call-for-response moment
-  and briefs the merits cells; recorded 2026-12-17.** Carried to `main` by
+- **`proc-v29`, the predict prompt drops the cert call-for-response and
+  first-relist moments and briefs the merits cells; recorded 2026-12-17 and
+  registered again 2026-12-18.** Carried to `main` by
   the promotion tagged `<FILL: promotion tag>` (merge commit
   `<FILL: merge hash>`, merged `<FILL: merged-at>`), to be tagged
   **`prereg/proc-v29`**. Registered under the merge-stamped rule, so its
   counting instant, its three bless moments and the six window edges it
   moves (three closes, three opens) are the carrying merge's committer time.
-  The predict prompt is edited in two ways, each with its own entry below:
-  the cert section stops naming the call-for-response moment, and three
+  The predict prompt is edited in three ways, each with its own entry below:
+  the cert section stops naming the call-for-response moment, it stops
+  naming the first-relist moment, and three
   additions tell a cell about the lineup shapes, the merits-judgment query
-  filters and the case-name search. Both edits are in the one prompt every
+  filters and the case-name search. All three edits are in the one prompt every
   SCOTUS predictor reads, so the three predictor digests move together and
-  the label is the boundary of both prompt edits. The lineup-shape counts
+  the label is the boundary of all three prompt edits. The lineup-shape counts
   themselves reach a cell only from the first metrics refresh after the
   carrying merge, as their entry says, so `statpack_digest` and not the
   label is the cut for a cell that had the counts. No harness boundary is registered
@@ -27280,13 +27282,20 @@ freeze commit is recorded here.
 
   **The registration.** `uv run fedcourts register-process --label
   proc-v29` was run on 2026-12-17 over `staging` at `aecd522a7` with `proc-v28`
-  and `ai-watchlist-v2` stamped. Three digests move.
+  and `ai-watchlist-v2` stamped, with the first two prompt edits. No merge
+  had carried the label when the first-relist edit joined it, so on
+  2026-12-18 the registry was put back to its state before that run and the
+  command was run again over `staging` at `731a36380` with the third edit.
+  The second run's rows differ from the first's in the three digests of the
+  Opens column and in nothing else, and no cell was ever stamped with the
+  first run's digests (`44db4de2…`, `f74ca0b6…`, `9c3f41ac…`): no file under
+  `data/cases` at the commit below names one. Three digests move.
 
   | Predictor | Closes at this label's instant | Opens |
   | --- | --- | --- |
-  | `claude-baseline` | `proc-v27`, `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` | `sha256:44db4de2b3cadbcdf156034e663b1443c750b9514afb89c7c02e97d0880532b7` |
-  | `codex-baseline` | `proc-v28`, `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` | `sha256:f74ca0b632931c27a7caf0d462f75e4c2106457d73c87e5c61b7f33da62bfbf1` |
-  | `gemini-baseline` | `proc-v27`, `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` | `sha256:9c3f41ace7d3ec274b57068c90008201574b3b87b66f50640e64b7261c541e90` |
+  | `claude-baseline` | `proc-v27`, `sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945` | `sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251` |
+  | `codex-baseline` | `proc-v28`, `sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153` | `sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07` |
+  | `gemini-baseline` | `proc-v27`, `sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81` | `sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601` |
 
   The evaluate prompt is not edited, so the three judge digests
   (`claude-judge` `935bf238…`, `codex-judge` `39c02530…`, `gemini-judge`
@@ -27297,16 +27306,16 @@ freeze commit is recorded here.
   `ai-watchlist` slice's.
 
   **What was made under the retiring digests.** At `origin/main`
-  `25b12f2a14` (`2026-12-17T21:03:53Z`), 27 committed files under
-  `data/cases` name the `proc-v27` `claude-baseline` digest, 27 the
-  `proc-v27` `gemini-baseline` digest and 9 the `proc-v28` `codex-baseline`
+  `271c5ae591` (`2026-12-18T15:06:24Z`), 28 committed files under
+  `data/cases` name the `proc-v27` `claude-baseline` digest, 28 the
+  `proc-v27` `gemini-baseline` digest and 10 the `proc-v28` `codex-baseline`
   digest. Those cells, and any made between that read and this label's
   instant, count in the windows that close here. The Codex window opened on
   2026-12-15, so it is a small one and a figure from it says so.
 
   **Step 0.** At the same commit, the count of committed files under
   `data/cases` naming `sha256:<digest>` is **0** for each of the three
-  digests in the Opens column, and **6182** files there carry a
+  digests in the Opens column, and **6188** files there carry a
   `process_version` stamp.
 
   **What the close owes.** `uv run fedcourts successor-disclosures` finds
@@ -27323,22 +27332,25 @@ freeze commit is recorded here.
   of its lines belong to this close.
 
   **Unchanged.** The models, the CLI pins, the tool manifest, the evaluate
-  prompt, the claim sets and the salience gate.
+  prompt, the claim sets and the salience scorer. The gate's capacity and
+  the arrival slice's filing window change in the same batch, by an entry of
+  their own below, and move no digest.
 
   **Pre-registered.** No direction of skill movement is predicted for any
   predictor at any stage, and no figure from a window closing here informed
-  the close. Two prompt edits land in one label, so a movement
-  in a `proc-v29` window is not split between them. An event open at the
+  the close. Three prompt edits land in one label, so a movement
+  in a `proc-v29` window is not split among them. An event open at the
   instant keeps the forecast it has: the closing windows are not revoked,
   nothing is re-owed and no re-prediction is declared, so the `proc-v29`
   windows hold the events earlier windows did not reach and later moments
   of events they did, a selected population. The closing spans are unequal,
   claude's and gemini's open since 2026-12-10 and codex's since 2026-12-15,
   so a cross-engine read of the window before this label does not compare
-  the same events. The call-for-response fan-out stops at the same instant,
-  so a pooled cert figure spanning it changes composition as well as
-  prompt. The cert edit removes a
-  moment's paragraph and changes nothing a cell at another cert moment is
+  the same events. The call-for-response and first-relist fan-outs stop at
+  the same instant, and the capacity and the arrival slice's window change
+  with them, so a pooled cert figure spanning it changes composition as well
+  as prompt. The cert edits remove two
+  moments' paragraphs and change nothing a cell at another cert moment is
   told about its own moment. Two of the three added sentences are read by
   cert and interim cells as well as merits cells, as their entry says, so a
   cert or interim figure that spans this instant names it. A predictor's
@@ -27416,7 +27428,8 @@ freeze commit is recorded here.
     from the carrying merge as declined (`non_forecastable_moment`) and not
     as a miss or as a closed window.
   - `.github/prompts/predict.md`: the cert section lists five moments and
-    drops the call-for-response paragraph, its place in the
+    drops the call-for-response paragraph (four once the first-relist entry
+    below is counted), its place in the
     scored-separately sentence, and the sentence on its `relist-increment`
     mask. A moment is named by the prompt exactly when it is switched on
     (`tests/test_moments.py`), which is why the two travel together.
@@ -27430,9 +27443,10 @@ freeze commit is recorded here.
   cell placed. The 32 open events with no cell earn none. `call_for_response_at`,
   the relist count's reading of a call, the salience gate, the `cert-v3`
   claim set, the harness's `relist-increment` mask on the committed cells
-  and the evaluate prompt are not edited. The first-relist re-forecast and
-  the arrival draw continue. Switching the moment on again is a prompt edit
-  and so a new label.
+  and the evaluate prompt are not edited. The first-relist re-forecast is
+  switched off and the arrival draw's filing window closed by their own
+  entries below, in the same batch. Switching the moment on again is a
+  prompt edit and so a new label.
 
   **What may not be read from the block.** Its population is petitions
   with a call still open on or after 2026-10-29 whose next conference had
@@ -27584,3 +27598,218 @@ freeze commit is recorded here.
     merits-forecast-audit --counted-only` reports predicted unanimity and
     bloc-coalition counts with those cells among them, and their `retrieval_log.json` files show
     whether a `--merits-judgment` query ran.
+
+- **The cert rank fill goes from 6 to 4 a conference, and the arrival random
+  slice closes at a filing-date bound; recorded 2026-12-18.** Carried to
+  `main` by the promotion tagged `<FILL: promotion tag>` (merge commit
+  `<FILL: merge hash>`, merged `<FILL: merged-at>`). Two **fan-out** changes:
+  which petitions are selected for a forecast, not what a cell reads or how
+  a forecast is scored. Neither moves a digest, a label, a window or a
+  counting instant, neither registers a harness boundary, no committed
+  prediction or grading is de-counted or re-stamped, and no scored value is
+  recomputed. The scorer (`sal-v10`), the floor, the carve-outs, the draw
+  key, the draw rate, the cohort start and the interim reserve are as they
+  were.
+
+  **What changes.**
+  - `salience.per_conference_capacity` goes from 6 to 4 and
+    `salience.long_conference_capacity` from 12 to 8
+    (`config/tracking.yaml`, with the matching defaults in
+    `config.SalienceConfig`). The 2x ratio is kept.
+  - `pipeline.salience.ARRIVAL_SLICE_UNTIL` is new and is `2026-12-31`. The
+    selection pass asks the keyed draw only of a petition whose filing date
+    is on or before it. A petition filed later is outside the random slice
+    whatever its hash. `salience.arrival_sample_rate` stays 0.05, and the
+    draw itself (`arrival_draw`) is not edited.
+
+  **Why.** Spend. The maintainer chose on 2026-12-18 to bring model spend
+  down by narrowing the cert stage alone, leaving the merits, interim and
+  trial stages and the CVSG and Solicitor General moments as they are. It
+  is not a finding about either population's skill: no leaderboard figure
+  was read for it.
+
+  **The arrival slice's population.** The slice is the rate-0.05 keyed draw
+  over paid cert petitions filed from `ARRIVAL_COHORT_SINCE` (2026-07-01)
+  through 2026-12-31, the first half of the OT2026 docket year. The bound is
+  on the filing date and not on the day of a selection pass, so a petition
+  filed inside the window and first seen after it is still drawn, and the
+  realized slice is a sample of one declared population at one rate, not a
+  union across rates. The bound is a date after this entry's, so that no
+  petition is drawn under the earlier rule and left outside the declared
+  window, provided the carrying merge is on or before 2026-12-31. If it is
+  later, a petition filed after the bound and drawn before the merge keeps
+  its latch and its forecasts, is outside the slice, and is named in a
+  dated follow-up entry.
+
+  The slice was sized at about 75 petitions over the Term, and the ±5.9pp
+  interval its sizing named was at that n. The closed slice is smaller, so
+  the interval at its realized n is wider, and a figure from the slice
+  states its n. Closing the window by date keeps the slice unbiased for its
+  window. It does not make the window stand for the Term: petitions filed
+  from July through December need not resolve at the rate of those filed
+  from January through June, and a figure from the slice names the filing
+  window.
+
+  **The record at this entry**, read from the committed ledger at
+  `origin/main` `271c5ae591` (`2026-12-18T15:06:24Z`) by ad hoc scripts over
+  `event.yaml`, `outcome.json`, `prediction.json` and `usage.json`, not by a
+  registered command, and with no corpus read:
+  - 73 `evt-petition-arrival-disposition` events exist, each with a
+    committed prediction from each of the three predictors. For 53 of them
+    `arrival_draw` is true of the case id at 0.05, and for 20 it is not, so
+    those 20 entered by the federal carve-in. A federal petition whose hash
+    also falls in the draw counts among the 53 in this reading.
+  - Of the 53, 25 have an `outcome.json` and 28 do not. Of the 20, 9 have
+    one and 11 do not.
+  - Recorded cell cost (`estimated_cost_usd`) on SCOTUS cells stamped from
+    2026-12-01 through 2026-12-17, predict and evaluate together, by the
+    rate table and not by invoice: $1,966.64 in all, of which $778.49 is on
+    first-distribution events and $134.44 on arrival events. No expected
+    saving is registered.
+  - The latched count in the corpus was not read. A petition drawn and
+    latched whose arrival event had not reached the ledger at this read is
+    in the slice and not in the 53.
+
+  **What it does not change, and what it leaves behind.** The latch is
+  one-way. Every petition selected under a cap of 12 or 6 stays selected,
+  keeps its committed forecasts, is still forecast at its later switched-on
+  moments and is graded. Every petition already drawn stays in the slice
+  and is forecast at its first distribution as before. The federal carve-in
+  is not bounded by the window: a federal petitioner's petition is selected
+  at arrival whenever it is filed, so the arrival moment stays switched on
+  and the prompt's arrival paragraph is not edited. `fedcourts
+  unlatch-overselected` was not run at the new caps, dry or otherwise.
+
+  **Reading across the change.** A conference cohort first filled by a
+  selection pass after the carrying merge is filled to 4, one filled between
+  the merge of `promotion/2026-12-17` and this one to 6, and an earlier one
+  to 12, less the reserve slots then in use. A count or a share stated over
+  selected petitions, or over the rank fill, names which caps its cohorts
+  were filled under where it spans more than one. The band rate a cert cell
+  is scored against does not move. The cells scored within a band do: the
+  rank fill orders a band's petitions by score, so they are a narrower
+  top-ranked slice of it, a within-band figure that spans the change names
+  the caps, and a pooled forward figure moves with the band mix and is read
+  on the per-band cut (`metrics/README.md`). The gate replay's committed
+  figures were measured at caps of 12 and 24 and are not re-measured here;
+  the bounds the entry *The cert rank fill is halved* states for a smaller
+  cap hold at this one. The selection-recall alarm's threshold
+  (`pipeline.unforecast.RECALL_ALARM_BELOW`, 0.70) is left where it is, so
+  it can fire on the cap's own cost, and a recall alarm is read against
+  this entry and that one until a replay at the shipped caps re-sets it.
+
+  The `cert@arrival` block pools the slice and the carve-in, as before, and
+  is not claimable without the per-rule cut. From the window's close its new
+  events are carve-in petitions only, so the block's mix shifts toward the
+  `federal` band over time, and a block figure that spans the close names
+  it.
+
+  The runnable effect check once it is live:
+  - `uv run python -c "from fedcourtsai.config import load_salience_config;
+    from pathlib import Path; c = load_salience_config(Path('config'));
+    print(c.per_conference_capacity, c.long_conference_capacity)"` prints
+    `4 8` on `main`.
+  - `uv run python -c "from fedcourtsai.pipeline.salience import
+    ARRIVAL_SLICE_UNTIL; print(ARRIVAL_SLICE_UNTIL)"` prints `2026-12-31`.
+  - Thirty days after the carrying merge, every
+    `evt-petition-arrival-disposition` event whose `event.yaml` `opened_at`
+    is after 2026-12-31 is on a petition the active scorer bands `federal`.
+    Over the January recess there may be none to read.
+
+- **The cert first-relist moment is switched off, in `proc-v29`; recorded
+  2026-12-18.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **fan-out** change: which events are forecast, not
+  what a cell reads. The predict prompt stops naming the moment, which moves
+  the three SCOTUS predictor digests, so the change rides the `proc-v29`
+  label, registered again on 2026-12-18 before any merge had carried it
+  (the label's entry above), and the label is its boundary. No harness
+  boundary is registered. No committed prediction or grading is de-counted
+  or re-stamped, and no scored value is recomputed.
+
+  **Why.** Spend, chosen by the maintainer on 2026-12-18 with the entry
+  above. It is the last of the cert re-forecasts the entry *The cert rank
+  fill is halved* left as separate choices. It is not a finding about the
+  moment's skill: no figure from its leaderboard block was read for it, and
+  no paired comparison against the first-distribution cell was made.
+
+  **The record it closes**, read from the committed ledger at `origin/main`
+  `271c5ae591` (`2026-12-18T15:06:24Z`) and `metrics/leaderboard.json` as
+  refreshed at `051a37f9e`, by ad hoc scripts and not by a registered
+  command:
+  - 53 `evt-order-relist-disposition` events exist. 34 carry a committed
+    prediction from each of the three predictors (one of them with a second
+    run), and 19 carry none.
+  - Of the 34, 16 have resolved and 18 are open. Of the 19, 4 have resolved
+    and 15 are open.
+  - By `event.yaml` `opened_at`, 32 of the 34 were relisted on or after
+    2026-10-23, when the moment was first forecast, and 2 before it. All 19
+    with no cell were relisted on or before 2026-10-13, before the moment
+    was first forecast.
+  - The `cert@relist` block, frozen scope, holds 11 events scored and 99
+    gradings, all forward, against the 16 resolved at the ledger read
+    above; how the others are scored is unread until the next refresh.
+  - Events first forecast at the moment from 2026-11-18 through 2026-12-17,
+    by the earliest `usage.json` stamp under the event: 17. Recorded spend
+    on cells at the moment's events, predict and evaluate together, on
+    cells stamped from 2026-12-01 through 2026-12-17, by the rate table and
+    not by invoice: $262.65, of $1,966.64 over all SCOTUS cells. Both are
+    sums by ad hoc scripts. No expected saving is registered: the committed
+    cells of the 18 open events are still graded.
+
+  **What changes.**
+  - `pipeline/moments.py` sets `forecastable=False` on the moment, so
+    `store.forecastable_event_ids` admits no event at it and the fan-out
+    mints no cell. The moment was never in `pull.REPREDICT_MOMENTS`, so
+    that list is unchanged.
+  - The missed-forecast monitor (`pipeline/missed.py`) reads the same
+    switch, which carries no date: a relist event that resolved with no
+    forecast inside its lookback, while the moment was on, reads from the
+    carrying merge as declined (`non_forecastable_moment`) and not as a
+    miss or as a closed window.
+  - `.github/prompts/predict.md`: the cert section lists four moments and
+    drops the relist paragraph, its place in the scored-separately sentence,
+    the sentence on what `relist-increment` asks on a relist cell, and the
+    first relist's place in the list of moments that declare `cert-v3`.
+
+  **What does not change.** The moment stays declared: its event still
+  opens when the Court first relists a petition and still resolves, so its
+  population stays measurable and switching it on again needs no schema
+  change. The cells already committed stay counted in their windows and are
+  graded as their events resolve, the 18 open events among them, and the
+  `cert@relist` block stays on the leaderboard, with no new cell placed.
+  The 15 open events with no cell earn none. `relisted_at`, the relist
+  count and its place in the salience score, the relist requeue cooldown,
+  the `relist-increment` claim on the other cert cells, the statpack's
+  relist-count cut, the `cert-v3` claim set and the evaluate prompt are not
+  edited. Switching the moment on again is a prompt edit and so a new
+  label.
+
+  **What may not be read from the block.** Its scored set is the early
+  resolvers of 34 events: a figure read before the 18 open events resolve
+  names its `events_scored` out of 34 and is not the moment's record. With
+  the fan-out stopped the block ends at 34 events at most, over about eight
+  weeks of relists, and its figures are coverage at that n. It is not
+  pooled with, or differenced against, another cert block.
+
+  **Reading across the change.** The per-moment blocks never blend, and no
+  cell reads another moment's cell, so the first-distribution block is
+  selected as before. The surfaces that pool cert cells across moments by
+  design (evaluator agreement, the big-case table, the ops calibration
+  block, tool-usage rows and the per-stage roll-up of the forecast-document
+  grades) lose this moment's new cells at the carrying merge, with the
+  call-for-response moment's: a figure on one of them that spans the merge
+  names it.
+
+  **The amendment debt.** It is unchanged. The prompt edit lands in the
+  label that carries the switch.
+
+  The runnable effect check once it is live:
+  - `uv run python -c "from fedcourtsai.pipeline.moments import spec_for;
+    print(spec_for('evt-order-relist-disposition').forecastable)"` prints
+    `False` on `main`.
+  - Seven days after the carrying merge, no `prediction.json` under an
+    `evt-order-relist-disposition` event carries a `created_at` later than
+    the first predict round after the merge. Where the Court relisted a
+    petition in those days, such an `event.yaml` was opened with no cell
+    under it; over a recess there may be none to read.

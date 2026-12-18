@@ -3370,6 +3370,16 @@ the rendered table) and
   certain to be distributed again once the response is in), so the block's
   claim table carries one claim fewer than every other cert block's.
 
+  **The relist cohort's claim rule** (`cert@relist` cells, placed on
+  petitions the Court first relisted from 2026-10-23, while the relisted-for
+  conference had not sat). No new cell is placed: the moment is declared and
+  switched off (`fedcourtsai.pipeline.moments`), so the block holds the
+  cells already committed, and its `events_scored` rises only as their
+  events resolve. Until they all have, the scored set is the early
+  resolvers, and a figure from the block names its `events_scored` beside
+  the count of events holding a cell. The cohort reports its own unranked
+  block and never pools with another cert moment.
+
   The second stage section is the **merits section** (`merits`), present only
   once a corpus row carries a parsed `merits_judgment` (the
   `backfill-merits-judgments` pass reading merits-bound cases' stored terminal

@@ -650,8 +650,8 @@ Drawn from the above, and cheaper to apply than to rediscover:
 
 **The declared cert set: `cert-v2`, carried by `cert-v3`.** Every declared cert
 **moment** — the petition baseline, the CVSG moment, the arrival moment, the
-sg-brief and relist moments, and the call-for-response moment, which is
-declared and switched off so that no cell is minted at it — names
+sg-brief moment, and the relist and call-for-response moments, which are
+declared and switched off so that no cell is minted at them — names
 `cert-v3`, which carries `cert-v2`'s binary claims
 unchanged beside the `order-writers` distribution claim (*The authorship
 claims*), so every cert cell answers exactly five binary claims, declared in `pipeline.claims` and answered in full by

@@ -156,8 +156,9 @@ then three parallel selection arms (design:
 3. **The arrival cohort** — no trajectory feature has moved yet on the day a
    petition is docketed, so ranking cannot separate arrivals; a second cohort
    is instead selected **at arrival** by predicate: a frozen deterministic
-   random slice of new filings (its draw key and cohort start are themselves
-   pre-registered, filling forward from the OT2026 docket-year roll), plus
+   random slice of new filings (its draw key, cohort start and closing
+   filing date are themselves pre-registered: it covers petitions filed from
+   the OT2026 docket-year roll through 2026-12-31), plus
    every petition the federal government files (the `caption-v2` **federal
    petitioner** class). No rank, no capacity — a predicate, not a competition.
    The cohort's results report apart from the escalation cohort's (two moments
@@ -231,7 +232,7 @@ predicted, while a case that is eligible but falls below the capacity line
 (**Y**) is still scored and banded, and any prediction it already earned is
 **kept**. An arrival pick (**C**) is predicted at docketing and stays
 selected, so it also receives every later forecast — the distribution moment,
-relist re-forecasts, a CVSG — exactly as an escalation pick does; the cohorts
+a CVSG — exactly as an escalation pick does; the cohorts
 differ in how a
 case gets in, never in what it gets once in. A CVSG works both levers at once:
 it carves an unselected petition into scope *and* mints a fresh forecast on an

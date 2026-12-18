@@ -205,6 +205,10 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         # The cert stage's first relist: a conference considered the petition and
         # the Court listed it again rather than deciding it. Only the first relist
         # opens it; a later one repeats the same signal.
+        # Declared and switched off, as the call for a response is: the
+        # petition already carries its first-distribution forecast, and the
+        # re-forecast is spend the cert stage no longer makes. The event still
+        # opens and resolves, so the moment's population stays measurable.
         event_id=ids.event_id(EventKind.order.value, "relist-disposition"),
         kind=EventKind.order,
         stage=Stage.cert,
@@ -216,6 +220,7 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
             "for another conference."
         ),
         claim_set_version=CLAIM_SET_CERT_V3,
+        forecastable=False,
     ),
     MomentSpec(
         event_id=ids.event_id(EventKind.motion.value, "disposition"),

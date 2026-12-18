@@ -163,6 +163,18 @@ _ARRIVAL_DRAW_KEY = "sal-v2"
 #: earn escalation selection as their trajectory signals accrue.
 ARRIVAL_COHORT_SINCE = date(2026, 7, 1)
 
+#: The last filing date the arrival random slice draws over. The slice is a
+#: rate-``arrival_sample_rate`` sample of the paid petitions filed from
+#: :data:`ARRIVAL_COHORT_SINCE` through this date, the first half of the
+#: OT2026 docket year, and a petition filed later is outside it whatever its
+#: hash. A bound on the filing date rather than on the day of the pass, so a
+#: petition filed inside the window and discovered after it is still drawn,
+#: and the realized slice stays a sample of a declared population at one
+#: rate. It bounds the draw alone: the federal carve-in selects at arrival on
+#: either side of it. Registration-fixed like the start bound: moving it
+#: changes the slice's population.
+ARRIVAL_SLICE_UNTIL = date(2026, 12, 31)
+
 #: The cert stage's arrival moment — the event this module's selection pass
 #: mints. Read off the declared-moments register rather than spelled here, so
 #: the id has exactly one definition and this pass and the mint seam it calls
@@ -1386,12 +1398,16 @@ def plan_cohorts(
             and row.date_filed is not None
             and row.date_filed >= ARRIVAL_COHORT_SINCE
             and (
-                arrival_draw(row.case_id, config.arrival_sample_rate)
+                (
+                    row.date_filed <= ARRIVAL_SLICE_UNTIL
+                    and arrival_draw(row.case_id, config.arrival_sample_rate)
+                )
                 or active.carve_out(row, scores[row.case_id], config.floor)
             )
         ):
             # The arrival cohort: predicate-selected at docketing — the
-            # deterministic slice or the version's always-include rule — with
+            # deterministic slice, over its filing window, or the version's
+            # always-include rule — with
             # no rank and no capacity, because the whole design is that no
             # ranking exists yet worth the name (docs/salience.md). The
             # freshness condition mirrors the arrival event's own mint guard,
