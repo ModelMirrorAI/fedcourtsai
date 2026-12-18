@@ -409,6 +409,7 @@ state_cases:
     added: 2026-12-10
     entries:
       - {date: 2026-11-12, kind: complaint}
+      - {date: 2026-12-16, kind: motion, motion: preliminary-injunction}
 
   - name: OpenAI ChatGPT product cases (JCCP 5431)
     court: ca-super-sf
