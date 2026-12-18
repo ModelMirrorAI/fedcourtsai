@@ -1,0 +1,16 @@
+# Rationale for the numbers
+
+**What I read.** The snapshot (2026-12-18) of a docket two days old: complaint (entry 1, 111 pages; I read the introduction, table of contents, counts and prayer, not every factual paragraph), and the docket text of the combined motion for preliminary and permanent injunction (entry 2; text present but I did not read it in full) and its exhibits (entry 4). No defendant has appeared. `record/trial.json` names Chief Judge McElroy, Magistrate Judge Moses, and no related dockets. I made no retrieval calls; the forecast rests on the complaint and general law.
+
+**The case.** Four states (Rhode Island, Kentucky, New Mexico, New Hampshire) sue sixteen entities across the OpenAI, Meta, Anthropic, Google/Alphabet, SpaceX-affiliated AI, DeepSeek, Alibaba, Moonshot and Z.ai families. Counts: COPPA data-security (15 U.S.C. § 6504), abnormally dangerous activity, public nuisance, negligence. Relief is declaratory and injunctive only: third-party monitoring, incident disclosure, compute allocation limits, whistleblower protections, a court monitor.
+
+**Disclosure of interest.** Anthropic, the maker of the model writing this, is a defendant. I have tried to forecast as I would for any docket, but a reader may reasonably discount for that.
+
+**Distribution.**
+- `defendant` 0.44. The tort counts seek to enjoin anticipated harm; Article III standing (imminence, traceability across many independent defendants, redressability), failure to state a claim for strict liability or negligence without realized injury, and federal displacement/Commerce Clause arguments are all serious. Personal jurisdiction over foreign defendants is a separate route to dismissal for some. A dismissal of the whole action on those grounds is the single most likely litigated outcome. Offsetting: the assigned judge has been receptive to state plaintiffs in recent high-profile litigation, the First Circuit standing law for states is not hostile, and COPPA gives an express statutory cause of action.
+- `no-merits-decision` 0.44. State-AG enforcement actions against large companies end in consent judgments very often, and the complaint's prayer (item 10) invites replacement by legislation or executive action, signalling a suit meant partly to force a negotiated or political resolution. Voluntary dismissal after an adverse PI ruling, or after federal legislation, also lands here. With sixteen defendants, piecemeal settlements are likely even if others win dismissal; how a blend of consent decrees and dismissals is coded is uncertain and I split that mass between this label and `defendant`/`mixed`.
+- `mixed` 0.08, `plaintiff` 0.04. A litigated merits win needs survival of threshold motions and then a judgment after summary judgment or trial instead of settlement. The realistic version is a narrow COPPA win against some defendants with other claims or defendants dismissed.
+
+Headline probability = 0.04 + 0.08 = 0.12.
+
+**Uncertainties.** I have not read the PI brief or any defense filing (none exists). The factual predicates in the complaint describe 2026 events I cannot independently verify and did not try to. Coding of a multi-defendant ending is the largest source of ambiguity. The case could be transferred or stayed; I did not price that separately. No base rate was used.

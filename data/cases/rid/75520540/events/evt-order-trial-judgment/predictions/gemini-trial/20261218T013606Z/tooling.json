@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "rid/75520540",
+  "run_id": "20261218T013606Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full extracted plain_text of the 111-page Complaint, 77-page Preliminary Injunction Motion, and 18 declarations inside the provisioned 2026-12-18.json snapshot",
+    "CourtListener search_document for targeted pinpoint verification of First Circuit, D.R.I., and Rhode Island precedent"
+  ],
+  "gaps": [
+    "Empirical district-court final-disposition base rates segmented by nature of suit or sovereign/AG plaintiff actions"
+  ],
+  "notes": "Action was filed two days prior to the snapshot (Dec. 16, 2026), so all plaintiff initiating filings were provisioned in full while defense pleadings do not yet exist."
+}
