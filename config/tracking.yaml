@@ -361,8 +361,10 @@ historical:
     # The mode takes back the rows whose floor was stamped before this day,
     # which were read on the Court's JSON alone. A floor stamped on or after it
     # stands, whichever mode read it: the cut-off is a date, not a record of
-    # which mode stamped, so the plain mode is not run over these Terms from
-    # this day on. A link-mode run that writes is refused before it.
+    # which mode stamped. Nothing keeps the plain mode off these Terms, and a
+    # floor it stamps on or after this day hides the row from the link mode,
+    # so this is set to the day the link mode first writes. A link-mode run
+    # that writes is refused before it.
     readmit_floors_probed_before: 2026-12-19
     # Pages of entries (twenty a page) one upstream docket row may cost. A
     # docket longer than this is a loss on every run until the cap is raised.

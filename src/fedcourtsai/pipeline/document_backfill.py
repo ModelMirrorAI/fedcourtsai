@@ -145,6 +145,7 @@ from ..supremecourt import (
     parse_scotus_application_number,
     parse_scotus_docket_number,
 )
+from .court_links import unsettled
 from .documents import (
     KIND_APPLICATION,
     KIND_MERITS_BRIEF_PETITIONER,
@@ -493,9 +494,9 @@ class LinkSourceClass:
     stamped on or after that day is held out like any standing floor, so the
     class drains by recovery and by stamp, as the plain mode's does. The
     cut-off is a date, not a record of which mode stamped: a plain-mode floor
-    stamped on or after it hides its row from this mode, which is why the
-    plain mode is not run over these Terms from that day on and a link-mode
-    run that writes is refused before it.
+    stamped on or after it hides its row from this mode, and nothing keeps
+    the plain mode off these Terms, so the cut-off is set to the day this mode
+    first writes. A link-mode run that writes is refused before it.
     """
 
     terms: frozenset[int]
@@ -506,7 +507,7 @@ class LinkSourceClass:
         return address is not None and address[0] in self.terms
 
     def takes_back(self, row: corpus.CorpusRow) -> bool:
-        """Whether this row's floor stamp predates the mode and so does not bind it."""
+        """Whether this row's floor stamp predates the cut-off and so does not bind it."""
         probed = row.document_floor_probed_at
         return (
             probed is not None
@@ -784,7 +785,9 @@ def _fetch_docket(
         payload = client.get_docket(term, serial, form=form)
     except httpx.HTTPError as exc:
         logger.warning(
-            "document-backfill: docket fetch failed for %s: %s", gap.case_id, one_log_line(str(exc))
+            "document-backfill: docket fetch failed for %s: %s",
+            gap.case_id,
+            one_log_line(str(exc))[:400],
         )
         return None, None, "docket-error"
     if payload is None:
@@ -983,6 +986,11 @@ def read_candidate(
             loss="docket-unserved" if refused == "docket-unserved" else "docket-error"
         )
     refs = [ref for ref in select_documents(payload, lead=lead) if ref.kind in gap.kinds]
+    if not refs and (unsettled(payload) or unsettled(lead)):
+        # The link source held a document the loan did not place on this
+        # docket, so "nothing to fetch" is a disagreement between two sources
+        # and not a floor: the candidate keeps its place, unstamped.
+        return CandidateReading(loss="docket-error")
     if not refs:
         floor, alarmed = _floor_reading(payload, gap, lead=lead)
         return CandidateReading(floor=floor, alarmed=alarmed)

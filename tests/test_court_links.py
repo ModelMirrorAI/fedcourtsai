@@ -28,6 +28,8 @@ from fedcourtsai.courtlistener.ratelimit import RateBudgetExceeded, default_rate
 from fedcourtsai.handoff import HandoffRefused, read_handoff, write_handoff
 from fedcourtsai.pipeline.court_links import (
     MAX_LINK_LABEL,
+    UNSETTLED_KEY,
+    BookDocument,
     BookLinks,
     CourtListenerLinks,
     LinkBook,
@@ -38,6 +40,7 @@ from fedcourtsai.pipeline.court_links import (
     court_document_url,
     filed_under,
     lend_links,
+    unsettled,
 )
 from fedcourtsai.pipeline.document_backfill import (
     LinkSourceClass,
@@ -146,15 +149,15 @@ def test_an_entry_repeated_on_one_day_pairs_in_docket_order() -> None:
         "sequence_number": "2018-03-30.001",
         "date_filed": "2018-03-30",
         "description": "Brief amicus curiae filed.",
-        "scotus_documents": [{"description": "Main Document", "url": _PDF + "?a"}],
+        "scotus_documents": [{"description": "Main Document", "url": _PDF + ".a"}],
     }
     second = {**first, "id": 6, "sequence_number": "2018-03-30.002"}
-    second["scotus_documents"] = [{"description": "Main Document", "url": _PDF + "?b"}]
+    second["scotus_documents"] = [{"description": "Main Document", "url": _PDF + ".b"}]
 
     lent = lend_links({"ProceedingsandOrder": [court, dict(court)]}, [second, first])
 
     urls = [e["Links"][0]["DocumentUrl"] for e in lent.payload["ProceedingsandOrder"]]
-    assert urls == [_PDF + "?a", _PDF + "?b"]
+    assert urls == [_PDF + ".a", _PDF + ".b"]
 
 
 @pytest.mark.parametrize(
@@ -201,6 +204,58 @@ def test_a_link_is_lent_only_from_the_dockets_own_folder() -> None:
 
     assert lend_links(payload, [upstream], docket="18-820").entries_lent == 0
     assert lend_links(payload, [upstream], docket="18-999").entries_lent == 1
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/../18-821/1/pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/../../../opinions/x.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/./1/pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/%2e%2e/18-821/1/pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/..%2F18-821/1/pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/..%5c18-821/1/pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/1\\..\\pet.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/1/pet.pdf?next=/opinions/x.pdf",
+        "https://www.supremecourt.gov/DocketPDF/18/18-820/1/pet.pdf#frag",
+    ],
+)
+def test_an_address_that_could_resolve_outside_its_folder_is_not_an_address(url: str) -> None:
+    """A client normalizes dot segments, so the folder check reads a plain path or nothing."""
+    assert court_document_url(url) is None
+    assert not filed_under(url, "18-820")
+    upstream = _upstream_petition(url)
+    lent = lend_links({"ProceedingsandOrder": [_court_petition()]}, [upstream], docket="18-820")
+    assert lent.entries_lent == 0 and lent.withheld >= 1 and lent.unsettled
+    with pytest.raises(ValueError):
+        BookDocument(description="Petition", url=url)
+
+
+def test_an_encoded_space_in_a_file_name_is_still_a_plain_path() -> None:
+    url = "https://www.supremecourt.gov/DocketPDF/18/18-820/1/Petition%20for%20Writ.pdf"
+    assert court_document_url(url) == url and filed_under(url, "18-820")
+
+
+def test_a_loan_that_places_every_upstream_document_leaves_the_payload_unmarked() -> None:
+    lent = lend_links(
+        {"ProceedingsandOrder": [_court_petition()]}, [_upstream_petition(_PDF)], docket="18-820"
+    )
+    assert lent.entries_lent == 1 and not lent.unsettled
+    assert UNSETTLED_KEY not in lent.payload and not unsettled(lent.payload)
+
+
+def test_an_upstream_document_the_loan_could_not_place_marks_the_payload() -> None:
+    """Unpaired or withheld, the document exists upstream: the docket is no floor."""
+    unpaired = {**_upstream_petition(_PDF), "description": "Petition for a writ, as CL words it"}
+    lent = lend_links({"ProceedingsandOrder": [_court_petition()]}, [unpaired], docket="18-820")
+    assert lent.unmatched == 1 and unsettled(lent.payload)
+    assert not unsettled(None) and not unsettled({"ProceedingsandOrder": []})
+
+
+def test_documents_in_a_shape_the_reader_does_not_know_lend_nothing() -> None:
+    odd = {**_upstream_petition(_PDF), "scotus_documents": {"description": "Petition"}}
+    lent = lend_links({"ProceedingsandOrder": [_court_petition()]}, [odd], docket="18-820")
+    assert lent.entries_lent == 0 and not lent.unsettled
 
 
 def test_a_label_longer_than_any_the_clerk_writes_lends_nothing() -> None:
@@ -531,6 +586,86 @@ def test_a_source_that_did_not_answer_is_a_docket_loss_and_stamps_nothing(
     assert client.tally.unavailable == 1
 
 
+def test_a_document_the_two_sources_disagree_on_is_a_loss_and_stamps_nothing(
+    tmp_path: Path,
+) -> None:
+    """Upstream holds the petition under another wording: unplaced is not absent."""
+    rows = [_floored_row("scotus/1", "18-820", probed=date(2026, 9, 18))]
+    unpaired = _upstream_petition(description="Petition for a writ of certiorari filed.")
+    with (
+        _seeded(tmp_path / "corpus", rows) as conn,
+        _lending(
+            _Source({"18-820": [unpaired]}),
+            {"18-820": {"ProceedingsandOrder": [_court_petition()]}},
+        ) as client,
+    ):
+        result = backfill_documents(
+            conn,
+            client=client,
+            apply=True,
+            char_cap=_CHAR_CAP,
+            today=_TODAY,
+            max_cases=5,
+            link_class=_CLASS,
+        )
+        still = document_gaps(conn, link_class=_CLASS)
+
+    assert client.tally.unmatched == 1
+    assert result.docket_errors == 1 and result.floors_stamped == 0 and result.no_link == 0
+    assert [gap.case_id for gap in still.gaps] == ["scotus/1"]
+
+
+def test_a_withheld_document_crosses_the_book_as_a_count(tmp_path: Path) -> None:
+    """The parse learns a document was withheld without being handed its address."""
+    elsewhere = "https://www.supremecourt.gov/DocketPDF/18/18-999/1/pet.pdf"
+    upstream = {
+        **_upstream_petition(),
+        "scotus_documents": [{"description": "Petition", "attachment_number": 1, "url": elsewhere}],
+    }
+    recorder = RecordingLinks(_Source({"18-820": [upstream]}))
+    recorder.entries("18-820")
+    book = LinkBook.model_validate_json(recorder.book().model_dump_json())
+
+    (entry,) = book.dockets["18-820"]
+    assert entry.scotus_documents == [] and entry.withheld == 1
+    lent = lend_links(
+        {"ProceedingsandOrder": [_court_petition()]},
+        BookLinks(book).entries("18-820"),
+        docket="18-820",
+    )
+    assert lent.entries_lent == 0 and lent.withheld == 1 and unsettled(lent.payload)
+
+
+def test_entries_the_book_cannot_record_cost_one_docket_not_the_run() -> None:
+    crowded = {
+        **_upstream_petition(),
+        "scotus_documents": [
+            {"description": "Petition", "attachment_number": n, "url": f"{_PDF}.{n}"}
+            for n in range(501)
+        ],
+    }
+    recorder = RecordingLinks(_Source({"18-820": [crowded], "18-821": [_upstream_petition()]}))
+
+    with pytest.raises(LinkSourceUnavailable, match="unrecordable"):
+        recorder.entries("18-820")
+    book = recorder.book(unasked=["18-822"])
+
+    assert book.unavailable == ["18-820", "18-822"] and "18-820" not in book.dockets
+
+
+def test_a_link_source_apply_outside_the_split_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """One process would hold the token, parse the filings and write the corpus."""
+    _mode_config(tmp_path, monkeypatch, cutoff="2000-01-01")
+
+    result = runner.invoke(
+        app, ["backfill-documents", "--link-source", "courtlistener", "--apply", "--max-cases", "1"]
+    )
+
+    assert result.exit_code == 2 and "runs through the split" in result.output
+
+
 def test_the_split_carries_the_mode_from_the_projection_to_the_writer(tmp_path: Path) -> None:
     """The writer re-walks the class the worklist names, so a taken-back row is written."""
     rows = [_floored_row("scotus/1", "18-820", probed=date(2026, 9, 18))]
@@ -680,6 +815,7 @@ def test_the_book_carries_labels_and_court_addresses_and_nothing_else(tmp_path: 
         "sequence_number",
         "description",
         "scotus_documents",
+        "withheld",
     }
 
 

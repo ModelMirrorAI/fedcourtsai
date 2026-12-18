@@ -2217,8 +2217,11 @@ those addresses **lent** to the docket (`pipeline/court_links.py`):
   is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
   to HTTPS, and only when its path is the `DocketPDF` folder of the docket it
   is lent to, so an upstream row cannot point one docket at another's filing.
-  The Court client refuses any other host besides, and a label is cut at 200
-  characters. CourtListener's
+  The path must be plain: an address with a query, a fragment, a `.` or `..`
+  segment, a backslash or an encoded dot or separator is not lent, since a
+  client would request it somewhere other than where its text places it. The
+  Court client refuses any other host besides, and a document whose label is
+  empty or longer than 200 characters is not lent. CourtListener's
   stored copies and its extracted text are not read: a filing of these Terms
   is fetched and extracted by the same code as a filing of any later Term.
 - **Its class.** The gap rows of `historical.link_source.terms` and no
@@ -2226,10 +2229,12 @@ those addresses **lent** to the docket (`pipeline/court_links.py`):
   JSON alone, which says nothing of what the link source holds, so a row
   stamped before `readmit_floors_probed_before` is taken back as a candidate.
   A floor stamped on or after that day stands, so the class drains by recovery
-  and by stamp as the plain mode's does. The cut-off is a date and not a
-  record of which mode stamped: a plain-mode floor stamped on or after it
-  hides its row from this mode, so the plain mode is not run over these Terms
-  from that day on, and a link-mode run that writes is refused before it. A filing
+  and by stamp as the plain mode's does. A link-mode run that writes is
+  refused before the cut-off. The cut-off is a date and not a record of which
+  mode stamped, and nothing keeps the plain mode off these Terms: a plain
+  apply on or after it stamps any of these rows it reads at a floor, which
+  hides the row from this mode until the cut-off is moved past that stamp.
+  The cut-off is therefore set to the day this mode first writes. A filing
   made before electronic filing opened in November 2017 has an entry and no
   document anywhere, and is such a floor.
 - **What it costs.** One request for the docket's upstream rows and one per
@@ -2255,13 +2260,24 @@ those addresses **lent** to the docket (`pipeline/court_links.py`):
   with no credential; a docket the book does not hold is a loss. The lend
   step, the parse and the writer each refuse a worklist whose Terms or
   cut-off are not the configuration's.
+- **What is never a floor.** A floor is stamped only where the link source
+  answered and held no document for the wanted filing. Where it held one the
+  loan did not place, because the two sources word or date the entry
+  differently or because the document's address or label was refused, and
+  the selector then finds nothing to fetch, the docket is a loss that keeps
+  its place, counted with the docket errors.
 - **Where it runs.** No workflow carries the mode. It runs from a development
-  checkout as a dry run, which reads and writes nothing.
+  checkout as a dry run, which reads the corpus and both upstreams and writes
+  nothing. A writing run goes through the split only: the plain mode refuses
+  `--apply` with the mode, except as the `--max-cases 0` witness re-read, so
+  no one process holds the token, parses filings and writes the corpus.
 - **What it reports.** The pass's own ledger with a `link source:` line (ahead
-  of the ledger on a dry run, after the parse's own counts on a split parse):
-  dockets asked for, CourtListener requests made, entries lent, upstream entries holding a
+  of the ledger, except on the `--plan-out` parse, where it follows the
+  parse's own counts; the lend step prints it too): dockets asked for,
+  CourtListener requests made, entries lent, upstream entries holding a
   document that matched no link-less Court entry (the two sources disagreeing
-  on a date or a text), and dockets the source could not answer for.
+  on a date or a text), upstream documents withheld, and dockets the source
+  could not answer for.
 
 ### Contract for the re-cut pass
 

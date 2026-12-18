@@ -1,4 +1,4 @@
-"""Document links for the Supreme Court dockets whose own JSON no longer carries them.
+"""Document links for the Supreme Court dockets whose own JSON names none of them.
 
 The Court's docket JSON links a filing's PDF only inside a rolling window of
 recent Terms (``historical.document_floor_term``). Below it a docket still
@@ -37,7 +37,11 @@ budget, a docket longer than the read may cost, a docket absent from the book)
 and a source that answered with **no entry at all** for a docket the Court
 lists entries on are both :class:`LinkSourceUnavailable`: the docket is a loss
 and nothing is concluded. Only a source that returned the docket's entries and
-held no document for the wanted filing lets the docket read at its floor.
+held no document for the wanted filing lets the docket read at its floor. A
+loan that left an upstream document unplaced, withheld by this reader or on an
+entry the Court's docket did not pair with, marks the payload
+(:data:`UNSETTLED_KEY`), and the back-fill reads a marked docket that nominates
+nothing as a loss.
 """
 
 from __future__ import annotations
@@ -74,7 +78,18 @@ LINK_SOURCE_COURTLISTENER: Final = "courtlistener"
 #: The longest label a lent link may carry. The Clerk's labels are a few words.
 MAX_LINK_LABEL: Final = 200
 
+#: The longest address a lent link may carry.
+MAX_LINK_URL: Final = 2048
+
+#: The key a lent payload carries when the link source held a document the loan
+#: could not place: one it withheld, or one on an entry the Court's docket did
+#: not pair with. A docket marked so is never read at a floor.
+UNSETTLED_KEY: Final = "LinkSourceUnsettled"
+
 _SPACE: Final = re.compile(r"\s+")
+# An encoded dot, slash or backslash: a path segment a server may resolve to
+# somewhere other than where the plain text of the path says it is.
+_ENCODED_SEPARATOR: Final = re.compile(r"%(2e|2f|5c)", re.IGNORECASE)
 _SLUG: Final = re.compile(r"[0-9]{2}[-A][0-9]{1,6}")
 
 
@@ -98,6 +113,11 @@ def court_document_url(raw: object) -> str | None:
     Terms is the plain ``http://`` form of a URL the Court now serves over
     HTTPS. Only that one rewrite is made, and only for the Court's own host:
     anything else is not a link this channel may follow.
+
+    The path must be plain: no query, no fragment, no ``.`` or ``..`` segment,
+    no backslash and no encoded dot or separator. A client normalizes dot
+    segments before it sends, so a path carrying one is requested somewhere
+    other than where a prefix check on its text placed it.
     """
     if not isinstance(raw, str):
         return None
@@ -107,6 +127,12 @@ def court_document_url(raw: object) -> str | None:
         on_court = host == DOCUMENT_HOST_SUFFIX or host.endswith(f".{DOCUMENT_HOST_SUFFIX}")
         if parts.scheme == "http" and on_court and parts.port is None:
             parts = parts._replace(scheme="https")
+        if parts.query or parts.fragment or "#" in raw or "?" in raw:
+            return None
+        if "\\" in parts.path or _ENCODED_SEPARATOR.search(parts.path):
+            return None
+        if any(segment in {".", ".."} for segment in parts.path.split("/")):
+            return None
         url = urlunsplit(parts)
     except ValueError:
         # A string no URL parser accepts is not an address, whatever it names.
@@ -121,15 +147,15 @@ def filed_under(url: str, docket: str) -> bool:
     Requiring that folder is what keeps the link source from deciding *which*
     filing is this docket's: an upstream row that named another docket's PDF,
     by error or otherwise, would pass every host check and be stored as this
-    case's petition.
+    case's petition. The prefix is tested on a plain path only
+    (:func:`court_document_url`), so no segment can walk back out of it.
     """
     if not _SLUG.fullmatch(docket):
         return False
-    prefix = f"/docketpdf/{docket[:2]}/{docket}/".casefold()
-    try:
-        return urlsplit(url).path.casefold().startswith(prefix)
-    except ValueError:
+    if court_document_url(url) != url:
         return False
+    prefix = f"/docketpdf/{docket[:2]}/{docket}/".casefold()
+    return urlsplit(url).path.casefold().startswith(prefix)
 
 
 def _text_key(text: object) -> str:
@@ -144,30 +170,44 @@ def _has_links(entry: Mapping[str, Any]) -> bool:
     )
 
 
-def _lendable_links(entry: Mapping[str, Any], docket: str | None) -> list[dict[str, str]]:
-    """One upstream entry's documents as the Court's own ``Links`` list.
+def _lendable_links(
+    entry: Mapping[str, Any], docket: str | None
+) -> tuple[list[dict[str, str]], int]:
+    """One upstream entry's documents as the Court's own ``Links`` list, and how many were withheld.
 
     In attachment order, which is the order the Court lists them in. A document
     lends nothing when it has no label, a label longer than any the Clerk
     writes, no address on the Court's host, or, where ``docket`` is given, an
-    address outside that docket's own folder (:func:`filed_under`).
+    address outside that docket's own folder (:func:`filed_under`). One that
+    names an address and lends nothing is **withheld**, and counted: upstream
+    holds a document there, so its absence from the loan is this reader's
+    refusal and not the docket's last word.
     """
-    documents = [d for d in entry.get("scotus_documents") or [] if isinstance(d, Mapping)]
+    carried = entry.get("withheld")  # a link book's own count, absent upstream
+    listed = entry.get("scotus_documents")
+    documents = [d for d in listed if isinstance(d, Mapping)] if isinstance(listed, list) else []
 
     def position(document: Mapping[str, Any]) -> int:
         number = document.get("attachment_number")
         return number if isinstance(number, int) and not isinstance(number, bool) else 0
 
     links: list[dict[str, str]] = []
+    withheld = carried if isinstance(carried, int) and not isinstance(carried, bool) else 0
     for document in sorted(documents, key=position):
         label = str(document.get("description") or "").strip()
-        url = court_document_url(document.get("url"))
-        if not label or len(label) > MAX_LINK_LABEL or url is None:
-            continue
-        if docket is not None and not filed_under(url, docket):
+        raw = document.get("url")
+        url = court_document_url(raw)
+        if (
+            not label
+            or len(label) > MAX_LINK_LABEL
+            or url is None
+            or len(url) > MAX_LINK_URL
+            or (docket is not None and not filed_under(url, docket))
+        ):
+            withheld += 1 if raw else 0
             continue
         links.append({"Description": label, "DocumentUrl": url})
-    return links
+    return links, withheld
 
 
 def _entry_order(entry: Mapping[str, Any]) -> tuple[str, int]:
@@ -188,6 +228,13 @@ class Lent:
     #: Upstream entries holding a lendable document that no link-less Court
     #: entry of the same date and text took: the two sources disagree there.
     unmatched: int = 0
+    #: Upstream documents that name an address and were not lent.
+    withheld: int = 0
+
+    @property
+    def unsettled(self) -> bool:
+        """Whether upstream held a document this loan did not place on the docket."""
+        return bool(self.unmatched or self.withheld)
 
 
 def lend_links(
@@ -206,10 +253,16 @@ def lend_links(
     the repeats are paired in docket order. An entry the Court already links is
     left exactly as served: the Court's own link always wins, and a loan only
     ever fills an absence. The input payload is not modified.
+
+    A loan that left an upstream document unplaced (:attr:`Lent.unsettled`)
+    marks the payload with :data:`UNSETTLED_KEY`, so a reader that finds
+    nothing to fetch on it knows the absence is not established.
     """
     offered: dict[tuple[date, str], deque[list[dict[str, str]]]] = defaultdict(deque)
+    withheld = 0
     for entry in sorted((e for e in entries if isinstance(e, Mapping)), key=_entry_order):
-        links = _lendable_links(entry, docket)
+        links, dropped = _lendable_links(entry, docket)
+        withheld += dropped
         filed = entry_date(str(entry.get("date_filed") or "") or None)
         if links and filed is not None:
             offered[(filed, _text_key(entry.get("description")))].append(links)
@@ -224,11 +277,19 @@ def lend_links(
                 entry = {**served, "Links": waiting.popleft()}
                 lent += 1
         proceedings.append(entry)
+    unmatched = sum(len(waiting) for waiting in offered.values())
+    marked = {UNSETTLED_KEY: True} if unmatched or withheld else {}
     return Lent(
-        payload={**payload, "ProceedingsandOrder": proceedings},
+        payload={**payload, "ProceedingsandOrder": proceedings, **marked},
         entries_lent=lent,
-        unmatched=sum(len(waiting) for waiting in offered.values()),
+        unmatched=unmatched,
+        withheld=withheld,
     )
+
+
+def unsettled(payload: Mapping[str, Any] | None) -> bool:
+    """Whether a docket payload carries a loan that left an upstream document unplaced."""
+    return payload is not None and payload.get(UNSETTLED_KEY) is True
 
 
 class LinkSource(Protocol):
@@ -255,13 +316,13 @@ class CourtListenerLinks:
 
     client: CourtListenerClient
     max_entry_pages: int
-    #: Requests this source has sent, for the run's ledger. A read that fails
-    #: part-way counts the pages it had read, not the one that failed.
+    #: Requests this source has sent, for the run's ledger: each docket listing
+    #: asked for, and each page of entries of a row read whole. A row whose
+    #: read fails part-way adds none of its pages.
     requests: int = 0
     #: Set once the lane's request budget is spent: every later docket fails
     #: without a request.
     exhausted: bool = False
-    _failures: list[str] = field(default_factory=list)
 
     def entries(self, docket_number: str) -> list[Mapping[str, Any]]:
         if self.exhausted:
@@ -338,12 +399,17 @@ class BookDocument(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     description: Annotated[str, StringConstraints(min_length=1, max_length=MAX_LINK_LABEL)]
-    url: Annotated[str, StringConstraints(max_length=2048), AfterValidator(_court_url)]
+    url: Annotated[str, StringConstraints(max_length=MAX_LINK_URL), AfterValidator(_court_url)]
     attachment_number: int = Field(default=0, strict=True, ge=0, le=100_000)
 
 
 class BookEntry(BaseModel):
-    """One upstream entry that holds a lendable document, as the loan reads it."""
+    """One upstream entry that holds a document, as the loan reads it.
+
+    ``withheld`` counts the documents upstream named an address for that the
+    recorder would not lend, so the step that lends from the book knows of
+    them without being handed their addresses.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -351,7 +417,8 @@ class BookEntry(BaseModel):
     date_filed: date
     sequence_number: Annotated[str, StringConstraints(max_length=64)] = ""
     description: Annotated[str, StringConstraints(max_length=8_000)]
-    scotus_documents: list[BookDocument] = Field(min_length=1, max_length=500)
+    scotus_documents: list[BookDocument] = Field(default_factory=list, max_length=500)
+    withheld: int = Field(default=0, strict=True, ge=0, le=100_000)
 
 
 class LinkBook(BaseModel):
@@ -376,12 +443,12 @@ class LinkBook(BaseModel):
 
 
 def _book_entries(entries: Iterable[Mapping[str, Any]], docket: str) -> list[BookEntry]:
-    """The entries worth recording: those with a dated text and a lendable document."""
+    """The entries worth recording: those with a dated text and a document, lent or withheld."""
     kept: list[BookEntry] = []
     for entry in entries:
-        links = _lendable_links(entry, docket)
+        links, withheld = _lendable_links(entry, docket)
         filed = entry_date(str(entry.get("date_filed") or "") or None)
-        if not links or filed is None:
+        if filed is None or not (links or withheld):
             continue
         identifier = entry.get("id")
         kept.append(
@@ -400,6 +467,7 @@ def _book_entries(entries: Iterable[Mapping[str, Any]], docket: str) -> list[Boo
                     )
                     for position, link in enumerate(links)
                 ],
+                withheld=withheld,
             )
         )
     return kept
@@ -428,15 +496,28 @@ class RecordingLinks:
             if docket_number not in self._unavailable:
                 self._unavailable.append(docket_number)
             raise
-        self._dockets[docket_number] = _book_entries(found, docket_number)
+        try:
+            self._dockets[docket_number] = _book_entries(found, docket_number)
+        except (ValueError, TypeError, AttributeError) as exc:
+            # An entry the book's own model refuses is an answer in a shape
+            # this reader does not know: one docket's loss, not the run's.
+            if docket_number not in self._unavailable:
+                self._unavailable.append(docket_number)
+            raise LinkSourceUnavailable(
+                f"unrecordable entries: {type(exc).__name__}: {one_log_line(str(exc))[:200]}"
+            ) from exc
         return found
 
-    def book(self) -> LinkBook:
-        """Everything this source answered and could not answer, as one hand-off."""
+    def book(self, *, unasked: Iterable[str] = ()) -> LinkBook:
+        """Everything this source answered and could not answer, as one hand-off.
+
+        ``unasked`` names the dockets a caller refused without asking once the
+        source's budget was spent; they are recorded as unavailable too.
+        """
         return LinkBook(
             requests=self.requests,
             dockets=dict(sorted(self._dockets.items())),
-            unavailable=sorted(set(self._unavailable) - set(self._dockets)),
+            unavailable=sorted((set(self._unavailable) | set(unasked)) - set(self._dockets)),
         )
 
 
@@ -461,6 +542,7 @@ class LendingTally:
     dockets_lent: int = 0
     entries_lent: int = 0
     unmatched: int = 0
+    withheld: int = 0
     unavailable: int = 0
 
 
@@ -482,13 +564,15 @@ class LinkLendingClient(SupremeCourtClient):
         self._source = source
         self._terms = frozenset(terms)
         self.tally = LendingTally()
+        #: Dockets refused without a request once the source's budget was spent.
+        self.unasked: list[str] = []
 
     def __enter__(self) -> LinkLendingClient:
         return self
 
     @property
     def source_requests(self) -> int:
-        """Requests the link source reports having had answered, 0 where it keeps no count."""
+        """Requests the link source reports having sent, 0 where it keeps no count."""
         return int(getattr(self._source, "requests", 0))
 
     @property
@@ -503,6 +587,7 @@ class LinkLendingClient(SupremeCourtClient):
             # Known before the Court is asked: the source will not answer, so
             # the paced round trip would buy a loss and nothing else.
             self.tally.unavailable += 1
+            self.unasked.append(scotus_docket_slug(term, serial, form=form))
             raise LinkSourceUnavailable("the link source's request budget is spent")
         payload = super().get_docket(term, serial, form=form)
         if payload is None or term not in self._terms:
@@ -522,9 +607,16 @@ class LinkLendingClient(SupremeCourtClient):
                 one_log_line(str(exc))[:400],
             )
             raise
-        lent = lend_links(payload, entries, docket=number)
+        try:
+            lent = lend_links(payload, entries, docket=number)
+        except (ValueError, TypeError, AttributeError) as exc:
+            self.tally.unavailable += 1
+            raise LinkSourceUnavailable(
+                f"unreadable entries for {number}: {type(exc).__name__}"
+            ) from exc
         self.tally.entries_lent += lent.entries_lent
         self.tally.unmatched += lent.unmatched
+        self.tally.withheld += lent.withheld
         if lent.entries_lent:
             self.tally.dockets_lent += 1
         return lent.payload

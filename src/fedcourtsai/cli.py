@@ -8868,6 +8868,14 @@ def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
     link_class = _backfill_link_class(link_source, cfg)
     if apply:
         _refuse_early_link_apply(link_class)
+        if link_class is not None and max_cases != 0:
+            # One process would hold the link source's token, parse the filings
+            # and write the corpus. The split keeps those in three steps.
+            _backfill_refuse(
+                "a link-source apply runs through the split (--emit-worklist, "
+                "--lend-out, --links, --from-plan); the plain mode takes it as a dry "
+                "run or as the --max-cases 0 witness re-read."
+            )
     db_path = corpus.corpus_db_path(settings.corpus_root)
     if not db_path.exists():
         typer.echo(
@@ -9124,10 +9132,11 @@ def _backfill_lend(worklist_path: Path, lend_out: Path) -> None:
             ) as client:
                 read_worklist_dockets(client, handed)
                 _echo_lending(client)
+                unasked = list(client.unasked)
     except HandoffRefused as exc:
         typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
         raise typer.Exit(code=1) from exc
-    book = recorder.book()
+    book = recorder.book(unasked=unasked)
     typer.echo(
         f"backfill lend: {len(handed.items)} item(s); book holds {len(book.dockets)} "
         f"docket(s) answered, {len(book.unavailable)} unanswered"
@@ -9148,6 +9157,7 @@ def _echo_lending(client: SupremeCourtClient) -> None:
         f"lent links to {tally.entries_lent} "
         f"entr(ies) on {tally.dockets_lent} docket(s); {tally.unmatched} upstream "
         f"entr(ies) with a document matched no link-less entry; "
+        f"{tally.withheld} upstream document(s) withheld; "
         f"{tally.unavailable} docket(s) the source could not answer for"
         + (" (request budget spent)" if getattr(client, "source_exhausted", False) else "")
     )

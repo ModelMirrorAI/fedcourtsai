@@ -993,8 +993,10 @@ The automated consumer stays within CourtListener's published API limits by desi
 - **The document back-fill's link-source mode shares it too**, as the
   `document-links` lane, a share reserved for a mode no workflow runs. It reads CourtListener's Supreme Court
   docket entries for one thing, the address of each filing on the Court's own
-  host, and stores nothing CourtListener produced: no entry text, no document
-  text and no file. The filings are the Court's public records, fetched from
+  host, and stores nothing CourtListener produced in the corpus: no entry text,
+  no document text and no file. Its split hands one transient file between two
+  steps of a run, the link book, which holds entry dates and texts, document
+  labels and addresses on the Court's host. The filings are the Court's public records, fetched from
   the Court ([live-sources.md](live-sources.md), *Borrowed links below the
   Court's link window*).
 - **Opinion enrichment shares that budget**, through the same client and the
