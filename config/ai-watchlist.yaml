@@ -347,6 +347,26 @@ cases:
     added: 2026-12-18
     related: []
 
+  - name: Crum v. X.AI
+    court: txnd
+    docket_id: 75533665
+    docket_number: "7:26-cv-00151"
+    category: product-liability
+    why: Wrongful-death and product-defect claims that Grok gave a user sports-betting advice and then a suicide method.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Dean v. Google (Gemini and a minor)
+    court: cand
+    docket_id: 75520029
+    docket_number: "3:26-cv-16088"
+    category: product-liability
+    why: Product-defect, negligence and Companion Chatbot Law claims over Gemini's conversations with a teenager.
+    developers: [Google]
+    added: 2026-12-18
+    related: []
+
 # The public case query of each court below sits behind a check that admits
 # people and not programs, so its register is read by hand (docs/data-sources.md).
 state_courts:

@@ -136,3 +136,10 @@ courts:
     reply_days: 7
     motions:
       trial-summary-judgment: {opposition_days: 21, reply_days: 7}
+  txnd:
+    cite: "N.D. Tex. LR 7.1(e), (f)"
+    source: https://www.txnd.uscourts.gov/civil-rules
+    read_on: 2026-12-18
+    in_force: 2025-09-02
+    opposition_days: 21
+    reply_days: 14
