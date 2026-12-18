@@ -771,6 +771,40 @@ def require_sweep_slice(limit: int | None, ceiling: int | None) -> None:
             raise ValueError(f"{name} must be a positive row count, got {value}")
 
 
+class LinkSourceConfig(BaseModel):
+    """``historical.link_source``: the Terms whose document links are borrowed.
+
+    The Court's docket JSON names no document address below
+    ``document_floor_term``, though the Court still serves the documents. The
+    document back-fill's link-source mode (``backfill-documents --link-source``)
+    reads those addresses from CourtListener's Supreme Court entries
+    (:mod:`fedcourtsai.pipeline.court_links`) for the Terms listed here.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    # Two-digit October Terms whose dockets the mode addresses. Empty switches
+    # the mode off: the command refuses it.
+    terms: list[int] = Field(default_factory=list)
+    # A floor the back-fill read on the Court's JSON alone says nothing of what
+    # the link source holds, so the mode takes back into its class the rows
+    # whose floor was stamped before this day. A row stamped on or after it
+    # stays out, whichever mode stamped it, which is what lets the class
+    # drain. None takes none back.
+    readmit_floors_probed_before: date | None = None
+    # Pages of entries (twenty a page) one upstream docket row may cost. A
+    # longer docket fails its candidate rather than lending part of its links.
+    max_entry_pages: int = Field(default=40, ge=1, le=100)
+
+    @field_validator("terms")
+    @classmethod
+    def _terms_two_digit(cls, terms: list[int]) -> list[int]:
+        bad = [t for t in terms if not 17 <= t <= 99]
+        if bad or len(set(terms)) != len(terms):
+            raise ValueError(f"terms must be distinct two-digit October Terms >= 17: {terms}")
+        return terms
+
+
 class HistoricalConfig(BaseModel):
     """The ``historical:`` section of ``tracking.yaml`` — the historical Term walker.
 
@@ -813,6 +847,18 @@ class HistoricalConfig(BaseModel):
     document_text_cap: int = Field(default=150_000, ge=1_000)
     # Per-window caps on the daily window's fill sweeps (`SweepCapsConfig`).
     sweep_caps: SweepCapsConfig = Field(default_factory=SweepCapsConfig)
+    # The Terms below the floor whose document links are borrowed (`LinkSourceConfig`).
+    link_source: LinkSourceConfig = Field(default_factory=LinkSourceConfig)
+
+    @model_validator(mode="after")
+    def _link_source_below_the_floor(self) -> HistoricalConfig:
+        above = [t for t in self.link_source.terms if t >= self.document_floor_term]
+        if above:
+            raise ValueError(
+                f"link_source.terms must be below document_floor_term "
+                f"({self.document_floor_term}): {above}"
+            )
+        return self
 
     @field_validator("terms")
     @classmethod

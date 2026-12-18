@@ -2192,6 +2192,93 @@ corpus row rather than off a poll.
   under the same no-republication posture as every other extraction
   ([data-sources.md](data-sources.md)).
 
+### Borrowed links below the Court's link window
+
+The Court's docket JSON names a filing's PDF only inside a window of recent
+Terms (`historical.document_floor_term`). Below it the docket still lists every
+entry and the Court still serves each PDF at the address it was posted under,
+but the JSON names no address, so the back-fill reads such a docket at a floor.
+CourtListener's Supreme Court collection kept the addresses: its
+`scotus-docket-entries/` endpoint serves each entry with its documents, each
+carrying the label the Clerk posted it under (`Petition`, `Main Document`,
+`Appendix`) and the Court's own URL.
+
+`backfill-documents --link-source courtlistener` is the back-fill run with
+those addresses **lent** to the docket (`pipeline/court_links.py`):
+
+- **What is borrowed.** The address and the label, and nothing else. A Court
+  entry with no link is paired with the upstream entry of the same date and
+  the same text (repeats on one day pair in docket order), and that entry's
+  documents are written into the Court entry's `Links` in the shape the Court
+  itself serves. An entry the Court already links is left as served. The
+  selector then reads the docket as it reads any other, so which filings are
+  taken, under which kinds and at which stage, is unchanged.
+- **Where the bytes come from.** The Court's host, always. An upstream address
+  is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
+  to HTTPS, and only when its path is the `DocketPDF` folder of the docket it
+  is lent to, so an upstream row cannot point one docket at another's filing.
+  The path must be plain: an address with a query, a fragment, a `.` or `..`
+  segment, a backslash or an encoded dot or separator is not lent, since a
+  client would request it somewhere other than where its text places it. The
+  Court client refuses any other host besides, and a document whose label is
+  empty or longer than 200 characters is not lent. CourtListener's
+  stored copies and its extracted text are not read: a filing of these Terms
+  is fetched and extracted by the same code as a filing of any later Term.
+- **Its class.** The gap rows of `historical.link_source.terms` and no
+  others. Nearly all of them carry a floor stamp from a read of the Court's
+  JSON alone, which says nothing of what the link source holds, so a row
+  stamped before `readmit_floors_probed_before` is taken back as a candidate.
+  A floor stamped on or after that day stands, so the class drains by recovery
+  and by stamp as the plain mode's does. A link-mode run that writes is
+  refused before the cut-off. The cut-off is a date and not a record of which
+  mode stamped, and nothing keeps the plain mode off these Terms: a plain
+  apply on or after it stamps any of these rows it reads at a floor, which
+  hides the row from this mode until the cut-off is moved past that stamp.
+  The cut-off is therefore set to the day this mode first writes. A filing
+  made before electronic filing opened in November 2017 has an entry and no
+  document anywhere, and is such a floor.
+- **What it costs.** One request for the docket's upstream rows and one per
+  page of its entries (twenty a page), against the `document-links` lane of
+  the CourtListener budget; a consolidated member's lead docket costs the
+  same again. A number can name several upstream rows, of which one holds the
+  entries, so each is read and the entries pooled. A failed request, a spent
+  lane share, a response of an unexpected shape, a number naming more than
+  one page of upstream rows, a docket longer than `max_entry_pages` on one
+  row, and an answer holding no entry at all for a docket the Court lists
+  entries on are all the same reading: the link source did not answer, the
+  docket is a **loss** that keeps its place in the class, and nothing is
+  stamped. The class is walked in `case_id` order, so a docket that is a loss
+  on every run (one past the page cap) takes a place in every slice until the
+  cap is raised. Once the share is spent every later docket of the run is
+  that loss without a CourtListener request.
+- **Where the token is.** Reading CourtListener takes a token and the step
+  that parses a filing holds none. Under the split the mode has a step of its
+  own between the projection and the parse: `--worklist --lend-out` reads the
+  source for each item's docket and writes a **link book** (entry dates and
+  texts, document labels and addresses on the Court's host), fetching docket
+  JSON and no filing. The parse takes the book as `--links` and lends from it
+  with no credential; a docket the book does not hold is a loss. The lend
+  step, the parse and the writer each refuse a worklist whose Terms or
+  cut-off are not the configuration's.
+- **What is never a floor.** A floor is stamped only where the link source
+  answered and held no document for the wanted filing. Where it held one the
+  loan did not place, because the two sources word or date the entry
+  differently or because the document's address or label was refused, and
+  the selector then finds nothing to fetch, the docket is a loss that keeps
+  its place, counted with the docket errors.
+- **Where it runs.** No workflow carries the mode. It runs from a development
+  checkout as a dry run, which reads the corpus and both upstreams and writes
+  nothing. A writing run goes through the split only: the plain mode refuses
+  `--apply` with the mode, except as the `--max-cases 0` witness re-read, so
+  no one process holds the token, parses filings and writes the corpus.
+- **What it reports.** The pass's own ledger with a `link source:` line (ahead
+  of the ledger, except on the `--plan-out` parse, where it follows the
+  parse's own counts; the lend step prints it too): dockets asked for,
+  CourtListener requests made, entries lent, upstream entries holding a
+  document that matched no link-less Court entry (the two sources disagreeing
+  on a date or a text), upstream documents withheld, and dockets the source
+  could not answer for.
+
 ### Contract for the re-cut pass
 
 The answer to the residue *The appendix-aware cut* leaves: a `petition`,

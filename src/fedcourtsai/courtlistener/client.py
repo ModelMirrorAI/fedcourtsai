@@ -540,6 +540,42 @@ class CourtListenerClient:
             pages_without_text=light,
         )
 
+    def scotus_docket_entries(self, docket_id: int, *, max_pages: int) -> EntryPages:
+        """Read up to ``max_pages`` pages of a Supreme Court docket's entries.
+
+        The Supreme Court's entries are served at ``scotus-docket-entries/``
+        and not at ``docket-entries/``, each with its documents nested under
+        ``scotus_documents``: a document's label, the Court's own address for
+        it and its availability, without its text. Cursor-paginated like the
+        PACER endpoint, and read the same way: each later page is the one the
+        previous page's ``next`` link names, accepted only when it addresses
+        this endpoint and re-asks this docket. The result says whether the last
+        page read was the docket's last.
+        """
+        if max_pages < 1:
+            raise ValueError("max_pages must be >= 1")
+        endpoint = "scotus-docket-entries/"
+        asked = {"docket": str(docket_id)}
+        payload = self._get(endpoint, dict(asked))
+        entries: list[JsonDict] = []
+        pages = 0
+        while True:
+            found = payload.get("results") if isinstance(payload, dict) else None
+            if not isinstance(found, list):
+                raise ValueError(f"{endpoint} page for docket {docket_id} has no results list")
+            entries.extend(found)
+            pages += 1
+            next_url = payload.get("next")
+            if not next_url or pages >= max_pages:
+                break
+            if not isinstance(next_url, str):
+                raise ValueError(f"{endpoint} next link is not a string")
+            params = self.link_params(next_url, endpoint)
+            if {k: v for k, v in params.items() if k not in _CURSOR_KEYS} != asked:
+                raise ValueError(f"{endpoint} next link asks another question: {next_url!r}")
+            payload = self._get(endpoint, dict(params))
+        return EntryPages(entries=entries, pages=pages, complete=not payload.get("next"))
+
     def iter_docket_entries(
         self, docket_id: int, *, max_pages: int = DEFAULT_MAX_ENTRY_PAGES
     ) -> list[JsonDict]:

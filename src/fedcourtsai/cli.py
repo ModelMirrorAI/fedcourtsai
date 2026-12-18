@@ -193,6 +193,7 @@ from .collect import (
 from .config import (
     CorpusBackend,
     FrontierCheckConfig,
+    HistoricalConfig,
     LiveConfig,
     PredictScope,
     Settings,
@@ -419,6 +420,16 @@ from .pipeline.cert_signals import (
 )
 from .pipeline.claims import score_claims
 from .pipeline.counsel import COUNSEL_RULES
+from .pipeline.court_links import (
+    LINK_SOURCE_COURTLISTENER,
+    BookLinks,
+    CourtListenerLinks,
+    LendingTally,
+    LinkBook,
+    LinkLendingClient,
+    LinkSource,
+    RecordingLinks,
+)
 from .pipeline.coverage_verdict import CoverageVerdict, coverage_verdict, load_acknowledged
 from .pipeline.coverage_verdict import latch as latch_coverage_alarm
 from .pipeline.coverage_verdict import render_markdown as render_coverage_markdown
@@ -427,7 +438,11 @@ from .pipeline.decision_dates import converge_decision_dates
 from .pipeline.decision_record import backfill_decision_record, decision_census
 from .pipeline.discover import discover_cases
 from .pipeline.distribution_rederive import rederive_distribution_counts
-from .pipeline.document_backfill import DocumentBackfillResult, backfill_documents
+from .pipeline.document_backfill import (
+    DocumentBackfillResult,
+    LinkSourceClass,
+    backfill_documents,
+)
 from .pipeline.document_backfill_split import (
     BackfillPlan,
     BackfillWorklist,
@@ -435,6 +450,7 @@ from .pipeline.document_backfill_split import (
     backfill_worklist,
     dry_run_ledger,
     plan_backfill_worklist,
+    read_worklist_dockets,
 )
 from .pipeline.document_recut import (
     SCOPE_ALL_LIVE as RECUT_SCOPE_ALL_LIVE,
@@ -8616,7 +8632,7 @@ def arrival_cut_ledger_cmd(
 
 
 @app.command("backfill-documents")
-def backfill_documents_cmd(
+def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
     apply: Annotated[
         bool,
         typer.Option(
@@ -8685,6 +8701,36 @@ def backfill_documents_cmd(
             help="The projection's own worklist, which the plan must account for exactly.",
         ),
     ] = None,
+    link_source: Annotated[
+        str | None,
+        typer.Option(
+            "--link-source",
+            help="Run the link-source mode: walk the gap rows of the Terms "
+            "`historical.link_source` lists, whose docket JSON names no document "
+            "address, and borrow each docket's addresses from this source "
+            "(`courtlistener`) before selection. Every document is still fetched from "
+            "the Court's host. Goes on the plain mode and on --emit-worklist; the "
+            "lend step, the parse and the writer read the mode off the worklist.",
+        ),
+    ] = None,
+    lend_out: Annotated[
+        Path | None,
+        typer.Option(
+            "--lend-out",
+            help="The link-source mode's lend step, with --worklist: read the link "
+            "source for each item's docket and write the link book the parse lends "
+            "from. The one step of the split that holds the link source's token; it "
+            "fetches docket JSON and no filing.",
+        ),
+    ] = None,
+    links: Annotated[
+        Path | None,
+        typer.Option(
+            "--links",
+            help="The link book the lend step wrote, which the parse of a link-source "
+            "worklist lends from. The parse holds no token.",
+        ),
+    ] = None,
 ) -> None:
     """Provision the queued cases that hold a document gap, a slice at a time.
 
@@ -8749,21 +8795,55 @@ def backfill_documents_cmd(
     fetches with no corpus and no credential: alone the dry run, with
     `--plan-out` the apply's) and `--from-plan --bind-worklist --apply` (the
     writer). The plain mode with `--max-cases 0` is the writer's witness re-read.
+
+    `--link-source courtlistener` runs the same pass over a different class:
+    the gap rows of the Terms `historical.link_source.terms` lists, which sit
+    below the Court's link window, so the docket JSON lists each filing and
+    names no address for it. For those dockets the pass asks CourtListener's
+    Supreme Court entries for each document's address on the Court's host and
+    lends it to the docket before selection; the fetch, the extraction and the
+    write are the pass's own. A row whose floor was stamped before
+    `readmit_floors_probed_before` is taken back into this class, since that
+    floor was read without the link source; a floor this mode reads is stamped
+    and stands. The mode spends the `document-links` lane's CourtListener
+    share, and a docket the source could not answer for is a docket loss that
+    keeps its place. A run that lends prints a `link source:` line counting what
+    was asked for and lent.
+
+    Under the split the mode adds one step, because reading the link source
+    takes a token and the parse must hold none: `--worklist --lend-out` reads
+    the source for each item's docket and writes a **link book** (entry dates
+    and texts, document labels and addresses on the Court's host), fetching
+    docket JSON and no filing; the parse then takes that book as `--links` and
+    lends from it with no credential. No workflow carries the mode: today it
+    runs from a development checkout, as a dry run.
     """
     # Taken before any other work, so the population walk this command opens with
     # is charged to the budget the caller sized.
     started = time.monotonic()
-    if worklist is not None or plan_out is not None:
-        if worklist is None:
-            _backfill_refuse("the parse takes --worklist (and, on an apply, --plan-out).")
-        if apply or max_cases is not None or emit_worklist or from_plan or bind_worklist:
+    if link_source is not None and link_source != LINK_SOURCE_COURTLISTENER:
+        _backfill_refuse(f"--link-source takes `{LINK_SOURCE_COURTLISTENER}`, not {link_source!r}.")
+    if worklist is not None or plan_out is not None or lend_out is not None or links is not None:
+        if (
+            apply
+            or max_cases is not None
+            or emit_worklist
+            or from_plan
+            or bind_worklist
+            or link_source is not None
+        ):
             _backfill_refuse(
-                "the parse takes --worklist, --plan-out and --deadline-seconds only; it "
-                "opens no corpus and writes none."
+                "the parse takes --worklist, --plan-out, --links and --deadline-seconds "
+                "only; it opens no corpus and writes none, and reads the link-source mode "
+                "off the worklist."
             )
-        _backfill_parse(started, worklist, plan_out, deadline_seconds=deadline_seconds)
+        _backfill_credential_free_steps(
+            started, worklist, plan_out, lend_out, links, deadline_seconds=deadline_seconds
+        )
         return
     if emit_worklist is not None or from_plan is not None or bind_worklist is not None:
+        if link_source is not None and emit_worklist is None:
+            _backfill_refuse("the writer reads the link-source mode off the worklist it binds.")
         _backfill_split(
             apply=apply,
             max_cases=_slice_bound(max_cases, command="backfill-documents"),
@@ -8771,6 +8851,7 @@ def backfill_documents_cmd(
             emit_worklist=emit_worklist,
             from_plan=from_plan,
             bind_worklist=bind_worklist,
+            link_source=link_source,
         )
         return
     settings = get_settings()
@@ -8783,6 +8864,18 @@ def backfill_documents_cmd(
         raise typer.Exit(code=2)
     max_cases = _slice_bound(max_cases, command="backfill-documents")
     deadline = _slice_deadline(started, deadline_seconds, command="backfill-documents")
+    cfg = load_historical_config(settings.config_root)
+    link_class = _backfill_link_class(link_source, cfg)
+    if apply:
+        _refuse_early_link_apply(link_class)
+        if link_class is not None and max_cases != 0:
+            # One process would hold the link source's token, parse the filings
+            # and write the corpus. The split keeps those in three steps.
+            _backfill_refuse(
+                "a link-source apply runs through the split (--emit-worklist, "
+                "--lend-out, --links, --from-plan); the plain mode takes it as a dry "
+                "run or as the --max-cases 0 witness re-read."
+            )
     db_path = corpus.corpus_db_path(settings.corpus_root)
     if not db_path.exists():
         typer.echo(
@@ -8791,7 +8884,6 @@ def backfill_documents_cmd(
             err=True,
         )
         raise typer.Exit(code=1)
-    cfg = load_historical_config(settings.config_root)
     if apply:
         # The pointer the back-fill is about to supersede — the corpus state the
         # ledger below describes. Under the split mode the durable write is the
@@ -8801,7 +8893,7 @@ def backfill_documents_cmd(
             typer.echo(f"pre-apply corpus pointer: {ref.read_text().strip()}", err=True)
     with (
         corpus.connect_maintenance(db_path, apply=apply) as conn,
-        SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client,
+        _backfill_lending_client(cfg, link_class) as client,
     ):
         result = backfill_documents(
             conn,
@@ -8811,7 +8903,9 @@ def backfill_documents_cmd(
             today=date.today(),
             max_cases=max_cases,
             deadline=deadline,
+            link_class=link_class,
         )
+    _echo_lending(client)
     _echo_backfill(result, str(db_path), apply=apply)
     if apply:
         _ensure_corpus_layout(db_path)
@@ -8912,16 +9006,185 @@ def _backfill_refuse(message: str) -> NoReturn:
     raise typer.Exit(code=2)
 
 
+def _backfill_link_class(link_source: str | None, cfg: HistoricalConfig) -> LinkSourceClass | None:
+    """The link-source mode's class as the config defines it, or ``None`` without the flag."""
+    if link_source is None:
+        return None
+    if not cfg.link_source.terms:
+        _backfill_refuse(
+            "--link-source needs the Terms it addresses: `historical.link_source.terms` "
+            "in tracking.yaml lists none."
+        )
+    return LinkSourceClass(
+        terms=frozenset(cfg.link_source.terms),
+        readmit_before=cfg.link_source.readmit_floors_probed_before,
+    )
+
+
+def _refuse_early_link_apply(link_class: LinkSourceClass | None) -> None:
+    """Refuse a link-source apply dated before the mode's floor cut-off.
+
+    A floor stamped before the cut-off is one the mode takes back, so an apply
+    on an earlier day would stamp floors that do not stand: the class could not
+    drain, and the apply's ledger would not match its own re-read.
+    """
+    cutoff = link_class.readmit_before if link_class is not None else None
+    if cutoff is not None and date.today() < cutoff:
+        _backfill_refuse(
+            f"a link-source apply runs on or after {cutoff.isoformat()} "
+            "(`historical.link_source.readmit_floors_probed_before`): a floor it "
+            "stamped before that day would not stand."
+        )
+
+
+def _worklist_link_class(
+    command: str, handed: BackfillWorklist, cfg: HistoricalConfig
+) -> LinkSourceClass | None:
+    """A worklist's link class, refused unless it is the one the config defines.
+
+    The worklist crosses a job boundary, and its Terms and cut-off decide which
+    standing floors a writer takes back, so they are held to the checked-out
+    config rather than taken on the file's word.
+    """
+    named = handed.link_class()
+    if named is None:
+        return None
+    if named != _backfill_link_class(LINK_SOURCE_COURTLISTENER, cfg):
+        typer.echo(
+            f"{command}: refusing the worklist — its link-source Terms or floor cut-off "
+            "are not `historical.link_source`'s",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    return named
+
+
+@contextmanager
+def _courtlistener_links(cfg: HistoricalConfig) -> Iterator[CourtListenerLinks]:
+    """The link source over the `document-links` lane's share of the account."""
+    upstream = _client("document-links")
+    try:
+        yield CourtListenerLinks(upstream, max_entry_pages=cfg.link_source.max_entry_pages)
+    finally:
+        upstream.close()
+
+
+@contextmanager
+def _backfill_lending_client(
+    cfg: HistoricalConfig, link_class: LinkSourceClass | None, book: LinkBook | None = None
+) -> Iterator[SupremeCourtClient]:
+    """The pass's Court client: the plain one, or one lending links for the mode's Terms.
+
+    With ``book`` the loan is read from the recorded book and no link-source
+    client is built, which is the parse's form: it holds no token.
+    """
+    if link_class is None:
+        with SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client:
+            yield client
+        return
+    with ExitStack() as stack:
+        source: LinkSource = (
+            BookLinks(book) if book is not None else stack.enter_context(_courtlistener_links(cfg))
+        )
+        yield stack.enter_context(
+            LinkLendingClient(
+                source, terms=sorted(link_class.terms), throttle_seconds=cfg.throttle_seconds
+            )
+        )
+
+
+def _backfill_credential_free_steps(
+    started: float,
+    worklist: Path | None,
+    plan_out: Path | None,
+    lend_out: Path | None,
+    links: Path | None,
+    *,
+    deadline_seconds: float | None,
+) -> None:
+    """The split's steps that open no corpus: the lend step, or the parse."""
+    if worklist is None:
+        _backfill_refuse(
+            "the parse takes --worklist (and, on an apply, --plan-out); the lend step "
+            "takes it with --lend-out."
+        )
+    if lend_out is not None:
+        if plan_out is not None or links is not None or deadline_seconds is not None:
+            _backfill_refuse("the lend step takes --worklist and --lend-out only.")
+        _backfill_lend(worklist, lend_out)
+        return
+    _backfill_parse(started, worklist, plan_out, links, deadline_seconds=deadline_seconds)
+
+
+def _backfill_lend(worklist_path: Path, lend_out: Path) -> None:
+    """The lend step: the worklist in, the link book out. JSON only; no filing is fetched."""
+    command = "backfill-documents"
+    cfg = load_historical_config(get_settings().config_root)
+    handed = _read_handoff_or_exit(command, worklist_path, BackfillWorklist)
+    link_class = _worklist_link_class(command, handed, cfg)
+    if link_class is None:
+        _backfill_refuse("the lend step takes a link-source worklist; this one names no source.")
+    try:
+        with _courtlistener_links(cfg) as upstream:
+            recorder = RecordingLinks(upstream)
+            with LinkLendingClient(
+                recorder, terms=sorted(link_class.terms), throttle_seconds=cfg.throttle_seconds
+            ) as client:
+                read_worklist_dockets(client, handed)
+                _echo_lending(client)
+                unasked = list(client.unasked)
+    except HandoffRefused as exc:
+        typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    book = recorder.book(unasked=unasked)
+    typer.echo(
+        f"backfill lend: {len(handed.items)} item(s); book holds {len(book.dockets)} "
+        f"docket(s) answered, {len(book.unavailable)} unanswered"
+    )
+    for number in book.unavailable:
+        typer.echo(f"  {number}: the link source did not answer")
+    write_handoff(lend_out, book)
+
+
+def _echo_lending(client: SupremeCourtClient) -> None:
+    """The link-source mode's own ledger line: what was asked for and what was lent."""
+    tally = getattr(client, "tally", None)
+    if not isinstance(tally, LendingTally):
+        return
+    typer.echo(
+        f"link source: asked for {tally.dockets_asked} docket(s) in "
+        f"{getattr(client, 'source_requests', 0)} link-source request(s); "
+        f"lent links to {tally.entries_lent} "
+        f"entr(ies) on {tally.dockets_lent} docket(s); {tally.unmatched} upstream "
+        f"entr(ies) with a document matched no link-less entry; "
+        f"{tally.withheld} upstream document(s) withheld; "
+        f"{tally.unavailable} docket(s) the source could not answer for"
+        + (" (request budget spent)" if getattr(client, "source_exhausted", False) else "")
+    )
+
+
 def _backfill_parse(
-    started: float, worklist_path: Path, plan_out: Path | None, *, deadline_seconds: float | None
+    started: float,
+    worklist_path: Path,
+    plan_out: Path | None,
+    links_path: Path | None = None,
+    *,
+    deadline_seconds: float | None,
 ) -> None:
     """The credential-free parse: the worklist in, the dry run's ledger or the plan out."""
     command = "backfill-documents"
     deadline = _slice_deadline(started, deadline_seconds, command=command)
     cfg = load_historical_config(get_settings().config_root)
     handed = _read_handoff_or_exit(command, worklist_path, BackfillWorklist)
+    link_class = _worklist_link_class(command, handed, cfg)
+    if (link_class is None) != (links_path is None):
+        _backfill_refuse(
+            "--links goes with a link-source worklist, and such a worklist needs it: the "
+            "parse lends from the lend step's book and reads no link source itself."
+        )
+    book = _read_handoff_or_exit(command, links_path, LinkBook) if links_path is not None else None
     try:
-        with SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client:
+        with _backfill_lending_client(cfg, link_class, book) as client:
             if plan_out is None:
                 result = dry_run_ledger(
                     client,
@@ -8942,6 +9205,7 @@ def _backfill_parse(
         typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
         raise typer.Exit(code=1) from exc
     if plan_out is None:
+        _echo_lending(client)
         _echo_backfill(result, str(worklist_path), apply=False)
         return
     # Counts and identifiers only: the plan's text is the filings' own, and a
@@ -8973,6 +9237,7 @@ def _backfill_parse(
                 )
             )
     _echo_unreached(plan.unreached)
+    _echo_lending(client)
     write_handoff(plan_out, plan)
 
 
@@ -8984,6 +9249,7 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
     emit_worklist: Path | None,
     from_plan: Path | None,
     bind_worklist: Path | None,
+    link_source: str | None = None,
 ) -> None:
     """The split's projection and writer, run-repair's credential split for the back-fill.
 
@@ -9015,6 +9281,8 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
             "was cut for; the dry run is read whole in the parse (--worklist)."
         )
     settings = get_settings()
+    cfg = load_historical_config(settings.config_root)
+    link_class = _backfill_link_class(link_source, cfg)
     db_path = corpus.corpus_db_path(settings.corpus_root)
     if not db_path.exists():
         typer.echo(
@@ -9026,7 +9294,7 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
     if emit_worklist is not None:
         try:
             with corpus.connect_maintenance(db_path, apply=False) as conn:
-                handed, reading = backfill_worklist(conn, bound=max_cases)
+                handed, reading = backfill_worklist(conn, bound=max_cases, link_class=link_class)
         except HandoffRefused as exc:
             typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
             raise typer.Exit(code=1) from exc
@@ -9059,10 +9327,10 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
             err=True,
         )
         raise typer.Exit(code=1)
+    _refuse_early_link_apply(_worklist_link_class(command, bound, cfg))
     ref = db_path.parent / (db_path.name + ".ref")
     if ref.is_file():
         typer.echo(f"pre-apply corpus pointer: {ref.read_text().strip()}", err=True)
-    cfg = load_historical_config(settings.config_root)
     try:
         with corpus.connect_maintenance(db_path, apply=True) as conn:
             result = apply_backfill_plan(
