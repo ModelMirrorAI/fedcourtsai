@@ -5625,10 +5625,10 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         if str(step.get("uses", "")).startswith("actions/download-artifact@")
     ]
     by_name = {str(with_["name"]) for _, with_ in downloads if "name" in with_}
-    # The link book is read by id alone: its one reader is the parse, which
-    # takes it from the lend job's own published output.
-    book = "repair-link-book-${{ github.run_id }}"
-    assert by_name == {str(step["with"]["name"]) for _, step in uploads} - {book}
+    # The plan alone is read by name, by the writers that bind nothing to the
+    # projection. The projection and the link book are read by id, each from
+    # the output of the job that uploaded it.
+    assert by_name == {"repair-plan-${{ github.run_id }}"}
     # A download by id reads another job's output, which a parse cannot forge:
     # the upload step's own id, published by the job that ran it.
     published = {

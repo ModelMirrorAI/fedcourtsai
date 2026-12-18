@@ -1790,11 +1790,18 @@ jobs:
   # attacker-shaped bytes is the step most likely to run code nobody wrote.
   # So for these seven the parse runs in a job of its own that holds NO
   # credential,
-  # and the jobs on either side talk to it only through two small JSON files
-  # with versioned, validated schemas:
+  # and the jobs on either side talk to it only through small JSON files with
+  # versioned, validated schemas (the projection and the plan; for the
+  # document back-fill's link-source mode, the link book too):
   #
   #   handoff-projection  read-only role; pulls the corpus and writes the few
   #                       PUBLIC facts the parse needs (fedcourtsai/handoff.py)
+  #   handoff-lend        the link-source mode only, and the one exception
+  #                       to "no credential beside third-party bytes": it
+  #                       holds the CourtListener token, in one step, and
+  #                       nothing else, and what it reads is JSON alone
+  #                       (the Court's dockets, CourtListener's entries),
+  #                       never a filing; it writes the link book
   #   handoff-parse       no environment, no `id-token`, no secret; fetches
   #                       and parses, prints the dry-run ledger, writes the
   #                       plan, and on an apply uploads it
@@ -1813,9 +1820,11 @@ jobs:
   # A job without the permission has no pair at all, and its guard is true.
   #
   # The repository is public, so a run artifact is downloadable by any
-  # signed-in user while it exists. Both files therefore carry public Court
+  # signed-in user while it exists. The files therefore carry public Court
   # data only — case ids, docket numbers, listing keys, docket JSON as the
-  # Court serves it, facts read off the Court's own documents — never a corpus
+  # Court serves it, facts read off the Court's own documents, and in the link
+  # book the public docket's entry dates and texts, document labels and Court
+  # addresses as CourtListener carries them — never a corpus
   # row, a snapshot or a stored document; each model's docstring says why its
   # fields are public. One day of retention, and named per run. Four plans
   # carry what a self-represented filer's contact details sit in: the
@@ -2191,9 +2200,11 @@ jobs:
   # filing and parses no PDF.
   #
   # It runs on every pass that crosses the hand-off, because the parse needs
-  # it and a skipped job would skip the parse with it; on any worklist that
-  # names no link source its steps do nothing. The token is bound to the one
-  # step that reads the link source.
+  # it and a skipped job would skip the parse with it. On any other pass every
+  # step is skipped; on a document back-fill worklist that names no link
+  # source it reads the worklist and stops, with no token step and no
+  # upstream request. The token is bound to the one step that reads the link
+  # source.
   handoff-lend:
     needs: [authorize, validate, handoff-projection]
     if: >-
@@ -2239,6 +2250,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.handoff-projection.outputs.projection-artifact }}
           path: ${{ runner.temp }}/handoff
+          merge-multiple: true
 
       - name: Read whether the worklist names a link source
         id: mode
@@ -2249,8 +2261,8 @@ jobs:
           set -euo pipefail
           # The file name is an argument and the field name a literal, so
           # nothing read from the file is interpolated into a program.
-          source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_PROJECTION}")"
-          if [ "${source}" = "courtlistener" ]; then
+          link_source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_PROJECTION}")"
+          if [ "${link_source}" = "courtlistener" ]; then
             echo "lend=true" >> "$GITHUB_OUTPUT"
           else
             echo "lend=false" >> "$GITHUB_OUTPUT"
@@ -2261,7 +2273,11 @@ jobs:
         if: ${{ steps.mode.outputs.lend == 'true' }}
         # One paced docket GET from the Court per item and its lead, and the
         # link source's requests, which its client paces under the account's
-        # ceilings and stops at the `document-links` share.
+        # ceilings and stops at the `document-links` share: 200 requests, at
+        # least eight minutes at 25 a minute and about a hundred dockets at
+        # most. Once the share is spent every later item is refused without a
+        # request to either upstream, so an unbounded dry run's worklist ends
+        # in seconds and the book names what it reached.
         timeout-minutes: 30
         env:
           FEDCOURTS_COURTLISTENER_API_TOKEN: ${{ secrets.COURTLISTENER_API_TOKEN }}
@@ -2405,11 +2421,15 @@ jobs:
             pdftoppm -v 2>&1 | head -n 1 || true
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # By the id the projection job published: the lend job runs between the
+      # two and holds this run's artifact token, so the name alone is not the
+      # binding.
       - name: Download the projection
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: repair-projection-${{ github.run_id }}
+          artifact-ids: ${{ needs.handoff-projection.outputs.projection-artifact }}
           path: ${{ runner.temp }}/handoff
+          merge-multiple: true
 
       # The link-source mode's book, by the id its own job published. A
       # worklist that names a link source and finds no book here is refused by
@@ -2420,6 +2440,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.handoff-lend.outputs.book-artifact }}
           path: ${{ runner.temp }}/handoff/book
+          merge-multiple: true
 
       # Read each outcome's record off the Court's documents. An outcome
       # carrying the same record is planned as unchanged, which makes a re-run
@@ -4182,8 +4203,8 @@ jobs:
           # A link-source worklist's class is the mode's, so the re-read walks
           # that class: it sends nothing to the link source and needs no token.
           witness_args=()
-          source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_WORKLIST}")"
-          if [ "${source}" = "courtlistener" ]; then
+          link_source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_WORKLIST}")"
+          if [ "${link_source}" = "courtlistener" ]; then
             witness_args=(--link-source courtlistener)
           fi
           uv run fedcourts backfill-documents "${witness_args[@]}" --max-cases 0 \

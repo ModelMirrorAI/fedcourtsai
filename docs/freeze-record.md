@@ -27871,8 +27871,11 @@ freeze commit is recorded here.
   cut: the pooled default and the paired figure keep both sides and list
   each engine's `n` before and after.
   - **The registry row** is `link-source-documents-below-link-window`: every
-    predictor, reach `replay cells`, since a docket of these Terms is long
-    decided and only a replay or back-test cell is placed on one. It is
+    predictor, reach `replay cells`: at the vintage quoted above the predict
+    plan mints no forward cell on a docket of these Terms, and the few rows
+    of them the corpus still holds open are predict-excluded, so a replay or
+    back-test cell is the only cell placed on one. A forward cell on such a
+    docket would sit outside this row. It is
     **gradual**: the corpus changes only as dispatched slices of the pass are
     applied, at most the `document-links` share of CourtListener requests a
     run, so the class fills over weeks. It is registered **pending** in this
@@ -27891,8 +27894,8 @@ freeze commit is recorded here.
   **What does not change.** The selector, the kinds, the stage rules, the
   extraction, the text cap and the contact-detail withholding are the
   pass's own and are not edited. A docket of any other Term is read exactly
-  as before, with no request to CourtListener. No forward cell is reached:
-  no pending docket is of these Terms.
+  as before, with no request to CourtListener. No forward cell is reached
+  at the quoted vintage, as the registry row says.
 
   **What may not be read across the boundary.** A replay or back-test cell
   on a docket of these Terms that was staged its petition or merits briefs
