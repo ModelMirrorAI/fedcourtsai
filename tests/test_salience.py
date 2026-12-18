@@ -2025,6 +2025,14 @@ def test_arrival_draw_is_deterministic_and_rate_honest() -> None:
     assert not arrival_draw("scotus/26000001", 0.05)  # digest head 1265526251733217086
     assert arrival_draw("scotus/26000058", 0.05)  # digest head 69070351232753145
     assert not arrival_draw("scotus/26000001", 0.0)
+    # The two vectors the slice's filing-window test places either side of
+    # the bound, and the federal petition it places past it.
+    assert arrival_draw("scotus/26000086", 0.05)
+    assert arrival_draw("scotus/26000088", 0.05)
+    assert not arrival_draw("scotus/26000006", 0.05)
+    # Registration-fixed: moving either bound changes the slice's population.
+    assert salience_module.ARRIVAL_COHORT_SINCE == date(2026, 7, 1)
+    assert ARRIVAL_SLICE_UNTIL == date(2026, 12, 31)
     assert arrival_draw("scotus/26000001", 1.0)
     ids = [f"scotus/26{n:06d}" for n in range(20_000)]
     realized = sum(arrival_draw(cid, 0.05) for cid in ids) / len(ids)

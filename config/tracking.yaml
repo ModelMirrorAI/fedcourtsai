@@ -572,15 +572,17 @@ salience:
   # Sized to the
   # slice's real purpose, the unbiased predicted population whose forward
   # skill transfers to live use: 1-in-20 over ~1,500 paid arrivals/Term is
-  # ~75 cases (~$1,275 at the $17/case planning rate), publishable as n=75 with its
-  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate).
+  # ~75 cases (~$1,275 at the $17/case planning rate), which at n=75 carries a
+  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate). The
+  # slice's filing window (below) ends before the Term does, so its realized
+  # n is under 75 and its interval wider.
   # Class rates are census quantities at the population's own n and never
   # size this knob. Effectively
   # frozen once the cohort runs: the draw recomputes at read time against a
   # one-way latch, so a mid-Term rate change makes the realized population a
   # union across rates, not a rate-r sample; changing it is a new arrival
-  # population, declared as such. The slice is closed by filing date instead
-  # (`pipeline.salience.ARRIVAL_SLICE_UNTIL`): the draw is asked only of a
+  # population, declared as such. The slice's population is bounded by
+  # filing date (`pipeline.salience.ARRIVAL_SLICE_UNTIL`): the draw is asked only of a
   # petition filed on or before that date, at this rate, so the realized
   # slice stays a rate-r sample of its filing window.
   arrival_sample_rate: 0.05

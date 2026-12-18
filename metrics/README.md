@@ -3349,6 +3349,17 @@ the rendered table) and
   minted before the first statpack rendered after its salience version was
   registered carries any baseline at all (the version-pinned pool's designed
   `None`) — its skill column is empty, not zero, and supports no claim.
+  The random slice is bounded by filing date: it is the draw over paid
+  petitions filed from 2026-07-01 through 2026-12-31
+  (`pipeline.salience.ARRIVAL_SLICE_UNTIL`). An arrival event is in the
+  slice exactly when its petition was filed in that window and
+  `arrival_draw` is true of its case id at the registered rate, whatever its
+  band, so a federal petition the draw takes is in the slice; every other
+  arrival event is the carve-in's. A slice figure names the window, its n
+  and how many of the drawn petitions have resolved, and does not stand for
+  the Term; the slice's record is the read taken once every drawn petition
+  has resolved. From the window's close the block's new events are carve-in
+  petitions only, so a pooled block figure that spans the close names it.
 
   **The call-for-response cohort's claim rule** (`cert@response-requested`
   cells, placed on petitions with a call for a response whose next
@@ -3370,15 +3381,21 @@ the rendered table) and
   certain to be distributed again once the response is in), so the block's
   claim table carries one claim fewer than every other cert block's.
 
-  **The relist cohort's claim rule** (`cert@relist` cells, placed on
-  petitions the Court first relisted from 2026-10-23, while the relisted-for
-  conference had not sat). No new cell is placed: the moment is declared and
-  switched off (`fedcourtsai.pipeline.moments`), so the block holds the
-  cells already committed, and its `events_scored` rises only as their
-  events resolve. Until they all have, the scored set is the early
-  resolvers, and a figure from the block names its `events_scored` beside
-  the count of events holding a cell. The cohort reports its own unranked
-  block and never pools with another cert moment.
+  **The relist cohort's claim rule** (`cert@relist` cells, placed from
+  2026-10-23 on petitions whose relisted-for conference had not sat, nearly
+  all of them relisted on or after that day). No new cell is placed: the
+  moment is declared and switched off (`fedcourtsai.pipeline.moments`), so
+  the block holds the cells already committed, on a few dozen events, and
+  its `events_scored` rises only as their events resolve. Until they all
+  have, the scored set is the early resolvers, and a figure from the block
+  names its `events_scored` beside the count of events holding a cell. Its
+  disposition baseline is the cell's salience-band rate, and the band's
+  relist count takes a reschedule before the first conference for a relist,
+  so the floor likely reads low for a petition a conference truly
+  relisted: the block's skill is **not claimable**, and its accuracy, Brier
+  and counts are coverage at that n. The cohort reports its own unranked
+  block and is never pooled with, or differenced against, another cert
+  moment.
 
   The second stage section is the **merits section** (`merits`), present only
   once a corpus row carries a parsed `merits_judgment` (the

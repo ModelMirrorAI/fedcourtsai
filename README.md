@@ -122,7 +122,7 @@ and retrieval — just not predicted.
 
 A prediction fires when a **new predictable event** appears, or an open one
 **materially changes** — a petition newly docketed into the arrival cohort, a
-petition distributed for an upcoming conference, a relist, a call for the
+petition distributed for an upcoming conference, a call for the
 Solicitor General's views, a fresh development on a pending case. A case is
 predicted once and
 re-forecast only when its facts change, not on a fixed clock. For cert this means
@@ -219,7 +219,7 @@ flowchart TD
   D --> S{Selected?<br/>top-ranked up to capacity N, or carve-out:<br/>CVSG / floor / federal petitioner}
   S -- no --> Y[Below the capacity line<br/>scored + banded, not predicted]
   S -- yes --> E[Distributed for conference]
-  E -->|distribution / relist / CVSG| F[Predict — 3-engine tournament<br/>grant/deny + pre-registered big-case score]
+  E -->|distribution / CVSG| F[Predict — 3-engine tournament<br/>grant/deny + pre-registered big-case score]
   F -->|facts change| F
   E --> G[Conference]
   G --> H[Order list: grant / deny]

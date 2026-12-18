@@ -27331,7 +27331,7 @@ freeze commit is recorded here.
   observed while the rows are pending, and the follow-up entry says which
   of its lines belong to this close.
 
-  **Unchanged.** The models, the CLI pins, the tool manifest, the evaluate
+  **Unchanged.** The models, the tool manifest, the evaluate
   prompt, the claim sets and the salience scorer. The gate's capacity and
   the arrival slice's filing window change in the same batch, by an entry of
   their own below, and move no digest.
@@ -27381,7 +27381,7 @@ freeze commit is recorded here.
 
   **Why.** A funding decision, taken by the maintainer on 2026-12-16 with
   the month's recorded spend in view, to move spend from the cert stage
-  toward the interim and merits stages. It is the second half of the
+  toward the interim and merits stages. It continues the
   narrowing the entry *The cert rank fill is halved* began, which left this
   moment as a separate choice. It is not a finding about the moment's skill:
   no figure from its leaderboard block was read for it, and the block's
@@ -27460,8 +27460,8 @@ freeze commit is recorded here.
   block.
 
   **Reading across the change.** The per-moment blocks never blend, and no
-  cell reads another moment's cell, so the first-distribution and relist
-  blocks are selected as before. The surfaces that pool cert cells across
+  cell reads another moment's cell, so the first-distribution block is
+  selected as before. The surfaces that pool cert cells across
   moments by design (evaluator agreement, the big-case table, the ops
   calibration block, tool-usage rows and the per-stage roll-up of the
   forecast-document grades) lose this moment's new cells at the carrying
@@ -27655,7 +27655,8 @@ freeze commit is recorded here.
   `event.yaml`, `outcome.json`, `prediction.json` and `usage.json`, not by a
   registered command, and with no corpus read:
   - 73 `evt-petition-arrival-disposition` events exist, each with a
-    committed prediction from each of the three predictors. For 53 of them
+    committed prediction from each of the three predictors, 6 of them with
+    a second run from one. For 53 of them
     `arrival_draw` is true of the case id at 0.05, and for 20 it is not, so
     those 20 entered by the federal carve-in. A federal petition whose hash
     also falls in the draw counts among the 53 in this reading.
@@ -27666,6 +27667,18 @@ freeze commit is recorded here.
     rate table and not by invoice: $1,966.64 in all, of which $778.49 is on
     first-distribution events and $134.44 on arrival events. No expected
     saving is registered.
+  - **Membership.** An arrival event is in the slice exactly when its
+    petition's filing date is from 2026-07-01 through 2026-12-31 and
+    `arrival_draw` is true of its case id at 0.05, whatever its band: a
+    federal petition the draw takes stays in the slice, which would
+    otherwise be biased against that class. Every other arrival event is
+    the carve-in's. No registered command computes this per-rule cut; it is
+    owed before a slice figure is published.
+  - **When it is read.** The resolved petitions at any date are the
+    earlier-filed and the faster-resolving, and a denial comes sooner than
+    a grant. A slice figure read before every drawn petition has resolved
+    names how many of the drawn have, and the slice's record is the read
+    taken once all have.
   - The latched count in the corpus was not read. A petition drawn and
     latched whose arrival event had not reached the ledger at this read is
     in the slice and not in the 53.
@@ -27681,9 +27694,11 @@ freeze commit is recorded here.
   unlatch-overselected` was not run at the new caps, dry or otherwise.
 
   **Reading across the change.** A conference cohort first filled by a
-  selection pass after the carrying merge is filled to 4, one filled between
-  the merge of `promotion/2026-12-17` and this one to 6, and an earlier one
-  to 12, less the reserve slots then in use. A count or a share stated over
+  selection pass after the carrying merge is filled to 4 (the long
+  conference's to 8), one filled between the merge of `promotion/2026-12-17`
+  and this one to 6, and an earlier one to 12 (the long conference's to
+  24), less the reserve slots then in use. How many cohorts were first
+  filled at 6 was not read. A count or a share stated over
   selected petitions, or over the rank fill, names which caps its cohorts
   were filled under where it spans more than one. The band rate a cert cell
   is scored against does not move. The cells scored within a band do: the
@@ -27735,7 +27750,7 @@ freeze commit is recorded here.
 
   **The record it closes**, read from the committed ledger at `origin/main`
   `271c5ae591` (`2026-12-18T15:06:24Z`) and `metrics/leaderboard.json` as
-  refreshed at `051a37f9e`, by ad hoc scripts and not by a registered
+  refreshed on 2026-12-14 at `bef6022620`, by ad hoc scripts and not by a registered
   command:
   - 53 `evt-order-relist-disposition` events exist. 34 carry a committed
     prediction from each of the three predictors (one of them with a second
