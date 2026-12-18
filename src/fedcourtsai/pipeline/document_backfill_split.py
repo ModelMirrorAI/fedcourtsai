@@ -66,6 +66,7 @@ from .document_backfill import (
     DocumentGap,
     DocumentGapScan,
     LinkSourceClass,
+    candidate_dockets,
     document_gaps,
     estimated_candidate_seconds,
     read_candidate,
@@ -391,6 +392,22 @@ def check_backfill_worklist(worklist: BackfillWorklist) -> None:
     _check_unique([item.case_id for item in worklist.items], "worklist")
     for item in worklist.items:
         _check_unique(item.kinds, f"worklist item {item.case_id}")
+
+
+def read_worklist_dockets(
+    client: supremecourt.SupremeCourtClient, worklist: BackfillWorklist
+) -> None:
+    """Read each worklist item's docket, and its lead's, and nothing else.
+
+    The link-source mode's lend step: run with a client that lends and records
+    (:class:`~fedcourtsai.pipeline.court_links.RecordingLinks`), it is what
+    asks the link source about exactly the dockets the parse will read, a
+    consolidated member's lead included. No filing is fetched, and what a
+    docket read came to is the parse's to say, so nothing is returned.
+    """
+    check_backfill_worklist(worklist)
+    for item in worklist.items:
+        candidate_dockets(client, item.gap())
 
 
 def _class_scan(worklist: BackfillWorklist) -> DocumentGapScan:

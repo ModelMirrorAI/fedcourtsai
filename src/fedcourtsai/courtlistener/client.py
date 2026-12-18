@@ -560,11 +560,16 @@ class CourtListenerClient:
         entries: list[JsonDict] = []
         pages = 0
         while True:
-            entries.extend(payload.get("results", []))
+            found = payload.get("results") if isinstance(payload, dict) else None
+            if not isinstance(found, list):
+                raise ValueError(f"{endpoint} page for docket {docket_id} has no results list")
+            entries.extend(found)
             pages += 1
             next_url = payload.get("next")
             if not next_url or pages >= max_pages:
                 break
+            if not isinstance(next_url, str):
+                raise ValueError(f"{endpoint} next link is not a string")
             params = self.link_params(next_url, endpoint)
             if {k: v for k, v in params.items() if k not in _CURSOR_KEYS} != asked:
                 raise ValueError(f"{endpoint} next link asks another question: {next_url!r}")

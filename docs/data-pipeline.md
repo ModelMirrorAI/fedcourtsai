@@ -107,12 +107,14 @@ steps), spends past it. The agent cells' MCP server and interactive
 sessions hold shares too, set aside rather than enforced, since their requests
 do not pass through this client.
 
-One lane reads the Supreme Court without touching that rotation:
-`document-links`, the document back-fill's link-source mode
-(`backfill-documents --link-source courtlistener`), which reads a docket's
-entries at `scotus-docket-entries/` for the addresses of its filings and
-nothing else (*Borrowed links below the Court's link window* in
-[live-sources.md](live-sources.md)). It is a dispatched lane.
+One lane reads CourtListener's Supreme Court rows outside every rotation
+above: `document-links`, the document back-fill's link-source mode
+(`backfill-documents --link-source courtlistener`), which finds a docket's
+rows at `dockets/` and reads its entries at `scotus-docket-entries/` for the
+addresses of its filings and nothing else (*Borrowed links below the Court's
+link window* in [live-sources.md](live-sources.md)). Its share is reserved as
+a dispatched lane's, and no workflow spends it: the mode runs from a
+development checkout, as a dry run.
 
 The dockets `config/ai-watchlist.yaml` names are lower-court cases outside
 prediction scope, most of them in courts the corpus does not track, so the

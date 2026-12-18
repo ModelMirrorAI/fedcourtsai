@@ -9,7 +9,9 @@ that a link source that did not answer costs a case nothing.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+import json
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -23,11 +25,18 @@ from fedcourtsai.cli import app
 from fedcourtsai.config import HistoricalConfig
 from fedcourtsai.courtlistener.client import CourtListenerClient
 from fedcourtsai.courtlistener.ratelimit import RateBudgetExceeded, default_rate_limiter
+from fedcourtsai.handoff import HandoffRefused, read_handoff, write_handoff
 from fedcourtsai.pipeline.court_links import (
+    MAX_LINK_LABEL,
+    BookLinks,
     CourtListenerLinks,
+    LinkBook,
     LinkLendingClient,
+    LinkSource,
     LinkSourceUnavailable,
+    RecordingLinks,
     court_document_url,
+    filed_under,
     lend_links,
 )
 from fedcourtsai.pipeline.document_backfill import (
@@ -157,6 +166,8 @@ def test_an_entry_repeated_on_one_day_pairs_in_docket_order() -> None:
         ("https://storage.courtlistener.com/recap/x.pdf", None),
         ("http://supremecourt.gov.example/x.pdf", None),
         ("ftp://www.supremecourt.gov/x.pdf", None),
+        ("http://[bad/x.pdf", None),
+        ("http://www.supremecourt.gov:abc/x.pdf", None),
         ("", None),
         (None, None),
     ],
@@ -175,6 +186,28 @@ def test_a_document_off_the_courts_host_lends_nothing() -> None:
 
     assert lent.entries_lent == 0 and lent.unmatched == 0
     assert "Links" not in lent.payload["ProceedingsandOrder"][0]
+
+
+def test_a_link_is_lent_only_from_the_dockets_own_folder() -> None:
+    """The link source may say where a filing is, never which docket's filing it is."""
+    assert filed_under(_PDF, "18-820")
+    assert not filed_under(_PDF, "18-82")
+    assert not filed_under(_PDF, "18-8200")
+    assert not filed_under("https://www.supremecourt.gov/opinions/18-820.pdf", "18-820")
+    assert filed_under("https://www.supremecourt.gov/DocketPDF/26/26A758/9/a.pdf", "26A758")
+    assert not filed_under(_PDF, "18-820/../18-821")
+    upstream = _upstream_petition("http://www.supremecourt.gov/DocketPDF/18/18-999/1/pet.pdf")
+    payload = {"ProceedingsandOrder": [_court_petition()]}
+
+    assert lend_links(payload, [upstream], docket="18-820").entries_lent == 0
+    assert lend_links(payload, [upstream], docket="18-999").entries_lent == 1
+
+
+def test_a_label_longer_than_any_the_clerk_writes_lends_nothing() -> None:
+    upstream = _upstream_petition()
+    upstream["scotus_documents"] = [{"description": "P" * (MAX_LINK_LABEL + 1), "url": _PDF}]
+
+    assert lend_links({"ProceedingsandOrder": [_court_petition()]}, [upstream]).entries_lent == 0
 
 
 # --- The CourtListener source ---------------------------------------------------
@@ -259,6 +292,47 @@ def test_a_spent_request_budget_fails_every_later_docket_without_a_request() -> 
     assert source.exhausted and not seen
 
 
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [],
+        [{"id": 3, "docket_number": "No. 18-820"}],
+        [{"id": 1, "docket_number": "18-820"}],
+    ],
+    ids=["no row", "no row under this number", "a row holding no entry"],
+)
+def test_an_answer_holding_no_entry_is_not_one_a_floor_may_rest_on(
+    rows: list[dict[str, Any]],
+) -> None:
+    """An upstream gap or a changed number format must read as silence, not as a floor."""
+    source = CourtListenerLinks(_upstream_client(rows, {}), max_entry_pages=2)
+
+    with pytest.raises(LinkSourceUnavailable, match="holds no entry"):
+        source.entries("18-820")
+
+
+@pytest.mark.parametrize("body", [[], {"results": None}, {"results": "x"}])
+def test_a_listing_in_an_unknown_shape_is_unavailable(body: object) -> None:
+    client = CourtListenerClient(rate_limiter=default_rate_limiter(10_000, 10_000, 10_000))
+    client._client = httpx.Client(
+        base_url=_API, transport=httpx.MockTransport(lambda _r: httpx.Response(200, json=body))
+    )
+
+    with pytest.raises(LinkSourceUnavailable):
+        CourtListenerLinks(client, max_entry_pages=2).entries("18-820")
+
+
+def test_an_entries_page_without_a_results_list_is_refused() -> None:
+    client = CourtListenerClient(rate_limiter=default_rate_limiter(10_000, 10_000, 10_000))
+    client._client = httpx.Client(
+        base_url=_API,
+        transport=httpx.MockTransport(lambda _r: httpx.Response(200, json={"results": None})),
+    )
+
+    with pytest.raises(ValueError, match="no results list"):
+        client.scotus_docket_entries(7, max_pages=3)
+
+
 def test_the_scotus_entries_read_refuses_a_next_link_for_another_docket() -> None:
     def handle(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
@@ -292,7 +366,7 @@ class _Source:
 
 
 def _lending(
-    source: _Source,
+    source: LinkSource,
     dockets: dict[str, dict[str, Any]],
     *,
     pdfs: dict[str, bytes] | None = None,
@@ -532,3 +606,263 @@ def test_the_parse_and_the_writer_take_the_mode_from_the_worklist(tmp_path: Path
 
     assert parse.exit_code == 2 and "off the worklist" in parse.output
     assert writer.exit_code == 2 and "off the worklist" in writer.output
+
+
+def test_a_spent_budget_ends_the_loans_without_asking_the_court_again(tmp_path: Path) -> None:
+    """Mid-slice: the first docket is lent, the rest are losses, and nothing is stamped."""
+
+    class _Once(_Source):
+        exhausted = False
+
+        def entries(self, docket_number: str) -> list[Mapping[str, Any]]:
+            if self.asked:
+                self.exhausted = True
+                raise LinkSourceUnavailable("request budget spent")
+            return super().entries(docket_number)
+
+    rows = [
+        _floored_row("scotus/1", "18-820", probed=date(2026, 9, 18)),
+        _floored_row("scotus/2", "18-821", probed=date(2026, 9, 18)),
+        _floored_row("scotus/3", "18-822", probed=date(2026, 9, 18)),
+    ]
+    bare = {"ProceedingsandOrder": [_court_petition()]}
+    log = _Requests()
+    source = _Once({"18-820": [_upstream_petition()]})
+    with (
+        _seeded(tmp_path / "corpus", rows) as conn,
+        _lending(source, {"18-820": bare, "18-821": bare, "18-822": bare}, log=log) as client,
+    ):
+        result = backfill_documents(
+            conn,
+            client=client,
+            apply=False,
+            char_cap=_CHAR_CAP,
+            today=_TODAY,
+            link_class=_CLASS,
+        )
+
+    assert list(result.selected) == ["scotus/1"]
+    assert result.docket_errors == 2 and result.floors_stamped == 0
+    # The third docket was never asked of the Court: the source was known spent.
+    assert [url.rsplit("/", 1)[-1] for url in log.urls] == ["18-820.json", "18-821.json"]
+    assert client.tally.unavailable == 2
+
+
+# --- The link book: the read and the use in separate jobs -------------------------------
+
+
+def _recorded(tmp_path: Path) -> LinkBook:
+    """A book as the lend step writes it, read back as the parse reads it."""
+    recorder = RecordingLinks(_Source({"18-820": [_upstream_petition()], "18-821": [{"id": 4}]}))
+    recorder.entries("18-820")
+    recorder.entries("18-821")
+    failing = RecordingLinks(_Source({}, fail=True))
+    with pytest.raises(LinkSourceUnavailable):
+        failing.entries("18-822")
+    assert failing.book().unavailable == ["18-822"]
+    write_handoff(tmp_path / "book.json", recorder.book())
+    return read_handoff(tmp_path / "book.json", LinkBook)
+
+
+def test_the_book_carries_labels_and_court_addresses_and_nothing_else(tmp_path: Path) -> None:
+    book = _recorded(tmp_path)
+
+    # An answered docket with no lendable document is recorded as answered.
+    assert book.dockets["18-821"] == []
+    (entry,) = book.dockets["18-820"]
+    assert [(d.description, d.url) for d in entry.scotus_documents] == [
+        ("Petition", _PDF),
+        ("Proof of Service", _PDF + ".pos"),
+    ]
+    assert set(entry.model_dump()) == {
+        "id",
+        "date_filed",
+        "sequence_number",
+        "description",
+        "scotus_documents",
+    }
+
+
+def test_the_parse_lends_from_the_book_with_no_link_source(tmp_path: Path) -> None:
+    source = BookLinks(_recorded(tmp_path))
+    bare = {"ProceedingsandOrder": [_court_petition()]}
+    with _lending(source, {"18-820": bare, "18-821": bare, "18-823": bare}) as client:
+        lent = client.get_docket(18, 820)
+        # Answered, nothing to lend: the docket reads as served, at its floor.
+        assert client.get_docket(18, 821) == bare
+        # Never asked about: a loss, not a floor.
+        with pytest.raises(LinkSourceUnavailable, match="not in the link book"):
+            client.get_docket(18, 823)
+
+    assert lent is not None and lent["ProceedingsandOrder"][0]["Links"][0] == {
+        "Description": "Petition",
+        "DocumentUrl": _PDF,
+    }
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://storage.courtlistener.com/recap/pet.pdf",
+        _PDF_HTTP,
+        "https://supremecourt.gov.example/x",
+    ],
+)
+def test_a_book_naming_an_address_off_the_courts_host_is_refused_on_read(
+    tmp_path: Path, url: str
+) -> None:
+    book = _recorded(tmp_path).model_dump(mode="json")
+    book["dockets"]["18-820"][0]["scotus_documents"][0]["url"] = url
+    (tmp_path / "bad.json").write_text(json.dumps(book))
+
+    with pytest.raises(HandoffRefused):
+        read_handoff(tmp_path / "bad.json", LinkBook)
+
+
+# --- The command, as a workflow would run the split -----------------------------------------
+
+
+def _mode_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, cutoff: str) -> None:
+    config = tmp_path / "config"
+    config.mkdir()
+    (config / "tracking.yaml").write_text(
+        "historical:\n"
+        "  link_source:\n"
+        "    terms: [18]\n"
+        f"    readmit_floors_probed_before: {cutoff}\n"
+    )
+    monkeypatch.setenv("FEDCOURTS_CONFIG_ROOT", str(config))
+
+
+def _patch_upstreams(monkeypatch: pytest.MonkeyPatch, asked: list[str]) -> None:
+    """The Court and the link source behind the command, both mocked."""
+    bare = {"ProceedingsandOrder": [_court_petition()]}
+
+    def lending(source: Any, *, terms: Any, throttle_seconds: float) -> LinkLendingClient:
+        return _lending(source, {"18-820": bare}, pdfs={_PDF: _pdf(_PETITION_TEXT)}, terms=terms)
+
+    @contextmanager
+    def upstream(_cfg: object) -> Iterator[_Source]:
+        asked.append("built")
+        yield _Source({"18-820": [_upstream_petition()]})
+
+    monkeypatch.setattr("fedcourtsai.cli.LinkLendingClient", lending)
+    monkeypatch.setattr("fedcourtsai.cli._courtlistener_links", upstream)
+
+
+def test_the_cli_split_lends_in_its_own_step_and_parses_with_no_link_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _mode_config(tmp_path, monkeypatch, cutoff="2026-01-01")
+    with _seeded(
+        tmp_path / "corpus", [_floored_row("scotus/1", "18-820", probed=date(2025, 12, 1))]
+    ):
+        pass
+    built: list[str] = []
+    _patch_upstreams(monkeypatch, built)
+    monkeypatch.setenv("FEDCOURTS_CORPUS_ROOT", str(tmp_path / "corpus"))
+    worklist, book, plan = (tmp_path / name for name in ("w.json", "book.json", "plan.json"))
+    command = ["backfill-documents"]
+
+    emitted = runner.invoke(
+        app,
+        [
+            *command,
+            "--emit-worklist",
+            str(worklist),
+            "--max-cases",
+            "3",
+            "--link-source",
+            "courtlistener",
+        ],
+    )
+    assert emitted.exit_code == 0, emitted.output
+    assert "worklist: 1 item(s)" in emitted.output and not built
+
+    monkeypatch.setenv("FEDCOURTS_CORPUS_ROOT", str(tmp_path / "absent"))
+    lent = runner.invoke(app, [*command, "--worklist", str(worklist), "--lend-out", str(book)])
+    assert lent.exit_code == 0, lent.output
+    assert "book holds 1 docket(s) answered, 0 unanswered" in lent.output
+    assert built == ["built"]
+
+    # The parse needs the book, and builds no link source of its own.
+    bookless = runner.invoke(app, [*command, "--worklist", str(worklist)])
+    assert bookless.exit_code == 2 and "--links goes with a link-source worklist" in bookless.output
+    parsed = runner.invoke(
+        app, [*command, "--worklist", str(worklist), "--links", str(book), "--plan-out", str(plan)]
+    )
+    assert parsed.exit_code == 0, parsed.output
+    assert "fetched for 1; floors 0; docket losses 0" in parsed.output
+    assert "link source: asked for 1 docket(s)" in parsed.output
+    assert built == ["built"]
+
+    monkeypatch.setenv("FEDCOURTS_CORPUS_ROOT", str(tmp_path / "corpus"))
+    applied = runner.invoke(
+        app,
+        [
+            *command,
+            "--from-plan",
+            str(plan),
+            "--bind-worklist",
+            str(worklist),
+            "--apply",
+            "--max-cases",
+            "3",
+        ],
+    )
+    assert applied.exit_code == 0, applied.output
+    ledger = json.loads(applied.output.strip().splitlines()[-1])
+    assert ledger["recovered"] == 1 and ledger["left_class"] == 0
+    witness = runner.invoke(app, [*command, "--link-source", "courtlistener", "--max-cases", "0"])
+    assert json.loads(witness.output.strip().splitlines()[-1])["candidates"] == ledger["remaining"]
+
+
+def test_a_worklist_naming_another_class_than_the_configs_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _mode_config(tmp_path, monkeypatch, cutoff="2026-01-01")
+    with _seeded(
+        tmp_path / "corpus", [_floored_row("scotus/1", "18-820", probed=date(2025, 12, 1))]
+    ) as conn:
+        handed, _ = backfill_worklist(
+            conn, bound=3, link_class=LinkSourceClass(frozenset({18}), date(2027, 1, 1))
+        )
+    write_handoff(tmp_path / "w.json", handed)
+    _patch_upstreams(monkeypatch, [])
+
+    result = runner.invoke(
+        app,
+        [
+            "backfill-documents",
+            "--worklist",
+            str(tmp_path / "w.json"),
+            "--lend-out",
+            str(tmp_path / "b.json"),
+        ],
+    )
+
+    assert result.exit_code == 1
+    assert "are not `historical.link_source`'s" in result.output
+
+
+def test_an_apply_before_the_cut_off_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A floor stamped before the cut-off would be taken back on the next walk."""
+    _mode_config(tmp_path, monkeypatch, cutoff="2999-01-01")
+
+    result = runner.invoke(
+        app, ["backfill-documents", "--link-source", "courtlistener", "--apply", "--max-cases", "1"]
+    )
+
+    assert result.exit_code == 2 and "runs on or after 2999-01-01" in result.output
+
+
+def test_a_worklist_written_without_the_mode_still_loads(tmp_path: Path) -> None:
+    with _seeded(tmp_path / "corpus", [_row("scotus/3", "25-101")]) as conn:
+        worklist, _ = backfill_worklist(conn, bound=5)
+    plain = worklist.model_dump(mode="json")
+    for key in ("link_source", "link_terms", "readmit_floors_probed_before"):
+        del plain[key]
+
+    assert type(worklist).model_validate(plain) == worklist

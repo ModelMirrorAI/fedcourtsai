@@ -80,7 +80,9 @@ applies the current selector to the cases already past their trigger.
   reading for a closed docket the Court served no PDF on. It is never silent
   either: ``standing_floors`` reports the held-out balance beside
   ``candidates``, so the whole class this route can address is readable off one
-  ledger (``unaddressable`` sits outside both, as it always has).
+  ledger (``unaddressable`` sits outside both, as it always has). The
+  link-source mode takes back the floors stamped before its cut-off
+  (:class:`LinkSourceClass`), since they were read without the link source.
 
   Two floors are **not** stamped. A candidate that raised the modern-docket
   alarm is one this pass may itself be the cause of — a filing shape the
@@ -487,10 +489,13 @@ class LinkSourceClass:
     Nearly every row of those Terms already carries a floor stamp, written when
     the plain mode read the Court's JSON alone and found nothing behind the
     entry. That reading says nothing of what the link source holds, so a row
-    stamped before ``readmit_before`` is taken back as a candidate. A row this
-    mode reads at a floor is stamped on the day it ran, which is not before
-    ``readmit_before``, and is held out like any standing floor: the class
-    drains by recovery and by stamp, as the plain mode's does.
+    stamped before ``readmit_before`` is taken back as a candidate. A row
+    stamped on or after that day is held out like any standing floor, so the
+    class drains by recovery and by stamp, as the plain mode's does. The
+    cut-off is a date, not a record of which mode stamped: a plain-mode floor
+    stamped on or after it hides its row from this mode, which is why the
+    plain mode is not run over these Terms from that day on and a link-mode
+    run that writes is refused before it.
     """
 
     terms: frozenset[int]
@@ -790,6 +795,13 @@ def _fetch_docket(
     if lead.failure is not None:
         return None, None, lead.failure
     return payload, lead.payload, None
+
+
+def candidate_dockets(
+    client: SupremeCourtClient, gap: DocumentGap
+) -> tuple[Mapping[str, Any] | None, Mapping[str, Any] | None, str | None]:
+    """A candidate's docket JSON and its lead's, as :func:`read_candidate` fetches them."""
+    return _fetch_docket(client, gap)
 
 
 def backfill_documents(  # noqa: PLR0913 - the pass's knobs, each a documented CLI flag

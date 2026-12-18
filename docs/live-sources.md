@@ -2215,28 +2215,51 @@ those addresses **lent** to the docket (`pipeline/court_links.py`):
   taken, under which kinds and at which stage, is unchanged.
 - **Where the bytes come from.** The Court's host, always. An upstream address
   is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
-  to HTTPS, and the Court client refuses any other host besides. CourtListener's
+  to HTTPS, and only when its path is the `DocketPDF` folder of the docket it
+  is lent to, so an upstream row cannot point one docket at another's filing.
+  The Court client refuses any other host besides, and a label is cut at 200
+  characters. CourtListener's
   stored copies and its extracted text are not read: a filing of these Terms
   is fetched and extracted by the same code as a filing of any later Term.
 - **Its class.** The gap rows of `historical.link_source.terms` and no
   others. Nearly all of them carry a floor stamp from a read of the Court's
   JSON alone, which says nothing of what the link source holds, so a row
   stamped before `readmit_floors_probed_before` is taken back as a candidate.
-  A floor this mode reads is stamped on the day it ran and stands, so the
-  class drains by recovery and by stamp as the plain mode's does. A filing
+  A floor stamped on or after that day stands, so the class drains by recovery
+  and by stamp as the plain mode's does. The cut-off is a date and not a
+  record of which mode stamped: a plain-mode floor stamped on or after it
+  hides its row from this mode, so the plain mode is not run over these Terms
+  from that day on, and a link-mode run that writes is refused before it. A filing
   made before electronic filing opened in November 2017 has an entry and no
   document anywhere, and is such a floor.
 - **What it costs.** One request for the docket's upstream rows and one per
   page of its entries (twenty a page), against the `document-links` lane of
   the CourtListener budget; a consolidated member's lead docket costs the
   same again. A number can name several upstream rows, of which one holds the
-  entries, so each is read and the entries pooled. A docket longer than
-  `max_entry_pages` on one row, a failed request and a spent lane share are
-  all the same reading: the link source did not answer, the docket is a
-  **loss** that keeps its place in the class, and nothing is stamped. Once the
-  share is spent every later docket of the run is that loss without a request.
-- **What it reports.** The pass's own ledger, opened by a `link source:` line:
-  dockets asked for, requests, entries lent, upstream entries holding a
+  entries, so each is read and the entries pooled. A failed request, a spent
+  lane share, a response of an unexpected shape, a number naming more than
+  one page of upstream rows, a docket longer than `max_entry_pages` on one
+  row, and an answer holding no entry at all for a docket the Court lists
+  entries on are all the same reading: the link source did not answer, the
+  docket is a **loss** that keeps its place in the class, and nothing is
+  stamped. The class is walked in `case_id` order, so a docket that is a loss
+  on every run (one past the page cap) takes a place in every slice until the
+  cap is raised. Once the share is spent every later docket of the run is
+  that loss without a CourtListener request.
+- **Where the token is.** Reading CourtListener takes a token and the step
+  that parses a filing holds none. Under the split the mode has a step of its
+  own between the projection and the parse: `--worklist --lend-out` reads the
+  source for each item's docket and writes a **link book** (entry dates and
+  texts, document labels and addresses on the Court's host), fetching docket
+  JSON and no filing. The parse takes the book as `--links` and lends from it
+  with no credential; a docket the book does not hold is a loss. The lend
+  step, the parse and the writer each refuse a worklist whose Terms or
+  cut-off are not the configuration's.
+- **Where it runs.** No workflow carries the mode. It runs from a development
+  checkout as a dry run, which reads and writes nothing.
+- **What it reports.** The pass's own ledger with a `link source:` line (ahead
+  of the ledger on a dry run, after the parse's own counts on a split parse):
+  dockets asked for, CourtListener requests made, entries lent, upstream entries holding a
   document that matched no link-less Court entry (the two sources disagreeing
   on a date or a text), and dockets the source could not answer for.
 

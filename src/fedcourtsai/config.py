@@ -788,13 +788,13 @@ class LinkSourceConfig(BaseModel):
     terms: list[int] = Field(default_factory=list)
     # A floor the back-fill read on the Court's JSON alone says nothing of what
     # the link source holds, so the mode takes back into its class the rows
-    # whose floor was stamped before this day. A row the mode itself reads at a
-    # floor is stamped on or after it and stays out, which is what lets the
-    # class drain. None takes none back.
+    # whose floor was stamped before this day. A row stamped on or after it
+    # stays out, whichever mode stamped it, which is what lets the class
+    # drain. None takes none back.
     readmit_floors_probed_before: date | None = None
     # Pages of entries (twenty a page) one upstream docket row may cost. A
     # longer docket fails its candidate rather than lending part of its links.
-    max_entry_pages: int = Field(default=15, ge=1, le=100)
+    max_entry_pages: int = Field(default=40, ge=1, le=100)
 
     @field_validator("terms")
     @classmethod
