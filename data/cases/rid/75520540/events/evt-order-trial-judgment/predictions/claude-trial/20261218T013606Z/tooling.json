@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "rid/75520540",
+  "run_id": "20261218T013606Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "jq",
+    "shell"
+  ],
+  "helpful": [
+    "Complaint text was present in the snapshot"
+  ],
+  "gaps": [
+    "No defense filings exist yet; docket is two days old"
+  ],
+  "notes": "Anthropic, the developer of this model, is a named defendant; disclosed in reasoning.md and flags.json."
+}
