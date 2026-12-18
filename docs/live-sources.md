@@ -2192,6 +2192,54 @@ corpus row rather than off a poll.
   under the same no-republication posture as every other extraction
   ([data-sources.md](data-sources.md)).
 
+### Borrowed links below the Court's link window
+
+The Court's docket JSON names a filing's PDF only inside a window of recent
+Terms (`historical.document_floor_term`). Below it the docket still lists every
+entry and the Court still serves each PDF at the address it was posted under,
+but the JSON names no address, so the back-fill reads such a docket at a floor.
+CourtListener's Supreme Court collection kept the addresses: its
+`scotus-docket-entries/` endpoint serves each entry with its documents, each
+carrying the label the Clerk posted it under (`Petition`, `Main Document`,
+`Appendix`) and the Court's own URL.
+
+`backfill-documents --link-source courtlistener` is the back-fill run with
+those addresses **lent** to the docket (`pipeline/court_links.py`):
+
+- **What is borrowed.** The address and the label, and nothing else. A Court
+  entry with no link is paired with the upstream entry of the same date and
+  the same text (repeats on one day pair in docket order), and that entry's
+  documents are written into the Court entry's `Links` in the shape the Court
+  itself serves. An entry the Court already links is left as served. The
+  selector then reads the docket as it reads any other, so which filings are
+  taken, under which kinds and at which stage, is unchanged.
+- **Where the bytes come from.** The Court's host, always. An upstream address
+  is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
+  to HTTPS, and the Court client refuses any other host besides. CourtListener's
+  stored copies and its extracted text are not read: a filing of these Terms
+  is fetched and extracted by the same code as a filing of any later Term.
+- **Its class.** The gap rows of `historical.link_source.terms` and no
+  others. Nearly all of them carry a floor stamp from a read of the Court's
+  JSON alone, which says nothing of what the link source holds, so a row
+  stamped before `readmit_floors_probed_before` is taken back as a candidate.
+  A floor this mode reads is stamped on the day it ran and stands, so the
+  class drains by recovery and by stamp as the plain mode's does. A filing
+  made before electronic filing opened in November 2017 has an entry and no
+  document anywhere, and is such a floor.
+- **What it costs.** One request for the docket's upstream rows and one per
+  page of its entries (twenty a page), against the `document-links` lane of
+  the CourtListener budget; a consolidated member's lead docket costs the
+  same again. A number can name several upstream rows, of which one holds the
+  entries, so each is read and the entries pooled. A docket longer than
+  `max_entry_pages` on one row, a failed request and a spent lane share are
+  all the same reading: the link source did not answer, the docket is a
+  **loss** that keeps its place in the class, and nothing is stamped. Once the
+  share is spent every later docket of the run is that loss without a request.
+- **What it reports.** The pass's own ledger, opened by a `link source:` line:
+  dockets asked for, requests, entries lent, upstream entries holding a
+  document that matched no link-less Court entry (the two sources disagreeing
+  on a date or a text), and dockets the source could not answer for.
+
 ### Contract for the re-cut pass
 
 The answer to the residue *The appendix-aware cut* leaves: a `petition`,

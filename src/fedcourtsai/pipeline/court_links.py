@@ -1,0 +1,314 @@
+"""Document links for the Supreme Court dockets whose own JSON no longer carries them.
+
+The Court's docket JSON links a filing's PDF only inside a rolling window of
+recent Terms (``historical.document_floor_term``). Below it a docket still
+lists every entry, and the Court still serves each PDF at the address it was
+posted under, but the JSON names none of those addresses, so the selector
+(:func:`~fedcourtsai.pipeline.documents.select_documents`) finds nothing to
+fetch. CourtListener's Supreme Court collection kept them: its
+``scotus-docket-entries/`` endpoint serves each entry with its documents, each
+document carrying the label the Clerk posted it under and the Court's own URL.
+
+This module **lends** those addresses to the Court's payload and does nothing
+else. :func:`lend_links` pairs each link-less entry of the Court's docket with
+the CourtListener entry of the same date and text and writes that entry's
+documents into the Court entry's ``Links``, in the shape the Court itself
+serves. Everything downstream is unchanged: the same selector reads the lent
+payload, and the same fetch reads each PDF **from the Court's host** and
+extracts it. CourtListener is the index of where a filing is, never the source
+of its bytes or its text, so a lent link that is not on the Court's host is
+dropped here, and the Court client would refuse it besides.
+
+:class:`LinkLendingClient` is how a pass takes the loan: a
+:class:`~fedcourtsai.supremecourt.SupremeCourtClient` whose ``get_docket``
+returns the Court's payload with links lent for the Terms it is configured
+for, so a pass written against the Court client (the document back-fill, and
+the consolidation-lead read inside it) needs no arm of its own.
+"""
+
+from __future__ import annotations
+
+import html
+import logging
+import re
+from collections import defaultdict, deque
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Any, Final, Literal, Protocol
+from urllib.parse import urlsplit, urlunsplit
+
+import httpx
+
+from ..courtlistener.client import CourtListenerClient
+from ..courtlistener.ratelimit import RateBudgetExceeded
+from ..supremecourt import (
+    DOCUMENT_HOST_SUFFIX,
+    SupremeCourtClient,
+    is_court_url,
+    scotus_docket_slug,
+)
+from .cert_signals import entry_date
+
+logger = logging.getLogger(__name__)
+
+#: The one link source there is, as a pass's flag and a worklist name it.
+LINK_SOURCE_COURTLISTENER: Final = "courtlistener"
+
+_SPACE: Final = re.compile(r"\s+")
+
+
+class LinkSourceUnavailable(httpx.TransportError):
+    """The link source could not answer for a docket.
+
+    A transport error by type, deliberately: every caller of the Court client's
+    docket read already treats ``httpx.HTTPError`` as "this docket could not be
+    read now" and keeps the case exactly where it was, which is the right
+    reading of a link source that failed, ran out of its request budget, or
+    served a docket longer than the read may cost. Lending nothing instead
+    would read the docket at its floor and stamp the case out of the class on
+    the strength of a request that never answered.
+    """
+
+
+def court_document_url(raw: object) -> str | None:
+    """The address as an HTTPS link on the Court's host, or ``None``.
+
+    Upstream records the address a filing was posted under, which for the older
+    Terms is the plain ``http://`` form of a URL the Court now serves over
+    HTTPS. Only that one rewrite is made, and only for the Court's own host:
+    anything else is not a link this channel may follow.
+    """
+    if not isinstance(raw, str):
+        return None
+    parts = urlsplit(raw.strip())
+    host = (parts.hostname or "").lower()
+    on_court = host == DOCUMENT_HOST_SUFFIX or host.endswith(f".{DOCUMENT_HOST_SUFFIX}")
+    if parts.scheme == "http" and on_court and parts.port is None:
+        parts = parts._replace(scheme="https")
+    url = urlunsplit(parts)
+    return url if is_court_url(url) else None
+
+
+def _text_key(text: object) -> str:
+    """An entry's text as the two sources agree on it: entities and spacing folded."""
+    return _SPACE.sub(" ", html.unescape(str(text or ""))).strip().casefold()
+
+
+def _has_links(entry: Mapping[str, Any]) -> bool:
+    return any(
+        isinstance(link, Mapping) and str(link.get("DocumentUrl") or "").strip()
+        for link in entry.get("Links") or []
+    )
+
+
+def _lendable_links(entry: Mapping[str, Any]) -> list[dict[str, str]]:
+    """One upstream entry's documents as the Court's own ``Links`` list.
+
+    In attachment order, which is the order the Court lists them in. A document
+    with no label or no address on the Court's host lends nothing.
+    """
+    documents = [d for d in entry.get("scotus_documents") or [] if isinstance(d, Mapping)]
+
+    def position(document: Mapping[str, Any]) -> int:
+        number = document.get("attachment_number")
+        return number if isinstance(number, int) and not isinstance(number, bool) else 0
+
+    links: list[dict[str, str]] = []
+    for document in sorted(documents, key=position):
+        label = str(document.get("description") or "").strip()
+        url = court_document_url(document.get("url"))
+        if label and url is not None:
+            links.append({"Description": label, "DocumentUrl": url})
+    return links
+
+
+def _entry_order(entry: Mapping[str, Any]) -> tuple[str, int]:
+    identifier = entry.get("id")
+    return (
+        str(entry.get("sequence_number") or ""),
+        identifier if isinstance(identifier, int) and not isinstance(identifier, bool) else 0,
+    )
+
+
+@dataclass(frozen=True)
+class Lent:
+    """A Court payload after a loan, and what the loan did."""
+
+    payload: dict[str, Any]
+    #: Court entries that had no link and now carry lent ones.
+    entries_lent: int = 0
+    #: Upstream entries holding a lendable document that no link-less Court
+    #: entry of the same date and text took: the two sources disagree there.
+    unmatched: int = 0
+
+
+def lend_links(payload: Mapping[str, Any], entries: Iterable[Mapping[str, Any]]) -> Lent:
+    """The Court's docket with upstream's document links lent to its link-less entries (pure).
+
+    A Court entry and an upstream entry are the same entry when they carry the
+    same date and the same text. Where a docket repeats an entry on one day,
+    the repeats are paired in docket order. An entry the Court already links is
+    left exactly as served: the Court's own link always wins, and a loan only
+    ever fills an absence. The input payload is not modified.
+    """
+    offered: dict[tuple[date, str], deque[list[dict[str, str]]]] = defaultdict(deque)
+    for entry in sorted((e for e in entries if isinstance(e, Mapping)), key=_entry_order):
+        links = _lendable_links(entry)
+        filed = entry_date(str(entry.get("date_filed") or "") or None)
+        if links and filed is not None:
+            offered[(filed, _text_key(entry.get("description")))].append(links)
+    lent = 0
+    proceedings: list[Any] = []
+    for served in payload.get("ProceedingsandOrder") or []:
+        entry = served
+        if isinstance(served, Mapping) and not _has_links(served):
+            filed = entry_date(str(served.get("Date") or "") or None)
+            waiting = offered.get((filed, _text_key(served.get("Text")))) if filed else None
+            if waiting:
+                entry = {**served, "Links": waiting.popleft()}
+                lent += 1
+        proceedings.append(entry)
+    return Lent(
+        payload={**payload, "ProceedingsandOrder": proceedings},
+        entries_lent=lent,
+        unmatched=sum(len(waiting) for waiting in offered.values()),
+    )
+
+
+class LinkSource(Protocol):
+    """Where a docket's entries, with their document addresses, can be read."""
+
+    def entries(self, docket_number: str) -> list[Mapping[str, Any]]:
+        """Every entry upstream holds for this Supreme Court docket number.
+
+        Raises :class:`LinkSourceUnavailable` when it cannot say.
+        """
+        ...
+
+
+@dataclass
+class CourtListenerLinks:
+    """The Supreme Court entries CourtListener holds for a docket number.
+
+    A number can name several upstream docket rows, of which one usually holds
+    the entries (the others came from an opinion or an oral argument), so every
+    row filed under exactly this number at the Supreme Court is read and the
+    entries pooled. ``max_entry_pages`` bounds what one row may cost; a row
+    longer than it fails the docket rather than lending part of it.
+    """
+
+    client: CourtListenerClient
+    max_entry_pages: int
+    #: Requests this source has had answered, for the run's ledger.
+    requests: int = 0
+    #: Set once the lane's request budget is spent: every later docket fails
+    #: without a request.
+    exhausted: bool = False
+    _failures: list[str] = field(default_factory=list)
+
+    def entries(self, docket_number: str) -> list[Mapping[str, Any]]:
+        if self.exhausted:
+            raise LinkSourceUnavailable("the link source's request budget is spent")
+        try:
+            return self._read(docket_number)
+        except RateBudgetExceeded as exc:
+            self.exhausted = True
+            raise LinkSourceUnavailable(f"request budget spent: {exc}") from exc
+        except httpx.HTTPError as exc:
+            raise LinkSourceUnavailable(f"{type(exc).__name__}: {exc}") from exc
+        except ValueError as exc:
+            raise LinkSourceUnavailable(str(exc)) from exc
+
+    def _read(self, docket_number: str) -> list[Mapping[str, Any]]:
+        self.requests += 1
+        listing = self.client.list_dockets_by_number(court="scotus", docket_number=docket_number)
+        if listing.get("next"):
+            raise ValueError(f"more than one page of docket rows for {docket_number}")
+        found: list[Mapping[str, Any]] = []
+        for row in listing.get("results") or []:
+            if not isinstance(row, Mapping):
+                continue
+            identifier = row.get("id")
+            if isinstance(identifier, bool) or not isinstance(identifier, int):
+                continue
+            # The filter is exact upstream; checked here so a changed filter
+            # cannot lend another docket's links.
+            if str(row.get("docket_number") or "").strip() != docket_number:
+                continue
+            read = self.client.scotus_docket_entries(identifier, max_pages=self.max_entry_pages)
+            self.requests += read.pages
+            if not read.complete:
+                raise ValueError(
+                    f"docket {identifier} has more than {self.max_entry_pages} pages of entries"
+                )
+            found.extend(read.entries)
+        return found
+
+
+@dataclass
+class LendingTally:
+    """What one run's loans came to."""
+
+    dockets_asked: int = 0
+    dockets_lent: int = 0
+    entries_lent: int = 0
+    unmatched: int = 0
+    unavailable: int = 0
+
+
+class LinkLendingClient(SupremeCourtClient):
+    """A Court client whose docket read lends links for the configured Terms.
+
+    ``get_docket`` reads the Court's JSON as its parent does. For a docket of a
+    Term in ``terms`` that holds at least one link-less entry, it then asks the
+    link source for that docket's entries and returns the payload with their
+    links lent (:func:`lend_links`). Any other docket is returned as served,
+    with no request to the link source. Document fetches are the parent's,
+    unchanged, so every PDF is still read from the Court's host.
+    """
+
+    def __init__(
+        self, source: LinkSource, *, terms: Sequence[int], throttle_seconds: float, **kwargs: Any
+    ) -> None:
+        super().__init__(throttle_seconds=throttle_seconds, **kwargs)
+        self._source = source
+        self._terms = frozenset(terms)
+        self.tally = LendingTally()
+
+    def __enter__(self) -> LinkLendingClient:
+        return self
+
+    @property
+    def source_requests(self) -> int:
+        """Requests the link source reports having had answered, 0 where it keeps no count."""
+        return int(getattr(self._source, "requests", 0))
+
+    @property
+    def source_exhausted(self) -> bool:
+        """Whether the link source ran out of its request budget during this run."""
+        return bool(getattr(self._source, "exhausted", False))
+
+    def get_docket(
+        self, term: int, serial: int, *, form: Literal["cert", "application"] = "cert"
+    ) -> dict[str, Any] | None:
+        payload = super().get_docket(term, serial, form=form)
+        if payload is None or term not in self._terms:
+            return payload
+        proceedings = payload.get("ProceedingsandOrder") or []
+        if all(_has_links(entry) for entry in proceedings if isinstance(entry, Mapping)):
+            return payload
+        number = scotus_docket_slug(term, serial, form=form)
+        self.tally.dockets_asked += 1
+        try:
+            entries = self._source.entries(number)
+        except LinkSourceUnavailable as exc:
+            self.tally.unavailable += 1
+            logger.warning("court-links: no link source reading for %s: %s", number, exc)
+            raise
+        lent = lend_links(payload, entries)
+        self.tally.entries_lent += lent.entries_lent
+        self.tally.unmatched += lent.unmatched
+        if lent.entries_lent:
+            self.tally.dockets_lent += 1
+        return lent.payload

@@ -347,6 +347,23 @@ historical:
   # ~5-Term window upstream, near-zero before ~OT2021, so older Terms load as
   # metadata+proceedings-only rows. Two-digit Term form.
   document_floor_term: 21
+  # The Terms below that floor whose document addresses are borrowed. The
+  # Court still serves those filings at the addresses they were posted under;
+  # only its docket JSON stopped naming them. `backfill-documents --link-source
+  # courtlistener` reads each docket's addresses from CourtListener's Supreme
+  # Court entries, lends them to the docket, and fetches every document from
+  # the Court's host as any other back-fill does
+  # (src/fedcourtsai/pipeline/court_links.py). Electronic filing opened in
+  # November 2017, so an OT2017 filing made before it has an entry and no
+  # document anywhere.
+  link_source:
+    terms: [20, 19, 18, 17]
+    # The mode takes back the rows whose floor was stamped before this day:
+    # those floors were read on the Court's JSON alone. A floor the mode reads
+    # is stamped on a later day and stands.
+    readmit_floors_probed_before: 2026-12-19
+    # Pages of entries (twenty a page) one upstream docket row may cost.
+    max_entry_pages: 15
   # Per-document cap on extracted text stored in the corpus (see `live:`).
   document_text_cap: 150000
   # Per-window caps on the daily (02:31) window's standing sweeps: the three
@@ -867,6 +884,11 @@ courtlistener_budget:
     order-scan: {per_run: 150, dispatched: true}
     # fetch, one docket by hand.
     fetch: {per_run: 50, dispatched: true}
+    # backfill-documents --link-source: one read of the docket's rows and one
+    # per page of its entries, about two requests for a docket never granted
+    # and five for a granted one with its lead, so a run reaches forty to a
+    # hundred dockets before the client stops it.
+    document-links: {per_run: 200, dispatched: true}
 
 # The AI watchlist's own refresh (`watchlist-refresh`): the dockets
 # config/ai-watchlist.yaml names, admitted by name rather than by court, stored

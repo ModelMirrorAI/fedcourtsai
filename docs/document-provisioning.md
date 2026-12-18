@@ -89,6 +89,7 @@ upstream.
 | `live.argument_transcripts_per_run` | 5 | Transcripts the argument-transcript pass downloads in one live cycle |
 | `historical.sweep_caps.ocr` | 50 | Documents the OCR sweep recovers in one walker window |
 | `historical.document_floor_term` | 21 | The oldest Term whose historical petitions get documents fetched; the Court's document links reach back only about five Terms |
+| `historical.link_source.terms` | 20, 19, 18, 17 | The Terms below that floor whose document addresses the back-fill's link-source mode borrows from CourtListener's Supreme Court entries; the documents themselves are fetched from the Court |
 
 The values are the ones in [config/tracking.yaml](../config/tracking.yaml),
 which overrides the code's defaults.

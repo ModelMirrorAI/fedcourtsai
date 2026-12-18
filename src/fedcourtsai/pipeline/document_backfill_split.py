@@ -44,10 +44,19 @@ from collections.abc import Callable, Sequence
 from datetime import date
 from typing import Annotated, Final, Literal
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, Strict, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    Strict,
+    StringConstraints,
+    model_validator,
+)
 
 from .. import corpus, supremecourt
 from ..handoff import MAX_HANDOFF_BYTES, HandoffRefused
+from .court_links import LINK_SOURCE_COURTLISTENER
 from .document_backfill import (
     MERITS_GAP_KINDS,
     MODERN_LINK_TERM,
@@ -56,6 +65,7 @@ from .document_backfill import (
     DocumentBackfillResult,
     DocumentGap,
     DocumentGapScan,
+    LinkSourceClass,
     document_gaps,
     estimated_candidate_seconds,
     read_candidate,
@@ -187,6 +197,30 @@ class BackfillWorklist(BaseModel):
     standing_floors: _Count
     merits_candidates: _Count
     items: list[BackfillWorkItem] = Field(max_length=MAX_BACKFILL_ITEMS)
+    # The link-source mode's class, when the projection walked that class
+    # instead of the pass's own: the source the parse must lend from, and the
+    # Terms and floor cut-off the writer re-walks the class by.
+    link_source: Literal["courtlistener"] | None = None
+    link_terms: list[Annotated[int, Field(strict=True, ge=17, le=99)]] = Field(
+        default_factory=list, max_length=99
+    )
+    readmit_floors_probed_before: date | None = None
+
+    @model_validator(mode="after")
+    def _link_fields_together(self) -> BackfillWorklist:
+        if self.link_source is None and (self.link_terms or self.readmit_floors_probed_before):
+            raise ValueError("link Terms and a floor cut-off belong to a link-source worklist")
+        if self.link_source is not None and not self.link_terms:
+            raise ValueError("a link-source worklist names the Terms it addresses")
+        return self
+
+    def link_class(self) -> LinkSourceClass | None:
+        """The class this worklist was cut from, or ``None`` for the pass's own."""
+        if self.link_source is None:
+            return None
+        return LinkSourceClass(
+            terms=frozenset(self.link_terms), readmit_before=self.readmit_floors_probed_before
+        )
 
 
 class PlanDocument(BaseModel):
@@ -259,9 +293,9 @@ class BackfillPlan(BaseModel):
 
 
 def _scan_and_candidates(
-    conn: corpus.ReadConnection,
+    conn: corpus.ReadConnection, link_class: LinkSourceClass | None = None
 ) -> tuple[DocumentGapScan, list[DocumentGap], int]:
-    scan = document_gaps(conn)
+    scan = document_gaps(conn, link_class=link_class)
     unaddressable = [gap for gap in scan.gaps if gap.address is None]
     for gap in unaddressable:
         logger.warning(
@@ -273,20 +307,22 @@ def _scan_and_candidates(
 
 
 def backfill_worklist(
-    conn: corpus.ReadConnection, *, bound: int | None
+    conn: corpus.ReadConnection, *, bound: int | None, link_class: LinkSourceClass | None = None
 ) -> tuple[BackfillWorklist, DocumentBackfillResult]:
     """The worklist for one dispatch, and the class ledger the projection prints.
 
     The slice is the class's first ``bound`` candidates, in class order, as the
     pass in one job takes it; ``bound=None`` (an unbounded dry run) is the whole
     class. The ledger is the walk-only reading: nothing reached, the whole class
-    remaining.
+    remaining. ``link_class`` cuts the worklist from the link-source mode's
+    class instead, and the worklist then names that class for the parse and the
+    writer.
     """
     if bound is not None and bound > MAX_BACKFILL_ITEMS:
         raise HandoffRefused(
             f"a bound of {bound} is above the {MAX_BACKFILL_ITEMS} items one worklist may carry"
         )
-    scan, candidates, unaddressable = _scan_and_candidates(conn)
+    scan, candidates, unaddressable = _scan_and_candidates(conn, link_class)
     picked = candidates if bound is None else candidates[:bound]
     if len(picked) > MAX_BACKFILL_ITEMS:
         raise HandoffRefused(
@@ -318,6 +354,9 @@ def backfill_worklist(
         standing_floors=scan.standing_floors,
         merits_candidates=merits,
         items=items,
+        link_source=LINK_SOURCE_COURTLISTENER if link_class is not None else None,
+        link_terms=sorted(link_class.terms) if link_class is not None else [],
+        readmit_floors_probed_before=link_class.readmit_before if link_class is not None else None,
     )
     reset_document_fetch_losses()
     reading = BackfillLedger(None, apply=False, today=date.min).result(
@@ -562,7 +601,7 @@ def apply_backfill_plan(
     here: the pass's dry run is read whole in the parse (:func:`dry_run_ledger`).
     """
     check_backfill_plan(plan, worklist, char_cap=char_cap)
-    scan, candidates, unaddressable = _scan_and_candidates(conn)
+    scan, candidates, unaddressable = _scan_and_candidates(conn, worklist.link_class())
     in_class = {gap.case_id: gap for gap in candidates}
     readings = {reading.case_id: reading for reading in plan.readings}
     ledger = BackfillLedger(conn, apply=True, today=today)

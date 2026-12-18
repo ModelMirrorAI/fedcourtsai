@@ -990,6 +990,13 @@ The automated consumer stays within CourtListener's published API limits by desi
   (`courtlistener_budget` there), its client stopping at the lane's run cap,
   and the shares are sized to stay under the daily ceiling while the dispatched
   lanes run at most one a day ([data-pipeline.md](data-pipeline.md)).
+- **The document back-fill's link-source mode shares it too**, as the
+  dispatched `document-links` lane. It reads CourtListener's Supreme Court
+  docket entries for one thing, the address of each filing on the Court's own
+  host, and stores nothing CourtListener produced: no entry text, no document
+  text and no file. The filings are the Court's public records, fetched from
+  the Court ([live-sources.md](live-sources.md), *Borrowed links below the
+  Court's link window*).
 - **Opinion enrichment shares that budget**, through the same client and the
   same configured ceilings; the `enrich-opinions` scope, its per-case request
   count, and the headroom arithmetic are owned by
