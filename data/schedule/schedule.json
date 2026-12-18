@@ -3692,9 +3692,9 @@
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
-        "set_for": "2027-01-11",
+        "set_for": "2027-02-10",
         "stale_reason": null,
-        "upcoming": "2027-01-11"
+        "upcoming": "2027-02-10"
       },
       "stale_reason": null
     },
