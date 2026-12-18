@@ -27828,3 +27828,89 @@ freeze commit is recorded here.
     the first predict round after the merge. Where the Court relisted a
     petition in those days, such an `event.yaml` was opened with no cell
     under it; over a recess there may be none to read.
+
+- **The document back-fill borrows document addresses for OT2017 to OT2020
+  from CourtListener; recorded 2026-12-18.** Carried to `main` by the
+  promotion tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`,
+  merged `<FILL: merged-at>`). A **provisioning** change: which stored filings
+  a cell on a docket of those Terms can be staged. It moves no digest, no
+  label, no window and no counting instant, no committed prediction or
+  grading is de-counted or re-stamped, and no scored value is recomputed.
+
+  **What changes.** The Court's docket JSON names a filing's PDF only from
+  the Term `historical.document_floor_term` names (21) onward. Below it the
+  docket lists every entry and the Court serves each PDF at the address it
+  was posted under, and the JSON names no address, so the back-fill read
+  those dockets at a floor and stored nothing. `run-repair`'s
+  `document-backfill` pass takes a `link-source` option
+  (`backfill-documents --link-source courtlistener`) that reads each
+  docket's document addresses from CourtListener's Supreme Court entries
+  (`scotus-docket-entries/`), lends them to the Court's own docket payload,
+  and then selects, fetches and extracts as the pass does for any other
+  docket. The address and the Clerk's label are the only things borrowed.
+  Every filing is fetched from the Court's host and extracted by this
+  pipeline's own code; CourtListener's stored copies and extracted text are
+  not read ([live-sources.md](live-sources.md), *Borrowed links below the
+  Court's link window*).
+
+  **Its class and size, as read before any write.** The gap rows of
+  `historical.link_source.terms` (October Terms 2017 to 2020) among the
+  predict-relevant live-slice rows: 1,043 addressable candidates, 167 of
+  them missing a merits brief on a granted, briefed docket, in a population
+  of 3,881 predict-relevant rows. Read on 2026-12-18 by a dry run of the
+  pass's projection from a development checkout, against the index blob
+  with sha256 `490bbc45…` (newest pull stamp 2026-12-18). A dry run of six
+  of those dockets through the projection, the lend step and the parse
+  nominated filings on all six, on five of them the petition and both
+  merits briefs. No filing of the class was stored when this entry was
+  written. A filing made before electronic filing opened in November 2017
+  has an entry and no document anywhere, and stays a floor.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a cell reads under unchanged digests, so it is composition and not a
+  cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `link-source-documents-below-link-window`: every
+    predictor, reach `replay cells`, since a docket of these Terms is long
+    decided and only a replay or back-test cell is placed on one. It is
+    **gradual**: the corpus changes only as dispatched slices of the pass are
+    applied, at most the `document-links` share of CourtListener requests a
+    run, so the class fills over weeks. It is registered **pending** in this
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration, and its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its docket's slice was applied stages no such filing, so the after-side
+    `n` is an upper bound on exposure. A cell's own `record/documents/`
+    listing says what it was staged.
+  - **Evaluate cells are dated by this entry, not partitioned.**
+
+  **What does not change.** The selector, the kinds, the stage rules, the
+  extraction, the text cap and the contact-detail withholding are the
+  pass's own and are not edited. A docket of any other Term is read exactly
+  as before, with no request to CourtListener. No forward cell is reached:
+  no pending docket is of these Terms.
+
+  **What may not be read across the boundary.** A replay or back-test cell
+  on a docket of these Terms that was staged its petition or merits briefs
+  read more than one staged nothing. A difference between the two sides on
+  such dockets may not be read as a model effect, in either direction, and
+  a comparison of these Terms' cells against a later Term's is no longer
+  confounded by the absence of filings only where the after-side cell's
+  listing shows the filings present.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  The runnable effect check once it is live:
+  - `gh workflow run run-repair.yml --ref main -f repair=document-backfill
+    -f repair_mode=dry-run -f repair_bound=40 -f repair_options=link-source`
+    finishes green, its `handoff-lend` job's summary carries a `link
+    source:` line with `0 docket(s) the source could not answer for`, and
+    its `handoff-parse` job's summary carries `would fetch` lines on
+    dockets of these Terms.
+  - After the first applied slice, the `documents` job's witness re-read
+    finds the class smaller by the slice's recovered cases and stamped
+    floors, which is the job's own convergence check.

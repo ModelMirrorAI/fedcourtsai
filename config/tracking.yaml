@@ -892,8 +892,8 @@ courtlistener_budget:
     # backfill-documents --link-source: one read of the docket's rows and one
     # per page of its entries, about two requests for a docket never granted
     # and five or more for a granted one with its lead, so a run reaches forty
-    # to a hundred dockets before the client stops it. No workflow spends this
-    # share: the mode runs from a development checkout, as a dry run.
+    # to a hundred dockets before the client stops it. Spent by run-repair's
+    # document-backfill pass when dispatched with the link-source option.
     document-links: {per_run: 200, dispatched: true}
 
 # The AI watchlist's own refresh (`watchlist-refresh`): the dockets

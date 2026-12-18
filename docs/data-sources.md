@@ -991,7 +991,8 @@ The automated consumer stays within CourtListener's published API limits by desi
   and the shares are sized to stay under the daily ceiling while the dispatched
   lanes run at most one a day ([data-pipeline.md](data-pipeline.md)).
 - **The document back-fill's link-source mode shares it too**, as the
-  `document-links` lane, a share reserved for a mode no workflow runs. It reads CourtListener's Supreme Court
+  `document-links` lane, spent by `run-repair`'s `document-backfill` pass when
+  dispatched with the `link-source` option. It reads CourtListener's Supreme Court
   docket entries for one thing, the address of each filing on the Court's own
   host, and stores nothing CourtListener produced in the corpus: no entry text,
   no document text and no file. Its split hands one transient file between two

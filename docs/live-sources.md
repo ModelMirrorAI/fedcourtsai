@@ -2266,11 +2266,16 @@ those addresses **lent** to the docket (`pipeline/court_links.py`):
   differently or because the document's address or label was refused, and
   the selector then finds nothing to fetch, the docket is a loss that keeps
   its place, counted with the docket errors.
-- **Where it runs.** No workflow carries the mode. It runs from a development
-  checkout as a dry run, which reads the corpus and both upstreams and writes
-  nothing. A writing run goes through the split only: the plain mode refuses
-  `--apply` with the mode, except as the `--max-cases 0` witness re-read, so
-  no one process holds the token, parses filings and writes the corpus.
+- **Where it runs.** `run-repair`'s `document-backfill` pass with the
+  `link-source` option ([data-pipeline.md](data-pipeline.md), *Maintenance
+  passes*): the projection walks this class, the `handoff-lend` job reads the
+  link source and writes the book, the parse lends from it, and the writer's
+  witness re-reads this class. A development checkout runs it as a dry run,
+  which reads the corpus and both upstreams and writes nothing. A writing run
+  goes through the split only: the plain mode refuses `--apply` with the
+  mode, except as the `--max-cases 0` witness re-read, which builds no
+  link-source client, so no one process holds the token, parses filings and
+  writes the corpus.
 - **What it reports.** The pass's own ledger with a `link source:` line (ahead
   of the ledger, except on the `--plan-out` parse, where it follows the
   parse's own counts; the lend step prints it too): dockets asked for,

@@ -2045,6 +2045,14 @@
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
+    },
+    {
+      "name": "link-source-documents-below-link-window",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "replay cells",
+      "gradual": true
     }
   ]
 }

@@ -112,9 +112,9 @@ above: `document-links`, the document back-fill's link-source mode
 (`backfill-documents --link-source courtlistener`), which finds a docket's
 rows at `dockets/` and reads its entries at `scotus-docket-entries/` for the
 addresses of its filings and nothing else (*Borrowed links below the Court's
-link window* in [live-sources.md](live-sources.md)). Its share is reserved as
-a dispatched lane's, and no workflow spends it: the mode runs from a
-development checkout, as a dry run.
+link window* in [live-sources.md](live-sources.md)). It is a dispatched lane:
+`run-repair`'s `document-backfill` pass spends it in its `handoff-lend` job
+when dispatched with the `link-source` option.
 
 The dockets `config/ai-watchlist.yaml` names are lower-court cases outside
 prediction scope, most of them in courts the corpus does not track, so the
@@ -1968,7 +1968,7 @@ passes, commits from the same record.
 | `normalize-docket-markings` | `normalize-docket-markings` | `--max-rewrites` | — | — |
 | `response-backfill` | `backfill-response-fields` | `--max-fills` | — | — |
 | `ocr-recovery` | `ocr-recover-petitions` (the name is this lane's invocation string; the population is every fetched document kind, not petitions alone; split: `--emit-worklist`, `--worklist --plan-out` or `--probe-only`, `--from-plan --bind-worklist`) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds` — and it counts candidates, so a case holding two scanned filings spends two of it; at most 200, the most one worklist carries); the class is cut per kind in the ledger | — | — |
-| `document-backfill` | `backfill-documents` (split: `--emit-worklist`, then `--worklist` alone on a dry run or `--worklist --plan-out` on an apply, then `--from-plan --bind-worklist --apply` in the writer) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too; the class has two arms, a form-keyed opening document and, on a granted row whose respondent has filed on the merits, each side's merits brief, and the ledger's `merits_candidates` says how the **class** splits between them, which is not the mix a bounded slice takes — the class is in `case_id` order and the arms are not separated in it; an apply **stamps** each candidate it reads at a floor, and the class holds a stamped candidate out until its docket is polled again, so a floor costs one paced docket GET per docket version rather than one per dispatch and a bounded slice reaches the tail of the class — `standing_floors` on the ledger is that held-out balance, and `candidates + standing_floors` is the whole gap class this route can address. A floor the modern-docket alarm fired on is never stamped, so a selector regression cannot bank its own exclusions. Because the stamps are index columns, an applied slice that read any floor moves the pointer) | — | — |
+| `document-backfill` | `backfill-documents` (split: `--emit-worklist`, then with `link-source` the lend step `--worklist --lend-out`, then `--worklist` alone on a dry run or `--worklist --plan-out` on an apply, then `--from-plan --bind-worklist --apply` in the writer) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too; the class has two arms, a form-keyed opening document and, on a granted row whose respondent has filed on the merits, each side's merits brief, and the ledger's `merits_candidates` says how the **class** splits between them, which is not the mix a bounded slice takes — the class is in `case_id` order and the arms are not separated in it; an apply **stamps** each candidate it reads at a floor, and the class holds a stamped candidate out until its docket is polled again, so a floor costs one paced docket GET per docket version rather than one per dispatch and a bounded slice reaches the tail of the class — `standing_floors` on the ledger is that held-out balance, and `candidates + standing_floors` is the whole gap class this route can address. A floor the modern-docket alarm fired on is never stamped, so a selector regression cannot bank its own exclusions. Because the stamps are index columns, an applied slice that read any floor moves the pointer) | — | `link-source`: walk the link-source mode's class instead, the gap rows of the Terms below the Court's link window (`historical.link_source.terms`), borrowing each docket's document addresses from CourtListener in the `handoff-lend` job; every filing is still fetched from the Court. The worklist names the mode and the later jobs read it there. A dispatch without the option is not run with `repair_mode=apply` over those Terms from `historical.link_source.readmit_floors_probed_before` on, since a floor it stamped would hide the row from the mode ([live-sources.md](live-sources.md), *Borrowed links below the Court's link window*) |
 | `recut` | `recut-documents` (split: `--emit-worklist`, `--worklist --plan-out`, `--from-plan --bind-worklist`, with `--apply` in the writer and without it in the dry-run reader) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too, since both modes re-fetch and re-cut each candidate; without it a dry run's worklist is the whole class, which the parse's deadline bounds; the class is the stored `petition`, `application` and `appendix` rows still under the plain head cut, and the ledger cuts it and each outcome by kind) | optional: the cases to re-cut, as whitespace-separated `scotus/<docket id>` ids, at most 50 — the class is then those cases' truncated rows of the three kinds with or without a cut note, which is how a row cut under an earlier reading of the cut is reached; not with `all-live` | `all-live` (walk the whole live slice rather than the predict-relevant rows; read by the projection, which writes the scope into the worklist the later jobs walk) |
 | `arrival-backfill` | `backfill-arrival-stamps` | `--max-fills` | — | — |
 | `merits-phantom-removal` | `remove-ungranted-merits-events` | `--max-removals` | — | `include-failed-attempts` |
@@ -2198,6 +2198,15 @@ read whole in the parse.
   and the Court URLs of the documents it already holds — the first
   `repair_bound` candidates in either mode, or on an unbounded dry run the
   whole class. It fetches nothing.
+- `handoff-lend` is the document back-fill's link-source step and holds one
+  credential, the CourtListener token, bound to its one reading step: no
+  `id-token`, so no role and no corpus, and no App token. On a worklist that
+  names the link source it fetches each item's docket JSON from the Court and
+  the docket's entries from CourtListener, and writes the **link book**
+  (entry dates and texts, document labels and addresses on the Court's
+  host), which the parse downloads by artifact id. It fetches no filing and
+  parses no PDF. On every other worklist its steps do nothing; it runs on
+  every split pass because the parse needs it.
 - `handoff-parse` holds **no credential**: no environment, no `id-token`, no
   secret, and a step asserts the AWS and OIDC variables are absent before
   anything is fetched. It fetches and parses, prints the dry-run ledger to the
@@ -2485,6 +2494,17 @@ gh workflow run run-repair.yml --ref main \
   -f repair=document-backfill -f repair_mode=dry-run -f repair_bound=40
 gh workflow run run-repair.yml --ref main \
   -f repair=document-backfill -f repair_mode=apply -f repair_bound=15
+
+# The link-source mode's class (the Terms below the Court's link window) is the
+# same pass with one option, in both modes. Its `handoff-lend` job spends the
+# `document-links` share of CourtListener requests, so size the bound to it:
+# a docket costs two requests and a granted one with its lead five or more.
+gh workflow run run-repair.yml --ref main \
+  -f repair=document-backfill -f repair_mode=dry-run -f repair_bound=40 \
+  -f repair_options=link-source
+gh workflow run run-repair.yml --ref main \
+  -f repair=document-backfill -f repair_mode=apply -f repair_bound=40 \
+  -f repair_options=link-source
 
 # The re-cut's bound is a slice that its `dry-run` takes too: both modes
 # re-fetch each candidate's PDF and re-cut it, which is what tells a re-cut from

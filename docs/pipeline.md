@@ -1774,13 +1774,18 @@ The per-file list is in the step log. Its bound is the dry run's file count.
 
 Every pass that fetches and parses the Court's content — `opinion-votes`,
 `order-votes`, `application-backfill`, `opinion-record`, `ocr-recovery`,
-`recut` and `document-backfill` — runs as a **credential split** of three jobs
+`recut` and `document-backfill` — runs as a **credential split** of three jobs, four with the link-source option
 (run-seed's OCR sweep is the split, scheduled route to the OCR recovery). `handoff-projection` holds the read-only
 role, pulls the corpus and writes the few public facts the parse needs;
 `handoff-parse` holds no credential at all (no environment, no `id-token`, no
 secret), fetches and parses, prints the dry-run ledger, and on an apply writes
 the plan; and on an apply only, a writer job takes `corpus-write`, re-validates
-the plan whole as untrusted input and applies it, fetching nothing. The OCR
+the plan whole as untrusted input and applies it, fetching nothing. The
+document back-fill's `link-source` option adds a fourth, `handoff-lend`,
+between the first two: it holds the CourtListener token and nothing else,
+reads docket JSON from the Court and entries from CourtListener, and hands
+the parse a link book of public docket facts; it fetches no filing, and on
+any other pass its steps do nothing. The OCR
 recovery's, the re-cut's and the document back-fill's writer (`documents`) also binds the plan to the
 projection's own worklist, which it downloads by artifact id, as does the
 re-cut's dry-run reader, which holds the read-only role and writes nothing. The
