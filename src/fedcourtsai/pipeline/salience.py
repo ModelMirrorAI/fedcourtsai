@@ -167,7 +167,8 @@ ARRIVAL_COHORT_SINCE = date(2026, 7, 1)
 #: rate-``arrival_sample_rate`` sample of the paid petitions filed from
 #: :data:`ARRIVAL_COHORT_SINCE` through this date, the first half of the
 #: OT2026 docket year, that a selection pass reached still undistributed and
-#: undecided, and a petition filed later is outside it whatever its hash. A bound on the filing date rather than on the day of the pass, so a
+#: undecided, and a petition filed later is outside it whatever its hash. A
+#: bound on the filing date rather than on the day of the pass, so a
 #: petition filed inside the window and discovered after it is still drawn,
 #: and the realized slice stays a sample of a declared population at one
 #: rate. It bounds the draw alone: the federal carve-in selects at arrival on
