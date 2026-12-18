@@ -5607,7 +5607,11 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         for step in job.get("steps", [])
         if str(step.get("uses", "")).startswith("actions/upload-artifact@")
     ]
-    assert {job_id for job_id, _ in uploads} == {"handoff-projection", "handoff-lend", "handoff-parse"}
+    assert {job_id for job_id, _ in uploads} == {
+        "handoff-projection",
+        "handoff-lend",
+        "handoff-parse",
+    }
     for job_id, step in uploads:
         with_ = step["with"]
         assert with_["retention-days"] == 1, job_id

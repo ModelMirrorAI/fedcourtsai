@@ -8895,9 +8895,7 @@ def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
         corpus.connect_maintenance(db_path, apply=apply) as conn,
         # The walk-only re-read takes an empty slice and reads no docket, so
         # it lends from an empty book and builds no link-source client.
-        _backfill_lending_client(
-            cfg, link_class, LinkBook() if max_cases == 0 else None
-        ) as client,
+        _backfill_lending_client(cfg, link_class, LinkBook() if max_cases == 0 else None) as client,
     ):
         result = backfill_documents(
             conn,
