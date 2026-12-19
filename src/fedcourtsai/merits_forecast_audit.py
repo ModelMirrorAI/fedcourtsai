@@ -292,14 +292,18 @@ class CoherenceRow:
 class ProcessCoherenceRow:
     """One predictor's cells under one process label, every moment pooled.
 
-    The windows differ in the cases and moments they hold, which ``moments``
-    states: a difference between two rows describes the windows and tests
-    nothing.
+    A row groups by the stamp's label, so it holds counted and uncounted cells
+    alike unless the audit ran counted-only; ``counted`` says how many count.
+    The labels differ in the cases and moments they hold, which ``cases`` and
+    ``moments`` state: a difference between two rows describes those cells and
+    tests nothing.
     """
 
     predictor_id: str
     process_label: str
     cells: int
+    counted: int
+    cases: int
     moments: dict[str, int]
     probability_against_label: int
     granted_against_label: int
@@ -869,6 +873,8 @@ def coherence_by_process(cells: Sequence[AuditCell]) -> list[ProcessCoherenceRow
                 predictor_id=predictor_id,
                 process_label=label,
                 cells=len(group),
+                counted=sum(1 for cell in group if cell.counted),
+                cases=len({cell.case_id for cell in group}),
                 moments=dict(sorted(by_moment.items(), key=lambda item: order[item[0]])),
                 probability_against_label=counts["probability against label"],
                 granted_against_label=counts["granted against label"],
@@ -1630,9 +1636,12 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
         ),
     )
     lines += [
-        "The same counts per predictor and process label, every moment pooled. The windows "
-        + "hold different cases and moments, which the moments column states, so a difference "
-        + "between two rows describes the windows and tests nothing.",
+        "The same counts per predictor and process label, every moment pooled. A label's row "
+        + "holds every audited cell stamped with it, and the counted column says how many of "
+        + "them the counting rule counts: a reading by counting window is this table from a "
+        + "`--counted-only` run. The labels hold different cases and moments, and one case "
+        + "forecast at two moments can sit under two labels, so a difference between two rows "
+        + "describes those cells and tests nothing.",
         "",
     ]
     lines += _table(
@@ -1640,6 +1649,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
             "predictor",
             "process",
             "cells",
+            "counted",
+            "cases",
             "moments",
             "P against label",
             "granted against label",
@@ -1654,6 +1665,8 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                 row.predictor_id,
                 row.process_label,
                 row.cells,
+                row.counted,
+                row.cases,
                 ", ".join(f"{moment} x{count}" for moment, count in row.moments.items()),
                 row.probability_against_label,
                 row.granted_against_label,

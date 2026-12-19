@@ -274,15 +274,21 @@ def test_coherence_is_cut_by_process_label(tmp_path: Path) -> None:
     rows = {(row.predictor_id, row.process_label): row for row in audit.coherence_by_process}
     assert list(rows) == [("alpha", "unstamped"), ("alpha", stamp.label), ("beta", "unstamped")]
     stamped = rows[("alpha", stamp.label)]
-    assert (stamped.cells, stamped.moments) == (2, {"grant": 2})
+    assert (stamped.cells, stamped.counted, stamped.cases) == (2, 2, 2)
+    assert stamped.moments == {"grant": 2}
+    assert rows[("alpha", "unstamped")].counted == 0
     assert (stamped.unanimous, stamped.bloc_coalition) == (1, 1)
     assert stamped.probability_against_label == 1
     assert rows[("alpha", "unstamped")].unanimous == 0
     # The cut regroups the moment cut's cells and drops none.
     assert sum(row.cells for row in rows.values()) == sum(row.cells for row in audit.coherence)
-    assert f"| alpha | {stamp.label} | 2 | grant x2 |" in render_merits_forecast_audit_markdown(
-        audit
-    )
+    row = f"| alpha | {stamp.label} | 2 | 2 | 2 | grant x2 | 1 | 0 | 0 | 0 | 0 | 1 of 2 | 1 of 2 |"
+    assert row in render_merits_forecast_audit_markdown(audit)
+    counted = _audit(tmp_path, counted_only=True)
+    assert [(r.predictor_id, r.process_label) for r in counted.coherence_by_process] == [
+        ("alpha", stamp.label)
+    ]
+    assert audit.as_json()["coherence_by_process"][0]["process_label"] == "unstamped"
 
 
 def test_only_the_latest_forward_run_is_audited(tmp_path: Path) -> None:
