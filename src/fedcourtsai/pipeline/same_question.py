@@ -81,9 +81,10 @@ corpus as it stands.
 
 :func:`similar_cell_lists` builds one :class:`SimilarQuestionList` per
 merits-stage cell; provisioning stages it as ``record/similar-questions.json``
-for a forward cell once :data:`fedcourtsai.provision.SIMILAR_QUESTION_WITHHELD`
-is cleared, which it is not: no prompt names the file, and no harness boundary
-dates the cells that would read it.
+for a forward cell unless :data:`fedcourtsai.provision.SIMILAR_QUESTION_WITHHELD`
+is set. The predict prompt names the file, and the ``similar-question-list``
+harness boundary dates the cells that read it. :func:`round_lists` builds a
+round's lists of both kinds over one index per month.
 """
 
 from __future__ import annotations
@@ -593,6 +594,42 @@ def similar_cell_lists(
             ),
         )
     return [out[position] for position in range(len(given))]
+
+
+def round_lists(
+    frame: QuestionFrame,
+    cert_cells: Iterable[CellCutoff],
+    merits_cells: Iterable[CellCutoff],
+) -> SameQuestionLists:
+    """A round's lists of both kinds, each in the order its cells were given.
+
+    What :func:`cell_lists` and :func:`similar_cell_lists` return for the same
+    cells. The two are walked one month at a time together, so a month that
+    holds a cert cell's cutoff and a merits cell's builds its index once
+    (:meth:`QuestionFrame.index` keeps the last month's alone).
+    """
+    cert = list(cert_cells)
+    merits = list(merits_cells)
+    lists: dict[int, SameQuestionList] = {}
+    similar: dict[int, SimilarQuestionList] = {}
+    months = sorted({cell.cutoff.replace(day=1) for cell in (*cert, *merits)})
+    for month in months:
+        cert_here = [i for i, cell in enumerate(cert) if cell.cutoff.replace(day=1) == month]
+        merits_here = [i for i, cell in enumerate(merits) if cell.cutoff.replace(day=1) == month]
+        lists.update(
+            zip(cert_here, cell_lists(frame, [cert[i] for i in cert_here]).lists, strict=True)
+        )
+        similar.update(
+            zip(
+                merits_here,
+                similar_cell_lists(frame, [merits[i] for i in merits_here]),
+                strict=True,
+            )
+        )
+    return SameQuestionLists(
+        lists=[lists[i] for i in range(len(cert))],
+        similar=[similar[i] for i in range(len(merits))],
+    )
 
 
 #: The scores the census counts neighbours at.

@@ -1,0 +1,219 @@
+{
+  "actor_id": "codex-judge",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "50a61edb1f8eee37",
+      "query": "text((await tools.exec_command({cmd:'cat .github/prompts/evaluate.md'})).output)",
+      "result_capture": "captured",
+      "result_digest": "735f69b6dd8693df",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:27.277Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "783cb7ca1477c4d4",
+      "query": "{cmd:'cat .github/prompts/evaluate.md'}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:27.277Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "242c70579c88072a",
+      "query": "store('sh',`async (cmd, max_output_tokens=12500)=>{const r=await tools.exec_command({cmd,max_output_tokens});text(r.output)}`);await eval(load('sh'))(\"sed -n '318,827p' .github/prompts/evaluate.md\")",
+      "result_capture": "captured",
+      "result_digest": "ca3acf5e1401e20c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:29.818Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "c725a467190e7932",
+      "query": "{cmd,max_output_tokens}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:29.818Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "fdc8f3619b51c5e7",
+      "query": "await eval(load('sh'))(\"sed -n '304,319p' .github/prompts/evaluate.md; cat schemas/evaluation.schema.json schemas/agent_tooling.schema.json\")",
+      "result_capture": "captured",
+      "result_digest": "5fec1c2544fd947f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:31.574Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8326272f557ee226",
+      "query": "await eval(load('sh'))(`sed -n '325,565p' schemas/evaluation.schema.json; python3 -B -c 'import jsonschema'`)",
+      "result_capture": "captured",
+      "result_digest": "55f9e307e4dace8e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:33.582Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8f27ffe9f884f195",
+      "query": "await eval(load('sh'))(`sed -n '565,626p' schemas/evaluation.schema.json`);store('case',`cd data/cases/scotus/9526000857 && `);await eval(load('sh'))(load('case')+`cat events/evt-motion-disposition/{event.yaml,outcome.json}; ls -la record/blinded/; wc -c record/blinded/*/*`)",
+      "result_capture": "captured",
+      "result_digest": "4b5c3779a7e2831d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:36.009Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "71e6819bdaf5c048",
+      "query": "await eval(load('sh'))(load('case')+`for d in record/blinded/*; do cat \"$d\"/{prediction.json,reasoning.md}; done`)",
+      "result_capture": "captured",
+      "result_digest": "417250624171c1b4",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:37.899Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "066a7a939b5a441e",
+      "query": "await eval(load('sh'))(load('case')+`for d in record/blinded/*; do echo \"$d\"; cat \"$d\"/predicted_reasoning.md; done; ls -la record; find record -path record/blinded -prune -o -type f -printf '%p %s\\\\n'; cat record/context.json`)",
+      "result_capture": "captured",
+      "result_digest": "b562ba8e8b354012",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:40.162Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ff0657643a38203a",
+      "query": "await eval(load('sh'))(load('case')+`cat record/snapshots/2026-12-18.json record/documents/documents.json; sed -n '1,330p' record/documents/application.txt; cat record/blinded/*/retrieval.md; head -c 1300 record/blinded/codex-baseline/retrieval_log.json`)",
+      "result_capture": "captured",
+      "result_digest": "566e906c7997a197",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:42.372Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "bf94566c70425c44",
+      "query": "await eval(load('sh'))(load(\"case\")+`python3 -B - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('record/blinded').glob('*/retrieval_log.json')):\n d=json.loads(p.read_text())\n calls=d.pop(\"calls\")\n print(d,len(calls))\n for c in calls:\n  print(c['timestamp'][11:19],c['tool'],c['result_capture'],c['result_status'],c['retrieved_doc_date'], c['query'])\nPY`)",
+      "result_capture": "captured",
+      "result_digest": "ae4e378822aa8b85",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:45.133Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "9d8224d62f451830",
+      "query": "await eval(load(\"sh\"))(`grep -A 46 '## The interim docket' metrics/statpack.md | head -48; grep -inE 'exten|service|June|eviction|execution|indigen|pauper|11/30/26' data/cases/scotus/9526000857/record/documents/application.txt | tail -66; date -u`)",
+      "result_capture": "captured",
+      "result_digest": "7e5130beb47243c1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:48.525Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "5002d538b99a606d",
+      "query": "await eval(load(\"sh\"))(load(\"case\")+`sed -n '885,1005p' record/documents/application.txt; cd ../../../..; python3 -B - <<'PY'\nimport json\nt=json.load(open(\"metrics/statpack.json\"))[\"interim\"][\"terms\"]\nfor r in t:\n if 2016<=r[\"term\"]<2026: print(r[\"term\"],r[\"finer_resolved\"],r[\"finer_granted\"],r['finer_unread'])\nPY`)",
+      "result_capture": "captured",
+      "result_digest": "0523d42b276d7710",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:46:53.372Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "57609b366341d1a5",
+      "query": "await eval(load(\"sh\"))(`cat schemas/agent_flags.schema.json; grep -nE 'SJC-13984|SJC-13894|SJC-13902|SJC-13905' data/cases/scotus/9526000857/record/documents/application.txt | head -30`)",
+      "result_capture": "captured",
+      "result_digest": "6697e3a1497eeca6",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:47:01.405Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "1e1288cc9824ce54",
+      "query": "await eval(load(\"sh\"))(`python3 -B - <<'PY'\nfrom pathlib import Path\nfrom datetime import datetime, timezone\nfrom decimal import Decimal\nimport json\nimport jsonschema\n\ncase='scotus/9526000857'\nevent='evt-motion-disposition'\nactor='codex-judge'\nrun='20261219T154340Z'\nroot=Path('data/cases')/case\nstaged=root/'record'/'blinded'\nbase=root/'events'/event\nout=base/'evaluations'/actor\noutcome=json.loads((base/'outcome.json').read_text())\nassert outcome['interim_reading']=='denied' and outcome['interim_",
+      "result_capture": "captured",
+      "result_digest": "cf126f19232924ab",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:47:52.872Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "07893eef2e68a945",
+      "query": "await eval(load('sh'))(`python3 -B - <<'PY'\nimport json, jsonschema, math\nfrom pathlib import Path\nread=lambda p:json.loads(p.read_text())\ncase=Path('data/cases/scotus/9526000857')\nevent=case/'events/evt-motion-disposition'\nout=event/'evaluations/codex-judge'\nrun='20261219T154340Z'\ny=read(event/'outcome.json')['interim_granted']\nexpected={out/run/f for f in ('retrieval.md','flags.json','tooling.json')}\nfor p in sorted((case/'record/blinded').iterdir()):\n    pred=read(p/'prediction.json')\n    d=o",
+      "result_capture": "captured",
+      "result_digest": "d581efe2bb8ccd6d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-19T15:48:00.268Z",
+      "tool": "exec"
+    }
+  ],
+  "case_id": "scotus/9526000857",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 0,
+    "queries_ok": 0
+  },
+  "engine": "codex",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": null,
+  "result_capture_coverage": 0.875,
+  "role": "evaluator",
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

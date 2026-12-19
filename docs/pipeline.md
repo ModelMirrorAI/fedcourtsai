@@ -3984,10 +3984,12 @@ each cell job deletes the round's file once provisioning has read it, so an
 agent reads only what was staged for it.
 A forward cert cell gets its own list as `record/same-question.json`; the
 harness boundary `cert-same-question-list` dates the cells that read it.
-The same file would carry each merits-stage cell's **similar-question list**
-of decided cases, staged as `record/similar-questions.json`; that list is held
-back (`provision.SIMILAR_QUESTION_WITHHELD`), so the plan builds none and no
-cell is given one.
+The same file carries each merits-stage cell's **similar-question list** of
+decided cases, read from the same month's index as the cert lists
+(`same_question.round_lists`) and staged for a forward merits cell as
+`record/similar-questions.json`; the harness boundary `similar-question-list`
+dates the cells that read it. `provision.SIMILAR_QUESTION_WITHHELD` holds the
+list back where set: the plan then builds none and no cell is given one.
 
 ### The evaluate cell grades blind
 

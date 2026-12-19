@@ -63,12 +63,12 @@ _V26 = datetime(2026, 12, 8, 0, 43, 44, tzinfo=UTC)
 _V27 = datetime(2026, 12, 10, 23, 42, 0, tzinfo=UTC)
 _V28 = datetime(2026, 12, 15, 22, 41, 10, tzinfo=UTC)
 _AI_WATCHLIST_V2 = datetime(2026, 12, 17, 4, 39, 26, tzinfo=UTC)
+_V29 = datetime(2026, 12, 18, 23, 38, 29, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# proc-v29 replaces the three SCOTUS predictor blessings (two carried from
-# proc-v27, one from proc-v28) with its own pending three, which bless nothing
-# until the carrying merge stamps them, so the carried map holds the SCOTUS
-# docket's three judges and the slice's six.
+# proc-v30 replaces proc-v29's three SCOTUS predictor blessings with its own
+# pending three, which bless nothing until the carrying merge stamps them, so
+# the carried map holds the SCOTUS docket's three judges and the slice's six.
 GOLDEN_DIGESTS: dict[str, datetime] = {
     "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": _V28,
     "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": _V28,
@@ -463,6 +463,7 @@ GOLDEN_WINDOWS = (
         digest="sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
         predictor_id="claude-baseline",
         opens=_V27,
+        closes=_V29,
     ),
     CountingWindow(
         label="proc-v27",
@@ -476,18 +477,38 @@ GOLDEN_WINDOWS = (
         digest="sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
         predictor_id="gemini-baseline",
         opens=_V27,
+        closes=_V29,
     ),
     CountingWindow(
         label="proc-v28",
         digest="sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
         predictor_id="codex-baseline",
         opens=_V28,
+        closes=_V29,
     ),
     CountingWindow(
         label="ai-watchlist-v2",
         digest="sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192",
         predictor_id="codex-trial",
         opens=_AI_WATCHLIST_V2,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
+        predictor_id="claude-baseline",
+        opens=_V29,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
+        predictor_id="codex-baseline",
+        opens=_V29,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
+        predictor_id="gemini-baseline",
+        opens=_V29,
     ),
 )
 
@@ -578,14 +599,17 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": (
         "proc-v28",
         "proc-v29",
+        "proc-v30",
     ),
     "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": (
         "proc-v28",
         "proc-v29",
+        "proc-v30",
     ),
     "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": (
         "proc-v28",
         "proc-v29",
+        "proc-v30",
     ),
     "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": ("ai-watchlist-v2",),
     "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": ("ai-watchlist-v2",),
@@ -792,6 +816,7 @@ _GOLDEN_MERGES = frozenset(
         "6dfeff0042541dc80a692927643d7feef658fa19",
         "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "5638148c74478a48953c3263ebae07db01b7c010",
+        "faaf6b93ccc84cc6e2659ba909473d6528b20f4e",
     }
 )
 
@@ -825,9 +850,9 @@ def test_the_bless_map_reproduces_its_golden_values_in_order() -> None:
 
 
 def test_the_counting_instant_reproduces_its_golden_value() -> None:
-    assert counting_instant(_as_the_goldens_know_it()) == _V28
+    assert counting_instant(_as_the_goldens_know_it()) == _V29
     assert FROZEN_SINCE is not None and FROZEN_SINCE.tzinfo is UTC
-    assert FROZEN_SINCE >= _V28
+    assert FROZEN_SINCE >= _V29
 
 
 def test_the_counting_windows_reproduce_their_golden_values_in_order() -> None:

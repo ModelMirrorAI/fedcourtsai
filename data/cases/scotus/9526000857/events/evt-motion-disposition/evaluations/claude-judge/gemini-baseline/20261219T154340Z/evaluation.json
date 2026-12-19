@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se application to stay Massachusetts SJC orders dismissing appeals for want of proof of service; denied by the Circuit Justice alone without a response, referral, amicus or writing. Stakes are real for the applicant (housing) but confined to her; no question of wider legal reach."
+  },
+  "brier_score": 9e-06,
+  "brier_skill_score": 0.9993389167899408,
+  "case_id": "scotus/9526000857",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": 0.013605019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.002,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013605019934335404,
+    "total": 0.013605019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-19T15:48:44.670841Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-12-15, event resolved 2026-12-18). Scanned the retrieval log and prose for this application's own disposition: no retrieved_doc_date on or after 2026-12-18, no query for the 26A857 docket or its disposing order, and the reasoning treats the application as pending. Lookups were the committed statpack, era-scoped corpus queries (returning unrelated OT2026 rows decided on or before 2026-12-14), and CourtListener searches for the SJC opinion below and the applicant's earlier D. Mass. suit (terminated 2025-02-20). All call rows are outcome_only, so they are graded on their queries; none targets the 26A857 docket or its disposition. The candidate's own note that the application appendix carries an 11/30/2026 printout footer and a 2026-12-14 posting stamp describes paper-docketing lag, earlier than the resolution, read from provisioned input.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, interim_granted 0, writing_roles null; docket entry Dec 18 2026 'Application (26A857) denied by Justice Jackson.'",
+        "claim": "The application will be denied by a summary one-line order with no separate writing or in-chambers opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.referred_to_court false; the denial entry is by Justice Jackson.",
+        "claim": "Justice Jackson will act alone in chambers rather than refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.response_requested false.",
+        "claim": "Justice Jackson will not request a response from the respondents.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.amicus_briefs 0.",
+        "claim": "No amicus submissions will be filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket dates the application Nov 21 2026 and the denial Dec 18 2026, 27 days later. (Measured from the 2026-12-14 posting stamp in the document URL the denial came in four days, but the document's own reference point is the Nov 21 docket entry.)",
+        "claim": "The denial will be entered within several days to two weeks of docketing.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261215T030632Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v29",
+    "pipeline_sha": "b39658927677ec4e11b8d8a3aa4c5a271a626d0b",
+    "stamped_at": "2026-12-19T15:48:44.670841Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

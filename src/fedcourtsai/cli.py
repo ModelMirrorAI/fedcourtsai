@@ -9948,10 +9948,10 @@ def same_question_lists_cmd(
     serves every cell (`pipeline/same_question.py`). Writes the lists file
     `provision-snapshot --same-question-file` stages from, and echoes counts
     only. A merits-stage cell (`provision.carries_similar_question`) gets its
-    similar-question list of decided cases in the same file, cut the same way,
-    unless that list is held back (`provision.SIMILAR_QUESTION_WITHHELD`), as it
-    is: then none is built. A matrix that cannot be read exits 2, a missing
-    corpus 1.
+    similar-question list of decided cases in the same file, cut the same way
+    and read from the same month's index, unless that list is held back
+    (`provision.SIMILAR_QUESTION_WITHHELD`): then none is built. A matrix that
+    cannot be read exits 2, a missing corpus 1.
     """
     try:
         day = date.fromisoformat(today) if today else datetime.now(UTC).date()
@@ -9995,15 +9995,10 @@ def same_question_lists_cmd(
                 )
             )
         petitions = same_question.read_petitions(conn) if cells else []
-    frame = same_question.QuestionFrame(petitions)
-    lists = same_question.cell_lists(
-        frame, [cell for cell in cells if provision.carries_same_question(cell.event_id)]
-    )
-    lists = SameQuestionLists(
-        lists=lists.lists,
-        similar=same_question.similar_cell_lists(
-            frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
-        ),
+    lists = same_question.round_lists(
+        same_question.QuestionFrame(petitions),
+        [cell for cell in cells if provision.carries_same_question(cell.event_id)],
+        [cell for cell in cells if provision.carries_similar_question(cell.event_id)],
     )
     write_raw_json(out, lists.model_dump(mode="json"))
     listed = [item for item in lists.lists if item.petitions is not None]
@@ -25841,8 +25836,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
         Path | None,
         typer.Option(
             help="The round's same-question lists (`fedcourts same-question-lists`); a "
-            "forward cert cell's own list is staged as record/same-question.json once "
-            "the list is no longer held back.",
+            "forward cert cell's own list is staged as record/same-question.json and a "
+            "forward merits cell's as record/similar-questions.json, unless held back.",
         ),
     ] = None,
     corpus_backend: CorpusBackendOption = "",
