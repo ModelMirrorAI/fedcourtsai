@@ -289,6 +289,28 @@ class CoherenceRow:
 
 
 @dataclass(frozen=True)
+class ProcessCoherenceRow:
+    """One predictor's cells under one process label, every moment pooled.
+
+    The windows differ in the cases and moments they hold, which ``moments``
+    states: a difference between two rows describes the windows and tests
+    nothing.
+    """
+
+    predictor_id: str
+    process_label: str
+    cells: int
+    moments: dict[str, int]
+    probability_against_label: int
+    granted_against_label: int
+    no_majority: int
+    bench_not_full: int
+    cert_vocabulary: int
+    unanimous: int
+    bloc_coalition: int
+
+
+@dataclass(frozen=True)
 class CellRef:
     """A cell named in a list: identifiers and the fields the list is about."""
 
@@ -475,6 +497,7 @@ class MeritsForecastAudit:
     timing: list[TimingRow]
     levels: list[LevelRow]
     coherence: list[CoherenceRow]
+    coherence_by_process: list[ProcessCoherenceRow]
     incoherent_cells: list[CellRef]
     movement: list[MovementRow]
     directions: list[DirectionRow]
@@ -825,6 +848,38 @@ def coherence(cells: Sequence[AuditCell]) -> tuple[list[CoherenceRow], list[Cell
             )
         )
     return rows, listed
+
+
+def coherence_by_process(cells: Sequence[AuditCell]) -> list[ProcessCoherenceRow]:
+    """The coherence counts per predictor and process label, moments pooled."""
+    order = {str(spec.moment): spec.ordinal for spec in _merits_moments()}
+    grouped: dict[tuple[str, str], list[AuditCell]] = defaultdict(list)
+    for cell in cells:
+        grouped[(cell.predictor_id, cell.process_label or "unstamped")].append(cell)
+    rows: list[ProcessCoherenceRow] = []
+    for (predictor_id, label), group in sorted(
+        grouped.items(), key=lambda item: (item[0][0], _process_order(item[0][1]))
+    ):
+        counts: Counter[str] = Counter()
+        for cell in group:
+            counts.update(_findings(cell))
+        by_moment = Counter(cell.moment for cell in group)
+        rows.append(
+            ProcessCoherenceRow(
+                predictor_id=predictor_id,
+                process_label=label,
+                cells=len(group),
+                moments=dict(sorted(by_moment.items(), key=lambda item: order[item[0]])),
+                probability_against_label=counts["probability against label"],
+                granted_against_label=counts["granted against label"],
+                no_majority=counts["no majority"],
+                bench_not_full=counts["bench not full"],
+                cert_vocabulary=counts["cert vocabulary"],
+                unanimous=sum(1 for cell in group if cell.unanimous),
+                bloc_coalition=sum(1 for cell in group if cell.bloc_coalition),
+            )
+        )
+    return rows
 
 
 def _confidence(cell: AuditCell) -> float:
@@ -1362,6 +1417,7 @@ def build_merits_forecast_audit(
         timing=timing(cells),
         levels=levels(cells),
         coherence=coherence_rows,
+        coherence_by_process=coherence_by_process(cells),
         incoherent_cells=incoherent,
         movement=movement_rows,
         directions=directions,
@@ -1571,6 +1627,43 @@ def render_merits_forecast_audit_markdown(audit: MeritsForecastAudit) -> str:
                 ", ".join(f"{split} x{count}" for split, count in row.splits.items()),
             )
             for row in audit.coherence
+        ),
+    )
+    lines += [
+        "The same counts per predictor and process label, every moment pooled. The windows "
+        + "hold different cases and moments, which the moments column states, so a difference "
+        + "between two rows describes the windows and tests nothing.",
+        "",
+    ]
+    lines += _table(
+        (
+            "predictor",
+            "process",
+            "cells",
+            "moments",
+            "P against label",
+            "granted against label",
+            "no majority",
+            "bench not full",
+            "cert vocabulary",
+            "unanimous",
+            "bloc coalition",
+        ),
+        (
+            (
+                row.predictor_id,
+                row.process_label,
+                row.cells,
+                ", ".join(f"{moment} x{count}" for moment, count in row.moments.items()),
+                row.probability_against_label,
+                row.granted_against_label,
+                row.no_majority,
+                row.bench_not_full,
+                row.cert_vocabulary,
+                _share(row.unanimous, row.cells),
+                _share(row.bloc_coalition, row.cells),
+            )
+            for row in audit.coherence_by_process
         ),
     )
     if audit.incoherent_cells:

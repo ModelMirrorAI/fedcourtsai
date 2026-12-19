@@ -258,6 +258,33 @@ def test_predicted_unanimity_is_counted_with_its_confidence(tmp_path: Path) -> N
     assert audit.incoherent_cells == []
 
 
+def test_coherence_is_cut_by_process_label(tmp_path: Path) -> None:
+    _open(tmp_path, 1, GRANT, date(2025, 11, 3))
+    _open(tmp_path, 2, GRANT, date(2025, 11, 3))
+    _open(tmp_path, 3, GRANT, date(2025, 11, 3))
+    stamp = frozen_stamp()
+    run_id = stamp.stamped_at.strftime("%Y%m%dT%H%M%SZ")
+    _predict(tmp_path, 1, "alpha", 0.90, votes=(9, 0), process_version=stamp, run_id=run_id)
+    _predict(tmp_path, 2, "alpha", 0.30, process_version=stamp, run_id=run_id)
+    _predict(tmp_path, 3, "alpha", 0.72)
+    _predict(tmp_path, 3, "beta", 0.72)
+
+    audit = _audit(tmp_path)
+
+    rows = {(row.predictor_id, row.process_label): row for row in audit.coherence_by_process}
+    assert list(rows) == [("alpha", "unstamped"), ("alpha", stamp.label), ("beta", "unstamped")]
+    stamped = rows[("alpha", stamp.label)]
+    assert (stamped.cells, stamped.moments) == (2, {"grant": 2})
+    assert (stamped.unanimous, stamped.bloc_coalition) == (1, 1)
+    assert stamped.probability_against_label == 1
+    assert rows[("alpha", "unstamped")].unanimous == 0
+    # The cut regroups the moment cut's cells and drops none.
+    assert sum(row.cells for row in rows.values()) == sum(row.cells for row in audit.coherence)
+    assert f"| alpha | {stamp.label} | 2 | grant x2 |" in render_merits_forecast_audit_markdown(
+        audit
+    )
+
+
 def test_only_the_latest_forward_run_is_audited(tmp_path: Path) -> None:
     _open(tmp_path, 1, GRANT, date(2025, 11, 3))
     _predict(tmp_path, 1, "alpha", 0.10, run_id="20251104T000000Z")
