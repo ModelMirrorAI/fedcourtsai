@@ -22,8 +22,10 @@ from fedcourtsai.pipeline.same_question import (
     Petition,
     QuestionFrame,
     QuestionIndex,
+    cell_lists,
     decided_before,
     read_merits_population,
+    round_lists,
     similar_cell_lists,
     similar_census,
     similar_decided_cases,
@@ -204,6 +206,41 @@ def test_each_merits_cell_gets_its_list_at_its_own_cutoff() -> None:
     assert absent.cases is None
 
 
+def test_a_round_builds_each_months_index_once_for_both_lists(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def frame() -> QuestionFrame:
+        return QuestionFrame(list(_fixture().petitions.values()), max_df_share=1.0)
+
+    cert = [
+        CellCutoff("scotus/1", CERT_EVENT, date(2025, 7, 15)),
+        CellCutoff("scotus/5", CERT_EVENT, date(2025, 6, 3)),
+    ]
+    merits = [
+        CellCutoff("scotus/1", MERITS_EVENT, date(2025, 6, 21)),
+        CellCutoff("scotus/1", MERITS_EVENT, date(2025, 7, 2)),
+        CellCutoff("scotus/9", MERITS_EVENT, date(2025, 8, 2)),
+    ]
+    one = frame()
+    apart = (cell_lists(one, cert).lists, similar_cell_lists(one, merits))
+    built: list[int] = []
+    build = QuestionFrame.index
+
+    def counted(self: QuestionFrame, cutoff: date) -> QuestionIndex:
+        before = self._last
+        index = build(self, cutoff)
+        if self._last is not before:
+            built.append(1)
+        return index
+
+    monkeypatch.setattr(QuestionFrame, "index", counted)
+    together = round_lists(frame(), cert, merits)
+    # Three months hold a cutoff, two of them one of each kind.
+    assert len(built) == 3
+    assert (together.lists, together.similar) == apart
+    assert together.similar[1].cases
+
+
 def test_the_census_counts_each_cut_over_the_pending_cases() -> None:
     index = _fixture()
     population = MeritsPopulation(judged=7, pending=("scotus/1", "scotus/5", "scotus/9"))
@@ -215,10 +252,10 @@ def test_the_census_counts_each_cut_over_the_pending_cases() -> None:
     assert (census.best[0].docket_number, census.best[0].best) == ("24-1", "24-2")
 
 
-def test_the_list_is_held_back_from_every_cell() -> None:
-    # Offering the list is an input change: it waits for the re-bless whose
-    # prompt names the file and whose harness boundary dates the cells.
-    assert provision.SIMILAR_QUESTION_WITHHELD is True
+def test_the_list_goes_to_merits_cells_alone() -> None:
+    # Offering the list is an input change: the predict prompt names the file
+    # and the `similar-question-list` harness boundary dates the cells.
+    assert provision.SIMILAR_QUESTION_WITHHELD is False
     assert provision.carries_similar_question(MERITS_EVENT)
     assert not provision.carries_similar_question(CERT_EVENT)
     assert not provision.carries_similar_question("evt-order-1")
@@ -252,6 +289,7 @@ def test_a_cell_reads_its_list_only_while_not_held_back(
     def read(case: str = "scotus/1", at: date | None = cutoff, mode: str = "forward") -> object:
         return _read_similar_question(path, case, MERITS_EVENT, cutoff=at, mode=mode)
 
+    monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", True)
     assert read() is None
     monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", False)
     assert read() == _lists(cutoff).similar[0]
@@ -285,6 +323,7 @@ def test_the_record_carries_the_list_only_while_not_held_back(
         dropped_documents=0,
     )
     listed = _lists(date(2026, 1, 26)).similar[0]
+    monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", True)
     held = provision.write_cell_record(
         paths, "scotus/1", placement, mode="forward", cutoff=None, similar_question=listed
     )
@@ -416,6 +455,7 @@ def test_the_lists_command_builds_a_merits_list_only_once_released(
     out = tmp_path / "lists.json"
     args = ["same-question-lists", "--matrix-file", str(_matrix(tmp_path)), "--out", str(out)]
     args += ["--today", "2026-12-01"]
+    monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", True)
     held = runner.invoke(app, args)
     assert held.exit_code == 0, held.output
     assert SameQuestionLists.model_validate_json(out.read_bytes()).similar == []
@@ -468,6 +508,7 @@ def test_the_cascade_reads_a_list_only_once_released(
             {MERITS_EVENT: mode},
         )[1]
 
+    monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", True)
     assert lists("forward") == {}
     monkeypatch.setattr(provision, "SIMILAR_QUESTION_WITHHELD", False)
     assert lists("replay") == {}

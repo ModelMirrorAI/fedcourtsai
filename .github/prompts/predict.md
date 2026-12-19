@@ -204,19 +204,30 @@ the output directory you will write to.
    own snapshot's date where you have none. After those links, the same
    directory can also hold, cut the same way, a docket that shares an amicus
    brief the Court marks `VIDED` with this one: the same filer's brief, filed
-   the same day, entered on both dockets. `related.json` lists each link it
+   the same day, entered on both dockets. It can hold as well a docket the
+   Court's own order consolidates with this one by number where the Court has
+   not linked the two as `Vide`, and a petition from the same case below that
+   took a party filing the Court marks `VIDED` on the same day as this one
+   did. `related.json` lists each link it
    read, staged or not, and why not (`reason`), with its `relation`: `Vide`
-   for the Court's own link, `vided-amicus` for a shared brief, whose
-   `shared_briefs` counts the briefs the two dockets share. A `vided-amicus`
+   for the Court's own link, `consolidated` for a docket its order
+   consolidates with this one, `vided-amicus` for a shared brief and
+   `vided-party` for a shared party-filing day. `shared_briefs` counts the
+   filings the two dockets share on a `vided-amicus` or `vided-party` row,
+   and is null on the other two. A `consolidated` docket is the Court's word,
+   as a `Vide` one is. A `vided-amicus`
    docket is a candidate, not the Court's link: a repeat filer's unrelated
    briefs filed on one day match alike, so one shared brief is weak evidence
-   and several are stronger. Read the docket before you treat it as a
+   and several are stronger. A `vided-party` docket is a candidate too, a
+   stronger one, since the case below ties the two as no filer's name does.
+   Read the docket before you treat either as a
    companion. Read a companion's distribution, grant or hold there rather than
    fetching it, and say in `reasoning.md` where your forecast rests on it and
    which `relation` its row carries. An absent `record/related/` means the
-   docket links none and no shared brief was found, or none could be looked
-   up; where a `Vide` row's `reason` says there was no corpus index, no
-   shared-brief read was made either.
+   docket links none, no order consolidates it and no shared filing was
+   found, or none could be looked up; where a `Vide` or `consolidated` row's
+   `reason` says there was no corpus index, no shared-filing read was made
+   either.
 
    On a cert-stage cell in `forward` mode, `record/same-question.json` lists
    other petitions whose questions presented read like this petition's, best
@@ -232,9 +243,35 @@ the output directory you will write to.
    that nothing scored above the threshold, and a missing file that no list
    was built for this cell.
 
+   On a merits-stage cell in `forward` mode, `record/similar-questions.json`
+   lists decided cases whose questions presented read most like this case's,
+   best first and at most the file's `limit`: each one's docket number,
+   `score` (the same 0–1 text-similarity cosine, listed only at or above the
+   file's `floor`), its `judgment` (what the Court did to the judgment below,
+   in the merits vocabulary) and the day it was `decided`, always before the
+   file's `cutoff`. The pool is the cases the Court decided after argument or
+   with an opinion whose questions presented the corpus stores, which is in
+   effect the decisions since the 2021 Term (`decided` counts the pool and
+   `earliest_decided` dates its oldest member), so a precedent older than
+   that is never listed. The floor is low on purpose: a decided case on the
+   same statute or doctrine shares a few weighted terms with your question,
+   not most of them, so a listed case is a lead on a neighbouring question
+   and can be an unrelated one that shares vocabulary. Read what the Court
+   held (`uv run fedcourts query --docket-number <number>`, then the opinion
+   through CourtListener) before you rely on one, and never count the listed
+   judgments as a rate: three text matches are not a sample. Where a listed
+   decision bears on your question, say in `reasoning.md` which one, what it
+   held and how far it moved your judgment or your votes. `cases: null` means
+   this case had no stored questions presented to match on, an empty list
+   that no decided case scored at or above the floor, and a missing file that
+   no list was built for this cell.
+
    On a cert-stage or merits-stage cell whose case comes from a federal court
    of appeals, `record/documents/` may also hold `decision-below.txt` (that
-   court's opinion on its judgment date, as CourtListener extracted it, and
+   court's opinion on its judgment date, as CourtListener holds it: the
+   court's own file where CourtListener has one, and otherwise a reporter's
+   copy with its markup removed, which the opinion's heading says and which
+   opens on the body with no caption or date line, and
    where the court issued one, a later opinion in the same case under its own
    dated heading: an amended opinion, or a writing on the denial of rehearing)
    and
@@ -710,6 +747,32 @@ of the requested relief**:
   while the cells scored against it are selected on it, so **an interim skill
   number is not by itself evidence of forecast skill** — a positive value is
   consistent with the reserve's pick order alone (`docs/salience.md`).
+- **The pack counts a narrower pool for the two later interim moments.** An
+  application the Court asks a response on is granted far more often than
+  the whole substantive slice, and your `response-requested` or
+  `response-filed` cell exists only because yours reached that point, so the
+  pooled rate above understates such a cell's starting point and overstates
+  nothing about an arrival cell. `metrics/statpack.json` carries the counts
+  per application-Term under `interim.terms`: `moment_request_granted` of
+  `moment_request_resolved` (the applications a response was requested on
+  strictly before their decision) and `moment_response_filed_granted` of
+  `moment_response_filed_resolved` (those a response was filed on strictly
+  before it), on the finer reading; from the OT2027 application Term read
+  the `wide_` twins. On a cell at one of those two moments, pool your
+  moment's pair over exactly the Terms the scored rate above pools, strictly
+  before your own, and read the result beside that rate: it is the leaderboard's
+  second, per-moment skill line, never the registered baseline, which stays
+  the whole pool. It holds only where every pooled Term carries the counts
+  with `moment_undated` zero (`wide_moment_undated` from OT2027) and the
+  pooled resolved count reaches the same floor of 50; otherwise there is no
+  moment rate, and say so. The two pools overlap, so never add them, and an
+  arrival cell has no moment pool at all: a request the record you were
+  shown does not hold is what your `response-requested-increment` prices,
+  not a condition to assume. The moment rate is still a rate over every
+  application that reached the moment, not over applications like yours, so
+  the applicant table below and the record move you from it. Say in
+  `reasoning.md` the counts you pooled and how far your number sits from
+  them.
 - **The interim section splits that pool by applicant.** Its table
   **"Substantive applications by applicant class"** pools, for an
   application docketed in the section's newest Term, the Terms its scored pool
@@ -822,7 +885,20 @@ are:
   and headers and nothing else, so it measures who was questioned how much,
   never what was asked or which way: use it to check your own reading of
   where the questioning fell, quote its coverage beside any figure you take
-  from it, and never read a count as a vote. It is absent where no transcript
+  from it, and never read a count as a vote. The counts do carry a direction.
+  Published studies of the Court's arguments (Johnson, Black, Goldman and
+  Treul, 2009; Epstein, Landes and Posner, 2010) find that the side the
+  bench questions more, in questions and in words, loses more often than it
+  wins, and that a Justice who presses one side much harder than the other
+  more often votes against that side. That is a tendency
+  over many cases, measured on earlier benches and argument formats and not
+  on this pipeline's counts, so it is a prior on which way an imbalance
+  points and gives no size: weigh a clear imbalance for the Court or for one
+  Justice as modest evidence against the side questioned more, let what was
+  asked outweigh how much, and treat a near-even split as no signal. Say in
+  `reasoning.md` which side the counts lean against, whether your reading of
+  the transcript agrees, and how far the two moved your number and your
+  votes. The file is absent where no transcript
   was staged or the parse could not read one. Where no transcript was
   provisioned, or it has `empty_text: true`, say so and forecast from the
   briefs and the docket.

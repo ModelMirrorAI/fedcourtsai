@@ -2099,7 +2099,10 @@ strictly-prior applications that reached the same moment before their decision
 and floor of the registered pool. Read it beside `population_brier_skill_score`
 and never in place of it: the registered figure answers "better than the
 whole-slice rate", this one "better than the rate of applications that got
-this far". `moment_skill_scored` is its denominator in gradings, a subset of
+this far". A cell at either moment is told how to pool the same counts from
+the `proc-v30` prompt on, and no earlier cell was, so a moment line that
+spans that label pools cells that could anchor on its baseline with cells
+that could not. `moment_skill_scored` is its denominator in gradings, a subset of
 `skill_scored`, and `moment_skill_events_scored` the distinct events behind
 them: only cells scored on the finer reading have the line, and it is null
 where the pool refuses a rate. **Below 10 scored events the block carries the
