@@ -503,10 +503,10 @@ def _read_question_lists(
         return {}, {}
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         petitions = same_question.read_petitions(conn)
-    frame = same_question.QuestionFrame(petitions)
+    lists = same_question.round_lists(same_question.QuestionFrame(petitions), same, similar)
     return (
-        {item.event_id: item for item in same_question.cell_lists(frame, same).lists},
-        {item.event_id: item for item in same_question.similar_cell_lists(frame, similar)},
+        {item.event_id: item for item in lists.lists},
+        {item.event_id: item for item in lists.similar},
     )
 
 

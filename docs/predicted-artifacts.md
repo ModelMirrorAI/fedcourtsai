@@ -65,9 +65,9 @@ fields that mean the same thing at every stage:
   merits cell's `authorship-tally.json` is held back on the same rule
   (`provision.AUTHORSHIP_TALLY_WITHHELD`). A forward cert cell's
   `same-question.json` lists the petitions whose questions presented read like
-  its own. A merits cell's `similar-questions.json`, the decided cases whose
-  questions read most like its own, is held back as the tally is
-  (`provision.SIMILAR_QUESTION_WITHHELD`). A trial-stage cell's `trial.json` states its judge, its motion's
+  its own. A forward merits cell's `similar-questions.json` lists the decided cases whose
+  questions read most like its own, each with its judgment
+  (`provision.SIMILAR_QUESTION_WITHHELD` holds it back where set). A trial-stage cell's `trial.json` states its judge, its motion's
   briefing by docket entry, and the listed case's other dockets
   ([trial-stage.md](trial-stage.md)). `argument-features.json` is the
   deterministic parse of the transcript the cell was staged. The staged documents carry a

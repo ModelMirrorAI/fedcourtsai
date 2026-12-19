@@ -726,7 +726,6 @@ def test_proc_v29_closes_every_predictor_window_and_opens_one_for_each() -> None
     the merge stamps them.
     """
     v29 = _label_since("proc-v29")
-    live = _live_predictor_digests()
     rows = process_version._REGISTRY.windows
     by_label = {(w.label, w.predictor_id): w for w in rows}
     open_before = {"claude-baseline": "proc-v27", "codex-baseline": "proc-v28"}
@@ -736,12 +735,43 @@ def test_proc_v29_closes_every_predictor_window_and_opens_one_for_each() -> None
         assert closed.digest == digest
         assert closed.closes is not None and closed.closes.at == v29
         opened = by_label[("proc-v29", predictor)]
+        assert opened.digest == PROC_V29_PREDICTOR_DIGESTS[predictor] != closed.digest
+        assert opened.opens.at == v29
+
+
+PROC_V29_PREDICTOR_DIGESTS = {
+    "claude-baseline": "sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
+    "codex-baseline": "sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
+    "gemini-baseline": "sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
+}
+
+
+def test_proc_v30_closes_every_predictor_window_and_opens_one_for_each() -> None:
+    """proc-v30's registry shape, as the freeze record's proc-v30 entries register it.
+
+    proc-v30 tells argued cells the direction of the questioning counts and
+    later-moment interim cells their moment's pool, names a forward merits
+    cell's similar-question list, and pays five owed prompt sentences, so all
+    three SCOTUS predictor digests move and no judge's does. Each predictor's
+    proc-v29 window closes at the proc-v30 instant and a proc-v30 window opens
+    there for each live digest. Pending rows compare by their null instants
+    until the merge stamps them.
+    """
+    v30 = _label_since("proc-v30")
+    live = _live_predictor_digests()
+    rows = process_version._REGISTRY.windows
+    by_label = {(w.label, w.predictor_id): w for w in rows}
+    for predictor, digest in PROC_V29_PREDICTOR_DIGESTS.items():
+        closed = by_label[("proc-v29", predictor)]
+        assert closed.digest == digest
+        assert closed.closes is not None and closed.closes.at == v30
+        opened = by_label[("proc-v30", predictor)]
         assert opened.digest == live[predictor] != closed.digest
-        assert opened.opens.at == v29 and opened.closes is None
-    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 58
+        assert opened.opens.at == v30 and opened.closes is None
+    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 61
     # The rest are a prediction slice's: three under its first label and one
     # under its second.
-    assert len(rows) == 62
+    assert len(rows) == 65
 
 
 AI_WATCHLIST_V1_PREDICTOR_DIGESTS = {
