@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000857",
+  "run_id": "20261219T154340Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command"
+  ],
+  "helpful": [
+    "Complete staged blinded directory (prediction.json, reasoning.md, predicted_reasoning.md, retrieval.md, retrieval_log.json) alongside full 23-page application.txt and resolved 2026-12-18.json docket snapshot",
+    "Committed metrics/statpack.md and metrics/statpack.json for verifying candidates' interim-docket and applicant-class citations directly without external lookups"
+  ],
+  "gaps": [],
+  "notes": "Provisioned record and committed statpack tables were self-contained and unambiguous for grading all three blinded interim-stage forecasts."
+}

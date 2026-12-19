@@ -1,12 +1,12 @@
 {
-  "cases": 497,
+  "cases": 498,
   "cases_at_court_next_conference": 39,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 461,
+      "cases": 462,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1488,
+  "current_reads": 1491,
   "declared_no_view": 26,
   "frozen_process": {
     "digests": [
@@ -9810,12 +9810,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-17",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.85,
       "score_min": 0.72,
@@ -10592,12 +10587,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-17",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.82,
       "score_min": 0.72,
@@ -15826,12 +15816,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-17",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.8,
       "score_min": 0.55,
@@ -72448,6 +72433,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Carney",
+      "caption": "William F. Carney v. Janice Lynn Allan, as Executrix of the Estate of Mary E. Carney, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000765",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Fact-bound dispute over one debtor's family settlement agreement; unpublished decision below, no question of general importance.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261218T013606Z"
+        },
+        {
+          "big_case_rationale": "The allocation of a family home's proceeds matters to the heirs, but the challenge turns on the evidence supporting one bankruptcy settlement.",
+          "big_case_score": 0.06,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261218T013606Z"
+        },
+        {
+          "big_case_rationale": "Fact-bound private bankruptcy appeal challenging Rule 9019(a) approval of a family probate settlement, raising no circuit split or broader doctrinal stakes even if decided.",
+          "big_case_score": 0.02,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261218T013606Z"
+        }
+      ],
+      "docket_id": 9026000765,
+      "docket_number": "26-765",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-765.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Fact-bound dispute over one debtor's family settlement agreement; unpublished decision below, no question of general importance.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261218T013606Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261218T013606Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.004,
+              "run_id": "20261218T013606Z"
+            },
+            {
+              "big_case_rationale": "The allocation of a family home's proceeds matters to the heirs, but the challenge turns on the evidence supporting one bankruptcy settlement.",
+              "big_case_score": 0.06,
+              "cell_path": "data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261218T013606Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261218T013606Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261218T013606Z"
+            },
+            {
+              "big_case_rationale": "Fact-bound private bankruptcy appeal challenging Rule 9019(a) approval of a family probate settlement, raising no circuit split or broader doctrinal stakes even if decided.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261218T013606Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000765/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261218T013606Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261218T013606Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "William F. Carney v. Janice Lynn Allan, as Executrix of the Estate of Mary E. Carney, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0333,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-17",
+      "n": 3,
+      "other_party": "Janice Lynn Allan",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Carney's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Carney's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-19",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.06,
+      "score_min": 0.02,
+      "score_range": 0.04,
+      "short_caption": "Carney v. Janice Lynn Allan",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Russell",
       "caption": "Julie Russell v. Bruce Calder",
       "caption_event_id": "evt-motion-disposition",
@@ -72781,12 +72889,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-17",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.03,
       "score_min": 0.02,
@@ -74580,5 +74683,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1453
+  "scored_reads": 1456
 }

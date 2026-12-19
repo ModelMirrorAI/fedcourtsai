@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.01,
+    "notes": "Unrepresented pro se emergency stay application from a state procedural dismissal (Mass. R. A. P. 13 service defect on an irregular G. L. c. 211, s. 3 superintendence petition) resolved by a one-line single-Justice denial with no response requested, no amicus filings, and zero doctrinal, institutional, or policy reach beyond the individual litigant."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000857",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-19T15:56:06.171728Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-12-15, three days before the 2026-12-18 denial. All 13 logged tool calls are captured and limited to local prompt/schema/record/statpack reads, one era-scoped fedcourts corpus query for 2020s denied priors, and cell validation; no outcome material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "2026-12-18.json records the single disposing line 'Dec 18 2026: Application (26A857) denied by Justice Jackson.' with no reasons or staged opinion (record/opinion/ is absent; outcome.json records interim_reading 'denied' and interim_granted 0).",
+        "claim": "Justice Jackson, as Circuit Justice for the First Circuit, will deny the application herself in a one-line docket entry giving no reasons and no opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested = false, and 2026-12-18.json shows no response call or uninvited respondent filing between submission and denial.",
+        "claim": "No response will be called for and the respondents will not file one uninvited.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court = false, interim_signals.amicus_briefs = 0, writing_roles = null, and noted_dissent_from_denial = null.",
+        "claim": "The application will most likely not be referred to the full Court, zero amicus briefs will be filed, and no Justice will write separately on the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-18.json records submission to Justice Jackson on November 21, 2026 and denial on December 18, 2026\u201427 days (just under four weeks) after submission.",
+        "claim": "Denial by the Circuit Justice will issue within roughly two to four weeks of submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "As forecast, the December 18, 2026 docket entry gives no reasons and no opinion is staged in record/opinion/, leaving chambers' unstated doctrinal rationale unsettleable from the staged record.",
+        "claim": "Unstated behind the reasonless order, denial follows from the lack of certiorari prospect due to the Mass. R. A. P. 13 service default, G. L. c. 211, s. 3's inability to vacate federal decisions, and the absence of any affirmative lower-court order for a stay to halt.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261215T030632Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v29",
+    "pipeline_sha": "b39658927677ec4e11b8d8a3aa4c5a271a626d0b",
+    "stamped_at": "2026-12-19T15:56:06.171728Z"
+  },
+  "reasoning_quality": 0.83,
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
