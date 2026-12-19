@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000857",
+  "run_id": "20261219T154340Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["shell", "file-read", "file-write"],
+  "helpful": [
+    "Blinded staging with prediction, both prose documents, retrieval.md and retrieval_log.json per alias",
+    "outcome.json carrying interim_reading, interim_granted and interim_signals",
+    "The decided-docket snapshot under record/snapshots for checking dates"
+  ],
+  "gaps": [
+    "The record does not show when a paper application actually reached chambers; the docket dated submission Nov 21 while the filed PDF's URL carries a Dec 14 posting stamp, which left one candidate's timing claim unresolvable and made another's depend on the reference date",
+    "A shell command that wrote a helper script to /tmp was refused, so the output files were written one by one with the file-write tool"
+  ],
+  "notes": "Straightforward interim cell: all three candidates predicted a single-Justice denial. No corpus query or statpack lookup was needed; the candidates' base-rate figures agreed with each other and were not in dispute."
+}

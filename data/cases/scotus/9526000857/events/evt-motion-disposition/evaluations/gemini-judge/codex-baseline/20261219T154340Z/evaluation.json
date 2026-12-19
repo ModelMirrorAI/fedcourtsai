@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.01,
+    "notes": "Unrepresented pro se emergency stay application from a state procedural dismissal (Mass. R. A. P. 13 service defect on an irregular G. L. c. 211, s. 3 superintendence petition) resolved by a one-line single-Justice denial with no response requested, no amicus filings, and zero doctrinal, institutional, or policy reach beyond the individual litigant."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000857",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0003,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0004,
+          "Jackson": 0.0015,
+          "Kagan": 0.0003,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.001,
+          "Thomas": 0.0005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-19T15:56:06.171728Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-12-15, three days before the 2026-12-18 denial. Retrieval log shows only local record/statpack reads, a corpus query for 519 U.S. 102, and CourtListener lookups of the 2026-10-22 Massachusetts SJC opinion (Pidge v. The Governor), M.L.B. v. S.L.J. (1996), and Hollingsworth v. Perry (2010); no outcome material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The staged docket snapshot (2026-12-18.json) records DocketedDate 'December 14, 2026' and the single disposing entry 'Dec 18 2026: Application (26A857) denied by Justice Jackson.' four days later (outcome.json: interim_reading 'denied', interim_granted 0, no staged opinion).",
+        "claim": "Justice Jackson will likely deny Pidge's stay application in a short single-Justice order within a week of receiving the papers in chambers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 18, 2026 docket entry states only 'Application (26A857) denied by Justice Jackson.' with no accompanying opinion (record/opinion/ is absent), so the staged record does not disclose chambers' reasoning.",
+        "claim": "Denial follows because the state appeals turned on proof of service with alternative grounds denying relief, and pausing the appellate dismissal would not halt the feared eviction.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court = false and interim_signals.response_requested = false, and 2026-12-18.json shows only the submission and Justice Jackson's denial.",
+        "claim": "Justice Jackson will act on the application herself without referring it to the full Court or calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs = 0, writing_roles = null, and noted_dissent_from_denial = null, with no amicus or opinion entries on 2026-12-18.json.",
+        "claim": "Zero additional friend-of-the-court briefs will be filed and no Justice will issue a separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261215T030632Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v29",
+    "pipeline_sha": "b39658927677ec4e11b8d8a3aa4c5a271a626d0b",
+    "stamped_at": "2026-12-19T15:56:06.171728Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

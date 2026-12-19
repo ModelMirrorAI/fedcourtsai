@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Pidge alleges threats to her housing, safety and access to court. The immediate dispute concerns service in three individual appeals and relief from particular judgments. The one-line order sets no public rule for other litigants or for Massachusetts eviction proceedings."
+  },
+  "brier_score": 9e-06,
+  "brier_skill_score": 0.9993389167899408,
+  "case_id": "scotus/9526000857",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": 0.013605019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.002,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013605019934335404,
+    "total": 0.013605019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-19T15:53:16.944638Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 15 forward log records call outcomes only. I assessed the queries and prose without inferring what uncaptured calls returned. The searches concern prior applications, Massachusetts proceedings and earlier federal litigation. The November 30 appendix material and December 14 docketing both predate the December 18 denial. Nothing indicates access to that denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.99,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The outcome records response_requested as false. The only entries in the December 18 snapshot are submission and denial.",
+        "claim": "Jackson will decide without requesting a response from the respondents.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 18 docket entry reads \u201cApplication (26A857) denied by Justice Jackson.\u201d It gives no reasons and lists no accompanying writing. The outcome records no referral.",
+        "claim": "Jackson will act alone without referring the application to the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs and the docket lists none through denial.",
+        "claim": "No amicus will file before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The snapshot gives December 14 as the docketing date and December 18 as the date of the bare denial, four days later. No opinion is listed.",
+        "claim": "A one-line denial without a separate opinion will follow several days to two weeks after docketing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The state rescript explains the dismissals, but Jackson\u2019s order gives no ground or indication of which issues she considered.",
+        "claim": "The decision will turn on weak review and reversal prospects and the mismatch between a stay and the requested eviction relief.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261215T030632Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v29",
+    "pipeline_sha": "b39658927677ec4e11b8d8a3aa4c5a271a626d0b",
+    "stamped_at": "2026-12-19T15:53:16.944638Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
