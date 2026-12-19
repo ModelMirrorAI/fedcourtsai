@@ -652,7 +652,8 @@ jobs:
       # every merits-opening docket by case id, so a replayed petition's place
       # on the list discloses its grant, and its per-class counts are thin
       # enough that a class's disturbed count can state one docket's judgment.
-      # Only the leaderboard reads it, and no step of this job builds one. It
+      # Only `fedcourts leaderboard` and `fedcourts merits-cuts` read it, and
+      # no step of this job runs either. It
       # leaves the tree with the board, on the same terms and with the same
       # residuals, and comes back with it. `-f` because the file exists on
       # the commit only once a metrics refresh has written it.
