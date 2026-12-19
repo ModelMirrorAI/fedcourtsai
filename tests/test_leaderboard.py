@@ -3854,7 +3854,8 @@ def test_a_stage_block_carries_the_self_provisioning_reading() -> None:
 
 
 def test_a_replay_boundary_admits_replay_cells_of_its_predictors_alone() -> None:
-    (replay,) = [b for b in HARNESS_BOUNDARIES if b.reach == "replay cells"]
+    (replay,) = [b for b in HARNESS_BOUNDARIES if b.name == "replay-moment-cut"]
+    assert replay.reach == "replay cells"
     assert boundary_admits(replay, "codex-baseline", "replay")
     assert not boundary_admits(replay, "codex-baseline", "forward")
     assert not boundary_admits(replay, "claude-baseline", "replay")
