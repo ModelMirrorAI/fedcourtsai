@@ -102,6 +102,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Final, Literal
 
+from . import merits_cuts as merits_cut_rule
 from .amicus_line import AMICUS_LINE_RULE
 from .integrity import (
     FORWARD,
@@ -183,6 +184,10 @@ from .schemas import (
     LeaderboardStageEntry,
     LeaderboardStratum,
     LeakageExclusionRecord,
+    MeritsCut,
+    MeritsCutLine,
+    MeritsCutsFit,
+    MeritsCutsReference,
     Moment,
     Outcome,
     PairedEngine,
@@ -214,6 +219,7 @@ from .store import (
     scored_prediction,
     scored_prediction_cell,
 )
+from .supremecourt import october_term_year
 from .voids import voided_reason
 
 #: A big-case agreement's key: the predictor and the label of the counting
@@ -1056,6 +1062,7 @@ def _paired(  # noqa: PLR0913 - one keyword per per-cell reading the figure list
     sides: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
     merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> PairedEvents | None:
     """A population's paired-event figure, or ``None`` while no engine qualifies.
 
@@ -1145,6 +1152,101 @@ def _paired(  # noqa: PLR0913 - one keyword per per-cell reading the figure list
         ),
         engine_mean=_engine_mean(qualifying, engines, paired, facts, merits),
         amicus_line=_amicus_line(qualifying, engines, paired, facts),
+        merits_cuts=_merits_cuts_line(qualifying, engines, paired, merits, merits_cuts),
+    )
+
+
+@dataclass(frozen=True)
+class MeritsCutsInput:
+    """The committed merits-cuts fit and the lookback window its lines pool under."""
+
+    fit: MeritsCutsFit
+    lookback_terms: int = 0
+
+
+def _merits_cuts_line(
+    qualifying: Mapping[str, Mapping[tuple[str, str], Sequence[Evaluation]]],
+    engines: Sequence[str],
+    paired: Collection[tuple[str, str]],
+    merits: Mapping[EvaluationKey, MeritsForecast] | None,
+    cuts: MeritsCutsInput | None,
+) -> MeritsCutsReference | None:
+    """The merits-cuts reference lines over the paired events, or ``None``.
+
+    The registered rule (``fedcourtsai.merits_cuts``, dated in
+    ``docs/freeze-record.md``). An event enters where every engine's every
+    qualifying grading carries a scored merits prediction and outcome, the fit
+    classes its case, and the unsplit pool meets the rule's minimum. Its grant
+    Term is the fit's for the case, and its forecast Term the October Term of
+    the earliest of those predictions by harness clock, so every engine's
+    forecast was made no earlier than the judgments the lines pool.
+    """
+    if merits is None or cuts is None:
+        return None
+    classed = {case.case_id: case for case in cuts.fit.cases}
+    rows: list[
+        tuple[dict[str, float], int, float, dict[MeritsCut, merits_cut_rule.MeritsCutForecast]]
+    ] = []
+    for event in sorted(paired):
+        case = classed.get(event[0])
+        gradings = [ev for pid in engines for ev in qualifying[pid][event]]
+        read = [merits.get(_evaluation_key(ev)) for ev in gradings]
+        if case is None or not read or any(forecast is None for forecast in read):
+            continue
+        forecasts = [forecast for forecast in read if forecast is not None]
+        made = min(forecast.prediction.created_at for forecast in forecasts)
+        lines: dict[MeritsCut, merits_cut_rule.MeritsCutForecast] = {}
+        for cut in merits_cut_rule.MERITS_CUTS:
+            line = merits_cut_rule.forecast(
+                cuts.fit,
+                cut=cut,
+                key=case.court_below if cut == "court_below" else case.united_states,
+                grant_term=case.term,
+                forecast_term=october_term_year(made.date()),
+                lookback_terms=cuts.lookback_terms,
+            )
+            if line is not None:
+                lines[cut] = line
+        if len(lines) != len(merits_cut_rule.MERITS_CUTS):
+            continue
+        by_engine: dict[str, float] = {}
+        for pid in engines:
+            own = [
+                merits[_evaluation_key(ev)].prediction.probability for ev in qualifying[pid][event]
+            ]
+            by_engine[pid] = sum(own) / len(own)
+        rows.append(
+            (
+                by_engine,
+                forecasts[0].outcome.actual_granted,
+                lines["court_below"].unsplit_rate,
+                lines,
+            )
+        )
+    if not rows:
+        return None
+
+    def cut_line(cut: MeritsCut) -> MeritsCutLine:
+        return MeritsCutLine(
+            brier=sum((lines[cut].rate - target) ** 2 for _, target, _, lines in rows) / len(rows),
+            disturbed_forecast=sum(lines[cut].rate for _, _, _, lines in rows),
+            fallback_events=sum(
+                1 for _, _, _, lines in rows if lines[cut].basis == "unsplit-fallback"
+            ),
+        )
+
+    return MeritsCutsReference(
+        rule=cuts.fit.rule,
+        events=len(rows),
+        left_out=len(paired) - len(rows),
+        disturbed=sum(target for _, target, _, _ in rows),
+        unsplit_brier=sum((unsplit - target) ** 2 for _, target, unsplit, _ in rows) / len(rows),
+        court_below=cut_line("court_below"),
+        united_states=cut_line("united_states"),
+        engine_brier={
+            pid: sum((by_engine[pid] - target) ** 2 for by_engine, target, _, _ in rows) / len(rows)
+            for pid in engines
+        },
     )
 
 
@@ -2827,6 +2929,7 @@ def _stage_board(  # noqa: PLR0913 - one keyword per per-cell reading the block 
     sides: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
     merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> LeaderboardStage:
     """One non-cert stage's unranked block: pooled entries, the cut, and the paired figure.
 
@@ -2888,6 +2991,7 @@ def _stage_board(  # noqa: PLR0913 - one keyword per per-cell reading the block 
             sides=sides,
             provisioning=provisioning,
             merits=merits,
+            merits_cuts=merits_cuts,
         ),
     )
 
@@ -2909,6 +3013,7 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
     boundaries: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
     merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> Leaderboard:
     """Roll stratified evaluations up into a best-first leaderboard.
 
@@ -3123,6 +3228,7 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
                 sides=boundaries,
                 provisioning=provisioning,
                 merits=merits,
+                merits_cuts=merits_cuts,
             )
             for key in sorted(stage_cells)
         },

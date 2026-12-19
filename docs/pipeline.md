@@ -714,6 +714,8 @@ queues behind the production run of the same mode. The modes:
   and `metrics/backtest.json` / `metrics/statpack.{json,md}` /
   `metrics/amicus-line.json` (the amicus-adjusted reference line's fit, written
   by the statpack command from the same corpus read) /
+  `metrics/merits-cuts.json` (the merits reference lines' fit, written the
+  same way) /
   `metrics/docket.{json,md}` (the docket pack, regenerated after the statpack it
   reads, with the committed topic labels) / `data/scope/scope.json`
   (input: the corpus) are deterministic stage commands that otherwise change

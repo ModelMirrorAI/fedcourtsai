@@ -31,6 +31,7 @@ from fedcourtsai.leaderboard import (
     CellFacts,
     CellSides,
     CellSkill,
+    MeritsCutsInput,
     MeritsForecast,
     Provisioning,
     VoteScore,
@@ -80,6 +81,9 @@ from fedcourtsai.schemas import (
     Leaderboard,
     LeaderboardEntry,
     LeaderboardStratum,
+    MeritsCutCase,
+    MeritsCutCell,
+    MeritsCutsFit,
     Moment,
     Outcome,
     PredictableEvent,
@@ -4789,6 +4793,95 @@ def test_the_engine_mean_leaves_out_a_merits_event_an_engine_has_no_forecast_on(
     paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
     assert paired is not None and paired.engine_mean is not None
     assert (paired.events, paired.engine_mean.events, paired.engine_mean.vote_events) == (2, 1, 1)
+
+
+def _cuts(
+    cells: Sequence[tuple[int, int, str, str, int, int]],
+    cases: Sequence[tuple[str, int, str, str]],
+) -> MeritsCutsInput:
+    return MeritsCutsInput(
+        fit=MeritsCutsFit(
+            rule="merits-cuts-v1",
+            court_below_rule="court-below-v1",
+            party_rule="party-v1",
+            min_parsed=30,
+            cells=[
+                MeritsCutCell(
+                    term=term, decided_term=decided, cut=cut, key=key, parsed=n, disturbed=d
+                )
+                for term, decided, cut, key, n, d in cells
+            ],
+            cases=[
+                MeritsCutCase(case_id=case_id, term=term, court_below=court, united_states=side)
+                for case_id, term, court, side in cases
+            ],
+        )
+    )
+
+
+#: OT2024 judgments of OT2024 grants: ca9 disturbed 36 of 40 and ca5 6 of 10;
+#: the United States as petitioner 8 of 10, absent 34 of 40. Unsplit 42 of 50.
+_CUT_CELLS = (
+    (2024, 2024, "court_below", "ca9", 40, 36),
+    (2024, 2024, "court_below", "ca5", 10, 6),
+    (2024, 2024, "united_states", "none", 40, 34),
+    (2024, 2024, "united_states", "petitioner", 10, 8),
+)
+
+
+def test_the_merits_cuts_lines_score_each_cut_beside_the_unsplit_rate() -> None:
+    """The forecasts were made on 2026-06-20, in OT2025, on cases granted in
+    OT2025: the class rate where its pool meets the minimum, else the unsplit."""
+    blocks = {pid: [_BENCH, _BENCH] for pid in ("alpha", "beta")}
+    cells, merits = _merits_block(blocks, [_BENCH, _BENCH])
+    cuts = _cuts(
+        _CUT_CELLS,
+        [("scotus/1", 2025, "ca9", "petitioner"), ("scotus/2", 2025, "ca5", "none")],
+    )
+    paired = build_leaderboard(cells, merits=merits, merits_cuts=cuts).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.merits_cuts is not None
+    lines = paired.merits_cuts
+    assert (lines.rule, lines.events, lines.left_out, lines.disturbed) == (
+        "merits-cuts-v1",
+        2,
+        0,
+        2,
+    )
+    assert lines.unsplit_brier == pytest.approx(0.16**2)
+    # ca9 reads its own 0.90; ca5 is thin and reads the unsplit 0.84.
+    assert lines.court_below.brier == pytest.approx((0.10**2 + 0.16**2) / 2)
+    assert lines.court_below.disturbed_forecast == pytest.approx(0.90 + 0.84)
+    assert lines.court_below.fallback_events == 1
+    # The petitioner class is thin; `none` reads its own 0.85.
+    assert lines.united_states.brier == pytest.approx((0.16**2 + 0.15**2) / 2)
+    assert lines.united_states.fallback_events == 1
+    assert lines.engine_brier == {"alpha": pytest.approx(0.25), "beta": pytest.approx(0.25)}
+
+
+def test_the_merits_cuts_lines_read_no_judgment_of_the_forecasts_own_term() -> None:
+    """Judgments handed down in OT2025 are not pooled for a forecast made in
+    OT2025, so the pool is empty and the event is left out."""
+    cells, merits = _merits_block({"alpha": [_BENCH]}, [_BENCH])
+    later = tuple((term, 2025, cut, key, n, d) for term, _, cut, key, n, d in _CUT_CELLS)
+    cuts = _cuts(later, [("scotus/1", 2025, "ca9", "none")])
+    paired = build_leaderboard(cells, merits=merits, merits_cuts=cuts).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.merits_cuts is None
+    assert "merits_cuts" not in paired.model_dump(mode="json")
+
+
+def test_the_merits_cuts_lines_leave_out_an_event_whose_case_the_fit_does_not_class() -> None:
+    blocks = {pid: [_BENCH, _BENCH] for pid in ("alpha", "beta")}
+    cells, merits = _merits_block(blocks, [_BENCH, _BENCH])
+    cuts = _cuts(_CUT_CELLS, [("scotus/1", 2025, "ca9", "none")])
+    paired = build_leaderboard(cells, merits=merits, merits_cuts=cuts).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.merits_cuts is not None
+    assert (paired.events, paired.merits_cuts.events, paired.merits_cuts.left_out) == (2, 1, 1)
+
+
+def test_a_merits_block_carries_no_cuts_lines_without_the_fit() -> None:
+    cells, merits = _merits_block({"alpha": [_BENCH]}, [_BENCH])
+    paired = build_leaderboard(cells, merits=merits).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.merits_cuts is None
 
 
 def test_a_merits_block_carries_no_engine_mean_without_its_forecasts() -> None:

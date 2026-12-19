@@ -28316,3 +28316,136 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('decision-below-opinion-copies' in {b.name for b in H})"` prints
     `True`.
+- **The merits stage blocks carry the prior disturbed rate split on the court
+  below and on the United States' side of the caption, as unranked reference
+  lines; recorded 2026-12-19.** Carried to `main` by the promotion tagged
+  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
+  `<FILL: merged-at>`). A **reading-rule** registration, rule
+  `merits-cuts-v1`, that adds one reference figure to the paired figure of
+  each merits stage block and one committed fit file. No predictor or
+  evaluator digest, label, window or counting instant moves, no harness
+  boundary is registered, no prompt names the fit, no cell is handed it, the
+  statpack model gains no field and its digest reads nothing of the fit, and
+  no committed prediction or grading is rewritten.
+
+  **Why.** A merits cell's skill is scored against one number, the disturbed
+  rate over the grant Terms before its own. Two facts fixed at the grant
+  plausibly move that rate: the court the case came from and whether the
+  United States is a party. A paid forecast should be read beside the free
+  forecast those facts give, and not only beside the pooled rate.
+
+  **What preceded this entry.** The committed tree at `origin/main`
+  `75ee64b6e` (`2026-12-19T17:07:27Z`) holds 11 merits events with an
+  `outcome.json` and no merits `evaluation.json`, so a board built from it
+  has no merits stage block and no value of either line on a forecast event
+  existed when this was recorded. The author had computed the lines
+  **historically** before recording the rule, over the corpus's own decided
+  cases and no forecast: each parsed judgment of grant Terms OT2019 to
+  OT2025 forecast from the Terms before its own under the rule below, on the
+  blob the checkout's pointer names (sha256 `490bbc45…`, newest pull stamp
+  2026-12-18, newest stored snapshot 2026-07-13, which is not the blob
+  `origin/main`'s pointer names). Over 426 judgments the unsplit rate
+  scored a Brier of 0.2047, the court-below line 0.2096 and the
+  United States line 0.2036. On that reading the court-below split is
+  slightly worse than no split and the United States split is level with
+  it. The rule was not tuned on it: the classes, the minimum and the
+  fallback below are the first ones written.
+
+  **The classes.**
+  - *The court below*, `court-below-v1`: each federal court of appeals by
+    its court id (`ca1` to `ca11`, `cadc`, `cafc`), read from the row's
+    originating court and, where that is empty, from the lower court's name;
+    `district` for a name that opens "United States District Court";
+    `other-federal` for any other name that opens "United States"; `state`
+    for every other named court, which takes in territorial and District of
+    Columbia courts; `unknown` where the row names no court.
+  - *The United States*, `party-v1`: the side of the caption the federal
+    government is on, `petitioner`, `respondent`, `both` or `none`. It is
+    the composition over both caption halves of `caption-v2`, the caption
+    rule the statpack's interim applicant table reads. The federal class is
+    the federal government broadly, as that rule reads it, and the rule
+    reads the caption only: an amicus brief of the United States is not in
+    it.
+
+  **The fit**, `metrics/merits-cuts.json`, written by `fedcourts statpack`
+  from the corpus read that builds the pack. Its population is the statpack
+  merits section's: a row whose grant opens a merits proceeding, less a row
+  whose parsed judgment is dated on or before its own grant. It counts the
+  parsed, dated judgments per grant Term, per October Term the judgment was
+  handed down in, per cut and per class, and lists every such docket's two
+  classes whether decided or pending, with no outcome on the list. A
+  consolidated decision counts once for each of its dockets, as in the
+  statpack. The file sits in the tree a cell runs in. It holds aggregate
+  counts of decided cases and no docket's outcome, on the statpack per-Term
+  table's own contract.
+
+  **The forecast.** For a paired merits event, under each cut, the disturbed
+  share of the case's class over the judgments of grant Terms **strictly
+  before** the case's own grant Term, no older than
+  `salience.base_rate_lookback_terms` Terms before it, that were handed down
+  in an October Term **strictly before** the Term in which the earliest of
+  the paired engines' scored predictions on the event was made. The second
+  condition is there because a grant Term's cases are still being decided
+  through the following Term: without it the line would pool judgments
+  handed down after the forecasts it is read beside. Where the class's pool
+  holds fewer than 30 parsed judgments the forecast is the **unsplit rate**,
+  every class pooled over the same judgments. Where the unsplit pool holds
+  fewer than 30 the event has no forecast and is left out. 30 is the merits
+  base rate's own floor. The case's grant Term and classes are the fit's.
+
+  **The fields.** `paired.merits_cuts` on each `merits@` stage block:
+  `events`, `left_out`, `disturbed`, `unsplit_brier`, a `court_below` and a
+  `united_states` line each with its `brier`, `disturbed_forecast` and
+  `fallback_events`, and `engine_brier` over the same events. Every Brier is
+  per event against the disturbed binary.
+
+  **The reading rule** (`metrics/README.md`, under the merits reference's).
+  - **Two lines, neither one the line.** Both cuts are registered and both
+    are printed on every block, so a write-up states both or neither. There
+    is no combined line and no choice between them after the fact.
+  - **Each line is read against `unsplit_brier` first**, the same judgments
+    without the split, and a line that does not score below it added nothing
+    on those events. The historical reading above expects that for the
+    court below.
+  - **An engine is read against the lower of the two lines and the unsplit
+    rate**, on `engine_brier`, which is the hard comparison for the engine.
+  - **No interval, so no finding of a difference**, in either direction, on
+    either line.
+  - **Not the skill anchor.** A merits cell's skill is still scored against
+    the stamped `segment_base_rate`. The unsplit rate here is a different
+    pool: it leaves out judgments handed down in the forecast's own Term,
+    which the stamped rate may hold.
+  - **Under the merits release's floors and block.** Quoted only from 20
+    `events`, on `merits@grant` with the other two moments beside it and
+    never pooled, as a labelled supplement after the predictors' own
+    figures.
+  - **`fallback_events` travels with each Brier.** A line most of whose
+    events fell back is the unsplit rate under another name.
+
+  **What the rule states and does not fix.** The classes and counts are read
+  from the fit committed when the board is built, not frozen when the
+  forecast was made: a class read differently at a later refresh, or a
+  judgment parsed late, moves the line for an event already scored. The
+  decision-Term condition keeps later judgments out, but not a later
+  correction to an earlier one. The window is the configured one at build
+  time. The fit's population is not deduplicated by docket number.
+
+  **What does not move.** Every predictor's figure, every other reference
+  line, every floor and every rank. `metrics/statpack.json` built with this
+  change is the same pack: no field is added to its model.
+
+  **The runnable effect check once it is live:**
+  - `uv run pytest tests/test_merits_cuts.py` and `uv run pytest
+    tests/test_leaderboard.py -k merits_cuts` are green;
+  - on `main` after the first metrics refresh that follows the promotion,
+    `jq -c '[.rule, .min_parsed, (.cells | length), (.cases | length)]'
+    metrics/merits-cuts.json` prints `["merits-cuts-v1",30,N,M]` with `N`
+    and `M` above zero, and `uv run fedcourts merits-cuts --grant-term 2026`
+    prints one pool row per class;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - once a metrics refresh follows the first graded merits event on which an
+    engine holds a counted forward cell, `jq -c '.stages | to_entries[] |
+    select(.key | startswith("merits@")) | [.key, .value.paired.events,
+    .value.paired.merits_cuts]' metrics/leaderboard.json` prints each merits
+    block's paired event count and its lines.
