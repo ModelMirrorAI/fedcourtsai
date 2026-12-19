@@ -11,7 +11,7 @@ from typer.testing import CliRunner
 
 from fedcourtsai import casestore, corpus
 from fedcourtsai.ai_activity import activity_path
-from fedcourtsai.ai_watchlist import AI_WATCHLIST_FILENAME, load_ai_watchlist
+from fedcourtsai.ai_watchlist import AI_WATCHLIST_FILENAME, StateCase, load_ai_watchlist
 from fedcourtsai.cli import app
 from fedcourtsai.courtlistener import (
     CourtListenerClient,
@@ -1084,6 +1084,24 @@ def test_the_command_records_a_day_of_significant_new_entries(
         {71450167: [{"id": 1, "date_filed": "2025-09-24", "description": "COMPLAINT"}]}
     )
     monkeypatch.setattr("fedcourtsai.cli._client", lambda _lane, **_waits: nullcontext(first))
+    # The listed federal dockets as committed, and one state case with an entry dated today.
+    listed = load_ai_watchlist(
+        Path(__file__).resolve().parents[1] / "config" / AI_WATCHLIST_FILENAME
+    )
+    state_case = StateCase.model_validate(
+        {
+            "name": "Fund v. Model Co.",
+            "court": next(iter(listed.state_courts)),
+            "case_number": "CGC-26-000001",
+            "category": listed.cases[0].category,
+            "why": "An order sought against model development.",
+            "developers": ["Model Co."],
+            "added": today,
+            "entries": [{"date": today, "kind": "complaint"}],
+        }
+    )
+    with_state = listed.model_copy(update={"state_cases": [state_case]})
+    monkeypatch.setattr("fedcourtsai.cli.load_ai_watchlist", lambda _path: with_state)
     # An onboard starts only when the share left covers the page cap, so the
     # listed dockets onboard over several runs.
     for _ in range(len(_LISTED_COURTS)):
@@ -1093,8 +1111,14 @@ def test_the_command_records_a_day_of_significant_new_entries(
             break
     else:
         pytest.fail("the docket never onboarded")
-    # Onboarding records nothing: a whole docket is history, not news.
-    assert not activity_path(tmp_path / "data", today).exists()
+    # Onboarding records nothing: a whole docket is history, not news. The day's
+    # file holds only the listed state case's register entry the first run saw,
+    # which comes from the watchlist and not from a docket.
+    seen = read_model(activity_path(tmp_path / "data", today), AiCaseActivity)
+    assert not seen.entries and not seen.available
+    assert [(e.case, e.case_number, e.register_date, e.kind) for e in seen.state] == [
+        ("Fund v. Model Co.", "CGC-26-000001", today, "complaint")
+    ]
 
     judgment = {
         "id": 9,
@@ -1112,6 +1136,8 @@ def test_the_command_records_a_day_of_significant_new_entries(
     assert [(e.case, e.category, e.entry_id, e.kind) for e in record.entries] == [
         ("X.AI v. OpenAI", "competitor", 9, "judgment")
     ]
+    # The day's later write keeps the state entry the first run recorded.
+    assert record.state == seen.state and record.state_rule == seen.state_rule
 
 
 def test_one_onboard_leads_the_plan_rotating_by_day(tmp_path: Path) -> None:

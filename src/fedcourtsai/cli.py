@@ -21022,6 +21022,10 @@ def watchlist_refresh_cmd(
     }
     recorded: list[AiCaseActivityEntry] = []
     became: list[AiCaseAvailableEntry] = []
+    # The hand-recorded state entries the watchlist carries for the first time,
+    # recorded before any request: they are read from the checkout alone.
+    first_seen = ai_activity.record_state_entries(settings.data_root, watchlist, today)
+    typer.echo(f"watchlist-refresh: {first_seen} state register entries first seen")
 
     def record(done: watchlist_refresh.Refreshed) -> None:
         # Recorded docket by docket, as each write lands: an entry the corpus
