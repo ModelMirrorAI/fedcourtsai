@@ -10,7 +10,7 @@ import pytest
 from typer.testing import CliRunner
 
 from fedcourtsai import casestore, corpus
-from fedcourtsai.ai_activity import activity_path
+from fedcourtsai.ai_activity import activity_path, state_entries
 from fedcourtsai.ai_watchlist import AI_WATCHLIST_FILENAME, load_ai_watchlist
 from fedcourtsai.cli import app
 from fedcourtsai.courtlistener import (
@@ -1093,8 +1093,19 @@ def test_the_command_records_a_day_of_significant_new_entries(
             break
     else:
         pytest.fail("the docket never onboarded")
-    # Onboarding records nothing: a whole docket is history, not news.
-    assert not activity_path(tmp_path / "data", today).exists()
+    # Onboarding records nothing: a whole docket is history, not news. The day's
+    # file, where there is one, holds only the listed state cases' register
+    # entries the first run saw, which come from the watchlist and not a docket.
+    listed = load_ai_watchlist(
+        Path(__file__).resolve().parents[1] / "config" / AI_WATCHLIST_FILENAME
+    )
+    register = state_entries(tmp_path / "none", listed, today=today)
+    onboarded = activity_path(tmp_path / "data", today)
+    assert onboarded.exists() == bool(register)
+    if register:
+        seen = read_model(onboarded, AiCaseActivity)
+        assert not seen.entries and not seen.available
+        assert {e.key for e in seen.state} == {e.key for e in register}
 
     judgment = {
         "id": 9,

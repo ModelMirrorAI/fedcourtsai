@@ -11851,6 +11851,29 @@ class AiCaseAvailableEntry(_Strict):
     )
 
 
+class AiCaseStateEntry(_Strict):
+    """A hand-recorded register entry of a listed state case, as a refresh first saw it."""
+
+    case: str = Field(min_length=1, description="The state case's name, as the watchlist gives it.")
+    category: str = Field(
+        min_length=1, description="The case's category in the watchlist's closed vocabulary."
+    )
+    court: str = Field(
+        min_length=1, description="The state court's key in the watchlist's `state_courts`."
+    )
+    case_number: str = Field(min_length=1, description="The court's own case number.")
+    register_date: date = Field(description="The entry's date on the court's register of actions.")
+    kind: AiActivityKind = Field(description="What the entry is, as the watchlist records it.")
+    motion: AiActivityMotion | None = Field(
+        default=None, description="The principal motion the entry names; none where it names none."
+    )
+
+    @property
+    def key(self) -> tuple[str, str, date, str, str | None]:
+        """What makes two records the same register entry."""
+        return (self.court, self.case_number, self.register_date, self.kind, self.motion)
+
+
 class AiCaseActivity(_Strict):
     """``data/ai-cases/activity/<YYYY-MM-DD>.json`` — a day's significant AI-case docket entries.
 
@@ -11877,17 +11900,33 @@ class AiCaseActivity(_Strict):
     available: list[AiCaseAvailableEntry] = Field(
         default_factory=list,
         description=(
-            "Entries filed earlier whose documents became readable this day, oldest filing "
-            "first. A day with neither list has no file."
+            "Entries filed earlier whose documents became readable this day, oldest filing first."
+        ),
+    )
+
+    state_rule: str | None = Field(
+        default=None,
+        min_length=1,
+        description="The state register rule's label; present exactly when `state` is.",
+    )
+    state: list[AiCaseStateEntry] = Field(
+        default_factory=list,
+        description=(
+            "Register entries of listed state cases that the watchlist carried for the first "
+            "time this day, oldest first. A day with none of the three lists has no file."
         ),
     )
 
     @model_validator(mode="after")
     def _distinct(self) -> AiCaseActivity:
-        if not self.entries and not self.available:
+        if not self.entries and not self.available and not self.state:
             raise ValueError("a record lists at least one entry; a quiet day has no file")
         if (self.available_rule is None) != (not self.available):
             raise ValueError("available_rule is present exactly when available entries are")
+        if (self.state_rule is None) != (not self.state):
+            raise ValueError("state_rule is present exactly when state entries are")
+        if len({e.key for e in self.state}) != len(self.state):
+            raise ValueError("an entry appears twice in state")
         for name, listed in (("entries", self.entries), ("available", self.available)):
             ids = [e.entry_id for e in listed]
             if len(set(ids)) != len(ids):

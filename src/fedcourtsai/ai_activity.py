@@ -74,7 +74,13 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Final
 
-from .schemas import AiCaseActivity, AiCaseActivityEntry, AiCaseAvailableEntry
+from .ai_watchlist import AiWatchlist
+from .schemas import (
+    AiCaseActivity,
+    AiCaseActivityEntry,
+    AiCaseAvailableEntry,
+    AiCaseStateEntry,
+)
 from .serialize import read_model, write_json
 
 #: The label of the significance rule below. A changed rule is a new label.
@@ -746,29 +752,84 @@ def _record(
     )
 
 
+#: The label of the state register rule below. A changed rule is a new label.
+STATE_RULE: Final = "ai-state-register-v1"
+
+#: A register entry the watchlist first carries more than this many days after
+#: its date is old history being filled in, not news, and is not recorded.
+STATE_MAX_AGE_DAYS: Final = 30
+
+
+def state_entries(
+    data_root: Path,
+    watchlist: AiWatchlist,
+    *,
+    today: date,
+    max_age_days: int = STATE_MAX_AGE_DAYS,
+) -> list[AiCaseStateEntry]:
+    """The listed state cases' register entries that no activity record lists yet.
+
+    The watchlist's entries are recorded by hand and reach the checkout some
+    days after the date they carry, so the day a refresh first sees one, not
+    the register date, is the day it becomes news. An entry dated more than
+    ``max_age_days`` before ``today`` is left out.
+    """
+    seen: set[tuple[str, str, date, str, str | None]] = set()
+    root = data_root / ACTIVITY_DIR
+    for path in sorted(root.glob("*.json")) if root.is_dir() else []:
+        seen |= {entry.key for entry in read_model(path, AiCaseActivity).state}
+    found = []
+    for case in watchlist.state_cases:
+        for entry in case.entries:
+            record = AiCaseStateEntry(
+                case=case.name,
+                category=case.category,
+                court=case.court,
+                case_number=case.case_number,
+                register_date=entry.date,
+                kind=entry.kind,
+                motion=entry.motion,
+            )
+            if record.key not in seen and (today - entry.date).days <= max_age_days:
+                seen.add(record.key)
+                found.append(record)
+    return found
+
+
+def record_state_entries(data_root: Path, watchlist: AiWatchlist, today: date) -> int:
+    """Record in ``today``'s file the state entries no record lists yet; how many there were."""
+    found = state_entries(data_root, watchlist, today=today)
+    record_activity(data_root, today, [], state=found)
+    return len(found)
+
+
 def record_activity(
     data_root: Path,
     day: date,
     entries: Iterable[AiCaseActivityEntry],
     available: Iterable[AiCaseAvailableEntry] = (),
+    state: Iterable[AiCaseStateEntry] = (),
 ) -> Path | None:
-    """Add ``entries`` and ``available`` to the day's record, merging each by entry id.
+    """Add ``entries``, ``available`` and ``state`` to the day's record, merging each by identity.
 
-    ``None`` when the day has neither. A second refresh on the same day adds to
+    ``None`` when the day has none. A second refresh on the same day adds to
     the record rather than replacing it, so the day's file is everything any
     refresh that day found.
     """
     path = activity_path(data_root, day)
     merged: dict[int, AiCaseActivityEntry] = {}
     readable: dict[int, AiCaseAvailableEntry] = {}
+    register: dict[tuple[str, str, date, str, str | None], AiCaseStateEntry] = {}
     if path.is_file():
         record = read_model(path, AiCaseActivity)
         merged = {e.entry_id: e for e in record.entries}
         readable = {e.entry_id: e for e in record.available}
+        register = {e.key: e for e in record.state}
     merged.update({e.entry_id: e for e in entries})
     for found in available:
         readable[found.entry_id] = merge_available(readable.get(found.entry_id), found)
-    if not merged and not readable:
+    register.update({e.key: e for e in state})
+    if not merged and not readable and not register:
         return None
     write_json(
         path,
@@ -778,6 +839,11 @@ def record_activity(
             entries=sorted(merged.values(), key=lambda e: (e.date_filed, e.case, e.entry_id)),
             available_rule=AVAILABILITY_RULE if readable else None,
             available=sorted(readable.values(), key=lambda e: (e.date_filed, e.case, e.entry_id)),
+            state_rule=STATE_RULE if register else None,
+            state=sorted(
+                register.values(),
+                key=lambda e: (e.register_date, e.case, e.kind, e.motion or ""),
+            ),
         ),
     )
     return path

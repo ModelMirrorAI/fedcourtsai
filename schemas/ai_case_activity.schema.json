@@ -258,13 +258,98 @@
       ],
       "title": "AiCaseAvailableEntry",
       "type": "object"
+    },
+    "AiCaseStateEntry": {
+      "additionalProperties": false,
+      "description": "A hand-recorded register entry of a listed state case, as a refresh first saw it.",
+      "properties": {
+        "case": {
+          "description": "The state case's name, as the watchlist gives it.",
+          "minLength": 1,
+          "title": "Case",
+          "type": "string"
+        },
+        "case_number": {
+          "description": "The court's own case number.",
+          "minLength": 1,
+          "title": "Case Number",
+          "type": "string"
+        },
+        "category": {
+          "description": "The case's category in the watchlist's closed vocabulary.",
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "court": {
+          "description": "The state court's key in the watchlist's `state_courts`.",
+          "minLength": 1,
+          "title": "Court",
+          "type": "string"
+        },
+        "kind": {
+          "description": "What the entry is, as the watchlist records it.",
+          "enum": [
+            "opinion",
+            "judgment",
+            "ruling",
+            "motion",
+            "complaint",
+            "appeal",
+            "resolution"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "enum": [
+                "partial-summary-judgment",
+                "summary-judgment",
+                "judgment-on-the-pleadings",
+                "dismiss",
+                "class-certification",
+                "preliminary-injunction",
+                "temporary-restraining-order",
+                "compel-arbitration",
+                "transfer",
+                "stay-pending-appeal"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The principal motion the entry names; none where it names none.",
+          "title": "Motion"
+        },
+        "register_date": {
+          "description": "The entry's date on the court's register of actions.",
+          "format": "date",
+          "title": "Register Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "case",
+        "category",
+        "court",
+        "case_number",
+        "register_date",
+        "kind"
+      ],
+      "title": "AiCaseStateEntry",
+      "type": "object"
     }
   },
   "additionalProperties": false,
   "description": "``data/ai-cases/activity/<YYYY-MM-DD>.json`` \u2014 a day's significant AI-case docket entries.\n\nWritten by ``watchlist-refresh`` for the entries a refresh found that the\nstored docket lacked and that the rule (:data:`fedcourtsai.ai_activity.ACTIVITY_RULE`)\nkeeps, and for the entries the stored docket already held whose documents\nbecame readable and that the availability rule\n(:data:`fedcourtsai.ai_activity.AVAILABILITY_RULE`) keeps. Identifiers,\ndates, kinds, counts and links only: no docket text is copied.",
   "properties": {
     "available": {
-      "description": "Entries filed earlier whose documents became readable this day, oldest filing first. A day with neither list has no file.",
+      "description": "Entries filed earlier whose documents became readable this day, oldest filing first.",
       "items": {
         "$ref": "#/$defs/AiCaseAvailableEntry"
       },
@@ -310,6 +395,28 @@
       "default": "1.0",
       "title": "Schema Version",
       "type": "string"
+    },
+    "state": {
+      "description": "Register entries of listed state cases that the watchlist carried for the first time this day, oldest first. A day with none of the three lists has no file.",
+      "items": {
+        "$ref": "#/$defs/AiCaseStateEntry"
+      },
+      "title": "State",
+      "type": "array"
+    },
+    "state_rule": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The state register rule's label; present exactly when `state` is.",
+      "title": "State Rule"
     }
   },
   "required": [
