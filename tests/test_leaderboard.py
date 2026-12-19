@@ -4884,6 +4884,17 @@ def test_a_merits_block_carries_no_cuts_lines_without_the_fit() -> None:
     assert paired is not None and paired.merits_cuts is None
 
 
+def test_a_fit_under_another_rule_name_draws_no_merits_cuts_line() -> None:
+    cells, merits = _merits_block({"alpha": [_BENCH]}, [_BENCH])
+    cuts = _cuts(_CUT_CELLS, [("scotus/1", 2025, "ca9", "none")])
+    other = MeritsCutsInput(fit=cuts.fit.model_copy(update={"rule": "merits-cuts-v0"}))
+    assert (
+        build_leaderboard(cells, merits=merits, merits_cuts=cuts).stages[_MERITS_KEY].paired
+    ).merits_cuts is not None  # type: ignore[union-attr]
+    paired = build_leaderboard(cells, merits=merits, merits_cuts=other).stages[_MERITS_KEY].paired
+    assert paired is not None and paired.merits_cuts is None
+
+
 def test_a_merits_block_carries_no_engine_mean_without_its_forecasts() -> None:
     evs = [_evaluation(pid, event_id=_MERITS_EVENT_ID) for pid in ("alpha", "beta")]
     key = stage_moment_key(Stage.merits, first_moment(Stage.merits))

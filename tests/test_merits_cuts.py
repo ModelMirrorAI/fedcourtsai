@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from fedcourtsai import corpus
+from fedcourtsai import analytics, corpus
 from fedcourtsai.cli import app
 from fedcourtsai.merits_cuts import (
     MERITS_CUTS_MIN_PARSED,
@@ -157,6 +157,41 @@ def test_a_pool_reads_only_earlier_grant_terms_decided_before_the_forecast_term(
         fit, cut="court_below", key="ca9", grant_term=2023, forecast_term=2023, lookback_terms=5
     )
     assert (later.parsed, later.disturbed) == (50, 40)
+    # At a later moment the decision-Term condition admits the case's own
+    # grant Term, and the grant-Term condition alone keeps it out.
+    argued = pool(
+        fit, cut="court_below", key="ca9", grant_term=2023, forecast_term=2024, lookback_terms=5
+    )
+    assert (argued.parsed, argued.disturbed) == (50, 40)
+    # The window's oldest Term is inside it.
+    edge = pool(
+        fit, cut="court_below", key="ca9", grant_term=2023, forecast_term=2024, lookback_terms=13
+    )
+    assert edge.parsed == 149
+
+
+def test_the_fits_counts_are_the_statpack_merits_sections() -> None:
+    """Each cut partitions the judgments the statpack counts as parsed, per grant Term."""
+    rows = [
+        _row(1),
+        _row(2, judgment=Judgment.affirmed, case_name="Doe v. United States"),
+        _row(3, granted=date(2021, 11, 5), decided=date(2022, 6, 1), court="ca5"),
+        _row(4, decided=None, judgment=None),
+        _row(5, decided=date(2023, 1, 13)),
+        _row(6, disposition=Disposition.gvr),
+    ]
+    merits: dict[int, analytics._MeritsAcc] = {}
+    for row in rows:
+        analytics._accumulate_scotus_terms(row, False, {}, {}, merits, frozenset())
+    cells, cases = fit_rows(rows)
+    for cut in ("court_below", "united_states"):
+        for term, acc in merits.items():
+            own = [cell for cell in cells if cell.cut == cut and cell.term == term]
+            assert (sum(c.parsed for c in own), sum(c.disturbed for c in own)) == (
+                acc.parsed,
+                acc.disturbed,
+            )
+    assert len(cases) == sum(acc.granted for acc in merits.values())
 
 
 def test_a_thin_class_is_forecast_the_unsplit_rate() -> None:

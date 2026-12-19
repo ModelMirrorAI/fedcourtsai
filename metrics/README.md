@@ -1085,20 +1085,24 @@ stays outside the gate:
   on (`petitioner`, `respondent`, `both`, `none`), which reads no amicus
   brief. A class whose pool holds fewer than 30 parsed judgments is forecast
   the unsplit rate, counted in `fallback_events`, and an event whose unsplit
-  pool is below 30, or whose case the fit does not class, is in `left_out`.
+  pool is below 30, whose case the fit does not list, or on which a grading
+  has no readable scored prediction, is in `left_out`.
   The counts come from `metrics/merits-cuts.json`, which `fedcourts statpack`
-  writes beside the pack; no cell is handed it and no prompt names it.
+  writes beside the pack; no cell is handed it, no prompt names it, and
+  `run-backtest` removes it from the tree its replay cells run in.
 
   How the lines are read:
   - **Both or neither.** The two cuts are registered together and neither is
     the line: a write-up states both, with `events`, `disturbed` and each
     line's `fallback_events`.
   - **Against `unsplit_brier` first.** That is the same judgments without the
-    split. A line that does not score below it added nothing on those events,
-    and a historical reading over the corpus's own decided cases, recorded
-    with the rule, found the court-below split slightly worse than no split.
+    split. A line that does not score below it added nothing on those events;
+    the rule's freeze-record entry carries a historical reading of both
+    lines.
   - **An engine against the lowest of the three**, on `engine_brier`, the
-    engines' own per-event Brier over the same events.
+    engines' own per-event Brier over the same events. The lowest is picked
+    after the fact on those events, which is the hard comparison for the
+    engine and an easy one for the lines.
   - **No interval, so no finding of a difference** in either direction.
   - **Not the skill anchor.** Merits skill is scored against the stamped
     `segment_base_rate`. The unsplit rate here leaves out judgments handed

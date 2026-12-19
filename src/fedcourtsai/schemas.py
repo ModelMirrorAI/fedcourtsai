@@ -895,7 +895,7 @@ class MeritsCutCell(_Strict):
 
 
 class MeritsCutCase(_Strict):
-    """One merits-opening docket's class under each cut: no outcome, facts fixed at the grant."""
+    """One merits-opening docket's class under each cut, as read at the fit's build; no outcome."""
 
     case_id: str = Field(description="The corpus row's case id")
     term: int = Field(description="The October Term certiorari was granted in")
@@ -5696,7 +5696,7 @@ class MeritsCutLine(_Strict):
     fallback_events: int = Field(
         ge=0,
         description="Events among `events` whose class pooled fewer parsed judgments than "
-        "the rule's minimum, or was unread, and so were forecast the unsplit rate",
+        "the rule's minimum, an empty pool among them, and so were forecast the unsplit rate",
     )
 
 
@@ -5722,8 +5722,9 @@ class MeritsCutsReference(_Strict):
     )
     left_out: int = Field(
         ge=0,
-        description="Paired events not among `events`. With `events` it sums to "
-        "`PairedEvents.events`",
+        description="Paired events not among `events`: the fit does not list the case, a "
+        "grading has no readable scored prediction, or the unsplit pool is below the "
+        "minimum. With `events` it sums to `PairedEvents.events`",
     )
     disturbed: int = Field(ge=0, description="Events among `events` whose judgment was disturbed")
     unsplit_brier: float = Field(

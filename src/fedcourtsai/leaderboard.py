@@ -1176,12 +1176,13 @@ def _merits_cuts_line(
     The registered rule (``fedcourtsai.merits_cuts``, dated in
     ``docs/freeze-record.md``). An event enters where every engine's every
     qualifying grading carries a scored merits prediction and outcome, the fit
-    classes its case, and the unsplit pool meets the rule's minimum. Its grant
+    classes its case, and the unsplit pool meets the rule's minimum; a fit
+    written under another rule name draws no line. Its grant
     Term is the fit's for the case, and its forecast Term the October Term of
     the earliest of those predictions by harness clock, so every engine's
     forecast was made no earlier than the judgments the lines pool.
     """
-    if merits is None or cuts is None:
+    if merits is None or cuts is None or cuts.fit.rule != merits_cut_rule.MERITS_CUTS_RULE:
         return None
     classed = {case.case_id: case for case in cuts.fit.cases}
     rows: list[

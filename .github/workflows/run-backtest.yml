@@ -648,6 +648,17 @@ jobs:
       - name: Remove the update history from the replay's tree
         run: rm -rf metrics/updates
 
+      # The merits-cuts fit, `metrics/merits-cuts.json`, is a fourth. It lists
+      # every merits-opening docket by case id, so a replayed petition's place
+      # on the list discloses its grant, and its per-class counts are thin
+      # enough that a class's disturbed count can state one docket's judgment.
+      # Only the leaderboard reads it, and no step of this job builds one. It
+      # leaves the tree with the board, on the same terms and with the same
+      # residuals, and comes back with it. `-f` because the file exists on
+      # the commit only once a metrics refresh has written it.
+      - name: Remove the merits-cuts fit from the replay's tree
+        run: rm -f metrics/merits-cuts.json
+
       # The replay provisions redacted snapshots from the corpus, so it must be
       # on disk; without a pointer there is nothing to back-test.
       - uses: ./.github/actions/corpus-readonly
@@ -1092,7 +1103,7 @@ jobs:
       # report hand-off. `HEAD` rather than the index: a cell that staged its
       # own bytes for the paths would otherwise have them restored, and the
       # porcelain check refuses anything left differing from the commit.
-      - name: Restore the big-case board and the update history and assert both are pristine
+      - name: Restore the big-case board, the update history and the merits-cuts fit and assert each is pristine
         # `!cancelled()` for the same reason as the ledger restore above: the
         # steps after it read this checkout whether or not the replay failed.
         if: ${{ !cancelled() }}
@@ -1104,13 +1115,19 @@ jobs:
           if [ -n "$(git ls-tree -d --name-only HEAD metrics/updates)" ]; then
             git checkout HEAD -- metrics/updates
           fi
+          # The fit exists on the commit only once a metrics refresh has
+          # written it; before that there is nothing to restore.
+          if [ -n "$(git ls-tree --name-only HEAD metrics/merits-cuts.json)" ]; then
+            git checkout HEAD -- metrics/merits-cuts.json
+          fi
           if [ -n "$(git status --porcelain -- metrics/big-cases.json metrics/big-cases.md)" ] \
-            || [ -n "$(git status --porcelain -- metrics/updates)" ]; then
-            echo "::error::the big-case board or the update history is not pristine after the restore"
-            git status --porcelain -- metrics/big-cases.json metrics/big-cases.md metrics/updates
+            || [ -n "$(git status --porcelain -- metrics/updates)" ] \
+            || [ -n "$(git status --porcelain -- metrics/merits-cuts.json)" ]; then
+            echo "::error::the big-case board, the update history or the merits-cuts fit is not pristine after the restore"
+            git status --porcelain -- metrics/big-cases.json metrics/big-cases.md metrics/updates metrics/merits-cuts.json
             exit 1
           fi
-          echo "big-case board and update history restored pristine"
+          echo "big-case board, update history and merits-cuts fit restored pristine"
 
       # A real-engine replay spends tokens and its cells commit nothing, so
       # its spend is in no measured total. It leaves one priced off-ledger

@@ -1734,7 +1734,7 @@
           "type": "number"
         },
         "fallback_events": {
-          "description": "Events among `events` whose class pooled fewer parsed judgments than the rule's minimum, or was unread, and so were forecast the unsplit rate",
+          "description": "Events among `events` whose class pooled fewer parsed judgments than the rule's minimum, an empty pool among them, and so were forecast the unsplit rate",
           "minimum": 0,
           "title": "Fallback Events",
           "type": "integer"
@@ -1777,7 +1777,7 @@
           "type": "integer"
         },
         "left_out": {
-          "description": "Paired events not among `events`. With `events` it sums to `PairedEvents.events`",
+          "description": "Paired events not among `events`: the fit does not list the case, a grading has no readable scored prediction, or the unsplit pool is below the minimum. With `events` it sums to `PairedEvents.events`",
           "minimum": 0,
           "title": "Left Out",
           "type": "integer"

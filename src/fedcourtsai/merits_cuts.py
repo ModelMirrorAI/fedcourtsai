@@ -10,7 +10,8 @@ a no-model forecast (``docs/freeze-record.md`` dates the registration, and
 - **The court below** (:func:`court_below_class`): each federal court of
   appeals by its id, ``district`` for a United States district court,
   ``other-federal`` for any other court of the United States, ``state`` for
-  every other named court, and ``unknown`` where the row names none.
+  every other named court, and ``unknown`` where the row carries no court name
+  and no court of appeals' id.
 - **The United States** (:func:`united_states_side`): which side of the caption
   the federal government is on under ``party-v1``, the composition of the
   caption rule the statpack's interim applicant table reads
@@ -39,6 +40,13 @@ every anchor frozen against it are untouched. Beside the counts it lists every
 merits-opening docket's two classes, decided or pending, which is how the
 leaderboard, which reads no corpus, classes an event's case. No cell is handed
 the fit and no prompt names it.
+
+**The file is an oracle for a replayed case.** A docket's place on the list
+discloses its grant, and a class's counts for one grant Term are thin enough
+to state a docket's judgment where the class is all one way. A forward cell
+reads nothing from it about its own case: a pending petition is not on the
+list, and a pending merits case has no judgment in the counts. ``run-backtest``
+removes the file from the tree its replay cells run in.
 """
 
 from __future__ import annotations

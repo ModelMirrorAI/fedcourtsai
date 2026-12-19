@@ -28344,12 +28344,22 @@ freeze commit is recorded here.
   OT2025 forecast from the Terms before its own under the rule below, on the
   blob the checkout's pointer names (sha256 `490bbc45…`, newest pull stamp
   2026-12-18, newest stored snapshot 2026-07-13, which is not the blob
-  `origin/main`'s pointer names). Over 426 judgments the unsplit rate
+  `origin/main`'s pointer names), with the forecast Term taken as the grant
+  Term and a window of 10 Terms. Over 426 judgments the unsplit rate
   scored a Brier of 0.2047, the court-below line 0.2096 and the
-  United States line 0.2036. On that reading the court-below split is
-  slightly worse than no split and the United States split is level with
-  it. The rule was not tuned on it: the classes, the minimum and the
-  fallback below are the first ones written.
+  United States line 0.2036. The court-below line fell back to the unsplit
+  rate on 316 of the 426, every judgment of OT2019 and OT2020 among them,
+  and the United States line on 44. Over the judgments each line forecast
+  from its own class, the court-below line scored 0.2299 against the unsplit
+  rate's 0.2109 on the same 110, and the United States line 0.2102 against
+  0.2115 on the same 382. On that reading the court-below split is worse
+  than no split where it speaks, and the United States split is level with
+  none. A forward event will mostly be forecast from its class: eight
+  court-below classes hold 30 or more judgments on that blob. The rule was
+  not tuned on the reading, the classes, the minimum and the fallback below
+  being the first ones written, and the registration does not depend on it:
+  the lines are registered as references whether or not they beat the
+  unsplit rate.
 
   **The classes.**
   - *The court below*, `court-below-v1`: each federal court of appeals by
@@ -28358,7 +28368,8 @@ freeze commit is recorded here.
     `district` for a name that opens "United States District Court";
     `other-federal` for any other name that opens "United States"; `state`
     for every other named court, which takes in territorial and District of
-    Columbia courts; `unknown` where the row names no court.
+    Columbia courts; `unknown` where the row carries no court name and no
+    court of appeals' id.
   - *The United States*, `party-v1`: the side of the caption the federal
     government is on, `petitioner`, `respondent`, `both` or `none`. It is
     the composition over both caption halves of `caption-v2`, the caption
@@ -28375,9 +28386,22 @@ freeze commit is recorded here.
   handed down in, per cut and per class, and lists every such docket's two
   classes whether decided or pending, with no outcome on the list. A
   consolidated decision counts once for each of its dockets, as in the
-  statpack. The file sits in the tree a cell runs in. It holds aggregate
-  counts of decided cases and no docket's outcome, on the statpack per-Term
-  table's own contract.
+  statpack.
+
+  **The fit is an oracle for a replayed case, and the back-test removes
+  it.** The file sits in the tree a forward cell runs in. A forward cell
+  reads nothing from it about its own case: a pending petition is not on the
+  list, and a pending merits case has no judgment in the counts. A replayed
+  case is different. A docket's place on the list discloses its grant. And
+  the court-below counts are thin: on the blob above, 83 of the 216
+  court-below cells hold one judgment, and joining the list to the counts on
+  grant Term and class states the disturbed binary for 133 of the 623 listed
+  dockets, each in a class that went all one way in its Term. The
+  United States counts state none. So `run-backtest` removes
+  `metrics/merits-cuts.json` from the tree its replay cells run in and
+  restores it from the commit afterwards, beside the big-case board and on
+  the same terms: a fence against an incidental read, with the committed
+  copy one `git show` away.
 
   **The forecast.** For a paired merits event, under each cut, the disturbed
   share of the case's class over the judgments of grant Terms **strictly
@@ -28389,9 +28413,12 @@ freeze commit is recorded here.
   through the following Term: without it the line would pool judgments
   handed down after the forecasts it is read beside. Where the class's pool
   holds fewer than 30 parsed judgments the forecast is the **unsplit rate**,
-  every class pooled over the same judgments. Where the unsplit pool holds
-  fewer than 30 the event has no forecast and is left out. 30 is the merits
-  base rate's own floor. The case's grant Term and classes are the fit's.
+  every class pooled over the same judgments. 30 is the merits base rate's
+  own floor. The case's grant Term and classes are the fit's. An event is
+  left out, and counted in `left_out`, where the unsplit pool holds fewer
+  than 30, where the fit does not list its case, or where a paired engine's
+  grading has no readable scored prediction. A fit written under another
+  rule name draws no line.
 
   **The fields.** `paired.merits_cuts` on each `merits@` stage block:
   `events`, `left_out`, `disturbed`, `unsplit_brier`, a `court_below` and a
@@ -28418,7 +28445,8 @@ freeze commit is recorded here.
   - **Under the merits release's floors and block.** Quoted only from 20
     `events`, on `merits@grant` with the other two moments beside it and
     never pooled, as a labelled supplement after the predictors' own
-    figures.
+    figures. `docs/release-ot2026-merits.md` carries the supplement and its
+    floor.
   - **`fallback_events` travels with each Brier.** A line most of whose
     events fell back is the unsplit rate under another name.
 
@@ -28428,7 +28456,9 @@ freeze commit is recorded here.
   judgment parsed late, moves the line for an event already scored. The
   decision-Term condition keeps later judgments out, but not a later
   correction to an earlier one. The window is the configured one at build
-  time. The fit's population is not deduplicated by docket number.
+  time. Whether a case is on the fit's list at all depends on its row's
+  disposition and grant date at that build. The fit's population is not
+  deduplicated by docket number.
 
   **What does not move.** Every predictor's figure, every other reference
   line, every floor and every rank. `metrics/statpack.json` built with this

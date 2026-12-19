@@ -2,7 +2,7 @@
   "$defs": {
     "MeritsCutCase": {
       "additionalProperties": false,
-      "description": "One merits-opening docket's class under each cut: no outcome, facts fixed at the grant.",
+      "description": "One merits-opening docket's class under each cut, as read at the fit's build; no outcome.",
       "properties": {
         "case_id": {
           "description": "The corpus row's case id",
