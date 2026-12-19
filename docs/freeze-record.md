@@ -28002,3 +28002,151 @@ freeze commit is recorded here.
   here rather than zero and are not discharged: a later dated entry quotes
   both commands again once `proc-v29` cells of all three predictors have
   landed on `main`.
+
+- **The blinding identity scrub masks a serialized `provider` value and the
+  tool name that spells out a vendor, 2026-12-19.** A **masking-surface**
+  entry. No freeze commit: no prompt byte, registry field, stamp or score
+  moves.
+
+  **Why no label bump and no harness-boundary row.** `docs/process-version.md`
+  asks that a masking change made without a prompt edit go in a label bump
+  and in the freeze record. This entry is the second half. The first is not
+  taken, as on the masking-surface entry of 2026-11-18: no digest moves, so a
+  label bump would partition nothing, and every digest reads the same before
+  and after this change (`fedcourts process-digest --all`). The boundary registry
+  (`process_version.HARNESS_BOUNDARIES`) registers changes to what a predict
+  cell reads and splits predictor cells only, and no predict cell reads
+  anything different. The change is dated by this entry and by the carrying
+  merge below.
+
+  **The change.** Two redactions join the staging scrub, and both leave
+  `[redacted:identity]` in the staged copy of a prediction
+  (`record/blinded/<alias>/`) where the committed file is unchanged.
+  `blinding.scrub_text` redacts the string value of a key that is, or ends
+  in, `provider` wherever a staged string serializes one, at any depth of
+  quote escaping and whatever the value is, up to 64 characters of it;
+  `blinding.scrub_json` does the same for a decoded key of that name.
+  `blinding.identity_terms` gains the raw tool names that spell out their
+  engine's vendor (`blinding.VENDOR_TOOL_TERMS`, today `google_web_search`),
+  each also with its underscores written as spaces or hyphens and in the
+  plural. A staged call's `tool` class is read from the raw name and then
+  scrubbed, so a call through that tool still stages as `web-search`. A test holds the list to the raw tool vocabulary the
+  respelling knows, so a new vendor-named tool fails the suite until it is
+  listed.
+
+  **Why the vendor's bare name is not a term.** `anthropic` and `openai` are
+  scrub terms and `google` is not, and it stays out: that company is a party
+  to cases the record forecasts, so a blanket term would redact case names in
+  the rationales and search queries a grade is formed from. At the commit
+  below, with both redactions applied, the bare word still stands in staged
+  text of all three baseline predictors and all three trial predictors, as a
+  party, a product or a search domain. A predictor that names its vendor in
+  running prose is staged with the name legible, and the module docstring of
+  `fedcourtsai.blinding` lists that as a residual route.
+
+  **Why it passed before.** A predictor that writes its `prediction.json`
+  through a file-write call leaves the document in that call's query slice,
+  and some wrote themselves an `engine` object whose `provider` named the
+  vendor. The model and predictor id beside it were redacted as terms and the
+  vendor was not. `codex-judge` flagged one such log in evaluate run
+  `20261215T154502Z` and said the value played no part in its grading; the
+  flag is in that run's roll-up on the agent-feedback issue. Separately, a
+  predictor's notes name the tools it had, and a query slice that captures
+  the notes carries the names, so the one raw tool name that contains a
+  vendor's name stood beside the respelled `tool` field.
+
+  **Population**, over the committed predictor files a staging reads
+  (`prediction.json`, the two prose documents, `retrieval.md` and
+  `retrieval_log.json`; 14,243 files) at `staging` `1faf1b79be`, whose data is
+  `main`'s as of that sync. The count runs each file's text through the scrub
+  with and without the change and compares the two. The scrub's output
+  differs on **276** files, each counted in one column:
+
+  | predictor | file | serialized `provider` value | vendor-named tool |
+  | --- | --- | --- | --- |
+  | `gemini-baseline` | `retrieval_log.json` | 8 | 129 |
+  | `gemini-baseline` | `retrieval.md` | 0 | 103 |
+  | `gemini-baseline` | `reasoning.md` | 0 | 8 |
+  | `gemini-trial` | `retrieval_log.json` | 0 | 13 |
+  | `gemini-trial` | `retrieval.md` | 0 | 15 |
+
+  The 137 changed `gemini-baseline` logs are the two columns added, no log
+  being in both. No file of another predictor changes, and no staged call's
+  `tool` class changes. The files sit in 144 of the 961 `gemini-baseline` runs
+  that hold a `retrieval_log.json` (8 with the `provider` value, 136 with the
+  tool name) and 15 of 23 such `gemini-trial` runs. The `provider` value is in
+  runs `20261026T092709Z` through `20261107T010601Z`; the tool name is in
+  runs from `20260713T234230Z` through `20261218T013606Z`, so that shape is
+  current where the first is not. **139** committed gradings name one of the
+  `gemini-baseline` runs as their `prediction_run_id` (47 predictions; 46 by
+  `claude-judge`, 47 by `codex-judge`, 46 by `gemini-judge`): 9 on the runs
+  with the `provider` value, 3 by each judge, and 130 on the runs with the
+  tool name. No committed grading names a `gemini-trial` run, since no trial
+  prediction is graded at this commit. A staged name narrows the other
+  candidates in its cell as well, and their gradings in those cells are not
+  counted here. The 139 stay as
+  graded: nothing is re-scored, de-counted or set aside, and the count is
+  stated so a reader of `reasoning_quality` on those cells knows the staged
+  copy carried a vendor's name in one of these two shapes when the grade was
+  formed. A staging takes each predictor's latest prediction on an event, so
+  one of those runs that is still its event's latest when it is graded after
+  the carrying merge is graded from the masked copy.
+
+  **Evaluate cells are dated by this entry, not partitioned.** An evaluate
+  cell provisioned after the carrying merge reads the narrower text under the
+  same evaluator digests. Both evaluate prompts tell a judge that the staged
+  text has had predictor ids, evaluator ids and engine and model names
+  replaced. A vendor's name is not on that list by its own class; the scrub
+  removes two vendors' names as family words and the third's only in these
+  two shapes. No prompt byte is edited
+  and no amendment debt is added.
+
+  **The un-aliasing count.** The names-present count in a cell's
+  `blinding.json` reads the same term set, so the tool name is counted where
+  a judge writes it, less a judge's own: a judge on that engine
+  (`gemini-judge`, `gemini-trial-judge`) names its own tools, and they are
+  left out as its own id, engine, model and cell account are. The count reads
+  the terms only, so a `provider` value a judge writes is not counted.
+
+  **The marker is itself a mark.** Only one engine's tool name is a scrub
+  term, so the redaction lands on one engine's files. Of the committed
+  `retrieval.md` files, those whose staged copy carries any
+  `[redacted:identity]` go from 9 to 110 of 952 for `gemini-baseline` and
+  from 18 to 21 of 23 for `gemini-trial`, and stay at 164 of 956 for
+  `claude-baseline` and 72 of 947 for `codex-baseline`. A marker standing in
+  backticks where a tool name would is in 76 `gemini-baseline` and 13
+  `gemini-trial` notes and in no other predictor's. So the change removes
+  the vendor's name from these shapes and does not make a cell less
+  attributable to its engine: a grader who knows which tool names the scrub
+  carries can read the marker's position.
+
+  **What the change does not reach.** A `provider` key written without
+  quotes, as YAML spells it, is not matched; no committed file carries one
+  with a vendor's name. A quoted key that ends in `provider` for another
+  reason loses up to 64 characters of its value in the staged copy; no
+  committed file carries one. The scrub matches a term only where no letter
+  or digit precedes it, so a tool name written straight after an escaped
+  line break inside a query slice is not matched: two committed
+  `gemini-baseline` logs keep the spaced spelling that way. The other raw
+  tool names a predictor writes into its
+  notes stay legible, as the docstring's residual list records. One committed
+  `gemini-baseline` log quotes a search-redirect address on a
+  `vertexaisearch.cloud.google` host in a query slice, and it is left as it
+  is.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_blinding.py -k "vendor or provider"` is green;
+  - on `main` once the promotion has merged, `uv run python -c "from pathlib
+    import Path; from fedcourtsai import blinding as b; p =
+    b.scrub_pattern(b.identity_terms(Path('config')));
+    t = '\"provider\": \"google\" via google_web_search in Roe v. Google';
+    print(b.scrub_text(t, p))"` prints `"provider": "[redacted:identity]"
+    via [redacted:identity] in Roe v. Google`;
+  - in the artifact of the first evaluate cell after the promotion that
+    grades a `gemini-baseline` prediction whose committed `retrieval.md`
+    carries `google_web_search`, a search of that candidate's staged
+    `retrieval.md` under `record/blinded/` for `google_web_search` returns
+    nothing.

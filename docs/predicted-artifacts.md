@@ -1067,7 +1067,8 @@ name redacted, so a non-empty `names_present` is a name the judge wrote itself,
 and the stamp says so in the cell's `flags.json`. Read the term and file before
 reading it as a broken blind: a family word in its ordinary sense (`codex` for a
 manuscript) counts too, and so does the judge's own family word, since only its
-id, engine and model are left out. What a blinded grade may be read as is in
+id, engine, model, cell account and vendor-named tools are left out. What a
+blinded grade may be read as is in
 [outcome-decomposition.md](outcome-decomposition.md); which files are staged and
 which are dropped is in [cli.md](cli.md), under
 `provision-blinded-predictions`. Briefly: a candidate's
