@@ -1085,7 +1085,9 @@ CourtListener and stores the opinion on the judgment date (or the earliest
 opinion filed after a judgment the court entered by order), with any amended
 opinion or opinion on rehearing filed after it and before the SCOTUS docketing,
 as a `decision-below`
-document and the docket record as a `lower-court-docket` document, both through
+document (an opinion's `plain_text`, or, for a cluster whose read opinions carry
+none, CourtListener's `html_with_citations` copy with the markup removed) and
+the docket record as a `lower-court-docket` document, both through
 `upsert_documents`. Its rotation key is `decision_below_attempted_at`, stamped
 with a direct column write (`stamp_decision_below_attempt`) on every case
 upstream answered about, so a docket CourtListener has not ingested is asked

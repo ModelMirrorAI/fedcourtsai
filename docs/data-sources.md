@@ -1027,7 +1027,10 @@ The automated consumer stays within CourtListener's published API limits by desi
   they return: the lower court's opinion text, and a short docket record the
   fill writes, in the access-gated corpus like every other document. The
   opinion is CourtListener's text extraction of a public-domain federal
-  opinion; the record keeps upstream's panel and judges strings, which a
+  opinion, or, where CourtListener carries the opinion only as markup, the
+  text of its copy harvested from a reporter scan, which holds the judges'
+  writings and no headnotes or other publisher's matter in the copies read;
+  the record keeps upstream's panel and judges strings, which a
   staged copy carries only into a cell's gitignored record. No RECAP Fetch
   request is made ([cli.md](cli.md)).
 - **The appeal reader's sample shares it too.** `appeal-sample` draws one
