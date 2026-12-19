@@ -28111,7 +28111,17 @@ freeze commit is recorded here.
     and 26-96 reports all 41 as `clear` on this blob, so the rotation still
     takes each.
 
-LIVE_RESULTS_PLACEHOLDER
+  **Read live with the change.** A dry run of the fill on 2026-12-19,
+  `uv run fedcourts enrich-decision-below --case scotus/9026000096 --case
+  scotus/73279026 --case scotus/72486186`, walked two cases before the
+  account's hourly request limit deferred the third, and would store a
+  `decision-below` row for each. On 26-96 the judgment-date cluster's held
+  read goes to the court's file 11125275 (`plain_text`), and the rehearing
+  cluster's two reads go to the court's file 11313593 (`plain_text`) and one
+  harvested copy, which the stored row leaves out. On `scotus/73279026`
+  (25-581), which holds no row, the judgment-date cluster 11312373 lists one
+  harvested opinion, 11963302, read from `html_with_citations` and stored
+  under its header. `scotus/72486186` was not reached.
 
   **What the change does not reach.** The read order is a rule about ids,
   not about what an opinion is. Where CourtListener held the harvested copy
