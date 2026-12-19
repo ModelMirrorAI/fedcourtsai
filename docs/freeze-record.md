@@ -28150,3 +28150,169 @@ freeze commit is recorded here.
     carries `google_web_search`, a search of that candidate's staged
     `retrieval.md` under `record/blinded/` for `google_web_search` returns
     nothing.
+- **The decision below reads the court's own file ahead of a harvested copy,
+  and stores a copy carried as markup where it is all a cluster holds;
+  recorded 2026-12-19.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predict-cell flag in run `20261216T170626Z` on
+  `scotus/9026000096` (26-96) said `decision-below.txt` held the writings on
+  the denial of rehearing and not the panel opinion. Read from CourtListener
+  on 2026-12-19, the cause is how its clusters are now filled.
+  CourtListener has been adding to existing clusters a second copy of the
+  opinion, harvested from a reporter scan (every such copy read for this
+  entry was created between 2026-11-28 and 2026-12-09): one sub-opinion for each
+  writing (`020lead`, `030concurrence`, `040dissent`), with `plain_text`
+  blank and the body in `html_with_citations`, listed in the cluster's
+  `sub_opinions` ahead of the court's own `010combined` file. On 26-96 the
+  judgment-date cluster 10658688 lists harvested opinions 11595804 and
+  11595805 and then the court's file 11125275, which carries 123,991
+  characters of `plain_text`; the cluster on rehearing, 10846227, lists five
+  harvested opinions ahead of the court's file 11313593. The walk read at
+  most three sub-opinions a case in listed order and stored `plain_text`
+  only, so its reads fell on the copies. Two shapes follow:
+  - *The court's text is there and is not read.* On the walk of 2026-12-04
+    the judgment-date cluster's two reads went to the harvested copies and
+    the court's file was never asked for, so the stored row holds the
+    rehearing cluster's text alone.
+  - *The cluster holds only harvested copies.* Every read opinion then
+    carries no `plain_text`, and no `decision-below` row is stored.
+
+  **What moved.** In `pipeline.decision_below`:
+  - *Read order.* A cluster's sub-opinions are read lowest id first. The
+    file CourtListener received first then leads, which is the court's own
+    wherever it was scraped before the harvest. The cap of three and the
+    read held for the judgment-date cluster are unchanged.
+  - *Text source.* An opinion's text is its `plain_text`, or, where that is
+    blank, its `html_with_citations` reduced to text (`opinion_text`,
+    `html_text`): tags dropped, character references decoded, a blank line
+    between paragraphs, a reporter page break kept as `[*754]`, a footnote
+    reference as `[1]`, and each footnote opened by its label. No attribute
+    value reaches the text but a footnote's label, cut at 16 characters. The
+    report's `text_source` names the field read.
+  - *One copy a cluster.* Where any read opinion of a cluster carries
+    `plain_text`, those read from markup are left out of the stored row, so
+    a cell is not given the same opinion twice. A copy read from markup is
+    stored only where it is all that was read of its cluster.
+  - *The header says so.* An opinion stored from markup sits under a header
+    that says "text taken from CourtListener's HTML copy with the markup
+    removed", and a row holding one carries headers even where it holds a
+    single opinion.
+  - *The caption test.* The consolidated-appeal search ties a row by its
+    opinion's caption over `plain_text` only, as before: a copy read from
+    markup opens on the opinion's body, where a case number is a citation.
+
+  No request is added. No prompt byte and no field a digest reads moves:
+  `uv run fedcourts process-digest --all` prints `proc-v29` with the Court's
+  six digests and `ai-watchlist-v2` with the six trial digests, byte-equal
+  with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change alters
+  what a cert or merits predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `decision-below-opinion-copies`. It applies to
+    every predictor, and its reach is `all`, because no narrower registered
+    reach names petitions from the federal courts of appeals. It is
+    **gradual**: a stored row changes only when the fill walks its case, on
+    arrival, once its stamp is 30 days stale, or after `run-repair`'s
+    `decision-below-reread` pass clears the stamp. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`),
+    under the 2026-10-14 merge-stamping declaration, and its `merge` and
+    `at` stay null until the promotion merge that carries it to `main`
+    stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case was walked again still reads the earlier rows, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** Read from blob
+  `490bbc4560a4680b41894d772d52cfef7438e5b75fd8fbb61322493a034c0e2c` (newest
+  pull 2026-12-18, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer, which differed from `main`'s that day) and the case store on
+  2026-12-19.
+  - 767 SCOTUS rows carry a fill stamp. 707 hold a `lower-court-docket` row
+    and 615 a `decision-below` row.
+  - On 245 of the 707 the record lists more read opinions than the stored
+    opinion row holds. 22 of the 245 hold no `decision-below` row at all,
+    though their record lists one to three read opinions: none of those
+    carried `plain_text` when read, as the reader then stored every one that
+    did. The other 223 hold a row with fewer opinions than
+    were read.
+  - CourtListener was read for a seeded random sample of 16 of the 245 (the
+    account's hourly request limit ended the read there). On 13 the stored
+    row already holds the court's own text and the opinion it lacks is a
+    harvested copy of it, so nothing is missing and the one-copy rule keeps
+    it that way. On 2 the cluster holds harvested copies only and no row is
+    stored (`scotus/73279026`, `scotus/72486186`); the change stores one. On
+    1 a second cluster of the same date holds a harvested copy only, which
+    the change adds under its header. Every harvested copy in the sample was
+    created on CourtListener between 2026-11-28 and 2026-12-09.
+  - 26-96's shape, the court's text unread behind copies, did not occur in
+    the sample. From the stored rows, 18 of the 223 reached the three-read
+    cap across two or more clusters and hold fewer opinions than clusters,
+    which bounds it from above together with 26-96 itself, whose record
+    predates the harvest of its rehearing cluster.
+  - The counts are of stored rows, not of cells. A dry run of the
+    `decision-below-reread` pass over the 22 with no row, the 18 at the cap
+    and 26-96 reports all 41 as `clear` on this blob, so the rotation still
+    takes each.
+
+  **Read live with the change.** A dry run of the fill on 2026-12-19,
+  `uv run fedcourts enrich-decision-below --case scotus/9026000096 --case
+  scotus/73279026 --case scotus/72486186`, walked two cases before the
+  account's hourly request limit deferred the third, and would store a
+  `decision-below` row for each. On 26-96 the judgment-date cluster's held
+  read goes to the court's file 11125275 (`plain_text`), and the rehearing
+  cluster's two reads go to the court's file 11313593 (`plain_text`) and one
+  harvested copy, which the stored row leaves out. On `scotus/73279026`
+  (25-581), which holds no row, the judgment-date cluster 11312373 lists one
+  harvested opinion, 11963302, read from `html_with_citations` and stored
+  under its header. `scotus/72486186` was not reached.
+
+  **What the change does not reach.** The read order is a rule about ids,
+  not about what an opinion is. Where CourtListener held the harvested copy
+  before the court's file, or a cluster lists three or more copies below
+  the court's file's id, the cap can still fall on the copies, and the
+  stored row then holds their text under the markup header rather than the
+  court's. A copy read from markup opens on the opinion's body and carries
+  no caption, docket number or date line. It is a reporter's copy, made
+  after the opinion was filed, so its text is the published version, which
+  can differ from the slip opinion in corrections, and the row is still
+  dated by its cluster's filing date; no editorial matter was seen in the
+  copies read, and none is screened for. A cluster with harvested copies
+  for only some of its writings and no file of the court's is stored from
+  those copies alone. The docket record lists every opinion id read,
+  including a copy the stored row leaves out. A case whose rows predate
+  this change keeps them until the fill walks it again; a petition the
+  Court has denied, or a case decided on the merits, is not walked again.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a
+  movement in **either** direction across this boundary may not be read as a
+  model effect.
+
+  **The amendment debt.** One token is added, owed to the next re-bless: the
+  predict prompt describes `decision-below.txt` as the court's opinion "as
+  CourtListener extracted it", and does not say that an opinion can be a
+  reporter's copy reduced from markup. The header on such an opinion says
+  so in the document itself.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_decision_below.py` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where a CourtListener token is set, `uv run fedcourts decision-below
+    --docket 26-96` prints one `matched` case whose judgment-date cluster
+    10658688 lists opinion 11125275 with `text_source` `plain_text`;
+  - once the fill has walked `scotus/9026000096` again after the promotion,
+    its stored `decision-below` row carries a header that opens
+    `=== 010combined` and names `filed 2025-08-22`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('decision-below-opinion-copies' in {b.name for b in H})"` prints
+    `True`.

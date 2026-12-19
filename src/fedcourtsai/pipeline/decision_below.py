@@ -22,7 +22,10 @@ the match rate. The ``enrich-decision-below`` command walks the same join over
 a rotation (:func:`fill_candidates`) and stores what upstream holds
 (:func:`fill_decision_below`): the opinion on the judgment date, with any
 amended opinion or opinion on rehearing filed after it and before the SCOTUS
-docketing, as a ``decision-below`` document, the docket record as a
+docketing, as a ``decision-below`` document (a cluster's sub-opinions are read
+lowest id first, the court's own file ahead of a copy upstream harvested
+later, and a cluster upstream carries only as markup is stored from that
+copy, reduced to text: :func:`opinion_text`), the docket record as a
 ``lower-court-docket`` document, and the case's
 ``decision_below_attempted_at`` stamp. Both kinds
 reach cert and merits cells only (``provision.LOWER_COURT_STAGES``), under the
@@ -91,8 +94,8 @@ that cites the number further in passes neither test. The caption test reads
 position, not layout: another opinion of the same court, filed the same day,
 that names the number on its first page (a companion heard in tandem) would
 pass it, which is why the docket record says how each added row was found and
-by which test. Only the first sub-opinion's extracted text is read, so an
-opinion upstream holds without text is not tied this way. At most
+by which test. Only the lowest-id sub-opinion's ``plain_text`` is read, so an
+opinion upstream holds without it is not tied this way. At most
 :data:`MAX_LEAD_DOCKETS` rows are added, after the number-matched ones. A case
 with no row found by number is ``no_docket`` and is not searched for, and a
 refused or failed request on this path leaves the case as the number join
@@ -164,10 +167,12 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import partial
+from html.parser import HTMLParser
 from typing import Any, Final, Literal
 
 import httpx
@@ -394,6 +399,12 @@ class OpinionAvailability(BaseModel):
     )
     has_local_file: bool = Field(description="Whether `local_path` (upstream's stored copy) is set")
     has_plain_text: bool = Field(description="Whether `plain_text` carries non-blank text")
+    text_source: Literal["plain_text", "html_with_citations"] | None = Field(
+        default=None,
+        description="The upstream field the opinion's text was read from: `plain_text`, or, "
+        "where that is blank, `html_with_citations` reduced to text; `None` where neither "
+        "carries any",
+    )
 
 
 class ClusterMatch(BaseModel):
@@ -1036,15 +1047,198 @@ def _object(payload: object) -> Mapping[str, Any]:
     return payload
 
 
+# --- an opinion's text ---------------------------------------------------------
+
+# Elements of upstream's opinion markup that sit inside a line of prose. Every
+# other element — a paragraph, a heading, a block quote, a footnote, and the
+# reporter markup's own `<opinion>`, `<author>` and `<disposition>` — ends the
+# paragraph before it and starts one after it.
+_INLINE_TAGS: Final = frozenset(
+    {
+        "a",
+        "abbr",
+        "b",
+        "cite",
+        "em",
+        "font",
+        "footnotemark",
+        "i",
+        "mark",
+        "page-number",
+        "s",
+        "small",
+        "span",
+        "strike",
+        "strong",
+        "sub",
+        "sup",
+        "u",
+    }
+)
+
+# Elements whose content is not the opinion's words.
+_SKIPPED_TAGS: Final = frozenset(
+    {"head", "iframe", "noscript", "object", "script", "style", "svg", "template", "textarea"}
+)
+
+# The most of a footnote's label kept: a label is a number or a mark.
+_FOOTNOTE_LABEL_CHARS: Final = 16
+
+# The `class` values upstream's renderings put on a reporter page break.
+_PAGE_CLASSES: Final = frozenset({"star-pagination", "page-number", "page-label"})
+
+
+class _OpinionHtml(HTMLParser):
+    """Reduce one opinion's HTML to its text, a blank line between paragraphs.
+
+    Tags are dropped and character references decoded. Three pieces of markup
+    are kept as text, since dropping them would run them into the prose: a
+    reporter page break reads ``[*754]``, a footnote reference ``[1]``, and a
+    footnote opens with its label the same way. Citation links keep their
+    words and lose their address; no other attribute value reaches the text.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[str] = []
+        self._run: list[str] = []
+        self._pre = 0
+        self._skip = 0
+        # A footnote's label, held for the first paragraph inside it.
+        self._lead = ""
+        # The inline elements open in this paragraph: each one's name, the
+        # text that closes it, and where its opening bracket sits in the run.
+        self._open: list[tuple[str, str, int]] = []
+        self._open_names: Counter[str] = Counter()
+
+    def _close(self, closing: str, at: int) -> None:
+        """Close a marked element; one that held no text leaves no brackets."""
+        if not closing:
+            return
+        if "".join(self._run[at + 1 :]).strip():
+            self._run.append(closing)
+        else:
+            del self._run[at:]
+
+    def _break(self) -> None:
+        # A paragraph ends every inline element it left open, so a bracket
+        # never closes in a later paragraph.
+        while self._open:
+            _, closing, at = self._open.pop()
+            self._close(closing, at)
+        self._open_names.clear()
+        run = "".join(self._run)
+        self._run = []
+        if not self._pre:
+            run = " ".join(run.split())
+        if run.strip():
+            self.blocks.append(self._lead + (run.strip("\n") if self._pre else run))
+            self._lead = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _SKIPPED_TAGS:
+            self._skip += 1
+            return
+        if self._skip:
+            return
+        named = dict(attrs)
+        if tag == "br":
+            self._run.append("\n" if self._pre else " ")
+            return
+        if tag in _INLINE_TAGS:
+            classes = set((named.get("class") or "").split())
+            marked = (
+                tag in {"page-number", "footnotemark"}
+                or bool(classes & _PAGE_CLASSES)
+                or (tag == "a" and "footnote" in classes)
+            )
+            spaced = tag == "page-number" or bool(classes & _PAGE_CLASSES)
+            self._open.append((tag, ("] " if spaced else "]") if marked else "", len(self._run)))
+            self._open_names[tag] += 1
+            if marked:
+                self._run.append(" [" if spaced else "[")
+            return
+        self._break()
+        if tag == "pre":
+            self._pre += 1
+        if tag == "footnote":
+            label = " ".join((named.get("label") or "").split())[:_FOOTNOTE_LABEL_CHARS]
+            self._lead = f"[{label}] " if label else ""
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _SKIPPED_TAGS:
+            self._skip = max(self._skip - 1, 0)
+            return
+        if self._skip or tag == "br":
+            return
+        if tag in _INLINE_TAGS:
+            # Close through to the matching element, so a tag upstream left
+            # open does not swallow the bracket of the one around it. An end
+            # tag that matches nothing open is dropped.
+            while self._open_names[tag]:
+                name, closing, at = self._open.pop()
+                self._open_names[name] -= 1
+                self._close(closing, at)
+                if name == tag:
+                    break
+            return
+        self._break()
+        if tag == "pre":
+            self._pre = max(self._pre - 1, 0)
+        if tag == "footnote":
+            self._lead = ""
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip:
+            self._run.append(data)
+
+    def text(self) -> str:
+        self._break()
+        return "\n\n".join(self.blocks)
+
+
+def html_text(markup: str) -> str:
+    """The text of an opinion upstream carries as HTML (:class:`_OpinionHtml`)."""
+    parser = _OpinionHtml()
+    parser.feed(markup)
+    parser.close()
+    return parser.text()
+
+
+def opinion_text(
+    payload: Mapping[str, Any],
+) -> tuple[str | None, Literal["plain_text", "html_with_citations"] | None]:
+    """One sub-opinion's text and the upstream field it was read from.
+
+    ``plain_text`` where it carries any. Upstream holds some opinions as
+    markup only — a copy harvested from a reporter scan arrives that way —
+    with ``plain_text`` blank and the body in ``html_with_citations``, the
+    rendering it builds from whichever source it holds; that field is then
+    reduced to text (:func:`html_text`). ``(None, None)`` where neither
+    carries text.
+    """
+    plain = payload.get("plain_text")
+    if isinstance(plain, str) and plain.strip():
+        return plain, "plain_text"
+    markup = payload.get("html_with_citations")
+    if isinstance(markup, str) and markup.strip():
+        reduced = html_text(markup)
+        if reduced.strip():
+            return reduced, "html_with_citations"
+    return None, None
+
+
 class _Walk:
     """One case's requests, counted as they are issued."""
 
     def __init__(self, client: CourtListenerClient) -> None:
         self.client = client
         self.requests = 0
-        # Each read opinion's `plain_text`, kept off the report: the fill
-        # stores it, and a measurement drops it with the walk.
+        # Each read opinion's text (`opinion_text`), kept off the report: the
+        # fill stores it, and a measurement drops it with the walk.
         self.texts: dict[int, str] = {}
+        # The upstream field each of those texts was read from.
+        self.sources: dict[int, Literal["plain_text", "html_with_citations"]] = {}
         self._opinions: dict[int, Mapping[str, Any]] = {}
         # Requests of the opinion search upstream refused or failed: with any,
         # the search did not establish that no row carries the opinion.
@@ -1090,9 +1284,10 @@ class _Walk:
             return held
         self.requests += 1
         payload = _object(self.client.get_opinion(opinion_id))
-        text = payload.get("plain_text")
-        if isinstance(text, str) and text.strip():
+        text, source = opinion_text(payload)
+        if text is not None and source is not None:
             self.texts[opinion_id] = text
+            self.sources[opinion_id] = source
         self._opinions[opinion_id] = payload
         return payload
 
@@ -1122,7 +1317,11 @@ class _Walk:
         return found, read.complete
 
 
-def _availability(opinion_id: int, payload: Mapping[str, Any]) -> OpinionAvailability:
+def _availability(
+    opinion_id: int,
+    payload: Mapping[str, Any],
+    source: Literal["plain_text", "html_with_citations"] | None,
+) -> OpinionAvailability:
     text = payload.get("plain_text")
     per_curiam = payload.get("per_curiam")
     return OpinionAvailability(
@@ -1134,6 +1333,7 @@ def _availability(opinion_id: int, payload: Mapping[str, Any]) -> OpinionAvailab
         has_download_url=_text(payload.get("download_url")) is not None,
         has_local_file=_text(payload.get("local_path")) is not None,
         has_plain_text=isinstance(text, str) and bool(text.strip()),
+        text_source=source,
     )
 
 
@@ -1273,8 +1473,15 @@ def _list_clusters(
                 and filed > judgment
             )
             if on_date or later:
-                links[cluster_id] = _linked_ids(
-                    cluster.get("sub_opinions"), base_url=base_url, resource="opinions"
+                # Lowest id first. A cluster can list a copy upstream harvested
+                # from a reporter, split into its writings and carried as
+                # markup, ahead of the court's own file with its extracted
+                # text. Upstream usually received the court's file first, so
+                # its id is the lowest and the read cap cuts the copies, not
+                # the court's text. Where upstream held the copy first, the
+                # order does not help and the cap can still cut the file.
+                links[cluster_id] = sorted(
+                    _linked_ids(cluster.get("sub_opinions"), base_url=base_url, resource="opinions")
                 )
             panel = cluster.get("panel")
             found.append(
@@ -1295,8 +1502,10 @@ def _list_clusters(
 def _read_opinions(walk: _Walk, clusters: _Clusters) -> None:
     """Read the sub-opinions of the clusters on and after the judgment date.
 
-    The newest cluster is read first, at most :data:`MAX_OPINIONS` a case, with
-    one read held for the judgment-date cluster, or for the cluster that
+    The newest cluster is read first, at most :data:`MAX_OPINIONS` a case and
+    a cluster's sub-opinions in id order, the copy upstream received first
+    ahead of any it harvested later, with one read held for the judgment-date
+    cluster, or for the cluster that
     follows a judgment entered by order (``follows_judgment``): the cap falls
     on the earlier opinion, and never takes all of it.
     """
@@ -1322,7 +1531,8 @@ def _read_opinions(walk: _Walk, clusters: _Clusters) -> None:
         opinion_ids = links[cluster.cluster_id][:take]
         opinions_left -= len(opinion_ids) - (1 if cluster is held else 0)
         cluster.opinions = [
-            _availability(opinion_id, walk.opinion(opinion_id)) for opinion_id in opinion_ids
+            _availability(opinion_id, walk.opinion(opinion_id), walk.sources.get(opinion_id))
+            for opinion_id in opinion_ids
         ]
 
 
@@ -1449,9 +1659,14 @@ def _tied_by(
     first = next((ids[0] for c in on_date if (ids := listed.links[c.cluster_id])), None)
     if first is None:
         return None
-    if _attempt(walk, lambda: walk.opinion(first)) is None:
+    payload = _attempt(walk, lambda: walk.opinion(first))
+    if payload is None:
         return None
-    text = walk.texts.get(first, "")
+    # The caption is the head of the court's own page, which `plain_text`
+    # carries; text reduced from markup opens on the opinion's body, where a
+    # number is a citation, so it is not read for one.
+    plain = payload.get("plain_text")
+    text = plain if isinstance(plain, str) else ""
     return "caption" if any(caption_names(text, n) for n in facts.docket_numbers) else None
 
 
@@ -1787,16 +2002,38 @@ def _decided(match: DecisionBelowMatch) -> list[ClusterMatch]:
     )
 
 
+def _stored_opinions(cluster: ClusterMatch, texts: Mapping[int, str]) -> list[OpinionAvailability]:
+    """The cluster's sub-opinions whose text is stored, the court's own opinion first.
+
+    Those with text. Where any of them carries ``plain_text``, one read from
+    upstream's HTML copy is left out: a cluster can hold the court's own file
+    beside a later-harvested copy of the same opinion split into its writings,
+    and storing both would give a cell the opinion twice and spend the cap on
+    the repeat. The HTML copy is stored only where it is all the cluster has.
+    """
+    held = [
+        opinion
+        for opinion in sorted(
+            cluster.opinions, key=lambda o: 0 if _LEAD_TYPE_RE.match(o.type or "") else 1
+        )
+        if opinion.opinion_id in texts
+    ]
+    if any(opinion.text_source != "html_with_citations" for opinion in held):
+        held = [opinion for opinion in held if opinion.text_source != "html_with_citations"]
+    return held
+
+
 def opinion_document(
     match: DecisionBelowMatch, texts: Mapping[int, str], *, today: date, char_cap: int
 ) -> corpus.CaseDocument | None:
     """The decision below as a stored ``decision-below`` row, where upstream holds its text.
 
-    Every sub-opinion with text of the clusters on the judgment date and of
-    those after it, the newest cluster first — a later opinion ahead of the
+    Every sub-opinion with text (:func:`_stored_opinions`) of the clusters on
+    the judgment date and of those after it, the newest cluster first — a later opinion ahead of the
     judgment-date one — and, within a cluster, the court's own opinion first.
     Each sits under a ``=== <type> (<author>) ===`` header where there is more
-    than one; where a cluster is dated after the judgment date, every header
+    than one, or where any was read from upstream's HTML copy, which its own
+    header then says; where a cluster is dated after the judgment date, every header
     carries its cluster's filing date and that cluster's says it follows the
     judgment, or, for the opinion on a judgment entered by order
     (``follows_judgment``), that it is the earliest filed after a judgment
@@ -1810,25 +2047,23 @@ def opinion_document(
         return None
     clusters = _decided(match)
     opinions = [
-        (cluster, opinion)
-        for cluster in clusters
-        for opinion in sorted(
-            cluster.opinions, key=lambda o: 0 if _LEAD_TYPE_RE.match(o.type or "") else 1
-        )
-        if opinion.opinion_id in texts
+        (cluster, opinion) for cluster in clusters for opinion in _stored_opinions(cluster, texts)
     ]
     if not opinions:
         return None
     dated = any(cluster.after_judgment for cluster, _ in opinions)
+    reduced = any(opinion.text_source == "html_with_citations" for _, opinion in opinions)
     parts: list[str] = []
     for cluster, opinion in opinions:
         body = texts[opinion.opinion_id].strip()
-        if len(opinions) > 1 or dated:
+        if len(opinions) > 1 or dated or reduced:
             label = opinion.type or "opinion"
             if opinion.author:
                 label += f" ({opinion.author})"
             if dated:
                 label += f", filed {cluster.date_filed}"
+            if opinion.text_source == "html_with_citations":
+                label += ", text taken from CourtListener's HTML copy with the markup removed"
             if cluster.follows_judgment:
                 label += (
                     f", the earliest opinion after the {judgment} judgment the SCOTUS "

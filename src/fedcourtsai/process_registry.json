@@ -2053,6 +2053,14 @@
       "predictors": null,
       "reach": "replay cells",
       "gradual": true
+    },
+    {
+      "name": "decision-below-opinion-copies",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "all",
+      "gradual": true
     }
   ]
 }
