@@ -714,6 +714,8 @@ queues behind the production run of the same mode. The modes:
   and `metrics/backtest.json` / `metrics/statpack.{json,md}` /
   `metrics/amicus-line.json` (the amicus-adjusted reference line's fit, written
   by the statpack command from the same corpus read) /
+  `metrics/merits-cuts.json` (the merits reference lines' fit, written the
+  same way) /
   `metrics/docket.{json,md}` (the docket pack, regenerated after the statpack it
   reads, with the committed topic labels) / `data/scope/scope.json`
   (input: the corpus) are deterministic stage commands that otherwise change
@@ -3696,6 +3698,10 @@ log and uploads no transcript, so an agent's own stdout in the expiring run log
 is the only record a tool call leaves. The same two hold for the `data/qp-topics`
 oracle the job deletes beside it and for the big-case board, which carries a
 third: it is published, and a cell's web tools can reach the public repository.
+`run-backtest` removes `metrics/merits-cuts.json` from its replay tree on the
+same terms: the fit lists every merits-opening docket, which discloses a
+replayed petition's grant, and its thinnest class counts can state a
+judgment.
 
 A predict cell refuses to run for four reasons, all landing on the same gate in
 `run-predict` (`refused=true`, which skips the event materialization, the MCP

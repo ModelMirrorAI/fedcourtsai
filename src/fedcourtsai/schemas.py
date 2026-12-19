@@ -878,6 +878,58 @@ class CertAnchor(_Strict):
     )
 
 
+MeritsCut = Literal["court_below", "united_states"]
+
+
+class MeritsCutCell(_Strict):
+    """One cell of one cut of the merits docket, for one grant Term and one decision Term."""
+
+    term: int = Field(description="The October Term certiorari was granted in")
+    decided_term: int = Field(description="The October Term the judgment was handed down in")
+    cut: MeritsCut = Field(description="The cut the cell belongs to")
+    key: str = Field(description="The cell's class under the cut's rule")
+    parsed: int = Field(ge=0, description="Parsed, dated judgments in the cell (raw count)")
+    disturbed: int = Field(
+        ge=0, description="Those among `parsed` whose judgment disturbed the judgment below"
+    )
+
+
+class MeritsCutCase(_Strict):
+    """One merits-opening docket's class under each cut, as read at the fit's build; no outcome."""
+
+    case_id: str = Field(description="The corpus row's case id")
+    term: int = Field(description="The October Term certiorari was granted in")
+    court_below: str = Field(description="The docket's class under the court-below rule")
+    united_states: str = Field(description="The docket's class under the party rule")
+
+
+class MeritsCutsFit(_Strict):
+    """The committed fit, ``metrics/merits-cuts.json``: the merits disturbed rate, cut two ways.
+
+    Written by ``fedcourts statpack`` from the corpus read that builds the
+    statpack, over the population its merits section counts as parsed. It is a
+    separate file so the statpack's own digest reads no field of it. No cell is
+    handed it or told of it. Carries no build timestamp.
+    """
+
+    schema_version: Literal["1.0"] = SCHEMA_VERSION
+    rule: str = Field(description="The registered rule whose fit this is")
+    court_below_rule: str = Field(description="The rule that classes the court below")
+    party_rule: str = Field(description="The rule that reads the United States' side")
+    min_parsed: int = Field(
+        ge=0, description="Parsed judgments a cell's pool must hold before a forecast uses its rate"
+    )
+    cells: list[MeritsCutCell] = Field(
+        default_factory=list,
+        description="One row per grant Term, decision Term, cut and class holding a parsed "
+        "judgment: recent grant Term first, then decision Term, cut and class",
+    )
+    cases: list[MeritsCutCase] = Field(
+        default_factory=list,
+        description="Every merits-opening docket's classes, decided or pending, by case id",
+    )
+
+
 class AmicusLineCell(_Strict):
     """One Term's risk set for one band under one salience version, cut on the amicus count."""
 
@@ -5629,6 +5681,67 @@ class EngineMeanReference(_Strict):
         )
 
 
+class MeritsCutLine(_Strict):
+    """One cut's reference forecast over a merits block's line events."""
+
+    brier: float = Field(
+        ge=0.0,
+        le=1.0,
+        description="Mean, over the line's `events`, of the squared gap between the cut's "
+        "forecast and the disturbed binary",
+    )
+    disturbed_forecast: float = Field(
+        ge=0.0, description="The sum of the cut's forecast over `events`"
+    )
+    fallback_events: int = Field(
+        ge=0,
+        description="Events among `events` whose class pooled fewer parsed judgments than "
+        "the rule's minimum, an empty pool among them, and so were forecast the unsplit rate",
+    )
+
+
+class MeritsCutsReference(_Strict):
+    """Reference lines on a paired merits figure: the prior disturbed rate, cut two ways.
+
+    No-model forecasts under a registered rule (`fedcourtsai.merits_cuts`, dated
+    in `docs/freeze-record.md`). Each event's forecast under a cut is the
+    disturbed share of its class over the judgments of grant Terms strictly
+    before its own, handed down in a Term strictly before the one its earliest
+    qualifying forecast was made in, and the unsplit rate over the same
+    judgments where the class is thin. Nobody forecast them, no cell is shown
+    them, and they take no rank. Every Brier is **per event** over this
+    block's own `events`.
+    """
+
+    rule: str = Field(description="The registered rule the lines are computed under")
+    events: int = Field(
+        ge=1,
+        description="Paired events the lines are over: those whose case the fit classes, "
+        "whose every engine's qualifying gradings carry a scored prediction and outcome, "
+        "and whose unsplit pool meets the rule's minimum",
+    )
+    left_out: int = Field(
+        ge=0,
+        description="Paired events not among `events`: the fit does not list the case, a "
+        "grading has no readable scored prediction, or the unsplit pool is below the "
+        "minimum. With `events` it sums to `PairedEvents.events`",
+    )
+    disturbed: int = Field(ge=0, description="Events among `events` whose judgment was disturbed")
+    unsplit_brier: float = Field(
+        ge=0.0,
+        le=1.0,
+        description="The same mean for the unsplit rate: every class pooled, over the same "
+        "judgments. What each cut's `brier` is read against",
+    )
+    court_below: MeritsCutLine = Field(description="The line split on the court below")
+    united_states: MeritsCutLine = Field(
+        description="The line split on the side of the caption the United States is on"
+    )
+    engine_brier: dict[str, float] = Field(
+        description="Each paired engine's own per-event Brier over the same `events`"
+    )
+
+
 class AmicusLineReference(_Strict):
     """A reference line on a paired cert figure: the band rate split on a cert-stage amicus brief.
 
@@ -5764,6 +5877,15 @@ class PairedEvents(_Strict):
         "engine's cell",
     )
 
+    merits_cuts: MeritsCutsReference | None = Field(
+        default=None,
+        description="The prior disturbed rate split on the court below and on the United "
+        "States' side of the caption, as unranked reference lines (see "
+        "MeritsCutsReference). Merits stage blocks only; omitted otherwise, while no "
+        "committed fit was supplied, and while no paired event's case is classed with a "
+        "pool that meets the minimum",
+    )
+
     @model_serializer(mode="wrap")
     def _omit_empty_by_band(self, handler: SerializerFunctionWrapHandler) -> Any:
         """Drop ``by_band``, ``common_record`` and the reference lines while empty."""
@@ -5773,6 +5895,7 @@ class PairedEvents(_Strict):
             common_record=self.common_record,
             engine_mean=self.engine_mean,
             amicus_line=self.amicus_line,
+            merits_cuts=self.merits_cuts,
         )
 
 
@@ -18824,6 +18947,7 @@ EXPORTABLE_MODELS: dict[str, type[BaseModel]] = {
     "analytics_report": AnalyticsReport,
     "statpack": StatPack,
     "amicus_line_fit": AmicusLineFit,
+    "merits_cuts_fit": MeritsCutsFit,
     "authorship_tally": AuthorshipTally,
     "same_question_list": SameQuestionList,
     "similar_question_list": SimilarQuestionList,

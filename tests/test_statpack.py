@@ -25,6 +25,8 @@ from fedcourtsai import analytics, corpus, fixture, serialize
 from fedcourtsai.amicus_line import AMICUS_LINE_RULE, fit_rows
 from fedcourtsai.analytics import _STATPACK_SECTIONS
 from fedcourtsai.cli import app
+from fedcourtsai.merits_cuts import MERITS_CUTS_RULE
+from fedcourtsai.merits_cuts import fit_rows as merits_fit_rows
 from fedcourtsai.pipeline.base_rates import (
     INTERIM_BASE_RATE_MIN_RESOLVED,
     interim_base_rate,
@@ -38,6 +40,7 @@ from fedcourtsai.schemas import (
     Disposition,
     FeeClass,
     GroupBy,
+    MeritsCutsFit,
     StatPack,
     StatPackSection,
     StatPackTerm,
@@ -937,6 +940,12 @@ def test_cli_statpack_writes_both_files(fixture_corpus: FixtureCorpus, tmp_path:
     with corpus.connect_local_read(fixture_corpus.db_path) as conn:
         assert fit.cells == fit_rows(corpus.iter_rows(conn))
     assert fit.cells, "the fixture corpus resolves no scored-segment petition"
+    # So does the merits-cuts fit, which the pack itself carries nothing of.
+    cuts = MeritsCutsFit.model_validate_json((tmp_path / "merits-cuts.json").read_text())
+    assert cuts.rule == MERITS_CUTS_RULE
+    with corpus.connect_local_read(fixture_corpus.db_path) as conn:
+        assert (cuts.cells, cuts.cases) == merits_fit_rows(corpus.iter_rows(conn, court="scotus"))
+    assert "merits_cuts" not in json_out.read_text()
 
 
 def test_cli_statpack_absent_corpus_writes_empty(
@@ -951,6 +960,8 @@ def test_cli_statpack_absent_corpus_writes_empty(
     assert "Empty — no corpus present" in (tmp_path / "metrics/statpack.md").read_text()
     fit = AmicusLineFit.model_validate_json((tmp_path / "metrics/amicus-line.json").read_text())
     assert fit.cells == []
+    cuts = MeritsCutsFit.model_validate_json((tmp_path / "metrics/merits-cuts.json").read_text())
+    assert (cuts.cells, cuts.cases) == ([], [])
 
 
 def test_build_statpack_era_section(fixture_corpus: FixtureCorpus) -> None:
