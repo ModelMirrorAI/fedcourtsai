@@ -26726,7 +26726,9 @@ def provision_blinded_predictions_cmd(
     becomes the alias, ``engine`` and ``model`` become null, ``process_version``
     is dropped, and every staged byte (the prose, ``retrieval.md``, and the
     captured transcript's strings) is scrubbed of predictor ids, evaluator ids,
-    and engine/model names — and writes the alias map to ``--map-dir``.
+    engine/model names, an engine's cell account, a tool name that spells out
+    an engine's vendor, and a serialized ``provider`` value — and writes the
+    alias map to ``--map-dir``.
     ``usage.json``, ``tooling.json``, and ``flags.json`` are not staged at all.
     ``record/`` is gitignored, so the masked copies never reach the ledger, and
     the map is written to ``--map-dir`` — outside the case tree, because the

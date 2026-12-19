@@ -488,14 +488,57 @@ def test_every_raw_tool_name_spelling_out_a_vendor_is_a_scrub_term() -> None:
     pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
     for name in raw:
         assert blinding.scrub_text(f"`{name}`", pattern) == f"`{blinding.IDENTITY_REDACTION}`", name
-    assert set(blinding.VENDOR_TOOL_TERMS) <= set(blinding._NEUTRAL_TOOL_CLASSES), (
-        "VENDOR_TOOL_TERMS names a tool the respelling does not know"
+    listed = {name for names in blinding.VENDOR_TOOL_NAMES.values() for name in names}
+    assert listed <= set(blinding._NEUTRAL_TOOL_CLASSES), (
+        "VENDOR_TOOL_NAMES names a tool the respelling does not know"
     )
+    assert listed <= set(blinding.VENDOR_TOOL_TERMS)
     assert set(blinding.VENDOR_TOOL_NAMES) <= set(ENGINE_TERMS)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "No web searches (`google_web_search` / `web_fetch`) were attempted.",
+        "Ran three Google Web Search queries.",
+        "google-web-search returned nothing",
+        "Two google_web_searches for the docket number.",
+        "default_api.google_web_search(query=...)",
+    ],
+)
+def test_a_vendor_named_tool_is_scrubbed_in_each_spelling(text: str) -> None:
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    scrubbed = blinding.scrub_text(text, pattern)
+    assert "google" not in scrubbed.lower(), scrubbed
+    assert scrubbed.count(blinding.IDENTITY_REDACTION) == 1, scrubbed
+
+
+@pytest.mark.parametrize(
+    ("raw", "staged"),
+    [
+        ("google_web_search", "web-search"),
+        ("mcp__courtlistener__search", "mcp:courtlistener:search"),
+        ("mcp__codex__search", f"mcp:{blinding.IDENTITY_REDACTION}:search"),
+        ("mcp__websearch__google_web_search", f"mcp:websearch:{blinding.IDENTITY_REDACTION}"),
+        (
+            "mcp__courtlistener__claude-baseline",
+            f"mcp:courtlistener:{blinding.IDENTITY_REDACTION}",
+        ),
+    ],
+)
+def test_a_staged_tool_class_is_read_from_the_raw_name_and_carries_no_term(
+    raw: str, staged: str
+) -> None:
+    """A vendor-named tool keeps its class; an MCP name's own segments are still scrubbed."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    log = {"actor_id": "x", "engine": "x", "calls": [{"tool": raw, "query": "q"}]}
+    masked = blinding.mask_retrieval_log(log, alias="candidate-a", pattern=pattern)
+    assert masked["calls"][0]["tool"] == staged
 
 
 def test_a_judge_naming_its_own_vendor_named_tool_is_not_counted_as_naming_a_candidate() -> None:
     assert "google_web_search" in blinding._own_identity(CONFIG_ROOT, "gemini-judge")
+    assert "google web searches" in blinding._own_identity(CONFIG_ROOT, "gemini-judge")
     assert "google_web_search" not in blinding._own_identity(CONFIG_ROOT, "claude-judge")
 
 
@@ -508,6 +551,7 @@ def test_a_judge_naming_its_own_vendor_named_tool_is_not_counted_as_naming_a_can
         "{'provider': 'google'}",
         '"Provider":"google"',
         '"model_provider": "google"',
+        '"provider": "google-openai"',
         '\\"provider\\": \\"goo',
     ],
 )
@@ -520,7 +564,36 @@ def test_a_serialized_provider_value_is_scrubbed(text: str) -> None:
     assert scrubbed.lower().startswith(text.lower().split("goo")[0]), (
         "the key and its quoting are kept; only the value is replaced"
     )
+    assert scrubbed.count(blinding.IDENTITY_REDACTION) == 1, scrubbed
     assert blinding.scrub_text(scrubbed, pattern) == scrubbed, "the scrub is idempotent"
+
+
+def test_a_provider_redaction_is_bounded_and_leaves_an_empty_or_null_value_alone() -> None:
+    """A predictor cannot blank a whole query slice by opening it like a provider value."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    for text in ('"provider": "", "x": "Google LLC"', '"provider": null, "x": "Google LLC"'):
+        assert blinding.scrub_text(text, pattern) == text
+    tail = "cert denied in the case below " * 10
+    scrubbed = blinding.scrub_text(f'provider": "{tail}', pattern)
+    assert scrubbed.endswith(tail[blinding._PROVIDER_VALUE_WIDTH :])
+
+
+def test_a_decoded_provider_key_has_its_string_value_replaced() -> None:
+    """The decoded twin of the serialized shape: key and value are separate strings there."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    scrubbed = blinding.scrub_json(
+        {"engine": {"provider": "google", "Model_Provider": "google", "n": 1, "provider_id": "g"}},
+        pattern,
+    )
+    assert scrubbed == {
+        "engine": {
+            "provider": blinding.IDENTITY_REDACTION,
+            "Model_Provider": blinding.IDENTITY_REDACTION,
+            "n": 1,
+            "provider_id": "g",
+        }
+    }
+    assert blinding.scrub_json({"provider": ""}, pattern) == {"provider": ""}
 
 
 @pytest.mark.parametrize(
