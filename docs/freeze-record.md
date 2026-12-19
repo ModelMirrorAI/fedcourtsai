@@ -27236,8 +27236,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-18` (merge
+  commit `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`, merged `2026-12-18T23:38:29Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_documents.py -k "holding_a_withheld or
@@ -27262,8 +27262,8 @@ freeze commit is recorded here.
 - **`proc-v29`, the predict prompt drops the cert call-for-response and
   first-relist moments and briefs the merits cells; recorded 2026-12-17 and
   registered again 2026-12-18.** Carried to `main` by
-  the promotion tagged `<FILL: promotion tag>` (merge commit
-  `<FILL: merge hash>`, merged `<FILL: merged-at>`), to be tagged
+  the promotion tagged `promotion/2026-12-18` (merge commit
+  `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`, merged `2026-12-18T23:38:29Z`), to be tagged
   **`prereg/proc-v29`**. Registered under the merge-stamped rule, so its
   counting instant, its three bless moments and the six window edges it
   moves (three closes, three opens) are the carrying merge's committer time.
@@ -27371,8 +27371,8 @@ freeze commit is recorded here.
 
 - **The cert call-for-response moment is switched off, in `proc-v29`;
   recorded 2026-12-16.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **fan-out** change: which events are forecast, not
+  `promotion/2026-12-18` (merge commit `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`, merged
+  `2026-12-18T23:38:29Z`). A **fan-out** change: which events are forecast, not
   what a cell reads. The predict prompt stops naming the moment, which moves
   the three SCOTUS predictor digests, so the change is the `proc-v29` label
   and the label is its boundary. No harness boundary is registered. No
@@ -27601,8 +27601,8 @@ freeze commit is recorded here.
 
 - **The cert rank fill goes from 6 to 4 a conference, and the arrival random
   slice closes at a filing-date bound; recorded 2026-12-18.** Carried to
-  `main` by the promotion tagged `<FILL: promotion tag>` (merge commit
-  `<FILL: merge hash>`, merged `<FILL: merged-at>`). Two **fan-out** changes:
+  `main` by the promotion tagged `promotion/2026-12-18` (merge commit
+  `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`, merged `2026-12-18T23:38:29Z`). Two **fan-out** changes:
   which petitions are selected for a forecast, not what a cell reads or how
   a forecast is scored. Neither moves a digest, a label, a window or a
   counting instant, neither registers a harness boundary, no committed
@@ -27733,8 +27733,8 @@ freeze commit is recorded here.
 
 - **The cert first-relist moment is switched off, in `proc-v29`; recorded
   2026-12-18.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **fan-out** change: which events are forecast, not
+  `promotion/2026-12-18` (merge commit `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`, merged
+  `2026-12-18T23:38:29Z`). A **fan-out** change: which events are forecast, not
   what a cell reads. The predict prompt stops naming the moment, which moves
   the three SCOTUS predictor digests, so the change rides the `proc-v29`
   label, registered again on 2026-12-18 before any merge had carried it
@@ -27831,8 +27831,8 @@ freeze commit is recorded here.
 
 - **The document back-fill borrows document addresses for OT2017 to OT2020
   from CourtListener; recorded 2026-12-18.** Carried to `main` by the
-  promotion tagged `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`,
-  merged `<FILL: merged-at>`). A **provisioning** change: which stored filings
+  promotion tagged `promotion/2026-12-18` (merge commit `faaf6b93ccc84cc6e2659ba909473d6528b20f4e`,
+  merged `2026-12-18T23:38:29Z`). A **provisioning** change: which stored filings
   a cell on a docket of those Terms can be staged. It moves no digest, no
   label, no window and no counting instant, no committed prediction or
   grading is de-counted or re-stamped, and no scored value is recomputed.
