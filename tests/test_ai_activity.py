@@ -922,6 +922,29 @@ def test_a_state_entry_is_recorded_the_day_a_refresh_first_sees_it(tmp_path: Pat
     assert not state_entries(tmp_path / "x", old, today=limit + timedelta(days=1))
 
 
+def test_a_days_record_keeps_its_state_entries_beside_later_docket_entries(
+    tmp_path: Path,
+) -> None:
+    day = date(2026, 11, 5)
+    record_state_entries(tmp_path, _state_watchlist([_DEMURRER]), day)
+    ruling = _activity("Doe v. Model Co.", "government", 7, "ruling", day)
+
+    path = record_activity(tmp_path, day, [ruling])
+
+    assert path is not None
+    record = read_model(path, AiCaseActivity)
+    assert [e.entry_id for e in record.entries] == [7]
+    assert record.state_rule == STATE_RULE and len(record.state) == 1
+
+    stored = record.model_dump(mode="json")
+    with pytest.raises(ValueError, match="state_rule is present exactly when"):
+        AiCaseActivity.model_validate({**stored, "state_rule": None})
+    with pytest.raises(ValueError, match="twice in state"):
+        AiCaseActivity.model_validate({**stored, "state": stored["state"] * 2})
+    with pytest.raises(ValueError, match="entries must be distinct"):
+        _state_watchlist([_DEMURRER, _DEMURRER])
+
+
 def test_the_update_lists_a_state_entry_in_the_span_it_was_first_seen(tmp_path: Path) -> None:
     watchlist = _state_watchlist([_COMPLAINT, _DEMURRER])
     # The demurrer is dated in the week of Nov 2 and reaches the checkout the week after.

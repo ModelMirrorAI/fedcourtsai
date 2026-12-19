@@ -11881,7 +11881,9 @@ class AiCaseActivity(_Strict):
     stored docket lacked and that the rule (:data:`fedcourtsai.ai_activity.ACTIVITY_RULE`)
     keeps, and for the entries the stored docket already held whose documents
     became readable and that the availability rule
-    (:data:`fedcourtsai.ai_activity.AVAILABILITY_RULE`) keeps. Identifiers,
+    (:data:`fedcourtsai.ai_activity.AVAILABILITY_RULE`) keeps, and for the
+    hand-recorded register entries of listed state cases that the watchlist
+    carried for the first time (:data:`fedcourtsai.ai_activity.STATE_RULE`). Identifiers,
     dates, kinds, counts and links only: no docket text is copied.
     """
 

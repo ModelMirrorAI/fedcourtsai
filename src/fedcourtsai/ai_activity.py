@@ -58,9 +58,21 @@ available": it was an ordinary item. An incremental refresh sees a document
 arrive only if upstream marks its entry modified; the weekly whole re-read
 sees every one, so an arrival is recorded within a week of it at the latest.
 
-The record carries identifiers, dates, the kind this rule assigns (with the
+A third rule (:data:`STATE_RULE`) reads no docket. A listed state trial court
+case has none on CourtListener: the maintainer records its register entries by
+hand in the watchlist, and an entry reaches the checkout some days after the
+date it carries. The first run of a day records, in that day's file, each such
+entry that no record lists yet and that is dated within
+:data:`STATE_MAX_AGE_DAYS`, so the update of the week an entry arrives carries
+it. An entry is known by its court, case number, date, kind and motion, so a
+recorded entry whose date, kind or motion is later corrected is recorded again
+as the corrected entry.
+
+The record carries identifiers, dates, the kind a rule assigns (with the
 principal motion a motion, ruling or opinion names), how many documents became
-readable, and a link to the entry on CourtListener: never the entry's text. CourtListener's docket
+readable, and a link to the entry on CourtListener: never the entry's text. A
+state entry carries the court's key, the case number, and the date and kind the
+watchlist records, with no link. CourtListener's docket
 content is CC BY-ND, so what is published is a pointer to the public record,
 not a copy of it (``docs/data-sources.md``).
 """
@@ -772,7 +784,9 @@ def state_entries(
     The watchlist's entries are recorded by hand and reach the checkout some
     days after the date they carry, so the day a refresh first sees one, not
     the register date, is the day it becomes news. An entry dated more than
-    ``max_age_days`` before ``today`` is left out.
+    ``max_age_days`` before ``today`` is left out. An entry is known by
+    :attr:`~fedcourtsai.schemas.AiCaseStateEntry.key`, so a recorded entry the
+    watchlist later corrects is found again as a new one.
     """
     seen: set[tuple[str, str, date, str, str | None]] = set()
     root = data_root / ACTIVITY_DIR

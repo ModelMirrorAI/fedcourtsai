@@ -346,7 +346,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "``data/ai-cases/activity/<YYYY-MM-DD>.json`` \u2014 a day's significant AI-case docket entries.\n\nWritten by ``watchlist-refresh`` for the entries a refresh found that the\nstored docket lacked and that the rule (:data:`fedcourtsai.ai_activity.ACTIVITY_RULE`)\nkeeps, and for the entries the stored docket already held whose documents\nbecame readable and that the availability rule\n(:data:`fedcourtsai.ai_activity.AVAILABILITY_RULE`) keeps. Identifiers,\ndates, kinds, counts and links only: no docket text is copied.",
+  "description": "``data/ai-cases/activity/<YYYY-MM-DD>.json`` \u2014 a day's significant AI-case docket entries.\n\nWritten by ``watchlist-refresh`` for the entries a refresh found that the\nstored docket lacked and that the rule (:data:`fedcourtsai.ai_activity.ACTIVITY_RULE`)\nkeeps, and for the entries the stored docket already held whose documents\nbecame readable and that the availability rule\n(:data:`fedcourtsai.ai_activity.AVAILABILITY_RULE`) keeps, and for the\nhand-recorded register entries of listed state cases that the watchlist\ncarried for the first time (:data:`fedcourtsai.ai_activity.STATE_RULE`). Identifiers,\ndates, kinds, counts and links only: no docket text is copied.",
   "properties": {
     "available": {
       "description": "Entries filed earlier whose documents became readable this day, oldest filing first.",

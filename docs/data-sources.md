@@ -831,6 +831,8 @@ court's own site is the only source, and nothing in the pipeline requests it.
   the query.
 - **What is recorded and republished.** For each listed case the maintainer
   records the date and kind of a new register entry in the watchlist, by PR.
+  The watchlist refresh copies that date and kind, with the court's key and
+  the case number, into the activity record of the day it first finds them.
   The AI-cases update publishes that date and kind beside the court's short
   name, the case number and a link to the court's case information page. No
   entry text and no filed document is copied or stored: rule 2.504(d)(2) notes
@@ -873,6 +875,9 @@ court-record identifiers (court, docket and entry numbers, filing dates), the
 kind our rule reads from each entry (and the principal motion it names), how many of an entry's documents became readable, the watchlist's own case name, and a link
 to the entry on CourtListener, whose path carries CourtListener's slug of the
 docket caption. They copy no entry text and no CourtListener value-add field.
+A listed state case's rows carry the court's key, its case number and the date
+and kind recorded by hand from the court's register (*State trial courts: read by hand*
+above), with no link.
 There is also a **non-git** public
 channel that carries corpus-derived text: `run-analytics`' one-day
 GitHub Actions artifacts, which on a public repository any logged-in user can
