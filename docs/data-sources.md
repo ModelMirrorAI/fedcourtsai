@@ -138,11 +138,12 @@ what and who joined it.
   set of separate writers with the kind each wrote. Joins are not compared:
   the list prints none. The list is a check and never a source — nothing it
   says is written — and `fedcourts granted-noted-check` prints a Term's
-  disagreements. As read on 2026-09-30 over OT2020–OT2025, 282 of the 286
-  complete lineups agree with it; the four that do not are a writer the list
-  qualifies to one docket of a consolidated pair, two list errors (a
-  mistyped year, a decision dated two days early), and a reargued case whose
-  entry mixes the reargument order's dissent with the decision's writers. It also says which
+  disagreements. As read on 2026-12-19 over OT2020–OT2025, 313 of the 316
+  complete lineups agree with it; the three that do not are a writer the list
+  qualifies to one docket of a consolidated pair and two list errors (a
+  mistyped year, a decision dated two days early). A writing the list prints
+  under a dated order, such as the dissent from an order restoring a case for
+  reargument, is that order's and is not read as a writing on the decision. It also says which
   dockets one opinion decides, which the opinions listing does not: the
   listing prints only the lead docket of a consolidated case. The same list
   is the Court's roll of the cases set for argument, with each case's grant
@@ -514,7 +515,10 @@ record:
 An outcome already carrying the same record is left alone, so a re-run is a
 no-op; one carrying a different record is held back unless the dispatch
 names `replace-differing`. An apply refuses above its bound, and refuses
-outright when a listing or a Granted & Noted list could not be read.
+outright when a listing or a Granted & Noted list could not be read. For the
+opinions pass, a Term's listing that is not served, or that prints no opinion
+row, counts as one that could not be read: an empty listing cannot be told
+from an unread one.
 
 One more channel is planned and not yet adopted, **for historical depth
 only**: the **Supreme Court Database** (SCDB) — the standing academic coding

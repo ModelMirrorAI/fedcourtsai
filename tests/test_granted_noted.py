@@ -187,3 +187,80 @@ def test_a_merged_entry_keeps_its_dates_and_every_code() -> None:
     assert merged.dockets == ("24-43", "24-38")
     assert merged.granted == date(2025, 7, 3)
     assert merged.codes == (("24-43", "CFX"), ("24-38", "CFX"))
+
+
+REARGUED = """24-109)  ATX LOUISIANA V. CALLAIS
+24-110)  ATX ROBINSON V. CALLAIS
+   Court:  USDC-W. Dist., LA   Noted:  11/4/24
+   Argument Date:  3/24/25 (OT `24)
+   Order:  6/27/25 \u2013 Cases restored to the calendar for reargument
+         Other:  6/27/25 \u2013 Thomas (D)
+               Reargument Date:  10/15/25   Decided:  4/29/26
+   Author:  J. Alito     Other:  Thomas (C); Kagan (D)
+   Result:  AFFIRMED AND REMANDED
+"""
+
+
+def test_a_writing_on_a_dated_order_is_not_a_writing_on_the_decision() -> None:
+    """A reargued case prints the dissent from its restoring order under that order."""
+    (entry,) = parse_granted_noted(REARGUED)
+    assert entry.problems == ()
+    assert entry.dockets == ("24-109", "24-110")
+    assert entry.decided == date(2026, 4, 29) and entry.argument == date(2025, 10, 15)
+    assert entry.author == "Alito"
+    assert entry.others == (
+        ("Thomas", WritingKind.concurrence),
+        ("Kagan", WritingKind.dissent),
+    )
+
+
+def test_a_dated_other_does_not_swallow_the_lines_after_it() -> None:
+    wrapped = REARGUED.replace(
+        "   Author:  J. Alito     Other:  Thomas (C); Kagan (D)\n", "   Author:  J. Alito\n"
+    )
+    (entry,) = parse_granted_noted(wrapped)
+    assert entry.problems == () and entry.others == () and entry.author == "Alito"
+
+
+RESULT_AS_AUTHOR = """21-12 ATX FEDERAL ELECTION COMM'N V. TED CRUZ FOR SENATE
+Court:  USDC-DC Juris Postponed:  9/30/21
+   Argument Date: 1/19/22   Decided: 5/16/22
+ Author: Chief Justice  Other: Kagan (D)
+   Author: AFFIRMED
+"""
+
+
+def test_a_result_printed_under_the_author_label_names_no_author() -> None:
+    (entry,) = parse_granted_noted(RESULT_AS_AUTHOR)
+    assert entry.problems == ()
+    assert entry.author == CHIEF
+    assert entry.others == (("Kagan", WritingKind.dissent),)
+
+
+def test_an_unknown_author_is_still_a_problem() -> None:
+    for printed in ("J. Smith", "Affirmed", "X"):
+        text = RESULT_AS_AUTHOR.replace("Author: AFFIRMED", f"Author: {printed}")
+        (entry,) = parse_granted_noted(text)
+        assert entry.problems == (f"the author {printed!r} is not on the roster",)
+
+
+def test_capitals_that_name_an_author_are_read_and_a_lone_result_is_a_problem() -> None:
+    (named,) = parse_granted_noted(RESULT_AS_AUTHOR.replace("Author: AFFIRMED", "Author: ALITO"))
+    assert named.author == "Alito" and named.problems == ()
+    (curiam,) = parse_granted_noted(
+        RESULT_AS_AUTHOR.replace(" Author: Chief Justice  Other: Kagan (D)\n", "").replace(
+            "AFFIRMED", "PER CURIAM"
+        )
+    )
+    assert curiam.per_curiam and curiam.author is None and curiam.problems == ()
+    (lone,) = parse_granted_noted(
+        RESULT_AS_AUTHOR.replace(" Author: Chief Justice  Other: Kagan (D)\n", "")
+    )
+    assert lone.author is None
+    assert lone.problems == ("the author 'AFFIRMED' is not on the roster",)
+
+
+def test_a_dated_other_on_the_decisions_own_day_is_a_problem() -> None:
+    same_day = REARGUED.replace("Other:  6/27/25", "Other:  4/29/26")
+    (entry,) = parse_granted_noted(same_day)
+    assert entry.problems == ("a dated other writing is not on an order before the decision",)
