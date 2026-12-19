@@ -218,10 +218,11 @@ cases:
     docket_id: 73729630
     docket_number: "5:26-cv-05193"
     category: product-liability
-    why: Claims that Grok generated sexually explicit images of minors from their photographs, twelve suits consolidated for pretrial proceedings in one district.
+    why: Claims that Grok generated sexually explicit images of minors from their photographs, eighteen suits gathered for pretrial proceedings in one district, where the multidistrict panel has centralized the litigation.
     developers: [xAI]
     added: 2026-11-29
     related:
+      - {court: jpml, docket_id: 74927317, docket_number: "MDL No. 3205", relation: mdl}
       - {court: arwd, docket_id: 74645075, docket_number: "5:26-cv-05204", relation: member}
       - {court: arwd, docket_id: 74698973, docket_number: "5:26-cv-05218", relation: member}
       - {court: arwd, docket_id: 74747910, docket_number: "5:26-cv-05226", relation: member}
@@ -233,6 +234,12 @@ cases:
       - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: member}
       - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: member}
       - {court: arwd, docket_id: 75278852, docket_number: "5:26-cv-05340", relation: member}
+      - {court: arwd, docket_id: 75517841, docket_number: "5:26-cv-05355", relation: member}
+      - {court: arwd, docket_id: 75522839, docket_number: "5:26-cv-05356", relation: member}
+      - {court: arwd, docket_id: 75523546, docket_number: "5:26-cv-05357", relation: member}
+      - {court: arwd, docket_id: 75524147, docket_number: "5:26-cv-05358", relation: member}
+      - {court: arwd, docket_id: 75524652, docket_number: "5:26-cv-05359", relation: member}
+      - {court: arwd, docket_id: 75534962, docket_number: "5:26-cv-05361", relation: member}
 
   - name: M.L. v. Altman (Tumbler Ridge shooting suits)
     court: cand

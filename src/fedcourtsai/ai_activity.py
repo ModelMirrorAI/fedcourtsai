@@ -58,9 +58,21 @@ available": it was an ordinary item. An incremental refresh sees a document
 arrive only if upstream marks its entry modified; the weekly whole re-read
 sees every one, so an arrival is recorded within a week of it at the latest.
 
-The record carries identifiers, dates, the kind this rule assigns (with the
+A third rule (:data:`STATE_RULE`) reads no docket. A listed state trial court
+case has none on CourtListener: the maintainer records its register entries by
+hand in the watchlist, and an entry reaches the checkout some days after the
+date it carries. The first run of a day records, in that day's file, each such
+entry that no record lists yet and that is dated within
+:data:`STATE_MAX_AGE_DAYS`, so the update of the week an entry arrives carries
+it. An entry is known by its court, case number, date, kind and motion, so a
+recorded entry whose date, kind or motion is later corrected is recorded again
+as the corrected entry.
+
+The record carries identifiers, dates, the kind a rule assigns (with the
 principal motion a motion, ruling or opinion names), how many documents became
-readable, and a link to the entry on CourtListener: never the entry's text. CourtListener's docket
+readable, and a link to the entry on CourtListener: never the entry's text. A
+state entry carries the court's key, the case number, and the date and kind the
+watchlist records, with no link. CourtListener's docket
 content is CC BY-ND, so what is published is a pointer to the public record,
 not a copy of it (``docs/data-sources.md``).
 """
@@ -74,7 +86,13 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any, Final
 
-from .schemas import AiCaseActivity, AiCaseActivityEntry, AiCaseAvailableEntry
+from .ai_watchlist import AiWatchlist
+from .schemas import (
+    AiCaseActivity,
+    AiCaseActivityEntry,
+    AiCaseAvailableEntry,
+    AiCaseStateEntry,
+)
 from .serialize import read_model, write_json
 
 #: The label of the significance rule below. A changed rule is a new label.
@@ -746,29 +764,86 @@ def _record(
     )
 
 
+#: The label of the state register rule below. A changed rule is a new label.
+STATE_RULE: Final = "ai-state-register-v1"
+
+#: A register entry the watchlist first carries more than this many days after
+#: its date is old history being filled in, not news, and is not recorded.
+STATE_MAX_AGE_DAYS: Final = 30
+
+
+def state_entries(
+    data_root: Path,
+    watchlist: AiWatchlist,
+    *,
+    today: date,
+    max_age_days: int = STATE_MAX_AGE_DAYS,
+) -> list[AiCaseStateEntry]:
+    """The listed state cases' register entries that no activity record lists yet.
+
+    The watchlist's entries are recorded by hand and reach the checkout some
+    days after the date they carry, so the day a refresh first sees one, not
+    the register date, is the day it becomes news. An entry dated more than
+    ``max_age_days`` before ``today`` is left out. An entry is known by
+    :attr:`~fedcourtsai.schemas.AiCaseStateEntry.key`, so a recorded entry the
+    watchlist later corrects is found again as a new one.
+    """
+    seen: set[tuple[str, str, date, str, str | None]] = set()
+    root = data_root / ACTIVITY_DIR
+    for path in sorted(root.glob("*.json")) if root.is_dir() else []:
+        seen |= {entry.key for entry in read_model(path, AiCaseActivity).state}
+    found = []
+    for case in watchlist.state_cases:
+        for entry in case.entries:
+            record = AiCaseStateEntry(
+                case=case.name,
+                category=case.category,
+                court=case.court,
+                case_number=case.case_number,
+                register_date=entry.date,
+                kind=entry.kind,
+                motion=entry.motion,
+            )
+            if record.key not in seen and (today - entry.date).days <= max_age_days:
+                seen.add(record.key)
+                found.append(record)
+    return found
+
+
+def record_state_entries(data_root: Path, watchlist: AiWatchlist, today: date) -> int:
+    """Record in ``today``'s file the state entries no record lists yet; how many there were."""
+    found = state_entries(data_root, watchlist, today=today)
+    record_activity(data_root, today, [], state=found)
+    return len(found)
+
+
 def record_activity(
     data_root: Path,
     day: date,
     entries: Iterable[AiCaseActivityEntry],
     available: Iterable[AiCaseAvailableEntry] = (),
+    state: Iterable[AiCaseStateEntry] = (),
 ) -> Path | None:
-    """Add ``entries`` and ``available`` to the day's record, merging each by entry id.
+    """Add ``entries``, ``available`` and ``state`` to the day's record, merging each by identity.
 
-    ``None`` when the day has neither. A second refresh on the same day adds to
+    ``None`` when the day has none. A second refresh on the same day adds to
     the record rather than replacing it, so the day's file is everything any
     refresh that day found.
     """
     path = activity_path(data_root, day)
     merged: dict[int, AiCaseActivityEntry] = {}
     readable: dict[int, AiCaseAvailableEntry] = {}
+    register: dict[tuple[str, str, date, str, str | None], AiCaseStateEntry] = {}
     if path.is_file():
         record = read_model(path, AiCaseActivity)
         merged = {e.entry_id: e for e in record.entries}
         readable = {e.entry_id: e for e in record.available}
+        register = {e.key: e for e in record.state}
     merged.update({e.entry_id: e for e in entries})
     for found in available:
         readable[found.entry_id] = merge_available(readable.get(found.entry_id), found)
-    if not merged and not readable:
+    register.update({e.key: e for e in state})
+    if not merged and not readable and not register:
         return None
     write_json(
         path,
@@ -778,6 +853,11 @@ def record_activity(
             entries=sorted(merged.values(), key=lambda e: (e.date_filed, e.case, e.entry_id)),
             available_rule=AVAILABILITY_RULE if readable else None,
             available=sorted(readable.values(), key=lambda e: (e.date_filed, e.case, e.entry_id)),
+            state_rule=STATE_RULE if register else None,
+            state=sorted(
+                register.values(),
+                key=lambda e: (e.register_date, e.case, e.kind, e.motion or ""),
+            ),
         ),
     )
     return path
