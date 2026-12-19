@@ -25749,8 +25749,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
         Path | None,
         typer.Option(
             help="The round's same-question lists (`fedcourts same-question-lists`); a "
-            "forward cert cell's own list is staged as record/same-question.json once "
-            "the list is no longer held back.",
+            "forward cert cell's own list is staged as record/same-question.json and a "
+            "forward merits cell's as record/similar-questions.json, unless held back.",
         ),
     ] = None,
     corpus_backend: CorpusBackendOption = "",

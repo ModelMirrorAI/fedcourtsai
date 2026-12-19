@@ -256,6 +256,10 @@ def test_the_list_goes_to_merits_cells_alone() -> None:
     # Offering the list is an input change: the predict prompt names the file
     # and the `similar-question-list` harness boundary dates the cells.
     assert provision.SIMILAR_QUESTION_WITHHELD is False
+    # A released list is never undated: the registry holds its boundary,
+    # pending or stamped.
+    registry = json.loads((Path(provision.__file__).parent / "process_registry.json").read_text())
+    assert "similar-question-list" in {row["name"] for row in registry["harness_boundaries"]}
     assert provision.carries_similar_question(MERITS_EVENT)
     assert not provision.carries_similar_question(CERT_EVENT)
     assert not provision.carries_similar_question("evt-order-1")

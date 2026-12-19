@@ -28358,15 +28358,29 @@ freeze commit is recorded here.
     to OT2025 on the finer reading, holds 94 grants of 258 with a response
     requested (36.4%) and 115 of 339 with a response filed (33.9%), against
     156 of 1,337 for the whole slice (11.7%), with `moment_undated` and
-    `finer_unread` zero in every pooled Term. A cell at one of those moments
-    was therefore anchoring on a rate about a third of the one its own
-    population resolves at.
+    `finer_unread` zero in every pooled Term. The prompt gave a cell at one
+    of those moments the whole-slice rate as its only stated anchor, about a
+    third of its moment's pool.
+  - **What the cells forecast there was not near either rate uniformly.**
+    Every committed forward `prediction.json` at the two moments on `main`
+    at `c2414153c`, every process label and every run, counted or not: at
+    `response-requested`, 44 cells on 15 applications with a mean
+    probability of 0.50 and a median of 0.59, 28 of them at 0.36 or above
+    and 8 at 0.15 or below; at `response-filed`, 56 cells on 19 applications
+    with a mean of 0.354 and a median of 0.22, 23 at 0.36 or above and 24 at
+    0.15 or below. So the cells were not sitting at the whole-slice rate.
+    At `response-requested` they sat above the moment pool, and at
+    `response-filed` they split to either side of it. The cells share
+    applications and engines, so these are descriptions of 15 and 19
+    applications and not of 44 and 56 independent forecasts.
   - **The forward record was read before this was chosen, and it is thin.**
-    `metrics/miss-review.json` on `main` at `c2414153c` (2026-12-19) lists
+    `metrics/miss-review.json` on `main` at `c2414153c` (2026-12-19), under
+    its frozen process scope, lists
     40 of 299 forward events missed by at least one predictor. At each of
     the two later interim moments 8 events are scored and 3 are missed; the
     events missed there by all three predictors come from two applications,
-    one denied on grant calls of 0.61 to 0.90 and one granted on denial
+    one denied on grant calls of 0.61 to 0.90 at `response-filed` and 0.68
+    to 0.75 at `response-requested`, and one granted on denial
     calls of 0.35 to 0.41. That is two applications, it points both ways, and it is
     named here because it was read, not because it supports the change: the
     reason for the change is the pool's rate above, which is historical and
@@ -28395,8 +28409,13 @@ freeze commit is recorded here.
     entries owe.
   - **The decision-below paragraph** says the opinion is the court's own
     file where CourtListener holds one and otherwise a reporter's copy with
-    its markup removed, as the heading on such an opinion says. That pays the
-    token the 2026-12-19 decision-below entry owes.
+    HTML copy with its markup removed, most often a reporter's copy, in the
+    words the heading on such an opinion uses, and that where the judgment
+    has no opinion of its own the file holds the earliest opinion filed
+    after it. That pays the token the 2026-12-19 decision-below entry owes
+    and the one the 2026-11-18 entry on a judgment entered by order owes.
+  - **The merits documents paragraph** names a sur-reply among the
+    respondent's replies, the token the 2026-12-10 entry owes.
 
   **What does not change.** The registered interim baseline, which stays the
   whole pool; the moment line's rule, floor and scored population; the
@@ -28405,27 +28424,44 @@ freeze commit is recorded here.
   moment's trigger or membership.
 
   **Pre-registered reading.** No direction of skill movement is predicted.
-  Three readings follow from what the cells are now told, and each is stated
-  before a `proc-v30` cell exists.
+  A direction of forecast movement is expected and is not evidence of
+  anything: a cell told its moment's pool should move toward it from either
+  side, which on the forecasts counted above is down at `response-requested`
+  and inward from both ends at `response-filed`. The readings below follow
+  from what the cells are now told, and each is stated before a `proc-v30`
+  cell exists.
+  - `proc-v30` carries these edits and the similar-question list's release
+    together, by the maintainer's choice of one label. An argued merits cell
+    under it reads the questioning direction and may be staged a list, so a
+    movement in its number or its votes is not split between the two.
   - From `proc-v30` on, a cell at a later interim moment can anchor on the
     rate its moment line is scored against, and no earlier cell could. A
     `population_moment_skill_score` that spans the label pools the two kinds
     of cell, so it is quoted by process window (`by_protocol`) or with that
     said beside it, and a higher line after the label is not read as better
-    forecasting of anything the pool does not already say.
+    forecasting of anything the pool does not already say: a forecast equal
+    to the baseline scores zero, so anchoring pulls the line toward zero
+    from either side. The registered figure at the two moments is re-based
+    the same way. The committed board holds 2 scored events on the moment
+    line at `response-filed` and none at `response-requested`, against a
+    floor of 10, so a window's own figure will not print for some time and
+    no spanning figure is quoted in its place. `metrics/README.md` carries
+    the rule.
   - Argued cells told a direction may move their numbers toward the side
     questioned less. The move from a case's briefed forecast to its argued
     one is no longer what the argument alone was worth wherever the two sit
     on different sides of the label, as the `proc-v29` entry says of its own
     edits.
   - The measured strength of the questioning signal on this corpus, with a
-    no-model reference line at the argued moment, is still owed. When it is
-    built, its fit reads no `proc-v30` argued cell's outcome that the
-    sentence could have moved without saying so, and the prompt's sentence is
-    replaced by the measured figure in a label of its own.
+    no-model reference line at the argued moment, is still owed. It is fit
+    on the counts and judgments of earlier Terms' arguments, which no cell
+    forecast, and the prompt's sentence is replaced by the measured figure
+    in a label of its own. A comparison of that line with the argued cells
+    of `proc-v30` says beside it that those cells were told the direction.
 
-  **The amendment debt.** The three sentences named above are paid. None is
-  added.
+  **The amendment debt.** The five tokens named above are paid. None is
+  added. Entries before the 2026-11-18 ones were not read again for tokens
+  still open.
 
   **The runnable effect check once it is live:**
   - on `main`, `grep -c 'moment_request_granted' .github/prompts/predict.md`
@@ -28480,7 +28516,8 @@ freeze commit is recorded here.
   case's best match: of the 17 listed, 8 were on the same doctrine or
   statutory question, 8 on a neighbouring question and 1 unrelated; 3 best
   matches read as the same question fell below the floor. Second and third
-  entries were not read. The cut was chosen from that reading on relevance.
+  entries were not read, so 14 of the 31 entries have no relevance reading
+  at all. The cut was chosen from that reading on relevance.
   No outcome existed for any of the 35, so it was not tuned on forecast
   skill, and it is not a precision estimate. The census was not run again
   for this entry: the session that recorded it held no corpus copy, so the
@@ -28503,8 +28540,12 @@ freeze commit is recorded here.
   name a listed case in `reasoning.md`, and, once the cases are decided,
   vote accuracy and Brier for listed and unlisted cells side by side with
   counts under the merits release's floors, with the caution that a case
-  with a close decided neighbour is not a random case. No difference between
-  the two is quoted as the list's effect. A listed judgment is shown to the
+  with a close decided neighbour is not a random case. On the 2026-12-04
+  census that is 17 listed cases against 18 unlisted, each with at most
+  three predictors' cells a moment. No difference between
+  the two is quoted as the list's effect. The label that releases the list
+  also carries the prompt edits of the entry above, an argued cell reads
+  both, and a movement under `proc-v30` is not split between them. A listed judgment is shown to the
   cell beside two others at most; the prompt tells it never to count them as
   a rate.
 

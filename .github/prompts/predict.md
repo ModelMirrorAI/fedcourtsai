@@ -249,7 +249,9 @@ the output directory you will write to.
    `score` (the same 0–1 text-similarity cosine, listed only at or above the
    file's `floor`), its `judgment` (what the Court did to the judgment below,
    in the merits vocabulary) and the day it was `decided`, always before the
-   file's `cutoff`. The pool is the cases the Court decided after argument or
+   file's `cutoff`. A decided case scoring 0.5 or above is left off whatever
+   else it is: at that score it reads as your case's own question, so it is
+   a companion and not a neighbour, and an empty list does not rule one out. The pool is the cases the Court decided after argument or
    with an opinion whose questions presented the corpus stores, which is in
    effect the decisions since the 2021 Term (`decided` counts the pool and
    `earliest_decided` dates its oldest member), so a precedent older than
@@ -268,12 +270,15 @@ the output directory you will write to.
 
    On a cert-stage or merits-stage cell whose case comes from a federal court
    of appeals, `record/documents/` may also hold `decision-below.txt` (that
-   court's opinion on its judgment date, as CourtListener holds it: the
-   court's own file where CourtListener has one, and otherwise a reporter's
-   copy with its markup removed, which the opinion's heading says and which
-   opens on the body with no caption or date line, and
-   where the court issued one, a later opinion in the same case under its own
-   dated heading: an amended opinion, or a writing on the denial of rehearing)
+   court's opinion on its judgment date, or, where the judgment was entered
+   with no opinion of its own on CourtListener, the earliest opinion the
+   court filed after it, which the opinion's heading says. The text is as
+   CourtListener holds it: the court's own file where it has one, and
+   otherwise CourtListener's HTML copy with the markup removed, most often a
+   reporter's copy of the opinion, which the heading says in those words and
+   which opens on the body with no caption or date line. Where the court
+   issued one, a later opinion in the same case follows under its own dated
+   heading: an amended opinion, or a writing on the denial of rehearing)
    and
    `lower-court-docket.txt` (a short record of its docket: the panel where
    recorded, and whether a petition for rehearing en banc was filed, how it
@@ -760,12 +765,16 @@ of the requested relief**:
   before it), on the finer reading; from the OT2027 application Term read
   the `wide_` twins. On a cell at one of those two moments, pool your
   moment's pair over exactly the Terms the scored rate above pools, strictly
-  before your own, and read the result beside that rate: it is the leaderboard's
-  second, per-moment skill line, never the registered baseline, which stays
-  the whole pool. It holds only where every pooled Term carries the counts
-  with `moment_undated` zero (`wide_moment_undated` from OT2027) and the
-  pooled resolved count reaches the same floor of 50; otherwise there is no
-  moment rate, and say so. The two pools overlap, so never add them, and an
+  before your own, and read the result beside that rate: it is the baseline
+  the leaderboard's second, per-moment skill line is scored against, never
+  the registered baseline, which stays the whole pool. Pool the per-Term
+  entries and never the section-level totals one key above them, which hold
+  your own Term; a replay cell pools only the Terms strictly preceding its
+  `decided_before`, as it does for the scored rate. The moment rate holds
+  only where the scored rate above itself exists for your Term, every pooled
+  Term carries the moment counts with `moment_undated` zero
+  (`wide_moment_undated` from OT2027), and the pooled resolved count reaches
+  the same floor of 50; otherwise there is no moment rate, and say so. The two pools overlap, so never add them, and an
   arrival cell has no moment pool at all: a request the record you were
   shown does not hold is what your `response-requested-increment` prices,
   not a condition to assume. The moment rate is still a rate over every
@@ -885,8 +894,8 @@ are:
   and headers and nothing else, so it measures who was questioned how much,
   never what was asked or which way: use it to check your own reading of
   where the questioning fell, quote its coverage beside any figure you take
-  from it, and never read a count as a vote. The counts do carry a direction.
-  Published studies of the Court's arguments (Johnson, Black, Goldman and
+  from it, and never read a count as a vote. An imbalance in the counts does
+  carry a statistical direction. Published studies of the Court's arguments (Johnson, Black, Goldman and
   Treul, 2009; Epstein, Landes and Posner, 2010) find that the side the
   bench questions more, in questions and in words, loses more often than it
   wins, and that a Justice who presses one side much harder than the other
@@ -895,7 +904,12 @@ are:
   on this pipeline's counts, so it is a prior on which way an imbalance
   points and gives no size: weigh a clear imbalance for the Court or for one
   Justice as modest evidence against the side questioned more, let what was
-  asked outweigh how much, and treat a near-even split as no signal. Say in
+  asked outweigh how much, and treat a near-even split as no signal. Compare
+  like with like before you call an imbalance: the file counts an amicus
+  apart from the party it supports and counts rebuttal as the petitioner's,
+  and each advocate is questioned in turn, so a side with a divided argument
+  or a supporting amicus at the lectern draws more turns and words because
+  it had more advocates, which is not the bench pressing it harder. Say in
   `reasoning.md` which side the counts lean against, whether your reading of
   the transcript agrees, and how far the two moved your number and your
   votes. The file is absent where no transcript
@@ -990,7 +1004,8 @@ or the argument, was worth.
   each side's **brief on the merits**, stored as `merits-brief-petitioner.txt`
   and `merits-brief-respondent.txt`, and each side's **reply on the merits**,
   `merits-reply-petitioner.txt` and `merits-reply-respondent.txt` (the
-  respondent files one only where the posture gives it the last word) — one row
+  respondent files one only where the posture gives it the last word, a
+  sur-reply the Court allowed among them) — one row
   per side, selected only from filings after the grant — and, where the United
   States filed one after the grant, its **amicus brief on the merits**,
   `merits-amicus-united-states.txt`. Say in `reasoning.md` which side it

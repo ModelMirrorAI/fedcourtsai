@@ -2099,10 +2099,20 @@ strictly-prior applications that reached the same moment before their decision
 and floor of the registered pool. Read it beside `population_brier_skill_score`
 and never in place of it: the registered figure answers "better than the
 whole-slice rate", this one "better than the rate of applications that got
-this far". A cell at either moment is told how to pool the same counts from
-the `proc-v30` prompt on, and no earlier cell was, so a moment line that
-spans that label pools cells that could anchor on its baseline with cells
-that could not. `moment_skill_scored` is its denominator in gradings, a subset of
+this far". The predict prompt tells a cell at either moment how to pool the
+same counts, in the process windows whose prompt carries that rule, so a
+moment line that spans the first of those windows pools cells that could
+anchor on its baseline with cells that could not: quote it by process window
+(`by_protocol`), or name the span beside it, and quote no spanning figure
+while a window's own block is under its floor. A forecast equal to the
+baseline scores a skill of zero, so anchoring pulls the line toward zero from
+either side, and a line that rises from a negative value after the rule is
+arithmetic, not better forecasting. The registered figure at the two moments
+is re-based by the same instruction, since a cell told the moment pool starts
+from a rate about three times the whole slice's. A cell pools from the pack
+in force when it was placed and the line is pooled at render, so the counts
+a cell quotes can differ slightly from the baseline it is scored against.
+`moment_skill_scored` is its denominator in gradings, a subset of
 `skill_scored`, and `moment_skill_events_scored` the distinct events behind
 them: only cells scored on the finer reading have the line, and it is null
 where the pool refuses a rate. **Below 10 scored events the block carries the

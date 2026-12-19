@@ -73,7 +73,7 @@ tally of who has written from each argument sitting
 (`provision.AUTHORSHIP_TALLY_WITHHELD`). A merits cell's
 `record/similar-questions.json`, the decided cases whose questions presented
 read most like its own, has a switch of the same kind
-(`provision.SIMILAR_QUESTION_WITHHELD`), which is clear.
+(`provision.SIMILAR_QUESTION_WITHHELD`), which is not set, so the list is staged.
 
 Amicus briefs other than the United States' and a Court-appointed amicus's are
 never selected: the Solicitor General's invited brief at the cert stage, the
