@@ -55,7 +55,7 @@ transcript, which only a post-argument cell is given.
 | `merits-amicus-united-states` | The United States' amicus brief on the merits, filed after the grant | Granted |
 | `merits-brief-appointed-amicus` | The merits brief of a Court-appointed amicus defending the judgment, filed after the grant; stored, staged for no cell yet | Granted |
 | `argument-transcript` | The oral argument transcript, from the Court's per-Term list rather than the docket | Argued |
-| `decision-below` | The federal court of appeals' opinion under review, read from CourtListener: the opinion on the judgment date (where the court entered judgment by order, the earliest opinion filed after it) and any amended opinion or opinion on rehearing filed after it and before the SCOTUS docketing, the newest first, dated by the newest it holds | Cert, Granted |
+| `decision-below` | The federal court of appeals' opinion under review, read from CourtListener: the opinion on the judgment date (where the court entered judgment by order, the earliest opinion filed after it) and any amended opinion or opinion on rehearing filed after it and before the SCOTUS docketing, the newest first, dated by the newest it holds; an opinion CourtListener carries only as HTML is stored with the markup removed, under a header that says so | Cert, Granted |
 | `lower-court-docket` | A short record of that court's docket: panel, the opinion clusters and their opinion ids, and whether rehearing en banc was sought, how it was disposed of and any dissent, with the date the entries read run through | Cert, Granted |
 | `application` | The application to a Justice or the Court | Application |
 | `application-response` | The first response to the application | Application |
@@ -67,12 +67,13 @@ it ([process-version.md](process-version.md)), so a kind is staged only in the
 re-bless whose prompt tells cells about it. Until then
 `provision.WITHHELD_KINDS` keeps it from every cell at every moment, and the
 case-summary plan leaves it out of the record it reads. One kind is held
-there now: `merits-brief-appointed-amicus`. Two record inputs that are not documents are held back on the same rule:
+there now: `merits-brief-appointed-amicus`. One record input that is not a document is held back on the same rule:
 the post-argument merits cell's `record/authorship-tally.json`, the Term's
 tally of who has written from each argument sitting
-(`provision.AUTHORSHIP_TALLY_WITHHELD`), and a merits cell's
+(`provision.AUTHORSHIP_TALLY_WITHHELD`). A merits cell's
 `record/similar-questions.json`, the decided cases whose questions presented
-read most like its own (`provision.SIMILAR_QUESTION_WITHHELD`).
+read most like its own, has a switch of the same kind
+(`provision.SIMILAR_QUESTION_WITHHELD`), which is not set, so the list is staged.
 
 Amicus briefs other than the United States' and a Court-appointed amicus's are
 never selected: the Solicitor General's invited brief at the cert stage, the
@@ -118,7 +119,7 @@ Each of these is stated, with its reason, where the code makes the choice:
   `record/same-question.json` (`pipeline/same_question.py`; the harness
   boundary `cert-same-question-list`).
 
-- **A merits cell is not given the decided cases on questions like its own.**
+- **A forward merits cell is given a short list of decided cases on questions like its own.**
   The corpus's topic column is empty on the Court's rows, so `fedcourts query`
   cannot find the prior merits decisions on a cell's statute or doctrine. The
   index `same-question` reads answers it in part: `fedcourts similar-questions` lists, for a docket and
@@ -134,11 +135,12 @@ Each of these is stated, with its reason, where the code makes the choice:
   is the decided cases in the labeling frame with a stored questions
   presented, which leaves out most cases decided before the Court's docket
   carried the text, and each docket is its own entry, so a consolidated
-  decision can take more than one place. Provisioning can stage a forward merits cell's list as
-  `record/similar-questions.json`, and stages none: the list is held back from
-  every cell (`provision.SIMILAR_QUESTION_WITHHELD`) until the re-bless whose
-  prompt tells cells about it, which clears the flag and registers the list's
-  harness boundary.
+  decision can take more than one place. Provisioning stages a forward merits cell's list as
+  `record/similar-questions.json`, which the predict prompt describes; the
+  harness boundary `similar-question-list` dates the cells that read it, and
+  `provision.SIMILAR_QUESTION_WITHHELD` holds the list back from every cell
+  where set. A replay cell is given none, since the list reads each judgment
+  as the row carries it now.
 
 - **A combined opposition is cut brief by brief, its page count estimated.**
   Each brief is placed by the docket date in its header, so a cell placed
@@ -210,7 +212,22 @@ Each of these is stated, with its reason, where the code makes the choice:
   filed its opinion later: the earliest opinion filed after the judgment date
   is then stored as the opinion on that judgment, under a header and a record
   line that say the reading is an inference from the dates, unless the SCOTUS
-  docket states a rehearing denial on or before the day it was filed. The record words an
+  docket states a rehearing denial on or before the day it was filed.
+  CourtListener can hold one opinion twice in a cluster: the court's own
+  file, with its extracted text, and a copy harvested later from a reporter
+  scan, split into its writings and carried as markup only. The cluster can
+  list the copy first, so its sub-opinions are read lowest id first, which
+  puts the file CourtListener received first ahead of the other. That is
+  usually the court's own, so the three-opinion cap cuts the copy and not
+  the court's text; where CourtListener held the copy first, the order does
+  not help. Where none of
+  a cluster's read opinions carries extracted text, each one's HTML copy is stored
+  with the tags removed, a reporter page break kept as `[*754]`, a footnote
+  reference as `[1]` and each footnote opened by its label, and its header says
+  the text was taken from the HTML copy; that copy opens on the opinion's
+  body and carries no caption. Where any read opinion of the cluster does carry
+  extracted text the HTML copies are left out, since a cluster can hold the
+  court's own file beside a harvested copy of the same opinion. The record words an
   absence as one among the entries read, names the date those entries run
   through, and says so where they stop before a rehearing denial the SCOTUS
   docket states, since CourtListener holds a circuit docket only as far as it

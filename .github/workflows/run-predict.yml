@@ -542,7 +542,10 @@ jobs:
       # Never the reason a round does not start: a failed build leaves no file,
       # and each cell then provisions without its list, which its log says.
       # Provisioning stages a forward cert cell's own list as its
-      # `record/same-question.json`.
+      # `record/same-question.json`. The same command builds each merits-stage
+      # cell's list of decided cases on questions like its own, from the same
+      # read and the same month's index, staged for a forward merits cell as
+      # its `record/similar-questions.json`.
       - name: Build the same-question lists
         if: ${{ steps.plan.outputs.has_jobs == 'true' }}
         continue-on-error: true

@@ -812,7 +812,10 @@ runbook, [docs/security.md](docs/security.md).
   decision beside it, which quote whatever the parties put in front of the
   Court. A cert or merits predict cell may also read
   `record/documents/decision-below.txt` and `lower-court-docket.txt`:
-  CourtListener's extraction of the lower court's opinion and docket, reached
+  CourtListener's extraction of the lower court's opinion and docket (the
+  opinion's extracted text, or where CourtListener carries it only as markup,
+  such as a copy harvested from a reporter, that markup reduced to its text
+  with every attribute but a footnote's label dropped), reached
   by a match on the lower court's docket number, on a docket row or in an
   opinion's caption, that can be wrong, and neither
   party-authored nor the Court's own record. A district-court cell of a

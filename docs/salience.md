@@ -2836,7 +2836,10 @@ pools them over exactly the Terms and vocabulary the registered finer pool
 reads, under the same floor, and the leaderboard scores a second skill line
 against it (`population_moment_skill_score`, `metrics/README.md`). It never
 replaces the registered figure: it prices what knowing the moment alone is
-worth, so the two are read side by side. A positive moment line is still not by
+worth, so the two are read side by side. The predict prompt tells a cell at
+either moment how to pool the same counts, so a cell can anchor on the rate
+its moment line is scored against, as it can on the registered one; the
+reading rule that follows from that is in `metrics/README.md`. A positive moment line is still not by
 itself evidence of forecast skill: within the moment, scored cells are
 reserve-latched and caught before the decision, and the pool conditions on
 neither. Three limits are part of the rule.

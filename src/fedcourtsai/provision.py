@@ -729,15 +729,15 @@ def carries_same_question(event_id: str) -> bool:
     return spec is not None and spec.stage == Stage.cert
 
 
-SIMILAR_QUESTION_WITHHELD = True
+SIMILAR_QUESTION_WITHHELD = False
 """Whether a cell's record goes without its similar-question list of decided cases.
 
 The list (:func:`fedcourtsai.pipeline.same_question.similar_cell_lists`) is part
 of a forward merits cell's information set, which the process digest does not
-see, so it is held back as the authorship tally is
-(:data:`AUTHORSHIP_TALLY_WITHHELD`) until the re-bless whose prompt tells cells
-about it, which flips this and registers the harness boundary. While held, no
-list is built for a cell and none is read. A replay cell is given none either
+see, so the cells that read it are dated by the ``similar-question-list``
+harness boundary and the predict prompt names the file. Set, no list is built
+for a cell and none is read, as the authorship tally is held
+(:data:`AUTHORSHIP_TALLY_WITHHELD`). A replay cell is given none either
 way, since the list reads each judgment as the row carries it now.
 """
 

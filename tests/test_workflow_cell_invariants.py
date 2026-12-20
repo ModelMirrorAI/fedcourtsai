@@ -15,7 +15,9 @@ of them while every gate stays green:
   checkout, and every clause of that is step order and one restore source;
   the big-case board (`metrics/big-cases.{json,md}`), which names decided
   cases beside their outcomes and moments, leaves and comes back from the
-  commit on the same terms, before the review PR step stages `metrics/`;
+  commit on the same terms, before the review PR step stages `metrics/`, and
+  so does the merits-cuts fit (`metrics/merits-cuts.json`), which lists every
+  merits-opening docket beside thin per-class outcome counts;
 * the **qp labels push guard** — the labeler's PR step refuses a push whose
   batch ledger does not strictly extend `main`'s or whose labeler-sourced rows
   do not contain `main`'s byte for byte, reading both operands from files
@@ -132,6 +134,7 @@ from fedcourtsai.collect import (
 )
 from fedcourtsai.config import Settings
 from fedcourtsai.mcp import CODEX_CELL_PERMISSION_PROFILE, codex_mcp_config
+from fedcourtsai.metrics_refresh import REFRESH_ARTIFACTS
 from fedcourtsai.ops import DAILY_DIGEST_LABEL
 from fedcourtsai.paths import CasePaths
 from fedcourtsai.pipeline.documents import TextCoverage, TextCoverageCut
@@ -617,6 +620,28 @@ def test_the_backtest_replay_brackets_its_cells_with_the_update_history_removal(
     assert remove < first <= last < restore
     assert f"git status --porcelain -- {staged})" in runs[restore]
     assert steps[restore].get("if") == "${{ !cancelled() }}"
+
+
+def test_the_backtest_replay_brackets_its_cells_with_the_merits_cuts_fit_removal() -> None:
+    """The merits-cuts fit lists every merits-opening docket and thin per-class
+    outcome counts, so it leaves the replay's tree unconditionally and comes
+    back from the commit, where the commit holds it, before the salience arm."""
+    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
+    runs = [str(step.get("run") or "") for step in steps]
+    [fit] = [path for path in REFRESH_ARTIFACTS if path.endswith("merits-cuts.json")]
+    fences = [i for i, run in enumerate(runs) if run.strip() == f"rm -f {fit}"]
+    assert len(fences) == 1, f"expected exactly one bare removal of {fit}, found {fences}"
+    remove = fences[0]
+    assert "if" not in steps[remove]
+    first, last = _backtest_cell_steps(runs)
+    restore = next(i for i, run in enumerate(runs) if f"git checkout HEAD -- {fit}" in run)
+    assert remove < first <= last < restore
+    assert f"git ls-tree --name-only HEAD {fit})" in runs[restore]
+    assert f"git status --porcelain -- {fit})" in runs[restore]
+    assert steps[restore].get("if") == "${{ !cancelled() }}"
+    assert "continue-on-error" not in steps[restore]
+    salience = next(i for i, run in enumerate(runs) if "fedcourts salience-replay" in run)
+    assert restore < salience
 
 
 def _backtest_cell_steps(runs: list[str]) -> tuple[int, int]:

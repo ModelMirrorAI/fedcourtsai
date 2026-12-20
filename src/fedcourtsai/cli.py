@@ -78,6 +78,7 @@ from . import (
     mcp,
     merits_backtest,
     merits_calibration,
+    merits_cuts,
     metrics_refresh,
     off_ledger_spend,
     performance_history,
@@ -268,6 +269,7 @@ from .integrity import (
     leakage_record,
 )
 from .leaderboard import (
+    MeritsCutsInput,
     big_case_agreement,
     boundary_sides,
     build_leaderboard,
@@ -703,6 +705,7 @@ from .schemas import (
     MeasuredSpendWindow,
     MeritsBacktest,
     MeritsBacktestDispatch,
+    MeritsCutsFit,
     MissReview,
     ModelUsage,
     Moment,
@@ -7435,6 +7438,60 @@ def alignment_side_codes_cmd(
     typer.echo(f"alignment-side-codes: {added} code(s) added, {len(merged.entries)} in all")
 
 
+@app.command("merits-cuts")
+def merits_cuts_cmd(
+    grant_term: Annotated[
+        int,
+        typer.Option("--grant-term", help="The October Term the case was granted in."),
+    ],
+    forecast_term: Annotated[
+        int | None,
+        typer.Option(
+            "--forecast-term",
+            help="The October Term the forecast is made in. Default: the grant Term.",
+        ),
+    ] = None,
+) -> None:
+    """Print the merits reference lines' pools for one grant Term, read-only.
+
+    Reads the committed `metrics/merits-cuts.json` (`merits_cuts.py`, rule
+    `merits-cuts-v1`; no corpus) and pools each class of the two cuts, the
+    court below and the United States' side of the caption, as a case granted
+    in `--grant-term` and forecast in `--forecast-term` would: judgments of
+    grant Terms strictly before the first, handed down in a Term strictly
+    before the second, inside `salience.base_rate_lookback_terms`. Each row
+    carries the class's parsed and disturbed counts, its rate, the unsplit
+    rate over the same judgments, and whether the class meets the rule's
+    minimum; below it the line forecasts the unsplit rate. Prints
+    `{"rule": ..., "min_parsed": ..., "grant_term": ..., "forecast_term": ...,
+    "pools": ...}` JSON to stdout. Exits 1 if the fit is absent or unreadable.
+    """
+    settings = get_settings()
+    fit = _read_best_effort(settings.metrics_root / "merits-cuts.json", MeritsCutsFit)
+    if fit is None:
+        typer.echo("merits-cuts: no readable metrics/merits-cuts.json.", err=True)
+        raise typer.Exit(code=1)
+    made = forecast_term if forecast_term is not None else grant_term
+    rows = merits_cuts.pools(
+        fit,
+        grant_term=grant_term,
+        forecast_term=made,
+        lookback_terms=load_salience_config(settings.config_root).base_rate_lookback_terms,
+    )
+    typer.echo(
+        json.dumps(
+            {
+                "rule": fit.rule,
+                "min_parsed": fit.min_parsed,
+                "grant_term": grant_term,
+                "forecast_term": made,
+                "pools": [row.model_dump(mode="json") for row in rows],
+            },
+            indent=2,
+        )
+    )
+
+
 @app.command("amicus-line-fit")
 def amicus_line_fit_cmd(
     before_term: Annotated[
@@ -9891,10 +9948,10 @@ def same_question_lists_cmd(
     serves every cell (`pipeline/same_question.py`). Writes the lists file
     `provision-snapshot --same-question-file` stages from, and echoes counts
     only. A merits-stage cell (`provision.carries_similar_question`) gets its
-    similar-question list of decided cases in the same file, cut the same way,
-    unless that list is held back (`provision.SIMILAR_QUESTION_WITHHELD`), as it
-    is: then none is built. A matrix that cannot be read exits 2, a missing
-    corpus 1.
+    similar-question list of decided cases in the same file, cut the same way
+    and read from the same month's index, unless that list is held back
+    (`provision.SIMILAR_QUESTION_WITHHELD`): then none is built. A matrix that
+    cannot be read exits 2, a missing corpus 1.
     """
     try:
         day = date.fromisoformat(today) if today else datetime.now(UTC).date()
@@ -9938,15 +9995,10 @@ def same_question_lists_cmd(
                 )
             )
         petitions = same_question.read_petitions(conn) if cells else []
-    frame = same_question.QuestionFrame(petitions)
-    lists = same_question.cell_lists(
-        frame, [cell for cell in cells if provision.carries_same_question(cell.event_id)]
-    )
-    lists = SameQuestionLists(
-        lists=lists.lists,
-        similar=same_question.similar_cell_lists(
-            frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
-        ),
+    lists = same_question.round_lists(
+        same_question.QuestionFrame(petitions),
+        [cell for cell in cells if provision.carries_same_question(cell.event_id)],
+        [cell for cell in cells if provision.carries_similar_question(cell.event_id)],
     )
     write_raw_json(out, lists.model_dump(mode="json"))
     listed = [item for item in lists.lists if item.petitions is not None]
@@ -12220,6 +12272,18 @@ def leaderboard(
     # Each merits cell's scored prediction and outcome: what the mean-of-engines
     # reference line on a merits stage block's paired figure is taken over.
     merits = merits_forecasts(over, settings.data_root)
+    # The committed merits-cuts fit: the no-model reference lines beside it,
+    # pooled under the window the merits base rate is. Best-effort like the
+    # pack: no fit means no lines.
+    cuts_fit = _read_best_effort(settings.metrics_root / "merits-cuts.json", MeritsCutsFit)
+    cuts = (
+        MeritsCutsInput(
+            fit=cuts_fit,
+            lookback_terms=load_salience_config(settings.config_root).base_rate_lookback_terms,
+        )
+        if cuts_fit is not None
+        else None
+    )
     # Each cell's side of every harness boundary that admits it, by ancestry of
     # its `pipeline_sha` in this checkout (full history required); frozen builds
     # only, since only a pooled frozen figure lists the boundaries.
@@ -12243,6 +12307,7 @@ def leaderboard(
             facts=facts,
             vote_scores=votes,
             merits=merits,
+            merits_cuts=cuts,
             cell_windows=run.cell_windows,
             boundaries=boundaries,
             provisioning=provisioning,
@@ -15084,6 +15149,13 @@ def statpack(
     per-Term risk set cut on the cert-stage amicus count, which provisioning
     freezes a cert cell's reference forecast from. The empty fit when the
     corpus is absent.
+
+    And ``merits-cuts.json``: the merits reference lines' fit
+    (`merits_cuts.py`), the merits section's parsed judgments counted per
+    grant Term, decision Term and class under two cuts, with every
+    merits-opening docket's classes. A separate file the statpack model
+    carries nothing of; no cell is handed it. The empty fit when the corpus is
+    absent.
     """
     settings = get_settings()
     db_path = corpus.corpus_db_path(settings.corpus_root)
@@ -15112,9 +15184,19 @@ def statpack(
     else:
         fit = amicus_line.build_fit(())
     write_json(fit_dest, fit)
+    # The merits reference lines' fit, from the same corpus: the leaderboard
+    # reads it, and the statpack carries none of it.
+    cuts_dest = json_dest.parent / "merits-cuts.json"
+    if db_path.exists():
+        with corpus.connect_readonly(db_path, backend=settings.corpus_backend) as conn:
+            cuts = merits_cuts.build_fit(corpus.iter_rows(conn, court="scotus"))
+    else:
+        cuts = merits_cuts.build_fit(())
+    write_json(cuts_dest, cuts)
     typer.echo(
         f"statpack: {pack.corpus_rows} case(s), {len(pack.sections)} section(s) "
-        f"-> {json_dest}, {md_dest}; amicus-line fit {len(fit.cells)} risk set(s) -> {fit_dest}"
+        f"-> {json_dest}, {md_dest}; amicus-line fit {len(fit.cells)} risk set(s) -> {fit_dest}; "
+        f"merits-cuts fit {len(cuts.cells)} cell(s) over {len(cuts.cases)} docket(s) -> {cuts_dest}"
     )
 
 
@@ -21022,6 +21104,10 @@ def watchlist_refresh_cmd(
     }
     recorded: list[AiCaseActivityEntry] = []
     became: list[AiCaseAvailableEntry] = []
+    # The hand-recorded state entries the watchlist carries for the first time,
+    # recorded before any request: they are read from the checkout alone.
+    first_seen = ai_activity.record_state_entries(settings.data_root, watchlist, today)
+    typer.echo(f"watchlist-refresh: {first_seen} state register entries first seen")
 
     def record(done: watchlist_refresh.Refreshed) -> None:
         # Recorded docket by docket, as each write lands: an entry the corpus
@@ -25750,8 +25836,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
         Path | None,
         typer.Option(
             help="The round's same-question lists (`fedcourts same-question-lists`); a "
-            "forward cert cell's own list is staged as record/same-question.json once "
-            "the list is no longer held back.",
+            "forward cert cell's own list is staged as record/same-question.json and a "
+            "forward merits cell's as record/similar-questions.json, unless held back.",
         ),
     ] = None,
     corpus_backend: CorpusBackendOption = "",
@@ -26726,7 +26812,9 @@ def provision_blinded_predictions_cmd(
     becomes the alias, ``engine`` and ``model`` become null, ``process_version``
     is dropped, and every staged byte (the prose, ``retrieval.md``, and the
     captured transcript's strings) is scrubbed of predictor ids, evaluator ids,
-    and engine/model names — and writes the alias map to ``--map-dir``.
+    engine/model names, an engine's cell account, a tool name that spells out
+    an engine's vendor, and a serialized ``provider`` value — and writes the
+    alias map to ``--map-dir``.
     ``usage.json``, ``tooling.json``, and ``flags.json`` are not staged at all.
     ``record/`` is gitignored, so the masked copies never reach the ledger, and
     the map is written to ``--map-dir`` — outside the case tree, because the

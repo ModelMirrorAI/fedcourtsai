@@ -27917,3 +27917,930 @@ freeze commit is recorded here.
   - After the first applied slice, the `documents` job's witness re-read
     finds the class smaller by the slice's recovered cases and stamped
     floors, which is the job's own convergence check.
+- **Readings the `proc-v29` entry owes, recorded 2026-12-18.** No rule moves
+  here. The `proc-v29` entry (dated 2026-12-17 and 2026-12-18), carried to
+  `main` by `promotion/2026-12-18` (merge `faaf6b93c`, registry stamped by
+  `798e5688d`) and tagged `prereg/proc-v29`, owed two
+  `successor-disclosures` runs once the carrying merge had stamped the
+  registry, one for each closed label, before any figure from a window
+  closing at the label's instant is quoted outside the committed board. That
+  entry is not otherwise edited.
+
+  The runs read the stamped registry and the ledger at `origin/main`'s
+  `798e5688d` (`2026-12-18T23:39:58Z`).
+
+  **The `proc-v27` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v27 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v27 at 2026-12-18T23:38:29+00:00
+    closed proc-v27 claude-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    closed proc-v27 codex-baseline: 18 counted event(s) — 0 resolved, 18 pending at close
+    closed proc-v27 gemini-baseline: 28 counted event(s) — 2 resolved, 26 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 2 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 2 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 2 grading(s), 0 at or after the instant
+  ```
+
+  The `claude-baseline` and `gemini-baseline` lines belong to this close: at
+  the stamped instant, `2026-12-18T23:38:29Z`, each of the two `proc-v27`
+  windows holds 28 counted events, 2 resolved at the close and 26 pending.
+  The `codex-baseline` line does not. The command lists every window the
+  closed label holds that carries a close, each counted at its own close,
+  and the `proc-v27` Codex window closed at the `proc-v28` instant,
+  `2026-12-15T22:41:10Z`. Its line repeats the figures the `proc-v28`
+  readings entry recorded, 18 counted events with none resolved, and is not
+  a reading of this label's close.
+
+  **The `proc-v28` run.** `uv run fedcourts successor-disclosures --closed
+  proc-v28 --successor proc-v29` prints:
+
+  ```
+  successor proc-v29 closes proc-v28 at 2026-12-18T23:38:29+00:00
+    closed proc-v28 codex-baseline: 10 counted event(s) — 1 resolved, 9 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 1 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 1 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 1 grading(s), 0 at or after the instant
+  ```
+
+  The `proc-v28` `codex-baseline` window, open for a little over three days
+  from `2026-12-15T22:41:10Z`, holds 10 counted events, 1 resolved at the
+  close and 9 pending. All three closing windows are small, and their spans
+  are unequal, as the `proc-v29` entry said, so a figure from any of them
+  says so.
+
+  **The split-event line.** Both runs print 0 split events. No commit on
+  `main` at this read follows the registry stamp, so no cell stamped with a
+  `proc-v29` digest is committed and no event can yet hold counted cells on
+  both sides of the instant. The 0 is therefore the count before any
+  successor cell exists, not a finding that no event will be split. The
+  events pending at the close are the ones a later moment's cell could
+  split, and they are one set of 26, not three: the two `proc-v27` windows
+  hold the same 28 events, and the 9 pending in the `proc-v28` window are
+  among their 26.
+
+  **The judge lines.** Each run prints one line for each of the three judge
+  digests, which the label carried forward unmoved. A line pools every
+  closed window in its run and counts one grading for each graded cell. The
+  2 in the `proc-v27` run are one event's two cells, the claude and gemini
+  cells of `scotus/9526000861`'s `evt-motion-disposition`, so each of those
+  two windows holds 1 graded cell of its 2 resolved. The 1 in the `proc-v28`
+  run is the Codex cell of the same event. The other event resolved at the
+  close, `scotus/9526000857`'s `evt-motion-disposition`, resolved on
+  2026-12-18 and holds no committed grading at this read, so its cells will
+  be graded after the instant and the `0 at or after the instant` on each
+  line is this read's count, not a final one. An evaluator digest records
+  and never partitions. At this read each judge has graded the closed
+  windows' cells under one digest, so no closed window's figure pools two
+  rubrics yet.
+
+  **Not yet observable.** No successor-counted line prints in either run,
+  for the same reason the split-event line reads 0: no `proc-v29` cell is
+  committed at this read. The four buckets of that line are unobservable
+  here rather than zero and are not discharged: a later dated entry quotes
+  both commands again once `proc-v29` cells of all three predictors have
+  landed on `main`.
+
+- **The blinding identity scrub masks a serialized `provider` value and the
+  tool name that spells out a vendor, 2026-12-19.** A **masking-surface**
+  entry. No freeze commit: no prompt byte, registry field, stamp or score
+  moves.
+
+  **Why no label bump and no harness-boundary row.** `docs/process-version.md`
+  asks that a masking change made without a prompt edit go in a label bump
+  and in the freeze record. This entry is the second half. The first is not
+  taken, as on the masking-surface entry of 2026-11-18: no digest moves, so a
+  label bump would partition nothing, and every digest reads the same before
+  and after this change (`fedcourts process-digest --all`). The boundary registry
+  (`process_version.HARNESS_BOUNDARIES`) registers changes to what a predict
+  cell reads and splits predictor cells only, and no predict cell reads
+  anything different. The change is dated by this entry and by the carrying
+  merge below.
+
+  **The change.** Two redactions join the staging scrub, and both leave
+  `[redacted:identity]` in the staged copy of a prediction
+  (`record/blinded/<alias>/`) where the committed file is unchanged.
+  `blinding.scrub_text` redacts the string value of a key that is, or ends
+  in, `provider` wherever a staged string serializes one, at any depth of
+  quote escaping and whatever the value is, up to 64 characters of it;
+  `blinding.scrub_json` does the same for a decoded key of that name.
+  `blinding.identity_terms` gains the raw tool names that spell out their
+  engine's vendor (`blinding.VENDOR_TOOL_TERMS`, today `google_web_search`),
+  each also with its underscores written as spaces or hyphens and in the
+  plural. A staged call's `tool` class is read from the raw name and then
+  scrubbed, so a call through that tool still stages as `web-search`. A test holds the list to the raw tool vocabulary the
+  respelling knows, so a new vendor-named tool fails the suite until it is
+  listed.
+
+  **Why the vendor's bare name is not a term.** `anthropic` and `openai` are
+  scrub terms and `google` is not, and it stays out: that company is a party
+  to cases the record forecasts, so a blanket term would redact case names in
+  the rationales and search queries a grade is formed from. At the commit
+  below, with both redactions applied, the bare word still stands in staged
+  text of all three baseline predictors and all three trial predictors, as a
+  party, a product or a search domain. A predictor that names its vendor in
+  running prose is staged with the name legible, and the module docstring of
+  `fedcourtsai.blinding` lists that as a residual route.
+
+  **Why it passed before.** A predictor that writes its `prediction.json`
+  through a file-write call leaves the document in that call's query slice,
+  and some wrote themselves an `engine` object whose `provider` named the
+  vendor. The model and predictor id beside it were redacted as terms and the
+  vendor was not. `codex-judge` flagged one such log in evaluate run
+  `20261215T154502Z` and said the value played no part in its grading; the
+  flag is in that run's roll-up on the agent-feedback issue. Separately, a
+  predictor's notes name the tools it had, and a query slice that captures
+  the notes carries the names, so the one raw tool name that contains a
+  vendor's name stood beside the respelled `tool` field.
+
+  **Population**, over the committed predictor files a staging reads
+  (`prediction.json`, the two prose documents, `retrieval.md` and
+  `retrieval_log.json`; 14,243 files) at `staging` `1faf1b79be`, whose data is
+  `main`'s as of that sync. The count runs each file's text through the scrub
+  with and without the change and compares the two. The scrub's output
+  differs on **276** files, each counted in one column:
+
+  | predictor | file | serialized `provider` value | vendor-named tool |
+  | --- | --- | --- | --- |
+  | `gemini-baseline` | `retrieval_log.json` | 8 | 129 |
+  | `gemini-baseline` | `retrieval.md` | 0 | 103 |
+  | `gemini-baseline` | `reasoning.md` | 0 | 8 |
+  | `gemini-trial` | `retrieval_log.json` | 0 | 13 |
+  | `gemini-trial` | `retrieval.md` | 0 | 15 |
+
+  The 137 changed `gemini-baseline` logs are the two columns added, no log
+  being in both. No file of another predictor changes, and no staged call's
+  `tool` class changes. The files sit in 144 of the 961 `gemini-baseline` runs
+  that hold a `retrieval_log.json` (8 with the `provider` value, 136 with the
+  tool name) and 15 of 23 such `gemini-trial` runs. The `provider` value is in
+  runs `20261026T092709Z` through `20261107T010601Z`; the tool name is in
+  runs from `20260713T234230Z` through `20261218T013606Z`, so that shape is
+  current where the first is not. **139** committed gradings name one of the
+  `gemini-baseline` runs as their `prediction_run_id` (47 predictions; 46 by
+  `claude-judge`, 47 by `codex-judge`, 46 by `gemini-judge`): 9 on the runs
+  with the `provider` value, 3 by each judge, and 130 on the runs with the
+  tool name. No committed grading names a `gemini-trial` run, since no trial
+  prediction is graded at this commit. A staged name narrows the other
+  candidates in its cell as well, and their gradings in those cells are not
+  counted here. The 139 stay as
+  graded: nothing is re-scored, de-counted or set aside, and the count is
+  stated so a reader of `reasoning_quality` on those cells knows the staged
+  copy carried a vendor's name in one of these two shapes when the grade was
+  formed. A staging takes each predictor's latest prediction on an event, so
+  one of those runs that is still its event's latest when it is graded after
+  the carrying merge is graded from the masked copy.
+
+  **Evaluate cells are dated by this entry, not partitioned.** An evaluate
+  cell provisioned after the carrying merge reads the narrower text under the
+  same evaluator digests. Both evaluate prompts tell a judge that the staged
+  text has had predictor ids, evaluator ids and engine and model names
+  replaced. A vendor's name is not on that list by its own class; the scrub
+  removes two vendors' names as family words and the third's only in these
+  two shapes. No prompt byte is edited
+  and no amendment debt is added.
+
+  **The un-aliasing count.** The names-present count in a cell's
+  `blinding.json` reads the same term set, so the tool name is counted where
+  a judge writes it, less a judge's own: a judge on that engine
+  (`gemini-judge`, `gemini-trial-judge`) names its own tools, and they are
+  left out as its own id, engine, model and cell account are. The count reads
+  the terms only, so a `provider` value a judge writes is not counted.
+
+  **The marker is itself a mark.** Only one engine's tool name is a scrub
+  term, so the redaction lands on one engine's files. Of the committed
+  `retrieval.md` files, those whose staged copy carries any
+  `[redacted:identity]` go from 9 to 110 of 952 for `gemini-baseline` and
+  from 18 to 21 of 23 for `gemini-trial`, and stay at 164 of 956 for
+  `claude-baseline` and 72 of 947 for `codex-baseline`. A marker standing in
+  backticks where a tool name would is in 76 `gemini-baseline` and 13
+  `gemini-trial` notes and in no other predictor's. So the change removes
+  the vendor's name from these shapes and does not make a cell less
+  attributable to its engine: a grader who knows which tool names the scrub
+  carries can read the marker's position.
+
+  **What the change does not reach.** A `provider` key written without
+  quotes, as YAML spells it, is not matched; no committed file carries one
+  with a vendor's name. A quoted key that ends in `provider` for another
+  reason loses up to 64 characters of its value in the staged copy; no
+  committed file carries one. The scrub matches a term only where no letter
+  or digit precedes it, so a tool name written straight after an escaped
+  line break inside a query slice is not matched: two committed
+  `gemini-baseline` logs keep the spaced spelling that way. The other raw
+  tool names a predictor writes into its
+  notes stay legible, as the docstring's residual list records. One committed
+  `gemini-baseline` log quotes a search-redirect address on a
+  `vertexaisearch.cloud.google` host in a query slice, and it is left as it
+  is.
+
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_blinding.py -k "vendor or provider"` is green;
+  - on `main` once the promotion has merged, `uv run python -c "from pathlib
+    import Path; from fedcourtsai import blinding as b; p =
+    b.scrub_pattern(b.identity_terms(Path('config')));
+    t = '\"provider\": \"google\" via google_web_search in Roe v. Google';
+    print(b.scrub_text(t, p))"` prints `"provider": "[redacted:identity]"
+    via [redacted:identity] in Roe v. Google`;
+  - in the artifact of the first evaluate cell after the promotion that
+    grades a `gemini-baseline` prediction whose committed `retrieval.md`
+    carries `google_web_search`, a search of that candidate's staged
+    `retrieval.md` under `record/blinded/` for `google_web_search` returns
+    nothing.
+- **The decision below reads the court's own file ahead of a harvested copy,
+  and stores a copy carried as markup where it is all a cluster holds;
+  recorded 2026-12-19.** A **provisioning** change with a harness boundary,
+  recorded ahead of the promotion that carries it.
+
+  **Why.** A predict-cell flag in run `20261216T170626Z` on
+  `scotus/9026000096` (26-96) said `decision-below.txt` held the writings on
+  the denial of rehearing and not the panel opinion. Read from CourtListener
+  on 2026-12-19, the cause is how its clusters are now filled.
+  CourtListener has been adding to existing clusters a second copy of the
+  opinion, harvested from a reporter scan (every such copy read for this
+  entry was created between 2026-11-28 and 2026-12-09): one sub-opinion for each
+  writing (`020lead`, `030concurrence`, `040dissent`), with `plain_text`
+  blank and the body in `html_with_citations`, listed in the cluster's
+  `sub_opinions` ahead of the court's own `010combined` file. On 26-96 the
+  judgment-date cluster 10658688 lists harvested opinions 11595804 and
+  11595805 and then the court's file 11125275, which carries 123,991
+  characters of `plain_text`; the cluster on rehearing, 10846227, lists five
+  harvested opinions ahead of the court's file 11313593. The walk read at
+  most three sub-opinions a case in listed order and stored `plain_text`
+  only, so its reads fell on the copies. Two shapes follow:
+  - *The court's text is there and is not read.* On the walk of 2026-12-04
+    the judgment-date cluster's two reads went to the harvested copies and
+    the court's file was never asked for, so the stored row holds the
+    rehearing cluster's text alone.
+  - *The cluster holds only harvested copies.* Every read opinion then
+    carries no `plain_text`, and no `decision-below` row is stored.
+
+  **What moved.** In `pipeline.decision_below`:
+  - *Read order.* A cluster's sub-opinions are read lowest id first. The
+    file CourtListener received first then leads, which is the court's own
+    wherever it was scraped before the harvest. The cap of three and the
+    read held for the judgment-date cluster are unchanged.
+  - *Text source.* An opinion's text is its `plain_text`, or, where that is
+    blank, its `html_with_citations` reduced to text (`opinion_text`,
+    `html_text`): tags dropped, character references decoded, a blank line
+    between paragraphs, a reporter page break kept as `[*754]`, a footnote
+    reference as `[1]`, and each footnote opened by its label. No attribute
+    value reaches the text but a footnote's label, cut at 16 characters. The
+    report's `text_source` names the field read.
+  - *One copy a cluster.* Where any read opinion of a cluster carries
+    `plain_text`, those read from markup are left out of the stored row, so
+    a cell is not given the same opinion twice. A copy read from markup is
+    stored only where it is all that was read of its cluster.
+  - *The header says so.* An opinion stored from markup sits under a header
+    that says "text taken from CourtListener's HTML copy with the markup
+    removed", and a row holding one carries headers even where it holds a
+    single opinion.
+  - *The caption test.* The consolidated-appeal search ties a row by its
+    opinion's caption over `plain_text` only, as before: a copy read from
+    markup opens on the opinion's body, where a case number is a citation.
+
+  No request is added. No prompt byte and no field a digest reads moves:
+  `uv run fedcourts process-digest --all` prints `proc-v29` with the Court's
+  six digests and `ai-watchlist-v2` with the six trial digests, byte-equal
+  with and without the change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change alters
+  what a cert or merits predict cell reads under unchanged digests. It is
+  composition, not a cut. The pooled default and the paired figure keep both
+  sides and list each engine's `n` before and after. It cuts only a figure
+  that reads its own effect.
+  - **The registry row** is `decision-below-opinion-copies`. It applies to
+    every predictor, and its reach is `all`, because no narrower registered
+    reach names petitions from the federal courts of appeals. It is
+    **gradual**: a stored row changes only when the fill walks its case, on
+    arrival, once its stamp is 30 days stale, or after `run-repair`'s
+    `decision-below-reread` pass clears the stamp. It is registered
+    **pending** in this change's own PR (`fedcourts register-boundary`),
+    under the 2026-10-14 merge-stamping declaration, and its `merge` and
+    `at` stay null until the promotion merge that carries it to `main`
+    stamps them (`promotion-record`).
+  - **The side test** is the registered one, against the carrying merge.
+    Because the boundary is gradual, an after-side cell provisioned before
+    its case was walked again still reads the earlier rows, so the
+    after-side `n` is an upper bound on exposure.
+
+  **The population.** Read from blob
+  `490bbc4560a4680b41894d772d52cfef7438e5b75fd8fbb61322493a034c0e2c` (newest
+  pull 2026-12-18, newest stored snapshot row 2026-07-13; `staging`'s
+  pointer, which differed from `main`'s that day) and the case store on
+  2026-12-19.
+  - 767 SCOTUS rows carry a fill stamp. 707 hold a `lower-court-docket` row
+    and 615 a `decision-below` row.
+  - On 245 of the 707 the record lists more read opinions than the stored
+    opinion row holds. 22 of the 245 hold no `decision-below` row at all,
+    though their record lists one to three read opinions: none of those
+    carried `plain_text` when read, as the reader then stored every one that
+    did. The other 223 hold a row with fewer opinions than
+    were read.
+  - CourtListener was read for a seeded random sample of 16 of the 245 (the
+    account's hourly request limit ended the read there). On 13 the stored
+    row already holds the court's own text and the opinion it lacks is a
+    harvested copy of it, so nothing is missing and the one-copy rule keeps
+    it that way. On 2 the cluster holds harvested copies only and no row is
+    stored (`scotus/73279026`, `scotus/72486186`); the change stores one. On
+    1 a second cluster of the same date holds a harvested copy only, which
+    the change adds under its header. Every harvested copy in the sample was
+    created on CourtListener between 2026-11-28 and 2026-12-09.
+  - 26-96's shape, the court's text unread behind copies, did not occur in
+    the sample. From the stored rows, 18 of the 223 reached the three-read
+    cap across two or more clusters and hold fewer opinions than clusters,
+    which bounds it from above together with 26-96 itself, whose record
+    predates the harvest of its rehearing cluster.
+  - The counts are of stored rows, not of cells. A dry run of the
+    `decision-below-reread` pass over the 22 with no row, the 18 at the cap
+    and 26-96 reports all 41 as `clear` on this blob, so the rotation still
+    takes each.
+
+  **Read live with the change.** A dry run of the fill on 2026-12-19,
+  `uv run fedcourts enrich-decision-below --case scotus/9026000096 --case
+  scotus/73279026 --case scotus/72486186`, walked two cases before the
+  account's hourly request limit deferred the third, and would store a
+  `decision-below` row for each. On 26-96 the judgment-date cluster's held
+  read goes to the court's file 11125275 (`plain_text`), and the rehearing
+  cluster's two reads go to the court's file 11313593 (`plain_text`) and one
+  harvested copy, which the stored row leaves out. On `scotus/73279026`
+  (25-581), which holds no row, the judgment-date cluster 11312373 lists one
+  harvested opinion, 11963302, read from `html_with_citations` and stored
+  under its header. `scotus/72486186` was not reached.
+
+  **What the change does not reach.** The read order is a rule about ids,
+  not about what an opinion is. Where CourtListener held the harvested copy
+  before the court's file, or a cluster lists three or more copies below
+  the court's file's id, the cap can still fall on the copies, and the
+  stored row then holds their text under the markup header rather than the
+  court's. A copy read from markup opens on the opinion's body and carries
+  no caption, docket number or date line. It is a reporter's copy, made
+  after the opinion was filed, so its text is the published version, which
+  can differ from the slip opinion in corrections, and the row is still
+  dated by its cluster's filing date; no editorial matter was seen in the
+  copies read, and none is screened for. A cluster with harvested copies
+  for only some of its writings and no file of the court's is stored from
+  those copies alone. The docket record lists every opinion id read,
+  including a copy the stored row leaves out. A case whose rows predate
+  this change keeps them until the fill walks it again; a petition the
+  Court has denied, or a case decided on the merits, is not walked again.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a
+  movement in **either** direction across this boundary may not be read as a
+  model effect.
+
+  **The amendment debt.** One token is added, owed to the next re-bless: the
+  predict prompt describes `decision-below.txt` as the court's opinion "as
+  CourtListener extracted it", and does not say that an opinion can be a
+  reporter's copy reduced from markup. The header on such an opinion says
+  so in the document itself.
+
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_decision_below.py` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where a CourtListener token is set, `uv run fedcourts decision-below
+    --docket 26-96` prints one `matched` case whose judgment-date cluster
+    10658688 lists opinion 11125275 with `text_source` `plain_text`;
+  - once the fill has walked `scotus/9026000096` again after the promotion,
+    its stored `decision-below` row carries a header that opens
+    `=== 010combined` and names `filed 2025-08-22`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('decision-below-opinion-copies' in {b.name for b in H})"` prints
+    `True`.
+
+- **`proc-v30`, the predict prompt gives argued cells the questioning
+  direction, later-moment interim cells their pool and merits cells their
+  similar-question list, and pays five owed sentences; recorded
+  2026-12-19.** Carried to `main` by the promotion tagged
+  `promotion/2026-12-20` (merge commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged
+  `2026-12-20T04:40:32Z`), to be tagged **`prereg/proc-v30`**. Registered under
+  the merge-stamped rule, so its counting instant, its three bless moments
+  and the six window edges it moves (three closes, three opens) are the
+  carrying merge's committer time. The predict prompt is edited in the ways
+  the two entries below record: the argued paragraph, a new interim bullet,
+  the paragraph that names `record/similar-questions.json`, and five
+  sentences earlier entries owed. All of it is in the one prompt every
+  SCOTUS predictor reads, so the three predictor digests move together and
+  the label is the boundary of every prompt edit. The similar-question list
+  itself is an input the digest does not see, so the harness boundary
+  `similar-question-list`, registered pending in the same pull request and
+  stamped by the same merge, dates the cells that are staged it. No
+  committed prediction or grading is re-stamped, no window is revoked, and
+  no scored value is recomputed.
+
+  **The registration.** `uv run fedcourts register-boundary --name
+  similar-question-list --reach "granted dockets"` and then `uv run
+  fedcourts register-process --label proc-v30` were run on 2026-12-19 over
+  `staging` at `7f8e476fc` with the branch's edits, with `proc-v29` and
+  `ai-watchlist-v2` stamped. Three digests move.
+
+  | Predictor | Closes at this label's instant | Opens |
+  | --- | --- | --- |
+  | `claude-baseline` | `proc-v29`, `sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251` | `sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14` |
+  | `codex-baseline` | `proc-v29`, `sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07` | `sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0` |
+  | `gemini-baseline` | `proc-v29`, `sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601` | `sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963` |
+
+  The evaluate prompt is not edited, so the three judge digests
+  (`claude-judge` `935bf238…`, `codex-judge` `39c02530…`, `gemini-judge`
+  `78a32575…`) are carried under their `proc-v28` blessings and gain
+  `proc-v30` among their blessing labels. The AI-watchlist slice's rows are
+  not touched. Earlier windows keep the closes earlier labels gave them, and
+  the registry holds 65 windows where it held 62, four of them the
+  `ai-watchlist` slice's.
+
+  **What was made under the retiring digests.** At `origin/main`
+  `75ee64b6e` (`2026-12-19T17:07:27Z`), **no** committed file under
+  `data/cases` names any of the three `proc-v29` predictor digests: the
+  label's instant is `2026-12-18T23:38:29Z`, and no prediction made after it
+  had reached `main` at that read. Nine committed files there carry the
+  label `proc-v29`, all gradings by the judges, whose digests do not move.
+  Any cell made under the three digests between that read and this label's
+  instant counts in the windows that close here, which will be short ones:
+  a figure from a `proc-v29` window says how few cells it holds.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the three
+  digests in the Opens column, and **6197** files there carry a
+  `process_version` stamp.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v29 --successor proc-v30` is run once the carrying merge has stamped
+  the registry, and a dated follow-up entry quotes it before any figure from
+  a window closing here is quoted outside the committed board. The readings
+  the `proc-v29` entry owes for the windows that label closed are that
+  entry's and are not discharged here.
+
+  **Unchanged.** The models, the tool manifest, the evaluate prompt, the
+  claim sets, the salience scorer, every moment's trigger and membership,
+  and the statpack, whose bytes this label does not touch.
+
+  **Pre-registered.** No direction of skill movement is predicted for any
+  predictor at any stage, and no figure from a window closing here informed
+  the close: none holds a committed cell at the read above. The edits and
+  the list's release land in one label by the maintainer's choice of
+  2026-12-19, so a movement in a `proc-v30` window is not split among them;
+  the two entries below say what each is expected to do to a forecast and
+  what may not be read from it. An event open at the instant keeps the
+  forecast it has: the closing windows are not revoked, nothing is re-owed
+  and no re-prediction is declared, so the `proc-v30` windows hold the
+  events earlier windows did not reach and later moments of events they did,
+  a selected population. The sentences on related dockets, the decision
+  below and the merits documents are read by cells at every stage they
+  apply to, so a cert figure that spans this instant names it. A
+  predictor's `proc-v29` window closes at the instant and its cells from
+  then on count in its `proc-v30` window; a figure pooled across the instant
+  under the default process scope pools two prompts, as at every label.
+
+  **The amendment debt.** Five tokens are paid, as the next entry lists.
+  None is added.
+
+  The runnable effect check once it is live:
+  - `uv run fedcourts process-digest --all` on `main` prints `proc-v30`
+    beside all six SCOTUS actors, the three digests in the Opens column for
+    the predictors, the three judge digests above unchanged, and the six
+    `ai-watchlist-v2` rows unchanged.
+  - A SCOTUS `prediction.json` from the first predict round started after
+    the carrying merge carries `process_version.label` `proc-v30` and its
+    predictor's digest from the Opens column.
+
+- **Argued cells are told which way the questioning counts point, interim
+  cells at the two later moments are told their moment's pool, and the
+  related-docket and decision-below paragraphs name what earlier entries
+  owed, in `proc-v30`; recorded 2026-12-19.** **Prompt** changes that ride
+  the `proc-v30` registration, whose own entry carries the digests, the
+  windows and the carrying promotion: they land in one pull request and one
+  promotion with the similar-question list's release, which has the entry
+  after this one, and this entry registers nothing by itself. No committed
+  prediction or grading is re-stamped, no window is revoked, no scored value
+  is recomputed and no moment is re-predicted: a cell already forecast keeps
+  the process it ran under.
+
+  **Why, and on what evidence.** The maintainer chose on 2026-12-19 to
+  register these without a replay comparison first, on the reasons below.
+  The merits replay still cannot tell a better process from recall of the
+  outcome and a comparison run still cannot take a prompt candidate, and the
+  argued cells of the sittings from January 2027 are the forecasts the first
+  of them reaches.
+  - **The questioning counts.** A post-argument cell is handed
+    `record/argument-features.json`, each Justice's turns and words while
+    each side's advocate had the lectern, and the prompt told it to use the
+    counts to check its own reading and never to read a count as a vote. It
+    said nothing of which way an imbalance points. Published studies of the
+    Court's arguments find that the side the bench questions more loses more
+    often than it wins, for the Court and for individual Justices (Johnson,
+    Black, Goldman and Treul, 2009; Epstein, Landes and Posner, 2010). That
+    is the whole of the evidence: the direction has **not** been measured on
+    this pipeline's counts, on the present bench or on the present argument
+    format, and it cannot be yet, since the corpus stores the transcripts of
+    the current Term alone. The prompt says so, gives no size, and asks for a
+    clear imbalance to be weighed as modest evidence.
+  - **The moment pools.** The pack has counted, per application Term since
+    the 2026-11-14 entry, the resolved applications a response was requested
+    on, or filed on, strictly before their decision, and the leaderboard
+    scores a second skill line against the pooled rate
+    (`base_rates.interim_moment_base_rate`). No cell was told the counts
+    exist. On the committed `metrics/statpack.json` at `staging` `7fe00b537`
+    (the pack built 2026-12-15), the pool an OT2026 application reads, OT2016
+    to OT2025 on the finer reading, holds 94 grants of 258 with a response
+    requested (36.4%) and 115 of 339 with a response filed (33.9%), against
+    156 of 1,337 for the whole slice (11.7%), with `moment_undated` and
+    `finer_unread` zero in every pooled Term. The prompt gave a cell at one
+    of those moments the whole-slice rate as its only stated anchor, about a
+    third of its moment's pool.
+  - **What the cells forecast there was not near either rate uniformly.**
+    Every committed forward `prediction.json` at the two moments on `main`
+    at `c2414153c`, every process label and every run, counted or not: at
+    `response-requested`, 44 cells on 15 applications with a mean
+    probability of 0.50 and a median of 0.59, 28 of them at 0.36 or above
+    and 8 at 0.15 or below; at `response-filed`, 56 cells on 19 applications
+    with a mean of 0.354 and a median of 0.22, 23 at 0.36 or above and 24 at
+    0.15 or below. So the cells were not sitting at the whole-slice rate.
+    At `response-requested` they sat above the moment pool, and at
+    `response-filed` they split to either side of it. The cells share
+    applications and engines, so these are descriptions of 15 and 19
+    applications and not of 44 and 56 independent forecasts.
+  - **The forward record was read before this was chosen, and it is thin.**
+    `metrics/miss-review.json` on `main` at `c2414153c` (2026-12-19), under
+    its frozen process scope, lists
+    40 of 299 forward events missed by at least one predictor. At each of
+    the two later interim moments 8 events are scored and 3 are missed; the
+    events missed there by all three predictors come from two applications,
+    one denied on grant calls of 0.61 to 0.90 at `response-filed` and 0.68
+    to 0.75 at `response-requested`, and one granted on denial
+    calls of 0.35 to 0.41. That is two applications, it points both ways, and it is
+    named here because it was read, not because it supports the change: the
+    reason for the change is the pool's rate above, which is historical and
+    reads no forecast.
+
+  **What changes.**
+  - **The `moment: argued` paragraph** states the published direction, its
+    sources, that it is a tendency measured elsewhere with no size on this
+    pipeline, and what to say in `reasoning.md`: which side the counts lean
+    against, whether the cell's reading of the transcript agrees, and how far
+    the two moved its number and its votes. It keeps "never read a count as a
+    vote" and the instruction to quote the file's coverage.
+  - **A new interim bullet** tells a `response-requested` or `response-filed`
+    cell to pool its moment's pair from `interim.terms` in
+    `metrics/statpack.json` over exactly the Terms the scored rate pools,
+    under the same floor of 50 and with `moment_undated` zero, and to read
+    the result beside the scored rate. It states no figure. It says an
+    arrival cell has no moment pool and that the two pools overlap and are
+    never added. The statpack is not changed, so no pack's bytes and no
+    `statpack_digest` move.
+  - **The related-docket paragraph** names the `consolidated` and
+    `vided-party` relations beside `Vide` and `vided-amicus`, says
+    `shared_briefs` counts filings on the two shared-filing relations and is
+    null on the other two, and widens the absent-directory sentence to the
+    reads now made. That pays the sentences the 2026-11-18 and 2026-12-14
+    entries owe.
+  - **The decision-below paragraph** says the opinion is the court's own
+    file where CourtListener holds one and otherwise a reporter's copy with
+    HTML copy with its markup removed, most often a reporter's copy, in the
+    words the heading on such an opinion uses, and that where the judgment
+    has no opinion of its own the file holds the earliest opinion filed
+    after it. That pays the token the 2026-12-19 decision-below entry owes
+    and the one the 2026-11-18 entry on a judgment entered by order owes.
+  - **The merits documents paragraph** names a sur-reply among the
+    respondent's replies, the token the 2026-12-10 entry owes.
+
+  **What does not change.** The registered interim baseline, which stays the
+  whole pool; the moment line's rule, floor and scored population; the
+  argument-features parse and its file; what is staged under
+  `record/related/` and as `decision-below.txt`; the evaluate prompt; any
+  moment's trigger or membership.
+
+  **Pre-registered reading.** No direction of skill movement is predicted.
+  A direction of forecast movement is expected and is not evidence of
+  anything: a cell told its moment's pool should move toward it from either
+  side, which on the forecasts counted above is down at `response-requested`
+  and inward from both ends at `response-filed`. The readings below follow
+  from what the cells are now told, and each is stated before a `proc-v30`
+  cell exists.
+  - `proc-v30` carries these edits and the similar-question list's release
+    together, by the maintainer's choice of one label. An argued merits cell
+    under it reads the questioning direction and may be staged a list, so a
+    movement in its number or its votes is not split between the two.
+  - From `proc-v30` on, a cell at a later interim moment can anchor on the
+    rate its moment line is scored against, and no earlier cell could. A
+    `population_moment_skill_score` that spans the label pools the two kinds
+    of cell, so it is quoted by process window (`by_protocol`) or with that
+    said beside it, and a higher line after the label is not read as better
+    forecasting of anything the pool does not already say: a forecast equal
+    to the baseline scores zero, so anchoring pulls the line toward zero
+    from either side. The registered figure at the two moments is re-based
+    the same way. The committed board holds 2 scored events on the moment
+    line at `response-filed` and none at `response-requested`, against a
+    floor of 10, so a window's own figure will not print for some time and
+    no spanning figure is quoted in its place. `metrics/README.md` carries
+    the rule.
+  - Argued cells told a direction may move their numbers toward the side
+    questioned less. The move from a case's briefed forecast to its argued
+    one is no longer what the argument alone was worth wherever the two sit
+    on different sides of the label, as the `proc-v29` entry says of its own
+    edits.
+  - The measured strength of the questioning signal on this corpus, with a
+    no-model reference line at the argued moment, is still owed. It is fit
+    on the counts and judgments of earlier Terms' arguments, which no cell
+    forecast, and the prompt's sentence is replaced by the measured figure
+    in a label of its own. A comparison of that line with the argued cells
+    of `proc-v30` says beside it that those cells were told the direction.
+
+  **The amendment debt.** The five tokens named above are paid. None is
+  added. Entries before the 2026-11-18 ones were not read again for tokens
+  still open.
+
+  **The runnable effect check once it is live:**
+  - on `main`, `grep -c 'moment_request_granted' .github/prompts/predict.md`
+    and `grep -c 'Epstein, Landes and Posner' .github/prompts/predict.md`
+    each print 1, and `grep -c 'vided-party' .github/prompts/predict.md`
+    prints at least 1;
+  - `uv run python -c "import json; t={e['term']:e for e in
+    json.load(open('metrics/statpack.json'))['interim']['terms']};
+    print(sum(t[y]['moment_request_granted'] for y in range(2016,2026)),
+    sum(t[y]['moment_request_resolved'] for y in range(2016,2026)))"` prints
+    two counts a cell docketed in OT2026 can pool, 94 and 258 on the pack
+    this entry read;
+  - the `reasoning.md` of the first forward `interim` cell at a
+    `response-requested` or `response-filed` moment stamped `proc-v30`
+    quotes pooled moment counts, and that of the first argued cell stamped
+    `proc-v30` whose record holds `argument-features.json` says which side
+    the counts lean against.
+
+- **A forward merits cell is given its similar-question list of decided
+  cases, in `proc-v30`; recorded 2026-12-19.** An **input** change, dated by
+  the harness boundary **`similar-question-list`** (reach: granted dockets,
+  every predictor, not gradual), registered pending under the 2026-10-14
+  merge-stamping declaration and stamped by the promotion merge that carries
+  it; the prompt paragraph that names the file rides the `proc-v30`
+  registration in the same pull request. No committed prediction or grading
+  is re-stamped and no merits moment is re-predicted.
+
+  **What changes.** `provision.SIMILAR_QUESTION_WITHHELD` is cleared, so the
+  predict plan builds, for each merits-stage cell of a round, the list
+  `fedcourts similar-questions` prints (`pipeline/same_question.py`), and
+  provisioning stages a **forward** cell's list as
+  `record/similar-questions.json`: at most three cases the Court decided
+  before the cell's cutoff, after argument or with an opinion, whose
+  questions presented score at least 0.05 and below 0.5 against the cell's
+  own, each with its docket number, score, judgment and the day of it, and
+  no text. A replay cell is given none, since the list reads each judgment
+  as the row carries it now. The floor, the limit, the decision methods
+  admitted, the 0.5 companion guard and the match's term rules are those the
+  build of 2026-12-04 fixed, and they freeze with this boundary: a change to
+  any of them is a boundary of its own. The plan builds the cert lists and
+  the merits lists over one index per month (`same_question.round_lists`),
+  so a round with both kinds reads the frame once and builds each month's
+  index once; what each list holds is what the two builders return apart,
+  which `tests/test_similar_question.py` asserts.
+
+  **On what evidence.** The census of 2026-12-04 (`uv run fedcourts
+  similar-questions --census`, blob `81e664ae…`, newest pull 2026-12-04),
+  recorded on the issue that built the list: the pool held 310 decided
+  cases, nearly all decided from 2022 on; 35 of 37 pending merits cases had
+  a stored questions presented; at this cut 17 of the 35 were listed a case,
+  31 entries in all. One grader, unblinded and knowing the scores, read each
+  case's best match: of the 17 listed, 8 were on the same doctrine or
+  statutory question, 8 on a neighbouring question and 1 unrelated; 3 best
+  matches read as the same question fell below the floor. Second and third
+  entries were not read, so 14 of the 31 entries have no relevance reading
+  at all. The cut was chosen from that reading on relevance.
+  No outcome existed for any of the 35, so it was not tuned on forecast
+  skill, and it is not a precision estimate. The census was not run again
+  for this entry: the session that recorded it held no corpus copy, so the
+  counts are of 2026-12-04 and the pool has since gained whatever the Court
+  decided.
+
+  The maintainer chose on 2026-12-19 to release the list on that reading
+  without the replay comparison the build's notes asked for. A replay cell
+  is given no list, a comparison run cannot yet take an input arm from the
+  workflow, and no metric or population was named in advance that a
+  comparison would have had to move. That last point is a gap this entry
+  does not close: what follows is a description rule, not a test.
+
+  **Pre-registered reading.** No direction of movement is predicted for the
+  judgment probability or the vote block. Every pending merits case already
+  holds forecasts made without the list, so a forward read is before and
+  after within case, across the label and across moments, and describes
+  without testing. What is read: of the `proc-v30` forward merits cells, how
+  many were staged a non-empty list (the cell's own file), how many of those
+  name a listed case in `reasoning.md`, and, once the cases are decided,
+  vote accuracy and Brier for listed and unlisted cells side by side with
+  counts under the merits release's floors, with the caution that a case
+  with a close decided neighbour is not a random case. On the 2026-12-04
+  census that is 17 listed cases against 18 unlisted, each with at most
+  three predictors' cells a moment. No difference between
+  the two is quoted as the list's effect. The label that releases the list
+  also carries the prompt edits of the entry above, an argued cell reads
+  both, and a movement under `proc-v30` is not split between them. A listed judgment is shown to the
+  cell beside two others at most; the prompt tells it never to count them as
+  a rate.
+
+  **What it can get wrong.** The match is on words. A listed case can share
+  a statute's vocabulary and no question, and the prompt says so and tells
+  the cell to read the decision before relying on it. Each docket is its own
+  entry, so a consolidated decision can take more than one of the three
+  places. The pool leaves out nearly everything decided before the 2021
+  Term, so the absence of an older controlling precedent from the list says
+  nothing. The 0.5 guard keeps a companion raising the cell's own question
+  off the list; a companion scoring below 0.5 that was decided on its own
+  docket while the cell's row still read pending would be listed with what
+  may be the cell's own outcome, and nothing in the corpus read on
+  2026-12-04 had that shape.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure is recomputed. A cert cell's `same-question.json` is
+  built as before.
+
+  **The amendment debt.** None is added: the prompt names the file in the
+  label that releases it.
+
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
+
+  The runnable effect check once it is live:
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('similar-question-list' in {b.name for b in H})"` prints `True`,
+    and `uv run python -c "from fedcourtsai import provision;
+    print(provision.SIMILAR_QUESTION_WITHHELD)"` prints `False`;
+  - the plan job's log of the first predict round after the promotion that
+    mints a merits cell prints a `same-question-lists: N merits cell(s)`
+    line, and the step ends inside its 10-minute limit;
+  - in that round, the provisioning step of a forward merits cell whose
+    case has a stored questions presented prints a `similar-question cases
+    decided before` line naming `record/similar-questions.json`;
+  - where a corpus copy is at hand, `uv run fedcourts similar-questions
+    --census` prints the counts as they stand that day.
+
+- **The merits stage blocks carry the prior disturbed rate split on the court
+  below and on the United States' side of the caption, as unranked reference
+  lines; recorded 2026-12-19.** Carried to `main` by the promotion tagged
+  `promotion/2026-12-20` (merge commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged
+  `2026-12-20T04:40:32Z`). A **reading-rule** registration, rule
+  `merits-cuts-v1`, that adds one reference figure to the paired figure of
+  each merits stage block and one committed fit file. No predictor or
+  evaluator digest, label, window or counting instant moves, no harness
+  boundary is registered, no prompt names the fit, no cell is handed it, the
+  statpack model gains no field and its digest reads nothing of the fit, and
+  no committed prediction or grading is rewritten.
+
+  **Why.** A merits cell's skill is scored against one number, the disturbed
+  rate over the grant Terms before its own. Two facts fixed at the grant
+  plausibly move that rate: the court the case came from and whether the
+  United States is a party. A paid forecast should be read beside the free
+  forecast those facts give, and not only beside the pooled rate.
+
+  **What preceded this entry.** The committed tree at `origin/main`
+  `75ee64b6e` (`2026-12-19T17:07:27Z`) holds 11 merits events with an
+  `outcome.json` and no merits `evaluation.json`, so a board built from it
+  has no merits stage block and no value of either line on a forecast event
+  existed when this was recorded. The author had computed the lines
+  **historically** before recording the rule, over the corpus's own decided
+  cases and no forecast: each parsed judgment of grant Terms OT2019 to
+  OT2025 forecast from the Terms before its own under the rule below, on the
+  blob the checkout's pointer names (sha256 `490bbc45…`, newest pull stamp
+  2026-12-18, newest stored snapshot 2026-07-13, which is not the blob
+  `origin/main`'s pointer names), with the forecast Term taken as the grant
+  Term and a window of 10 Terms. Over 426 judgments the unsplit rate
+  scored a Brier of 0.2047, the court-below line 0.2096 and the
+  United States line 0.2036. The court-below line fell back to the unsplit
+  rate on 316 of the 426, every judgment of OT2019 and OT2020 among them,
+  and the United States line on 44. Over the judgments each line forecast
+  from its own class, the court-below line scored 0.2299 against the unsplit
+  rate's 0.2109 on the same 110, and the United States line 0.2102 against
+  0.2115 on the same 382. On that reading the court-below split is worse
+  than no split where it speaks, and the United States split is level with
+  none. A forward event will mostly be forecast from its class: eight
+  court-below classes hold 30 or more judgments on that blob. The rule was
+  not tuned on the reading, the classes, the minimum and the fallback below
+  being the first ones written, and the registration does not depend on it:
+  the lines are registered as references whether or not they beat the
+  unsplit rate.
+
+  **The classes.**
+  - *The court below*, `court-below-v1`: each federal court of appeals by
+    its court id (`ca1` to `ca11`, `cadc`, `cafc`), read from the row's
+    originating court and, where that is empty, from the lower court's name;
+    `district` for a name that opens "United States District Court";
+    `other-federal` for any other name that opens "United States"; `state`
+    for every other named court, which takes in territorial and District of
+    Columbia courts; `unknown` where the row carries no court name and no
+    court of appeals' id.
+  - *The United States*, `party-v1`: the side of the caption the federal
+    government is on, `petitioner`, `respondent`, `both` or `none`. It is
+    the composition over both caption halves of `caption-v2`, the caption
+    rule the statpack's interim applicant table reads. The federal class is
+    the federal government broadly, as that rule reads it, and the rule
+    reads the caption only: an amicus brief of the United States is not in
+    it.
+
+  **The fit**, `metrics/merits-cuts.json`, written by `fedcourts statpack`
+  from the corpus read that builds the pack. Its population is the statpack
+  merits section's: a row whose grant opens a merits proceeding, less a row
+  whose parsed judgment is dated on or before its own grant. It counts the
+  parsed, dated judgments per grant Term, per October Term the judgment was
+  handed down in, per cut and per class, and lists every such docket's two
+  classes whether decided or pending, with no outcome on the list. A
+  consolidated decision counts once for each of its dockets, as in the
+  statpack.
+
+  **The fit is an oracle for a replayed case, and the back-test removes
+  it.** The file sits in the tree a forward cell runs in. A forward cell
+  reads nothing from it about its own case: a pending petition is not on the
+  list, and a pending merits case has no judgment in the counts. A replayed
+  case is different. A docket's place on the list discloses its grant. And
+  the court-below counts are thin: on the blob above, 83 of the 216
+  court-below cells hold one judgment, and joining the list to the counts on
+  grant Term and class states the disturbed binary for 133 of the 623 listed
+  dockets, each in a class that went all one way in its Term. The
+  United States counts state none. So `run-backtest` removes
+  `metrics/merits-cuts.json` from the tree its replay cells run in and
+  restores it from the commit afterwards, beside the big-case board and on
+  the same terms: a fence against an incidental read, with the committed
+  copy one `git show` away.
+
+  **The forecast.** For a paired merits event, under each cut, the disturbed
+  share of the case's class over the judgments of grant Terms **strictly
+  before** the case's own grant Term, no older than
+  `salience.base_rate_lookback_terms` Terms before it, that were handed down
+  in an October Term **strictly before** the Term in which the earliest of
+  the paired engines' scored predictions on the event was made. The second
+  condition is there because a grant Term's cases are still being decided
+  through the following Term: without it the line would pool judgments
+  handed down after the forecasts it is read beside. Where the class's pool
+  holds fewer than 30 parsed judgments the forecast is the **unsplit rate**,
+  every class pooled over the same judgments. 30 is the merits base rate's
+  own floor. The case's grant Term and classes are the fit's. An event is
+  left out, and counted in `left_out`, where the unsplit pool holds fewer
+  than 30, where the fit does not list its case, or where a paired engine's
+  grading has no readable scored prediction. A fit written under another
+  rule name draws no line.
+
+  **The fields.** `paired.merits_cuts` on each `merits@` stage block:
+  `events`, `left_out`, `disturbed`, `unsplit_brier`, a `court_below` and a
+  `united_states` line each with its `brier`, `disturbed_forecast` and
+  `fallback_events`, and `engine_brier` over the same events. Every Brier is
+  per event against the disturbed binary.
+
+  **The reading rule** (`metrics/README.md`, under the merits reference's).
+  - **Two lines, neither one the line.** Both cuts are registered and both
+    are printed on every block, so a write-up states both or neither. There
+    is no combined line and no choice between them after the fact.
+  - **Each line is read against `unsplit_brier` first**, the same judgments
+    without the split, and a line that does not score below it added nothing
+    on those events. The historical reading above expects that for the
+    court below.
+  - **An engine is read against the lower of the two lines and the unsplit
+    rate**, on `engine_brier`, which is the hard comparison for the engine.
+  - **No interval, so no finding of a difference**, in either direction, on
+    either line.
+  - **Not the skill anchor.** A merits cell's skill is still scored against
+    the stamped `segment_base_rate`. The unsplit rate here is a different
+    pool: it leaves out judgments handed down in the forecast's own Term,
+    which the stamped rate may hold.
+  - **Under the merits release's floors and block.** Quoted only from 20
+    `events`, on `merits@grant` with the other two moments beside it and
+    never pooled, as a labelled supplement after the predictors' own
+    figures. `docs/release-ot2026-merits.md` carries the supplement and its
+    floor.
+  - **`fallback_events` travels with each Brier.** A line most of whose
+    events fell back is the unsplit rate under another name.
+
+  **What the rule states and does not fix.** The classes and counts are read
+  from the fit committed when the board is built, not frozen when the
+  forecast was made: a class read differently at a later refresh, or a
+  judgment parsed late, moves the line for an event already scored. The
+  decision-Term condition keeps later judgments out, but not a later
+  correction to an earlier one. The window is the configured one at build
+  time. Whether a case is on the fit's list at all depends on its row's
+  disposition and grant date at that build. The fit's population is not
+  deduplicated by docket number.
+
+  **What does not move.** Every predictor's figure, every other reference
+  line, every floor and every rank. `metrics/statpack.json` built with this
+  change is the same pack: no field is added to its model.
+
+  **The runnable effect check once it is live:**
+  - `uv run pytest tests/test_merits_cuts.py` and `uv run pytest
+    tests/test_leaderboard.py -k merits_cuts` are green;
+  - on `main` after the first metrics refresh that follows the promotion,
+    `jq -c '[.rule, .min_parsed, (.cells | length), (.cases | length)]'
+    metrics/merits-cuts.json` prints `["merits-cuts-v1",30,N,M]` with `N`
+    and `M` above zero, and `uv run fedcourts merits-cuts --grant-term 2026`
+    prints one pool row per class;
+  - `uv run fedcourts process-digest --all` prints the same label and
+    digests at the carrying merge as at its first parent;
+  - once a metrics refresh follows the first graded merits event on which an
+    engine holds a counted forward cell, `jq -c '.stages | to_entries[] |
+    select(.key | startswith("merits@")) | [.key, .value.paired.events,
+    .value.paired.merits_cuts]' metrics/leaderboard.json` prints each merits
+    block's paired event count and its lines.

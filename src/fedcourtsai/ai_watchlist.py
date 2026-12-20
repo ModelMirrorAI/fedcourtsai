@@ -19,10 +19,13 @@ refused.
 
 A state trial court's case is listed apart, under ``state_cases``, because
 nothing above can reach it: CourtListener holds no docket for it, so it has no
-corpus row, no tag and no refresh. Only a court ``state_courts`` names is
+corpus row, no tag and no docket to refresh. Only a court ``state_courts`` names is
 admitted, and its register of actions is read by hand: each entry of a state
-case is a date and a kind the maintainer recorded from the court's own page,
-which the AI-cases update reports beside a link to that page.
+case is a date and a kind the maintainer recorded from the court's own page.
+The refresh notes the day each entry first reaches the checkout
+(:data:`fedcourtsai.ai_activity.STATE_RULE`), and the AI-cases update of that
+week reports it beside a link to that page. A case's entries are distinct: one
+date, kind and motion is one entry.
 """
 
 from __future__ import annotations
@@ -163,6 +166,8 @@ class StateCase(BaseModel):
     def _entries_in_order(cls, value: list[StateRegisterEntry]) -> list[StateRegisterEntry]:
         if [entry.date for entry in value] != sorted(entry.date for entry in value):
             raise ValueError("entries must be in date order, oldest first")
+        if len(set(value)) != len(value):
+            raise ValueError("entries must be distinct: one date, kind and motion is one entry")
         return value
 
 

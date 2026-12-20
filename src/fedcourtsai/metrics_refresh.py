@@ -5,8 +5,9 @@ evaluations ledger, the corpus) move without them. The ``run-analytics``
 workflow's weekly ``metrics-refresh`` job keeps the scheduled set current —
 ``metrics/leaderboard.json``, ``metrics/claim-scores.json``,
 ``metrics/miss-review.json``, ``metrics/forecast-document-grades.json``,
-``metrics/backtest.json``, ``metrics/statpack.{json,md}``,
-``metrics/docket.{json,md}``, ``metrics/big-cases.{json,md}``, and
+``metrics/backtest.json``, ``metrics/statpack.{json,md}`` with the two fits the
+statpack command writes beside it, ``metrics/docket.{json,md}``,
+``metrics/big-cases.{json,md}``, and
 ``data/scope/scope.json`` — by rerunning the tested ``fedcourts`` commands
 (``leaderboard`` / ``claim-scores`` / ``miss-review`` /
 ``forecast-document-grades`` / ``backtest`` /
@@ -82,6 +83,7 @@ REFRESH_ARTIFACTS = (
     "metrics/statpack.json",
     "metrics/statpack.md",
     "metrics/amicus-line.json",
+    "metrics/merits-cuts.json",
     "metrics/docket.json",
     "metrics/docket.md",
     "metrics/big-cases.json",

@@ -350,6 +350,8 @@ The offline gate
 and are committed. Others land here without being gate-checked:
 `amicus-line.json`, the amicus-adjusted reference line's fit, which the
 statpack command writes beside the pack and the weekly refresh commits,
+`merits-cuts.json`, the merits reference lines' fit, written and committed
+the same way,
 `cert-backtest.json`, which only a released replay writes, `docket.{json,md}`,
 which the weekly metrics refresh regenerates beside the statpack,
 `miss-review.json` and `forecast-document-grades.json`, which the same refresh
@@ -1069,6 +1071,47 @@ stays outside the gate:
     the outcome record, after the predictors' own figures. The registered
     lead of a merits release is each predictor's own `vote_accuracy_lift`,
     never this reference.
+
+  `paired.merits_cuts` on a merits stage block is a pair of **no-model
+  reference lines** under the registered rule `merits-cuts-v1`
+  (`fedcourtsai.merits_cuts`, dated in `docs/freeze-record.md`). Each
+  forecasts an event the disturbed share of its case's class over the
+  judgments of grant Terms strictly before the case's own, inside
+  `salience.base_rate_lookback_terms`, that were handed down in an October
+  Term strictly before the one the earliest paired forecast was made in. The
+  `court_below` line classes the case by the court it came from (each federal
+  court of appeals, `district`, `other-federal`, `state`, `unknown`); the
+  `united_states` line by the side of the caption the federal government is
+  on (`petitioner`, `respondent`, `both`, `none`), which reads no amicus
+  brief. A class whose pool holds fewer than 30 parsed judgments is forecast
+  the unsplit rate, counted in `fallback_events`, and an event whose unsplit
+  pool is below 30, whose case the fit does not list, or on which a grading
+  has no readable scored prediction, is in `left_out`.
+  The counts come from `metrics/merits-cuts.json`, which `fedcourts statpack`
+  writes beside the pack; no cell is handed it, no prompt names it, and
+  `run-backtest` removes it from the tree its replay cells run in.
+
+  How the lines are read:
+  - **Both or neither.** The two cuts are registered together and neither is
+    the line: a write-up states both, with `events`, `disturbed` and each
+    line's `fallback_events`.
+  - **Against `unsplit_brier` first.** That is the same judgments without the
+    split. A line that does not score below it added nothing on those events;
+    the rule's freeze-record entry carries a historical reading of both
+    lines.
+  - **An engine against the lowest of the three**, on `engine_brier`, the
+    engines' own per-event Brier over the same events. The lowest is picked
+    after the fact on those events, which is the hard comparison for the
+    engine and an easy one for the lines.
+  - **No interval, so no finding of a difference** in either direction.
+  - **Not the skill anchor.** Merits skill is scored against the stamped
+    `segment_base_rate`. The unsplit rate here leaves out judgments handed
+    down in the forecast's own Term, so the two can differ.
+  - **Read at build.** The classes and counts are the committed fit's when
+    the board is built, so a later correction to an earlier judgment or
+    class moves the line for an event already scored.
+  - **On the release's block and floors**, as the reference above: quoted
+    only from 20 `events`, on `merits@grant`, as a labelled supplement.
 
   None of this is the registered historical figure per band. The registered
   band rates of the cell's frozen salience version are the **skill anchor**:
@@ -2099,7 +2142,20 @@ strictly-prior applications that reached the same moment before their decision
 and floor of the registered pool. Read it beside `population_brier_skill_score`
 and never in place of it: the registered figure answers "better than the
 whole-slice rate", this one "better than the rate of applications that got
-this far". `moment_skill_scored` is its denominator in gradings, a subset of
+this far". The predict prompt tells a cell at either moment how to pool the
+same counts, in the process windows whose prompt carries that rule, so a
+moment line that spans the first of those windows pools cells that could
+anchor on its baseline with cells that could not: quote it by process window
+(`by_protocol`), or name the span beside it, and quote no spanning figure
+while a window's own block is under its floor. A forecast equal to the
+baseline scores a skill of zero, so anchoring pulls the line toward zero from
+either side, and a line that rises from a negative value after the rule is
+arithmetic, not better forecasting. The registered figure at the two moments
+is re-based by the same instruction, since a cell told the moment pool starts
+from a rate about three times the whole slice's. A cell pools from the pack
+in force when it was placed and the line is pooled at render, so the counts
+a cell quotes can differ slightly from the baseline it is scored against.
+`moment_skill_scored` is its denominator in gradings, a subset of
 `skill_scored`, and `moment_skill_events_scored` the distinct events behind
 them: only cells scored on the finer reading have the line, and it is null
 where the pool refuses a rate. **Below 10 scored events the block carries the
