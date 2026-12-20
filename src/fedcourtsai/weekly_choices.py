@@ -44,7 +44,8 @@ event whose stage is none of the three, is in no block.
 **Which blocks a reader sees.**
 
 * *Level.* ``everything`` shows every block of the type; ``biggest`` shows
-  the blocks whose ranking score is at least :data:`BIG_CUT`. A reader with no
+  the blocks whose score is at least :data:`BIG_CUT`, and every case the
+  Court decided in the week other than the usual way. A reader with no
   stored level for a type reads as ``biggest``, the level a new sign-up
   starts at, so a missing value never silently hides a type. That holds for
   every subscriber the draft could reach, whatever tags they carry, so the
@@ -185,7 +186,7 @@ TOPIC_EXTRA: Final = 2
 #: How many cases the AI-cases section carries.
 AI_LIMIT: Final = 5
 
-#: The ranking score at or above which a case is one of the "biggest".
+#: The score at or above which a case is one of the "biggest".
 BIG_CUT: Final = 0.6
 
 _TYPE_HEADING: Final[dict[Stage, str]] = {
@@ -378,11 +379,17 @@ class CaseBlock:
     in_quota: bool
     #: Whether the AI-cases section of the same email lists the case.
     also_ai: bool = False
+    #: Whether the Court decided the case in the week other than the type's
+    #: usual way (a grant, a reversal).
+    unusual: bool = False
 
     @property
     def big(self) -> bool:
-        """Whether a reader on ``biggest`` is shown the case."""
-        return self.stakes is not None and self.stakes >= BIG_CUT
+        """Whether a reader on ``biggest`` is shown the case.
+
+        A grant or a reversal is one of the biggest whatever its score.
+        """
+        return self.unusual or (self.stakes is not None and self.stakes >= BIG_CUT)
 
     def condition(self) -> Condition:
         """Who is shown the block (the rules in the module docstring)."""
@@ -589,6 +596,7 @@ def _type_sections(
                 topic=labels[stage].get(case_id),
                 in_quota=case_id in quota,
                 also_ai=case_id in also_ai,
+                unusual=held.unusual,
             )
             for case_id, held in ranked
             if case_id in carried

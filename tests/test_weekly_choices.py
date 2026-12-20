@@ -371,6 +371,12 @@ def test_a_grant_leads_the_ranking_whatever_its_score(tmp_path: Path) -> None:
     assert "**Granted v. State** — Granted: the Court will hear the case." in shown
     assert "Denied v. State" not in shown
     assert "This week 10 petitions had activity, more than this email lists." in shown
+    # A grant is one of the biggest whatever its score; a low-scored denial is not.
+    biggest = render_for(
+        render_choices_email(email),
+        Reader(levels=_levels(cert=BIGGEST, interim=NONE, merits=NONE)),
+    )
+    assert "Granted v. State" in biggest and "Denied v. State" not in biggest
 
 
 def test_the_cut_ai_section_does_not_call_the_state_courts_quiet() -> None:
