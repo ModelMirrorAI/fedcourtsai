@@ -560,11 +560,14 @@ def capped(update: AiCasesUpdate, limit: int) -> tuple[AiCasesUpdate, int]:
     """
     names = case_names(update)
     kept = set(names[:limit])
+    state = tuple(case for case in update.state if case.name in kept)
     cut = replace(
         update,
         cases=tuple(case for case in update.cases if case[0] in kept),
         available=tuple(case for case in update.available if case[0] in kept),
-        state=tuple(case for case in update.state if case.name in kept),
+        state=state,
+        # A state case the cut left out is not a quiet week in the state courts.
+        state_followed=update.state_followed if state or not update.state else 0,
     )
     return cut, len(names) - len(kept)
 

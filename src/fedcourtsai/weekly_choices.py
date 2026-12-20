@@ -19,9 +19,11 @@ reads no subscriber.
 
 **What the draft carries.** For each docket type, the cases with something to
 show in the week (a decision, another action by the Court, a new filing, or a
-forecast) are ranked by the mean ``big_case_score`` of their counted forward
-forecasts (:func:`fedcourtsai.court_update.case_stakes`), highest first, a case
-no model rated last. The first :data:`TYPE_QUOTA` are the type's quota, and
+forecast) are ranked with the cases the Court decided other than the usual way
+first (a grant, a reversal: :attr:`fedcourtsai.court_update.Decision.usual`),
+then by the mean ``big_case_score`` of their counted forward forecasts
+(:func:`fedcourtsai.court_update.case_stakes`), highest first, a case no model
+rated last. The first :data:`TYPE_QUOTA` are the type's quota, and
 room one type leaves unused is not given to another. Past the quota the draft
 also carries, for each topic, the first :data:`TOPIC_EXTRA` cases of that topic
 in the same ranking where the quota does not already hold them, so a reader who
@@ -492,11 +494,14 @@ class _Found:
     actions: list[str]
     filed: bool
     forecasts: list[str]
+    #: Whether a decision of the week is other than the type's usual one (a
+    #: grant, a reversal), which a reader should not miss for a higher score.
+    unusual: bool = False
 
 
 def _rank(case_id: str, found: _Found, stakes: Mapping[str, float]) -> tuple[Any, ...]:
     score = stakes.get(case_id)
-    return (score is None, -(score or 0.0), found.caption.casefold(), case_id)
+    return (not found.unusual, score is None, -(score or 0.0), found.caption.casefold(), case_id)
 
 
 def _type_sections(
@@ -521,9 +526,9 @@ def _type_sections(
     for decision in court.decisions:
         case = decision.case
         if decision.stage in TYPES:
-            at(case.case_id, decision.stage, case.caption, case.docket_number).decided.append(
-                decision.words
-            )
+            held = at(case.case_id, decision.stage, case.caption, case.docket_number)
+            held.decided.append(decision.words)
+            held.unusual = held.unusual or not decision.usual
     for moment, heading in ACTION_HEADING.items():
         for action in court.actions:
             case = action.case

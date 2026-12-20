@@ -330,6 +330,37 @@ def test_the_draft_carries_a_quota_per_type_and_two_more_per_topic(
     assert unreached(email) == []
 
 
+def test_a_grant_leads_the_ranking_whatever_its_score(tmp_path: Path) -> None:
+    data = tmp_path / "data"
+    base = _base()
+    day = base.date()
+    week = _week_of(day)
+    # A later day of the same ISO week, wherever in the week the frozen window opens.
+    later = day + timedelta(days=min(2, 7 - day.isoweekday()))
+    assert _week_of(later) == week
+    # More higher-rated petitions with only a filing than the quota holds.
+    for index in range(TYPE_QUOTA + 1):
+        _filed(data, 100 + index, f"Petition {index} v. State", score=0.9 - index * 0.01, on=day)
+    # A denial and a grant, both rated below every one of them.
+    _event(data, 201, "Denied v. State")
+    _forecast(data, 201, at=base, probability=0.1, big_case_score=0.3)
+    _outcome(data, 201, on=later)
+    _event(data, 202, "Granted v. State")
+    _forecast(data, 202, at=base, probability=0.1, big_case_score=0.2)
+    _outcome(data, 202, on=later, disposition=Disposition.granted)
+
+    email = build_choices_email(data, week, None)
+    cert = next(section for section in email.types if section.stage == Stage.cert)
+    ids = [block.case_id for block in cert.blocks if block.in_quota]
+
+    # The grant is first; the denial ranks by its score and falls outside the quota.
+    assert ids[0] == "scotus/202" and len(ids) == TYPE_QUOTA
+    assert "scotus/201" not in ids
+    shown = render_for(render_choices_email(email), _everything())
+    assert "**Granted v. State** — Granted: the Court will hear the case." in shown
+    assert "Denied v. State" not in shown
+
+
 def test_forecast_lines_show_only_with_the_tag_and_counts_cover_the_whole_type(
     tmp_path: Path,
 ) -> None:
@@ -337,7 +368,8 @@ def test_forecast_lines_show_only_with_the_tag_and_counts_cover_the_whole_type(
     base = _base()
     day = base.date()
     week = _week_of(day)
-    later = day + timedelta(days=2)
+    # A later day of the same ISO week, wherever in the week the frozen window opens.
+    later = day + timedelta(days=min(2, 7 - day.isoweekday()))
     assert _week_of(later) == week
     # Decided this week with a forecast made before it; and a forecast with no news.
     _event(data, 101, "Alpha v. Beta")
