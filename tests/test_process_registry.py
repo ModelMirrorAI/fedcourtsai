@@ -58,18 +58,27 @@ _V21 = datetime(2026, 11, 12, 19, 49, 39, tzinfo=UTC)
 _V23 = datetime(2026, 11, 14, 15, 51, 37, tzinfo=UTC)
 _V24 = datetime(2026, 11, 18, 22, 3, 5, tzinfo=UTC)
 _AI_WATCHLIST_V1 = datetime(2026, 11, 23, 20, 38, 50, tzinfo=UTC)
+_V25 = datetime(2026, 12, 7, 2, 8, 24, tzinfo=UTC)
+_V26 = datetime(2026, 12, 8, 0, 43, 44, tzinfo=UTC)
+_V27 = datetime(2026, 12, 10, 23, 42, 0, tzinfo=UTC)
+_V28 = datetime(2026, 12, 15, 22, 41, 10, tzinfo=UTC)
+_AI_WATCHLIST_V2 = datetime(2026, 12, 17, 4, 39, 26, tzinfo=UTC)
+_V29 = datetime(2026, 12, 18, 23, 38, 29, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# proc-v25 replaces all six of proc-v24's blessings with its own pending six,
-# which bless nothing until the carrying merge stamps them, so the carried map
-# holds the slice label's six alone.
+# proc-v30 replaces proc-v29's three SCOTUS predictor blessings with its own
+# pending three, which bless nothing until the carrying merge stamps them, so
+# the carried map holds the SCOTUS docket's three judges and the slice's six.
 GOLDEN_DIGESTS: dict[str, datetime] = {
+    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": _V28,
+    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": _V28,
+    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": _V28,
     "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595": _AI_WATCHLIST_V1,
-    "sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3": _AI_WATCHLIST_V1,
+    "sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192": _AI_WATCHLIST_V2,
     "sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6": _AI_WATCHLIST_V1,
-    "sha256:a13a262f8efeece0faf5e8f1909f2f38dcd2da55eb2fa3d5b911a57ed01bb0ba": _AI_WATCHLIST_V1,
-    "sha256:e2a74c7a57a3a95476fa3f19f6786119c39c496da72f556f097834817ca428d1": _AI_WATCHLIST_V1,
-    "sha256:656e90b9930605ab0c0841cdf0ee7ad4907f0512f57d2daaef57a0678ccd8cb7": _AI_WATCHLIST_V1,
+    "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": _AI_WATCHLIST_V2,
+    "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": _AI_WATCHLIST_V2,
+    "sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3": _AI_WATCHLIST_V2,
 }
 
 GOLDEN_WINDOWS = (
@@ -372,18 +381,21 @@ GOLDEN_WINDOWS = (
         digest="sha256:6a8149a0555d610255146f1d61db11b392460acce6100237793364cbd270f7d4",
         predictor_id="claude-baseline",
         opens=_V24,
+        closes=_V25,
     ),
     CountingWindow(
         label="proc-v24",
         digest="sha256:76886de4c60736d0541ca7743006913ed195947a5292e0db628b90833d9ed987",
         predictor_id="codex-baseline",
         opens=_V24,
+        closes=_V25,
     ),
     CountingWindow(
         label="proc-v24",
         digest="sha256:b4d3cf9384ea19f0ebd20a314ded6bfb6cad288a64f969b148cf832a2a3d2f32",
         predictor_id="gemini-baseline",
         opens=_V24,
+        closes=_V25,
     ),
     CountingWindow(
         label="ai-watchlist-v1",
@@ -396,12 +408,107 @@ GOLDEN_WINDOWS = (
         digest="sha256:db9f38bd8c1844f068fb2f4fdb16eec0646c33816390e4e7eb86cfd784872cd3",
         predictor_id="codex-trial",
         opens=_AI_WATCHLIST_V1,
+        closes=_AI_WATCHLIST_V2,
     ),
     CountingWindow(
         label="ai-watchlist-v1",
         digest="sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6",
         predictor_id="gemini-trial",
         opens=_AI_WATCHLIST_V1,
+    ),
+    CountingWindow(
+        label="proc-v25",
+        digest="sha256:acd6b5f124c9bc40cf586649d01ec295f8f4196b965af528b5122cdcf7a4a0bf",
+        predictor_id="claude-baseline",
+        opens=_V25,
+        closes=_V26,
+    ),
+    CountingWindow(
+        label="proc-v25",
+        digest="sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
+        predictor_id="codex-baseline",
+        opens=_V25,
+        closes=_V26,
+    ),
+    CountingWindow(
+        label="proc-v25",
+        digest="sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
+        predictor_id="gemini-baseline",
+        opens=_V25,
+        closes=_V26,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
+        predictor_id="claude-baseline",
+        opens=_V26,
+        closes=_V27,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+        predictor_id="codex-baseline",
+        opens=_V26,
+        closes=_V27,
+    ),
+    CountingWindow(
+        label="proc-v26",
+        digest="sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
+        predictor_id="gemini-baseline",
+        opens=_V26,
+        closes=_V27,
+    ),
+    CountingWindow(
+        label="proc-v27",
+        digest="sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+        predictor_id="claude-baseline",
+        opens=_V27,
+        closes=_V29,
+    ),
+    CountingWindow(
+        label="proc-v27",
+        digest="sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+        predictor_id="codex-baseline",
+        opens=_V27,
+        closes=_V28,
+    ),
+    CountingWindow(
+        label="proc-v27",
+        digest="sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+        predictor_id="gemini-baseline",
+        opens=_V27,
+        closes=_V29,
+    ),
+    CountingWindow(
+        label="proc-v28",
+        digest="sha256:d1051d507959199ec740d4b4511171d18c5999e7d0fc06d18ea152d79351e153",
+        predictor_id="codex-baseline",
+        opens=_V28,
+        closes=_V29,
+    ),
+    CountingWindow(
+        label="ai-watchlist-v2",
+        digest="sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192",
+        predictor_id="codex-trial",
+        opens=_AI_WATCHLIST_V2,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
+        predictor_id="claude-baseline",
+        opens=_V29,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
+        predictor_id="codex-baseline",
+        opens=_V29,
+    ),
+    CountingWindow(
+        label="proc-v29",
+        digest="sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
+        predictor_id="gemini-baseline",
+        opens=_V29,
     ),
 )
 
@@ -483,6 +590,30 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:505815713ba9c65e7522555cf6fb773a7a31aa3448a9d3cadd6372f115a32507": ("proc-v25",),
     "sha256:b51dacbe455348ffa4f1f54ef7627a91a9e6f0839cf9b2ea786d1e7824391a98": ("proc-v25",),
     "sha256:04953a53b2103489a42e5b040f12b0a05b6d6ad471f0715d07101cd80cfe382e": ("proc-v25",),
+    "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3": ("proc-v26",),
+    "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295": ("proc-v26",),
+    "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d": ("proc-v26",),
+    "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165": ("proc-v27",),
+    "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d": ("proc-v27",),
+    "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f": ("proc-v27",),
+    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": (
+        "proc-v28",
+        "proc-v29",
+        "proc-v30",
+    ),
+    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": (
+        "proc-v28",
+        "proc-v29",
+        "proc-v30",
+    ),
+    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": (
+        "proc-v28",
+        "proc-v29",
+        "proc-v30",
+    ),
+    "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": ("ai-watchlist-v2",),
+    "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": ("ai-watchlist-v2",),
+    "sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3": ("ai-watchlist-v2",),
 }
 
 _SCRUB_0921 = "a2f84f2eedb4e3b3dcc222522a55b8a93ae1eff0"
@@ -680,6 +811,12 @@ _GOLDEN_MERGES = frozenset(
         "049afb2f5f2eb448773ed20f83b3d2f55e2428d4",
         "3482e88e7e4dbdfe7c85cc985032254893d8d94b",
         "e9079ccb3219d1d402780b5a1bfde116166d6808",
+        "faea49f11d6553807fac3e271a9cd31040710d40",
+        "57635dfb6302fd2262e54b1e895918ba0bf64cfb",
+        "6dfeff0042541dc80a692927643d7feef658fa19",
+        "bcff317208bb333c2cfa9502084d5ccbe2da392a",
+        "5638148c74478a48953c3263ebae07db01b7c010",
+        "faaf6b93ccc84cc6e2659ba909473d6528b20f4e",
     }
 )
 
@@ -713,9 +850,9 @@ def test_the_bless_map_reproduces_its_golden_values_in_order() -> None:
 
 
 def test_the_counting_instant_reproduces_its_golden_value() -> None:
-    assert counting_instant(_as_the_goldens_know_it()) == _V24
+    assert counting_instant(_as_the_goldens_know_it()) == _V29
     assert FROZEN_SINCE is not None and FROZEN_SINCE.tzinfo is UTC
-    assert FROZEN_SINCE >= _V24
+    assert FROZEN_SINCE >= _V29
 
 
 def test_the_counting_windows_reproduce_their_golden_values_in_order() -> None:

@@ -218,6 +218,24 @@ def test_docket_coordinates_spell_both_forms() -> None:
     assert docket_coordinates("Orig. 141") is None
 
 
+def test_docket_coordinates_read_past_the_capital_marking() -> None:
+    assert docket_coordinates("26A623 *** CAPITAL CASE ***") == (26, 623, "application")
+    assert docket_coordinates("26-76 *** CAPITAL CASE ***") == (26, 76, "cert")
+
+
+def test_a_capital_docket_is_polled_at_its_number() -> None:
+    # The stored payload's CaseNumber carries the marking on a capital case; the
+    # poll addresses the docket and records the number it polled.
+    fetcher = _Fetcher(_response(_PENDING_APPLICATION))
+
+    poll = _poll(fetcher, "26A477 *** CAPITAL CASE ***")
+
+    assert fetcher.calls == [(26, 477, "application")]
+    assert poll.state == "open"
+    assert poll.docket_number == "26A477"
+    assert poll.as_record()["docket_number"] == "26A477"
+
+
 class _Clock:
     """A monotonic clock the test moves by hand."""
 

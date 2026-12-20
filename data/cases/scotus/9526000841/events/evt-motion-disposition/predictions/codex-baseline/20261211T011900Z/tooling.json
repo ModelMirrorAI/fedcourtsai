@@ -1,0 +1,22 @@
+{
+  "case_id": "scotus/9526000841",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack",
+    "CourtListener opinion and RECAP search",
+    "CourtListener document reader",
+    "web search (unavailable)"
+  ],
+  "helpful": [
+    "RECAP supplied the panel’s December 8 opinion under the original appeal number, including its reason for distinguishing Doe.",
+    "The applicant-class table gives a usable federal noncapital comparison."
+  ],
+  "gaps": [
+    "Corpus citation coverage did not reach the prior stay. The indexed Doe opinion had no body available to the document search tool."
+  ]
+}

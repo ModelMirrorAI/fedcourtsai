@@ -1,0 +1,14 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000386",
+  "flags": [
+    {
+      "category": "scope",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "The claude-baseline transcript records a shell command that selected a prediction directory with a wildcard across SCOTUS dockets and attempted to read its prediction, flags, tooling and retrieval note. The staged log leaves the selected docket and file contents unknown. There is no indication that the later Supreme Court disposition was disclosed. The forward leakage grade is unaffected.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z"
+}

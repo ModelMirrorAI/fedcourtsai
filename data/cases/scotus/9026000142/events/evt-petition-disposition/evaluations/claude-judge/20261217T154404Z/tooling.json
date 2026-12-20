@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000142",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Staged snapshot's docket entries made relist count and grant route directly checkable",
+    "Blinded retrieval logs with result_capture markers"
+  ],
+  "gaps": [
+    "The companion petition's (No. 26-141) disposition is not in the staged record, so forecasts about joint handling could not be checked",
+    "The grant order's full text (any question limitation) is only visible as the one-line docket entry"
+  ],
+  "notes": "Did not run statpack-at: no grade turned on a disputed base-rate figure."
+}

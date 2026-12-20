@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Single Younger-abstention question (whether the important-state-interest prong must weigh horizontal-federalism/extraterritoriality limits) arising from a nonprecedential Third Circuit decision in a Pennsylvania usury enforcement action against out-of-state title lenders. Real but narrow federal-courts stakes; one State amicus; a contested, shallow split; denied without comment at the first post-response conference."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -1.985572040699969,
+  "case_id": "scotus/73500260",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.005386952085034615
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.005386952085034615,
+    "total": -0.005386952085034615
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:11:05.989998Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-10-25; the petition was denied 2026-12-07. All calls captured: provisioned-record and statpack reads, one failed corpus query, and one CourtListener docket search for the companion TMX Finance litigation whose legible document date (2024-08-13) long predates the event and which surfaced only district-court dockets. Nothing shows this petition's disposition as already decided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied 2026-12-07.",
+        "claim": "The Court will deny certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "record/documents/brief-in-opposition.txt: argues Harper turns on a statute squarely implicating the Commerce Clause and Seneca-Cayuga on paramount federal authority over Indian affairs, concluding there is no difference among the circuits.",
+        "claim": "The called-for brief in opposition will contest the split by reading Harper/Life Partners and Seneca-Cayuga as turning on a predominant federal interest rather than a general rule on characterizing the state interest.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The BIO's vehicle section rests on forum-shopping and on the question not helping petitioners; it recounts the state proceeding's progress but the staged excerpts read do not show this as the stressed vehicle point, and the Commonwealth Court posture is described loosely.",
+        "claim": "The opposition will stress the parallel Pennsylvania proceedings under Commonwealth Court review, where the federal defenses can be raised.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Docket: DISTRIBUTED Nov 17 2026 for Conference of 12/4/2026; Petition DENIED Dec 7 2026; distribution_count 2.",
+        "claim": "The petition will be distributed again for a late November or early December 2026 conference and decided at that first post-response conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; noted_dissent_from_denial false.",
+        "claim": "No CVSG, and no noted dissent or statement on denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261025T012628Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:11:05.989998Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73539054",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "run_shell_command (fedcourts statpack-at)",
+    "write_file"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v4 statpack build (eb6830084a18 and alternative 886549a3ac32) after the repository moved to sal-v10.",
+    "Complete staged filings (petition, BIO, cert reply, appendix) alongside captured retrieval_log.json transcripts made it straightforward to verify quoted text and actual record coverage."
+  ],
+  "gaps": [],
+  "notes": "grep_search respects .gitignore over untracked staged case files under data/cases/, so direct read_file line ranges were used to inspect filings."
+}

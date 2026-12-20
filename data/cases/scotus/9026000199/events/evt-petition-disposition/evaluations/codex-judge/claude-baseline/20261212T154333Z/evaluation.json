@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "The Fifth and Sixth Circuits reached opposite conclusions on whether the same federal law permits a private authority to enforce nationwide racing rules under FTC supervision. The question matters throughout that industry and could clarify how much control a federal agency must retain in other private enforcement arrangements."
+  },
+  "brier_score": 0.009999999999999995,
+  "brier_skill_score": 0.9888825328749422,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.9,
+        "score": 0.8889716059944613
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11895270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.035,
+          "Jackson": 0.015,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 1.0079243136887255,
+    "total": 1.0079243136887255
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:00:14.114560Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "This was a November 10 forward run with one distribution. The captured calls consulted the November snapshot, related dockets, the briefs and a general sample of grants. The earlier GVR discussed in the rationale dates to 2025. Nothing in the log or reasoning reveals the December 11 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.96,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 docket entry grants No. 26-199, grants No. 26-201 on the enforcement question, consolidates the cases and allots one hour for oral argument.",
+        "claim": "The Court will grant plenary review of No. 26-199 together with the Solicitor General\u2019s petition and consolidate the two.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged grant order addresses Nos. 26-199 and 26-201. This record gives no subsequent action in No. 25-1325.",
+        "claim": "The Court will probably hold the Sixth Circuit petition in No. 25-1325.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket shows distribution on November 4 for the December 4 conference, redistribution on December 7 for the December 11 conference, and a grant on December 11.",
+        "claim": "One relist will be followed by a grant at the next conference, in December or early January.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the parties\u2019 briefs through both distributions to the grant without an invitation to the Solicitor General, and the outcome records a null CVSG date.",
+        "claim": "The Court will proceed without a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No. 26-199 presented one question. The December 11 order grants that petition and expressly confines the companion grant to the same facial challenge to HISA\u2019s enforcement provisions.",
+        "claim": "The Court will take the enforcement question as written without adding a rulemaking or Appointments Clause question to this grant.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:00:14.114560Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

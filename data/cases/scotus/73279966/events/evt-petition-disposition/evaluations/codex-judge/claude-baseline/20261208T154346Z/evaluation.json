@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The roughly $37 million judgment gives the wage question immediate stakes for detained workers and GEO. The limits of state authority over ICE contractors could matter nationwide. The judgment covers one facility under earlier compensation terms, and the denial leaves the broader federal question open."
+  },
+  "brier_score": 0.6084,
+  "brier_skill_score": -3.8427590137675542,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.78,
+        "score": -0.48276913580246916
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.48276913580246916,
+    "total": -0.48276913580246916
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:56:46.176888Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 8 forward log captures the September filings, a lookup on the separate petition No. 26-71, searches for Hencely and corpus queries for other decisions. The companion scheduling information cited in the rationale dates to October 7. Neither it nor the April Hencely decision resolved this petition. The staged log and rationale show no exposure to the December 7 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.28,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 order denied the petition.",
+        "claim": "The Court will grant certiorari and set the case for plenary briefing and argument.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "After November 6, this petition was distributed for November 13 and December 4. The order followed the latter conference.",
+        "claim": "Action is most likely after the November 6 conference or one of the next two conferences at which the petition is considered.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 9 and November 30 entries brought the final distribution count to four, two above the frozen count.",
+        "claim": "At least one more distribution is likely, with one or two more the expected range.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied review and issued no order framing a merits question.",
+        "claim": "If granted, the question would foreground discrimination against the federal government while retaining preemption.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 order records no objection. This defeats the verbal expectation of a writing. The paragraph\u2019s numerical estimate favored silence.",
+        "claim": "The prose says a denial would draw a written objection more often than not, although the same paragraph puts the chance at 45%.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:56:46.176888Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

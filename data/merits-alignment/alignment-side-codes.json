@@ -3795,6 +3795,20 @@
       "valence": "weak"
     },
     {
+      "case_id": "scotus/73272488",
+      "coded_at": "2026-12-10",
+      "conservative_side": "respondent",
+      "contamination_risk": false,
+      "docket_number": "25-1236",
+      "granted": "2026-12-04",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Criminal procedure: the United States, as respondent, defends the narrower plain-error standard against the defendant's claim that a general Rule 29 motion preserves de novo sufficiency review, a mainly technical preservation question.",
+      "run_id": "48513796310",
+      "score": 0.36,
+      "valence": "weak"
+    },
+    {
       "case_id": "scotus/73274853",
       "coded_at": "2026-11-02",
       "conservative_side": "petitioner",
@@ -4257,6 +4271,20 @@
       "valence": "clear"
     },
     {
+      "case_id": "scotus/9026000096",
+      "coded_at": "2026-12-17",
+      "conservative_side": "petitioner",
+      "contamination_risk": false,
+      "docket_number": "26-96",
+      "granted": "2026-12-16",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Fallback (Indian law/public lands): no row applies; the United States, as petitioner, resists the tribe's claim that a 1900 statute bars a FLPMA land disposal, the side that narrows the claimant's remedy.",
+      "run_id": "50018674325",
+      "score": 0.7,
+      "valence": "none"
+    },
+    {
       "case_id": "scotus/9026000104",
       "coded_at": "2026-11-02",
       "conservative_side": "petitioner",
@@ -4268,6 +4296,62 @@
       "note": "Immigration: the ICE director, as petitioner, is the government seeking mandatory detention of the noncitizen.",
       "run_id": "41515227262",
       "score": 0.65,
+      "valence": "clear"
+    },
+    {
+      "case_id": "scotus/9026000109",
+      "coded_at": "2026-12-17",
+      "conservative_side": "petitioner",
+      "contamination_risk": false,
+      "docket_number": "26-109",
+      "granted": "2026-12-16",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Fallback (Indian law/public lands): no row applies; the business petitioner, aligned with the government, resists the tribe's claim to block the FLPMA land exchange, the side that narrows the claimant's remedy.",
+      "run_id": "50018674325",
+      "score": 0.7,
+      "valence": "none"
+    },
+    {
+      "case_id": "scotus/9026000142",
+      "coded_at": "2026-12-17",
+      "conservative_side": "petitioner",
+      "contamination_risk": false,
+      "docket_number": "26-142",
+      "granted": "2026-12-16",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Federalism, jurisdiction and remedies: the United States, as petitioner, seeks Westfall Act substitution, which would narrow the tort plaintiff's remedy against the individual official; the question is mainly statutory scope-of-office.",
+      "run_id": "50018674325",
+      "score": 0.6,
+      "valence": "weak"
+    },
+    {
+      "case_id": "scotus/9026000199",
+      "coded_at": "2026-12-17",
+      "conservative_side": "respondent",
+      "contamination_risk": false,
+      "docket_number": "26-199",
+      "granted": "2026-12-11",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Agencies and the executive: the respondents challenge the delegation of federal enforcement power to a private regulatory authority, the side that limits the regulatory state.",
+      "run_id": "50018674325",
+      "score": 0.4,
+      "valence": "clear"
+    },
+    {
+      "case_id": "scotus/9026000201",
+      "coded_at": "2026-12-17",
+      "conservative_side": "respondent",
+      "contamination_risk": false,
+      "docket_number": "26-201",
+      "granted": "2026-12-11",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Agencies and the executive: the respondents challenge the FTC-supervised private authority's enforcement power under the private nondelegation doctrine, the side that limits the regulatory state.",
+      "run_id": "50018674325",
+      "score": 0.4,
       "valence": "clear"
     },
     {
@@ -4296,6 +4380,48 @@
       "note": "Immigration: the federal government, as petitioner, defends the proclamation suspending entry and asylum access against the noncitizens' class challenge and seeks to limit classwide relief.",
       "run_id": "44495161848",
       "score": 0.66,
+      "valence": "clear"
+    },
+    {
+      "case_id": "scotus/9026000304",
+      "coded_at": "2026-12-17",
+      "conservative_side": "petitioner",
+      "contamination_risk": false,
+      "docket_number": "26-304",
+      "granted": "2026-12-11",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Agencies and the executive (appointments): the United States, as petitioner, resists a reading of the Vacancies Act that limits the President's ability to staff vacant offices with acting officials and delegees.",
+      "run_id": "50018674325",
+      "score": 0.65,
+      "valence": "clear"
+    },
+    {
+      "case_id": "scotus/9026000348",
+      "coded_at": "2026-12-17",
+      "conservative_side": "petitioner",
+      "contamination_risk": false,
+      "docket_number": "26-348",
+      "granted": "2026-12-11",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Agencies and the executive (appointments): the United States, as petitioner, resists a reading of the Vacancies Act that limits the President's ability to staff vacant offices with acting officials and delegees.",
+      "run_id": "50018674325",
+      "score": 0.65,
+      "valence": "clear"
+    },
+    {
+      "case_id": "scotus/9026000452",
+      "coded_at": "2026-12-17",
+      "conservative_side": "respondent",
+      "contamination_risk": false,
+      "docket_number": "26-452",
+      "granted": "2026-12-16",
+      "mode": "forward",
+      "model": "claude-opus-5-5",
+      "note": "Firearms: the respondent rifle and pistol clubs assert the Second Amendment right against New Jersey's restrictions on semi-automatic rifles and large-capacity magazines.",
+      "run_id": "50018674325",
+      "score": 0.65,
       "valence": "clear"
     }
   ],

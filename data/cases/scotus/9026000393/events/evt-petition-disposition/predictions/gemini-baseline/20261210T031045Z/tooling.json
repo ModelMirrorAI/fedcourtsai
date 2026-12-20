@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000393",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "context.json pre-computed cert_anchor and cert_amicus_line rates alongside same-question.json",
+    "complete non-truncated provisioning of petition.txt, appendix.txt, brief-in-opposition.txt, and cert-reply.txt",
+    "CourtListener search_document for verifying exact vote lineups in Thompson v. Clark and Chiaverini v. City of Napoleon"
+  ],
+  "gaps": [
+    "Several recently ingested 2025-2026 appellate opinions in CourtListener (e.g., Carruthers v. Colton, 153 F.4th 169, and Brill v. Ulster County) returned 'No text is available for this document' on read_document/search_document even though search snippets existed",
+    "Cert-stage amicus briefs (here the Oct. 22, 2026 brief of Lawyers' Committee for Civil Rights Under Law, et al.) are counted in cert_amicus_briefs but not staged in record/documents/"
+  ],
+  "notes": "All party cert filings were cleanly extracted and sufficient to evaluate both questions presented and the vehicle arguments."
+}

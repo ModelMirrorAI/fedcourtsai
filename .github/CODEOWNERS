@@ -128,6 +128,16 @@
 /tests/test_dispatch_chain.py @modelmirror
 /tests/test_workflow_dispatch_chain.py @modelmirror
 /tests/test_workflow_agent_bot.py @modelmirror
+# The contest reconciliation spends behind no hold at all: its mapping (whose
+# `reviewed` and `match` bits mint the calls and whose `reconciler` block caps
+# them), its prompt (an edit owes every reading again), and the code and tests
+# that bound a run and a response.
+/config/contest.yaml @modelmirror
+/.github/prompts/contest-reconcile.md @modelmirror
+/src/fedcourtsai/contest.py @modelmirror
+/src/fedcourtsai/contest_reconcile.py @modelmirror
+/tests/test_contest.py @modelmirror
+/tests/test_contest_reconcile.py @modelmirror
 
 # The session setup: the instructions a development session reads, which hold
 # the merge rule itself, and the file that loads them; the reviewer subagents,

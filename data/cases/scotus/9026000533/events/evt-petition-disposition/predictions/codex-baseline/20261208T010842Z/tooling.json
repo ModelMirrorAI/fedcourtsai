@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000533",
+  "run_id": "20261208T010842Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener opinion search (attempted)",
+    "web search (attempted)"
+  ],
+  "helpful": [
+    "The appendix reproduces the Third Circuit’s reasoning and the complaint excerpts on which Yew relies.",
+    "The frozen private-petitioner and no-amicus rates supply directly comparable reference points."
+  ],
+  "gaps": [
+    "The corpus citation filter did not return Exxon Mobil, and the external searches supplied no opinion text."
+  ]
+}

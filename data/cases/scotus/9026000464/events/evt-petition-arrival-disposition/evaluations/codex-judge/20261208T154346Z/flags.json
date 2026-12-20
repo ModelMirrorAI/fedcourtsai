@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000464",
+  "flags": [
+    {
+      "category": "scope",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "claude-baseline\u2019s October 8 shell call 13 searched across SCOTUS dockets for an existing arrival prediction and requested fields including its probability and disposition. The staged log records a digest but does not identify which case, if any, was returned. This does not establish exposure to a forecast for this petition or to its December 7 disposition.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0"
+}

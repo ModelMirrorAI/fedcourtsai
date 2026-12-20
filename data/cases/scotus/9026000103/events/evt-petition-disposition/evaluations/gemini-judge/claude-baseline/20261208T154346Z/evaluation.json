@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "An in rem civil forfeiture dispute over ~$50M in seized Iranian crude-oil proceeds presenting a notable recurring doctrinal question on the Foreign Commerce Clause (flagged in Justice Thomas's 2017 Baston dissent). In practice, however, the petition carried zero amicus support, suffered from severe vehicle and pleading-posture defects (stipulated factual admissions of domestic U.S. oil-price effects and a manufactured-finality appeal), and drew a silent first-conference certiorari denial with no relist and no noted dissent."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.7664380805314375,
+  "case_id": "scotus/9026000103",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.002064342200949672
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.003,
+          "Gorsuch": 0.012,
+          "Jackson": 0.004,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002064342200949672,
+    "total": 0.002064342200949672
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:15:57.613531Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-11-18T01:18Z-01:19Z, 19 days before the 2026-12-07 cert denial (result_capture_coverage=1.0). The captured log shows only local reads of the prompt, schemas, provisioned 2026-11-18 record, and statpack, plus two fedcourts query calls for generic granted priors; zero CourtListener or web lookups and no outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' on resolved_at='2026-12-07' with signals.distribution_count=1 (no relist).",
+        "claim": "The Court will deny certiorari on the December 7, 2026 order list following the first conference on December 4, 2026, without a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null and the 2026-12-07 docket snapshot records no CVSG invitation.",
+        "claim": "There will be no CVSG because the United States is the respondent and has already opposed certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false and votes=[], and the 2026-12-07 docket entry is an unsigned 'Petition DENIED.'",
+        "claim": "Most likely no Justice will note a dissent or file a separate writing respecting the denial, notwithstanding a small chance Justice Thomas writes given Baston.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so grant-conditional claims were never tested by the record.",
+        "claim": "Conditional on an unlikely grant, the Court would hear plenary briefing and argument (rather than summarily dispose or GVR) on a statutory framing of 18 U.S.C. 2339B(d)(1)(E) and affirm on narrow grounds.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261118T010747Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:15:57.613531Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

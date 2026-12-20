@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281042",
+  "run_id": "20261216T070937Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "CourtListener MCP",
+    "websearch MCP (cancelled)"
+  ],
+  "helpful": [
+    "Invited brief text",
+    "Petition appendix",
+    "Frozen high-band rate",
+    "CourtListener opinion excerpts"
+  ],
+  "gaps": [
+    "CVSG outcomes grouped by the Solicitor General's recommended route"
+  ],
+  "notes": "The docket-number filter found Calcutt despite sparse reporter citations. Some CourtListener calls were throttled, and web search required unavailable interactive approval."
+}

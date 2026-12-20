@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000645",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener",
+    "websearch",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired with statpack.md and docs/salience.md CFR empirical numbers made baseline anchoring crisp.",
+    "fedcourts query over ranged corpus reads immediately surfaced the full docket/counsel/amicus metadata for prior petition No. 24-1180 (Thomas v. Humboldt County).",
+    "websearch and web_fetch filled in the 2021 and 2023 published Colorado opinions omitted by appendix.txt's 150k-character cap, uncovering the crucial 28 U.S.C. 1257 preservation issue."
+  ],
+  "gaps": [
+    "CourtListener MCP hit shared 25/min HTTP 429 throttling across concurrent cells and lacked full text for recent 2021/2023 Colorado appellate opinions.",
+    "In appendix.txt, completing all published state appellate opinions (such as App. 112a-189a) ahead of trial-court findings when enforcing the 150k-character cap would keep key prior appellate rulings in-bundle."
+  ],
+  "notes": "Smooth forward-mode cert cell run; all needed legal texts were recoverable via websearch and web_fetch."
+}

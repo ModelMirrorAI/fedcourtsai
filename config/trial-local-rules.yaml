@@ -88,6 +88,24 @@ courts:
     reply_days: null
     motions:
       trial-summary-judgment: {opposition_days: 21, reply_days: 7}
+  gand:
+    cite: "N.D. Ga. LR 7.1(B), (C)"
+    source: https://www.gand.uscourts.gov/court-info/local-rules-and-orders/local-rules
+    read_on: 2026-12-18
+    in_force: 2026-08-10
+    opposition_days: 14
+    reply_days: 14
+    motions:
+      trial-summary-judgment: {opposition_days: 21, reply_days: 14}
+  iasd:
+    cite: "S.D. Iowa LR 7(e), (g); LR 56(b), (d)"
+    source: https://www.iasd.uscourts.gov/local-rules
+    read_on: 2026-12-18
+    in_force: 2026-12-09
+    opposition_days: 14
+    reply_days: 7
+    motions:
+      trial-summary-judgment: {opposition_days: 21, reply_days: 7}
   nysd:
     cite: "Local Civil Rule 6.1(b)"
     source: https://www.nysd.uscourts.gov/rules
@@ -102,6 +120,13 @@ courts:
     in_force: 2023-05-08
     opposition_days: 14
     reply_days: null
+  rid:
+    cite: "D.R.I. LR Cv 7(a)(3), (4)"
+    source: https://www.rid.uscourts.gov/local-rules-and-procedures
+    read_on: 2026-12-16
+    in_force: 2017-12-01
+    opposition_days: 14
+    reply_days: 7
   txed:
     cite: "E.D. Tex. Local Rule CV-7(e), (f)"
     source: https://www.txed.uscourts.gov/?q=civil-rules
@@ -111,3 +136,10 @@ courts:
     reply_days: 7
     motions:
       trial-summary-judgment: {opposition_days: 21, reply_days: 7}
+  txnd:
+    cite: "N.D. Tex. LR 7.1(e), (f)"
+    source: https://www.txnd.uscourts.gov/civil-rules
+    read_on: 2026-12-18
+    in_force: 2025-09-02
+    opposition_days: 21
+    reply_days: 14

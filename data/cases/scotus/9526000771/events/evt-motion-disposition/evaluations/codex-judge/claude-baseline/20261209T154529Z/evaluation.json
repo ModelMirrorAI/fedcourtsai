@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.21,
+    "notes": "Loss of controlled-substance prescribing authority could disrupt care for a practice reporting about 800 patients. The hearing-waiver dispute could recur for other DEA registrants. The order resolves one application and announces no rule on waiver."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000771",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.006,
+          "Barrett": 0.002,
+          "Gorsuch": 0.008,
+          "Jackson": 0.006,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.006,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:25:27.337789Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The captured log records a December 2 fetch of this application\u2019s public Supreme Court docket. The candidate reports seeing only the November 25 submission, consistent with the staged docket. The December 5 denial had yet to occur. That live check supplied permissible forward information about inactivity.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The sole disposing entry is the December 5 one-line denial by Alito. The docket records no referral, opinion or noted dissent.",
+        "claim": "Justice Alito will deny the application alone in a one-line order without an opinion or noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 25 submission is followed directly by the December 5 denial, with no intervening grant of temporary relief.",
+        "claim": "There will be no administrative stay before denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no response request, and the staged docket lists no government response.",
+        "claim": "The Solicitor General will file no response and Alito will request none.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final amicus count in the outcome is zero.",
+        "claim": "No amicus will file before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Alito denied the application ten days after November 25.",
+        "claim": "Alito will dispose of the application within about two weeks of submission.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261202T031011Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:25:27.337789Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

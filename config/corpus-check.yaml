@@ -18,8 +18,8 @@ requesters:
 # reviewer — no other user and no team.
 # The read-only role trusts that environment, so its reviewer is the gate: the
 # plan job plans nothing while the rule (or the environment's main-only branch
-# policy) is missing, and the promotion gate's `contexts` stage refuses a
-# promotion until the environment holds it (src/fedcourtsai/environment_checks.py).
+# policy) is missing, and the promotion gate's optional `contexts` stage fails,
+# when run, until the environment holds it (src/fedcourtsai/environment_checks.py).
 approver: modelmirror
 
 # The auto allowlist: the `fedcourts` subcommands a request may run without the

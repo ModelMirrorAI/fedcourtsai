@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000238",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged decided-docket snapshot made the path claims (redistribution, conference date, no hold) directly checkable.",
+    "result_capture markers on the staged retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "Cert cell with a bare denial; everything needed was in the staged record."
+}

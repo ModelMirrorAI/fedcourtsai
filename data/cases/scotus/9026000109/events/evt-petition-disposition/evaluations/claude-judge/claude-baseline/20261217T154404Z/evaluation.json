@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Statutory public-lands/Indian-law question (FLPMA exchange authority vs. a 1900 cession-ratification act's 'only' clause). The Solicitor General petitioned in parallel (No. 26-96), seven Ninth Circuit judges dissented from denial of rehearing en banc, five cert-stage amici including western States and national business groups, and the government says dozens of similar statutes covering millions of acres are implicated. Granted and consolidated for argument. Significant for western land management and tribal ceded-land rights, but a technical statutory case rather than a constitutional or nationally salient one."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.8604358260173297,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.4841
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": 0.03055270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.01,
+          "Gorsuch": 0.07,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.03,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.5146527076942641,
+    "total": 0.5146527076942641
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:56:40.263034Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-12-07, nine days before the 2026-12-16 grant. Results are fully captured (coverage 1.0): one corpus lookup of the pending companion docket (legible document date 2026-07-21) and two web searches on the NDAA rider and the petition, which the candidate reports returned no disposition. No query, document date or passage in the reasoning shows this petition's disposition as already decided; the candidate's searches for a grant order on the two dockets are ordinary forward checks and its prose records that none had issued.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 16 2026 docket entry in record/snapshots/2026-12-17.json: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-96 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.'",
+        "claim": "The Court will grant review; the most likely single path is a plenary grant of both petitions, consolidated for one hour of argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order followed the Dec 11 conference with no further distribution (distribution_count = 2). The claim covered both branches, so it carries little discriminating weight.",
+        "claim": "The grant will be announced after the December 11 conference or after one more relist in January; roughly even odds of another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route = plenary; no vacatur or summary disposition entered.",
+        "claim": "A cert-order vacatur occurs only if Congress enacts the ratification provision before the Court acts; a merits summary reversal is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The grant order is unlimited and adds no question.",
+        "claim": "The Court takes the question as the Solicitor General framed it and does not add the district court's alternative FLPMA/NEPA grounds.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date = null; the order carries no noted writing and outcome.json records none.",
+        "claim": "No CVSG; on a plain plenary grant, no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:56:40.263034Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

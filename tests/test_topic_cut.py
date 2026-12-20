@@ -22,7 +22,7 @@ from fedcourtsai.schemas import (
 from fedcourtsai.serialize import read_model, write_json
 from fedcourtsai.store import stratify
 from fedcourtsai.topic_cut import UNLABELED, build_topic_cut, frame_for
-from tests.test_docket_pack import _qp_labels
+from tests.test_docket_pack import _petition_docket_labels, _qp_labels
 from tests.test_leaderboard import _evaluation, _write_cell
 
 runner = CliRunner()
@@ -130,7 +130,11 @@ def test_each_forecast_joins_its_frame_and_the_unlabeled_row_keeps_the_rest(
     # Every cell carries its frame's caveat, so a figure lifted out keeps it.
     assert "not accuracy" in labeled.scope
     assert "qp-topic-v1 application" in interim.scope
-    assert [f.frame for f in cut.frames] == ["petitions", "applications"]
+    assert [f.frame for f in cut.frames] == ["petitions", "petition-dockets", "applications"]
+    # No docket-read labels are committed, so no row is reported under that frame.
+    assert cut.frames[1].labeler is None
+    assert "no forecast is reported under this frame" in cut.frames[1].scope
+    assert all(c.frame != "petition-dockets" for c in cut.cells)
     assert cut.frames[0].labeled_cases == 2
 
 
@@ -258,3 +262,107 @@ def test_records_summed_over_topics_reproduce_each_moments_scored_population(
                     key = (cell.moment, name)
                     got[key] = got.get(key, 0) + stratum_record.evaluations
     assert got == expected
+
+
+def test_docket_read_labels_are_rows_of_their_own_and_never_pooled(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    _ledger(data_root)
+    # A second labeled-from-questions cert case under the topic the docket-read
+    # row will carry, so the same topic appears once under each frame.
+    _write_cell(data_root, _evaluation("alpha", case_id="scotus/505", event_id="evt-e"))
+    _qp_labels(
+        qp_topics.labels_path(data_root),
+        {"scotus/101": "criminal-law", "scotus/505": "tax"},
+    )
+    # 202 holds no questions label; 101 is labeled both ways and its questions
+    # label wins; 303 is an application, which this frame never labels.
+    _petition_docket_labels(
+        qp_topics.petition_docket_labels_path(data_root),
+        {"scotus/202": "tax", "scotus/101": "immigration", "scotus/303": "tax"},
+    )
+    before = {(c.moment, c.topic): c for c in _cut_without_docket_read(data_root).cells if c.frame}
+
+    cut = _cut(data_root)
+
+    rows = {(c.moment.split("@", 1)[0], c.frame, c.topic): c for c in cut.cells}
+    assert set(rows) == {
+        ("cert", "petitions", "criminal-law"),
+        ("cert", "petitions", "tax"),
+        ("cert", "petition-dockets", "tax"),
+        ("interim", "applications", UNLABELED),
+        ("merits", "petitions", "criminal-law"),
+        ("(none)", None, UNLABELED),
+    }
+    docket_read = rows[("cert", "petition-dockets", "tax")]
+    assert (docket_read.forecast_events, docket_read.forecast_cells) == (1, 1)
+    assert docket_read.events_scored == 1
+    assert [r.predictor_id for r in docket_read.records] == ["alpha"]
+    assert "qp-topic-v2 docket-read petition" in docket_read.scope
+    assert "never added to them" in docket_read.scope
+    # Every question-presented row is what it was without the docket-read file:
+    # the new rows take only from the unlabeled row.
+    for (moment, topic), cell in before.items():
+        if topic != UNLABELED:
+            assert rows[(moment.split("@", 1)[0], cell.frame, topic)] == cell
+    # The moment's labeled share stays the question-presented one, with the
+    # docket-read count beside it, and the rows still sum to the population.
+    moments = {m.moment.split("@", 1)[0]: m for m in cut.moments}
+    cert = moments["cert"]
+    assert (cert.forecast_events, cert.labeled_events, cert.docket_read_events) == (3, 2, 1)
+    assert (moments["merits"].labeled_events, moments["merits"].docket_read_events) == (1, 0)
+    assert moments["interim"].docket_read_events == 0
+    assert sum(c.forecast_events for c in cut.cells) == sum(m.forecast_events for m in cut.moments)
+    # Within a moment the docket-read rows follow the moment's own rows.
+    cert_frames = [c.frame for c in cut.cells if c.moment.startswith("cert")]
+    assert cert_frames == ["petitions", "petitions", "petition-dockets"]
+
+
+def _cut_without_docket_read(data_root: Path) -> TopicCut:
+    path = qp_topics.petition_docket_labels_path(data_root)
+    held = path.read_bytes()
+    path.unlink()
+    try:
+        return _cut(data_root)
+    finally:
+        path.write_bytes(held)
+
+
+def test_a_docket_read_artifact_below_the_gate_is_not_read(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    _ledger(data_root)
+    _petition_docket_labels(
+        qp_topics.petition_docket_labels_path(data_root),
+        {"scotus/202": "tax"},
+        gate_passed=False,
+    )
+
+    cut = _cut(data_root)
+
+    assert all(c.frame != "petition-dockets" for c in cut.cells)
+    assert "below the publication gate" in cut.frames[1].scope
+    assert all(m.docket_read_events == 0 for m in cut.moments)
+
+
+def test_a_merits_forecast_with_only_a_docket_read_label_is_reported_apart(
+    tmp_path: Path,
+) -> None:
+    data_root = tmp_path / "data"
+    _ledger(data_root)
+    _petition_docket_labels(qp_topics.petition_docket_labels_path(data_root), {"scotus/101": "tax"})
+
+    cut = _cut(data_root)
+
+    rows = {(c.moment.split("@", 1)[0], c.frame, c.topic) for c in cut.cells}
+    assert ("merits", "petition-dockets", "tax") in rows
+    assert ("cert", "petition-dockets", "tax") in rows
+    moments = {m.moment.split("@", 1)[0]: m for m in cut.moments}
+    assert (moments["merits"].labeled_events, moments["merits"].docket_read_events) == (0, 1)
+
+    result = runner.invoke(
+        app, ["topic-cut", "--all-versions"], env={"FEDCOURTS_DATA_ROOT": str(data_root)}
+    )
+    assert result.exit_code == 0, result.output
+    assert "0/1 forecast events labeled, 1 more read from the docket (reported apart)" in (
+        result.output
+    )
+    assert "petition-dockets  tax" in result.output

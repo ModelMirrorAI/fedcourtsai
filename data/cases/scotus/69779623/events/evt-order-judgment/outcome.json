@@ -7,6 +7,7 @@
   "event_id": "evt-order-judgment",
   "interim_signals": null,
   "judgment": "affirmed",
+  "merits_author": "Alito",
   "merits_decision_method": "argued-signed",
   "noted_dissent_from_denial": null,
   "resolved_at": "2026-04-29",

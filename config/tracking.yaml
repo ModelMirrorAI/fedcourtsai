@@ -347,6 +347,28 @@ historical:
   # ~5-Term window upstream, near-zero before ~OT2021, so older Terms load as
   # metadata+proceedings-only rows. Two-digit Term form.
   document_floor_term: 21
+  # The Terms below that floor whose document addresses are borrowed. The
+  # Court serves those filings at the addresses they were posted under, and
+  # its docket JSON names none of them. `backfill-documents --link-source
+  # courtlistener` reads each docket's addresses from CourtListener's Supreme
+  # Court entries, lends them to the docket, and fetches every document from
+  # the Court's host as any other back-fill does
+  # (src/fedcourtsai/pipeline/court_links.py). Electronic filing opened in
+  # November 2017, so an OT2017 filing made before it has an entry and no
+  # document anywhere.
+  link_source:
+    terms: [20, 19, 18, 17]
+    # The mode takes back the rows whose floor was stamped before this day,
+    # which were read on the Court's JSON alone. A floor stamped on or after it
+    # stands, whichever mode read it: the cut-off is a date, not a record of
+    # which mode stamped. Nothing keeps the plain mode off these Terms, and a
+    # floor it stamps on or after this day hides the row from the link mode,
+    # so this is set to the day the link mode first writes. A link-mode run
+    # that writes is refused before it.
+    readmit_floors_probed_before: 2026-12-19
+    # Pages of entries (twenty a page) one upstream docket row may cost. A
+    # docket longer than this is a loss on every run until the cap is raised.
+    max_entry_pages: 40
   # Per-document cap on extracted text stored in the corpus (see `live:`).
   document_text_cap: 150000
   # Per-window caps on the daily (02:31) window's standing sweeps: the three
@@ -533,25 +555,32 @@ salience:
   # petitions (p90 82, max 369), so a cap of 150 would cut just 8 of 251
   # cohorts and select ~95% of the paid docket — a ranking, not a spend
   # control: at the ~$17-per-event planning rate (docs/milestones.md) that is
-  # on the order of $27K a Term, about twice what the shipped cap of 12 costs
-  # (derived below). At 12 the
-  # gate measures 501-529 selections a Term (OT2022-24 replay: capped rank
+  # on the order of $27K a Term, about twice what a cap of 12 costs. At 12 the
+  # gate replay measures 501-529 selections a Term (OT2022-24: capped rank
   # fill 398-413 plus uncapped carve-outs 103-122), which with the other
   # stages' moments lands the escalation program at ~$12.4-12.9K — ~$14.1-14.6K
-  # with the arrival cohort beside it, at the same planning rate.
+  # with the arrival cohort beside it, at the same planning rate — and keeps
+  # 0.76-0.80 of the Term's replay-reconstructable grant-family outcomes at
+  # the resolution cutoff.
   #
-  # It costs coverage, and the trade is stated rather than hidden: the
-  # selection keeps 0.76-0.80 of the Term's replay-reconstructable
-  # grant-family outcomes at the resolution cutoff. Raise both as funding
+  # The shipped cap is a third of that, 4: the rank fill is the part of the
+  # cert program the cap prices, and it falls to between a third and all of
+  # what it was (a cohort the cap of 12 bound gives up two thirds of its fill,
+  # a smaller one less), while the carve-outs, which ride above the cap and
+  # supply most of the grant coverage, are untouched. It costs coverage on the
+  # rank fill.
+  # The replay figures above are at caps of 12 and 24; the report
+  # (metrics/salience-replay.json) records no capacity, so a figure quoted
+  # from it is dated against this value's history. Raise both caps as funding
   # lifts, keeping the ratio below.
-  per_conference_capacity: 12
+  per_conference_capacity: 4
   # The Term's opening conference clears the summer backlog at once — ~180
   # petitions against a regular conference's ~34 — so it carries a larger cap.
   # The 2x ratio front-loads deliberately: the opening cohort is where the
   # Term's arrivals concentrate, and at a fixed budget the shift is
   # grant-neutral, so it buys breadth at the moment of highest volume for
   # nothing.
-  long_conference_capacity: 24
+  long_conference_capacity: 8
   # Always-include threshold: a petition at/above this score is selected
   # regardless of rank (the relist-2 / CVSG grant-rate band). What that band
   # measures today, and why a refit of the relist constants cannot move without
@@ -565,14 +594,19 @@ salience:
   # Sized to the
   # slice's real purpose, the unbiased predicted population whose forward
   # skill transfers to live use: 1-in-20 over ~1,500 paid arrivals/Term is
-  # ~75 cases (~$1,275 at the $17/case planning rate), publishable as n=75 with its
-  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate).
+  # ~75 cases (~$1,275 at the $17/case planning rate), which at n=75 carries a
+  # ±5.9pp interval (Wilson 95% at the pooled 6.67% arrival grant rate). The
+  # slice's filing window (below) ends before the Term does, so its realized
+  # n is under 75 and its interval wider.
   # Class rates are census quantities at the population's own n and never
   # size this knob. Effectively
   # frozen once the cohort runs: the draw recomputes at read time against a
   # one-way latch, so a mid-Term rate change makes the realized population a
   # union across rates, not a rate-r sample; changing it is a new arrival
-  # population, declared as such.
+  # population, declared as such. The slice's population is bounded by
+  # filing date (`pipeline.salience.ARRIVAL_SLICE_UNTIL`): the draw is asked only of a
+  # petition filed on or before that date, at this rate, so the realized
+  # slice stays a rate-r sample of its filing window.
   arrival_sample_rate: 0.05
   # Per-cycle cap on the live channel's selection sweep — the path that queues
   # petitions the distribution trigger alone would miss (same-cycle first
@@ -647,24 +681,16 @@ salience:
   # (`pipeline.base_rates.INTERIM_LOOKBACK_TERMS`), which this knob does not move.
   base_rate_lookback_terms: 10
   # Cap on interim-docket tournament slots (stays, injunctions — docs/salience.md
-  # "The interim docket"). Defined INSIDE N by the selection pass
-  # (pipeline.salience.plan_cohorts): each pass, pending substantive
-  # applications fill up to this many reserve slots (escalation-ladder order —
-  # response requested, then amicus count; a still-pending selected
-  # application keeps its slot), and the slots in use
-  # lower the current conference cohort's rank-fill limit by the same number —
-  # carve-outs above N are untouched, and an unfilled reserve lowers nothing.
-  # That limit costs a real cert pick wherever the cohort's non-carve-out
-  # remainder exceeds it — which typical cohorts reach at
-  # per_conference_capacity 12, where a full reserve leaves a rank fill of 7 —
-  # so slots in use displace cert picks by design (docs/salience.md, same
-  # section). Set well BELOW the
-  # observed concurrency (~13 substantive applications live at once against
-  # OT2025-to-date's 179 arrivals, a floor while the Term is open): the reserve
-  # is a deliberate cap on how much of
-  # the interim stream is predicted at all, not a fit to it, which is why the
-  # predicted slice is a ladder-ordered subsample. Raising it widens interim
-  # coverage and narrows the cert rank fill one-for-one.
+  # "The interim docket"). A quota of its own BESIDE N, applied by the
+  # selection pass (pipeline.salience.plan_cohorts): each pass, pending
+  # substantive applications fill up to this many reserve slots
+  # (escalation-ladder order — response requested, then amicus count; a
+  # still-pending selected application keeps its slot). A slot in use takes
+  # nothing from a conference cohort's rank fill. The cap bounds how many
+  # interim forecasts are live at once: where more substantive applications
+  # are pending than there are free slots, the predicted slice is a
+  # ladder-ordered subsample, and where fewer are, every one is picked.
+  # Raising it widens interim coverage at the interim stage's own cost.
   interim_reserve_slots: 5
   # Age-out horizon for a reserve slot, in days from the application's filing
   # date to the selection pass's own date (docs/salience.md "The interim
@@ -863,6 +889,12 @@ courtlistener_budget:
     order-scan: {per_run: 150, dispatched: true}
     # fetch, one docket by hand.
     fetch: {per_run: 50, dispatched: true}
+    # backfill-documents --link-source: one read of the docket's rows and one
+    # per page of its entries, about two requests for a docket never granted
+    # and five or more for a granted one with its lead, so a run reaches forty
+    # to a hundred dockets before the client stops it. Spent by run-repair's
+    # document-backfill pass when dispatched with the link-source option.
+    document-links: {per_run: 200, dispatched: true}
 
 # The AI watchlist's own refresh (`watchlist-refresh`): the dockets
 # config/ai-watchlist.yaml names, admitted by name rather than by court, stored

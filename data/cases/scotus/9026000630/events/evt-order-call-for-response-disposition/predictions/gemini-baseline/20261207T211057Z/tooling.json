@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000630",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "fedcourts query (--disposition granted and --docket-number) immediately surfaced granted lead case Rhoney v. Barbosa da Cunha (No. 26-104) and companion dockets (Nos. 25-1415, 26-43, 26-568, 26-572)",
+    "record/context.json frozen cert_anchor (0.7311) and cert_amicus_line (0.6887) alongside metrics/statpack.md salience-band GVR breakdown and merits disturbed rate",
+    "record/documents/decision-below.txt full 84-page First Circuit majority and dissenting opinions mapping the 9-circuit split and footnote 5/29 procedural posture"
+  ],
+  "gaps": [
+    "fedcourts query lacks an --attorney or --party filter to sweep all pending Solicitor General hold petitions on a common question without first discovering docket numbers externally",
+    "predict.md shows 'fedcourts validate --case ...', whereas the CLI accepts the path positionally or via '--cell' and rejects '--case'",
+    "Rule 34.6 paper-only filing restriction prevented provisioning the SG petition PDF from supremecourt.gov, and OSG had not yet posted the No. 26-630 PDF on justice.gov"
+  ],
+  "notes": "Combining corpus queries for recent OT2026 grants with OSG hold petitions in parallel circuits (Nos. 26-568 and 26-572) decisively established that No. 26-630 is a post-grant SG hold petition pending Rhoney v. Barbosa da Cunha (No. 26-104), inverting summary-disposition-route from a plenary grant call to a clean-up GVR call."
+}

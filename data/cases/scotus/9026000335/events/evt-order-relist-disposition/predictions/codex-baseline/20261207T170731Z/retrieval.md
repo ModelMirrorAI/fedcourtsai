@@ -1,0 +1,4 @@
+- `uv run fedcourts query --help` displayed the available corpus filters, including exact docket-number lookup.
+- `uv run fedcourts query --court scotus --docket-number 25-1325 --limit 1` returned *Oklahoma v. United States*, from the Sixth Circuit, with two distributions, a December 4, 2026 conference field, and no recorded disposition. Transfer reported `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 24-433 --limit 1` returned the Authority’s petition in the previous round of the litigation. The Court granted, vacated, and remanded on June 30, 2025. Transfer reported `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- Consulted the committed `metrics/statpack.md` for the modern cert, circuit, paid relist, CVSG, amicus, and salience-band tables. Inspected the top-level structure of `metrics/statpack.json`.

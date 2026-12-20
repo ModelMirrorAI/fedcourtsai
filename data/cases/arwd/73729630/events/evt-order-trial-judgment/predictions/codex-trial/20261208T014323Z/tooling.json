@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "arwd/73729630",
+  "run_id": "20261208T014323Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Provisioned RECAP snapshot",
+    "CourtListener MCP",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "The full consolidation orders specify the scope of shared discovery and identify the lead docket."
+  ],
+  "gaps": [
+    "The snapshot lacks the text of the amended complaint and initial scheduling order. CourtListener’s daily rate limit prevented supplemental retrieval."
+  ]
+}

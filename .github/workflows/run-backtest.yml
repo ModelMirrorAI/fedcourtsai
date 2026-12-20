@@ -648,6 +648,18 @@ jobs:
       - name: Remove the update history from the replay's tree
         run: rm -rf metrics/updates
 
+      # The merits-cuts fit, `metrics/merits-cuts.json`, is a fourth. It lists
+      # every merits-opening docket by case id, so a replayed petition's place
+      # on the list discloses its grant, and its per-class counts are thin
+      # enough that a class's disturbed count can state one docket's judgment.
+      # Only `fedcourts leaderboard` and `fedcourts merits-cuts` read it, and
+      # no step of this job runs either. It
+      # leaves the tree with the board, on the same terms and with the same
+      # residuals, and comes back with it. `-f` because the file exists on
+      # the commit only once a metrics refresh has written it.
+      - name: Remove the merits-cuts fit from the replay's tree
+        run: rm -f metrics/merits-cuts.json
+
       # The replay provisions redacted snapshots from the corpus, so it must be
       # on disk; without a pointer there is nothing to back-test.
       - uses: ./.github/actions/corpus-readonly
@@ -739,15 +751,12 @@ jobs:
           ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
 
-      # The codex lane signs in through the `codex-federation` action's proxy
-      # wherever `prod` holds the three OpenAI federation variables: the proxy
+      # The codex lane signs in through the `codex-federation` action's proxy,
+      # which reads `prod`'s three OpenAI federation variables: the proxy
       # exchanges the job's OIDC token and renews the exchange itself for as
       # long as the replay runs, the replay steps are given its port and no
-      # key, and the runner seam points each `codex exec` at it. With none of
-      # the variables set the action starts nothing, reports `started=false`,
-      # and the lane signs in with the key: the key is read on that report
-      # alone. A replay that leaves the codex lane out, or runs the stub,
-      # starts no sign-in and reads no key.
+      # key, and the runner seam points each `codex exec` at it. A replay
+      # that leaves the codex lane out, or runs the stub, starts no sign-in.
       - name: Sign Codex in by workload identity for the replay cells
         id: codex-federation
         if: env.BT_ENGINE == 'auto' && env.BT_REPLAY != 'salience-gate' && !contains(env.BT_SKIP_ENGINES, 'codex')
@@ -766,9 +775,8 @@ jobs:
           # One per routable engine — claude, codex, gemini — so `auto` runs the
           # full three-engine comparison (GEMINI_CLI_TRUST_WORKSPACE is set by the
           # GeminiRunner seam in pipeline/runner.py, not here). Claude's is
-          # the federated sign-in, and no key reaches the cells; Codex's is
-          # the federated proxy's port where that sign-in started, and the
-          # key only where it did not.
+          # the federated sign-in and Codex's the federated proxy's port, and
+          # neither engine's cells are reached by a key.
           ANTHROPIC_FEDERATION_RULE_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_FEDERATION_RULE_ID || '' }}
           ANTHROPIC_ORGANIZATION_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_ORGANIZATION_ID || '' }}
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ steps.claude-federation.outputs.token-file != '' && vars.ANTHROPIC_SERVICE_ACCOUNT_ID || '' }}
@@ -776,7 +784,6 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The corpus estate's base URL: the pulled corpus.db is a payload-free
@@ -868,7 +875,6 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
@@ -913,7 +919,6 @@ jobs:
           ANTHROPIC_IDENTITY_TOKEN_FILE: ${{ steps.claude-federation.outputs.token-file }}
           ANTHROPIC_CONFIG_DIR: ${{ steps.claude-federation.outputs.config-dir }}
           ANTHROPIC_PROFILE: ${{ steps.claude-federation.outputs.token-file != '' && 'default' || '' }}
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
           FEDCOURTS_CODEX_PROXY_PORT: ${{ steps.codex-federation.outputs.port }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FEDCOURTS_CORPUS_BASE_URL: ${{ vars.CORPUS_BASE_URL }}
@@ -969,8 +974,8 @@ jobs:
       # (`merits_backtest.kept_forecasts`), never the provisioned `record/` or
       # anything else a cell wrote, under whatever name. The rule is about
       # paths, not content: a forecast that quotes a filing carries the quote.
-      # A cell ran with the engine keys in its environment and wrote free text,
-      # so every kept file is scanned for the keys and for credential shapes
+      # A cell ran with its engine's credential in reach and wrote free text,
+      # so every kept file is scanned for the key and for credential shapes
       # before anything uploads, with this run's own ledger paths exempt from
       # the entropy rule only (`--run-id`). A hit, a misconfigured scan, a
       # non-regular entry, or any other fault here withholds the forecasts and
@@ -978,7 +983,7 @@ jobs:
       # the run's measurement and the forecasts only the pilot's input. The
       # repository is public, so the artifact is readable by any signed-in
       # GitHub user until its retention expires. The scanner runs from the
-      # tree the cells held, with the keys in its environment: a cell could
+      # tree the cells held, with the key in its environment: a cell could
       # rig that import path, but anything it could reach that way it already
       # held while it ran (SECURITY.md).
       - name: Collect and scan the merits replay's forecasts
@@ -986,15 +991,11 @@ jobs:
         id: forecasts
         continue-on-error: true
         env:
-          # The keys the codex and gemini lanes held; the claude lane held a
-          # token file, and an exchanged token is caught by shape. The codex
-          # lane held the key only where its sign-in step ran and started
-          # nothing; a federated lane, and a replay with no codex lane, held
-          # none, so there is none to look for. The federated proxy's own
-          # exchanged token stays in the proxy's memory, and the scan's shape
-          # and entropy rules are what stand against one a cell dug out.
-          OPENAI_API_KEY: ${{ steps.codex-federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || '' }}
-          CODEX_KEYED: ${{ steps.codex-federation.outputs.started == 'false' }}
+          # The key the gemini lane held; the claude lane held a token file,
+          # and an exchanged token is caught by shape. The codex lane held no
+          # key: its federated proxy's exchanged token stays in the proxy's
+          # memory, and the scan's shape and entropy rules are what stand
+          # against one a cell dug out.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
@@ -1043,13 +1044,9 @@ jobs:
           fi
           cp -- "$kept/run-id" "$out/run-id"
           : > "$RUNNER_TEMP/no-changes.txt"
-          known=(--known-secret-env GEMINI_API_KEY)
-          if [ "$CODEX_KEYED" = true ]; then
-            known+=(--known-secret-env OPENAI_API_KEY)
-          fi
           if ! uv run fedcourts scan-diff-for-secrets \
               --name-status-file "$RUNNER_TEMP/no-changes.txt" \
-              "${known[@]}" \
+              --known-secret-env GEMINI_API_KEY \
               --run-id "$run_id" \
               "${args[@]}" \
               --run-url "https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"; then
@@ -1107,7 +1104,7 @@ jobs:
       # report hand-off. `HEAD` rather than the index: a cell that staged its
       # own bytes for the paths would otherwise have them restored, and the
       # porcelain check refuses anything left differing from the commit.
-      - name: Restore the big-case board and the update history and assert both are pristine
+      - name: Restore the big-case board, the update history and the merits-cuts fit and assert each is pristine
         # `!cancelled()` for the same reason as the ledger restore above: the
         # steps after it read this checkout whether or not the replay failed.
         if: ${{ !cancelled() }}
@@ -1119,13 +1116,19 @@ jobs:
           if [ -n "$(git ls-tree -d --name-only HEAD metrics/updates)" ]; then
             git checkout HEAD -- metrics/updates
           fi
+          # The fit exists on the commit only once a metrics refresh has
+          # written it; before that there is nothing to restore.
+          if [ -n "$(git ls-tree --name-only HEAD metrics/merits-cuts.json)" ]; then
+            git checkout HEAD -- metrics/merits-cuts.json
+          fi
           if [ -n "$(git status --porcelain -- metrics/big-cases.json metrics/big-cases.md)" ] \
-            || [ -n "$(git status --porcelain -- metrics/updates)" ]; then
-            echo "::error::the big-case board or the update history is not pristine after the restore"
-            git status --porcelain -- metrics/big-cases.json metrics/big-cases.md metrics/updates
+            || [ -n "$(git status --porcelain -- metrics/updates)" ] \
+            || [ -n "$(git status --porcelain -- metrics/merits-cuts.json)" ]; then
+            echo "::error::the big-case board, the update history or the merits-cuts fit is not pristine after the restore"
+            git status --porcelain -- metrics/big-cases.json metrics/big-cases.md metrics/updates metrics/merits-cuts.json
             exit 1
           fi
-          echo "big-case board and update history restored pristine"
+          echo "big-case board, update history and merits-cuts fit restored pristine"
 
       # A real-engine replay spends tokens and its cells commit nothing, so
       # its spend is in no measured total. It leaves one priced off-ledger

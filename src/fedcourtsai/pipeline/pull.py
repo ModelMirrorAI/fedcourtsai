@@ -896,9 +896,9 @@ def _last_observed(row: corpus.CorpusRow) -> date | None:
 #:   exists for.
 #: * **cert / cvsg** — forecast after the Court called for the Solicitor
 #:   General's views, an information set that does not expire on a date.
-#: * **interim / arrival, response_requested, response_filed** — the
-#:   application lane's three moments, each keyed on a docket transition that
-#:   has already happened rather than on a date ahead.
+#: * **interim / arrival, response_requested** — the application lane's two
+#:   forecast moments, each keyed on a docket transition that has already
+#:   happened rather than on a date ahead.
 #:
 #: Every other declared moment is excluded, each for its own reason:
 #:
@@ -913,20 +913,24 @@ def _last_observed(row: corpus.CorpusRow) -> date | None:
 #:   because a merits re-predict is spend now for a board population that
 #:   arrives a Term later, which is a funding decision rather than a correctness
 #:   one. Adding a pair here is the whole change needed to take it.
-#: * **cert / relist, sg_brief, response_requested** — each forecasts the next
+#: * **interim / response_filed** — declared and switched off
+#:   (:mod:`fedcourtsai.pipeline.moments`), so the fan-out mints no cell at it
+#:   and there is nothing to re-owe.
+#: * **cert / response_requested, relist** — declared and switched off the
+#:   same way.
+#: * **cert / sg_brief** — it forecasts the next
 #:   conference, and the fan-out stops admitting a first cell once that
 #:   conference has sat
 #:   (:func:`fedcourtsai.store._conference_bounded_cell_closed`). A re-predict
 #:   would be spend on a cohort that has not yet run under any process version,
 #:   and would need that bound in :func:`_reopenable_moment` too; adding the
-#:   pairs and the bound is the whole change once one has.
+#:   pair and the bound is the whole change once one has.
 REPREDICT_MOMENTS: frozenset[tuple[Stage, Moment]] = frozenset(
     {
         (Stage.cert, Moment.distribution),
         (Stage.cert, Moment.cvsg),
         (Stage.interim, Moment.arrival),
         (Stage.interim, Moment.response_requested),
-        (Stage.interim, Moment.response_filed),
     }
 )
 

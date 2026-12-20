@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/73280341",
+  "run_id": "20261207T230434Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "argument-transcript.txt", "argument-features.json"],
+  "helpful": ["Full argument transcript", "argument-features per-Justice side counts", "statpack merits disturbed-rate table"],
+  "gaps": ["A table of majority-opinion assignments already announced per sitting would help the majority-author claim", "fedcourts query cannot filter by merits judgment or subject (e.g. standing cases)"],
+  "notes": "The corpus query surface added nothing case-specific at the merits stage."
+}

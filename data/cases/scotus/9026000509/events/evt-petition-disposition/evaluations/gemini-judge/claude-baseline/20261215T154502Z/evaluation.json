@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se petition seeking fact-bound error correction of an unpublished Fifth Circuit summary affirmance in a single employee's workplace retaliation suit, with zero amicus briefs, no respondent opposition brief or call for a response, no circuit conflict, and fatal vehicle defects on the lone statutory-limitations question; denied on first distribution with no broader doctrinal or public significance."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000509",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026707966807884877
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026707966807884877,
+    "total": 0.0026707966807884877
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:04:06.978544Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-25 ahead of the 2026-12-11 conference and 2026-12-14 denial; all 8 logged calls were captured (result_capture_coverage 1.0) and read only pre-decision provisioned files, the statpack, and five unrelated corpus rows.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' on 2026-12-14, and snapshot 2026-12-14.json records 'Dec 14 2026: Petition DENIED.' on the Monday order list following the December 11 conference with no call for a response.",
+        "claim": "The Court will deny certiorari at the December 11, 2026 conference on the order list that follows it, without calling for a response from TForce Freight.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1, and snapshot 2026-12-14.json shows only the November 24, 2026 distribution prior to the December 14 denial.",
+        "claim": "There will be zero further distributions or relists beyond the single distribution already on the docket.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no invitation order appears on the docket.",
+        "claim": "The Court will not invite the Solicitor General to file a brief (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and writing_roles = null, and the December 14, 2026 docket entry reads simply 'Petition DENIED.'",
+        "claim": "No Justice will write separately on the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 14, 2026, so the conditional grant scope and disposition route were never tested.",
+        "claim": "Conditional on a grant, the Court would most plausibly act via a summary disposition (GVR or per curiam correction) on Question Presented 4 rather than plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:04:06.978544Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

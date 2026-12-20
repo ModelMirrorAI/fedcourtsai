@@ -1,0 +1,6 @@
+- Read the committed `metrics/statpack.md` and the exact relist counts in `metrics/statpack.json`. Used the modern cert, Fifth Circuit, prior-Term band, paid relist, CVSG and amicus tables.
+- `uv run fedcourts query --help` returned the available structured filters.
+- `uv run fedcourts query --court scotus --docket-number 24-433 --limit 1` returned the Authority’s previous petition from Fifth Circuit No. 23-10520, granted, vacated and remanded on June 30, 2025. `ranged corpus reads: 0 GET(s), 0 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 24-429 --limit 1` returned the FTC’s parallel petition from the same judgment, with the same disposition and date. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 25-1325 --limit 1` returned *Oklahoma v. United States*, with no recorded disposition, two distributions and December 4, 2026 as the recorded conference date. `ranged corpus reads: 1 GET(s), 262144 byte(s)`
+- The staged docket for No. 26-201 records the FTC’s petition and reply. A local attempt to extract their document links found no links in those entries. The web search `site:justice.gov/osg "26-201" "Horseracing" "consolidated" petitioners September 2026` required unavailable tool approval and returned no results.

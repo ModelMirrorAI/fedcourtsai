@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "A commercial rate-court dispute over live-concert performance royalties (BMI v. concert promoters incl. Live Nation/AEG interests) framed as a standard-of-review question (de novo vs clear error for fair-market-value determinations). Real money and industry-wide consequences for songwriters and promoters, three cert-stage amici from the music industry and elite counsel, but a technical Rule 52-type question with little general public salience; denied without comment or noted dissent after one post-briefing conference."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -17.441186338204286,
+  "case_id": "scotus/9026000238",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.045775440000856635
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.58,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.045775440000856635,
+    "total": -0.045775440000856635
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:27:53.473772Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction written 2026-10-06 against the 2026-10-06 snapshot; the petition was denied 2026-12-07. Log and prose scanned for this case's own disposition surfacing as decided: none. Captured log shows local file reads, two fedcourts corpus queries (one result dated 2025-07-24, a prior), and two CourtListener searches that the candidate reports were refused with HTTP 429. It also read another docket's event record in the repo (the related granted case it names), which is pre-resolution forward signal, not outcome material for this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, resolved 2026-12-07; docket entry 'Petition DENIED.'",
+        "claim": "The petition is more likely than not to be denied (grant family about one in five).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: BIO filed Nov 2, reply Nov 16, 'DISTRIBUTED for Conference of 12/4/2026' on Nov 17; outcome signals distribution_count 2.",
+        "claim": "At least one further distribution is near certain: BIO in early November, reply, then redistribution for a conference in December 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied on the order list following the single 12/4/2026 conference; no hold and no further relist on the docket. The prompt-denial branch is the one that happened; the 40 percent hold branch did not.",
+        "claim": "After that redistribution the paths are either a prompt denial at the first fully briefed conference or a hold for RiseandShine v. PepsiCo (hold put at roughly 40 percent), with repeated consecutive relists less likely than either.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null; no invitation on the docket.",
+        "claim": "A CVSG is unlikely (about 8 percent).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; docket shows a bare denial.",
+        "claim": "If denied, no separate writing (dissent or statement about 5 percent).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261006T142731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:27:53.473772Z"
+  },
+  "reasoning_quality": 0.74,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

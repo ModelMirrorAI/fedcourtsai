@@ -107,6 +107,15 @@ steps), spends past it. The agent cells' MCP server and interactive
 sessions hold shares too, set aside rather than enforced, since their requests
 do not pass through this client.
 
+One lane reads CourtListener's Supreme Court rows outside every rotation
+above: `document-links`, the document back-fill's link-source mode
+(`backfill-documents --link-source courtlistener`), which finds a docket's
+rows at `dockets/` and reads its entries at `scotus-docket-entries/` for the
+addresses of its filings and nothing else (*Borrowed links below the Court's
+link window* in [live-sources.md](live-sources.md)). It is a dispatched lane:
+`run-repair`'s `document-backfill` pass spends it in its `handoff-lend` job
+when dispatched with the `link-source` option.
+
 The dockets `config/ai-watchlist.yaml` names are lower-court cases outside
 prediction scope, most of them in courts the corpus does not track, so the
 rotation leaves them out by name and `watchlist-refresh` keeps them current on
@@ -161,7 +170,11 @@ that finds entries the stored docket lacked records the significant ones
 (`fedcourtsai.ai_activity`: opinions, judgments, rulings on principal motions,
 those motions, complaints, appeals, settlements and dismissals; routine business
 dropped) in the committed `data/ai-cases/activity/<YYYY-MM-DD>.json`, which the
-weekly AI-cases email renders. An unnumbered placeholder upstream lists beside
+weekly AI-cases email renders. The same record lists, under `state`
+(`ai-state-register-v1`), each hand-recorded register entry of a listed state
+case, dated within 30 days, on the day a refresh first finds it in the
+watchlist, since such an entry reaches the checkout some days after the date
+it carries; the limits on docket entries below do not apply to it. An unnumbered placeholder upstream lists beside
 the court's numbered entry for the same event is paired with it, and the
 numbered entry is the one recorded; a placeholder with no such entry yet is
 recorded as it stands, and the numbered entry that follows names it. An entry filed more than 14 days before it was
@@ -604,16 +617,17 @@ run's own checkout, which is why that mode must be dispatched from the ref
 carrying the newest artifact. `qp-topics-applications.json` is its
 `qp-topic-v1` counterpart over the application frame, written the same way by
 the `qp-topic-label-applications` mode and landed on its own fixed
-`qp-topics/applications-refresh` branch; nothing else reads it yet.
+`qp-topics/applications-refresh` branch.
 `qp-topics-petition-dockets.json` is the `qp-topic-v2` file over the listed
 petitions with no stored questions presented, written the same way by the
 `qp-topic-label-petition-dockets` mode and landed on its own fixed
-`qp-topics/petition-dockets-refresh` branch. The **docket
+`qp-topics/petition-dockets-refresh` branch. The docket pack and
+`fedcourts topic-cut` read all three, each as a cut of its own. The **docket
 pack** (`fedcourts
 docket`) aggregates the whole corpus — it publishes counts and rates over every
 ingested row, never a row itself — so it moves whenever the corpus does, and the
-committed copy is a point-in-time snapshot that nothing schedules or gates (see
-[cli.md](cli.md)).
+committed copy is a point-in-time snapshot the weekly metrics refresh
+regenerates (see [cli.md](cli.md)).
 
 `data/schedule/schedule.json` is one of the two repo-level files the **live poll**
 writes (the other is the term calendar below), beside the per-case outcomes and event records: after each cycle, `fedcourts live-poll` rebuilds it
@@ -1075,14 +1089,20 @@ CourtListener and stores the opinion on the judgment date (or the earliest
 opinion filed after a judgment the court entered by order), with any amended
 opinion or opinion on rehearing filed after it and before the SCOTUS docketing,
 as a `decision-below`
-document and the docket record as a `lower-court-docket` document, both through
+document (an opinion's `plain_text`, or, for a cluster whose read opinions carry
+none, CourtListener's `html_with_citations` copy with the markup removed) and
+the docket record as a `lower-court-docket` document, both through
 `upsert_documents`. Its rotation key is `decision_below_attempted_at`, stamped
 with a direct column write (`stamp_decision_below_attempt`) on every case
 upstream answered about, so a docket CourtListener has not ingested is asked
 again after 30 days rather than every run. A case whose opinion is stored is
 walked again on the same 30-day stamp, behind the never-attempted rows of its
 tier, because upstream can receive a circuit docket's later entries, an amended
-opinion or an order on rehearing after the first walk;
+opinion or an order on rehearing after the first walk. Where the reader has
+changed and a stored reading is known to be wrong, run-repair's
+`decision-below-reread` pass clears the stamp of the cases it is named
+(`fedcourts reread-decision-below`), and the fill takes each as never
+attempted at its next window;
 the window's case cap bounds the spend either way. The ledger's predicted cases and the salience selection
 go first, because those are the cells the input is for. The `run-pull` live job
 runs it as `enrich-decision-below --apply --max-cases 6` on the same four full
@@ -1954,7 +1974,7 @@ passes, commits from the same record.
 | `normalize-docket-markings` | `normalize-docket-markings` | `--max-rewrites` | — | — |
 | `response-backfill` | `backfill-response-fields` | `--max-fills` | — | — |
 | `ocr-recovery` | `ocr-recover-petitions` (the name is this lane's invocation string; the population is every fetched document kind, not petitions alone; split: `--emit-worklist`, `--worklist --plan-out` or `--probe-only`, `--from-plan --bind-worklist`) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds` — and it counts candidates, so a case holding two scanned filings spends two of it; at most 200, the most one worklist carries); the class is cut per kind in the ledger | — | — |
-| `document-backfill` | `backfill-documents` (split: `--emit-worklist`, then `--worklist` alone on a dry run or `--worklist --plan-out` on an apply, then `--from-plan --bind-worklist --apply` in the writer) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too; the class has two arms, a form-keyed opening document and, on a granted row whose respondent has filed on the merits, each side's merits brief, and the ledger's `merits_candidates` says how the **class** splits between them, which is not the mix a bounded slice takes — the class is in `case_id` order and the arms are not separated in it; an apply **stamps** each candidate it reads at a floor, and the class holds a stamped candidate out until its docket is polled again, so a floor costs one paced docket GET per docket version rather than one per dispatch and a bounded slice reaches the tail of the class — `standing_floors` on the ledger is that held-out balance, and `candidates + standing_floors` is the whole gap class this route can address. A floor the modern-docket alarm fired on is never stamped, so a selector regression cannot bank its own exclusions. Because the stamps are index columns, an applied slice that read any floor moves the pointer) | — | — |
+| `document-backfill` | `backfill-documents` (split: `--emit-worklist`, then with `link-source` the lend step `--worklist --lend-out`, then `--worklist` alone on a dry run or `--worklist --plan-out` on an apply, then `--from-plan --bind-worklist --apply` in the writer) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too; the class has two arms, a form-keyed opening document and, on a granted row whose respondent has filed on the merits, each side's merits brief, and the ledger's `merits_candidates` says how the **class** splits between them, which is not the mix a bounded slice takes — the class is in `case_id` order and the arms are not separated in it; an apply **stamps** each candidate it reads at a floor, and the class holds a stamped candidate out until its docket is polled again, so a floor costs one paced docket GET per docket version rather than one per dispatch and a bounded slice reaches the tail of the class — `standing_floors` on the ledger is that held-out balance, and `candidates + standing_floors` is the whole gap class this route can address. A floor the modern-docket alarm fired on is never stamped, so a selector regression cannot bank its own exclusions. Because the stamps are index columns, an applied slice that read any floor moves the pointer) | — | `link-source`: walk the link-source mode's class instead, the gap rows of the Terms below the Court's link window (`historical.link_source.terms`), borrowing each docket's document addresses from CourtListener in the `handoff-lend` job; every filing is still fetched from the Court. The worklist names the mode and the later jobs read it there. A `link-source` apply is refused before `historical.link_source.readmit_floors_probed_before`. Nothing keeps a dispatch without the option off those Terms: an apply without it on or after that day stamps any of their rows it reads at a floor, which hides the row from the mode until the cut-off is moved past the stamp, so drain the link-source class first or move the cut-off after ([live-sources.md](live-sources.md), *Borrowed links below the Court's link window*) |
 | `recut` | `recut-documents` (split: `--emit-worklist`, `--worklist --plan-out`, `--from-plan --bind-worklist`, with `--apply` in the writer and without it in the dry-run reader) | `--max-cases` (a slice, not a ceiling — the parse adds its own `--deadline-seconds`, and the bound is honoured on `dry-run` too, since both modes re-fetch and re-cut each candidate; without it a dry run's worklist is the whole class, which the parse's deadline bounds; the class is the stored `petition`, `application` and `appendix` rows still under the plain head cut, and the ledger cuts it and each outcome by kind) | optional: the cases to re-cut, as whitespace-separated `scotus/<docket id>` ids, at most 50 — the class is then those cases' truncated rows of the three kinds with or without a cut note, which is how a row cut under an earlier reading of the cut is reached; not with `all-live` | `all-live` (walk the whole live slice rather than the predict-relevant rows; read by the projection, which writes the scope into the worklist the later jobs walk) |
 | `arrival-backfill` | `backfill-arrival-stamps` | `--max-fills` | — | — |
 | `merits-phantom-removal` | `remove-ungranted-merits-events` | `--max-removals` | — | `include-failed-attempts` |
@@ -1965,6 +1985,7 @@ passes, commits from the same record.
 | `cert-amicus-rederive` | `rederive-cert-amicus-briefs` | `--max-changes` (rows written: the dry run's `total_changes`, fills plus raises) | — | — |
 | `salience-cert-backfill` | `backfill-salience-cert-columns` | `--max-fills` (column fills across the three columns: the dry run's `total_fills`, not rows) | — | — |
 | `application-reread` | `reread-applications` | `--max-changes` (column values written: the dry run's `total_changes`, fills plus moves over both columns) | — | — |
+| `decision-below-reread` | `reread-decision-below` | `--max-changes` (fill stamps cleared: the dry run's `total_changes`) | required: the cases whose stored decision below the fill should read again, whitespace-separated `scotus/<docket id>`, at most 50 | — |
 | `live-snapshot-restore` | `restore-replaced-live-snapshots` | `--max-restores` (case-days restored: the dry run's `total_restores`) | — | — |
 | `regrade-stale` | `stamp-cell --regrade` | — | cell list, **required in both modes** | — |
 | `refused-attempt-removal` | `remove-refused-attempts` | — | cell list (predict cells, one per line), **required in both modes** | — |
@@ -2183,6 +2204,19 @@ read whole in the parse.
   and the Court URLs of the documents it already holds — the first
   `repair_bound` candidates in either mode, or on an unbounded dry run the
   whole class. It fetches nothing.
+- `handoff-lend` is the document back-fill's link-source step and holds one
+  credential, the CourtListener token, bound to its one reading step: no
+  `id-token`, so no role and no corpus, and no App token. On a worklist that
+  names the link source it fetches each item's docket JSON from the Court and
+  the docket's entries from CourtListener, and writes the **link book**
+  (entry dates and texts, document labels and addresses on the Court's
+  host), which the parse downloads by artifact id. It fetches no filing and
+  parses no PDF. On a document back-fill worklist that names no link source
+  it reads the worklist and stops, with no token step and no upstream
+  request, and on any other pass every step is skipped; it runs on every
+  split pass because the parse needs it. The documents writer's witness
+  re-reads the mode's class (`--link-source courtlistener --max-cases 0`),
+  which builds no link-source client.
 - `handoff-parse` holds **no credential**: no environment, no `id-token`, no
   secret, and a step asserts the AWS and OIDC variables are absent before
   anything is fetched. It fetches and parses, prints the dry-run ledger to the
@@ -2196,7 +2230,10 @@ read whole in the parse.
   settles (a failed fetch, unparseable bytes, another page count, an empty
   re-cut), under a slice deadline sized beside the invocation, and ends the
   slice the same way before its rows would outgrow the hand-off cap. For the
-  document back-fill it fetches each item's docket JSON afresh; a dry run
+  document back-fill it fetches each item's docket JSON afresh, and on a
+  link-source worklist lends that docket its links from the link book it
+  downloaded by artifact id (`--links`; a link-source worklist with no book is
+  refused); a dry run
   stops there and prints the pass's whole ledger, handing nothing on, and an
   apply fetches the filings the docket nominates too and writes the plan —
   each item's docket loss, floor or fetched documents — under the same two
@@ -2471,6 +2508,17 @@ gh workflow run run-repair.yml --ref main \
 gh workflow run run-repair.yml --ref main \
   -f repair=document-backfill -f repair_mode=apply -f repair_bound=15
 
+# The link-source mode's class (the Terms below the Court's link window) is the
+# same pass with one option, in both modes. Its `handoff-lend` job spends the
+# `document-links` share of CourtListener requests, so size the bound to it:
+# a docket costs two requests and a granted one with its lead five or more.
+gh workflow run run-repair.yml --ref main \
+  -f repair=document-backfill -f repair_mode=dry-run -f repair_bound=40 \
+  -f repair_options=link-source
+gh workflow run run-repair.yml --ref main \
+  -f repair=document-backfill -f repair_mode=apply -f repair_bound=40 \
+  -f repair_options=link-source
+
 # The re-cut's bound is a slice that its `dry-run` takes too: both modes
 # re-fetch each candidate's PDF and re-cut it, which is what tells a re-cut from
 # a link now serving another filing (`pages-changed`). Read the dry run's
@@ -2591,6 +2639,24 @@ gh workflow run run-repair.yml --ref main \
   -f repair=application-reread -f repair_mode=dry-run
 gh workflow run run-repair.yml --ref main \
   -f repair=application-reread -f repair_mode=apply -f repair_bound=<the ledger's total_changes>
+
+# The decision-below re-read clears the fill's stamp on the cases `repair_target`
+# names, so run-pull's fill takes each as never attempted (a forecast or
+# salience-selected case within a window or two, any other when the rotation
+# reaches it) and stores what the reader now produces, removing no row. It asks
+# CourtListener nothing and writes no document. Each named case prints as `clear`, `unstamped`, `not_walked` (cert
+# denied, merits decided, or a court the fill does not join: left as it is) or
+# `missing`. The bound is the ledger's `total_changes`. Re-dispatching in
+# `dry-run` straight after the apply, before the fill stamps the cases again,
+# is the control: it must report `total_changes = 0`. Name a case once per comparison: after the fill has
+# walked it, it carries a fresh stamp, and naming it again clears that one too.
+gh workflow run run-repair.yml --ref main \
+  -f repair=decision-below-reread -f repair_mode=dry-run \
+  -f repair_target='scotus/<docket id> scotus/<docket id>'
+gh workflow run run-repair.yml --ref main \
+  -f repair=decision-below-reread -f repair_mode=apply \
+  -f repair_target='scotus/<docket id> scotus/<docket id>' \
+  -f repair_bound=<the ledger's total_changes>
 
 # The live-snapshot restore writes the content store alone: for each case-day
 # whose key a same-day refresh stored over, it puts the newest live-shaped

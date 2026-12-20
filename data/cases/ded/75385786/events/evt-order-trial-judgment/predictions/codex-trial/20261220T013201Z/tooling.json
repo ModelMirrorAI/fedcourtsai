@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ded/75385786",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["fedcourts paths", "Python JSON inspection", "CourtListener MCP", "fedcourts validate"],
+  "helpful": ["Complaint comparisons", "Full text of Ross, Bartz and Murphy"],
+  "gaps": ["D.I. 1 registration exhibits lacked text.", "CourtListener throttled the follow-up requests for entries in the New York cases."]
+}

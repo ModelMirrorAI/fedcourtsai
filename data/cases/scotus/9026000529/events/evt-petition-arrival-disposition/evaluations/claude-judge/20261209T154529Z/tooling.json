@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000529",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged snapshot's docket entries settled every forecast claim (waiver, distribution, denial) without outside lookups."
+  ],
+  "gaps": [],
+  "notes": "Straightforward forward cert denial; three candidates graded blind from the staged aliases."
+}

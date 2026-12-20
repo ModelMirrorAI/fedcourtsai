@@ -811,8 +811,8 @@ def interim_base_rate(
     return granted / resolved
 
 
-#: The interim moments that carry a per-moment reference pool: the two a cell
-#: reaches only because a later docket fact occurred. The arrival moment has
+#: The interim moments that carry a per-moment reference pool: the two an
+#: application reaches only because a later docket fact occurred. The arrival moment has
 #: none, because no as-of segment of the substantive slice describes it: every
 #: application arrives, and the reserve's own pick is a quota over what is
 #: pending rather than a property of the application

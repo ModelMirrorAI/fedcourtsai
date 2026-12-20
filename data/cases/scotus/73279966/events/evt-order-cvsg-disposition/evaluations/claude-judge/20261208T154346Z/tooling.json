@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73279966",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot under record/snapshots, which settled every distribution and relist claim",
+    "The staged sg-invited-brief.txt, which settled the SG-recommendation claims without any fetch",
+    "result_capture markers in the staged retrieval logs"
+  ],
+  "gaps": [
+    "No staged way to check a candidate's description of a cited precedent (here GEO Group v. Menocal) short of a corpus --full query"
+  ],
+  "notes": "All three candidates were forward cells predicted on 2026-09-18; grading needed only the provisioned record."
+}

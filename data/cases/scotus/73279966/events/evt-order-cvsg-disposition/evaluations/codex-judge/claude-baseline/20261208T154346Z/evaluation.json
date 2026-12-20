@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.65,
+    "notes": "The judgment affects back pay for detainees and the cost of operating a federal detention work program. The Supremacy Clause question could reach other contractor-run facilities. Washington\u2019s statutory exemptions and the change in ICE wage standards limit how directly the judgment governs future contracts."
+  },
+  "brier_score": 0.6400000000000001,
+  "brier_skill_score": -4.09428956083372,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.8,
+        "score": -0.5143691358024692
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.45,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.5143691358024692,
+    "total": -0.5143691358024692
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:51:03.906032Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-cvsg-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on September 18. The logged docket and invited-brief lookups and the rationale identify the September 15 SG recommendation. It postdates the May 19 snapshot but predates both the forecast and the December 7 denial. The material used concerned the government\u2019s position on a pending petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.1,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 denial ended the petition at the cert stage.",
+        "claim": "The Court will grant certiorari and hear plenary briefing and argument.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Both sets of respondents filed supplemental briefs on September 29. The first post-brief distribution was October 7.",
+        "claim": "The parties will file supplemental briefs before the petition returns to conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The October 7 entry set a November 6 conference. Three distributions followed the baseline, the others for November 13 and December 4.",
+        "claim": "The first post-CVSG conference will be in October, with one or two further distributions in total from the May baseline.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court reached no merits judgment in this proceeding.",
+        "claim": "If granted, the case will most likely end in reversal on the discrimination prong of intergovernmental immunity.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket records a bare denial and the outcome records no noted dissent.",
+        "claim": "Denial would likely draw a dissent or statement, most plausibly from Justice Alito, Thomas or Gorsuch.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260918T174135Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:51:03.906032Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

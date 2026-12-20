@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "Execution-eve stay application on a second-or-successive habeas dismissal (whether a state court's nunc pro tunc amended judgment on a non-capital count is a new judgment under Magwood). Absolute stakes for the applicant and a recurring AEDPA question with an asserted CA6/CA11 divergence, but narrow and vehicle-bound; the Court denied the stay and the linked petition in a one-line order with no recorded writing, no response call and no amicus participation."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000815",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.003,
+          "Gorsuch": 0.005,
+          "Jackson": 0.025,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-11T15:47:55.673561Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; log runs 2026-12-09T15:09Z-15:25Z, before the 2026-12-10 resolution. 88 calls, all outcome_only (no results captured), so graded on queries: corpus queries for the linked petition 26-6349, the Batson cert denial (24-7200) and prior resolved denied applications (decided-before filters up to 2026-12-06), and CourtListener lookups of the CA11 and M.D. Fla. dockets and lower-court opinions. No query targets this application's disposition, no retrieved_doc_date on or after resolution, no data/qp-topics read, no web search. Reasoning treats the outcome as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entries of Dec 10 2026: 'Application (26A815) referred to the Court.' and 'Application (26A815) for stay of execution of sentence of death presented to Justice Thomas and by him referred to the Court is denied. The petition for a writ of certiorari is denied.'",
+        "claim": "The full Court will deny the stay in an unsigned order on December 9 or 10, 2026, before the 6 p.m. execution time.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 10 order adds 'The petition for a writ of certiorari is denied.'",
+        "claim": "The linked certiorari petition, No. 26-6349, will be denied alongside the stay.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 10 referral entry; Dec 9 response entry with no request entry; outcome interim_signals: referred_to_court true, response_requested false, amicus_briefs 0.",
+        "claim": "Justice Thomas will refer the application to the full Court; no formal response request will be docketed (Florida files unprompted) and no amicus brief will arrive.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order text in the docket record notes no dissent or statement; outcome records noted_dissent_from_denial null and no votes.",
+        "claim": "The denial will most likely carry no separate writing (about 91% none; Sotomayor or Jackson if anyone).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order is unreasoned; the staged record cannot show the Court's ground.",
+        "claim": "The Court will deny because Crain cannot show a reasonable probability of certiorari (Batson cert denial), a fair prospect of reversal (undisturbed Count I, expired Count II), or favorable equities.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "26f44389ca0d983c07042c1ea88511e5ca3ec74f",
+    "stamped_at": "2026-12-11T15:47:55.673561Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261211T154410Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

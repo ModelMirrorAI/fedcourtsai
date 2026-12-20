@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.21,
+    "notes": "A right to immediate review could affect defendants who discover an alleged double-jeopardy violation during retrial. The petition arises from an unusual unsentenced state prosecution, identifies no developed conflict, and ended without a ruling on that proposed right."
+  },
+  "brier_score": 1e-06,
+  "brier_skill_score": 0.9996189837533429,
+  "case_id": "scotus/9026000512",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": 0.0026235599991433606
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0026235599991433606,
+    "total": 0.0026235599991433606
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:52:10.120364Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 17 forward log includes CourtListener searches for the Arizona appeal number and \u201cSaeed\u201d and a statutory corpus query with an October 17 date bound. All results are marked unobserved. The candidate reports zero CourtListener hits and a failed corpus query, which the log cannot independently confirm. The case was open, and the rationale cites no later distribution, order or other evidence of knowing the December 7 result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 entry says \u201cPetition DENIED.\u201d",
+        "claim": "The Court will deny the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Appendix A establishes the state court\u2019s jurisdictional dismissal. The Supreme Court\u2019s order states no ground for denying certiorari.",
+        "claim": "The lack of a final state judgment and the mismatch between direct review and federal habeas relief will drive the denial.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "November 4 was the only distribution, for the December 4 conference. The Court denied the petition on December 7.",
+        "claim": "The petition will be denied after its first conference without a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation, and the outcome records no CVSG date.",
+        "claim": "The Court will not call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No writing accompanies the denial in the docket, and the outcome records no noted dissent. The order supplies no finding about preservation.",
+        "claim": "No Justice will note a dissent or publish a statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T173457Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:52:10.120364Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

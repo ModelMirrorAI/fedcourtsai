@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "Facial constitutional challenge to a federal regulatory statute defining the Article II and private-nondelegation boundary for self-regulatory organizations.",
+  "big_case_score": 0.78,
+  "case_id": "scotus/9026000201",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.005,
+        "Barrett": 0.001,
+        "Gorsuch": 0.004,
+        "Jackson": 0.002,
+        "Kagan": 0.001,
+        "Kavanaugh": 0.003,
+        "Roberts": 0.001,
+        "Sotomayor": 0.002,
+        "Thomas": 0.006
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.92
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.46
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.005
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.065
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.24
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 61,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.8360655737704918,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.7311320754716981,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-08",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-07",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-07T18:21:06.770708Z",
+  "engine": "gemini",
+  "event_id": "evt-order-relist-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-07.json",
+  "judgment": null,
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.92,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:bc24c73941f88f2ad756da749324af2d6a18a45f44cd6364e63a979672b8a346",
+    "label": "proc-v25",
+    "pipeline_sha": "94225f6dda5476f1af007525e0884c971947c3bb",
+    "stamped_at": "2026-12-07T18:21:06.770708Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

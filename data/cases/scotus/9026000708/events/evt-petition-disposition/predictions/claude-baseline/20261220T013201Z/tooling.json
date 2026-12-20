@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000708",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md"],
+  "helpful": ["cert_anchor and cert_amicus_line in context.json", "docket-number lookup for the petition's hold target"],
+  "gaps": ["No originating-court row for the CAAF", "No cut for petitions where the respondent waived and no response was requested"],
+  "notes": "The docket-number lookup with a malformed number cost 768 GETs; a cheap format check would help."
+}

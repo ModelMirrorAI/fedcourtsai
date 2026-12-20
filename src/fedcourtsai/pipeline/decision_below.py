@@ -22,7 +22,10 @@ the match rate. The ``enrich-decision-below`` command walks the same join over
 a rotation (:func:`fill_candidates`) and stores what upstream holds
 (:func:`fill_decision_below`): the opinion on the judgment date, with any
 amended opinion or opinion on rehearing filed after it and before the SCOTUS
-docketing, as a ``decision-below`` document, the docket record as a
+docketing, as a ``decision-below`` document (a cluster's sub-opinions are read
+lowest id first, the court's own file ahead of a copy upstream harvested
+later, and a cluster upstream carries only as markup is stored from that
+copy, reduced to text: :func:`opinion_text`), the docket record as a
 ``lower-court-docket`` document, and the case's
 ``decision_below_attempted_at`` stamp. Both kinds
 reach cert and merits cells only (``provision.LOWER_COURT_STAGES``), under the
@@ -91,8 +94,8 @@ that cites the number further in passes neither test. The caption test reads
 position, not layout: another opinion of the same court, filed the same day,
 that names the number on its first page (a companion heard in tandem) would
 pass it, which is why the docket record says how each added row was found and
-by which test. Only the first sub-opinion's extracted text is read, so an
-opinion upstream holds without text is not tied this way. At most
+by which test. Only the lowest-id sub-opinion's ``plain_text`` is read, so an
+opinion upstream holds without it is not tied this way. At most
 :data:`MAX_LEAD_DOCKETS` rows are added, after the number-matched ones. A case
 with no row found by number is ``no_docket`` and is not searched for, and a
 refused or failed request on this path leaves the case as the number join
@@ -105,6 +108,14 @@ judgment date and before the SCOTUS docketing — its own ``description`` and
 those of its documents, since upstream fills one or the other — with every
 entry that drove it cited by number and date. A motion about the *time* to
 petition is not a petition, and its grant is not a grant of rehearing. A
+grant word the text negates is a denial where the text states no other
+grant: a poll order recites that the court voted against granting rehearing.
+A judge's note that he or she would grant is neither a grant nor a denial;
+on an order that denies rehearing en banc it is a dissent from the denial,
+unless the note is about panel rehearing or other relief, or names neither
+rehearing on an order that also names panel rehearing.
+Where the entries read as a grant and the
+SCOTUS docket states a rehearing denial, the docket record says both. A
 positive reading is a fact about the entries read; a negative one is reported
 only when the read was complete — every row, every page — and is ``None``
 otherwise. Upstream holds a circuit docket only as far as someone last
@@ -156,10 +167,12 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import partial
+from html.parser import HTMLParser
 from typing import Any, Final, Literal
 
 import httpx
@@ -250,13 +263,62 @@ _UNMAPPED_CLASSES: Final[tuple[tuple[str, re.Pattern[str]], ...]] = (
 )
 
 # The rehearing patterns, over a docket entry's filed text. "Rehearing en banc"
-# is upstream's own phrase in every circuit's entries, and the order words are
-# the ones a clerk dockets a disposition with.
-_EN_BANC_RE: Final = re.compile(r"\brehearing\s+en\s+banc\b|\ben\s+banc\s+rehearing\b", re.I)
+# is upstream's own phrase in most circuits' entries, and the order words are
+# the ones a clerk dockets a disposition with. A court can put a few words
+# between the two ("rehearing by the panel and the Court en banc", "reheard by
+# the Court sitting en banc"), so the phrase may span a run of those joining
+# words and no others: a panel ruling docketed beside some other en banc
+# matter is not a ruling on rehearing en banc.
+_EN_BANC_RE: Final = re.compile(
+    r"\brehear(?:ing|d)\s+(?:(?:by|of|before|and|or|in|the|panel|court|full|sitting)\s+){0,6}"
+    + r"en\s+banc\b|\ben\s+banc\s+rehearing\b",
+    re.I,
+)
 _PETITION_RE: Final = re.compile(r"\bpetition\b|\bmotion\b", re.I)
 _ORDER_RE: Final = re.compile(r"\border\b", re.I)
 _DENIED_RE: Final = re.compile(r"\bden(?:y|ied|ies|ying)\b", re.I)
 _GRANTED_RE: Final = re.compile(r"\bgrant(?:ed|s|ing)?\b|\bordered\b", re.I)
+# A grant the text negates: a poll order recites that the court "voted
+# against granting" rehearing and that the appeal "will not be reheard", an
+# order that a majority did "not" vote for it or that rehearing is "not
+# granted", and a clerk that the court "declines" or "refuses to grant" it.
+# Only helping words may stand between the negation and the grant word. "It
+# is ORDERED that this case will not be reheard" is one negation, order word
+# included, since "ordered" otherwise reads as a grant.
+_NOT_GRANTED_RE: Final = re.compile(
+    r"\bagainst\s+(?:the\s+)?granting\b"
+    + r"|\b(?:not|declin\w*|refus\w*)\s+(?:(?:to|be|been|being|having|yet|hereby)\s+){0,3}"
+    + r"grant(?:ed|ing)?\b"
+    + r"|\b(?:ordered\s+that\b[^.;]*?\b)?not\s+(?:be\s+)?reheard\b"
+    + r"|\bnot\s+(?:having\s+)?vot\w+\s+(?:for|to|in\s+favor)\b",
+    re.I,
+)
+# A judge's note that he or she "would grant" rehearing: not the court's
+# grant, and not by itself the court's denial.
+_WOULD_GRANT_RE: Final = re.compile(r"\bwould\s+(?:have\s+)?grant(?:ed)?\b", re.I)
+# The same note with the rest of its clause, which says what the judge would
+# grant ("would grant the petition for rehearing en banc", "would grant the
+# petition for panel rehearing"). The clause ends at a semicolon or at a full
+# stop that ends a sentence; the stop of an abbreviation ("U.S.", "Jr.") does
+# not end it.
+_WOULD_GRANT_CLAUSE_RE: Final = re.compile(
+    r"\bwould\s+(?:have\s+)?grant(?:ed)?\b((?:[^.;]|\.(?!\s+(?-i:[A-Z])|\s*\Z))*)", re.I
+)
+# What precedes a note that no judge made ("No judge would grant").
+_NO_JUDGE_RE: Final = re.compile(r"\b(?:no|none\s+of\s+the)\s+(?:\w+\s+){0,2}$", re.I)
+# A clause about something other than the petition for rehearing: a motion,
+# a stay of the mandate, leave to file, a petition not yet filed.
+_OTHER_RELIEF_RE: Final = re.compile(
+    r"\b(?:motions?|stay|mandate|leave|renewed|applications?|requests?|extension)\b", re.I
+)
+_EN_BANC_WORDS_RE: Final = re.compile(r"\ben\s*banc\b", re.I)
+# Panel rehearing named as such, or a plain rehearing named beside the en
+# banc one ("rehearing and rehearing en banc").
+_PANEL_REHEARING_RE: Final = re.compile(
+    r"\bpanel\s+rehearing\b|\brehear(?:ing|d)\s+(?:by|before)\s+(?:the\s+)?panel\b"
+    + r"|\brehearing\s+(?:and|or)\s+(?:(?:for|a|petition)\s+){0,3}rehearing\b",
+    re.I,
+)
 # "Rehearing en banc denied" / "en banc is ordered": the disposition stated on
 # the phrase itself, which reads as one even beside a petition word (a mandate
 # entry recites the petition it follows).
@@ -337,6 +399,12 @@ class OpinionAvailability(BaseModel):
     )
     has_local_file: bool = Field(description="Whether `local_path` (upstream's stored copy) is set")
     has_plain_text: bool = Field(description="Whether `plain_text` carries non-blank text")
+    text_source: Literal["plain_text", "html_with_citations"] | None = Field(
+        default=None,
+        description="The upstream field the opinion's text was read from: `plain_text`, or, "
+        "where that is blank, `html_with_citations` reduced to text; `None` where neither "
+        "carries any",
+    )
 
 
 class ClusterMatch(BaseModel):
@@ -690,6 +758,52 @@ class _EntryReading:
     dissent: bool = False
 
 
+def _states_grant(text: str) -> bool:
+    """Whether the text carries a grant word that is the court's own grant.
+
+    A negated grant and a judge's note that he or she would grant are set
+    aside first; what is left is a grant the text states.
+    """
+    return bool(_GRANTED_RE.search(_WOULD_GRANT_RE.sub(" ", _NOT_GRANTED_RE.sub(" ", text))))
+
+
+def _states_denial(text: str) -> bool:
+    """Whether the text carries a denial word, or a negated grant and no other.
+
+    A negated grant beside a grant the text states is a recital on a grant
+    order (a judge who did not vote for rehearing), not a denial.
+    """
+    if _DENIED_RE.search(text):
+        return True
+    return bool(_NOT_GRANTED_RE.search(text)) and not _states_grant(text)
+
+
+def _would_grant_en_banc(text: str) -> bool:
+    """Whether a judge's note says he or she would grant rehearing en banc.
+
+    A court can record the judges who voted for rehearing in the denial order
+    itself ("Judge Roe and Judge Poe would grant the petition for rehearing
+    en banc"). The note counts where its clause names en banc. A clause that
+    names panel rehearing and not en banc is a vote on panel rehearing. A
+    clause that names neither ("would grant the petition") counts only where
+    the entry names no panel rehearing, since an order that denies both
+    petitions does not say which one such a note is about. A clause about
+    other relief (a motion, a stay of the mandate, leave to file) is not a
+    vote on rehearing, and neither is a note no judge made ("No judge would
+    grant").
+    """
+    panel_named = bool(_PANEL_REHEARING_RE.search(text))
+    for found in _WOULD_GRANT_CLAUSE_RE.finditer(text):
+        clause = found.group(1)
+        if _NO_JUDGE_RE.search(text[: found.start()]) or _OTHER_RELIEF_RE.search(clause):
+            continue
+        if _EN_BANC_WORDS_RE.search(clause):
+            return True
+        if not panel_named and not _PANEL_REHEARING_RE.search(clause):
+            return True
+    return False
+
+
 def read_entry(text: str) -> _EntryReading:
     """What one docket entry's text says about rehearing en banc.
 
@@ -698,20 +812,25 @@ def read_entry(text: str) -> _EntryReading:
     granting rehearing. Otherwise an entry is a disposition when the phrase
     states one (``rehearing en banc denied``, ``en banc is ordered``), when it
     reads as an order, or when it carries a disposition word without a petition
-    word; a petition otherwise. A dissent counts only on a disposition, where it
-    is a dissent from the order.
+    word; a petition otherwise. A negated grant (``voted against granting``,
+    ``will not be reheard``) is a denial where the text states no other grant,
+    and a judge's note that he or she would grant is neither. A dissent counts
+    only on a disposition, where it is a dissent from the order: a dissent
+    word, or on a denial a judge's note that he or she would grant rehearing
+    en banc.
     """
     if not _EN_BANC_RE.search(text) or _TIME_MOTION_RE.search(text):
         return _EntryReading()
-    denied = bool(_DENIED_RE.search(text))
-    granted = bool(_GRANTED_RE.search(text)) and not denied
+    denied = _states_denial(text)
+    granted = _states_grant(text) and not denied
     is_order = (
         bool(_DIRECT_DISPOSITION_RE.search(text))
         or bool(_ORDER_RE.search(text))
         or ((denied or granted) and not _PETITION_RE.search(text))
     )
     if is_order and (denied or granted):
-        return _EntryReading(denied=denied, granted=granted, dissent=bool(_DISSENT_RE.search(text)))
+        dissent = bool(_DISSENT_RE.search(text)) or (denied and _would_grant_en_banc(text))
+        return _EntryReading(denied=denied, granted=granted, dissent=dissent)
     return _EntryReading(petition=bool(_PETITION_RE.search(text)))
 
 
@@ -733,7 +852,7 @@ def _records_rehearing_denial(text: str) -> bool:
     """
     if not _REHEARING_RE.search(text) or _TIME_MOTION_RE.search(text):
         return False
-    if not _DENIED_RE.search(text):
+    if not _states_denial(text):
         return False
     return bool(_ORDER_RE.search(text)) or not _PETITION_RE.search(text)
 
@@ -928,15 +1047,198 @@ def _object(payload: object) -> Mapping[str, Any]:
     return payload
 
 
+# --- an opinion's text ---------------------------------------------------------
+
+# Elements of upstream's opinion markup that sit inside a line of prose. Every
+# other element — a paragraph, a heading, a block quote, a footnote, and the
+# reporter markup's own `<opinion>`, `<author>` and `<disposition>` — ends the
+# paragraph before it and starts one after it.
+_INLINE_TAGS: Final = frozenset(
+    {
+        "a",
+        "abbr",
+        "b",
+        "cite",
+        "em",
+        "font",
+        "footnotemark",
+        "i",
+        "mark",
+        "page-number",
+        "s",
+        "small",
+        "span",
+        "strike",
+        "strong",
+        "sub",
+        "sup",
+        "u",
+    }
+)
+
+# Elements whose content is not the opinion's words.
+_SKIPPED_TAGS: Final = frozenset(
+    {"head", "iframe", "noscript", "object", "script", "style", "svg", "template", "textarea"}
+)
+
+# The most of a footnote's label kept: a label is a number or a mark.
+_FOOTNOTE_LABEL_CHARS: Final = 16
+
+# The `class` values upstream's renderings put on a reporter page break.
+_PAGE_CLASSES: Final = frozenset({"star-pagination", "page-number", "page-label"})
+
+
+class _OpinionHtml(HTMLParser):
+    """Reduce one opinion's HTML to its text, a blank line between paragraphs.
+
+    Tags are dropped and character references decoded. Three pieces of markup
+    are kept as text, since dropping them would run them into the prose: a
+    reporter page break reads ``[*754]``, a footnote reference ``[1]``, and a
+    footnote opens with its label the same way. Citation links keep their
+    words and lose their address; no other attribute value reaches the text.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.blocks: list[str] = []
+        self._run: list[str] = []
+        self._pre = 0
+        self._skip = 0
+        # A footnote's label, held for the first paragraph inside it.
+        self._lead = ""
+        # The inline elements open in this paragraph: each one's name, the
+        # text that closes it, and where its opening bracket sits in the run.
+        self._open: list[tuple[str, str, int]] = []
+        self._open_names: Counter[str] = Counter()
+
+    def _close(self, closing: str, at: int) -> None:
+        """Close a marked element; one that held no text leaves no brackets."""
+        if not closing:
+            return
+        if "".join(self._run[at + 1 :]).strip():
+            self._run.append(closing)
+        else:
+            del self._run[at:]
+
+    def _break(self) -> None:
+        # A paragraph ends every inline element it left open, so a bracket
+        # never closes in a later paragraph.
+        while self._open:
+            _, closing, at = self._open.pop()
+            self._close(closing, at)
+        self._open_names.clear()
+        run = "".join(self._run)
+        self._run = []
+        if not self._pre:
+            run = " ".join(run.split())
+        if run.strip():
+            self.blocks.append(self._lead + (run.strip("\n") if self._pre else run))
+            self._lead = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _SKIPPED_TAGS:
+            self._skip += 1
+            return
+        if self._skip:
+            return
+        named = dict(attrs)
+        if tag == "br":
+            self._run.append("\n" if self._pre else " ")
+            return
+        if tag in _INLINE_TAGS:
+            classes = set((named.get("class") or "").split())
+            marked = (
+                tag in {"page-number", "footnotemark"}
+                or bool(classes & _PAGE_CLASSES)
+                or (tag == "a" and "footnote" in classes)
+            )
+            spaced = tag == "page-number" or bool(classes & _PAGE_CLASSES)
+            self._open.append((tag, ("] " if spaced else "]") if marked else "", len(self._run)))
+            self._open_names[tag] += 1
+            if marked:
+                self._run.append(" [" if spaced else "[")
+            return
+        self._break()
+        if tag == "pre":
+            self._pre += 1
+        if tag == "footnote":
+            label = " ".join((named.get("label") or "").split())[:_FOOTNOTE_LABEL_CHARS]
+            self._lead = f"[{label}] " if label else ""
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _SKIPPED_TAGS:
+            self._skip = max(self._skip - 1, 0)
+            return
+        if self._skip or tag == "br":
+            return
+        if tag in _INLINE_TAGS:
+            # Close through to the matching element, so a tag upstream left
+            # open does not swallow the bracket of the one around it. An end
+            # tag that matches nothing open is dropped.
+            while self._open_names[tag]:
+                name, closing, at = self._open.pop()
+                self._open_names[name] -= 1
+                self._close(closing, at)
+                if name == tag:
+                    break
+            return
+        self._break()
+        if tag == "pre":
+            self._pre = max(self._pre - 1, 0)
+        if tag == "footnote":
+            self._lead = ""
+
+    def handle_data(self, data: str) -> None:
+        if not self._skip:
+            self._run.append(data)
+
+    def text(self) -> str:
+        self._break()
+        return "\n\n".join(self.blocks)
+
+
+def html_text(markup: str) -> str:
+    """The text of an opinion upstream carries as HTML (:class:`_OpinionHtml`)."""
+    parser = _OpinionHtml()
+    parser.feed(markup)
+    parser.close()
+    return parser.text()
+
+
+def opinion_text(
+    payload: Mapping[str, Any],
+) -> tuple[str | None, Literal["plain_text", "html_with_citations"] | None]:
+    """One sub-opinion's text and the upstream field it was read from.
+
+    ``plain_text`` where it carries any. Upstream holds some opinions as
+    markup only — a copy harvested from a reporter scan arrives that way —
+    with ``plain_text`` blank and the body in ``html_with_citations``, the
+    rendering it builds from whichever source it holds; that field is then
+    reduced to text (:func:`html_text`). ``(None, None)`` where neither
+    carries text.
+    """
+    plain = payload.get("plain_text")
+    if isinstance(plain, str) and plain.strip():
+        return plain, "plain_text"
+    markup = payload.get("html_with_citations")
+    if isinstance(markup, str) and markup.strip():
+        reduced = html_text(markup)
+        if reduced.strip():
+            return reduced, "html_with_citations"
+    return None, None
+
+
 class _Walk:
     """One case's requests, counted as they are issued."""
 
     def __init__(self, client: CourtListenerClient) -> None:
         self.client = client
         self.requests = 0
-        # Each read opinion's `plain_text`, kept off the report: the fill
-        # stores it, and a measurement drops it with the walk.
+        # Each read opinion's text (`opinion_text`), kept off the report: the
+        # fill stores it, and a measurement drops it with the walk.
         self.texts: dict[int, str] = {}
+        # The upstream field each of those texts was read from.
+        self.sources: dict[int, Literal["plain_text", "html_with_citations"]] = {}
         self._opinions: dict[int, Mapping[str, Any]] = {}
         # Requests of the opinion search upstream refused or failed: with any,
         # the search did not establish that no row carries the opinion.
@@ -982,9 +1284,10 @@ class _Walk:
             return held
         self.requests += 1
         payload = _object(self.client.get_opinion(opinion_id))
-        text = payload.get("plain_text")
-        if isinstance(text, str) and text.strip():
+        text, source = opinion_text(payload)
+        if text is not None and source is not None:
             self.texts[opinion_id] = text
+            self.sources[opinion_id] = source
         self._opinions[opinion_id] = payload
         return payload
 
@@ -1014,7 +1317,11 @@ class _Walk:
         return found, read.complete
 
 
-def _availability(opinion_id: int, payload: Mapping[str, Any]) -> OpinionAvailability:
+def _availability(
+    opinion_id: int,
+    payload: Mapping[str, Any],
+    source: Literal["plain_text", "html_with_citations"] | None,
+) -> OpinionAvailability:
     text = payload.get("plain_text")
     per_curiam = payload.get("per_curiam")
     return OpinionAvailability(
@@ -1026,6 +1333,7 @@ def _availability(opinion_id: int, payload: Mapping[str, Any]) -> OpinionAvailab
         has_download_url=_text(payload.get("download_url")) is not None,
         has_local_file=_text(payload.get("local_path")) is not None,
         has_plain_text=isinstance(text, str) and bool(text.strip()),
+        text_source=source,
     )
 
 
@@ -1165,8 +1473,15 @@ def _list_clusters(
                 and filed > judgment
             )
             if on_date or later:
-                links[cluster_id] = _linked_ids(
-                    cluster.get("sub_opinions"), base_url=base_url, resource="opinions"
+                # Lowest id first. A cluster can list a copy upstream harvested
+                # from a reporter, split into its writings and carried as
+                # markup, ahead of the court's own file with its extracted
+                # text. Upstream usually received the court's file first, so
+                # its id is the lowest and the read cap cuts the copies, not
+                # the court's text. Where upstream held the copy first, the
+                # order does not help and the cap can still cut the file.
+                links[cluster_id] = sorted(
+                    _linked_ids(cluster.get("sub_opinions"), base_url=base_url, resource="opinions")
                 )
             panel = cluster.get("panel")
             found.append(
@@ -1187,8 +1502,10 @@ def _list_clusters(
 def _read_opinions(walk: _Walk, clusters: _Clusters) -> None:
     """Read the sub-opinions of the clusters on and after the judgment date.
 
-    The newest cluster is read first, at most :data:`MAX_OPINIONS` a case, with
-    one read held for the judgment-date cluster, or for the cluster that
+    The newest cluster is read first, at most :data:`MAX_OPINIONS` a case and
+    a cluster's sub-opinions in id order, the copy upstream received first
+    ahead of any it harvested later, with one read held for the judgment-date
+    cluster, or for the cluster that
     follows a judgment entered by order (``follows_judgment``): the cap falls
     on the earlier opinion, and never takes all of it.
     """
@@ -1214,7 +1531,8 @@ def _read_opinions(walk: _Walk, clusters: _Clusters) -> None:
         opinion_ids = links[cluster.cluster_id][:take]
         opinions_left -= len(opinion_ids) - (1 if cluster is held else 0)
         cluster.opinions = [
-            _availability(opinion_id, walk.opinion(opinion_id)) for opinion_id in opinion_ids
+            _availability(opinion_id, walk.opinion(opinion_id), walk.sources.get(opinion_id))
+            for opinion_id in opinion_ids
         ]
 
 
@@ -1341,9 +1659,14 @@ def _tied_by(
     first = next((ids[0] for c in on_date if (ids := listed.links[c.cluster_id])), None)
     if first is None:
         return None
-    if _attempt(walk, lambda: walk.opinion(first)) is None:
+    payload = _attempt(walk, lambda: walk.opinion(first))
+    if payload is None:
         return None
-    text = walk.texts.get(first, "")
+    # The caption is the head of the court's own page, which `plain_text`
+    # carries; text reduced from markup opens on the opinion's body, where a
+    # number is a citation, so it is not read for one.
+    plain = payload.get("plain_text")
+    text = plain if isinstance(plain, str) else ""
     return "caption" if any(caption_names(text, n) for n in facts.docket_numbers) else None
 
 
@@ -1679,16 +2002,38 @@ def _decided(match: DecisionBelowMatch) -> list[ClusterMatch]:
     )
 
 
+def _stored_opinions(cluster: ClusterMatch, texts: Mapping[int, str]) -> list[OpinionAvailability]:
+    """The cluster's sub-opinions whose text is stored, the court's own opinion first.
+
+    Those with text. Where any of them carries ``plain_text``, one read from
+    upstream's HTML copy is left out: a cluster can hold the court's own file
+    beside a later-harvested copy of the same opinion split into its writings,
+    and storing both would give a cell the opinion twice and spend the cap on
+    the repeat. The HTML copy is stored only where it is all the cluster has.
+    """
+    held = [
+        opinion
+        for opinion in sorted(
+            cluster.opinions, key=lambda o: 0 if _LEAD_TYPE_RE.match(o.type or "") else 1
+        )
+        if opinion.opinion_id in texts
+    ]
+    if any(opinion.text_source != "html_with_citations" for opinion in held):
+        held = [opinion for opinion in held if opinion.text_source != "html_with_citations"]
+    return held
+
+
 def opinion_document(
     match: DecisionBelowMatch, texts: Mapping[int, str], *, today: date, char_cap: int
 ) -> corpus.CaseDocument | None:
     """The decision below as a stored ``decision-below`` row, where upstream holds its text.
 
-    Every sub-opinion with text of the clusters on the judgment date and of
-    those after it, the newest cluster first — a later opinion ahead of the
+    Every sub-opinion with text (:func:`_stored_opinions`) of the clusters on
+    the judgment date and of those after it, the newest cluster first — a later opinion ahead of the
     judgment-date one — and, within a cluster, the court's own opinion first.
     Each sits under a ``=== <type> (<author>) ===`` header where there is more
-    than one; where a cluster is dated after the judgment date, every header
+    than one, or where any was read from upstream's HTML copy, which its own
+    header then says; where a cluster is dated after the judgment date, every header
     carries its cluster's filing date and that cluster's says it follows the
     judgment, or, for the opinion on a judgment entered by order
     (``follows_judgment``), that it is the earliest filed after a judgment
@@ -1702,25 +2047,23 @@ def opinion_document(
         return None
     clusters = _decided(match)
     opinions = [
-        (cluster, opinion)
-        for cluster in clusters
-        for opinion in sorted(
-            cluster.opinions, key=lambda o: 0 if _LEAD_TYPE_RE.match(o.type or "") else 1
-        )
-        if opinion.opinion_id in texts
+        (cluster, opinion) for cluster in clusters for opinion in _stored_opinions(cluster, texts)
     ]
     if not opinions:
         return None
     dated = any(cluster.after_judgment for cluster, _ in opinions)
+    reduced = any(opinion.text_source == "html_with_citations" for _, opinion in opinions)
     parts: list[str] = []
     for cluster, opinion in opinions:
         body = texts[opinion.opinion_id].strip()
-        if len(opinions) > 1 or dated:
+        if len(opinions) > 1 or dated or reduced:
             label = opinion.type or "opinion"
             if opinion.author:
                 label += f" ({opinion.author})"
             if dated:
                 label += f", filed {cluster.date_filed}"
+            if opinion.text_source == "html_with_citations":
+                label += ", text taken from CourtListener's HTML copy with the markup removed"
             if cluster.follows_judgment:
                 label += (
                     f", the earliest opinion after the {judgment} judgment the SCOTUS "
@@ -1885,6 +2228,14 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
                 + "reported: read the writing itself, in the decision below under the heading "
                 + "with its filing date where its text is held, or in the petition's appendix."
             )
+        if reading.disposition == "granted" and facts.rehearing_denied is not None:
+            lines.append(
+                "  The entries read as a grant of rehearing en banc, and the SCOTUS docket "
+                + f"states rehearing was denied on {facts.rehearing_denied}. The two can both "
+                + "be true (the docket does not say which rehearing was denied), or the entry "
+                + "text was misread: check the order itself, in the petition's appendix, "
+                + "before relying on the grant."
+            )
         for cite in reading.cites:
             lines.append(
                 f"  entry {cite.entry_number if cite.entry_number is not None else '(unnumbered)'}"
@@ -1927,6 +2278,24 @@ def docket_document(match: DecisionBelowMatch, *, today: date) -> corpus.CaseDoc
     )
 
 
+def _fill_serial(row: corpus.CorpusRow) -> tuple[int, int] | None:
+    """The row's Term and serial where the fill's rotation takes it, else ``None``."""
+    serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
+    if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
+        return None
+    return serial if joins_lower_court(row) else None
+
+
+def walked_by_fill(row: corpus.CorpusRow) -> bool:
+    """Whether the fill's rotation takes this row once its stamp allows.
+
+    A cert-form SCOTUS row from a joined circuit whose petition was not denied
+    and whose case is not decided on the merits: :func:`fill_candidates`'s
+    population, before the retry window and the case cap.
+    """
+    return row.court == "scotus" and _fill_serial(row) is not None
+
+
 def fill_candidates(
     conn: corpus.ReadConnection,
     *,
@@ -1946,16 +2315,16 @@ def fill_candidates(
     is already stored is walked again once its stamp is stale, behind every
     never-attempted row of its tier: upstream can receive a circuit docket's
     later entries, an amended opinion or an order on rehearing after the first
-    walk, so a stored row is a reading as of its stamp, not a settled one. A
+    walk, so a stored row is a reading as of its stamp, not a settled one. The
+    re-read pass (``pipeline.decision_below_reread``) clears a named case's
+    stamp, which puts it among the never-attempted rows. A
     dismissed petition is not told apart from a pending one, and costs its
     walk once a cycle.
     """
     picked: list[tuple[tuple[int, int, date, int, int], corpus.CorpusRow]] = []
     for row in corpus.iter_rows(conn, court="scotus"):
-        serial = parse_scotus_docket_number(corpus.strip_docket_annotation(row.docket_number))
-        if serial is None or row.date_cert_denied is not None or row.merits_decided is not None:
-            continue
-        if not joins_lower_court(row):
+        serial = _fill_serial(row)
+        if serial is None:
             continue
         attempted = row.decision_below_attempted_at
         if attempted is not None and (today - attempted).days < retry_days:

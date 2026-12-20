@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000464",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Staged decided-docket snapshot under record/snapshots made the forecast documents' path claims (waiver, distribution, conference date) directly checkable.",
+    "retrieval_log result_capture markers."
+  ],
+  "gaps": [],
+  "notes": "Simple unanimous-direction cert denial; no corpus or statpack lookup was needed. Did not run statpack-at: no candidate's base-rate figure was marked wrong."
+}

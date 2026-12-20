@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000060",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "file reads of the blinded staging area, outcome.json, the decided-docket snapshot and petition.txt"
+  ],
+  "helpful": [
+    "The decided-docket snapshot made the forecast documents' procedural claims (redistribution, conference date, extension) directly checkable.",
+    "result_capture markers on the retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "Did not rebuild the candidates' statpack with statpack-at: no candidate's base-rate figure was marked wrong, so the check was not needed."
+}

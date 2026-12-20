@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Expedited plenary clash after three 6-3 emergency orders over district-court jurisdiction (8 U.S.C. 1252(g), (b)(9)), classwide APA vacatur and declaratory relief under 1252(f)(1), and Fifth Amendment/CAT limits on third-country removals.",
+  "big_case_score": 0.88,
+  "case_id": "scotus/9026000426",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.25,
+        "Barrett": 0.155,
+        "Gorsuch": 0.065,
+        "Jackson": 0.015,
+        "Kagan": 0.025,
+        "Kavanaugh": 0.175,
+        "Roberts": 0.195,
+        "Sotomayor": 0.015,
+        "Thomas": 0.085,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.18,
+        "Barrett": 0.16,
+        "Gorsuch": 0.42,
+        "Jackson": 0.38,
+        "Kagan": 0.26,
+        "Kavanaugh": 0.28,
+        "Roberts": 0.06,
+        "Sotomayor": 0.58,
+        "Thomas": 0.46
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.94
+    }
+  ],
+  "confidence": 0.88,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-10",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 0,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-09",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-09T23:25:27.084644Z",
+  "engine": "gemini",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-09.json",
+  "judgment": "reversed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.94,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
+    "label": "proc-v26",
+    "pipeline_sha": "516737fd93ca867559c5b32a1126471b77ac454d",
+    "stamped_at": "2026-12-09T23:25:27.084644Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261209T230533Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that 8 U.S.C. \u00a7 1252(g) stripped the District Court of subject-matter jurisdiction because Respondents' suit challenging DHS's third-country removal procedures arises from the Secretary's 'decision or action' to 'execute removal orders,' confining Reno v. American-Arab Anti-Discrimination Committee, 525 U.S. 471 (1999), so that \u00a7 1252(g)'s plain text is not limited to individualized discretionary denials of deferred action."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority announces a categorical jurisdictional rule barring district-court APA and classwide civil suits against agency-wide policies and procedures governing the execution of final removal orders\u2014disposing of the entire judgment below at the jurisdictional threshold without deciding the substantive Fifth Amendment Due Process or statutory merits of DHS's third-country removal guidance, while leaving open whether an individual detainee may seek relief through administrative reopening or habeas corpus."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

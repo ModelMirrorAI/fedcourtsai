@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000298",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The October 2, 2026 docket entry 'Brief of Federal Respondents in support filed. VIDED.' (Solicitor General's Rule 12.6 respondent brief supporting certiorari) was not staged in record/documents/ (brief-in-opposition.txt captured the two November 17, 2026 Respondent-Intervenor BIOs). Its core arguments were still recoverable from extensive quotations and page citations in brief-in-opposition.txt and cert-reply.txt, so the forecast was not blocked."
+    }
+  ]
+}

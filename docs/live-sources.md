@@ -392,7 +392,7 @@ column admitted to its retrieval surface without a re-bless.
 a cert petition: the first `Response Requested` entry before any disposition
 (`cert_signals.call_for_response_date`), the entry-initial reading that also
 takes a petition off its conference. It opens the cert stage's
-call-for-response moment and is kept apart from `response_requested_at`, the
+call-for-response moment, at which an event is minted and no cell, and is kept apart from `response_requested_at`, the
 interim stage's request for a response to an application, which the interim
 response-requested moment reads. Live poll only, fill-in latched, withheld
 from the `query` rows, and null on a decided row polled before the column
@@ -412,7 +412,8 @@ brief) is not the relist signal and does not open the moment. An entry dated on
 the conference day itself is not read as a relist. That makes the trigger narrower than the salience
 relist count (`distribution_count − 1`, every further distinct conference,
 reschedules included), so a petition can sit in a relist band without ever
-opening the moment. It opens the cert stage's relist moment, once per
+opening the moment. It opens the cert stage's relist moment, at which an
+event is minted and no cell, once per
 petition: a later relist repeats the same signal. Live poll only, fill-in latched, withheld
 from the `query` rows, and null on a decided row polled before the column
 existed.
@@ -445,7 +446,11 @@ filing the same day; a docket naming no court below or no number keys none.
 A VIDED entry that does not say `filed` (an argument setting, a bare grant, a
 judgment) is not keyed; the Court's action on a filed motion says it and keys
 as the motion does. A companion found through a party key reads `vided-party` in
-`related.json`, one found through amicus keys alone `vided-amicus`. Cert
+`related.json`, one found through amicus keys alone `vided-amicus`. An order
+that consolidates the docket with another by number needs no key: the cell
+reads the number off its own placed snapshot
+(`pipeline.vide_links.consolidated_docket_numbers`), and the row reads
+`consolidated`. Cert
 branch only, fill-in latched, withheld from the `query` rows, and null on a row
 polled before the column existed.
 
@@ -654,6 +659,30 @@ the docket form, so one function serves both lanes:
   petition, a complaint) are out. The docket test reads entry text, so a
   petition whose entries mention a jurisdictional statement is open to the
   same reading.
+- **`brief-in-support`** — a respondent's **cert-stage brief in support of the
+  petition**: the brief of a respondent that agrees the Court should take the
+  case, which the opposition arm refuses on the words "in support". A
+  respondent aligned with the petitioner below files one, and so does the
+  Solicitor General for federal respondents who acquiesce in certiorari.
+  **Every** "Brief of/for [the] … respondent(s) … in support filed." entry
+  (`is_brief_in_support_entry`), in the Clerk's fuller captions too ("… in
+  support of the petition filed.", "Brief in support of petition from
+  respondent … filed."), filed or submitted before the grant and before any
+  disposition entry, each from its `Main Document` link alone, distinct links
+  in docket order, combined into one row as the opposition is; a lone brief
+  is stored as the filing itself, at its own link. "In support" has to be the
+  brief's own caption, directly before the verb or with only "of the
+  petition" (with or without "for a writ of certiorari"), "of certiorari",
+  "of granting the petition" or "of the petitioner(s)" between, so a paper in
+  support of a motion, an application or a rehearing petition, a brief
+  supporting another respondent, an amicus's brief, a reply, a supplemental
+  brief and a filing the Clerk did not accept are out, as is an opposition
+  whose correction note recites the words. The exclusions read the entry up
+  to the verb, so a note the Clerk adds after it refuses nothing, except
+  that a filing noted as not accepted is refused wherever the note sits. After the grant a respondent's
+  brief supporting the petitioner is a merits brief, which the merits arms
+  read. The arm sits after every other arm but the supplemental brief's and
+  the party letter's, so it takes only an entry none of them does.
 - **`cert-reply`** — the petitioner's **cert-stage** reply, the Rule 15.6 answer
   to the opposition and often the only filing that meets its vehicle and
   preservation objections. **Every** "Reply [brief] of/for … petitioner(s) …"
@@ -701,7 +730,8 @@ the docket form, so one function serves both lanes:
   States filed.", "Brief for the United States as amicus curiae filed.") entered
   **after** the Court's invitation to file one and before any disposition entry,
   in docket order, from its `Main Document` link alone. The filer must be the
-  United States and nothing after it, so an amicus whose name merely opens with
+  United States, under that name or as the "United States of America", and
+  nothing after it, so an amicus whose name merely opens with
   those words ("United States Conference of …") is not read as one, and the entry
   must say "amicus", so the United States filing as a party stays with the
   opposition. The entry is the one the sg-brief moment is dated from, so a first
@@ -742,7 +772,9 @@ the docket form, so one function serves both lanes:
   questions. The two readings part once more over a respondent **confessing
   error** ("Brief of respondent United States supporting vacatur filed."): the
   selector stores it as the respondent's brief, its description saying which
-  way it argues, but it does not date the briefed moment. That moment opens on
+  way it argues, but it does not date the briefed moment. A partial confession
+  spelled "in partial support of reversal" or "partially supporting vacatur"
+  is read the same way. That moment opens on
   the brief that defends the judgment instead, an adverse co-respondent's or a
   Court-appointed amicus's ("Brief of Court-appointed amicus curiae in support
   of the judgment below filed."), whichever is filed first. An appointed
@@ -759,18 +791,40 @@ the docket form, so one function serves both lanes:
   word the same and is a routine filing — an unbounded arm would store one as
   merits advocacy across a large part of the docket stock. Under Rule 25.3
   the petitioner is the side that ordinarily replies; the respondent arm reaches
-  the postures where the last word is its own — a cross-petition, or a case the
-  Court appointed an amicus to defend the judgment in. Two reply shapes are
-  deliberately out of reach. A reply on a **collateral motion** is not merits
+  the postures where the last word is its own — a cross-petition, a case the
+  Court appointed an amicus to defend the judgment in, or a **sur-reply**
+  ("Sur-reply of respondents … filed.", also "Surreply" and "Sur reply"). The
+  Rules provide for no sur-reply, so a side's sur-reply on the merits is on
+  the docket only by leave of the Court. It is read as that side's reply and
+  for the side's one slot, so a side whose reply posted its `Main Document`
+  and that then filed a sur-reply keeps the reply. A sur-reply on collateral
+  practice entered as "Sur-reply of <side> to …", with no "in support of", is
+  read as the side's reply too, an accepted residual. Neither arm is closed at
+  the merits judgment, so a reply filed after it takes a slot still empty. One
+  reply shape is deliberately out of reach, and one is read only where the
+  docket places it. A reply on a **collateral motion** is not merits
   advocacy: the unpartied form ("Reply on motion to intervene filed.") falls
   outside the anchor, and the partied one ("Reply of petitioners in support of
   motion for divided argument filed.") satisfies it word for word and is excluded
   explicitly — which matters more than the filing is worth, because each arm
   takes the first qualifying entry and then closes, so a motion reply filed
   before the briefs would occupy the side's slot and put its real merits reply
-  out of reach. And a reply the Clerk recorded under counsel's own name rather
-  than a party's is left unfetched rather than guessed at, since no party-word
-  anchor can read it. The reply arms read the same two further spellings the
+  out of reach. And a reply the Clerk entered under the filer's name with no
+  side word is read only where the docket itself places it. The
+  **petitioner's** is read by name ("Reply of Department of Homeland Security,
+  et al. filed.", as on a case granted from an application): the
+  entry must be, whole, the reply caption, a name, the verb and the Clerk's
+  tails; the name's tokens must equal those of a party the docket serves under
+  `Petitioner` and of none it serves under `Respondent` or `Other`, on the
+  cert-stage reply's own comparison; and the entry must sit below the
+  respondent's merits brief or a Court-appointed amicus's, the brief it
+  answers. An application above the grant does not close this reading, as it
+  closes the cert-stage one. It is read on a docket's own entries only. On a
+  consolidation lead, which carries every member's filings, a name places
+  nothing, and a member borrows no such entry from its lead. A respondent's
+  side-less reply, a side-less sur-reply, a name the entry spells differently from the served party
+  name and a name served on both sides are left unfetched rather than guessed
+  at. The reply arms read the same two further spellings the
   briefs do ("Reply brief for the petitioner …", a leading "Redacted").
 - **`merits-amicus-united-states`** — the **United States' amicus brief on the
   merits**, the federal government's position on the judgment where it is not a
@@ -781,11 +835,12 @@ the docket form, so one function serves both lanes:
   alone, by the caption that names the supported side straight after the filer
   ("Brief amicus curiae of United States supporting vacatur filed.", "… in
   support of neither party filed."), which the invited brief's anchor does not
-  read and the cert-stage reads that share it never see: the first such entry
+  read and the cert-stage reads that share it never see. Under either caption
+  the filer may be entered as the "United States of America". It is the first such entry
   filed **after the cert grant** whose entry posts a `Main Document` link, from
   that link alone, on the merits arms' terms. The invited brief is filed before
   the grant, so it stays `sg-invited-brief` and is never this kind. It follows
-  every party arm, and the two arms after it read only the pending petition,
+  every party arm, and the three arms after it read only the pending petition,
   so an entry any other arm reads is never offered to it and no other kind's
   selection moves; every other merits-stage amicus brief but a
   Court-appointed amicus's (below) stays unselected. A merits cell whose cutoff it falls
@@ -1017,7 +1072,8 @@ rotations just polled, and the undecided predict-relevant cases they did not:
   forward or replay. The opposition row, which combines every respondent's
   brief, is cut brief by brief, each placed by its own docket date, so a cell
   placed between two respondents' briefs reads only the earlier one, and the
-  cert-reply row is cut reply by reply the same way; the
+  cert-reply row is cut reply by reply the same way, as the
+  brief-in-support row is brief by brief; the
   supplemental-brief and party-letter rows are dated by their latest
   constituent and placed whole. One residual is stated where the cut is made,
   and freshness makes it more reachable.
@@ -1323,14 +1379,19 @@ read as a bracket, bar or letter, with blanks around its separators, a letter
 read for a digit (`O` for zero, `l` for one) but never opening inside a word,
 or the blank-separated spelling after a telephone label on the same line,
 anywhere in the text; a post-office box with a comma or dash for a dot, a zero
-for the `O`, the words spelled out, or a bare `Box` and number, the box always
+for the `O`, the words spelled out, or a bare `Box` and number, or the three
+initials in capitals (`POB`, or each with its dot and an optional blank,
+`P. O. B.`; never with a comma, a dash or a blank alone between or after
+them, and never plain with a dot after, which ends a sentence), the box always
 carrying a digit; and a street address with a letter glued to its house number
 or with the lower-case connectors (`de`, `la`, `del`) a street name carries. A
 street line ending on `Dr`, `Ct` or `Pl` is read as an address only where a
 "City, State ZIP" line sits directly below it (or below a unit line under
 it), since on their own those words are far more often a doctor, the court and a plaintiff; and the "City, State
-ZIP" line directly below any withheld street address or box, the docket's own
-address value included, is withheld with it, as a placeholder of its own — a
+ZIP" line directly below any line holding a withheld street address or box,
+the docket's own address value included, is withheld with it, as a placeholder
+of its own, whatever that line goes on to behind the address (a scan's stray
+characters, a unit in a word the unit list lacks, the rest of a sentence) — a
 court or clerk street address takes its city line with it too. Where the block
 sets its unit on a line of its own between the two (`Suite 12`), the unit line
 is withheld with the city line. A double-spaced filing sets blank lines
@@ -1338,7 +1399,16 @@ between the lines of its block, so the city line (and a unit line) is read
 past one or two blank lines, and no further: a line of anything else between
 the two, or a third blank line, ends the block, and a unit line reading
 `No. 12` is one only with no blank line on either side of it, since a
-caption's docket number is set that way. The city line's state is read as a two-letter
+caption's docket number is set that way. Where the address is written on one
+line, the rest of it behind the withheld street address or box is withheld in
+the same placeholder: an optional unit (a unit word and its designator, any
+one word with a designator carrying a digit such as `Lot 52`, `#` and a
+designator, a numbered floor, or a named postal station), then the city, state and ZIP code, with a
+compass quadrant and punctuation read between. That tail can end
+mid-sentence, so its state is a postal code, initials or a name and never any
+two capitals, its `+4` is set off by a hyphen (or the mark a scan reads one
+as) or by a dot with no blank beside it, and what follows the ZIP code on the
+line is left. The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
 or both between the state and the ZIP code, a `+4` whose hyphen has a blank
@@ -1363,7 +1433,18 @@ where the docket serves a value specific enough to key on (an email with its
 `@`, a telephone number of ten or more digits, an address with a digit and
 eight or more significant characters). An address value's street type is read
 in either spelling (`Drive` or `Dr`, `Avenue` or `Ave`), since the docket and
-the filing it copies need not abbreviate alike. Both passes are matched against the
+the filing it copies need not abbreviate alike, and a value that opens on a box
+is read under the box's three initials too (`POB 4417` for the docket's
+`P.O. Box 4417`), plain or dotted and in either case, by the box's own number
+where that has four or more letters and digits. An email value is also read
+where the scan set a blank for its `@` (`jdoe example.com` for the docket's
+`jdoe@example.com`): the local part, one to three blanks where the `@` was,
+then the domain with a dot or a comma set hard between each two of its labels
+(or a dot behind one blank), and only for a value of eight or more letters and
+digits with two or more before the `@` and a dotted domain. That reading is a
+pattern of its own beside the value's, so it takes nothing from it. The shape
+pass reads no such spelling, since a word and a dotted word side by side is
+prose as often as an address. Both passes are matched against the
 original text and overlapping matches are withheld as one span, so adding a
 pass can only widen what is withheld. Where the shape pass ran, the scrubbed
 text is then read once more by a **residual detector**: looser shapes over the
@@ -1373,10 +1454,20 @@ telephone number in any 3-3-4 grouping of blanks, dots, hyphens or a slash, a
 street address opening its line with lower-case name words, a street line
 ending on `Dr`, `Ct` or `Pl` with a "City, State ZIP" line directly below it,
 a line holding a state (a postal code, initials or a name) and a ZIP code
-below a withheld line (or below a unit line under one), directly or past one
+below a line holding a placeholder within 120 characters of its end (or below
+a unit line under one), directly or past one
 or two blank lines of the scrubbed text, that the scrub's own city-line shape
-does not read,
-`box` and a number in any case, and an `@` set hard against letters. It withholds nothing, since
+does not read, a state and a ZIP code after a placeholder on the same line
+(the rest of an address written on one line, whichever detail the placeholder
+stands for; a state continuing a dotted abbreviation, as in a code section, is
+not one),
+`box` and a number in any case, a box's three initials and a number in any
+case (with blanks or marks between the initials, and a mark, a dash or `No.`
+before the number), an `@` set hard against letters, and an address whose `@`
+is a blank where the text labels it (`Email` or `E-mail`, with `address` after
+either or not, and a colon, then a word, one to three blanks and a dotted
+domain on a top-level label the email shapes read, never one opening on
+`www.`). It withholds nothing, since
 its shapes would cost legal text, but a document it finds anything on is
 recorded as **not** scrubbed. A clean reading is a claim about those two
 stretches alone, where the shape pass ran: the middle of a document is not
@@ -1445,7 +1536,9 @@ across two lines. The blank-separated telephone spelling (`202 555 0147`) is
 deliberately not read at all: an appendix index and an OCR'd column emit exactly
 that shape, and the scrubbed population is disproportionately the scanned one,
 so reading it would delete legal text from the cells the scrub exists for. Nor
-are a box spelled out in full, a number written with a slash or with no
+are a box spelled out in full, a box's initials in lower case, set apart by a
+comma, a dash or a blank alone, or with `No.` or a dash before the number
+(each of which the residual detector counts on the opening and closing), a number written with a slash or with no
 separators, a street line ending on `Dr`, `Ct` or `Pl` with no "City, State
 ZIP" line directly below it or below a unit line under it, a city/state/ZIP
 line under anything but a withheld street address or box (or under one on a docket the value pass alone scrubs) —
@@ -1454,7 +1547,23 @@ than two blank lines below a withheld street address or box, a city line below
 a withheld one whose spelling the city-line shape does not read (a word after
 its ZIP code or a city in lower case, which the residual detector counts on
 the opening and closing; a state code in lower case or a `+4` set off by a
-blank alone, which it does not), or an incarcerated filer's register number beside an
+blank alone, which it does not), the city, state and ZIP code behind a
+withheld detail on the same line where words stand between the two, the city
+is in lower case, or the detail is a telephone number or an email (the
+detector counts each on the opening and closing, within 80 characters of the
+placeholder), a one-line address whose street is set in capitals past the
+opening (counted as a street where it opens its line on the closing), one
+whose street ends on `Dr`, `Ct` or `Pl`, whose state is two capitals that are
+no postal code or a code in lower case, or whose ZIP code the line break took,
+a street line ending on `Dr`, `Ct` or `Pl` with anything but punctuation
+between it and its line's end, a unit in a word the unit list lacks left
+beside a withheld street with the city on the line below,
+an email whose `@` the scan dropped with no blank left, set as a line break,
+more than three blanks or another mark, or spelled `at`, and any one-line tail on a docket the value pass alone scrubs
+(none of which the detector counts), an email whose `@` is a blank where the
+docket serves no such value, the value is below the blank reading's floor or
+a blank follows the mark between its domain's labels (counted on the opening
+and closing behind an email label and its colon alone), or an incarcerated filer's register number beside an
 institution name, which has no shape at all.
 
 **The staged snapshot gets the same withholding, by key rather than by shape.**
@@ -1515,8 +1624,8 @@ them before a grant, rather than a coverage gap
 docket carries a reply at all); the `appendix`, `cert-reply` and
 `sg-invited-brief` counts are bounded the same way, by the dockets that post a
 separate appendix, carry a cert-stage reply, or were answered after a call for
-the Solicitor General's views; the `supplemental-brief` and `party-letter`
-counts by the dockets that carry one; and an empty
+the Solicitor General's views; the `brief-in-support`, `supplemental-brief`
+and `party-letter` counts by the dockets that carry one; and an empty
 derived questions-presented row is as likely to be a capture the deriver would
 not vouch for. And the command reports the **absent** petition
 beside the empty one, because that is the larger failure and a different
@@ -1700,7 +1809,8 @@ and re-combining a set, which is the fetching lane's work, not this pass's —
 and text recovered there would in any case be discarded the next time a
 co-respondent's brief joined that key. A lone opposition joins to itself, so it
 stores one link and is recovered like any other filing. The combined
-`cert-reply`, `supplemental-brief` and `party-letter` rows are held to the same rule, and
+`cert-reply`, `brief-in-support`, `supplemental-brief` and `party-letter` rows are held to
+the same rule, and
 their headed rows are not sized on the report's combined line, which reads the
 opposition alone. The combined row itself
 is not empty by the coverage report's per-kind test, because its per-brief
@@ -1774,8 +1884,8 @@ dependency on either side.
 - **What it reads.** Stored rows of a **fetched** kind — every stored kind
   that arrived as a PDF: the petition, the application, the separately
   linked appendix, the response to an application and the applicant's reply,
-  the brief in opposition, the cert-stage reply, the invited brief, the four
-  merits filings, the United States' merits amicus brief, and the
+  the brief in opposition, the cert-stage reply, the respondents' briefs in
+  support, the invited brief, the four merits filings, the United States' merits amicus brief, and the
   supplemental briefs and party letters; which is the text-coverage set less its one derived
   member — whose text is empty, whitespace-only, **thin** or **marked with an
   unread run**, whose page
@@ -1924,7 +2034,8 @@ dependency on either side.
   it: a bare key teaches an agent nothing. Still outstanding: the coverage
   read's count of what was repaired. The prompt also names the other inputs
   this pass and its neighbours stage: `application.txt`, the very filing an
-  interim cell forecasts on; the `appendix`, `cert-reply`, `sg-invited-brief`,
+  interim cell forecasts on; the `appendix`, `cert-reply`, `brief-in-support`,
+  `sg-invited-brief`,
   `application-response` and `application-reply` kinds; the appendix-aware
   cut's `[pipeline note: …]` lines; and the contact scrub's
   `[contact detail withheld]` token with its four manifest keys
@@ -2080,6 +2191,98 @@ corpus row rather than off a poll.
   from the Court's own host, and their text lands in the access-gated corpus
   under the same no-republication posture as every other extraction
   ([data-sources.md](data-sources.md)).
+
+### Borrowed links below the Court's link window
+
+The Court's docket JSON names a filing's PDF only inside a window of recent
+Terms (`historical.document_floor_term`). Below it the docket still lists every
+entry and the Court still serves each PDF at the address it was posted under,
+but the JSON names no address, so the back-fill reads such a docket at a floor.
+CourtListener's Supreme Court collection kept the addresses: its
+`scotus-docket-entries/` endpoint serves each entry with its documents, each
+carrying the label the Clerk posted it under (`Petition`, `Main Document`,
+`Appendix`) and the Court's own URL.
+
+`backfill-documents --link-source courtlistener` is the back-fill run with
+those addresses **lent** to the docket (`pipeline/court_links.py`):
+
+- **What is borrowed.** The address and the label, and nothing else. A Court
+  entry with no link is paired with the upstream entry of the same date and
+  the same text (repeats on one day pair in docket order), and that entry's
+  documents are written into the Court entry's `Links` in the shape the Court
+  itself serves. An entry the Court already links is left as served. The
+  selector then reads the docket as it reads any other, so which filings are
+  taken, under which kinds and at which stage, is unchanged.
+- **Where the bytes come from.** The Court's host, always. An upstream address
+  is lent only when it is on `supremecourt.gov`, its `http://` form rewritten
+  to HTTPS, and only when its path is the `DocketPDF` folder of the docket it
+  is lent to, so an upstream row cannot point one docket at another's filing.
+  The path must be plain: an address with a query, a fragment, a `.` or `..`
+  segment, a backslash or an encoded dot or separator is not lent, since a
+  client would request it somewhere other than where its text places it. The
+  Court client refuses any other host besides, and a document whose label is
+  empty or longer than 200 characters is not lent. CourtListener's
+  stored copies and its extracted text are not read: a filing of these Terms
+  is fetched and extracted by the same code as a filing of any later Term.
+- **Its class.** The gap rows of `historical.link_source.terms` and no
+  others. Nearly all of them carry a floor stamp from a read of the Court's
+  JSON alone, which says nothing of what the link source holds, so a row
+  stamped before `readmit_floors_probed_before` is taken back as a candidate.
+  A floor stamped on or after that day stands, so the class drains by recovery
+  and by stamp as the plain mode's does. A link-mode run that writes is
+  refused before the cut-off. The cut-off is a date and not a record of which
+  mode stamped, and nothing keeps the plain mode off these Terms: a plain
+  apply on or after it stamps any of these rows it reads at a floor, which
+  hides the row from this mode until the cut-off is moved past that stamp.
+  The cut-off is therefore set to the day this mode first writes. A filing
+  made before electronic filing opened in November 2017 has an entry and no
+  document anywhere, and is such a floor.
+- **What it costs.** One request for the docket's upstream rows and one per
+  page of its entries (twenty a page), against the `document-links` lane of
+  the CourtListener budget; a consolidated member's lead docket costs the
+  same again. A number can name several upstream rows, of which one holds the
+  entries, so each is read and the entries pooled. A failed request, a spent
+  lane share, a response of an unexpected shape, a number naming more than
+  one page of upstream rows, a docket longer than `max_entry_pages` on one
+  row, and an answer holding no entry at all for a docket the Court lists
+  entries on are all the same reading: the link source did not answer, the
+  docket is a **loss** that keeps its place in the class, and nothing is
+  stamped. The class is walked in `case_id` order, so a docket that is a loss
+  on every run (one past the page cap) takes a place in every slice until the
+  cap is raised. Once the share is spent every later docket of the run is
+  that loss without a CourtListener request.
+- **Where the token is.** Reading CourtListener takes a token and the step
+  that parses a filing holds none. Under the split the mode has a step of its
+  own between the projection and the parse: `--worklist --lend-out` reads the
+  source for each item's docket and writes a **link book** (entry dates and
+  texts, document labels and addresses on the Court's host), fetching docket
+  JSON and no filing. The parse takes the book as `--links` and lends from it
+  with no credential; a docket the book does not hold is a loss. The lend
+  step, the parse and the writer each refuse a worklist whose Terms or
+  cut-off are not the configuration's.
+- **What is never a floor.** A floor is stamped only where the link source
+  answered and held no document for the wanted filing. Where it held one the
+  loan did not place, because the two sources word or date the entry
+  differently or because the document's address or label was refused, and
+  the selector then finds nothing to fetch, the docket is a loss that keeps
+  its place, counted with the docket errors.
+- **Where it runs.** `run-repair`'s `document-backfill` pass with the
+  `link-source` option ([data-pipeline.md](data-pipeline.md), *Maintenance
+  passes*): the projection walks this class, the `handoff-lend` job reads the
+  link source and writes the book, the parse lends from it, and the writer's
+  witness re-reads this class. A development checkout runs it as a dry run,
+  which reads the corpus and both upstreams and writes nothing. A writing run
+  goes through the split only: the plain mode refuses `--apply` with the
+  mode, except as the `--max-cases 0` witness re-read, which builds no
+  link-source client, so no one process holds the token, parses filings and
+  writes the corpus.
+- **What it reports.** The pass's own ledger with a `link source:` line (ahead
+  of the ledger, except on the `--plan-out` parse, where it follows the
+  parse's own counts; the lend step prints it too): dockets asked for,
+  CourtListener requests made, entries lent, upstream entries holding a
+  document that matched no link-less Court entry (the two sources disagreeing
+  on a date or a text), upstream documents withheld, and dockets the source
+  could not answer for.
 
 ### Contract for the re-cut pass
 

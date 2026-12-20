@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.15,
+    "notes": "The choice of finality date determined whether Green could obtain collateral review. Its broader reach depends on defendants pursuing separate certiorari petitions after consolidated appeals, with the filing falling between the competing deadlines. The petition identified no appellate conflict, and the denial left the question open."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9618983753342887,
+  "case_id": "scotus/9026000531",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.002524559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002524559999143361,
+    "total": 0.002524559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:05:38.050654Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 21 forward run preceded the December 7 disposition. All eight logged calls have captured results. The queries cover local filings, the arrival snapshot, the statpack and output preparation. The rationale treats the response as still pending and discusses the 2023 denials as procedural history. Nothing indicates access to the disposition of No. 26-531.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 4 distribution set the petition for the December 4 conference. The next entry was the December 7 denial, and the outcome counts one distribution.",
+        "claim": "The Court will deny certiorari after one conference, most likely in late 2026 or early 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The United States filed its waiver on October 29. The docket proceeds directly from waiver to distribution to denial.",
+        "claim": "The Solicitor General will waive the response, and the Court will proceed without calling for one.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation, and the outcome records a null CVSG date.",
+        "claim": "The Court will proceed without inviting the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition and selected no question for review.",
+        "claim": "A grant would most likely bring plenary review of the finality question, with the COA issue left as a vehicle question.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The order entry reads \u201cPetition DENIED.\u201d It records no separate writing, and the outcome records no noted dissent.",
+        "claim": "The denial will draw no public dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261021T211131Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:05:38.050654Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

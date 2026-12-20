@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000458",
+  "run_id": "20261216T154332Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-brief-response-disposition",
+      "message": "Executed post-resolution lookups (CourtListener opinion search, websearch MCP, and web_fetch on supremecourt.gov/opinions/26pdf/26a458_4gd5.pdf) for the December 15, 2026 detached dissent noted on the docket before re-verifying the staged-record-only rule for predicted_reasoning_quality. Disregarded the external PDF text and settled every predicted_reasoning_review claim strictly against the staged outcome.json and record/snapshots/2026-12-16.json."
+    }
+  ]
+}

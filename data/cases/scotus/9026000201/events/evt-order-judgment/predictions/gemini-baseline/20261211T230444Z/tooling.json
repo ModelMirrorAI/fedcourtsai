@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Provisioned cert-stage filings (petition, combined BIOs, cert reply) and Fifth Circuit decision below",
+    "Provisioned related-docket snapshots showing consolidated grant in 26-199 and non-grant of cross-petitions 26-332 and 26-335",
+    "CourtListener full-text combined opinions for FCC v. Consumers' Research (606 U.S. 656) and Kennedy v. Braidwood Management (606 U.S. 748) plus prior stay order in 24A287",
+    "statpack.md merits disturbed table and per-Justice merits votes tables",
+    "fedcourts query for checking merits_judgment coding and related docket statuses"
+  ],
+  "gaps": [
+    "CourtListener cluster 10760271 (Oklahoma v. United States, 163 F.4th 294 (6th Cir. 2025)) carried metadata and an opening snippet but no full opinion text",
+    "A per-Justice historical authorship/separate-writing baseline table in statpack.md alongside the per-Justice vote table would help calibrate majority-author and separate-writers priors directly"
+  ],
+  "notes": "Brief HTTP 429 burst throttling on CourtListener search resolved within seconds; local MCP document caching allowed zero-throttle chunk reads of 606 U.S. 656 and 606 U.S. 748."
+}

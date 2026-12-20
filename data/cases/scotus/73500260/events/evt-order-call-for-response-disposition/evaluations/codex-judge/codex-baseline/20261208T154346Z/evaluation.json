@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "The federal-forum question reaches businesses facing enforcement across state lines. The petitioners\u2019 reply reports nearly $47.3 million in penalties and restitution. The panel relied in part on these lenders\u2019 prior litigation, and the denial left its nonprecedential judgment in place."
+  },
+  "brier_score": 0.0324,
+  "brier_skill_score": -10.942288162799876,
+  "case_id": "scotus/73500260",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": -0.029686952085034614
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.018,
+          "Barrett": 0.004,
+          "Gorsuch": 0.022,
+          "Jackson": 0.006,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.002,
+          "Sotomayor": 0.006,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.029686952085034614,
+    "total": -0.029686952085034614
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:11:55.460677Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on October 29. The log shows reads of the July baseline and petition, a corpus query for earlier grants, and searches for the 2013 Sprint decision. The three web calls are unobserved and can be assessed only from their queries. The CourtListener citation lookup was throttled. Neither the logged queries nor the reasoning indicates exposure to this petition\u2019s December 7 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.94,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Pennsylvania filed its opposition November 2. The December 7 entry records only the denial, and the outcome records no noted dissent.",
+        "claim": "The Court will deny after receiving the requested response, without a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The November 16 reply was followed by one distribution for the December 4 conference. The next docket entry is the December 7 denial. The outcome records two distributions overall.",
+        "claim": "There will be one further distribution after briefing, followed by denial without a series of post-conference relists.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows no invitation, and the outcome records no CVSG date.",
+        "claim": "The Court will probably proceed without seeking the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial ended this petition without a grant, a remand or a decision on the proposed merits ground.",
+        "claim": "A grant would most likely bring plenary review limited to the interstate-federalism question under Younger, with a companion-driven remand the principal summary alternative.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:11:55.460677Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

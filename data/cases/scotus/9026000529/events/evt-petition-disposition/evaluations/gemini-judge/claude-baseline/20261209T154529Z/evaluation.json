@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:86f2abefec9e0321c5007631d1abc7bf17ab2188b12eda8f922d31c9905f9d14",
+  "big_case": {
+    "evaluator_score": 0.06,
+    "notes": "Routine fact-bound military criminal certiorari denial under 28 U.S.C. \u00a7 1259(3) after CAAF declined review of an unpublished NMCCA opinion affirming a court-martial murder conviction. While the individual stakes (life without parole) are severe, the petition raised no circuit or military-civilian rule split, drew zero amicus support and a Solicitor General waiver without a response call or relist, and was denied without noted dissent on its first conference list."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9906304112425067,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.006,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:07:11.259473Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode run executed on 2026-11-14, over three weeks before the 2026-12-07 certiorari denial. retrieval_log.json (9 calls; result_capture_coverage 1.0) shows only local reads of the prompt, schemas, provisioned case files, statpack, and generic corpus queries, with no CourtListener or web searches and no access to data/qp-topics or post-resolution data.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', actual_granted=0, and resolved_at='2026-12-07'; the 2026-12-07 docket snapshot records 'Petition DENIED' on December 7, 2026.",
+        "claim": "The Court will deny certiorari on the December 7, 2026 order list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count=1, and the 2026-12-07 docket snapshot records disposal after the first conference with no response call or redistribution.",
+        "claim": "There will be no further distribution and no call for a response from the Solicitor General before the December 4 conference (~4% chance), so the petition will be disposed of at its first conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null, and no CVSG appears on the 2026-12-07 docket snapshot.",
+        "claim": "There will be no CVSG because the United States is the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, so the conditional grant scenario did not occur.",
+        "claim": "Conditional on any grant, the Court would take the single question presented as written, with plenary review somewhat likelier than summary vacatur (roughly 65/35) and a GVR unlikely for lack of an intervening decision.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial=false, votes=[], and writing_roles=null; the 2026-12-07 snapshot shows an unadorned 'Petition DENIED' entry.",
+        "claim": "The denial will be unsigned and without any noted dissent or separate statement from any Justice.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261114T011216Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:07:11.259473Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051654687623410474,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

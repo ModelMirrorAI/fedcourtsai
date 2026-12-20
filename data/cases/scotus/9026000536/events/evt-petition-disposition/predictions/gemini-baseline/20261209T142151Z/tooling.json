@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000536",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, get_endpoint_item, read_document)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Provisioned context.json with frozen cert_anchor and cert_amicus_line reference rates",
+    "Full provisioned petition.txt, decision-below.txt, and appendix.txt (including the rehearing en banc order in Appendix E)",
+    "CourtListener RECAP docket-entries and recap-documents endpoints for checking whether the underlying district-court preliminary injunction had proceeded to final judgment and whether the parallel 11th Circuit appeal had been decided"
+  ],
+  "gaps": [
+    "lower-court-docket.txt reported 'dissent noted: none in the entries read' for CA8 No. 24-2810 because the Eighth Circuit lists judges voting to grant rehearing en banc inside the order PDF rather than in the PACER docket-entry text (Appendix E at 117a supplied the five dissenting judges)",
+    "Keyword or caption search flag on fedcourts query (e.g., --q or --party) to locate related statutory-topic SCOTUS petitions directly inside corpus.db"
+  ],
+  "notes": "Provisioned inputs and MCP RECAP lookups worked smoothly together."
+}

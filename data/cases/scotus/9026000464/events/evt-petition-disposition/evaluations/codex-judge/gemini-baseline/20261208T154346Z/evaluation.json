@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:ee2644959f1b1c8b09295bb1139e97ba360028d975e5741c04ade0e4edff8469",
+  "big_case": {
+    "evaluator_score": 0.13,
+    "notes": "How bidders may rely on government soil data matters across federal construction projects. This roughly $3.95 million claim turned on what bidders could infer about one canal bank, and the panel applied the existing reasonable-contractor standard. The denial established no new procurement rule."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9906575232212576,
+  "case_id": "scotus/9026000464",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.28,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0005,
+          "Barrett": 0.0001,
+          "Gorsuch": 0.0008,
+          "Jackson": 0.0002,
+          "Kagan": 0.0001,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0004,
+          "Thomas": 0.0008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:17:07.409096Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 15 forward log records a fetch of this petition\u2019s official docket. Its outcome_only marker establishes the call succeeded, but the returned page was not captured. The candidate describes the November 10 distribution for a future conference. The staged docket independently dates the denial to December 7. The other queries concern earlier cases and general procurement law.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 10 entry sets the December 4 conference. The next docket entry is the December 7 denial.",
+        "claim": "The Court will deny certiorari on the Monday order list after its first scheduled conference, expected December 7.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No response request or rescheduling appears between the waiver and the denial. The outcome records one distribution.",
+        "claim": "The Court will act on the waiver without a response request, rescheduling or another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG date. The only government filing on the docket is the Acting Secretary\u2019s November 2 waiver.",
+        "claim": "The Court will issue no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial left the proposed scope and route of review untested.",
+        "claim": "If review is granted, it will most likely be plenary and confined to a narrowed Question 2 about the absence of a boring at the failure site.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 docket entry reads \u201cPetition DENIED.\u201d The outcome records noted_dissent_from_denial as false, which covers both a noted dissent and a statement respecting denial.",
+        "claim": "The Court will issue an unsigned denial without a separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261115T141636Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:17:07.409096Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

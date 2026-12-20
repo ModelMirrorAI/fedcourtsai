@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000141",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["related/ companion snapshot", "query --docket-number for the companion's current distribution count", "frozen cert_anchor in context.json"],
+  "gaps": ["decision-below.txt and the en banc dissent were not provisioned", "the companion's petition/QP text was not staged", "no base-rate cut for petitions with an SG-petitioner companion or for true relists after a sat conference"],
+  "notes": "The related 26-142 snapshot lagged this docket's by one entry (no Dec 11 redistribution yet)."
+}

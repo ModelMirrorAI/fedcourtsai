@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.4,
+    "notes": "The FAA question recurs in consumer credit agreements. The American Bankers Association\u2019s filing illustrates the lenders\u2019 stake, and enforceability affects whether borrowers can pursue class litigation. The unpublished decision applied Maryland law to one change-of-terms provision. Dismissal left the asserted circuit conflict unresolved."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.3589705012938027,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0036869520850346155
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.88,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.001,
+          "Gorsuch": 0.006,
+          "Jackson": 0.002,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0036869520850346155,
+    "total": -0.0036869520850346155
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:48:43.828928Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on October 29, 2026. The outcome-only log shows a lookup for companion No. 25-34. The candidate reports seeing that petition\u2019s May 7 dismissal and setting it aside. Genesis\u2019s joint stipulation and dismissal came in December. Neither the queries nor the analysis shows retrieval of Genesis\u2019s outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.4,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The October 29, 2025 distribution was the only one. The later docket entries extend the response deadline and then record a stipulation and dismissal, with no opposition or reply.",
+        "claim": "The most likely path is a winter 2026 redistribution after Ford files his opposition and Genesis replies.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 2, 2026 joint stipulation invoked Rule 46.1. The December 10 dismissal came with the distribution count still at one.",
+        "claim": "The parties could stipulate to dismissal under Rule 46 before the petition is distributed again.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation, and the outcome records no CVSG date.",
+        "claim": "The Court will forgo a call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The concluding docket entry reads \u201cPetition Dismissed - Rule 46.\u201d Ford never filed the anticipated opposition.",
+        "claim": "The Court will deny certiorari after receiving Ford\u2019s opposition.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:48:43.828928Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

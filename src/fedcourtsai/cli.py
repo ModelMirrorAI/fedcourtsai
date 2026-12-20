@@ -61,6 +61,8 @@ from . import (
     cert_backtest,
     claude_auth,
     cleanup,
+    contest,
+    contest_reconcile,
     contexts_due,
     corpus,
     corpus_check,
@@ -76,6 +78,7 @@ from . import (
     mcp,
     merits_backtest,
     merits_calibration,
+    merits_cuts,
     metrics_refresh,
     off_ledger_spend,
     performance_history,
@@ -176,6 +179,7 @@ from .collect import (
     ThrottleRollup,
     assert_board_within_jail,
     assert_cleanup_within_jail,
+    assert_contest_within_jail,
     assert_labels_within_jail,
     assert_refresh_within_jail,
     assert_updates_within_jail,
@@ -191,6 +195,7 @@ from .collect import (
 from .config import (
     CorpusBackend,
     FrontierCheckConfig,
+    HistoricalConfig,
     LiveConfig,
     PredictScope,
     Settings,
@@ -265,6 +270,7 @@ from .integrity import (
     leakage_record,
 )
 from .leaderboard import (
+    MeritsCutsInput,
     big_case_agreement,
     boundary_sides,
     build_leaderboard,
@@ -274,6 +280,7 @@ from .leaderboard import (
     entry_name,
     evaluator_agreement,
     leaderboard_set_aside_sensitivity,
+    merits_forecasts,
     set_aside_record,
     skill_components,
     vote_scores,
@@ -416,14 +423,29 @@ from .pipeline.cert_signals import (
 )
 from .pipeline.claims import score_claims
 from .pipeline.counsel import COUNSEL_RULES
+from .pipeline.court_links import (
+    LINK_SOURCE_COURTLISTENER,
+    BookLinks,
+    CourtListenerLinks,
+    LendingTally,
+    LinkBook,
+    LinkLendingClient,
+    LinkSource,
+    RecordingLinks,
+)
 from .pipeline.coverage_verdict import CoverageVerdict, coverage_verdict, load_acknowledged
 from .pipeline.coverage_verdict import latch as latch_coverage_alarm
 from .pipeline.coverage_verdict import render_markdown as render_coverage_markdown
+from .pipeline.decision_below_reread import reread_decision_below
 from .pipeline.decision_dates import converge_decision_dates
 from .pipeline.decision_record import backfill_decision_record, decision_census
 from .pipeline.discover import discover_cases
 from .pipeline.distribution_rederive import rederive_distribution_counts
-from .pipeline.document_backfill import DocumentBackfillResult, backfill_documents
+from .pipeline.document_backfill import (
+    DocumentBackfillResult,
+    LinkSourceClass,
+    backfill_documents,
+)
 from .pipeline.document_backfill_split import (
     BackfillPlan,
     BackfillWorklist,
@@ -431,6 +453,7 @@ from .pipeline.document_backfill_split import (
     backfill_worklist,
     dry_run_ledger,
     plan_backfill_worklist,
+    read_worklist_dockets,
 )
 from .pipeline.document_recut import (
     SCOPE_ALL_LIVE as RECUT_SCOPE_ALL_LIVE,
@@ -659,6 +682,7 @@ from .schemas import (
     ClaimScoreBlock,
     ClaimScoreBoard,
     ConferenceBucket,
+    ContestForecast,
     CorpusServiceRequests,
     CorpusValidation,
     CountedConferenceTotal,
@@ -682,6 +706,7 @@ from .schemas import (
     MeasuredSpendWindow,
     MeritsBacktest,
     MeritsBacktestDispatch,
+    MeritsCutsFit,
     MissReview,
     ModelUsage,
     Moment,
@@ -3041,11 +3066,11 @@ def unlatch_overselected_cmd(
     sticky latch is additive, so petitions latched under the old caps stay
     latched and keep earning cells the shipped envelope never budgeted. This
     recomputes each pending conference cohort's selection from scratch under the
-    current config (same scorer, same carve-outs, reserve=0 so the clear is
-    never widened) and clears the latch on pending petitions the recomputation
-    would not pick — decided rows, interim applications, and never-distributed
-    petitions are untouched, and a committed prediction on a cleared case stays
-    committed — and still graded: the evaluate matrix never applies the
+    current config (same scorer, same carve-outs, same capacity) and clears the
+    latch on pending petitions the recomputation would not pick — decided
+    rows, interim applications, and never-distributed petitions are untouched,
+    and a committed prediction on a cleared case stays committed — and still
+    graded: the evaluate matrix never applies the
     salience skip. Deliberate maintainer surface, never scheduled: run
     `dedupe-live-rows --apply` first (a merge takes the latch stickily from
     either twin), dry-run by default, run where the corpus is pulled,
@@ -7426,6 +7451,60 @@ def alignment_side_codes_cmd(
     typer.echo(f"alignment-side-codes: {added} code(s) added, {len(merged.entries)} in all")
 
 
+@app.command("merits-cuts")
+def merits_cuts_cmd(
+    grant_term: Annotated[
+        int,
+        typer.Option("--grant-term", help="The October Term the case was granted in."),
+    ],
+    forecast_term: Annotated[
+        int | None,
+        typer.Option(
+            "--forecast-term",
+            help="The October Term the forecast is made in. Default: the grant Term.",
+        ),
+    ] = None,
+) -> None:
+    """Print the merits reference lines' pools for one grant Term, read-only.
+
+    Reads the committed `metrics/merits-cuts.json` (`merits_cuts.py`, rule
+    `merits-cuts-v1`; no corpus) and pools each class of the two cuts, the
+    court below and the United States' side of the caption, as a case granted
+    in `--grant-term` and forecast in `--forecast-term` would: judgments of
+    grant Terms strictly before the first, handed down in a Term strictly
+    before the second, inside `salience.base_rate_lookback_terms`. Each row
+    carries the class's parsed and disturbed counts, its rate, the unsplit
+    rate over the same judgments, and whether the class meets the rule's
+    minimum; below it the line forecasts the unsplit rate. Prints
+    `{"rule": ..., "min_parsed": ..., "grant_term": ..., "forecast_term": ...,
+    "pools": ...}` JSON to stdout. Exits 1 if the fit is absent or unreadable.
+    """
+    settings = get_settings()
+    fit = _read_best_effort(settings.metrics_root / "merits-cuts.json", MeritsCutsFit)
+    if fit is None:
+        typer.echo("merits-cuts: no readable metrics/merits-cuts.json.", err=True)
+        raise typer.Exit(code=1)
+    made = forecast_term if forecast_term is not None else grant_term
+    rows = merits_cuts.pools(
+        fit,
+        grant_term=grant_term,
+        forecast_term=made,
+        lookback_terms=load_salience_config(settings.config_root).base_rate_lookback_terms,
+    )
+    typer.echo(
+        json.dumps(
+            {
+                "rule": fit.rule,
+                "min_parsed": fit.min_parsed,
+                "grant_term": grant_term,
+                "forecast_term": made,
+                "pools": [row.model_dump(mode="json") for row in rows],
+            },
+            indent=2,
+        )
+    )
+
+
 @app.command("amicus-line-fit")
 def amicus_line_fit_cmd(
     before_term: Annotated[
@@ -8623,7 +8702,7 @@ def arrival_cut_ledger_cmd(
 
 
 @app.command("backfill-documents")
-def backfill_documents_cmd(
+def backfill_documents_cmd(  # noqa: PLR0913, PLR0917 - each a documented flag
     apply: Annotated[
         bool,
         typer.Option(
@@ -8692,6 +8771,36 @@ def backfill_documents_cmd(
             help="The projection's own worklist, which the plan must account for exactly.",
         ),
     ] = None,
+    link_source: Annotated[
+        str | None,
+        typer.Option(
+            "--link-source",
+            help="Run the link-source mode: walk the gap rows of the Terms "
+            "`historical.link_source` lists, whose docket JSON names no document "
+            "address, and borrow each docket's addresses from this source "
+            "(`courtlistener`) before selection. Every document is still fetched from "
+            "the Court's host. Goes on the plain mode and on --emit-worklist; the "
+            "lend step, the parse and the writer read the mode off the worklist.",
+        ),
+    ] = None,
+    lend_out: Annotated[
+        Path | None,
+        typer.Option(
+            "--lend-out",
+            help="The link-source mode's lend step, with --worklist: read the link "
+            "source for each item's docket and write the link book the parse lends "
+            "from. The one step of the split that holds the link source's token; it "
+            "fetches docket JSON and no filing.",
+        ),
+    ] = None,
+    links: Annotated[
+        Path | None,
+        typer.Option(
+            "--links",
+            help="The link book the lend step wrote, which the parse of a link-source "
+            "worklist lends from. The parse holds no token.",
+        ),
+    ] = None,
 ) -> None:
     """Provision the queued cases that hold a document gap, a slice at a time.
 
@@ -8756,21 +8865,55 @@ def backfill_documents_cmd(
     fetches with no corpus and no credential: alone the dry run, with
     `--plan-out` the apply's) and `--from-plan --bind-worklist --apply` (the
     writer). The plain mode with `--max-cases 0` is the writer's witness re-read.
+
+    `--link-source courtlistener` runs the same pass over a different class:
+    the gap rows of the Terms `historical.link_source.terms` lists, which sit
+    below the Court's link window, so the docket JSON lists each filing and
+    names no address for it. For those dockets the pass asks CourtListener's
+    Supreme Court entries for each document's address on the Court's host and
+    lends it to the docket before selection; the fetch, the extraction and the
+    write are the pass's own. A row whose floor was stamped before
+    `readmit_floors_probed_before` is taken back into this class, since that
+    floor was read without the link source; a floor this mode reads is stamped
+    and stands. The mode spends the `document-links` lane's CourtListener
+    share, and a docket the source could not answer for is a docket loss that
+    keeps its place. A run that lends prints a `link source:` line counting what
+    was asked for and lent.
+
+    Under the split the mode adds one step, because reading the link source
+    takes a token and the parse must hold none: `--worklist --lend-out` reads
+    the source for each item's docket and writes a **link book** (entry dates
+    and texts, document labels and addresses on the Court's host), fetching
+    docket JSON and no filing; the parse then takes that book as `--links` and
+    lends from it with no credential. `run-repair`'s `document-backfill` pass
+    runs the mode when dispatched with the `link-source` option.
     """
     # Taken before any other work, so the population walk this command opens with
     # is charged to the budget the caller sized.
     started = time.monotonic()
-    if worklist is not None or plan_out is not None:
-        if worklist is None:
-            _backfill_refuse("the parse takes --worklist (and, on an apply, --plan-out).")
-        if apply or max_cases is not None or emit_worklist or from_plan or bind_worklist:
+    if link_source is not None and link_source != LINK_SOURCE_COURTLISTENER:
+        _backfill_refuse(f"--link-source takes `{LINK_SOURCE_COURTLISTENER}`, not {link_source!r}.")
+    if worklist is not None or plan_out is not None or lend_out is not None or links is not None:
+        if (
+            apply
+            or max_cases is not None
+            or emit_worklist
+            or from_plan
+            or bind_worklist
+            or link_source is not None
+        ):
             _backfill_refuse(
-                "the parse takes --worklist, --plan-out and --deadline-seconds only; it "
-                "opens no corpus and writes none."
+                "the parse takes --worklist, --plan-out, --links and --deadline-seconds "
+                "only; it opens no corpus and writes none, and reads the link-source mode "
+                "off the worklist."
             )
-        _backfill_parse(started, worklist, plan_out, deadline_seconds=deadline_seconds)
+        _backfill_credential_free_steps(
+            started, worklist, plan_out, lend_out, links, deadline_seconds=deadline_seconds
+        )
         return
     if emit_worklist is not None or from_plan is not None or bind_worklist is not None:
+        if link_source is not None and emit_worklist is None:
+            _backfill_refuse("the writer reads the link-source mode off the worklist it binds.")
         _backfill_split(
             apply=apply,
             max_cases=_slice_bound(max_cases, command="backfill-documents"),
@@ -8778,6 +8921,7 @@ def backfill_documents_cmd(
             emit_worklist=emit_worklist,
             from_plan=from_plan,
             bind_worklist=bind_worklist,
+            link_source=link_source,
         )
         return
     settings = get_settings()
@@ -8790,6 +8934,18 @@ def backfill_documents_cmd(
         raise typer.Exit(code=2)
     max_cases = _slice_bound(max_cases, command="backfill-documents")
     deadline = _slice_deadline(started, deadline_seconds, command="backfill-documents")
+    cfg = load_historical_config(settings.config_root)
+    link_class = _backfill_link_class(link_source, cfg)
+    if apply:
+        _refuse_early_link_apply(link_class)
+        if link_class is not None and max_cases != 0:
+            # One process would hold the link source's token, parse the filings
+            # and write the corpus. The split keeps those in three steps.
+            _backfill_refuse(
+                "a link-source apply runs through the split (--emit-worklist, "
+                "--lend-out, --links, --from-plan); the plain mode takes it as a dry "
+                "run or as the --max-cases 0 witness re-read."
+            )
     db_path = corpus.corpus_db_path(settings.corpus_root)
     if not db_path.exists():
         typer.echo(
@@ -8798,7 +8954,6 @@ def backfill_documents_cmd(
             err=True,
         )
         raise typer.Exit(code=1)
-    cfg = load_historical_config(settings.config_root)
     if apply:
         # The pointer the back-fill is about to supersede — the corpus state the
         # ledger below describes. Under the split mode the durable write is the
@@ -8808,7 +8963,9 @@ def backfill_documents_cmd(
             typer.echo(f"pre-apply corpus pointer: {ref.read_text().strip()}", err=True)
     with (
         corpus.connect_maintenance(db_path, apply=apply) as conn,
-        SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client,
+        # The walk-only re-read takes an empty slice and reads no docket, so
+        # it lends from an empty book and builds no link-source client.
+        _backfill_lending_client(cfg, link_class, LinkBook() if max_cases == 0 else None) as client,
     ):
         result = backfill_documents(
             conn,
@@ -8818,7 +8975,9 @@ def backfill_documents_cmd(
             today=date.today(),
             max_cases=max_cases,
             deadline=deadline,
+            link_class=link_class,
         )
+    _echo_lending(client)
     _echo_backfill(result, str(db_path), apply=apply)
     if apply:
         _ensure_corpus_layout(db_path)
@@ -8919,16 +9078,182 @@ def _backfill_refuse(message: str) -> NoReturn:
     raise typer.Exit(code=2)
 
 
+def _backfill_link_class(link_source: str | None, cfg: HistoricalConfig) -> LinkSourceClass | None:
+    """The link-source mode's class as the config defines it, or ``None`` without the flag."""
+    if link_source is None:
+        return None
+    if not cfg.link_source.terms:
+        _backfill_refuse(
+            "--link-source needs the Terms it addresses: `historical.link_source.terms` "
+            "in tracking.yaml lists none."
+        )
+    return LinkSourceClass(
+        terms=frozenset(cfg.link_source.terms),
+        readmit_before=cfg.link_source.readmit_floors_probed_before,
+    )
+
+
+def _refuse_early_link_apply(link_class: LinkSourceClass | None) -> None:
+    """Refuse a link-source apply dated before the mode's floor cut-off.
+
+    A floor stamped before the cut-off is one the mode takes back, so an apply
+    on an earlier day would stamp floors that do not stand: the class could not
+    drain, and the apply's ledger would not match its own re-read.
+    """
+    cutoff = link_class.readmit_before if link_class is not None else None
+    if cutoff is not None and date.today() < cutoff:
+        _backfill_refuse(
+            f"a link-source apply runs on or after {cutoff.isoformat()} "
+            "(`historical.link_source.readmit_floors_probed_before`): a floor it "
+            "stamped before that day would not stand."
+        )
+
+
+def _worklist_link_class(
+    command: str, handed: BackfillWorklist, cfg: HistoricalConfig
+) -> LinkSourceClass | None:
+    """A worklist's link class, refused unless it is the one the config defines.
+
+    The worklist crosses a job boundary, and its Terms and cut-off decide which
+    standing floors a writer takes back, so they are held to the checked-out
+    config rather than taken on the file's word.
+    """
+    named = handed.link_class()
+    if named is None:
+        return None
+    if named != _backfill_link_class(LINK_SOURCE_COURTLISTENER, cfg):
+        typer.echo(
+            f"{command}: refusing the worklist — its link-source Terms or floor cut-off "
+            "are not `historical.link_source`'s",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    return named
+
+
+@contextmanager
+def _courtlistener_links(cfg: HistoricalConfig) -> Iterator[CourtListenerLinks]:
+    """The link source over the `document-links` lane's share of the account."""
+    with _client("document-links") as upstream:
+        yield CourtListenerLinks(upstream, max_entry_pages=cfg.link_source.max_entry_pages)
+
+
+@contextmanager
+def _backfill_lending_client(
+    cfg: HistoricalConfig, link_class: LinkSourceClass | None, book: LinkBook | None = None
+) -> Iterator[SupremeCourtClient]:
+    """The pass's Court client: the plain one, or one lending links for the mode's Terms.
+
+    With ``book`` the loan is read from the recorded book and no link-source
+    client is built, which is the parse's form: it holds no token.
+    """
+    if link_class is None:
+        with SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client:
+            yield client
+        return
+    with ExitStack() as stack:
+        source: LinkSource = (
+            BookLinks(book) if book is not None else stack.enter_context(_courtlistener_links(cfg))
+        )
+        yield stack.enter_context(
+            LinkLendingClient(
+                source, terms=sorted(link_class.terms), throttle_seconds=cfg.throttle_seconds
+            )
+        )
+
+
+def _backfill_credential_free_steps(
+    started: float,
+    worklist: Path | None,
+    plan_out: Path | None,
+    lend_out: Path | None,
+    links: Path | None,
+    *,
+    deadline_seconds: float | None,
+) -> None:
+    """The split's steps that open no corpus: the lend step, or the parse."""
+    if worklist is None:
+        _backfill_refuse(
+            "the parse takes --worklist (and, on an apply, --plan-out); the lend step "
+            "takes it with --lend-out."
+        )
+    if lend_out is not None:
+        if plan_out is not None or links is not None or deadline_seconds is not None:
+            _backfill_refuse("the lend step takes --worklist and --lend-out only.")
+        _backfill_lend(worklist, lend_out)
+        return
+    _backfill_parse(started, worklist, plan_out, links, deadline_seconds=deadline_seconds)
+
+
+def _backfill_lend(worklist_path: Path, lend_out: Path) -> None:
+    """The lend step: the worklist in, the link book out. JSON only; no filing is fetched."""
+    command = "backfill-documents"
+    cfg = load_historical_config(get_settings().config_root)
+    handed = _read_handoff_or_exit(command, worklist_path, BackfillWorklist)
+    link_class = _worklist_link_class(command, handed, cfg)
+    if link_class is None:
+        _backfill_refuse("the lend step takes a link-source worklist; this one names no source.")
+    try:
+        with _courtlistener_links(cfg) as upstream:
+            recorder = RecordingLinks(upstream)
+            with LinkLendingClient(
+                recorder, terms=sorted(link_class.terms), throttle_seconds=cfg.throttle_seconds
+            ) as client:
+                read_worklist_dockets(client, handed)
+                _echo_lending(client)
+                unasked = list(client.unasked)
+    except HandoffRefused as exc:
+        typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    book = recorder.book(unasked=unasked)
+    typer.echo(
+        f"backfill lend: {len(handed.items)} item(s); book holds {len(book.dockets)} "
+        f"docket(s) answered, {len(book.unavailable)} unanswered"
+    )
+    for number in book.unavailable:
+        typer.echo(f"  {number}: the link source did not answer")
+    write_handoff(lend_out, book)
+
+
+def _echo_lending(client: SupremeCourtClient) -> None:
+    """The link-source mode's own ledger line: what was asked for and what was lent."""
+    tally = getattr(client, "tally", None)
+    if not isinstance(tally, LendingTally):
+        return
+    typer.echo(
+        f"link source: asked for {tally.dockets_asked} docket(s) in "
+        f"{getattr(client, 'source_requests', 0)} link-source request(s); "
+        f"lent links to {tally.entries_lent} "
+        f"entr(ies) on {tally.dockets_lent} docket(s); {tally.unmatched} upstream "
+        f"entr(ies) with a document matched no link-less entry; "
+        f"{tally.withheld} upstream document(s) withheld; "
+        f"{tally.unavailable} docket(s) the source could not answer for"
+        + (" (request budget spent)" if getattr(client, "source_exhausted", False) else "")
+    )
+
+
 def _backfill_parse(
-    started: float, worklist_path: Path, plan_out: Path | None, *, deadline_seconds: float | None
+    started: float,
+    worklist_path: Path,
+    plan_out: Path | None,
+    links_path: Path | None = None,
+    *,
+    deadline_seconds: float | None,
 ) -> None:
     """The credential-free parse: the worklist in, the dry run's ledger or the plan out."""
     command = "backfill-documents"
     deadline = _slice_deadline(started, deadline_seconds, command=command)
     cfg = load_historical_config(get_settings().config_root)
     handed = _read_handoff_or_exit(command, worklist_path, BackfillWorklist)
+    link_class = _worklist_link_class(command, handed, cfg)
+    if (link_class is None) != (links_path is None):
+        _backfill_refuse(
+            "--links goes with a link-source worklist, and such a worklist needs it: the "
+            "parse lends from the lend step's book and reads no link source itself."
+        )
+    book = _read_handoff_or_exit(command, links_path, LinkBook) if links_path is not None else None
     try:
-        with SupremeCourtClient(throttle_seconds=cfg.throttle_seconds) as client:
+        with _backfill_lending_client(cfg, link_class, book) as client:
             if plan_out is None:
                 result = dry_run_ledger(
                     client,
@@ -8949,6 +9274,7 @@ def _backfill_parse(
         typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
         raise typer.Exit(code=1) from exc
     if plan_out is None:
+        _echo_lending(client)
         _echo_backfill(result, str(worklist_path), apply=False)
         return
     # Counts and identifiers only: the plan's text is the filings' own, and a
@@ -8980,6 +9306,7 @@ def _backfill_parse(
                 )
             )
     _echo_unreached(plan.unreached)
+    _echo_lending(client)
     write_handoff(plan_out, plan)
 
 
@@ -8991,6 +9318,7 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
     emit_worklist: Path | None,
     from_plan: Path | None,
     bind_worklist: Path | None,
+    link_source: str | None = None,
 ) -> None:
     """The split's projection and writer, run-repair's credential split for the back-fill.
 
@@ -9022,6 +9350,8 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
             "was cut for; the dry run is read whole in the parse (--worklist)."
         )
     settings = get_settings()
+    cfg = load_historical_config(settings.config_root)
+    link_class = _backfill_link_class(link_source, cfg)
     db_path = corpus.corpus_db_path(settings.corpus_root)
     if not db_path.exists():
         typer.echo(
@@ -9033,7 +9363,7 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
     if emit_worklist is not None:
         try:
             with corpus.connect_maintenance(db_path, apply=False) as conn:
-                handed, reading = backfill_worklist(conn, bound=max_cases)
+                handed, reading = backfill_worklist(conn, bound=max_cases, link_class=link_class)
         except HandoffRefused as exc:
             typer.echo(f"{command}: refusing the worklist — {exc}", err=True)
             raise typer.Exit(code=1) from exc
@@ -9066,10 +9396,10 @@ def _backfill_split(  # noqa: PLR0912, PLR0915 - keyword-only; one refusal per s
             err=True,
         )
         raise typer.Exit(code=1)
+    _refuse_early_link_apply(_worklist_link_class(command, bound, cfg))
     ref = db_path.parent / (db_path.name + ".ref")
     if ref.is_file():
         typer.echo(f"pre-apply corpus pointer: {ref.read_text().strip()}", err=True)
-    cfg = load_historical_config(settings.config_root)
     try:
         with corpus.connect_maintenance(db_path, apply=True) as conn:
             result = apply_backfill_plan(
@@ -9631,10 +9961,10 @@ def same_question_lists_cmd(
     serves every cell (`pipeline/same_question.py`). Writes the lists file
     `provision-snapshot --same-question-file` stages from, and echoes counts
     only. A merits-stage cell (`provision.carries_similar_question`) gets its
-    similar-question list of decided cases in the same file, cut the same way,
-    unless that list is held back (`provision.SIMILAR_QUESTION_WITHHELD`), as it
-    is: then none is built. A matrix that cannot be read exits 2, a missing
-    corpus 1.
+    similar-question list of decided cases in the same file, cut the same way
+    and read from the same month's index, unless that list is held back
+    (`provision.SIMILAR_QUESTION_WITHHELD`): then none is built. A matrix that
+    cannot be read exits 2, a missing corpus 1.
     """
     try:
         day = date.fromisoformat(today) if today else datetime.now(UTC).date()
@@ -9678,15 +10008,10 @@ def same_question_lists_cmd(
                 )
             )
         petitions = same_question.read_petitions(conn) if cells else []
-    frame = same_question.QuestionFrame(petitions)
-    lists = same_question.cell_lists(
-        frame, [cell for cell in cells if provision.carries_same_question(cell.event_id)]
-    )
-    lists = SameQuestionLists(
-        lists=lists.lists,
-        similar=same_question.similar_cell_lists(
-            frame, [cell for cell in cells if provision.carries_similar_question(cell.event_id)]
-        ),
+    lists = same_question.round_lists(
+        same_question.QuestionFrame(petitions),
+        [cell for cell in cells if provision.carries_same_question(cell.event_id)],
+        [cell for cell in cells if provision.carries_similar_question(cell.event_id)],
     )
     write_raw_json(out, lists.model_dump(mode="json"))
     listed = [item for item in lists.lists if item.petitions is not None]
@@ -11804,7 +12129,10 @@ def topic_cut_cmd(
     scope), the events scored under the process scope, and each predictor's
     forward, retrospective and procedural record by the board's own aggregate
     (:mod:`fedcourtsai.topic_cut`). A forecast whose case carries no label is
-    reported as ``unlabeled`` beside every topic, never dropped. Every cell
+    reported as ``unlabeled`` beside every topic, never dropped. A cert or
+    merits forecast whose petition carries only a ``qp-topic-v2`` label read
+    from its docket is reported in ``petition-dockets`` rows of their own,
+    apart from the question-presented rows and never added to them. Every cell
     carries its frame's coverage caveat verbatim.
 
     Nothing is scored on topic and no board conditions on it: there is no rank
@@ -11844,14 +12172,17 @@ def topic_cut_cmd(
     for moment in cut.moments:
         typer.echo(
             f"{moment.moment}: {moment.labeled_events}/{moment.forecast_events} "
-            "forecast events labeled"
+            f"forecast events labeled, {moment.docket_read_events} more read from the docket "
+            "(reported apart)"
         )
     typer.echo("")
-    typer.echo(f"{'moment':24s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}")
+    typer.echo(
+        f"{'moment':24s} {'frame':17s} {'topic':40s} {'events':>7s} {'cells':>6s} {'scored':>7s}"
+    )
     for cell in cut.cells:
         typer.echo(
-            f"{cell.moment:24s} {cell.topic:40s} {cell.forecast_events:7d} "
-            f"{cell.forecast_cells:6d} {cell.events_scored:7d}"
+            f"{cell.moment:24s} {cell.frame or '(none)':17s} {cell.topic:40s} "
+            f"{cell.forecast_events:7d} {cell.forecast_cells:6d} {cell.events_scored:7d}"
         )
 
 
@@ -11951,6 +12282,21 @@ def leaderboard(
     # complete vote record: what `mean_vote_accuracy` averages, counted as
     # `vote_cells_scored`.
     votes = vote_scores(over, settings.data_root)
+    # Each merits cell's scored prediction and outcome: what the mean-of-engines
+    # reference line on a merits stage block's paired figure is taken over.
+    merits = merits_forecasts(over, settings.data_root)
+    # The committed merits-cuts fit: the no-model reference lines beside it,
+    # pooled under the window the merits base rate is. Best-effort like the
+    # pack: no fit means no lines.
+    cuts_fit = _read_best_effort(settings.metrics_root / "merits-cuts.json", MeritsCutsFit)
+    cuts = (
+        MeritsCutsInput(
+            fit=cuts_fit,
+            lookback_terms=load_salience_config(settings.config_root).base_rate_lookback_terms,
+        )
+        if cuts_fit is not None
+        else None
+    )
     # Each cell's side of every harness boundary that admits it, by ancestry of
     # its `pipeline_sha` in this checkout (full history required); frozen builds
     # only, since only a pooled frozen figure lists the boundaries.
@@ -11973,6 +12319,8 @@ def leaderboard(
             superseded_gradings=run.superseded,
             facts=facts,
             vote_scores=votes,
+            merits=merits,
+            merits_cuts=cuts,
             cell_windows=run.cell_windows,
             boundaries=boundaries,
             provisioning=provisioning,
@@ -14814,6 +15162,13 @@ def statpack(
     per-Term risk set cut on the cert-stage amicus count, which provisioning
     freezes a cert cell's reference forecast from. The empty fit when the
     corpus is absent.
+
+    And ``merits-cuts.json``: the merits reference lines' fit
+    (`merits_cuts.py`), the merits section's parsed judgments counted per
+    grant Term, decision Term and class under two cuts, with every
+    merits-opening docket's classes. A separate file the statpack model
+    carries nothing of; no cell is handed it. The empty fit when the corpus is
+    absent.
     """
     settings = get_settings()
     db_path = corpus.corpus_db_path(settings.corpus_root)
@@ -14842,9 +15197,19 @@ def statpack(
     else:
         fit = amicus_line.build_fit(())
     write_json(fit_dest, fit)
+    # The merits reference lines' fit, from the same corpus: the leaderboard
+    # reads it, and the statpack carries none of it.
+    cuts_dest = json_dest.parent / "merits-cuts.json"
+    if db_path.exists():
+        with corpus.connect_readonly(db_path, backend=settings.corpus_backend) as conn:
+            cuts = merits_cuts.build_fit(corpus.iter_rows(conn, court="scotus"))
+    else:
+        cuts = merits_cuts.build_fit(())
+    write_json(cuts_dest, cuts)
     typer.echo(
         f"statpack: {pack.corpus_rows} case(s), {len(pack.sections)} section(s) "
-        f"-> {json_dest}, {md_dest}; amicus-line fit {len(fit.cells)} risk set(s) -> {fit_dest}"
+        f"-> {json_dest}, {md_dest}; amicus-line fit {len(fit.cells)} risk set(s) -> {fit_dest}; "
+        f"merits-cuts fit {len(cuts.cells)} cell(s) over {len(cuts.cases)} docket(s) -> {cuts_dest}"
     )
 
 
@@ -14879,6 +15244,18 @@ def docket(
             "is an error).",
         ),
     ] = None,
+    qp_topics_petition_dockets_path: Annotated[
+        Path | None,
+        typer.Option(
+            "--qp-topics-petition-dockets",
+            exists=True,
+            help="Docket-read petition topic labels artifact backing the topic cut of "
+            "petitions with no stored questions (default: "
+            "<data_root>/qp-topics/qp-topics-petition-dockets.json, silently absent until a "
+            "docket-only petition labeler run lands; naming one that does not exist is an "
+            "error).",
+        ),
+    ] = None,
 ) -> None:
     """Roll the corpus into the court-facing docket pack at ``metrics/docket.{json,md}``.
 
@@ -14900,8 +15277,11 @@ def docket(
     agreement and always carrying the coverage caveat of ``docs/qp-topic.md``;
     with none there, the document names the missing distribution among its gaps
     instead. The emergency-application topic cut renders on the same terms from
-    the ``qp-topic-v1`` application labels artifact, and a stage-by-stage topic
-    mix (cert, merits, interim) summarizes whichever cuts render. The
+    the ``qp-topic-v1`` application labels artifact, and the topic cut of
+    petitions with no stored questions from the ``qp-topic-v2`` docket-read
+    labels artifact, as a cut of its own that shares no row with the
+    question-presented cut. A stage-by-stage topic mix (cert, merits,
+    cert-docket-only, interim) summarizes whichever cuts render. The
     **default** paths are allowed to be absent — that is the standing state until
     a labeler run lands — while a path named on the command line is checked, so a
     typo cannot quietly publish the pack without its cut.
@@ -14916,10 +15296,16 @@ def docket(
         if qp_topics_applications_path is not None
         else qp_topics.application_labels_path(settings.data_root)
     )
+    petition_docket_labels = (
+        qp_topics_petition_dockets_path
+        if qp_topics_petition_dockets_path is not None
+        else qp_topics.petition_docket_labels_path(settings.data_root)
+    )
     pack = analytics.build_docket_pack(
         corpus_db_path=db_path,
         qp_topics_path=labels,
         qp_topics_applications_path=application_labels,
+        qp_topics_petition_dockets_path=petition_docket_labels,
     )
     json_dest = out if out is not None else settings.metrics_root / "docket.json"
     md_dest = markdown_out if markdown_out is not None else settings.metrics_root / "docket.md"
@@ -18139,13 +18525,14 @@ def contexts_due_cmd(
         bool, typer.Option("--json", help="Print the due paths as a JSON list instead.")
     ] = False,
 ) -> None:
-    """Say whether a promotion owes the gate's admin-read ``contexts`` stage.
+    """Name what a promotion changes that the optional ``contexts`` stage judges against.
 
-    Due when the batch (the three-dot diff of ``--at`` over ``--main-ref``)
-    changes anything the stage judges settings against: a workflow, the gate
-    script, the required-check, ruleset or environment judgments, or the configs
-    they read (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Advisory and
-    never failing: it prints the verdict and exits 0, and exits 1 only when git
+    The stage is never owed. The paths named are those in the batch (the
+    three-dot diff of ``--at`` over ``--main-ref``) that change anything the
+    stage judges settings against: a workflow, the gate script, the
+    required-check, ruleset or environment judgments, or the configs they read
+    (:data:`fedcourtsai.contexts_due.CONTEXTS_SENSITIVE`). Informational and
+    never failing: it prints the line and exits 0, and exits 1 only when git
     cannot read the diff. Reads git alone, so the caller fetches ``--main-ref``
     first.
     """
@@ -19961,6 +20348,242 @@ def daily_digest(
         typer.echo(body, nl=False)
 
 
+@app.command("contest-forecast")
+def contest_forecast(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Output path (default: <data_root>/contest/<contest>/contest-forecast.json)."
+        ),
+    ] = None,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Print the forecast and its changes; write nothing.")
+    ] = False,
+    note_out: Annotated[
+        Path | None,
+        typer.Option(
+            help="Also write the refresh note as Markdown: the numbers that changed, the "
+            "numbers to enter by hand, and participation against the eligibility floor."
+        ),
+    ] = None,
+) -> None:
+    """Build a contest's forecast: one probability per mapped, reviewed question.
+
+    A separate product from the canonical ledger (``fedcourtsai.contest``): each
+    number is the unweighted mean, across the SCOTUS predictors holding one, of
+    each predictor's P(Yes), which is its newest committed merits-stage
+    forecast of the mapped case carried through P(Yes) on each side of the
+    judgment: 1 and 0 by the mapped side on a ``clean`` match, that forecast's
+    committed reconciliation on an ``approximate`` one (rule
+    ``contest-mean-v2``). A question whose mapping is unreviewed or reviewed as
+    ``match: none``, whose case has a merits outcome, that fewer than two
+    predictors forecast, or whose ``approximate`` match lacks a current
+    reconciliation for any predictor (``contest-reconcile`` writes them) is
+    listed with its status and no number.
+
+    Committed files only and offline: it reads ``config/contest.yaml``,
+    ``config/predictors.yaml``, ``data/cases/``, the contest's committed
+    reconciliations and the reconciliation prompt, nothing from the contest
+    site, and stamps no clock, so a rebuild over unchanged files reproduces
+    the file byte for byte. Prints one line per question, with what a reviewer
+    checks before entering it (the match, the number the mapped side alone
+    would give, the inputs' judgment labels, a blend
+    of moments, a disclosed forecast exposure), then one line per number that
+    differs from the file already at the output path, which is the note a
+    refresh carries. Exits 2 on a contest the config does not name and 1 on a
+    reviewed mapping naming a case the ledger does not hold.
+
+    ``--note-out`` writes the same changes as Markdown with two more blocks read
+    off the mapping's hand-kept ``entries``: each committed number that is not
+    the one last entered on the contest site, and how many launched questions
+    hold an entry against the 80% an eligible entrant forecasts. Where the
+    contest's ``questions_read_on`` is set it also lists the pending merits
+    cases no question asks about, newest first, marking those opened since
+    that day: where to look on the contest site for a newly launched question. It is written
+    under ``--dry-run`` too.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(f"contest-forecast: no contest {contest_id!r} in config/contest.yaml.", err=True)
+        raise typer.Exit(code=2)
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    try:
+        forecast = contest.build_contest_forecast(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            reconciliations=contest.read_reconciliations(settings.data_root, contest_id),
+            prompt=_contest_reconcile_prompt("contest-forecast"),
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-forecast: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    dest = out or contest.forecast_path(settings.data_root, contest_id)
+    previous = read_model(dest, ContestForecast) if dest.is_file() else None
+    for row in forecast.questions:
+        number = f"{row.percent_yes}% yes" if row.percent_yes is not None else "no entry"
+        checks = [f"match {row.match}"] if row.match is not None else []
+        if row.percent_yes is not None and row.percent_yes != row.percent_yes_on_the_binary:
+            checks.append(f"{row.percent_yes_on_the_binary}% on the mapped side alone")
+        if row.inputs:
+            checks.append("judgments " + "/".join(str(item.judgment) for item in row.inputs))
+        if row.mixed_moments:
+            checks.append("mixed moments")
+        if any(item.forecast_exposure for item in row.inputs):
+            checks.append("forecast exposure disclosed")
+        typer.echo(
+            f"{row.question_id}: {row.status}, {number}, {len(row.inputs)} predictor(s)"
+            + "".join(f", {check}" for check in checks)
+        )
+    changes = contest.forecast_changes(previous, forecast)
+    typer.echo(f"contest-forecast: {len(changes)} number(s) changed")
+    for line in changes:
+        typer.echo(f"  {line}")
+    if note_out is not None:
+        unasked = contest.unasked_merits_cases(found[0], data_root=settings.data_root)
+        write_text(note_out, contest.refresh_note(found[0], previous, forecast, unasked=unasked))
+    if dry_run:
+        return
+    write_json(dest, forecast)
+    typer.echo(f"contest-forecast: wrote {dest}")
+
+
+def _contest_reconcile_prompt(command: str) -> bytes:
+    if not contest.RECONCILE_PROMPT_PATH.is_file():
+        typer.echo(
+            f"{command}: prompt {contest.RECONCILE_PROMPT_PATH} not found (run from the repo root)",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    return contest.RECONCILE_PROMPT_PATH.read_bytes()
+
+
+@app.command("contest-reconcile")
+def contest_reconcile_command(
+    contest_id: Annotated[
+        str, typer.Option("--contest", help="The contest's id in config/contest.yaml.")
+    ],
+    dry_run: Annotated[
+        bool,
+        typer.Option("--dry-run", help="Print the readings owed; call nothing, write nothing."),
+    ] = False,
+    report: Annotated[
+        Path | None, typer.Option(help="Also write the plan or the run's result as Markdown.")
+    ] = None,
+    budget_minutes: Annotated[
+        float,
+        typer.Option(help="Stop starting calls after this long and defer the rest (0: no limit)."),
+    ] = 0.0,
+) -> None:
+    """Read each forecast behind a contest's ``approximate`` questions against their wording.
+
+    The model half of the contest forecast (``fedcourtsai.contest_reconcile``).
+    A reading is owed for each predictor's newest merits forecast of each
+    reviewed ``approximate`` question that would carry a number, unless the
+    contest's committed ``contest-reconciliations.json`` already holds a
+    reconciliation or a refusal made from the same prompt, model, question row
+    and forecast documents. Each owed reading is one Messages API request with
+    no tools, carrying the prompt (``.github/prompts/contest-reconcile.md``),
+    the question row and that one forecast; the response is P(Yes) given the
+    judgment disturbed and given it undisturbed, with a short rationale. A
+    response is written as a reconciliation only if it ended normally, is the
+    JSON object asked for, makes Yes strictly likelier on the reviewed side,
+    and its rationale is one plain paragraph with no markup or credential
+    shape. Any other response is written as a refusal with its reason code, so
+    the request is not repeated until an input changes and its question waits
+    for a person; a response refused for its shape alone (not the object asked
+    for, or a rationale off the contract) is asked for once more before its
+    refusal stands. A call that failed outright is written nowhere and is owed
+    again next run. A run makes at most the contest's ``reconciler.max_calls``
+    calls and starts none after ``--budget-minutes``.
+
+    Rewrites the file with the current rows and the new ones, dropping any
+    that answer no forecast the numbers rest on today. ``contest-forecast``
+    then builds the numbers offline. ``--dry-run`` lists what is owed without a
+    credential. Exits 2 on an unknown contest, a missing prompt or no
+    credential, and 1 on a reviewed mapping naming a case the ledger does not
+    hold or when any call failed, after writing the rest.
+    """
+    settings = get_settings()
+    found = [c for c in contest.load_contests(settings.config_root) if c.id == contest_id]
+    if not found:
+        typer.echo(
+            f"contest-reconcile: no contest {contest_id!r} in config/contest.yaml.", err=True
+        )
+        raise typer.Exit(code=2)
+    prompt = _contest_reconcile_prompt("contest-reconcile")
+    predictors = [
+        p.id
+        for p in predictors_for(settings.config_root / "predictors.yaml", SCOTUS_POPULATION_KEY)
+    ]
+    committed = contest.read_reconciliations(settings.data_root, contest_id)
+    try:
+        current, refused, owed = contest_reconcile.owed_requests(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+        )
+    except contest.ContestMappingError as exc:
+        typer.echo(f"contest-reconcile: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if dry_run:
+        body = contest_reconcile.render_plan(found[0], len(current) + len(refused), owed)
+        typer.echo(body, nl=False)
+        if report is not None:
+            write_text(report, body)
+        return
+    credential: claude_auth.ClaudeCredential = claude_auth.ApiKey("")
+    if owed:
+        # Nothing owed makes no call, so only an owing run needs a sign-in.
+        try:
+            signed_in = claude_auth.from_environment()
+        except claude_auth.ClaudeAuthError as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=2) from exc
+        if signed_in is None:
+            typer.echo(
+                f"neither {claude_auth.KEY_ENV} nor {claude_auth.RULE_ENV} is set; "
+                "nothing to call the API with",
+                err=True,
+            )
+            raise typer.Exit(code=2)
+        credential = signed_in
+    deadline = time.monotonic() + budget_minutes * 60 if budget_minutes > 0 else None
+    with httpx.Client(timeout=httpx.Timeout(300.0, connect=10.0)) as client:
+        outcome = contest_reconcile.reconcile(
+            found[0],
+            data_root=settings.data_root,
+            predictors=predictors,
+            prompt=prompt,
+            committed=committed,
+            client=client,
+            credential=credential,
+            may_continue=lambda: deadline is None or time.monotonic() < deadline,
+        )
+    body = contest_reconcile.render_outcome(found[0], outcome)
+    typer.echo(body, nl=False)
+    if report is not None:
+        write_text(report, body)
+    dest = contest.reconciliations_path(settings.data_root, contest_id)
+    result = outcome.reconciliations
+    # No file is created to say there is nothing; one that exists is kept in
+    # step, emptied rather than deleted when every row has gone stale.
+    if result != committed and (result.reconciliations or result.refusals or committed is not None):
+        write_json(dest, result)
+        typer.echo(f"contest-reconcile: wrote {dest}")
+    if outcome.failed:
+        raise typer.Exit(code=1)
+
+
 @app.command("export-schemas")
 def export_schemas(
     out: Annotated[Path, typer.Argument(help="Output directory for JSON Schemas.")] = Path(
@@ -20637,6 +21260,10 @@ def watchlist_refresh_cmd(
     }
     recorded: list[AiCaseActivityEntry] = []
     became: list[AiCaseAvailableEntry] = []
+    # The hand-recorded state entries the watchlist carries for the first time,
+    # recorded before any request: they are read from the checkout alone.
+    first_seen = ai_activity.record_state_entries(settings.data_root, watchlist, today)
+    typer.echo(f"watchlist-refresh: {first_seen} state register entries first seen")
 
     def record(done: watchlist_refresh.Refreshed) -> None:
         # Recorded docket by docket, as each write lands: an entry the corpus
@@ -21097,6 +21724,103 @@ def enrich_decision_below_command(
         typer.echo(
             f"  stopped: {report.stopped} ({len(report.deferred)} case(s) deferred)", err=True
         )
+
+
+@app.command("reread-decision-below")
+def reread_decision_below_command(
+    case: Annotated[
+        list[str] | None,
+        typer.Option(
+            "--case",
+            help="A corpus case id (scotus/<docket_id>) whose stored decision below the "
+            "fill should read again; repeat for more.",
+        ),
+    ] = None,
+    apply: Annotated[
+        bool,
+        typer.Option("--apply", help="Clear the stamps; omit for a dry-run plan."),
+    ] = False,
+    max_changes: Annotated[
+        int | None,
+        typer.Option(
+            "--max-changes",
+            help="Blast-radius bound: refuse to clear more stamps than this. "
+            "Required with --apply.",
+        ),
+        # No default: the dry run is where the number comes from.
+    ] = None,
+) -> None:
+    """Clear the decision-below fill's stamp on named cases, so the fill walks them again.
+
+    A stored `decision-below` or `lower-court-docket` row is a reading as of
+    the case's `decision_below_attempted_at` stamp, and the fill
+    (`enrich-decision-below`) walks a stamped case again only once the stamp is
+    30 days old. Where the reader has changed and a stored reading is known to
+    be wrong, this pass clears the stamp of each named case, and the fill
+    takes it as never attempted: a forecast or salience-selected case within
+    a window or two, any other when the rotation reaches it. The walk stores
+    what the reader now produces and removes no row. It makes no CourtListener
+    request and writes no document (`pipeline.decision_below_reread`).
+
+    Prints one line a named case with its state — `clear` (its stamp is
+    cleared), `unstamped` (nothing to clear), `not_walked` (the rotation no
+    longer takes it: cert denied, merits decided, or a court the fill does not
+    join; left as it is) or `missing` (no such row) — then the
+    `DecisionBelowRereadResult` as JSON. `--apply` requires an explicit
+    `--max-changes` and refuses above it. Idempotent until the fill stamps a
+    case again: a dry run straight after an apply reports `total_changes = 0`.
+    Run where the corpus is pulled (`run-repair`'s `decision-below-reread`
+    pass in production; a dev checkout serves the dry run). Exits 1 when the
+    corpus is absent, the apply is refused, or the case list is malformed or
+    empty.
+    """
+    settings = get_settings()
+    wanted = [value.strip() for value in case or [] if value.strip()]
+    if not wanted:
+        typer.echo("reread-decision-below: name at least one case with --case", err=True)
+        raise typer.Exit(code=1)
+    try:
+        case_ids = corpus_seed.parse_case_ids(wanted)
+    except corpus_seed.SeedSliceError as exc:
+        typer.echo(f"reread-decision-below: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    if apply and max_changes is None:
+        typer.echo(
+            "reread-decision-below: --apply requires an explicit --max-changes. "
+            "Read the dry run first and pass the total_changes you are approving.",
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    db_path = corpus.corpus_db_path(settings.corpus_root)
+    if not db_path.exists():
+        typer.echo(
+            f"the corpus database is missing at {db_path}; provision it (fedcourts corpus-pull) "
+            "before clearing fill stamps.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    with corpus.connect_maintenance(db_path, apply=apply) as conn:
+        result = reread_decision_below(conn, case_ids, apply=apply, max_changes=max_changes)
+    verb = "refused to clear" if result.refused else ("cleared" if apply else "would clear")
+    typer.echo(
+        f"reread-decision-below ({'applied' if apply else 'dry-run'}): {len(result.cases)} "
+        f"named case(s); {verb} {result.total_changes} stamp(s)"
+    )
+    for named in result.cases:
+        typer.echo(
+            f"  {named.state} {named.case_id} ({named.docket_number or 'no row'}), "
+            f"stamp {named.attempted_at or 'none'}"
+        )
+    typer.echo(result.model_dump_json())
+    if result.refused:
+        typer.echo(
+            f"reread-decision-below: refusing to clear {result.total_changes} stamp(s) "
+            f"(--max-changes {max_changes}). Nothing was written.",
+            err=True,
+        )
+        raise typer.Exit(code=1)
+    if apply:
+        _ensure_corpus_layout(db_path)
 
 
 @app.command("enrich-sg-briefs")
@@ -23676,7 +24400,7 @@ def build_index_cmd(
 
 
 #: The whole `query` interface, for an invocation that guessed a different one.
-#: `{dispositions}` / `{eras}` are filled from the live vocabularies at print
+#: `{dispositions}` / `{eras}` / `{judgments}` are filled from the live vocabularies at print
 #: time, so the tokens it offers are the ones the filters accept.
 _QUERY_INTERFACE_HELP = """\
 The `fedcourts query` interface, in full:
@@ -23696,6 +24420,12 @@ Filters — every one optional, none of them positional:
   --citation TEXT        repeatable, e.g. '597 U.S. 1' — this case's own
                          parallel cite, not a cases-citing-it search
   --disposition TEXT     one realized outcome label, listed below
+  --merits-judgment TEXT rows the Court decided on the merits: one judgment
+                         label, listed below, or 'any'; newest judgment
+                         first. Add --disposition granted to leave the
+                         summary dispositions (GVRs) out
+  --case-name TEXT       with --merits-judgment: keep the judged rows whose
+                         caption contains this text, e.g. a party's name
   --era TEXT             one decade token, listed below
   --decided-before CLOCK a bare four-digit October-Term year (2025) sets the
                          TERM bar: priors whose best-known year precedes it.
@@ -23709,9 +24439,11 @@ Filters — every one optional, none of them positional:
                          environment sets this, so leave it alone
   --include-open, --include-applications, --full   take no value
 
-The two closed vocabularies:
+The three closed vocabularies:
   --disposition
 {dispositions}
+  --merits-judgment
+{judgments}
   --era
 {eras}
 
@@ -23886,6 +24618,7 @@ def _query_interface_help() -> str:
 
     return _QUERY_INTERFACE_HELP.format(
         dispositions=block(d.value for d in Disposition),
+        judgments=block(corpus.merits_judgment_tokens()),
         eras=block(corpus.era_tokens()),
     )
 
@@ -23923,18 +24656,6 @@ class _TeachingQueryCommand(TyperCommand):
         try:
             return super().parse_args(ctx, args)
         except UsageError as exc:
-            # A near-miss suggestion is drawn from every option the command
-            # accepts, hidden ones included, so a flag left out of `--help`
-            # would be named here to exactly the caller it is hidden from.
-            possibilities = getattr(exc, "possibilities", None)
-            if possibilities:
-                hidden = {
-                    opt
-                    for param in self.params
-                    if getattr(param, "hidden", False)
-                    for opt in (*param.opts, *param.secondary_opts)
-                }
-                exc.possibilities = [name for name in possibilities if name not in hidden]  # type: ignore[attr-defined]
             raise UsageError(
                 f"{exc.format_message()}\n\n{_query_interface_help()}", ctx=exc.ctx
             ) from exc
@@ -23943,14 +24664,8 @@ class _TeachingQueryCommand(TyperCommand):
 def _merits_filters_or_exit(merits_judgment: str, case_name: str) -> tuple[str | None, str | None]:
     """The two merits filters as the query takes them, or a usage exit.
 
-    ``--merits-judgment`` and ``--case-name`` are accepted and not offered:
-    they are hidden from ``--help``, absent from the interface text a usage
-    error prints, and unnamed in the command's docstring (which is its help).
-    A filter a cell is told about changes what a registered process retrieves,
-    so these are offered when a prompt names them, under that prompt's own
-    registration. Hence a bad value is refused with the filter's own
-    vocabulary rather than with the interface text, which would explain
-    nothing about a flag it does not list.
+    A bad value is refused with the filter's own vocabulary and one line,
+    which says more about it than the whole interface text would.
     """
     if merits_judgment and merits_judgment not in corpus.merits_judgment_tokens():
         choices = ", ".join(corpus.merits_judgment_tokens())
@@ -24010,7 +24725,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     merits_judgment: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Restrict to rows carrying a merits judgment: one judgment "
             "label (reversed, vacated, affirmed, ...) or 'any'. Ranks by the "
             "judgment's date, newest first. Add --disposition granted to leave "
@@ -24021,7 +24735,6 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     case_name: Annotated[
         str,
         typer.Option(
-            hidden=True,
             help="Keep the judged rows whose caption contains this text, "
             "case-insensitively — a known-case lookup by a party's name. "
             "Needs --merits-judgment (use 'any').",
@@ -24083,6 +24796,9 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     extension resolves so fast that recency would put them ahead of the
     petitions a cert cell asked for. A substantive application — a stay, an
     injunction — is kept either way, being the interim predict scope.
+    ``--merits-judgment`` reads this Court's own merits decisions by how they
+    came out, newest first, and ``--case-name`` with it narrows them to a
+    caption.
     Prints one compact JSON row per line, ranked, with
     ``opinion_text`` omitted unless ``--full``.
     Reads the pulled file, the blob in place on the remote with
@@ -24097,7 +24813,7 @@ def query(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to the query fil
     Defects, and what a filter costs to serve, still get fixed.
     """
     settings = get_settings()
-    # The two closed vocabularies are judged before the corpus is looked for:
+    # The closed vocabularies are judged before the corpus is looked for:
     # a caller who spelled a filter wrong needs the interface back whatever the
     # state of the blob, and "no corpus here" would send them to `corpus-pull`
     # for a failure the pull cannot fix.
@@ -24779,8 +25495,9 @@ def _read_related(
 ) -> tuple[provision.RelatedRead, ...]:
     """The related dockets of the payload a cell was placed on.
 
-    Those it links as ``Vide``, then those sharing one of its VIDED
-    filings (:func:`provision.read_vided`). A read of its own, taken after the
+    Those it links as ``Vide``, then those an order consolidates it with by
+    number (:func:`vide_links.consolidated_docket_numbers`), then those sharing
+    one of its VIDED filings (:func:`provision.read_vided`). A read of its own, taken after the
     cell's gates and placement, so a refused cell spends nothing on companions
     and the links and briefs are the placed payload's. Each kind resolves
     through the corpus index in one scan. Under the casestore backend, which
@@ -24791,8 +25508,10 @@ def _read_related(
     VIDED companion the index could not find has no row to record.
     """
     numbers = vide_links.vide_docket_numbers(payload)
+    consolidated = vide_links.consolidated_docket_numbers(payload, linked=numbers)
+    by_number = (*numbers, *consolidated)
     keys = vided.vided_keys(payload) or []
-    if not numbers and not keys:
+    if not by_number and not keys:
         return ()
     if backend == "casestore":
         source = _casestore_source()
@@ -24806,8 +25525,8 @@ def _read_related(
             try:
                 with corpus.connect_readonly(db_path, backend=choice) as conn:
                     found = (
-                        corpus.live_scotus_case_ids_by_docket_numbers(conn, numbers)
-                        if numbers
+                        corpus.live_scotus_case_ids_by_docket_numbers(conn, by_number)
+                        if by_number
                         else {}
                     )
                     companions = corpus.vided_companions(conn, keys, own_case=case) if keys else []
@@ -24815,34 +25534,58 @@ def _read_related(
                     return found, companions
             except (OSError, corpus_ranged.RangedBackendError):
                 typer.echo(
-                    "::warning::Vide links recorded unresolved and VIDED companions "
-                    "unread: the corpus index did not answer from the casestore path",
+                    "::warning::linked and consolidated dockets recorded unresolved and "
+                    "VIDED companions unread: the corpus index did not answer from the "
+                    "casestore path",
                     err=True,
                 )
                 return None, None
 
         found, companions = index_read()
-        return provision.read_related(
-            numbers, own_case=case, resolve=lambda _wanted: found, snapshot=source.latest_snapshot
-        ) + provision.read_vided(
-            keys,
-            own_case=case,
-            linked=numbers,
-            find=lambda _wanted: companions,
-            snapshot=source.latest_snapshot,
+        return (
+            provision.read_related(
+                numbers,
+                own_case=case,
+                resolve=lambda _wanted: found,
+                snapshot=source.latest_snapshot,
+            )
+            + provision.read_related(
+                consolidated,
+                own_case=case,
+                resolve=lambda _wanted: found,
+                snapshot=source.latest_snapshot,
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
+            + provision.read_vided(
+                keys,
+                own_case=case,
+                linked=by_number,
+                find=lambda _wanted: companions,
+                snapshot=source.latest_snapshot,
+            )
         )
     with corpus.connect_readonly(db_path, backend=backend) as conn:
-        reads = provision.read_related(
-            numbers,
-            own_case=case,
-            resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
-            snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
-        ) + provision.read_vided(
-            keys,
-            own_case=case,
-            linked=numbers,
-            find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case),
-            snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+        reads = (
+            provision.read_related(
+                numbers,
+                own_case=case,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+            )
+            + provision.read_related(
+                consolidated,
+                own_case=case,
+                resolve=lambda wanted: corpus.live_scotus_case_ids_by_docket_numbers(conn, wanted),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+                relation=vide_links.CONSOLIDATED_RELATION,
+            )
+            + provision.read_vided(
+                keys,
+                own_case=case,
+                linked=by_number,
+                find=lambda wanted: corpus.vided_companions(conn, wanted, own_case=case),
+                snapshot=lambda linked: corpus.latest_snapshot(conn, linked),
+            )
         )
         _echo_read_stats(conn)
     return reads
@@ -25249,8 +25992,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
         Path | None,
         typer.Option(
             help="The round's same-question lists (`fedcourts same-question-lists`); a "
-            "forward cert cell's own list is staged as record/same-question.json once "
-            "the list is no longer held back.",
+            "forward cert cell's own list is staged as record/same-question.json and a "
+            "forward merits cell's as record/similar-questions.json, unless held back.",
         ),
     ] = None,
     corpus_backend: CorpusBackendOption = "",
@@ -25512,6 +26255,8 @@ def provision_snapshot(  # noqa: PLR0913 - a CLI entrypoint; options map 1:1 to 
             (
                 item.docket_number
                 if item.relation == vide_links.VIDE_RELATION
+                else f"{item.docket_number} [{item.relation}]"
+                if item.shared is None
                 else f"{item.docket_number} [{item.relation} x{item.shared}]"
             )
             + ("" if item.payload is not None else f" ({item.reason})")
@@ -26223,7 +26968,9 @@ def provision_blinded_predictions_cmd(
     becomes the alias, ``engine`` and ``model`` become null, ``process_version``
     is dropped, and every staged byte (the prose, ``retrieval.md``, and the
     captured transcript's strings) is scrubbed of predictor ids, evaluator ids,
-    and engine/model names — and writes the alias map to ``--map-dir``.
+    engine/model names, an engine's cell account, a tool name that spells out
+    an engine's vendor, and a serialized ``provider`` value — and writes the
+    alias map to ``--map-dir``.
     ``usage.json``, ``tooling.json``, and ``flags.json`` are not staged at all.
     ``record/`` is gitignored, so the masked copies never reach the ledger, and
     the map is written to ``--map-dir`` — outside the case tree, because the
@@ -30574,11 +31321,14 @@ _SPEND_BASIS_CAVEATS: dict[str, list[str]] = {
         + "purposes. "
         + "The ~+20% level gap to the 410-cell pre-freeze ledger is an UPPER "
         + "BOUND on any level effect, not a measurement of one.",
-        "The codex row is a PROJECTION, not a measurement of gpt-6.2-astra: "
+        "The codex row is a PROJECTION, not a measurement of gpt-6.3-astra: "
         + "the gpt-6.1-sol cells (266 predictions) re-priced token for token at "
-        + "Astra's rate, four times Sol's, come to a mean of about $2.08, and "
-        + "the row's $3.00 is their 90th percentile rounded up. It holds only "
-        + "if Astra spends tokens as Sol did. The gemini row prices gemini-4-carbon from its "
+        + "Astra's rate (6.3's is 6.2's), four times Sol's, come to a mean of "
+        + "about $2.08, and "
+        + "the row's $3.00 is their 90th percentile rounded up. It is not "
+        + "re-anchored on gpt-6.2-astra's own recorded predictions (150, a mean "
+        + "of about $1.45), and gpt-6.3-astra has none. "
+        + "The gemini row prices gemini-4-carbon from its "
         + "measured cells (41 predictions, about $2.64 each at the introductory "
         + "$2/$10) doubled for the $4/$20 rate in force from 2026-12-01 and "
         + "rounded up, so until then it projects about twice the measured cost. "
@@ -30595,8 +31345,10 @@ _SPEND_BASIS_CAVEATS: dict[str, list[str]] = {
         + "cert-stage, so the anchor is stage-narrow either way. The codex "
         + "row does not use that anchor either: it is the 90th percentile, "
         + "rounded up, of gpt-6.1-sol's grading runs (83) "
-        + "re-priced at gpt-6.2-astra's rate, four times Sol's, whose mean is "
-        + "about $1.78; no Astra grading is measured. The gemini "
+        + "re-priced at gpt-6.3-astra's rate, four times Sol's, whose mean is "
+        + "about $1.78. It is not re-anchored on gpt-6.2-astra's own recorded "
+        + "gradings (84, a mean of about $1.22), and no gpt-6.3-astra grading "
+        + "is measured. The gemini "
         + "row does not use that anchor: it prices gemini-4-carbon's measured "
         + "grading runs (41, about $1.97 each at the introductory $2/$10, "
         + "mostly cert-stage) doubled for the $4/$20 rate in force from "
@@ -33448,6 +34200,28 @@ def assert_board_paths_cmd(
         typer.echo(f"::error::{exc}", err=True)
         raise typer.Exit(code=1) from exc
     typer.echo(f"board jail OK ({len(changes)} change(s))")
+
+
+@app.command("assert-contest-paths")
+def assert_contest_paths_cmd(
+    name_status_file: Annotated[
+        Path, typer.Option(help="File holding `git diff --name-status` output to check.")
+    ],
+) -> None:
+    """Enforce the contest forecast's path jail; exit non-zero on any violation.
+
+    The contest-forecast PR merges unattended, so its diff is bounded instead:
+    `data/contest/<contest>/contest-forecast.json`, written, and nothing else.
+    CI runs this as a required status check on the PR, independently of the
+    workflow that produced the branch.
+    """
+    changes = parse_name_status(name_status_file.read_text())
+    try:
+        assert_contest_within_jail(changes)
+    except PathJailError as exc:
+        typer.echo(f"::error::{exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"contest jail OK ({len(changes)} change(s))")
 
 
 @app.command("assert-update-paths")

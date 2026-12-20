@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73279966",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided snapshot's ProceedingsandOrder list, which settled the relist and no-dissent claims",
+    "Blinded staging with retrieval_log.json per candidate"
+  ],
+  "gaps": [
+    "A compact, description-free view of evaluation.schema.json; the full schema is too large to read in one pass"
+  ],
+  "notes": "Cert cell with a clear denial; nothing beyond the staged record was needed."
+}

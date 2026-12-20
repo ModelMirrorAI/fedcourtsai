@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Major statutory and separation-of-powers dispute over executive-branch vacancy management under the Federal Vacancies Reform Act (5 U.S.C. 3345(a)(1), 3347(a)) and DOJ delegation statutes (28 U.S.C. 509, 510, 515), testing post-vacancy first-assistant appointments and full-duty delegations used across multiple U.S. Attorney's Offices and ~1,200 PAS offices nationwide. Although filed as a hold petition behind United States v. Jackson (No. 26-304), the Court declined a mere hold and granted consolidated plenary review, elevating a politically prominent clash over grand-jury subpoenas to the New York State Attorney General into a marquee OT2026 executive-power argument."
+  },
+  "brier_score": 0.36,
+  "brier_skill_score": -4.050234710743802,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.4,
+        "score": -0.28871618437175983
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.9,
+        "score": -0.689447292305736
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.9781634766774958,
+    "total": -0.9781634766774958
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:32:01.688469Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed 2026-09-27, over two months before the 2026-12-11 grant order, with 1.00 result-capture coverage. External lookups (fedcourts query on 2020s GVRs and CourtListener lookups of pre-petition CA2, CA3, CA9, and OLC opinions, latest retrieved_doc_date 2026-09-04) surfaced no post-resolution or outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.15,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "On December 11, 2026, the Court acted on No. 26-348 and No. 26-304 simultaneously rather than holding No. 26-348 for a later merits decision in Jackson (2026-12-12 snapshot; outcome.json resolved_at='2026-12-11').",
+        "claim": "The Court will honor the Solicitor General's hold request and take no action on No. 26-348 until United States v. Jackson (No. 26-304) is resolved.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No. 26-348 was neither denied nor held for a Term-end clean-up GVR; it received an immediate plenary grant on December 11, 2026 (outcome.json actual_disposition='granted', disposition_route='plenary').",
+        "claim": "Terminal disposition will be either a clean-up GVR in late June or early October 2027 (if the government wins Jackson) or denial (the modal outcome, either upon a Jackson denial or a government loss in Jackson).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Court chose the exact ~1-in-20 branch: granting plenary certiorari in both No. 26-348 and No. 26-304, consolidating them, and allotting one hour for oral argument (2026-12-12 snapshot; outcome.json disposition_route='plenary').",
+        "claim": "A plenary grant of No. 26-348 consolidated with Jackson is unlikely (roughly one in twenty), and conditional on any grant the summary GVR route is overwhelmingly likely (about nine in ten).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 order in the staged docket snapshot expressly states: 'The petition for a writ of certiorari in No. 26-304 is GRANTED.' (2026-12-12 snapshot).",
+        "claim": "The lead petition in United States v. Jackson (No. 26-304) is likely to be granted (around 70-75 percent).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:32:01.688469Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

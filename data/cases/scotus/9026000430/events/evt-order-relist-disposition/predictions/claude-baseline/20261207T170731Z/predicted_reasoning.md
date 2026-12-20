@@ -1,0 +1,9 @@
+# Forecast — No. 26-430 (cross-petition, HISA rulemaking question)
+
+- **State forecast from**: two distributions on the docket (12/4/2026 and 12/11/2026 conferences); no CVSG; three amicus briefs.
+- **Disposition**: The Court will grant the government's and the Authority's petitions (Nos. 26-201, 26-199) on the enforcement-provisions question, most likely at or shortly after the December 11 conference. It will **not** set this cross-petition for plenary review: the likeliest paths are a denial on the same order list as the lead grant, or a hold until the lead case is decided followed by a denial. Probability of any grant (plenary or GVR): 0.27.
+- **Further distribution**: slightly better than even (0.55) that the petition is distributed at least once more — either a second relist in January while the Court sorts vehicles among the six HISA petitions (including *Oklahoma*, No. 25-1325), or a redistribution after a hold. At most one or two more before a lead grant.
+- **CVSG**: none. The United States is already a respondent and has filed its views.
+- **Question presented, if taken**: the Court would not take the petitioners' "contemporaneous revise or reject" formulation as written; it would fold the rulemaking issue into a general question whether HISA violates the private nondelegation doctrine, probably via a grant of this petition and/or Texas's (26-335) consolidated with the lead cases.
+- **Summary route**: conditional on a grant, about 0.28 that it is a cert-order disposition — a GVR in light of the Court's eventual merits decision in the lead HISA cases after a hold — rather than plenary review alongside them.
+- **Separate writing**: if denied, no dissent or statement is expected (0.07); if one appears it would come from Justice Gorsuch or Justice Thomas, who dissented in *Consumers' Research*.

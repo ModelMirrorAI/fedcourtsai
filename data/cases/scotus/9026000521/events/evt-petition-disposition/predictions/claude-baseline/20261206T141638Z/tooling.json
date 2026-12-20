@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000521",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["cert_anchor and cert_amicus_line in context.json", "provisioned petition, BIO and reply text"],
+  "gaps": ["A lower-court posture cut (summary writ denial / unreported order below) would be a useful base-rate conditioner", "query has no topic filter for SCOTUS rows, so subject-matched priors are not retrievable"],
+  "notes": "First query failed on an era token; the usage message was clear."
+}

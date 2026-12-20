@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000630",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "websearch (calls refused)",
+    "official Supreme Court and DOJ pages",
+    "fedcourts pdf-text"
+  ],
+  "helpful": [
+    "Frozen federal-petitioner base rate",
+    "Number-specific corpus lookup for the lead case",
+    "The Supreme Court's question-presented sheet confirmed the exact overlap."
+  ],
+  "gaps": [
+    "No party filing was staged on this paper-only docket. The DOJ brief index supplied no matching petition."
+  ]
+}

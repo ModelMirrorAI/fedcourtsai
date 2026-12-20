@@ -1,0 +1,7 @@
+- Consulted the committed `metrics/statpack.md` for modern petitions, the Fifth Circuit, and the paid-petition relist, CVSG and amicus tables. Checked the prior-Term private-petitioner floor under sal-v9 and sal-v10 in `metrics/statpack.json`.
+- `uv run fedcourts query --help` returned the available filters.
+- `uv run fedcourts query --court scotus --citation '581 U.S. 101' --limit 2` returned no row and reported sparse citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 26-518 --limit 1` returned the *Trump v. Clinton* petition cited by NexPoint. The row last polled November 30 showed one distribution and no recorded disposition. `ranged corpus reads: 17 GET(s), 4456448 byte(s)`
+- `uv run fedcourts query --court scotus --docket-number 15-1406 --limit 1` returned one historical docket row with no caption or opinion. `ranged corpus reads: 767 GET(s), 200998912 byte(s)`
+- CourtListener MCP `search` for a Supreme Court opinion named Goodyear, docket 15-1406, filed April 17–19, 2017, returned *Goodyear Tire & Rubber Co. v. Haeger*, opinion 4160985, filed April 18.
+- CourtListener MCP `search_document` for “exceptional cases” in opinion 4160985 returned the discussion of estimates, fee categories, and circumstances in which the misconduct causes all fees from a particular point in the suit. [Goodyear opinion](https://www.supremecourt.gov/opinions/16pdf/15-1406_db8e.pdf)

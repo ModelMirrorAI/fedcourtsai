@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txed/75274491",
+  "run_id": "20261208T014323Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "mcp__courtlistener__call_endpoint",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full extracted plain_text of the 146-page Complaint in record/snapshots/2026-12-08.json",
+    "google_web_search for Fifth Circuit Section 1404(a) transfer precedent (In re Google, No. 25-40788) and related AI-minor litigation"
+  ],
+  "gaps": [
+    "CourtListener MCP server returned HTTP 429 daily rate-limit exhaustion (1400/day) on the first lookup"
+  ],
+  "notes": "Because the action was filed December 1, 2026 and carries only the Complaint (Dkt. 1) and summons entry (Dkt. 2), the provisioned snapshot held the entire factual and pleading record needed for forecasting."
+}

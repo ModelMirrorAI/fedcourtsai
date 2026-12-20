@@ -1,0 +1,10 @@
+- `uv run fedcourts paths --court scotus --docket 9026000489 --event evt-order-call-for-response-disposition --role predictor` resolved the case, corpus and event paths.
+- `uv run fedcourts query --help` returned the available filters.
+- `uv run fedcourts query --court scotus --docket-number 20-1029 --limit 1` returned the docket record for *City of Austin v. Reagan National Advertising*. The reported transfer was `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- Read the modern cert, originating circuit, paid relist, CVSG, amicus, Term and sal-v10 band tables in `metrics/statpack.md`.
+- CourtListener MCP opinion search for case name `Camp Hill` in `ca3` during 2024 returned the May 9 decision and an opening excerpt. [Camp Hill, 101 F.4th 266](https://www.courtlistener.com/opinion/9500798/camp-hill-borough-republican-association-v-borough-of-camp-hill/)
+- CourtListener MCP opinion search for case name `Norton Outdoor` in `ca6` during 2024 returned the April 19 decision and an opening excerpt. [Norton Outdoor, 99 F.4th 840](https://www.courtlistener.com/opinion/9495192/norton-outdoor-advert-inc-v-village-of-st-bernard-ohio/)
+- CourtListener MCP `search_document` for “defined by what it is not” in opinion 11558453 (*Camp Hill*) returned “No text is available for this document.”
+- CourtListener MCP `search_document` for “must then go further” in opinion 11635927 (*Norton Outdoor*) returned the same unavailable-text message.
+- Repeated the 2024 Third Circuit opinion search for `Camp Hill` with the phrase “Holiday Decorations.” It returned the same opinion and opening excerpt.
+- Repeated the 2024 Sixth Circuit opinion search for `Norton Outdoor` with the phrase “public-service exemption.” It returned the same opinion and opening excerpt.

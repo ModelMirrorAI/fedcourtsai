@@ -650,7 +650,8 @@ Drawn from the above, and cheaper to apply than to rediscover:
 
 **The declared cert set: `cert-v2`, carried by `cert-v3`.** Every declared cert
 **moment** — the petition baseline, the CVSG moment, the arrival moment, the
-sg-brief and relist moments, and the call-for-response moment — names
+sg-brief moment, and the relist and call-for-response moments, which are
+declared and switched off so that no cell is minted at them — names
 `cert-v3`, which carries `cert-v2`'s binary claims
 unchanged beside the `order-writers` distribution claim (*The authorship
 claims*), so every cert cell answers exactly five binary claims, declared in `pipeline.claims` and answered in full by
@@ -911,7 +912,8 @@ same way; `docs/decision-model.md` is the registered design.
 
 **The declared interim set: `interim-v1`, carried by `interim-v2` and
 `interim-v3`.** All three interim moments — the application on arrival, after
-the Court called for a response, and once one was filed — name `interim-v3`,
+the Court called for a response, and once one was filed, which is declared
+and switched off so that no cell is minted at it — name `interim-v3`,
 which declares `interim-v1`'s four binary claims beside `order-writers`, so
 they answer the same four, reached through the moment table like the merits
 set. `interim-v3` differs from `interim-v2` in one resolution only: its

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000520",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "fedcourts validate"],
+  "helpful": ["context.json cert_anchor and amicus line", "provisioned petition text", "statpack relist cut"],
+  "gaps": ["a base-rate cut for petitions distributed with no response and no waiver on file", "decision-below text for state-court cases"],
+  "notes": "Structured-filter corpus query returns grants unrelated to the subject matter; of little use for a weak state-court petition."
+}

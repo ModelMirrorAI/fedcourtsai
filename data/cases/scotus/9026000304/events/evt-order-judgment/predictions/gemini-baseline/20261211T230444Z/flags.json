@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000304",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "event_id": "evt-order-judgment",
+      "severity": "info",
+      "message": "During a websearch query verifying public context on the consolidated companion docket ('\"26-304\" \"26-348\" \"Jackson\" Supreme Court certiorari December 2026'), one search snippet returned from llmodds.com (published 2026-12-09, titled 'Will SCOTUS hear the Nevada US attorney case by end of Jan 2027?') listing cert-stage market resolution conditions. The snippet displayed no probabilities or odds and did not forecast the merits judgment; the URL was not opened, and the snippet was completely disregarded."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000432",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact sal-v7 statpack build (aa0dd85ea573) in force during the 2026-11-07 prediction run so every candidate's base-rate counts could be verified accurately after the working tree advanced to sal-v10",
+    "provisioned petition.txt, appendix.txt, and 2026-12-07.json snapshot enabled exact pin-cite and timeline verification across all three blinded candidates without external lookups"
+  ],
+  "gaps": [],
+  "notes": "All three blinded candidates ran forward 30 days before the 2026-12-07 denial order; local provisioned artifacts and statpack-at history were complete and sufficient."
+}

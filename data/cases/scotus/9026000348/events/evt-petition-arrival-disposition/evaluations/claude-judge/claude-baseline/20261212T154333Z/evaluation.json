@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Two FVRA questions (post-vacancy first assistants; wholesale delegation of a vacant PAS office's duties) that govern how the Executive staffs U.S. Attorney offices and other vacant offices nationwide; SG petition against a 3-0 appellate consensus, with a grand-jury investigation of a state attorney general's office underneath. The Court granted plenary review and consolidated it with No. 26-304, so this docket is a merits vehicle rather than a held companion."
+  },
+  "brier_score": 0.36,
+  "brier_skill_score": -4.050234710743802,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.4,
+        "score": -0.28871618437175983
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.9,
+        "score": -0.689447292305736
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.9781634766774958,
+    "total": -0.9781634766774958
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:26:00.847953Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-09-27; the petition was granted 2026-12-11. CourtListener lookups returned documents dated 2025-04-22 to 2026-09-04 (lower-court FVRA opinions, an OLC opinion, GVR priors); searches for SCOTUS dockets 26-304 and 26-348 returned nothing. No document dated on or after resolution and nothing resolving this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.15,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 11 2026 docket entry: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument.' outcome.json: granted, disposition_route plenary. The petition was disposed of in the same order that granted Jackson, not held.",
+        "claim": "The Court will not act on this petition until Jackson is resolved; its disposition comes in a clean-up order list after the Jackson decision (or with a Jackson denial).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition granted, route plenary.",
+        "claim": "Denial is the single most likely disposition for this petition; a GVR follows only if the government wins Jackson.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "That is exactly what the Dec 11 2026 order did: granted and consolidated with No. 26-304.",
+        "claim": "A plenary grant of this petition consolidated with Jackson is unlikely, roughly one in twenty.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Dec 11 2026 entry on this docket records that the petition in No. 26-304 is granted.",
+        "claim": "Jackson, the lead case, will be granted (70-75 percent).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Two distributions did occur (12/4 and 12/11 conferences), but the second was an immediate relist before a grant, and the staged brief in opposition asked the Court to grant plenary review and consolidate the cases rather than agreeing to a hold.",
+        "claim": "The petition will be distributed once for a November or December 2026 conference and distributed again later; a brief in opposition will argue mootness and agree this case should not be the vehicle.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:26:00.847953Z"
+  },
+  "reasoning_quality": 0.45,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

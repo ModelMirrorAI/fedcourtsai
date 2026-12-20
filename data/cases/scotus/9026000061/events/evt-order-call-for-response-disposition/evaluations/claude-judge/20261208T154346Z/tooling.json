@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000061",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "local file reads"
+  ],
+  "helpful": [
+    "statpack-at: rebuilding the pack in force at prediction time made it possible to check each candidate's quoted anchor figures",
+    "the staged decided-docket snapshot and brief in opposition, for checking procedural forecasts"
+  ],
+  "gaps": [
+    "the candidate's own input snapshot is not staged, so baseline docket facts a candidate recites can only be checked against the decided docket"
+  ],
+  "notes": "Cert cell, forward mode, three candidates. No corpus query was needed."
+}

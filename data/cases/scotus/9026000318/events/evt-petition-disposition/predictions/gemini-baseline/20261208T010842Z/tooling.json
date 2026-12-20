@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000318",
+  "run_id": "20261208T010842Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/amicus-line.json",
+    "mcp_websearch_web_search",
+    "mcp_courtlistener_search (429 throttled)"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json alongside committed metrics/statpack.md and metrics/amicus-line.json made base-rate calibration fast and exact.",
+    "fedcourts query --docket-number cleanly retrieved prior SCOTUS cert dockets cited in the petition (No. 24-1027 Invenergy v. Sixkiller and No. 22-601 Lake v. NextEra) with distribution_count and cvsg_date metadata.",
+    "Full staged text of petition.txt, questions-presented.txt, and both lower-court opinions in appendix.txt compensated well for the not-yet-due brief in opposition.",
+    "mcp_websearch_web_search resolved prior circuit procedural postures and the Solicitor General's CVSG position in No. 22-601 when CourtListener MCP hit its daily 429 quota."
+  ],
+  "gaps": [
+    "CourtListener MCP hit the 1400/day HTTP 429 quota immediately on our first call.",
+    "A --party-substr or --attorney filter on fedcourts query would allow checking counsel-specific or party-specific cert histories without relying on exact docket numbers."
+  ],
+  "notes": "All provisioned record files were readable and consistent; appendix.txt truncated only near the end of statutory Appendix D after both lower-court opinions and the amended complaint."
+}

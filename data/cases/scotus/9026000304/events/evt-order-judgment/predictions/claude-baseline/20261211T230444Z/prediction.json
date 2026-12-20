@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Decides how any administration may fill vacant Senate-confirmed offices without the Senate (FVRA first-assistant and delegation routes); immediately governs the leadership of roughly a dozen U.S. Attorney's Offices and politically prominent prosecutions.",
+  "big_case_score": 0.75,
+  "case_id": "scotus/9026000304",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.12,
+        "Barrett": 0.14,
+        "Gorsuch": 0.11,
+        "Jackson": 0.05,
+        "Kagan": 0.08,
+        "Kavanaugh": 0.16,
+        "Roberts": 0.16,
+        "Sotomayor": 0.04,
+        "Thomas": 0.1,
+        "per-curiam": 0.04
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.3,
+        "Barrett": 0.3,
+        "Gorsuch": 0.35,
+        "Jackson": 0.5,
+        "Kagan": 0.35,
+        "Kavanaugh": 0.3,
+        "Roberts": 0.08,
+        "Sotomayor": 0.4,
+        "Thomas": 0.45
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.58
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-11T23:15:35.489445Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.58,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:15:35.489445Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that 5 U.S.C. 3345(a)(1)'s first-assistant default is not confined to the person who was first assistant when the vacancy arose: reading the provision's present-tense text, which carries no temporal qualifier, together with 3345(b)(1)(A)'s express contemplation of acting officers who had little or no pre-vacancy service as first assistant, it concludes that a person designated first assistant after the vacancy becomes the acting officer, rejecting the Second, Third and Ninth Circuits' reading that this renders 3345(a)(2)-(3) superfluous."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states its rule categorically for every office the FVRA covers, not as a rule about U.S. Attorneys or the interaction with 28 U.S.C. 546, and it decides the case on the first question presented alone, leaving undecided whether 3347(a) bars delegating all of a vacant office's delegable duties to a non-acting official."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

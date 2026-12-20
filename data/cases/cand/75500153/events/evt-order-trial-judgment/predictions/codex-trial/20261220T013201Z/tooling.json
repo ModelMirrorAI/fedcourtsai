@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75500153",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["fedcourts paths", "Python JSON and text extraction", "CourtListener MCP", "fedcourts validate"],
+  "helpful": ["Exhibit A registration text", "CourtListener access to both Mosaic pleading orders and three parallel dockets"],
+  "gaps": ["The complaint extraction omits embedded images. ECF 5 has no substantive docket description or document text."]
+}

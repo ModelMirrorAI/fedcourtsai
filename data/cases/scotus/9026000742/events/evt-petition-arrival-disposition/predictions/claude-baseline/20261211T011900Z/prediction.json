@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "The underlying question (no-bond detention of long-resident noncitizens who entered without inspection) is very high-stakes, but this docket is a follow-on to the already-granted lead case and will be decided in its wake, not on its own.",
+  "big_case_score": 0.45,
+  "case_id": "scotus/9026000742",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.012,
+        "Barrett": 0.003,
+        "Gorsuch": 0.006,
+        "Jackson": 0.02,
+        "Kagan": 0.004,
+        "Kavanaugh": 0.006,
+        "Roberts": 0.002,
+        "Sotomayor": 0.02,
+        "Thomas": 0.01
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.56
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.95
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.01
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.95
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.04
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": {
+      "arm": "none",
+      "arm_resolved": 151,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.6887417218543046,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.7311320754716981,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-11",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 0,
+    "mode": "forward",
+    "paper_only_filings": true,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-11T01:47:45.566999Z",
+  "engine": "claude-code",
+  "event_id": "evt-petition-arrival-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": null,
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "gvr",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.56,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v27",
+    "pipeline_sha": "e133123f6effdb8e4b333634af48801c556c8cc9",
+    "stamped_at": "2026-12-11T01:47:45.566999Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T011900Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

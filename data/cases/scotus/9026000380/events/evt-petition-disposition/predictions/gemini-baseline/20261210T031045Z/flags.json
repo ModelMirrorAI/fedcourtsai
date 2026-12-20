@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000380",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "During websearch MCP lookups of official docket status for No. 26-380 (Trump v. Suri) and companion No. 26-530 (Khalil v. Trump), search result snippets included two pages from llmodds.com (/market/khan-suri-supreme-court-grants-review-by-jan-31-2027 and /market/khalil-supreme-court-grants-review-by-mar-31-2027) displaying third-party LLM commentary and odds on companion Khalil (70%/78%) and brief factor bullets on Suri. Neither page was opened, subsequent queries excluded -site:llmodds.com, and the third-party snippets were completely set aside and did not shape our forecast, which is anchored strictly on context.json's frozen cert_amicus_line (0.8361) and cert_anchor (0.7311), statpack.md base rates, corpus priors, and the provisioned filings."
+    }
+  ]
+}

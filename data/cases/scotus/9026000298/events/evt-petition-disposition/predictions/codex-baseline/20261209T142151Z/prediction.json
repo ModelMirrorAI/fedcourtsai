@@ -1,0 +1,112 @@
+{
+  "big_case_rationale": "The 2024 fine-particle limit affects public health, industrial permits and state pollution controls nationwide. A ruling would govern when EPA can change national standards for other pollutants as well.",
+  "big_case_score": 0.85,
+  "case_id": "scotus/9026000298",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.013,
+        "Barrett": 0.002,
+        "Gorsuch": 0.01,
+        "Jackson": 0.008,
+        "Kagan": 0.006,
+        "Kavanaugh": 0.004,
+        "Roberts": 0.001,
+        "Sotomayor": 0.006,
+        "Thomas": 0.015
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.68
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.76
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.0003
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.14
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.09
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 10,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 2319,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.1634325140146615,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05185886810324414,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-09",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": [
+      "26-277"
+    ]
+  },
+  "created_at": "2026-12-09T14:59:04.561571Z",
+  "engine": "codex",
+  "event_id": "evt-petition-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-09.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.68,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "label": "proc-v26",
+    "pipeline_sha": "404686c9a96500ebaad9257c68e361a95372f6a8",
+    "stamped_at": "2026-12-09T14:59:04.561571Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261209T142151Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

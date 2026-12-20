@@ -39,11 +39,13 @@ from fedcourtsai.pipeline.decision_below import (
     facts_for_row,
     fill_candidates,
     fill_decision_below,
+    html_text,
     lower_court_facts,
     match_case,
     match_cases,
     number_names,
     opinion_document,
+    opinion_text,
     read_entry,
     read_rehearing,
     sample_rows,
@@ -219,6 +221,191 @@ def test_read_entry_reads_a_disposition_stated_on_the_phrase() -> None:
     assert mandate.denied and not mandate.petition
     ordered = read_entry("Rehearing en banc is ordered.")
     assert ordered.granted and not ordered.denied
+
+
+# A poll order in the Eleventh Circuit's form: the only grant word is negated,
+# and no denial verb appears.
+_POLL_DENIAL = (
+    "PUBLISHED ORDER: A judge of this Court having requested a poll on whether this "
+    + "appeal should be reheard by the Court sitting en banc, and a majority of the judges "
+    + "in active service on this Court having voted against granting rehearing en banc, "
+    + "the Court sua sponte ORDERS that this appeal will not be reheard en banc. Judge Doe, "
+    + "respecting the denial of the rehearing en banc; Judge Roe dissenting."
+)
+# A denial in the Third Circuit's form: words stand between "rehearing" and
+# "en banc", and the judges who voted for rehearing are named.
+_SPACED_DENIAL = (
+    "ORDER (DOE, Chief Judge, ROE and POE, Circuit Judges) The petition for rehearing "
+    + "filed by the Appellant having been submitted to the judges who participated in the "
+    + "decision of this Court and to all the other available circuit judges of the circuit "
+    + "in regular active service, and no judge who concurred in the decision having asked "
+    + "for rehearing, and a majority of the judges of the circuit in regular service not "
+    + "having voted for rehearing, the petition for rehearing by the panel and the Court "
+    + "en banc, is DENIED. Judges Roe and Poe would have granted rehearing. Judge Roe "
+    + "files the attached dissent sur denial of rehearing."
+)
+
+
+def test_read_entry_reads_a_poll_order_against_rehearing_as_a_denial() -> None:
+    poll = read_entry(_POLL_DENIAL)
+    assert poll.denied and poll.dissent and not (poll.granted or poll.petition)
+
+
+def test_read_entry_sees_en_banc_across_a_short_gap() -> None:
+    spaced = read_entry(_SPACED_DENIAL)
+    assert spaced.denied and spaced.dissent and not (spaced.granted or spaced.petition)
+    # Only joining words span the gap: a panel ruling docketed beside some
+    # other en banc matter is still a panel ruling.
+    for panel_only in (
+        "ORDER denying petition for panel rehearing. En banc brief stricken.",
+        "ORDER: panel rehearing is denied, and the petition for en banc review remains pending.",
+        "ORDER denying petition for panel rehearing and motion of amici to file en banc brief.",
+        "ORDER denying motion for rehearing of the order denying initial hearing en banc.",
+    ):
+        apart = read_entry(panel_only)
+        assert not (apart.petition or apart.denied or apart.granted), panel_only
+    # A motion about the time to petition is still set aside.
+    time_motion = read_entry(
+        "ORDER granting motion to extend time to file petition for rehearing by the panel "
+        + "and the Court en banc."
+    )
+    assert not (time_motion.petition or time_motion.denied or time_motion.granted)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "ORDER: the Court declines to grant rehearing en banc.",
+        "ORDER: rehearing en banc is not granted.",
+        "ORDER: the judges did not vote to rehear; the appeal will not be reheard en banc.",
+        "ORDER: the Court refuses to grant rehearing en banc.",
+        "ORDER: a majority having voted against granting rehearing en banc, it is ORDERED "
+        + "that this case will not be reheard en banc.",
+        "ORDER: rehearing en banc has not yet been granted; the mandate is stayed.",
+        "MANDATE ISSUED. Rehearing by the court en banc not having been granted.",
+    ],
+)
+def test_read_entry_reads_a_negated_grant_as_a_denial(text: str) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+
+
+def test_read_entry_still_reads_a_plain_grant() -> None:
+    reheard = read_entry("It is ORDERED that this appeal be reheard by the Court en banc.")
+    assert reheard.granted and not reheard.denied
+    vote = read_entry("ORDER: a majority having voted to grant it, rehearing en banc is GRANTED.")
+    assert vote.granted and not vote.denied
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # A recital on a grant order is not the court's denial.
+        "ORDER: rehearing en banc GRANTED as to Part II. Judge Roe would grant in full.",
+        "ORDER: Rehearing en banc GRANTED. Judge Poe, not having voted for rehearing, dissents.",
+        "ORDER granting rehearing en banc. Judge Poe did not vote to grant.",
+        "ORDER filed: rehearing en banc granted. The motion to expedite is not granted.",
+        "ORDER granting petition for rehearing en banc in the appeal against Grant County.",
+    ],
+)
+def test_read_entry_keeps_a_grant_beside_a_negated_recital(text: str) -> None:
+    found = read_entry(text)
+    assert found.granted and not found.denied
+
+
+def test_read_entry_takes_a_judges_would_grant_as_neither() -> None:
+    noted = read_entry("ORDER on petition for rehearing en banc. Judge Roe would grant it.")
+    assert not (noted.granted or noted.denied)
+
+
+# The Eighth Circuit's denial order lists the judges who voted for rehearing.
+_WOULD_GRANT_DENIAL = (
+    "JUDGE ORDER: The petition for rehearing en banc is denied. The petition for panel "
+    + "rehearing is also denied. Judge Roe, Judge Poe, and Judge Doe would grant the petition "
+    + "for rehearing en banc. Judge Poe would grant the petition for panel rehearing. "
+    + "PUBLISHED ORDER."
+)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        _WOULD_GRANT_DENIAL,
+        "ORDER: Petition for rehearing en banc DENIED. Judge Roe would grant the petition.",
+        "ORDER denying rehearing en banc. Judges Roe and Poe would have granted rehearing "
+        + "en banc.",
+        "ORDER: the petition for rehearing by the panel and the court en banc is denied; "
+        + "Judge Roe would grant rehearing enbanc.",
+        # An abbreviation's full stop does not end the note's clause.
+        "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Roe "
+        + "would grant the petition filed by the U.S. for rehearing en banc.",
+        # A panel named for another reason leaves a bare note about the one petition.
+        "ORDER: The panel has voted to deny the petition for rehearing en banc. The petition "
+        + "for rehearing en banc is DENIED. Judge Roe would grant the petition.",
+    ],
+)
+def test_read_entry_notes_a_would_grant_on_an_en_banc_denial_as_a_dissent(text: str) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+    assert found.dissent
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "JUDGE ORDER: The petition for rehearing en banc is denied. The petition for panel "
+        + "rehearing is also denied. PUBLISHED ORDER.",
+        # A vote for panel rehearing alone is not a dissent from the en banc denial.
+        "ORDER: The petition for rehearing en banc is denied. The petition for panel rehearing "
+        + "is also denied. Judge Poe would grant the petition for panel rehearing.",
+        # Beside a denial of both, a note that names neither does not say which.
+        "ORDER: The petitions for panel rehearing and rehearing en banc are denied. Judge Poe "
+        + "would grant the petition.",
+        "ORDER: The petition for rehearing and rehearing en banc is denied. Judge Poe would "
+        + "grant the petition.",
+        # A vote for other relief is not a vote for rehearing.
+        "ORDER: The petition for rehearing en banc is denied. The motion to stay the mandate "
+        + "is denied. Judge Roe would grant the motion to stay the mandate.",
+        "ORDER: Petition for rehearing en banc is denied. Judge Roe would grant the motion "
+        + "for leave to file an oversized en banc petition.",
+        "ORDER: Petition for rehearing en banc denied without prejudice. The court would grant "
+        + "a renewed petition if filed after remand.",
+        "ORDER: Petition for rehearing en banc denied. No judge would grant rehearing en banc.",
+        "ORDER: Petition for rehearing en banc denied. Judge Roe would not grant it.",
+    ],
+)
+def test_read_entry_keeps_a_denial_without_an_en_banc_would_grant_dissentless(
+    text: str,
+) -> None:
+    found = read_entry(text)
+    assert found.denied and not found.granted
+    assert not found.dissent
+
+
+def test_read_entry_notes_no_dissent_from_a_would_grant_on_a_grant_order() -> None:
+    found = read_entry(
+        "ORDER: rehearing en banc GRANTED as to Part II. Judge Roe would grant in full."
+    )
+    assert found.granted and not found.dissent
+
+
+def test_read_rehearing_notes_the_would_grant_dissent_on_the_reading() -> None:
+    reading = read_rehearing(
+        [_dated(12, "2026-05-22", _WOULD_GRANT_DENIAL)], rehearing_denied=date(2026, 5, 22)
+    )
+    assert reading.disposition == "denied"
+    assert reading.dissent_noted is True
+
+
+def test_read_rehearing_reads_both_circuit_forms_as_denied_with_a_dissent() -> None:
+    for order in (_POLL_DENIAL, _SPACED_DENIAL):
+        reading = read_rehearing(
+            [_dated(47, "2025-04-08", order)], rehearing_denied=date(2025, 4, 8)
+        )
+        assert reading.disposition == "denied"
+        assert reading.dissent_noted is True
+        assert reading.petition_filed is True
+        assert not reading.denial_unrecorded
 
 
 def _entries(*descriptions: str) -> list[tuple[int, Mapping[str, Any]]]:
@@ -522,6 +709,31 @@ def test_the_docket_row_says_what_could_not_be_read() -> None:
     assert unread is not None
     assert "petition filed: could not be read" in unread.text
     assert "1 of the entries read carries no text on CourtListener" in unread.text
+
+
+def test_the_docket_row_says_when_a_grant_stands_beside_a_stated_denial() -> None:
+    granted = {
+        "entry_number": 70,
+        "date_filed": "2025-06-02",
+        "description": "ORDER granting rehearing en banc.",
+    }
+    upstream = _matched_upstream(
+        entries={
+            11: [{"entry_number": 52, "date_filed": "2025-04-09", "description": "Op."}, granted]
+        }
+    )
+    with _client(upstream) as client:
+        found = match_case(
+            client, _facts(LowerCourtRehearingDenied="June 2, 2025"), case_id="scotus/1"
+        )
+    document = docket_document(found, today=_TODAY)
+    assert document is not None
+    assert "disposition: granted" in document.text
+    assert "the SCOTUS docket states rehearing was denied on 2025-06-02" in document.text
+    with _client(upstream) as client:
+        plain = docket_document(match_case(client, _facts(), case_id="scotus/1"), today=_TODAY)
+    assert plain is not None and "disposition: granted" in plain.text
+    assert "states rehearing was denied" not in plain.text
 
 
 def test_the_docket_row_says_when_its_entries_stop_short() -> None:
@@ -949,6 +1161,16 @@ def test_a_member_appeal_is_tied_by_the_opinions_caption() -> None:
     record = docket_document(found, today=_TODAY)
     assert record is not None
     assert "the caption of its opinion on the judgment date lists one of" in record.text
+
+
+def test_a_member_appeal_is_not_tied_by_text_reduced_from_markup() -> None:
+    # The same member appeal, its opinion held only as markup that names the number.
+    marked = {**_OPINION, "plain_text": "", "html_with_citations": f"<p>{_CAPTION}</p>"}
+    upstream = _consolidated_upstream(opinions={900: marked, 901: _AMENDED_ORDER})
+    facts = _facts(LowerCourtCaseNumbers="(24-50498)")
+    with _client(upstream) as client:
+        found = match_case(client, facts, case_id="scotus/1")
+    assert [(d.docket_id, d.lead_by) for d in found.dockets] == [(12, None)]
 
 
 def test_a_hit_that_only_cites_the_number_is_dropped() -> None:
@@ -1435,6 +1657,205 @@ def _amended_upstream(**overrides: Any) -> _Upstream:
     }
     kwargs.update(overrides)
     return _matched_upstream(**kwargs)
+
+
+_PANEL_HTML = (
+    '<opinion type="majority">\n<author>HO, Circuit Judge:</author>\n'
+    + "<p>The Act of June 6, 1900, ch. 813, "
+    + '<span class="citation no-link">31 Stat. 672</span>, says the lands '
+    + 'shall <page-number label="754">*754</page-number>be subject to disposal under '
+    + "the mining laws &amp; no others.<footnotemark>1</footnotemark> "
+    + '<em><span class="citation" data-id="7"><a href="/opinion/7/roe-v-poe/" '
+    + 'aria-description="Citation for case: Roe v. Poe">Roe v. Poe</a></span></em> '
+    + "holds   as\nmuch.</p>\n"
+    + "<heading><strong>I.</strong></heading>\n"
+    + "<blockquote>So long as the lands remain public.</blockquote>\n"
+    + "<disposition>We <strong>AFFIRM</strong>.</disposition>\n"
+    + '<footnote label="1">\n<p>Section 4 allots the lands first.</p>\n</footnote>\n'
+    + "</opinion>"
+)
+_PANEL_TEXT = "\n\n".join(
+    [
+        "HO, Circuit Judge:",
+        "The Act of June 6, 1900, ch. 813, 31 Stat. 672, says the lands shall [*754] be "
+        + "subject to disposal under the mining laws & no others.[1] Roe v. Poe holds as much.",
+        "I.",
+        "So long as the lands remain public.",
+        "We AFFIRM.",
+        "[1] Section 4 allots the lands first.",
+    ]
+)
+
+
+def test_html_text_keeps_the_words_and_marks_pages_and_footnotes() -> None:
+    assert html_text(_PANEL_HTML) == _PANEL_TEXT
+    # A rendering of extracted text keeps its lines; other markup is read the same way.
+    assert html_text('<pre class="inline">Line one\n  Line two</pre>') == "Line one\n  Line two"
+    assert (
+        html_text(
+            '<div><p>Held<sup><a class="footnote" href="#fn1">1</a></sup> for '
+            + 'the <span class="star-pagination">*12</span>appellant.<br>So ordered.</p>'
+            + "<script>x()</script></div>"
+        )
+        == "Held[1] for the [*12] appellant. So ordered."
+    )
+    # A tag upstream never closed costs no text, and its bracket closes in its paragraph.
+    assert html_text("<p>An <em>open tag<p>and more") == "An open tag\n\nand more"
+    assert html_text('<p>x <page-number label="5">*5<p>more</p>') == "x [*5]\n\nmore"
+    # An empty mark leaves no brackets, and an empty footnote's label is not carried on.
+    assert html_text('<p>a <page-number label="7"/> b</p>') == "a b"
+    assert html_text('<footnote label="1"></footnote><p>Body.</p>') == "Body."
+    # A label is one short line; what a browser would not show as the opinion is left out.
+    assert html_text('<footnote label="1]\n=== x ===\n and more"><p>Note.</p></footnote>') == (
+        "[1] === x === and] Note."
+    )
+    assert html_text("<head><title>T</title></head><p>a</p><template>t</template>") == "a"
+    # Stray end tags over a deep run of open ones are read in linear time.
+    assert html_text("<b>" * 20_000 + "word" + "</i>" * 20_000) == "word"
+    assert html_text("  <p> </p> ") == ""
+
+
+def test_opinion_text_prefers_plain_text_and_falls_back_to_the_html_copy() -> None:
+    assert opinion_text({"plain_text": "PLAIN", "html_with_citations": "<p>HTML</p>"}) == (
+        "PLAIN",
+        "plain_text",
+    )
+    assert opinion_text({"plain_text": " \n", "html_with_citations": "<p>HTML</p>"}) == (
+        "HTML",
+        "html_with_citations",
+    )
+    # Markup with no words in it, a field of another type, or neither field: no text.
+    assert opinion_text({"plain_text": "", "html_with_citations": "<p> </p>"}) == (None, None)
+    assert opinion_text({"plain_text": None, "html_with_citations": 7}) == (None, None)
+    assert opinion_text({}) == (None, None)
+
+
+_PANEL_LEAD = {
+    **_OPINION,
+    "type": "020lead",
+    "download_url": None,
+    "local_path": None,
+    "plain_text": "",
+    "html_with_citations": _PANEL_HTML,
+}
+_PANEL_DISSENT = {
+    **_PANEL_LEAD,
+    "id": 903,
+    "type": "040dissent",
+    "author_str": "Oldham",
+    "html_with_citations": "<opinion><p>I respectfully dissent.</p></opinion>",
+}
+
+
+def test_a_panel_opinion_held_only_as_html_is_stored_ahead_of_no_text() -> None:
+    """The panel opinion carried as markup, with an order on rehearing in plain text."""
+    upstream = _amended_upstream(
+        ignore_date_filter=True,
+        cluster_pages={
+            ("ca5", "24-50496"): [
+                _cluster(500, "2025-04-09", opinions=[900, 903]),
+                _cluster(502, "2025-06-02", opinions=[901]),
+            ]
+        },
+        opinions={900: _PANEL_LEAD, 903: _PANEL_DISSENT, 901: _AMENDED},
+    )
+    with _client(upstream) as client:
+        walk = decision_below._Walk(client)
+        found = decision_below._match(walk, _facts(), case_id="scotus/1")
+    assert found.status == "matched"
+    panel, later = found.clusters
+    assert [(o.opinion_id, o.has_plain_text, o.text_source) for o in panel.opinions] == [
+        (900, False, "html_with_citations"),
+        (903, False, "html_with_citations"),
+    ]
+    assert [(o.has_plain_text, o.text_source) for o in later.opinions] == [(True, "plain_text")]
+    document = opinion_document(found, walk.texts, today=_TODAY, char_cap=10_000)
+    assert document is not None
+    note = ", text taken from CourtListener's HTML copy with the markup removed"
+    assert document.text == "\n\n".join(
+        [
+            "=== 010combined (Ho), filed 2025-06-02, after the 2025-04-09 judgment the SCOTUS "
+            + "docket names ===\nAMENDED OPINION. Rehearing en banc is denied.",
+            f"=== 020lead (Ho), filed 2025-04-09{note} ===\n{_PANEL_TEXT}",
+            f"=== 040dissent (Oldham), filed 2025-04-09{note} ===\nI respectfully dissent.",
+        ]
+    )
+
+
+def test_a_lone_opinion_read_from_html_says_so_in_its_header() -> None:
+    upstream = _matched_upstream(opinions={900: _PANEL_LEAD})
+    with _client(upstream) as client:
+        walk = decision_below._Walk(client)
+        found = decision_below._match(walk, _facts(), case_id="scotus/1")
+    document = opinion_document(found, walk.texts, today=_TODAY, char_cap=10_000)
+    assert document is not None
+    assert document.text == (
+        "=== 020lead (Ho), text taken from CourtListener's HTML copy with the markup "
+        + f"removed ===\n{_PANEL_TEXT}"
+    )
+    # An opinion with neither field still yields no row.
+    bare = _matched_upstream(opinions={900: {**_PANEL_LEAD, "html_with_citations": ""}})
+    with _client(bare) as client:
+        walk = decision_below._Walk(client)
+        found = decision_below._match(walk, _facts(), case_id="scotus/1")
+    assert found.clusters[0].opinions[0].text_source is None
+    assert opinion_document(found, walk.texts, today=_TODAY, char_cap=10_000) is None
+
+
+def test_an_html_copy_beside_the_courts_own_text_is_not_stored_twice() -> None:
+    """One cluster holding the court's file and a harvested copy split into two writings."""
+    upstream = _matched_upstream(
+        cluster_pages={
+            ("ca5", "24-50496"): [_cluster(500, "2025-04-09", opinions=[900, 903, 904])]
+        },
+        opinions={900: _PANEL_LEAD, 903: _PANEL_DISSENT, 904: {**_OPINION, "id": 904}},
+    )
+    with _client(upstream) as client:
+        walk = decision_below._Walk(client)
+        found = decision_below._match(walk, _facts(), case_id="scotus/1")
+    assert [o.text_source for o in found.clusters[0].opinions] == [
+        "html_with_citations",
+        "html_with_citations",
+        "plain_text",
+    ]
+    document = opinion_document(found, walk.texts, today=_TODAY, char_cap=10_000)
+    assert document is not None
+    assert document.text == _OPINION["plain_text"]
+
+
+def test_the_courts_own_copy_is_read_ahead_of_harvested_ones_listed_first() -> None:
+    """Each cluster lists two harvested copies ahead of the court's file; the cap is three."""
+    lead, dissent = {**_PANEL_LEAD, "id": 950}, {**_PANEL_DISSENT, "id": 951}
+    order_lead, order_dissent = {**_PANEL_LEAD, "id": 960}, {**_PANEL_DISSENT, "id": 961}
+    upstream = _amended_upstream(
+        ignore_date_filter=True,
+        cluster_pages={
+            ("ca5", "24-50496"): [
+                _cluster(500, "2025-04-09", opinions=[950, 951, 900]),
+                _cluster(502, "2025-06-02", opinions=[960, 961, 901]),
+            ]
+        },
+        opinions={
+            900: _OPINION,
+            901: _AMENDED,
+            950: lead,
+            951: dissent,
+            960: order_lead,
+            961: order_dissent,
+        },
+    )
+    with _client(upstream) as client:
+        walk = decision_below._Walk(client)
+        found = decision_below._match(walk, _facts(), case_id="scotus/1")
+    panel, later = found.clusters
+    # The later cluster takes two reads, the held one goes to the panel's own file.
+    assert [o.opinion_id for o in later.opinions] == [901, 960]
+    assert [o.opinion_id for o in panel.opinions] == [900]
+    document = opinion_document(found, walk.texts, today=_TODAY, char_cap=10_000)
+    assert document is not None
+    first, second = document.text.split("\n\n")
+    assert first.endswith("===\nAMENDED OPINION. Rehearing en banc is denied.")
+    assert second == "=== 010combined (Ho), filed 2025-04-09 ===\n" + str(_OPINION["plain_text"])
 
 
 def test_an_amended_opinion_filed_before_the_docketing_is_read_first() -> None:

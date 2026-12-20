@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Solicitor General petition on whether FLPMA independently authorizes disposal of former tribal land despite a 1900 Act's 'only' clause; the government ties it to 35+ similar statutes and 4M+ federal acres. Five cert-stage amicus filings (Chamber, NAM, mining, three Western governors/Idaho), elite counsel on both sides, granted and consolidated with No. 26-109. Substantial for public-lands management and tribal cession-era rights in the West; a specialized statutory question with limited general-public salience."
+  },
+  "brier_score": 0.12249999999999998,
+  "brier_skill_score": -0.718482644628099,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.65,
+        "score": -0.051216184371759815
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11805270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.06683652332250424,
+    "total": 0.06683652332250424
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:46:50.573530Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; the prediction ran 2026-08-16 from a zero-distribution snapshot, four months before the 2026-12-16 grant. Nothing in the log or prose shows this petition's disposition surfacing as decided. Result capture coverage is 0.0 (every call unobserved), so calls are graded on their queries: one CourtListener search and one web search, both keyed to the Ninth Circuit case number 23-35543 (the decision below), and corpus queries on the same number. None reaches for a disposition, and none could have existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.65,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry Dec 16 2026: 'Petition GRANTED'; outcome.json actual_disposition granted.",
+        "claim": "The Court is likely to grant certiorari to review the Ninth Circuit's constraint on federal public-lands authority.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributed for Conference of 12/4/2026, redistributed for 12/11/2026 (one relist), granted Dec 16; outcome distribution_count 2.",
+        "claim": "Expect one or two relists before a decision on the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route plenary; the grant order allots one hour for oral argument.",
+        "claim": "Plenary review is expected; a summary disposition such as a GVR is unlikely.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 16 order grants the petition without limiting or reformulating the question.",
+        "claim": "If granted, the Court will take the single question presented as written.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no invitation on the docket. Little discriminating content: nearly entailed by the SG being petitioner.",
+        "claim": "No CVSG is expected because the federal government is the petitioner.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T111104Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:46:50.573530Z"
+  },
+  "reasoning_quality": 0.45,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

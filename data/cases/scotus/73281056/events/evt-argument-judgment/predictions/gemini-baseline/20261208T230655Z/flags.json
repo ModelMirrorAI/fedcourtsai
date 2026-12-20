@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281056",
+  "run_id": "20261208T230655Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "On this Rule 12.6 docket, merits-brief-respondent.txt (Aug 28, 2026) and merits-reply-respondent.txt (Nov 12, 2026) staged Respondent State of Arizona's briefs in partial support of reversal rather than the opposing plaintiff-respondents' Oct 13, 2026 merits briefs (DNC, AZ AANHPI for Equity, Mi Familia Vota), and Respondent United States' Aug 28, 2026 brief supporting petitioner was not staged under merits-amicus-united-states.txt because the United States was a party respondent rather than amicus. Full oral argument by both SG Mooppan and opposing respondents' counsel Ms. Lang, plus the three combined BIOs and petitioner's reply brief, remained available in record/documents/."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+# Contest forecasts: the hand-kept mapping from an outside forecasting
+# contest's questions to ledger cases. `fedcourts contest-forecast` reads it
+# and writes one probability per mapped, reviewed question under
+# data/contest/<id>/ (docs/contest.md). The file is maintainer-owned: a
+# `reviewed` bit is the maintainer's reading of a question, and with the
+# `reconciler` block it decides which model calls run with no one releasing
+# them.
+#
+# Per contest, `questions_read_on` is the day a person last read the contest
+# site for newly launched questions: the refresh note lists the pending merits
+# cases no question asks about and marks those opened after it. Move it
+# forward by hand after each read of the site.
+#
+# Per contest, `reconciler` sets the model pass that reads each forecast
+# behind an `approximate` question against the question's wording
+# (`fedcourts contest-reconcile`):
+#   model:             the Messages API model id
+#   effort:            how much the model thinks before it answers
+#   max_output_tokens: the cap on one response, its thinking included
+#   max_calls:         the most readings one run makes; it bounds what the
+#                      twice-daily run can spend with no one releasing it
+#   max_document_chars (optional): the cap on each of a forecast's two
+#                      documents as sent, 30000 unless set
+#
+# Per question:
+#   id:         a stable slug of our own; names the row in the forecast
+#   title:      the case, as the contest names it
+#   question:   the question as the contest words it, copied by hand
+#   resolution: the contest's resolution text, copied by hand
+#   case_id:    the ledger case whose merits forecasts answer it
+#   yes_when:   disturbed | undisturbed. The ledger forecasts P(the judgment
+#               below is disturbed); this says which side the question's Yes is
+#   match:      clean | approximate | none. clean = the binary is the
+#               answer; approximate = each predictor's forecast is reconciled
+#               to the wording by the model pass before it counts;
+#               none = listed, no number
+#   reviewed:   true once a person has read the wording and resolution text
+#               against the case. A row is a proposal, with no number, until then
+#   note:       why the match is what it is; the reconciliation reads it
+#   also_covers: other ledger cases the question also asks about (a
+#               consolidated case); the number is read from case_id alone
+#   entries:    what was entered on the contest site, oldest first, added by
+#               hand after each entry: [{entered_on: 2026-12-11, percent_yes: 88}]
+contests:
+  - id: scotusblog-2026
+    title: SCOTUSblog 2026-27 Supreme Court Forecasting Challenge
+    url: https://www.gjopen.com/challenges/146-scotusblog-2026-27-supreme-court-prediction-challenge
+    questions_read_on: 2026-12-18
+    reconciler:
+      model: claude-opus-5-5
+      effort: low
+      max_output_tokens: 4000
+      max_calls: 60
+    questions:
+      - id: suncor-boulder
+        title: "Suncor Energy Inc. v. County Commissioners of Boulder County"
+        question: "In Suncor Energy Inc. v. County Commissioners of Boulder County (Boulder), will the Supreme Court rule that Boulder's state-law tort claims in the case are preempted by federal law?"
+        resolution: "In 2018, Boulder initiated a lawsuit in Colorado state court against various energy companies, alleging, among other things, that their actions were responsible for climate change (Sabin Center, Boulder County, Colorado). The energy companies argued that the state-law tort claims were preempted by federal law, which the Colorado Supreme Court rejected, and the energy companies appealed to the US Supreme Court (Spencer Fane, SCOTUSblog - Case Page, SCOTUSblog). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Court decides this case without addressing this question's particular issue or issues of law, including deciding that the Court doesn't have Article III jurisdiction in the case before it, the question will close as \"No.\" A decision that any claims in Boulder's suit are not preempted by federal law and may proceed will close the question \"No.\" For the purposes of this question, any statutory claims under the Colorado Consumer Protection Act are immaterial."
+        case_id: scotus/73274859
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held the claims not preempted, so a holding of preemption disturbs it. The resolution text closes No on a dismissal as improvidently granted, on a decision that does not reach preemption (a holding that the Court lacks Article III jurisdiction is named), and on a decision that any of Boulder's claims are not preempted and may proceed, so a partial reversal is a No. The statutory consumer-protection claims do not count either way."
+        entries: [{entered_on: 2026-12-17, percent_yes: 62}]
+      - id: johnson-congress
+        title: "Johnson v. United States Congress"
+        question: "In Johnson v. United States Congress, will the Supreme Court rule that the district court has jurisdiction to hear any of the claims regarding disability benefits brought by Floyd Johnson?"
+        resolution: "US Army veteran Floyd Johnson, who was imprisoned for several felony convictions, sued the US Congress over the constitutionality of a statutory provision that retroactively reduced the amount of disability benefits to which he was entitled (SCOTUSblog). The district court had dismissed Johnson's claim as frivolous, but the US Court of Appeals for the 11th Circuit ruled that the district court didn't have jurisdiction in the first place and the Supreme Court agreed to hear the case (Newsweek, SCOTUSblog - Case Page). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" A ruling that Johnson is A) entitled to leave to amend his complaint filed with the district court to name a different defendant, and B) that the district court therefore either had or will have jurisdiction will close the question \"Yes.\""
+        case_id: scotus/73279865
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held the district court without jurisdiction. The resolution text names one path to Yes short of a plain holding of jurisdiction: a ruling that Johnson may amend his complaint to name a different defendant and that the district court therefore had or will have jurisdiction. A decision that does not reach the issue or a dismissal as improvidently granted is a No, and a vacatur that leaves jurisdiction for the lower court to decide would disturb the judgment without a clear Yes."
+        entries: [{entered_on: 2026-12-17, percent_yes: 69}]
+      - id: beaird
+        title: "Beaird v. United States"
+        question: "In Beaird v. US, will the Supreme Court rule that Stinson v. United States still correctly states the rule for deference that courts must give the Commentary of the Federal Sentencing Guidelines?"
+        resolution: "Kendrick Beaird pleaded guilty to a federal firearms charge, which he appealed on several grounds, including the district court's reliance on the Federal Sentencing Guidelines to conclude that the magazine for his firearm was a \"large capacity magazine\" for the purposes of a sentencing enhancement (5th Circuit - US v. Beaird, Cornell - Federal Sentencing Guidelines). The Supreme Court agreed to hear an appeal, but only as to \"whether Stinson v. United States (1993) still correctly states the rule for deference that courts must give the Commentary of the Federal Sentencing Guidelines\" in the wake of, among other things, the Supreme Court's 2019 decision in Kisor v. Wilkie (SCOTUSblog - Case Page, Cornell - Stinson v. United States, SCOTUSblog - Kisor v. Wilkie, Defender Services Office). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" A ruling that narrows, modifies, or supplements the Stinson rule will close the question \"Yes.\""
+        case_id: scotus/73277583
+        yes_when: undisturbed
+        match: approximate
+        reviewed: true
+        note: "The court below applied Stinson, so reaffirming Stinson leaves its judgment standing. The resolution text also closes Yes on a ruling that narrows, modifies or supplements the Stinson rule, which can come with the judgment disturbed (a remand under a Stinson read in light of Kisor), so Yes is not confined to the undisturbed side. A ruling that Stinson no longer states the rule is a No, as is a dismissal as improvidently granted or an affirmance on a ground that does not reach the deference rule."
+        entries: [{entered_on: 2026-12-17, percent_yes: 89}]
+      - id: st-mary-roy
+        title: "St. Mary Catholic Parish v. Roy"
+        question: "In St. Mary Catholic Parish v. Roy, will the Supreme Court rule that the Universal Preschool Program (UPK) is subject to strict scrutiny as to any parishes' Free Exercise Clause claims against the state?"
+        resolution: "After Colorado established the UPK program, the Colorado Department of Early Childhood provided rules and standards for preschools to participate, including a nondiscrimination requirement for participants that the parishes contend would compel them to recognize same-sex relationships and transgender status of parents and children in contravention of Catholic beliefs (Colorado Newsline, SCOTUSblog - Case Page). The parishes sued, and the district court ruled, with the Court of Appeals for the 10th Circuit affirming, that the neutral applicability of UPK regulations meant that the nondiscrimination requirement needed only to pass rational basis review (Colorado Public Radio, 10th Circuit - St. Mary Catholic Parish v. Roy, SCOTUSblog - Levels of Scrutiny). The parishes appealed to the Supreme Court, which agreed in April 2026 to hear the case (CBS News). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73279026
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below applied rational-basis review. A reversal that holds the program not generally applicable and remands for the tier of scrutiny, or that decides on another ground, would disturb the judgment without the strict-scrutiny holding the question names, and the resolution text closes No on a decision that does not reach the question's issue."
+        entries: [{entered_on: 2026-12-17, percent_yes: 77}]
+      - id: nielsen-watanabe
+        title: "Nielsen v. Watanabe"
+        question: "In Nielsen v. Watanabe, will the Supreme Court rule that the US Court of Appeals for the 9th Circuit erred in recognizing Watanabe's cause of action under Bivens v. Six Unknown Named Agents of the Federal Bureau of Narcotics?"
+        resolution: "Kekai Watanabe sued the federal government after he was severely injured in a gang-related fight while in federal custody, and the extent of his injuries was not fully discovered for seven months (SCOTUSblog). The district court decided that his claim under Bivens (a court-created way to sue federal government officials) could not proceed, but the US Court of Appeals for the 9th Circuit reversed, ruling that Watanabe's claim under Bivens could continue (9th Circuit - Watanabe v. Derr, Federal Judicial Center - Bivens). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73278422
+        yes_when: disturbed
+        match: clean
+        reviewed: true
+        note: "The question asks whether the court below erred on the one issue presented, which is the ledger's binary. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed, so both sides agree there. The binary misses only a judgment disturbed without reaching the Bivens question, which the proposal treats as negligible."
+        entries: [{entered_on: 2026-12-17, percent_yes: 91}]
+      - id: jouppi-alaska
+        title: "Jouppi v. Alaska"
+        question: "In Jouppi v. Alaska, will the Supreme Court rule that the ordered forfeiture of Kenneth Jouppi's airplane for transporting beer to a \"dry village\" violated the Eighth and 14th Amendments' bar against excessive fines?"
+        resolution: "Kenneth Jouppi was convicted of transporting alcohol into a \"dry village,\" a municipality in Alaska that has decided to bar the importation of alcohol, which made his plane subject to forfeiture under Alaska law (Alaska Beacon, Alaska Statute 04.16.220, Alaska Statute 04.11.499). Jouppi appealed the ordered forfeiture, which he asserted violated the Eighth Amendment's bar against excessive fines (SCOTUSblog - Case Page). The trial court agreed, but the Alaska Supreme Court ultimately did not (Alaska Supreme Court - Jouppi v. Alaska, SCOTUSblog). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73275187
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below upheld the forfeiture. A vacatur that corrects the excessiveness test and remands for the state courts to apply it disturbs the judgment without a holding that this forfeiture was excessive, and the resolution text closes No on a decision that does not reach the question's issue."
+        entries: [{entered_on: 2026-12-17, percent_yes: 8}]
+      - id: viramontes-cook-county
+        title: "Viramontes v. Cook County and/or Grant v. Higgins"
+        question: "In Viramontes v. Cook County and/or Grant v. Higgins, will the Supreme Court rule that either the Cook County, IL, ordinance or Connecticut statutes banning or severely restricting the possession of AR-15 platforms and similar semiautomatic rifles violate the Second and 14th Amendments?"
+        resolution: "In Viramontes v. Cook County, several petitioners sued seeking a finding that a Cook County, IL, ordinance substantially banning \"semiautomatic rifles capable of accepting large-capacity magazines and possessing certain features,\" including AR-15 rifles, violated the Second and 14th Amendments (SCOTUSblog - Viramontes Case Page, ABC 7 Chicago). In Grant v. Higgins, various petitioners sued to challenge various Connecticut laws banning \"certain military-style firearms and large capacity magazines\" and \"access to certain assault weapons\" (SCOTUSblog - Grant Case Page, AP). The laws of both jurisdictions call out AR-15s by name (Palmetto State Armory - AR-15). The Supreme Court consolidated the cases and agreed to hear them on 30 June 2026 (Supreme Court Order List 30 June 2026). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides these cases without addressing this question's particular issue or issues of law, the question will close as \"No.\" Whether the Supreme Court determines that a violation is facial or as applied to any named petitioner is immaterial (Bona Law). A ruling that part of a pertinent jurisdiction's laws at issue violates the Constitution will count if it implicates an existing variant of the AR-15 firearm platform, and a ruling need not include all possible variants of the AR-15 to count."
+        case_id: scotus/73275179
+        also_covers: [scotus/73279009]
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "One question over two ledger cases; the number is read from Viramontes, the argued case, and Grant v. Higgins is scotus/73279009. A Yes in either case resolves the question, so Yes can also come from the other case whatever happens in this one. Under the resolution text a facial or an as-applied violation both count, and a ruling against part of either jurisdiction's laws counts if it reaches an existing AR-15 variant. A vacatur for the lower court to apply a corrected test, or one on the county's suggestion of mootness, would disturb the judgment without a holding that either law is unconstitutional."
+        entries: [{entered_on: 2026-12-17, percent_yes: 84}]
+      - id: ipec-ferguson
+        title: "International Partners for Ethical Care, Inc. v. Ferguson"
+        question: "In International Partners for Ethical Care, Inc. v. Ferguson, will the Supreme Court rule that the petitioners (parents and/or organizations) may have standing to challenge Washington state laws that the parents contend may displace them from making decisions about the raising of their children with regard to \"gender transitions\"?"
+        resolution: "In 2023, the State of Washington passed legislation that created exceptions to general legal requirements to notify parents or guardians when a child seeks, among other things, \"gender-affirming treatment\" (PBS, Washington Attorney General). Various parents and organizations sued Washington in federal court, claiming that the state laws infringed on their rights as parents to raise their children as they see fit, but both the district court and the US Court of Appeals for the 9th Circuit ruled that the plaintiffs didn't have standing to sue, and the Supreme Court agreed to hear the appeal (The Center Square, Washington State Standard, 9th Circuit - International Partners for Ethical Care, Inc. v. Ferguson, USA Today, Cornell - Standing, Cornell - Ripe). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" If the Supreme Court rules that any of the petitioners have standing or remands the case to a lower court to reconsider whether any of the petitioners have standing, the question will close \"Yes\" (SCOTUSblog - Case Page)."
+        case_id: scotus/73280341
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held the petitioners without standing. The resolution text closes Yes on a ruling that any petitioner has standing and on a remand for a lower court to reconsider whether any does, so a disturbed judgment is a Yes on nearly every path. A judgment disturbed without reaching standing is a No, and a ruling that a petitioner has standing with the dismissal left in place on another threshold ground is a Yes on the undisturbed side."
+        entries: [{entered_on: 2026-12-17, percent_yes: 82}]
+      - id: rnc-mi-familia-vota
+        title: "Republican National Committee v. Mi Familia Vota"
+        question: "In Republican National Committee v. Mi Familia Vota, will the Supreme Court rule that Arizona may require voter-registration applicants to produce \"satisfactory evidence\" of US citizenship when registering with a state registration form?"
+        resolution: "An Arizona statute (referred to as H.B. 2492) requires, among other things, that \"any application for registration shall be accompanied by satisfactory evidence of citizenship\" (aka documentary proof of citizenship, or \"DPOC\") when using state voter registration forms (Arizona Revised Statutes §16-121.01(C), Ballotpedia - Arizona Proof of Citizenship Requirements for Voter Registration). Mi Familia Vota and several other voting rights groups sued the state, saying that the law violated several legal and constitutional provisions, including the National Voter Registration Act (NVRA) and a 2018 court settlement known as the LULAC Consent Decree (League of Women Voters, LULAC). In an extensive decision covering 14 specific issues, the Court of Appeals for the 9th Circuit ruled that, among other things, the DPOC requirement is A) preempted by the NVRA, and B) violates the LULAC Consent Decree (9th Circuit - Mi Familia Vota v. Fontes, Cornell - Preemption). This forecasting question is only concerned with whether the Supreme Court rules that the DPOC requirement for registering on state voter registration forms is not barred by the US Constitution, federal statute, or the LULAC Consent Decree (i.e., none of the three bar its enforcement). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" Any rulings on the \"reason to believe\" provisions and/or canceling voter registrations within 90 days of a federal election will be immaterial, and any ruling that does not allow Arizona to require DPOC for voter registration in federal or state elections will close the question \"No\" (CBS News)."
+        case_id: scotus/73281056
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The resolution text asks whether none of the Constitution, federal statute and the consent decree bars the citizenship-evidence requirement on the state form, and closes No on any ruling that does not allow Arizona to require it. Rulings on the 90-day removal and the \"reason to believe\" provisions do not count, so the judgment below can be disturbed on those alone, or on one of the three bars with another left standing, without a Yes."
+        entries: [{entered_on: 2026-12-17, percent_yes: 76}]
+      - id: dhs-dvd
+        title: "Department of Homeland Security (DHS) v. D.V.D."
+        question: "In Department of Homeland Security (DHS) v. D.V.D., will the Supreme Court rule that DHS' policies governing \"third-country removals\" violate the Constitution or federal law?"
+        resolution: "The Trump administration's practice of sending persons subject to removal (aka deportation) to countries with which they had no ties led to a flurry of litigation, including before the Court of Appeals for the 1st Circuit, which affirmed some findings of a district court and ultimately agreed that DHS' third-country removal policies were unlawful (The Hill, First Circuit Decision - 18 September 2026, WGBH). DHS appealed to the Supreme Court for a stay of the lower court's decision, which the Court granted and agreed to hear the case in December 2026 (SCOTUSblog, Supreme Court Order - 29 September 2026, SCOTUSblog - Case Page, Cornell - Stay). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" If the Supreme Court dismisses the case or directs a lower court to dismiss the case for all parties, for lack of jurisdiction or otherwise, the question will close \"No.\" If the Supreme Court finds that the policies violate either the Constitution or federal law as to any Respondent in the case, the question will close \"Yes.\""
+        case_id: scotus/9026000426
+        yes_when: undisturbed
+        match: approximate
+        reviewed: true
+        note: "The court below ruled against the policies, so a Yes leaves its judgment standing. The resolution text closes Yes on a finding that the policies violate the Constitution or federal law as to any respondent, so a judgment affirmed in part and disturbed in part can still be a Yes. A dismissal, or a direction to dismiss for all parties, for lack of jurisdiction or otherwise, is a No, as is a dismissal as improvidently granted, which leaves the judgment undisturbed."
+        entries: [{entered_on: 2026-12-17, percent_yes: 12}]
+      - id: grand-university-heights
+        title: "Grand v. City of University Heights"
+        question: "In Grand v. City of University Heights, will the Supreme Court rule that Daniel Grand's case against the city over its requirements for a special use permit to host religious events at his home may proceed?"
+        resolution: "Daniel Grand, an Orthodox Jew, began organizing prayer events at his home in 2021, which prompted complaints from a neighbor that led the city to get involved and require a special use permit for the events to take place (News 5 Cleveland, Cleveland Jewish News). Grand sued under various statutes and constitutional provisions, but both the district court and the US Court of Appeals for the 6th Circuit ruled that \"some of Grand's challenges were unripe and the rest failed on the merits\" (6th Circuit - Grand v. City of University Heights, Cornell - Ripe). At the core of the case is a tension between the First Amendment and Supreme Court precedent related to state and local authority to enforce land use restrictions (CNN, Alliance Defending Freedom, National Association of Counties). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court rules that any part of Grand's case may proceed (including on remand) and/or that any of Grand's rights were violated, the question will close \"Yes.\""
+        case_id: scotus/73281006
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held some of his claims unripe and rejected the rest. The resolution text closes Yes on a ruling that any part of his case may proceed, including on remand, or that any of his rights were violated, so a disturbed judgment is a Yes on most paths. A disposal on the city's mootness argument would disturb the judgment without a Yes."
+        entries: [{entered_on: 2026-12-17, percent_yes: 81}]
+      - id: kian-florida
+        title: "Kian v. Florida"
+        question: "In Kian v. Florida, will the Supreme Court rule that Hamed Kian's felony conviction violated the Sixth and 14th Amendments because he was not tried by a 12-person jury?"
+        resolution: "A six-person jury convicted Hamed Kian of practicing chiropractic medicine with a suspended license, a felony in Florida (SCOTUSblog - Case Page, SCOTUSblog). Kian ultimately appealed to the Supreme Court, arguing that the use of a six-person jury, not 12, violated his right to a jury trial under the Sixth and 14th Amendments, and the Supreme Court agreed to hear the case (SCOTUSblog). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73282277
+        yes_when: disturbed
+        match: clean
+        reviewed: true
+        note: "The court below affirmed the conviction by a six-person jury, and the question is the one issue presented. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed, so both sides agree there. The binary misses only a judgment disturbed without reaching the jury-size question, or a violation found with the conviction left standing, which the proposal treats as negligible."
+        entries: [{entered_on: 2026-12-17, percent_yes: 73}]
+      - id: mullin-raices
+        title: "Mullin v. RAICES"
+        question: "In Mullin v. RAICES, will the Supreme Court rule that Presidential Proclamation 10888 and/or implementing guidance are lawful as to restricting access to asylum application procedures for certain persons illegally in the US?"
+        resolution: "The Department of Homeland Security wrote guidance to implement President Trump's Proclamation 10888, stating, among other things, \"that aliens invading the United States are not permitted to apply for asylum,\" with an invading alien \"defined as an alien who crosses between the ports of entry on the southern land border\" (Proclamation 10888 - Guaranteeing the States Protection Against Invasion, RAICES v. Noem - Joint Appendix, see page 104 of the PDF). Various groups sued (including the Refugee and Immigrant Center for Education and Legal Services, or RAICES) over the proclamation and the guidance, arguing that the changes exceeded presidential authority. The US Court of Appeals for the DC Circuit agreed (AP, DC Circuit Court of Appeals - RAICES v. Mullin). Subsequently, the Supreme Court decided to hear the appeal (SCOTUSblog - Case Page, SCOTUSblog). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" A ruling that restrictions on access to asylum application procedures were unlawful as to any party to the case will close the question \"No.\""
+        case_id: scotus/9026000239
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below ruled against the proclamation. The resolution text closes No on a ruling that the restrictions were unlawful as to any party, so a partial reversal is a No, and on a decision that does not reach lawfulness, so a judgment disturbed on the remedy or on reviewability alone is a No as well."
+        entries: [{entered_on: 2026-12-17, percent_yes: 58}]
+      - id: doge-district-court
+        title: "US DOGE Service v. US District Court for the District of Columbia"
+        question: "In US DOGE Service v. US District Court for the District of Columbia, will the Supreme Court rule to fully affirm the July 2025 order from the US Court of Appeals for the DC Circuit regarding discovery requests made to the Department of Government Efficiency (DOGE) Service?"
+        resolution: "In 2025, the political watchdog group Citizens for Responsibility and Ethics in Washington (CREW) sought a slew of information from the Department of Government Efficiency (aka DOGE) related to its activities (CREW, Cornell - Discovery). After a few rounds of back and forth among the district court, the US Court of Appeals for the DC Circuit, and the Supreme Court, the litigation is before the Supreme Court for a second time to determine the appropriateness of CREW's pending information requests (SCOTUSblog, DC Circuit - Order 14 July 2025, NBC News). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73281386
+        yes_when: undisturbed
+        match: approximate
+        reviewed: true
+        note: "\"Fully affirm\" is the judgment below left undisturbed in whole. The resolution text closes No on a dismissal as improvidently granted, which leaves the order standing without a Yes, and on a decision that does not reach the question's issue, which can leave it standing as well. An affirmance in part is not a full affirmance, and the resolution text is silent on an affirmance by an equally divided Court."
+        entries: [{entered_on: 2026-12-17, percent_yes: 11}]
+      - id: blanche-ozurumba
+        title: "Blanche v. Ozurumba"
+        question: "In Blanche v. Ozurumba, will the Supreme Court rule that Ozurumba's work for the \"Unknown Gunmen\" constituted material support to a terrorist organization, thus making him ineligible for asylum in the US?"
+        resolution: "Izuchukwu Ozurumba, a Nigerian national, was denied asylum in the US in 2024 due to him providing \"material support\" for the \"Unknown Gunmen,\" which the US considers to be a terrorist organization (SCOTUSblog). A divided 4th Circuit Court of Appeals panel reversed on appeal, concluding that his actions as a cook did not rise to \"material support,\" and the government appealed to the Supreme Court (Fourth Circuit Decision - 2 September 2025, Yahoo [Reuters], SCOTUSblog - Case Page). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/73500246
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below ruled for Ozurumba. The Court could reject its legal standard and remand without itself ruling that his work was material support, which would disturb the judgment without a Yes, and the resolution text closes No on a decision that does not reach the question's issue."
+        entries: [{entered_on: 2026-12-17, percent_yes: 53}]
+      - id: afef-montgomery
+        title: "Association for Education Fairness v. Montgomery County Board of Education"
+        question: "In Association for Education Fairness (AFEF) v. Montgomery County Board of Education (Board), will the Supreme Court rule that AFEF's lawsuit claiming discrimination against Asian students in the Board's program admission criteria may proceed?"
+        resolution: "In an effort to increase non-Asian minority enrollment for some of its competitive magnet school programs in Montgomery County, Maryland, the Board implemented various changes to the admissions policy, which prompted AFEF to sue on behalf of several ethnically Asian students who AFEF asserts were negatively affected in violation of the 14th Amendment's Equal Protection Clause (Pacific Legal Foundation, SCOTUSblog). After a series of developments in the litigation, the 4th Circuit Court of Appeals affirmed the district court's dismissal of the suit, stating that the complaint then before that court failed to meet a disparate impact standard set forth in that circuit's precedent, after which AFEF asked the Supreme Court to hear the case and the Court agreed to do so (NBC News, SCOTUSblog - Case Page). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/9026000012
+        yes_when: disturbed
+        match: approximate
+        reviewed: true
+        note: "The court below ended the lawsuit. \"May proceed\" appears to count a vacatur that revives it; a vacatur for reconsideration under a new test would be less clear, and the resolution text adds nothing on that path beyond closing No on a decision that does not reach the question's issue."
+        entries: [{entered_on: 2026-12-17, percent_yes: 67}]
+      - id: rhoney-barbosa-da-cunha
+        title: "Rhoney v. Barbosa da Cunha"
+        question: "In Rhoney v. Barbosa da Cunha, will the Supreme Court rule that Barbosa da Cunha (Respondent), who was not legally admitted into the US, was entitled to a bond hearing during pending removal (aka deportation) proceedings?"
+        resolution: "Respondent, who entered the US illegally more than 20 years ago, was arrested by ICE officers in Massachusetts during a traffic stop, and ultimately denied a bond hearing based on the Trump administration's interpretation of a federal immigration statute mandating his detention without an opportunity to post bond (CBS News, SCOTUSblog). The US Court of Appeals for the 2nd Circuit, among other circuit courts, disagreed with the administration's interpretation, deciding that the statute cited by the government does not apply to Respondent because he was \"not apprehended while entering the country or shortly thereafter\" and was thus entitled to a bond hearing under a separate statute (2nd Circuit - Barbosa da Cunha v. Freden, SCOTUSblog - Case Page, Cornell - 8 U.S.C. § 1225(b)(2)(A), Cornell - 8 U.S.C. § 1226(a)). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\""
+        case_id: scotus/9026000104
+        yes_when: undisturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held him entitled to a bond hearing, and the question is the one issue presented. The resolution text closes No on a dismissal as improvidently granted, which leaves the judgment undisturbed without a Yes, and on a decision that does not reach the issue, which can leave it undisturbed as well."
+        entries: [{entered_on: 2026-12-17, percent_yes: 33}]
+      - id: doj-mcnutt
+        title: "Department of Justice v. McNutt"
+        question: "In Department of Justice v. McNutt, will the Supreme Court rule that the federal prohibition on the production of distilled spirits at home is unconstitutional?"
+        resolution: "In 2023, a group of people who wanted to distill alcohol at home sued the federal government over a 19th-century ban on home distilling (SCOTUSblog, Congressional Research Service). The district court agreed and the 5th Circuit Court of Appeals affirmed, finding that two statutes in question were outside the constitutional authority of the federal government, including the Taxation Clause and Necessary and Proper Clause (5th Circuit - McNutt v. Department of Justice, SCOTUSblog - Case Page, Yahoo [Reuters]). The Supreme Court is expected to hand down its decision in its 2026-27 term, but if it does not (e.g., the case is dismissed as improvidently granted), the question will close as \"No\" (SCOTUSblog - DIGs). If the Supreme Court decides this case without addressing this question's particular issue or issues of law, the question will close as \"No.\" Whether the Supreme Court determines that a violation is facial or as applied to any named petitioner is immaterial (Bona Law)."
+        case_id: scotus/9026000204
+        yes_when: undisturbed
+        match: approximate
+        reviewed: true
+        note: "The court below held the prohibition unconstitutional. Under the resolution text a facial or an as-applied violation both count, so a narrower, as-applied holding of unconstitutionality is still a Yes. A dismissal as improvidently granted, or an affirmance that does not reach constitutionality, leaves the judgment undisturbed without a Yes, and a disposal on standing is a No."
+        entries: [{entered_on: 2026-12-17, percent_yes: 20}]

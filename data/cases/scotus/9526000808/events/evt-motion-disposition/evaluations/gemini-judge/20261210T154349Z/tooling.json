@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000808",
+  "run_id": "20261210T154349Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "fedcourts query"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact 2026-12-07 statpack build (17af8b835a9e) pinned by the candidates' statpack_digest",
+    "fedcourts query verified last_live_polled=2026-12-10 on scotus/9526000808 during the forward-timing leakage audit"
+  ],
+  "gaps": [],
+  "notes": "Rebuilding the prediction-time statpack via statpack-at confirmed every candidate's base-rate arithmetic, and checking the corpus row metadata cleanly explained the one-day lag between Justice Kagan's December 8 denial order and the December 9 forward prediction run."
+}

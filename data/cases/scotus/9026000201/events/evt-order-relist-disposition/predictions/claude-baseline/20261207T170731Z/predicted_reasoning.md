@@ -1,0 +1,11 @@
+# Forecast: FTC v. National Horsemen's Benevolent and Protective Association, No. 26-201
+
+The docket shows two distributions: the conference of December 4, 2026, and a redistribution on December 7 for the conference of December 11, 2026 (the first relist). The three sibling petitions from the same Fifth Circuit judgment (Nos. 26-199, 26-332, 26-335) were relisted in step.
+
+- **Disposition.** The Court will grant certiorari in No. 26-201, most likely consolidated with the Authority's petition in No. 26-199, and most likely in the order list following the December 11 conference (or a miscellaneous grant order that afternoon), setting the case for argument in the spring of 2027.
+- **Further relists.** More likely than not there is no further distribution: the single relist is the Court's ordinary pre-grant check, and the December 11 conference is the natural point to grant for the April sitting. A second relist (about three in ten) would most plausibly reflect sorting out which of the five HISA petitions to take, or a writing on the challengers' petitions.
+- **CVSG.** None. The United States is the petitioner.
+- **Question presented.** If granted, the Court takes the facial private-nondelegation question about the Act's enforcement provisions, possibly in the challengers' neutral wording, to which the government has consented. The challengers' cross-petitions (26-332, 26-335), raising additional questions, are more likely denied or held than granted; Oklahoma v. United States (No. 25-1325) is likely held.
+- **Summary route.** Plenary review, not a summary disposition. The case was already GVR'd once in light of FCC v. Consumers' Research and the Fifth Circuit adhered to its holding on remand; no intervening decision invites a second GVR. The small residual is a scenario where the Court takes the Sixth Circuit case as the vehicle, holds this one, and later disposes of it summarily.
+- **If denied.** A denial would be surprising and would most likely reflect a vehicle choice (the finality question) rather than disagreement, so a noted dissent is possible but not likely.
+- **If granted, merits (conditional).** The likelier outcome is reversal of the facial invalidation, given the Court's 2024 stay of the Fifth Circuit's mandate and the reasoning of Consumers' Research on agency supervision of private entities.

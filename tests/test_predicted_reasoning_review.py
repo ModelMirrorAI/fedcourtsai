@@ -236,6 +236,10 @@ def test_a_slice_judge_is_asked_from_its_slice_s_own_floor() -> None:
     assert asks("ai-watchlist-v1") and asks("ai-watchlist-v2")
     assert not asks("ai-watchlist-v0") and not asks("no-such-slice-v3")
     assert not asks("proc-v15")
-    live = [d for d, labels in EVALUATE_BLESSING_LABELS.items() if "ai-watchlist-v1" in labels]
-    assert len(live) == 3
-    assert all(asks_predicted_reasoning_grade(d) for d in live)
+    registered = [
+        d
+        for d, labels in EVALUATE_BLESSING_LABELS.items()
+        if any(label.startswith("ai-watchlist-v") for label in labels)
+    ]
+    assert len(registered) == 6
+    assert all(asks_predicted_reasoning_grade(d) for d in registered)

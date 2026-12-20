@@ -228,6 +228,147 @@
       "title": "DocketPackApplicationTopics",
       "type": "object"
     },
+    "DocketPackPetitionDocketTopics": {
+      "additionalProperties": false,
+      "description": "The topic distribution of petitions read from the docket, apart from the questions cut.\n\nThe docket-only petition frame's counterpart to :class:`DocketPackQpTopics`,\nread from the ``qp-topic-v2`` docket-read labels artifact and measured\nagainst the docket-only petition reference block. A petition here holds no\nstored questions presented, so its label was read from the caption, the\ncourt below and the docket entries before the Court acted. That is a\ndifferent input from the questions cut's, so the two are published apart\nand never pooled into one row; a petition labeled both ways is counted by\nthe questions cut alone, and ``superseded_cases`` says how many were.\n\nThe pairing caveat is the other cuts': ``labeler`` and ``agree``/``n`` are\nthe most recent batch's, while the rows in ``section`` come from every\nbatch. Every row is a docket-only read, and one whose caption and entries\nname no subject is ``unclassifiable`` by rule, so that bucket measures how\nthin the dockets are as much as what the petitions are about.",
+      "properties": {
+        "agree": {
+          "description": "Reference entries where the labeler matched the docket-only petition block's adjudicated label \u2014 agreement, not accuracy",
+          "minimum": 0,
+          "title": "Agree",
+          "type": "integer"
+        },
+        "batches": {
+          "default": 1,
+          "description": "Labeling runs the docket-read artifact accrued over",
+          "minimum": 1,
+          "title": "Batches",
+          "type": "integer"
+        },
+        "floor": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What a constant labeler scores on the same compared entries",
+          "title": "Floor"
+        },
+        "frame_rows": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Petitions in the labeling frame the newest batch was cut from, as that batch's extract counted them, at the batch's corpus vintage rather than this pack's. None where the newest batch recorded no count",
+          "title": "Frame Rows"
+        },
+        "labeled_cases": {
+          "default": 0,
+          "description": "Petitions the docket-read labels artifact carries a primary label for",
+          "minimum": 0,
+          "title": "Labeled Cases",
+          "type": "integer"
+        },
+        "labeler": {
+          "description": "Who assigned the most recent batch's labels \u2014 the free-form actor string from the labels artifact. Earlier batches may name a different one",
+          "minLength": 1,
+          "title": "Labeler",
+          "type": "string"
+        },
+        "matched_cases": {
+          "default": 0,
+          "description": "Labeled petitions outside `superseded_cases` that joined a row in this section's population \u2014 the cut's raw row count",
+          "minimum": 0,
+          "title": "Matched Cases",
+          "type": "integer"
+        },
+        "n": {
+          "description": "Reference entries compared \u2014 the denominator of `agree`",
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "reference_rows": {
+          "default": 0,
+          "description": "Counted petitions whose published label is the docket-only petition reference block's adjudicated one. The block rides in every batch, while the other rows are filled newest Term first",
+          "minimum": 0,
+          "title": "Reference Rows",
+          "type": "integer"
+        },
+        "section": {
+          "$ref": "#/$defs/StatPackSection",
+          "description": "The distribution: petitions with no stored questions bucketed by the primary `qp-topic-v2` label read from their docket"
+        },
+        "superseded_cases": {
+          "default": 0,
+          "description": "Of those, petitions a gate-passing question-presented labels artifact also labels. Their questions were stored after the docket was read, the label read from the questions is the one published, and they are left out of this cut",
+          "minimum": 0,
+          "title": "Superseded Cases",
+          "type": "integer"
+        },
+        "support": {
+          "description": "The raw rows behind each bucket, with the reference-sourced share of them",
+          "items": {
+            "$ref": "#/$defs/QpTopicSupport"
+          },
+          "title": "Support",
+          "type": "array"
+        },
+        "uncovered": {
+          "default": 0,
+          "description": "Reference entries the labeler produced no label for",
+          "minimum": 0,
+          "title": "Uncovered",
+          "type": "integer"
+        },
+        "unmeasured_labels": {
+          "description": "Buckets whose per-label agreement the docket-only petition block cannot measure \u2014 fewer reference examples than the support floor, or none. The headline agreement certifies none of these rows",
+          "items": {
+            "enum": [
+              "administrative-law-and-benefit-programs",
+              "business-and-financial-regulation",
+              "civil-procedure",
+              "constitutional-rights",
+              "criminal-law",
+              "election-law",
+              "employment-and-antidiscrimination",
+              "environment-energy-and-property",
+              "firearms",
+              "first-amendment",
+              "habeas-and-postconviction",
+              "immigration",
+              "intellectual-property",
+              "sovereignty-and-foreign-relations",
+              "tax",
+              "unclassifiable"
+            ],
+            "type": "string"
+          },
+          "title": "Unmeasured Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "labeler",
+        "agree",
+        "n",
+        "section"
+      ],
+      "title": "DocketPackPetitionDocketTopics",
+      "type": "object"
+    },
     "DocketPackQpTopics": {
       "additionalProperties": false,
       "description": "The question-presented topic distribution, inseparable from how it was labeled.\n\nA topic share is only readable beside the labeling that produced it and its\nmeasured agreement with the ``qp-topic-v0`` reference rater, so the two\ntravel in one object rather than as a section a quotation can lift alone.\n``agree``/``n`` is **agreement, not accuracy**: with a single hand rater,\nreference error and labeler error cannot be separated, and the reference\nframe is grant-enriched, so the figure certifies the grant stream only\n(``docs/qp-topic.md``).\n\nThe labels artifact **accrues across dispatches**, so the pairing is looser\nthan one run's: ``labeler`` and ``agree``/``n`` are the most recent batch's,\nwhile the rows counted in ``section`` come from ``batches`` runs that may\nhave had different labelers. The rate therefore certifies the batch that\nproduced it, not every row beside it, and ``batches`` is carried so a reader\ncan see that rather than infer one run. Per-batch labelers and rates are in\nthe labels artifact's own ledger.\n\nThree fields exist because the headline rate alone is unreadable. ``floor``\nis what a constant labeler scores on the same entries \u2014 the distance from it\nis the only part that is skill. ``uncovered`` is the reference entries the\nlabeler never labeled, so ``n`` is not mistaken for the whole reference set.\n``unmeasured_labels`` names the buckets whose per-label agreement is\nunmeasured in v0 (under the reference support floor), so a row quoted from\nthe table is not read as certified by the headline figure.\n\n``section`` counts **primary labels only** \u2014 secondary labels and the vehicle\nflag are unmeasured in v0 and appear in no published cut \u2014 over the labeled\ncases alone, and its ``scope_note`` carries the coverage caveat every\npublished share must render beside it.",
@@ -490,7 +631,7 @@
       "description": "The share of labeled cases in each topic, stage by stage.\n\nA summary view over the topic cuts this pack already carries, for a reader\nwho asks what the cases are about at each stage of the docket rather than\nhow each topic is disposed of. Each stage is read from one labels artifact\nand one section, never pooled across frames, and each carries its own scope\nstring, because the stages are labeled from different inputs and covered to\nvery different depths.",
       "properties": {
         "stages": {
-          "description": "The stages a gate-passing labels artifact backs, in docket order: cert, merits, interim",
+          "description": "The stages a gate-passing labels artifact backs: cert and merits from the questions cut, cert-docket-only from the docket-read cut, then interim",
           "items": {
             "$ref": "#/$defs/TopicMixStage"
           },
@@ -780,20 +921,22 @@
           "type": "array"
         },
         "stage": {
-          "description": "`cert`: labeled cert-form petitions, whatever their disposition. `merits`: those of them the Court granted. `interim`: labeled emergency applications",
+          "description": "`cert`: cert-form petitions labeled from their questions presented, whatever their disposition. `merits`: those of them the Court granted. `cert-docket-only`: cert-form petitions with no stored questions, labeled from their docket and in neither of the first two. `interim`: labeled emergency applications",
           "enum": [
             "cert",
             "merits",
+            "cert-docket-only",
             "interim"
           ],
           "title": "Stage",
           "type": "string"
         },
         "vocabulary": {
-          "description": "The labels artifact the stage is read from: the petitions' `qp-topic-v0` labels, or the applications' `qp-topic-v1` ones. v1 keeps every v0 label and petition boundary, so the two share one label set",
+          "description": "The labels artifact the stage is read from: the petitions' `qp-topic-v0` labels, the applications' `qp-topic-v1` ones, or the docket-read petitions' `qp-topic-v2` ones. v1 and v2 keep every v0 label and petition boundary, so the three share one label set",
           "enum": [
             "qp-topic-v0",
-            "qp-topic-v1"
+            "qp-topic-v1",
+            "qp-topic-v2"
           ],
           "title": "Vocabulary",
           "type": "string"
@@ -857,6 +1000,18 @@
       "title": "Open",
       "type": "integer"
     },
+    "petition_docket_topics": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DocketPackPetitionDocketTopics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The topic distribution of petitions with no stored questions, read from their dockets, with its labeler provenance. A separate cut from `qp_topics`, never pooled with it; present only once a gate-passing docket-read labels artifact exists"
+    },
     "qp_topics": {
       "anyOf": [
         {
@@ -908,7 +1063,7 @@
         }
       ],
       "default": null,
-      "description": "The share of labeled cases in each topic at each stage (cert, merits, interim), read off the topic cuts above; None when neither labels artifact backs a cut"
+      "description": "The share of labeled cases in each topic at each stage (cert, merits, cert-docket-only, interim), read off the topic cuts above; None when no labels artifact backs a cut"
     }
   },
   "title": "DocketPack",

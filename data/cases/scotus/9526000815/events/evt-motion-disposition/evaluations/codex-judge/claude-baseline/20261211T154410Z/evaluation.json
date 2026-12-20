@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.41,
+    "notes": "The stay would have preserved Crain\u2019s opportunity for review before his scheduled execution. The treatment of a backdated state judgment matters to other habeas petitioners. Here, only the secondary count was amended, and the Court denied both the application and the petition without announcing a rule on that question."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000815",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.003,
+          "Gorsuch": 0.004,
+          "Jackson": 0.03,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.003,
+          "Roberts": 0.002,
+          "Sotomayor": 0.04,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-11T15:49:42.115171Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward log captures all nine calls on December 9. The linked-petition lookup is dated December 8 and the Crain opinion search returned a 2019 date. The rationale identifies the earlier dissent by its year and treats the current application as open. Its denial was entered December 10.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 10 entry says that the stay application \u201cis denied\u201d and immediately adds \u201cThe petition for a writ of certiorari is denied.\u201d",
+        "claim": "The Court would issue a short order denying both the stay application and the linked certiorari petition, most likely on December 10.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 10 referral entry and the denial order both identify a referral to the Court. The order names Justice Thomas as the referring Justice.",
+        "claim": "Justice Thomas would refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Florida filed its opposition on December 9. The outcome records response_requested as false.",
+        "claim": "Florida would file an opposition without a formal call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs, and the docket runs from the state\u2019s response to referral and disposition.",
+        "claim": "No amicus brief would arrive.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The two-sentence disposition identifies no author, noted dissent or accompanying writing.",
+        "claim": "The denial would most likely carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "26f44389ca0d983c07042c1ea88511e5ca3ec74f",
+    "stamped_at": "2026-12-11T15:49:42.115171Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261211T154410Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000519",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener opinion search and document reads"
+  ],
+  "helpful": [
+    "The appendix shows which arguments the state court actually resolved.",
+    "CourtListener identified the posture of the California case and the issues reached on the Michigan appeal."
+  ],
+  "gaps": [
+    "A grant rate for paid petitions after a response request following waiver would help calibrate this moment."
+  ]
+}

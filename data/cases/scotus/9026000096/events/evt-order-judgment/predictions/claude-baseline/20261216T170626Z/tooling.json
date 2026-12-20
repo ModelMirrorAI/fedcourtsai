@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000096",
+  "run_id": "20261216T170626Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md"],
+  "helpful": ["Statpack merits-docket table for the disturbed-rate anchor", "Staged en banc dissents and cert-stage briefs"],
+  "gaps": ["decision-below.txt held only the rehearing-denial order and its dissents, not the 2025 panel opinion", "No merits cut by petitioner class (federal petitioner) or by court below"],
+  "notes": "fedcourts query cannot filter merits judgments (reversed/affirmed), so it gave no priors useful for a merits cell."
+}

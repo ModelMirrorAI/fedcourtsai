@@ -115,6 +115,15 @@ def test_partial_support_is_excluded_from_the_arms_of_its_filers_side(text: str)
         "Brief of  Federal Respondent supporting reversal filed.",
         "Brief of respondent State of California in support of vacatur filed.",
         "Brief of respondent United States Supporting Vacatur filed. (Corrected).",
+        # A partial confession, in each spelling of the part. The first is a
+        # real docket phrasing, from 25-1017.
+        "Brief of respondents Arizona, et al. in partial support of reversal filed.",
+        "Brief of respondent State of California in partial support of vacatur filed.",
+        "Brief of respondent United States in partial support of the reversal filed.",
+        "Brief of respondent United States partially supporting reversal filed.",
+        "Brief of respondents Arizona, et al. partially supporting vacatur filed.",
+        "Brief of respondent United States supporting reversal in part and affirmance "
+        + "in part filed.",
     ],
 )
 def test_a_respondent_confessing_error_does_not_date_the_briefed_moment(text: str) -> None:
@@ -148,6 +157,44 @@ def test_a_confession_of_error_is_dated_by_the_adverse_co_respondent() -> None:
         ("Jul 8 2025", "Brief of respondent Moab Partners, L.P. filed. (Distributed)"),
     )
     assert respondent_brief_date(payload, granted_on=GRANT) == date(2025, 7, 8)
+
+
+def test_a_partial_confession_is_dated_by_the_adverse_co_respondent() -> None:
+    # The 25-1017 shape: aligned respondents file on the petitioner's schedule,
+    # one of them "in partial support of reversal", and the respondents
+    # defending the judgment file weeks later.
+    payload = _docket(
+        ("Jun 2 2025", "Brief of petitioner Acme Corp. filed."),
+        ("Jun 2 2025", "Brief of respondent United States in support of petitioner filed."),
+        (
+            "Jun 2 2025",
+            "Brief of respondents Arizona, et al. in partial support of reversal filed.",
+        ),
+        ("Jul 8 2025", "Brief of respondents Mi Familia Vota, et al. filed. (Distributed)"),
+    )
+    assert respondent_brief_date(payload, granted_on=GRANT) == date(2025, 7, 8)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Brief of respondent United States in support of partial reversal filed.",
+        "Brief of respondent United States supporting partial vacatur filed.",
+        "Brief of respondent United States supporting affirmance in part and reversal "
+        + "in part filed.",
+    ],
+)
+def test_a_partial_confession_spelled_apart_from_the_relief_still_dates_the_moment(
+    text: str,
+) -> None:
+    # The stated residual: the pattern reads the support phrase only where it
+    # runs straight into the relief.
+    assert is_respondent_merits_brief(text)
+
+
+def test_an_appointed_amicus_partly_confessing_error_does_not_date_the_moment() -> None:
+    text = "Brief of Court-appointed amicus curiae in partial support of reversal filed."
+    assert not is_appointed_amicus_merits_brief(text)
 
 
 @pytest.mark.parametrize(
@@ -291,6 +338,21 @@ def test_the_petitioners_reply_is_read_from_its_entry(text: str) -> None:
     assert not is_respondent_merits_reply(text)
 
 
+@pytest.mark.parametrize(
+    ("text", "respondent"),
+    [
+        # A sur-reply the Court's briefing schedule allowed is that side's reply.
+        ("Sur-reply of respondents City of Springfield, Ohio, et al. filed.  (Distributed)", True),
+        ("Surreply of respondent Coastal Freight Lines filed.", True),
+        ("Sur reply brief for the respondents filed.", True),
+        ("Sur-reply of petitioner Acme Corp. filed.", False),
+    ],
+)
+def test_a_sur_reply_is_read_as_the_sides_reply(text: str, respondent: bool) -> None:
+    assert is_respondent_merits_reply(text) is respondent
+    assert is_petitioner_merits_reply(text) is not respondent
+
+
 def test_the_respondents_reply_is_read_on_the_same_terms() -> None:
     # The rarer side — a cross-petition, or a judgment the Court appointed an
     # amicus to defend — read rather than left out, so neither side is reached
@@ -312,10 +374,14 @@ def test_the_respondents_reply_is_read_on_the_same_terms() -> None:
         "Reply of petitioners in support of motion for divided argument filed.",
         "Reply of respondent in support of motion to expedite consideration filed.",
         "Reply of petitioner in support of application for a stay filed.",
-        # Recorded under counsel's own name rather than a party's — unreachable by
-        # any party-word anchor, and left unfetched rather than guessed at.
+        # Recorded under the filer's name with no side word: unreachable by
+        # any party-word anchor, so the text alone places nothing.
         "Reply of AT&T, Inc. and Verizon Communications Inc. filed (April 13, 2026).",
         "Reply letter (No. 21-1596) filed.",
+        # A sur-reply on collateral practice, in the Clerk's spellings.
+        "Sur-reply in support of suggestion of mootness filed by respondents Washington, et al.",
+        "Sur-reply letter regarding respondents lodging proposal filed by petitioner.",
+        "Sur-reply of respondents in support of motion for divided argument filed.",
         # A party replying in support of its opponent is real advocacy, but not
         # that side's own — excluded on the same reading its brief is.
         "Reply of respondent United States in support of petitioner filed.",
@@ -353,6 +419,9 @@ def test_the_confession_of_error_reply_is_still_a_reply() -> None:
     for text in (
         "Reply of respondents in support of reversal filed.",
         "Reply of respondent United States in support of vacatur filed.",
+        # The partial spellings are replies on the same reading.
+        "Reply of respondents Arizona, et al. in partial support of reversal filed.",
+        "Reply of respondent United States partially supporting vacatur filed.",
     ):
         assert is_respondent_merits_reply(text)
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000598",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Staged appendix.txt let me check candidates' statements about the panel below.",
+    "The docket snapshot and outcome.json settled every central forecast claim."
+  ],
+  "gaps": [
+    "decision-below.txt and lower-court-docket.txt, which candidates cite, are not in the evaluator's record; I could check panel and rehearing facts only because the appendix reproduces them."
+  ],
+  "notes": "Routine cert denial; all three candidates called it. No flags."
+}

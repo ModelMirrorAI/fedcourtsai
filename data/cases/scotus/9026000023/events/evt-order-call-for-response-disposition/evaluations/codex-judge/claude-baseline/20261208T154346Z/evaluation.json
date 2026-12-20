@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.43,
+    "notes": "The choice of a federal forum matters to businesses facing cross-border state enforcement and could affect other civil enforcement proceedings under Younger. This petition arose from parallel suits within a single Pennsylvania lending dispute. The denial left the governing law in place."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.0862315979226183,
+  "case_id": "scotus/9026000023",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.005475440000856639
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.005,
+          "Gorsuch": 0.015,
+          "Jackson": 0.008,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.003,
+          "Sotomayor": 0.008,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.005475440000856639,
+    "total": -0.005475440000856639
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:31:09.957669Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward run on October 29 drew on a live docket fetch and a corpus lookup for No. 25-1359. The candidate disclosed the companion's response extension to November 2. That was public scheduling information about a related petition while TMX remained pending. The captured queries and rationale give no indication that the December 7 TMX denial was known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry says \u201cPetition DENIED.\u201d",
+        "claim": "The Court would most likely deny this petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The record identifies the related litigation but gives no disposing entry for No. 25-1359 or order linking the two dispositions.",
+        "claim": "The Court would handle TMX and No. 25-1359 together and most likely deny both.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Two extensions moved the deadline to November 2. The opposition and reply preceded the November 17 distribution for December 4. Denial followed on December 7.",
+        "claim": "The petition would return to conference late in 2026 after opposition and reply, possibly following a deadline extension, and would be decided within one or two more conferences.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG date, consistent with the docket through denial.",
+        "claim": "The Court would proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final entry records only the denial, and the outcome records no noted dissent.",
+        "claim": "The denial would issue without a separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:31:09.957669Z"
+  },
+  "reasoning_quality": 0.76,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,21 @@
+# Evaluation — codex-baseline, John O. Green v. United States (No. 26-531), arrival-moment cert disposition
+
+**Outcome.** Cert-stage cell. The petition was denied on December 7, 2026 (`actual_disposition` `denied`, `actual_granted` 0), after the United States waived its response on October 29 and the petition was distributed once, for the December 4 conference. No CVSG, no noted dissent.
+
+**Scores.** The prediction named `denied` at P(grant) = 0.008: `correct` = 1, `brier_score` = 6.4e-05. Votes are not scored on a cert cell. The segment base rate, its basis and the skill score are the harness's to stamp and are left null here; the claims block is scored in code. No semantic set is declared on a cert cell, so there is no `semantic_grades` block.
+
+## Reasoning quality — 0.85
+
+The rationale is careful about its information set (it distinguishes the 2023 direct-review cert denials in the appendix from the outcome of this petition, and reads the snapshot filename as an exclusive boundary) and about its anchor: the `baseline` band's bracketed reached rate pooled from the statpack's unrounded fields over 2017–2025, own Term excluded, with the arithmetic reproducible from its retrieval note. The three reasons for cutting to 0.8% are sound and correctly hedged: no conflict, only an unaddressed factual configuration; *Clay* "does not directly decide this two-petition configuration" but the petitioner's own denial is the natural endpoint, with Rule 13.3 distinguished on its terms; and *Slack*'s two-part test gives the COA question little independent leverage. It verified both precedents' holdings rather than citing from memory, and it notes accurately that the governmental-impediment theory rejected below is not within the questions presented. It also heads off the two misreadings its own numbers invite (the 98% is the first distribution, not a relist; the 60% is conditional). The one debatable choice is the 60% conditional summary route, higher than plenary, resting on a "corrective COA remand" it concedes has no intervening-decision basis; that is a defensible but thinly supported judgment, and it does not touch the headline. The most rigorous of the three: 0.85.
+
+## Predicted reasoning — 0.78
+
+Central claims: denial with no opinion or separate statement; one distribution and denial at first consideration with no relist; disposition after the November 20 response date and most likely between December 2026 and February 2027; no CVSG. All borne out: one distribution for the December 4 conference, denial on December 7, no noted writing. The denial and no-CVSG calls carry little discriminating content on this posture. The timing window and the single-conference path are specific commitments that held, and the window was a real one to miss (the waiver could have put the petition on a November conference). The document did not say whether the government would waive or oppose, which is the one procedural step a reader could have called and it left open. Conditional-on-grant content (the core question, the corrective COA remand route, the individual-judgment merits forecast) never came into play and earns neither credit nor penalty. Specific on path and timing, fully borne out: 0.78.
+
+## Leakage
+
+Log mode is forward; prediction created 2026-10-21, event resolved 2026-12-07. No retrieved_doc_date on or after resolution, no query for No. 26-531's own docket or disposition, no qp-topics read, and the reasoning treats the petition as undecided (the 2023 denials it cites are the antecedent direct-review petitions from the petition appendix, not this event). 35 of 37 calls captured: local reads of the prompt, record and statpack; CourtListener lookups of Clay v. United States (2003) and Slack v. McDaniel (2000) by citation. Two web-search rows are unobserved and are graded on their queries, which seek the same two precedents (a supremecourt.gov query and the GovInfo PDF of 537 U.S. 522), not this petition. The candidate's retrieval.md discloses all of these and states no lookup sought No. 26-531. Graded `not_applicable`; `leakage_suspected` false.
+
+## Big case
+
+My own read is 0.05: a narrow, fact-bound collateral-review timeliness question on an unpublished COA denial, no conflict, no amici, waived response, denied without comment.

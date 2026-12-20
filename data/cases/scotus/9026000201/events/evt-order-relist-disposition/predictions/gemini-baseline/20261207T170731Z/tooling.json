@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "context.json cert_anchor and cert_amicus_line pre-computed rates",
+    "provisioned consolidated brief-in-opposition.txt and cert-reply.txt",
+    "provisioned related/ companion docket snapshots (26-199, 26-332, 26-335)",
+    "fedcourts query --docket-number for unvided related petitions (25-1325, 26-430)",
+    "courtlistener docket-entries endpoint for checking CA5 stay-of-mandate and CA8 Walmsley remand status"
+  ],
+  "gaps": [
+    "Staging unvided same-cluster companion/cross petitions (such as 25-1325 Oklahoma and 26-430 NHBPA cross-petition) in record/related/ alongside vided dockets would surface vehicle-selection rivalries without extra queries"
+  ],
+  "notes": "All provisioned record files were complete and legible; petition.txt was truncated only in its appendix, which duplicated decision-below.txt."
+}

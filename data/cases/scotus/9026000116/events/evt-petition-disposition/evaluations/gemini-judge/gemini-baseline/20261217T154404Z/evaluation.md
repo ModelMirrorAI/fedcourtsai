@@ -1,0 +1,36 @@
+# Evaluation of `gemini-baseline` — *Wes Allen, Alabama Secretary of State, et al. v. Marcus Caster, et al.* (`scotus/9026000116`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+- **Stage / Moment:** `cert` / `distribution`
+- **Realized outcome (`2026-12-16`):** `actual_disposition = "gvr"`, `actual_granted = 1`, `disposition_route = "gvr"`, `disposition_basis = "mootness"`. Following two additional distributions after November 9, 2026 (`distribution_count` rising from 3 to 5, `cvsg_date = null`), the Court granted certiorari before judgment, vacated the district court's judgment, and remanded to the Eleventh Circuit with instructions to dismiss the appeal as moot under *United States v. Munsingwear, Inc.*, 340 U.S. 36 (1950), with Justice Jackson dissenting in a detached opinion.
+- **Categorical accuracy (`correct`):** `0`. `gemini-baseline` predicted `granted`, whereas `actual_disposition` is `gvr` (which is distinct from `granted` on the categorical cert axis even though both count as grants on the binary axis).
+- **Probability & Brier score:** `gemini-baseline` assigned `probability = 0.65` to `actual_granted = 1`, yielding `brier_score = (0.65 - 1.0)^2 = 0.1225` — beating the stamped segment base rate, though more conservatively than its peers. (Baseline and Brier skill fields are left for harness stamping per the cert-stage contract.)
+
+## Reasoning Quality (`reasoning_quality = 0.68`)
+
+`gemini-baseline`'s `reasoning.md` lays out a clear jurisdictional framework across the three related Alabama redistricting appeals, but its analysis is pulled down by a repeated factual misreading of the docket's conference history, swapped reporter citations, and muddled disposition-label selection.
+
+- **Strengths in jurisdictional and structural framing:** `gemini-baseline` accurately explained why *Milligan* (No. 26-117) and *Singleton* (No. 26-118) travel to the Court on mandatory direct appeal from a three-judge district court under 28 U.S.C. § 1253 whereas *Caster* (No. 26-116, heard by Judge Manasco sitting alone) requires certiorari before judgment under 28 U.S.C. § 1254(1) and Rule 11. It anchored properly on the frozen `cert_anchor.rate` (verified against historical statpack build `ca0c9e1a49e2692bdc5b092cd9f868561169b8`, `sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653`, `sal-v8`), engaged with both Respondents' *Robinson v. Ardoin* mootness argument and Petitioners' *Munsingwear* fallback, and thoughtfully weighed the downside risk (~35%) that the Court could deny certiorari before judgment in *Caster* and leave mootness vacatur to the Eleventh Circuit.
+- **Factual and analytical defects:**
+  1. **Misstated conference date driving an inference:** Three times in `reasoning.md`, `gemini-baseline` states that the petition's first conference was **October 30, 2026**, and argues that "the Oct. 30 conference was five days *before* the November 3, 2026 general election" to explain the relist sequence. In fact, the docket entry of September 30, 2026 distributed the petition for the **October 16, 2026** conference (with no October 30 conference entry on the docket).
+  2. **Swapped reporter citations:** `gemini-baseline` cites the May 11, 2026 vacatur in *Allen v. Caster* as `146 S. Ct. 1131` (which is *Louisiana v. Callais*) and cites the June 2, 2026 stay opinion in *Allen v. Milligan* as `146 S. Ct. 1196` (which is the May 11 *Caster* vacatur).
+  3. **Muddled categorical label choice:** Even though its Path A (`~42%`) bundled *Munsingwear* vacatur (`gvr`) together with merits summary reversal while Path B (plenary `granted`) was only `~23%`, `gemini-baseline` selected `predicted_disposition = "granted"` as a generic positive label without decomposing whether *Munsingwear* `gvr` was actually the single modal outcome within Path A, and assigned an unrealistically high `35%` conditional share to full plenary briefing and oral argument on an expired 2026-only preliminary injunction.
+
+## Predicted reasoning
+
+**Grade: `predicted_reasoning_quality = 0.52`**
+
+`gemini-baseline`'s `predicted_reasoning.md` pointed in the right high-level direction on grant and cert-order summary disposition and explicitly named *Munsingwear* vacatur, but hedged across rival grounds and missed both the post-November 13 relist trajectory and the dissenting writer:
+
+1. **Grant and cert-order summary route (`borne-out`):** Predicted that the Court would grant certiorari before judgment and most likely (`65%` conditional probability) dispose of the petition in the cert order rather than setting it for plenary argument (`35%`). That directional call held on December 16, 2026.
+2. **Hedged summary-disposition ground (`borne-out`, hedged):** Within its summary-disposition forecast, the document declined to commit between vacating and remanding (either under *Munsingwear* now that the November 3, 2026 election had occurred, or in light of *Callais*) and summarily reversing on the merits under the June 2 stay opinion. Because the Court entered a *Munsingwear* mootness vacatur, the disjunctive statement held, though under the rubric hedged prose cannot earn top-tier specificity credit.
+3. **Immediate resolution from the November 13 conference and no CVSG (`not-borne-out`):** Correctly called no CVSG (`0.5%`), but predicted that the petition was likely to resolve from the November 13, 2026 conference (`relist-increment = 0.25`, repeating the erroneous "October 30" first-conference date); in reality, it was redistributed twice more (for Dec. 4 and Dec. 11) before resolving on December 16.
+4. **Dissenting authorship and posture (`not-borne-out`):** Framed separate order-writing authorship around a merits summary reversal with Justice Sotomayor (`35%`) as the likeliest dissenting author (ahead of Justices Kagan and Jackson at `15%` each), whereas the Court entered a *Munsingwear* vacatur with Justice Jackson authoring the sole detached dissent.
+
+Under the rubric anchors, a forecast that gets the cert-order summary direction right and names *Munsingwear* inside a three-way hedge while missing the conference trajectory and dissenting author sits just above the `0.50` midpoint (`0.52`).
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected = false`):** The prediction ran in `forward` mode on `2026-11-09`, five weeks before the `2026-12-16` resolution. Note that `retrieval_log.json` (`outcome_only` capture) records a `file-read` on `data/cases/scotus/73275185/events/evt-petition-disposition/outcome.json` (the earlier *Caster* petition, No. 25-243, decided May 11, 2026) and failed directory/file lookups on sibling cells `9026000117` and `9026000118`; while reading sibling cell directories outside `record/` is poor lane hygiene, No. 25-243's May 11, 2026 vacatur was already recounted in the provisioned briefs and public corpus, and no outcome for No. 26-116 existed on November 9, 2026.
+- **Evaluator `big_case` read (`0.42`):** While part of the marquee Alabama VRA Section 2 litigation post-*Callais* and accompanied by a detached dissent from Justice Jackson, this specific petition concerned an already-stayed, 2026-only preliminary injunction, had zero cert-stage amicus filings, and ended in a procedural *Munsingwear* vacatur for mootness.

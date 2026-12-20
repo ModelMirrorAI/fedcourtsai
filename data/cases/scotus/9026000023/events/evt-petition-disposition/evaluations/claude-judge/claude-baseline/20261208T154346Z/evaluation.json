@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Single Younger-abstention question (whether a State's interest in policing out-of-state lending to its residents is an 'important state interest') from an unpublished Fifth Circuit decision; private title-lender affiliate v. a state banking regulator; no cert-stage amicus on this docket, no CVSG, denied without noted dissent after one post-response conference. Real federal-courts and interstate-regulation interest for practitioners, little public salience."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.8669796086198558,
+  "case_id": "scotus/9026000023",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.00227544000085664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.00227544000085664,
+    "total": -0.00227544000085664
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:31:13.917093Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction written 2026-10-06 from the 2026-10-05 snapshot, two months before the 2026-12-07 denial. Log fully captured. Retrieval beyond the record: CourtListener lookups for the companion docket 25-1359, the Fourth Circuit's Aug 5 2026 TitleMax of South Carolina v. Spicher opinion (doc date 2026-08-05), the Suncor docket, and one web fetch of the companion's supremecourt.gov docket page. All predate the prediction and concern companion/related matters, which is legitimate forward signal and was disclosed in the candidate's prose. No retrieved_doc_date on or after 2026-12-07; nothing shows this petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, noted_dissent_from_denial false; docket 'Dec 07 2026 Petition DENIED.'",
+        "claim": "The Court will deny the petition without a noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: redistributed Nov 17 2026 for the 12/4/2026 conference and denied Dec 7 2026.",
+        "claim": "Denial will most likely come at a January 2027 conference (re-distribution for Jan 9 or Jan 16 2027).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket shows exactly one further distribution (Nov 17 for 12/4) and no relist; distribution_count 2.",
+        "claim": "At least one further distribution is near-certain after the BIO and reply, and at most one relist beyond it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json cvsg_date null.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record for this docket does not carry the companion's docket or disposition; the grant-path content is conditional on a grant that did not happen.",
+        "claim": "The petition will be considered paired with companion No. 25-1359, the likelier lead vehicle, with this one held or consolidated on any grant.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261005T231540Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:31:13.917093Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

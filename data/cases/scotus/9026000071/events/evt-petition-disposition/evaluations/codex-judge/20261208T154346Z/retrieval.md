@@ -1,0 +1,3 @@
+Reviewed the provisioned outcome, docket, filings, and blinded candidate materials. No corpus, CourtListener, or web lookup was made.
+
+Checked the committed statpack’s band definition and used `uv run fedcourts statpack-at data/cases/scotus/9026000071/record/blinded/<alias> --ref origin/main` for codex-baseline, gemini-baseline and claude-baseline. Each resolved to build `0918fb18e74fb89adc9a0882411996400986925e` with no alternate build. Read that build’s sal-v4 tables from the history of `metrics/statpack.md` and `metrics/statpack.json`. The statpack files at the revision cited by codex-baseline, `3f3ca14f4`, match.

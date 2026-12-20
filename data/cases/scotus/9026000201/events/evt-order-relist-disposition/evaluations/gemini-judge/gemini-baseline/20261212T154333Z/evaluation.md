@@ -1,0 +1,26 @@
+# Evaluation of `gemini-baseline` — `scotus/9026000201` (`evt-order-relist-disposition`)
+
+## Outcome and Quantitative Summary
+
+On December 11, 2026, the Supreme Court granted certiorari in No. 26-201 on the plenary track (`actual_disposition: "granted"`, `actual_granted: 1`, `disposition_route: "plenary"`, `signals.distribution_count: 2`), consolidating it with No. 26-199 for one hour of oral argument and specifying the neutral question presented (`"Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine."`).
+
+`gemini-baseline` predicted `granted` at `probability: 0.92`, earning `correct: 1` and a Brier score of `0.0064`, substantially outperforming the stamped segment base rate.
+
+## Reasoning Quality (`0.94`)
+
+`gemini-baseline`'s `reasoning.md` is the most comprehensive and factually rigorous pre-decision analysis in the cell:
+
+- **Disciplined quantitative anchoring.** `gemini-baseline` properly anchored on the within-band `cert_amicus_line` reference (`arm: "some"`) without double-counting amicus support on top of the `federal` band prior, contextualized the paid-segment relist table as private-petition-dominated, and decomposed its `0.92` grant probability transparently across plenary grant (`0.86`), GVR/summary route (`0.06`), denial (`0.07`), and Rule 46 dismissal (`0.01`).
+- **Complete command of the multi-circuit and multi-docket record.** By reading `petition.txt`, `brief-in-opposition.txt`, `cert-reply.txt`, and `decision-below.txt` alongside targeted corpus and CourtListener lookups, `gemini-baseline` nailed every procedural detail: it accurately verified that the Fifth, Sixth, and Eighth Circuits had all been GVR'd in June 2025 after *FCC v. Consumers' Research*; that the Sixth Circuit reaffirmed HISA's constitutionality in *Oklahoma* (`163 F.4th 294`) while the Fifth Circuit reissued its facial invalidation (`178 F.4th 224`) and the Eighth Circuit (*Walmsley*) had not yet ruled on remand; that the Fifth Circuit's July 14, 2026 stay of mandate would dissolve immediately upon a cert denial; and that all six related HISA petitions (`25-1325`, `26-199`, `26-201`, `26-332`, `26-335`, and `26-430`) had been synchronized onto the December 4 and December 11 conference lists.
+- **Coherent vehicle-risk arithmetic, with minor conservatism.** `gemini-baseline` accurately analyzed the 28 U.S.C. § 1291 finality objection raised by the *Oklahoma* petitioners (noting the district court's post-bench-trial finding that other claims were voluntarily withdrawn) and carefully split a hypothetical hold behind *Oklahoma* into its likely GVR component (`actual_granted = 1`) and smaller denial component (`actual_granted = 0`). The only minor blemishes are assigning `4.5%` to an outright cluster denial waiting for as-applied challenges despite a live facial invalidation of a federal statute with an expiring mandate stay, and leaning somewhat heavily on the paid-segment conditional `2+` relist rate (`0.46` for `relist-increment`) after noting that `distribution_count` buckets conflate pre-conference reschedules with true post-conference relists.
+
+## Predicted reasoning (`0.75`)
+
+`gemini-baseline`'s `predicted_reasoning.md` sits squarely on the `0.75` rubric anchor—its central commitments were specific and largely borne out, but one explicit, discriminating commitment failed and its relist call was heavily hedged:
+
+- **What held up.** `gemini-baseline` accurately called a plenary grant in No. 26-201 consolidated specifically with No. 26-199 for one hour of oral argument, excluding the challengers' rulemaking and Appointments Clause cross-petitions (Nos. 26-332, 26-335, and 26-430) and declining to use *Oklahoma* (No. 25-1325) as the sole vehicle, with plenary argument rather than a summary order and no separate writing on the grant order. It also identified immediate action out of the December 11 conference without a further relist as the "likeliest single path," though hedged against a "near-even possibility" of one additional relist to January 2027.
+- **Specific miss on question-presented framing.** Unlike a vague forecast, `gemini-baseline` made a concrete call on the question-wording dispute—predicting that despite National HBPA's objection to the Solicitor General's `"to assist the Federal Trade Commission in enforcing the statute"` clause, the Court would grant on the petitions' questions as framed rather than redrafting the government's wording. In fact, the December 11, 2026 order explicitly specified National HBPA's reformulated neutral question (`"Petition GRANTED as to following question: Whether the enforcement provisions of the Horseracing Integrity and Safety Act are facially unconstitutional under the private-nondelegation doctrine."`). Its conditional denial and conditional merits projections were not tested by the cert-stage record and are not counted as misses.
+
+## Leakage Check
+
+Clean (`mode: "forward"`, `influenced_prediction: "not_applicable"`, `leakage_suspected: false`). The prediction was generated on December 7, 2026—four days before the December 11, 2026 grant order—and its tool log (`outcome_only` capture) and prose show strictly pre-decision record reads, companion-docket corpus queries, and CourtListener/web checks on pending circuit proceedings.

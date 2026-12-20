@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v3",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "Solicitor General petition on whether FLPMA independently authorizes disposal of former tribal land despite a 1900 Act's 'only' clause; the government ties it to 35+ similar statutes and 4M+ federal acres. Five cert-stage amicus filings (Chamber, NAM, mining, three Western governors/Idaho), elite counsel on both sides, granted and consolidated with No. 26-109. Substantial for public-lands management and tribal cession-era rights in the West; a specialized statutory question with limited general-public salience."
+  },
+  "brier_score": 0.04839999999999999,
+  "brier_skill_score": 0.3210240000000001,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.78,
+        "score": 0.022883815628240177
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.11965270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.14253652332250424,
+    "total": 0.14253652332250424
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:46:50.573530Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; the prediction ran 2026-08-16 from a zero-distribution snapshot, four months before the 2026-12-16 grant. Nothing in the log or prose shows this petition's disposition surfacing as decided. Coverage 1.0: the calls are reads of the provisioned record and statpack plus one corpus citation query for three public-lands precedents (returned no rows). No web or CourtListener lookups.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket Dec 16 2026: 'Petition GRANTED', one hour allotted for oral argument; outcome disposition_route plenary.",
+        "claim": "The Court grants certiorari and sets the case for plenary briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Distributed for 12/4/2026, redistributed for 12/11/2026 (one relist); granted Dec 16 2026.",
+        "claim": "One to two relists before a grant, with a grant order by late 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 16 order: 'The petition for a writ of certiorari in No. 26-109 is GRANTED. The cases are consolidated.'",
+        "claim": "The companion petition in No. 26-109 (J.R. Simplot) is likely granted alongside or held and consolidated.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Response time was extended again to Oct 21 2026; BIO filed Oct 21, first distribution Nov 4 for the Conference of 12/4/2026.",
+        "claim": "First distribution follows a Sept 21 BIO, for an October or early-November 2026 conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The grant order carries no limitation or reformulated question.",
+        "claim": "If granted, the Court takes the question presented as the SG wrote it, with no narrowing or reformulation.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T111104Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:46:50.573530Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

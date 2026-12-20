@@ -1,0 +1,121 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "Execution-eve capital stay application (26A815, linked with No. 26-6349) challenging the dismissal of a post-warrant successive federal habeas petition premised on a 2025 ministerial nunc pro tunc sentence reduction on a separate, long-expired non-capital count twenty years after the 2004 direct-appeal mandate left the murder conviction and death sentence intact. While the stakes for the condemned applicant are life-or-death, on the Supreme Court's docket the filing presented severe case-specific vehicle, custody, equitable-delay, and procedural-default defects on an issue the Court had recently declined to review (Batson, Oct. 2025), drew zero amicus participation, required no response call, and resolved via routine unsigned full-Court denial of both the stay and certiorari with no noted dissents or separate writings."
+  },
+  "brier_score": 0.0009,
+  "brier_skill_score": 0.9338916789940829,
+  "case_id": "scotus/9526000815",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.012714019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.004,
+          "Gorsuch": 0.009,
+          "Jackson": 0.03,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.045,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.012714019934335404,
+    "total": 0.012714019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-11T15:55:36.698010Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created at 2026-12-09T15:16:34Z while 26A815 and 26-6349 were unresolved and prior to Florida's December 9 opposition and the Court's December 10 denial. Logged calls (59 calls, result_capture_coverage 0.322, standing batch-wrapper shape) inspected statpack tables, CourtListener authorities (Barefoot, Crangle, Magwood) and CA11 RECAP metadata, plus the open December 8 linked petition and appendix PDFs on supremecourt.gov (26-6349) via fedcourts pdf-text; one historical web_search attempt failed approval and returned nothing. No outcome material, qp-topics read, or third-party forecast appeared.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": null,
+        "claim": "Justice Thomas will refer the application to the full Court, with no formal call for a response and no additional amicus briefs.",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "The Court will issue a short, unsigned denial order by the scheduled 6:00 PM ET execution time on December 10 (likely on December 10), leaving its legal analysis unstated.",
+        "status": "borne-out"
+      },
+      {
+        "basis": null,
+        "claim": "The Justices' unstated reason to deny a stay is that even a favorable ruling on the backdated Count II sentence reduction would only reopen a threshold federal-review question while leaving a separate procedural obstacle to challenging the murder conviction.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "26f44389ca0d983c07042c1ea88511e5ca3ec74f",
+    "stamped_at": "2026-12-11T15:55:36.698010Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261211T154410Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

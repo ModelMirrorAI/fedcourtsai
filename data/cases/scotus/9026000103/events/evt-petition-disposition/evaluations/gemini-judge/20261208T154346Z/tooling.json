@@ -1,0 +1,26 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000103",
+  "gaps": [
+    "fedcourts paths rejects --actor and --run-id flags, so only --court, --docket, --event, and --role are accepted."
+  ],
+  "helpful": [
+    "uv run fedcourts statpack-at reconstructed the exact prediction-time statpack build (7ea07eba62d3, sal-v8 / dist-v2), confirming that all three candidates' cited counts matched their run-time statpack prior to the sal-v10 / dist-v3 refresh.",
+    "mcp_courtlistener_search quickly verified gemini-baseline's external citation to United States v. Corrigan Clay, 128 F.4th 163 (3d Cir. 2025)."
+  ],
+  "notes": "Provisioned record (snapshot, petition, BIO, appendix) and blinded candidate artifacts were complete and clean.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "mcp:courtlistener:search"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

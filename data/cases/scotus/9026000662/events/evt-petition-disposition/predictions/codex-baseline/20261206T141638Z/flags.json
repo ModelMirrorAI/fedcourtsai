@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000662",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The rendered statpack labels its salience table sal-v9, while this cell freezes sal-v10. The private-petitioner floor for the prior Terms is identical under both versions in statpack.json and reproduces the frozen 5.1784% anchor."
+    }
+  ]
+}

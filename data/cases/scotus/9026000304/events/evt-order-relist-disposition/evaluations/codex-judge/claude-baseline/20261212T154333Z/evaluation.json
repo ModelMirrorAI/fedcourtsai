@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.82,
+    "notes": "Both questions reach Senate-confirmed offices across the executive branch. The immediate dispute concerns who may supervise pending criminal prosecutions. Its resolution could govern both acting service by a newly designated first assistant and the transfer of a vacant office's delegable duties during a presidential transition."
+  },
+  "brier_score": 0.019600000000000003,
+  "brier_skill_score": 0.7288696829793782,
+  "case_id": "scotus/9026000304",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.86,
+        "score": 0.05268996084015663
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": 0.11695270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.035,
+          "Barrett": 0.005,
+          "Gorsuch": 0.025,
+          "Jackson": 0.015,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.025,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.16964266853442067,
+    "total": 0.16964266853442067
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:12:22.011968Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All eight calls were captured on December 7. The rationale uses the December 7 redistribution and November briefs. The companion lookup concerned its pending conference, and the dated material in that call is from September. Nothing in the log or prose presents the December 11 grant as known.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.91,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 11 docket entry grants Jackson, consolidates it with No. 26-348 and allots one hour for oral argument. The outcome records a plenary grant.",
+        "claim": "The Court will grant Jackson for argument out of the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records distributions for December 4 and December 11. The grant appeared on December 11 with the distribution count still at two.",
+        "claim": "The first relist will probably be the last.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the second distribution directly to the grant. The outcome records no CVSG date.",
+        "claim": "The Court will act without inviting the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged questions presented identify both FVRA questions. The grant order contains no limitation, reformulation or added question.",
+        "claim": "The grant will most likely cover both questions as written.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11 order expressly grants No. 26-348 and consolidates the cases for one argument. The forecast explicitly included that route alongside a hold.",
+        "claim": "Jackson will go forward, with No. 26-348 either granted and consolidated or held for Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:12:22.011968Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

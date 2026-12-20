@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000742",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {
+      "category": "forecast-exposure",
+      "severity": "info",
+      "event_id": "evt-petition-arrival-disposition",
+      "message": "A web-search snippet (query on the lead case, Rhoney v. Barbosa da Cunha, No. 26-104) surfaced third-party model odds on whether the Court will uphold no-bond detention in the lead case, and a forecasting page on a sibling petition (No. 26-43). Neither is a forecast of this docket, but this petition's disposition turns on the lead case. I did not open either page; my estimate of the lead case was formed before the snippet appeared and I did not adjust to it."
+    }
+  ]
+}

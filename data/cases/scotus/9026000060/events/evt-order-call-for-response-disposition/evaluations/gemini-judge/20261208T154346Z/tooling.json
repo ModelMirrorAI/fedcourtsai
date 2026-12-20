@@ -1,0 +1,26 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000060",
+  "gaps": [
+    "Default UV_CACHE_DIR was read-only in shell commands, requiring UV_CACHE_DIR=/tmp/uv-cache when invoking uv run fedcourts helpers."
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact 2026-10-28 statpack build (7bcde3b105cb) all three candidates ran against.",
+    "fedcourts cell-outputs confirmed the exact alias-keyed output directory layout.",
+    "Provisioned petition.txt, brief-in-opposition.txt, cert-reply.txt, and 2026-12-07.json enabled direct verification of docket dates, appendix truncation boundaries, and the Fourth Circuit opinion."
+  ],
+  "notes": "Evaluated three forward-mode cert predictions without external corpus, CourtListener, or web retrieval.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts cell-outputs",
+    "metrics/statpack.md"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v6",
+  "base_rate_statpack_digest": "sha256:25e503d614f67cd9f396993ea846302b54a24c202e68287b7c893383385e55e2",
+  "big_case": {
+    "evaluator_score": 0.14,
+    "notes": "Routine private commercial trademark dispute between two wineries (LIANO vs. LIANA) seeking review of a non-precedential Second Circuit summary order vacating and remanding an issue-preclusion ruling under B&B Hardware. While the interaction between unrestricted TTAB goods descriptions and narrower marketplace usage has modest doctrinal interest for trademark practitioners, the unpublished remand vehicle drew zero amicus briefs, a respondent waiver, and an uncommented first-conference cert denial."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.7677478909368491,
+  "case_id": "scotus/9026000527",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.0522205569140964,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.002101986564418381
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.18,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.009,
+          "Barrett": 0.002,
+          "Gorsuch": 0.004,
+          "Jackson": 0.002,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.012
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002101986564418381,
+    "total": 0.002101986564418381
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:09:59.145790Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-05 (over a month before the 2026-12-07 denial). retrieval_log.json (result_capture_coverage: 0.8929) shows local record/statpack reads, one pre-cutoff corpus query for prior denied petitions (retrieved_doc_date: 2026-04-29), three unobserved web-search attempts targeting 2015 B&B Hardware and Supreme Court Rules URLs, and CourtListener MCP lookups of 575 U.S. 138 (including a 502 on opinion read). No reads of data/qp-topics/ and no outcome-revealing material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' on 2026-12-07\u2014the Monday order list immediately following the December 4, 2026 conference\u2014and snapshot 2026-12-07.json shows a bare 'Petition DENIED.' entry.",
+        "claim": "The Court will deny the petition without explanation on an order list shortly after the December 4, 2026 conference (early December central timing forecast), leaving lower-court remand proceedings in place.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count: 1, and snapshot 2026-12-07.json records no response request, reschedule, or relist between the November 4, 2026 distribution and December 7, 2026 denial.",
+        "claim": "The petition will receive zero additional distributions beyond its initial distribution, with no called-for response or relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date: null, and no CVSG entry appears on snapshot 2026-12-07.json.",
+        "claim": "The Court will not call for the Solicitor General's views (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial: false, and snapshot 2026-12-07.json shows an uncommented denial order.",
+        "claim": "No Justice will note a dissent or issue a separate statement respecting the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so conditional grant scope and route were never reached.",
+        "claim": "If review were granted, the Court would focus on QP2 narrowed to whether actual uses within an unrestricted wine application can be materially different merely because narrower, with a 55% plenary / 45% cert-order disposition split.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261105T015156Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:09:59.145790Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.0518752467429925,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

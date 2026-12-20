@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "The ruling will affect when worshippers and congregations nationwide can challenge local permitting demands, while leaving municipalities considerable authority over land use.",
+  "big_case_score": 0.67,
+  "case_id": "scotus/73281006",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.105,
+        "Barrett": 0.14,
+        "Gorsuch": 0.28,
+        "Jackson": 0.015,
+        "Kagan": 0.045,
+        "Kavanaugh": 0.09,
+        "Roberts": 0.12,
+        "Sotomayor": 0.08,
+        "Thomas": 0.09,
+        "per-curiam": 0.035
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.16,
+        "Barrett": 0.085,
+        "Gorsuch": 0.17,
+        "Jackson": 0.61,
+        "Kagan": 0.1,
+        "Kavanaugh": 0.11,
+        "Roberts": 0.065,
+        "Sotomayor": 0.1,
+        "Thomas": 0.2
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.86
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 9,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-10",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 5,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 4,
+      "sides": [
+        "Petitioner"
+      ]
+    },
+    "snapshot_date": "2026-12-09",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-09T23:14:47.144209Z",
+  "engine": "codex",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-09.json",
+  "judgment": "vacated",
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.86,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "label": "proc-v26",
+    "pipeline_sha": "516737fd93ca867559c5b32a1126471b77ac454d",
+    "stamped_at": "2026-12-09T23:14:47.144209Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261209T230533Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Under Article III, a credible official threat that causes a person to forgo protected religious exercise supplies a present injury independent of the eventual permit decision. Williamson County therefore does not require Grand to obtain a final zoning ruling before seeking redress for prayer meetings he says he canceled in response."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The rule will extend to as-applied religious land-use challenges where the permitting demand itself causes a concrete injury, while preserving the usual final-decision requirement where the alleged injury depends on what use the zoning authority ultimately permits."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": "dissent"
+    }
+  ]
+}

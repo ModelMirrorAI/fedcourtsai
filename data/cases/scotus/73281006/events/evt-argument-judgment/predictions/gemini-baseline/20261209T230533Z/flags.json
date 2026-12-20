@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281006",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-argument-judgment",
+      "message": "The docket snapshot (2026-12-09.json) records a Court-authorized December 2, 2026 filing, 'Sur-reply of respondents City of University Heights, Ohio, et al. filed. (Distributed)', addressing the effect of petitioner's post-grant move, which gave respondents the last written word before argument, but record/documents/ does not stage it as merits-reply-respondent.txt (likely because the docket entry says 'Sur-reply' rather than 'Reply'). Respondents' mootness and forfeiture arguments were nonetheless extensively covered in merits-brief-respondent.txt and argument-transcript.txt."
+    }
+  ]
+}

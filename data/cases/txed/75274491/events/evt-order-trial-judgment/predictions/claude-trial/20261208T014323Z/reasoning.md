@@ -1,0 +1,15 @@
+# Rationale for the numbers
+
+**What I read.** The snapshot (2026-12-08) holds four entries, all dated 2026-12-01: the complaint, summonses, and the assignment to Judge Gilstrap with referral to Magistrate Judge Payne. I read the complaint's caption, introduction, section headings, counts and prayer structure, not all 146 pages. No defendant has appeared, so there are no briefs to read. `record/trial.json` lists no related dockets. I made no retrieval calls; the forecast rests on the complaint and general legal context.
+
+**The case.** A putative nationwide class action (Rule 23(b)(2) and (b)(1)(A)) by parents on behalf of minor students, seeking injunctive relief only against Google LLC, Alphabet and DeepMind over Gemini's availability on school Chromebooks and Workspace for Education. Ten counts: § 1983, California's companion chatbot statute, Texas DTPA, strict liability and negligence (design and warning), California constitutional privacy, intrusion upon seclusion, general negligence. The complaint expressly reserves individual personal-injury claims.
+
+**Why 0.07 for plaintiff-or-mixed.** A plaintiff-side final judgment requires surviving Rule 12, certification and a merits determination against a well-resourced defendant, on novel theories. The § 1983 count against private companies looks weak on state action, and injunctive-only standing is a real hurdle. Very few civil cases of this kind end in a litigated plaintiff judgment. I put 0.03 on `plaintiff` and 0.04 on `mixed` (a final judgment that grants some injunctive relief while rejecting other claims is a more natural shape than a clean sweep).
+
+**Why 0.55 no-merits vs 0.38 defendant.** Most civil cases close without a merits judgment. Here the routes are: voluntary dismissal (possibly to refile elsewhere or after a transfer ruling), a settlement with product changes (injunctive-only suits can settle through practice changes without a damages fund, and Google may change school defaults on its own, mooting much of the case), and a transfer to N.D. Cal., which closes this docket without a merits decision. Against that, an advocacy-driven suit with no damages demand is less likely to settle quickly than an ordinary tort case, and a Rule 12 dismissal with prejudice or a summary judgment for Google is a substantial possibility, hence 0.38.
+
+**Uncertainties and where to discount me.**
+- How a transfer out of the district resolves this event is not stated in the contract. I treated it as mostly landing in `no-merits-decision`; if the event follows the case to the transferee court, more mass belongs on `defendant`.
+- A dismissal for lack of standing is jurisdictional, not on the merits; I do not know whether it resolves as `defendant` or `no-merits-decision`. I split that mass between the two.
+- The case is one week old. Everything here is prior-driven; none of it reflects any defence filing.
+- I did not look up Judge Gilstrap's record on § 1404 motions by Google outside patent cases, or outcomes in comparable chatbot suits.

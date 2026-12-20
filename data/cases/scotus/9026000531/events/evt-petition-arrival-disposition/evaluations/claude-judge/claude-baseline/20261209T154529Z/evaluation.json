@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "A \u00a7 2255(f)(1) finality question confined to an unusual configuration (co-defendants from a consolidated appeal filing separate cert petitions decided on different dates), reached through an unpublished single-judge COA denial, with no appellate conflict claimed, no amici, a government waiver, and a denial at the first conference without comment. The petitioner had a six-month sentence. Stakes beyond this litigant are minimal."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9618983753342887,
+  "case_id": "scotus/9026000531",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.002524559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002524559999143361,
+    "total": 0.002524559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:02:14.111873Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction created 2026-10-21, event resolved 2026-12-07. No retrieved_doc_date on or after resolution, no query for No. 26-531's own docket or disposition, no qp-topics read, and the reasoning treats the petition as undecided (the 2023 denials it cites are the antecedent direct-review petitions from the petition appendix, not this event). All 8 calls captured: local shell/file reads of the provisioned record and statpack only; no MCP or web retrieval.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket entry Dec 07 2026 'Petition DENIED.'",
+        "claim": "The Court will deny the petition (P(grant)=0.01).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: Oct 29 2026 waiver of right of respondent United States to respond; no response requested before the denial.",
+        "claim": "The Solicitor General will file a waiver of response and the Court will not call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: one distribution (Conference of 12/4/2026), denied Dec 7 2026; outcome signals distribution_count 1.",
+        "claim": "The petition goes to conference once, in late 2026 or early 2027, and is denied at that first conference with no relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; the claim is close to entailed by the United States being respondent.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; the denial entry carries no writing.",
+        "claim": "No dissent from denial or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261021T211131Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:02:14.111873Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

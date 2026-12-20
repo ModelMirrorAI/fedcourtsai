@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000110",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The dated distribution entries distinguish post-briefing redistribution from additional relists.",
+    "The frozen statpack digest identifies the build needed to check the cited comparison groups."
+  ]
+}

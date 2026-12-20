@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000096",
+  "run_id": "20261217T154404Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "Shell",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Dated docket entries",
+    "Blinded retrieval logs",
+    "Staged petition, opposition and reply"
+  ],
+  "notes": "I used the frozen context in each prediction to assess the choice of reference group. I did not consult the committed statpack."
+}

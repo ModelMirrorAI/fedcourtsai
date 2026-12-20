@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000765",
+  "run_id": "20261218T013606Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "courtlistener:search"
+  ],
+  "helpful": [
+    "provisioned petition, appendix, and Third Circuit decision-below text",
+    "frozen cert_anchor and cert_amicus_line in record/context.json",
+    "metrics/statpack.md paid-segment base-rate tables",
+    "fedcourts query OT2026 granted-docket check for hold/GVR hooks",
+    "courtlistener opinion search verifying absence of Rule 9019 split"
+  ],
+  "gaps": [],
+  "notes": "All five staged documents extracted cleanly without truncation or OCR gaps."
+}

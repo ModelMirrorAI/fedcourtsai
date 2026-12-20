@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000061",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The final docket snapshot under record/snapshots made the forecast documents' procedural claims (distribution dates, conference date) directly checkable.",
+    "retrieval_log.json result_capture markers."
+  ],
+  "gaps": [],
+  "notes": "Cert denial with three candidates all calling denial; no base-rate rebuild was needed because no candidate's anchor figure was in dispute."
+}

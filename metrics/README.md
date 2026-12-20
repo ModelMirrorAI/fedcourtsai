@@ -51,8 +51,8 @@ and its figure as that forecaster's record, not a property of its current
 process or model: `claude-baseline`'s `proc-v8` (`claude-fable-5-1`),
 `proc-v9` (`claude-opus-5-5`) and `proc-v21` (`claude-fable-5-2`) windows are
 one pooled record, as are
-`codex-baseline`'s `proc-v8` (`gpt-6-astra`), `proc-v10` (`gpt-6.1-sol`) and
-`proc-v24` (`gpt-6.2-astra`) windows and `gemini-baseline`'s `proc-v8` (`gemini-3.1-pro-preview`),
+`codex-baseline`'s `proc-v8` (`gpt-6-astra`), `proc-v10` (`gpt-6.1-sol`),
+`proc-v24` (`gpt-6.2-astra`) and `proc-v28` (`gpt-6.3-astra`) windows and `gemini-baseline`'s `proc-v8` (`gemini-3.1-pro-preview`),
 `proc-v10` (`gemini-4-argon`) and `proc-v21` (`gemini-4-carbon`) windows. Each counted
 forecast was registered before its outcome existed and no later window can
 replace it, so the pooled record is out-of-sample however the process changed.
@@ -209,7 +209,9 @@ On the leaderboard the readings ride beside the pooled value:
 The per-rubric reading is the claimable figure. Every judge's evaluate digest
 moved at `proc-v9`, `claude-judge`'s with its model, and `codex-judge`'s and
 `gemini-judge`'s moved again with their models at `proc-v10`, `claude-judge`'s
-and `gemini-judge`'s at `proc-v21` and `codex-judge`'s at `proc-v24`, so a pooled
+and `gemini-judge`'s at `proc-v21`, and `codex-judge`'s at `proc-v24` and `proc-v28`; an edit to
+the evaluate prompt moves all three at once, as at `proc-v28`, and the freeze
+record lists each. So a pooled
 value spanning more than one digest of one evaluator mixes judge rubrics: it
 is coverage, never a claimable figure or a comparison. A `rubrics` list
 naming one evaluator twice is the sign. The claim judge-validation tau-b, the ops reasoning-quality
@@ -348,6 +350,8 @@ The offline gate
 and are committed. Others land here without being gate-checked:
 `amicus-line.json`, the amicus-adjusted reference line's fit, which the
 statpack command writes beside the pack and the weekly refresh commits,
+`merits-cuts.json`, the merits reference lines' fit, written and committed
+the same way,
 `cert-backtest.json`, which only a released replay writes, `docket.{json,md}`,
 which the weekly metrics refresh regenerates beside the statpack,
 `miss-review.json` and `forecast-document-grades.json`, which the same refresh
@@ -1023,8 +1027,91 @@ stays outside the gate:
   few, and is bounded by the engines' dependence: forward cells can surface
   the same sources, so a gain likely understates what independent forecasters
   would give and the absence of one may reflect shared information. The line
-  is on cert populations with two or more paired engines and omitted
-  elsewhere.
+  is on cert populations and on the merits stage blocks, with two or more
+  paired engines, and omitted elsewhere.
+
+  On a merits stage block the binary target is the disturbed judgment, so
+  `grants` counts disturbed judgments and `brier` is over P(disturbed). With
+  three or more paired engines the reference there also carries a **vote
+  line**. On each of its events whose outcome holds a complete vote record
+  (`vote_events`), the reference calls for each Justice the vote value that
+  more than half of the paired engines called, and makes no call where no
+  value has that majority: three different values, or too few engines naming
+  the Justice. The call is scored by the participating-bench rule
+  `mean_vote_accuracy` uses, so a sitting Justice with no call is a miss, and
+  `vote_accuracy` is its mean over `vote_events` beside each engine's own
+  mean over the same events (`engine_vote_accuracy`). Those are means per
+  event, one ballot an engine, and need not equal a stratum's grading-weighted
+  `mean_vote_accuracy`. An event on which an engine's gradings name more than
+  one scored run has no single ballot for that engine: it stays in `events`
+  and is outside `vote_events`. With two engines a majority is both, whose
+  hits are a subset of each engine's own, so no vote line is built. From
+  three, a majority call can score above every engine or below every engine.
+
+  How the merits reference is read:
+  - **Against the best engine only.** The mean against the lowest
+    `engine_brier`, the majority call against the highest
+    `engine_vote_accuracy`. The best engine is picked after the fact on the
+    same events, which makes the comparison a hard one for the reference. No
+    interval is computed for either line, so a difference from the best
+    engine in either direction is stated as not distinguished from zero, and
+    a tie is not a gain.
+  - **Not against the vote floors.** The unanimity and majority-alignment
+    floors are paired with `mean_vote_accuracy` on a stratum's own gradings,
+    a different average over a possibly different event set.
+  - **On the release's block and floors.** A write-up reads the reference on
+    `merits@grant`, with `merits@briefed` and `merits@argued` stated beside
+    it and never pooled with it or in its place: the three moments cover
+    largely the same decisions and are not three readings. It quotes the
+    mean's Brier only from 20 `events` and the vote line only from 20
+    `vote_events` on the block, and states counts alone below them. Both
+    count a decided docket, so a consolidated decision counts once for each
+    of its dockets.
+  - **A supplement.** Either line is stated as a labelled supplement beside
+    the outcome record, after the predictors' own figures. The registered
+    lead of a merits release is each predictor's own `vote_accuracy_lift`,
+    never this reference.
+
+  `paired.merits_cuts` on a merits stage block is a pair of **no-model
+  reference lines** under the registered rule `merits-cuts-v1`
+  (`fedcourtsai.merits_cuts`, dated in `docs/freeze-record.md`). Each
+  forecasts an event the disturbed share of its case's class over the
+  judgments of grant Terms strictly before the case's own, inside
+  `salience.base_rate_lookback_terms`, that were handed down in an October
+  Term strictly before the one the earliest paired forecast was made in. The
+  `court_below` line classes the case by the court it came from (each federal
+  court of appeals, `district`, `other-federal`, `state`, `unknown`); the
+  `united_states` line by the side of the caption the federal government is
+  on (`petitioner`, `respondent`, `both`, `none`), which reads no amicus
+  brief. A class whose pool holds fewer than 30 parsed judgments is forecast
+  the unsplit rate, counted in `fallback_events`, and an event whose unsplit
+  pool is below 30, whose case the fit does not list, or on which a grading
+  has no readable scored prediction, is in `left_out`.
+  The counts come from `metrics/merits-cuts.json`, which `fedcourts statpack`
+  writes beside the pack; no cell is handed it, no prompt names it, and
+  `run-backtest` removes it from the tree its replay cells run in.
+
+  How the lines are read:
+  - **Both or neither.** The two cuts are registered together and neither is
+    the line: a write-up states both, with `events`, `disturbed` and each
+    line's `fallback_events`.
+  - **Against `unsplit_brier` first.** That is the same judgments without the
+    split. A line that does not score below it added nothing on those events;
+    the rule's freeze-record entry carries a historical reading of both
+    lines.
+  - **An engine against the lowest of the three**, on `engine_brier`, the
+    engines' own per-event Brier over the same events. The lowest is picked
+    after the fact on those events, which is the hard comparison for the
+    engine and an easy one for the lines.
+  - **No interval, so no finding of a difference** in either direction.
+  - **Not the skill anchor.** Merits skill is scored against the stamped
+    `segment_base_rate`. The unsplit rate here leaves out judgments handed
+    down in the forecast's own Term, so the two can differ.
+  - **Read at build.** The classes and counts are the committed fit's when
+    the board is built, so a later correction to an earlier judgment or
+    class moves the line for an event already scored.
+  - **On the release's block and floors**, as the reference above: quoted
+    only from 20 `events`, on `merits@grant`, as a labelled supplement.
 
   None of this is the registered historical figure per band. The registered
   band rates of the cell's frozen salience version are the **skill anchor**:
@@ -1178,7 +1265,9 @@ stays outside the gate:
   each `by_protocol` entry and each cert stage entry — never in `paired`. The key is the link list the cell's payload carried, never the
   corpus's current one, so a link the Court added after the forecast does not
   move it. A forecast on a linked docket may be derivative of the other
-  docket's course, which is why it is shown apart. But the cut is
+  docket's course, which is why it is shown apart. A docket an order
+  consolidates with another without a `Vide` link files under `unlinked`,
+  though its merits cells read that docket under `record/related/`. But the cut is
   **descriptive**. `linked` is a different population: a held petition's
   grant-side mass is mostly a hold-then-GVR route, and the band anchor its
   skill terms are scored against was pooled over the band as a whole, not for
@@ -2053,7 +2142,20 @@ strictly-prior applications that reached the same moment before their decision
 and floor of the registered pool. Read it beside `population_brier_skill_score`
 and never in place of it: the registered figure answers "better than the
 whole-slice rate", this one "better than the rate of applications that got
-this far". `moment_skill_scored` is its denominator in gradings, a subset of
+this far". The predict prompt tells a cell at either moment how to pool the
+same counts, in the process windows whose prompt carries that rule, so a
+moment line that spans the first of those windows pools cells that could
+anchor on its baseline with cells that could not: quote it by process window
+(`by_protocol`), or name the span beside it, and quote no spanning figure
+while a window's own block is under its floor. A forecast equal to the
+baseline scores a skill of zero, so anchoring pulls the line toward zero from
+either side, and a line that rises from a negative value after the rule is
+arithmetic, not better forecasting. The registered figure at the two moments
+is re-based by the same instruction, since a cell told the moment pool starts
+from a rate about three times the whole slice's. A cell pools from the pack
+in force when it was placed and the line is pooled at render, so the counts
+a cell quotes can differ slightly from the baseline it is scored against.
+`moment_skill_scored` is its denominator in gradings, a subset of
 `skill_scored`, and `moment_skill_events_scored` the distinct events behind
 them: only cells scored on the finer reading have the line, and it is null
 where the pool refuses a rate. **Below 10 scored events the block carries the
@@ -2172,6 +2274,10 @@ only the cert segment has a salience band whose realized rate the pack
 publishes. The post-hoc in-sample benchmark is null there too, with
 `in_sample_grant_rate` null and both its counts zero: only a cert cell carries
 the outcome facts it reads.
+
+The `interim@response-filed` block is closed to new events: the moment is
+declared and switched off (`fedcourtsai.pipeline.moments`), so the block holds
+the cells already committed and gains gradings only as their events resolve.
 
 A merits **skill** number exists only where the pack can support it: the
 merits section publishes only once a corpus row carries a parsed judgment
@@ -3023,7 +3129,10 @@ the rendered table) and
   fill is a functional of the replayed cohort**, which holds each stored
   petition once, and each cell's `largest_weighted_cohort` is a row count:
   the most rank-fill candidates any one cohort holds, the figure to read
-  against the capacity beside `capacity_bound_cohorts`. Read the provenance mix before the rates: a `truncated`
+  against the capacity beside `capacity_bound_cohorts`. The report records no
+  capacity: its cells were cut at the `salience` caps in `config/tracking.yaml`
+  at the commit that wrote the file, which can differ from the caps shipped
+  now, so read the caps from that commit. Read the provenance mix before the rates: a `truncated`
   projection cannot detect an entry back-filled later but dated earlier (an
   accepted residual a `dated` snapshot does not carry), and the blind causes
   read differently under recall — `blind-no-moment` is a faithful gate miss
@@ -3153,6 +3262,11 @@ the rendered table) and
   roll-up by (event, engine) before reading it as cells removed. Read any
   per-engine figure beside that engine's refusal count; only a paired
   comparison over events every engine produced absorbs the difference.
+  On a capital docket the poll answers only for a cell whose recorded
+  `pre_mint_poll.docket_number` is the plain number; a cell recorded under the
+  number with the Court's capital-case marking reads `unavailable`, so a
+  refusal count or a decision-day set-aside count over capital dockets is read
+  with that split beside it.
   And read the rate over `scope_pending_rows`, the in-scope undisposed-of slice
   the forward lane actually mints cells for; `pending_rows` pools in the
   out-of-scope kinds the matrix drops (`scope_rows` and `kind_counts` carry
@@ -3291,9 +3405,25 @@ the rendered table) and
   minted before the first statpack rendered after its salience version was
   registered carries any baseline at all (the version-pinned pool's designed
   `None`) — its skill column is empty, not zero, and supports no claim.
+  The random slice is bounded by filing date: it is the draw over paid
+  petitions filed from 2026-07-01 through 2026-12-31
+  (`pipeline.salience.ARRIVAL_SLICE_UNTIL`). An arrival event is in the
+  slice exactly when its petition was filed in that window and
+  `arrival_draw` is true of its case id at the registered rate, whatever its
+  band, so a federal petition the draw takes is in the slice; every other
+  arrival event is the carve-in's. A slice figure names the window, its n
+  and how many of the drawn petitions have resolved, and does not stand for
+  the Term; the slice's record is the read taken once every drawn petition
+  has resolved. From the window's close the block's new events are carve-in
+  petitions only, so a pooled block figure that spans the close names it.
 
   **The call-for-response cohort's claim rule** (`cert@response-requested`
-  cells, placed the day the Court called for a response to the petition). The
+  cells, placed on petitions with a call for a response whose next
+  conference had not sat: most were called on before the moment was first
+  forecast, so a cell is days to months after its call). No new cell is
+  placed: the moment is declared and switched off
+  (`fedcourtsai.pipeline.moments`), so the block holds the cells already
+  committed, and its `events_scored` rises only as their events resolve. The
   cohort reports its own unranked block and never pools with another cert
   moment. Its disposition baseline is the cell's salience-band rate, and the
   cert bands do not read a called-for response, so the floor ignores the very
@@ -3306,6 +3436,22 @@ the rendered table) and
   `relist-increment` claim is masked as vacuous (the petition is all but
   certain to be distributed again once the response is in), so the block's
   claim table carries one claim fewer than every other cert block's.
+
+  **The relist cohort's claim rule** (`cert@relist` cells, placed from
+  2026-10-23 on petitions whose relisted-for conference had not sat, nearly
+  all of them relisted on or after that day). No new cell is placed: the
+  moment is declared and switched off (`fedcourtsai.pipeline.moments`), so
+  the block holds the cells already committed, on a few dozen events, and
+  its `events_scored` rises only as their events resolve. Until they all
+  have, the scored set is the early resolvers, and a figure from the block
+  names its `events_scored` beside the count of events holding a cell. Its
+  disposition baseline is the cell's salience-band rate, and the band's
+  relist count takes a reschedule before the first conference for a relist,
+  so the floor likely reads low for a petition a conference truly
+  relisted: the block's skill is **not claimable**, and its accuracy, Brier
+  and counts are coverage at that n. The cohort reports its own unranked
+  block and is never pooled with, or differenced against, another cert
+  moment.
 
   The second stage section is the **merits section** (`merits`), present only
   once a corpus row carries a parsed `merits_judgment` (the
@@ -3396,9 +3542,19 @@ the rendered table) and
   whose writings seat every Justice on a filled bench row. Per curiams and
   lineups the record could not seat are in each Term's `documents` and nowhere
   else, and they are not missing at random (summary reversals, which lean
-  toward disturbing, are among them). Per Term: `documents`, `complete`, and
+  toward disturbing, are among them). Per Term: `documents`, `complete`,
   `judged` (complete lineups whose case row carries a plain `affirmed`,
-  `reversed` or `vacated` judgment); per Justice, `sat`, `majority` (voting
+  `reversed` or `vacated` judgment), and two lineup shapes counted of
+  `complete`: `unanimous` (every sitting Justice wholly with the judgment) and
+  `bloc_coalition` (the sitting Justices with the judgment are exactly the
+  sitting Justices appointed by a Republican president, with no vote in part),
+  the two shapes the coding-free alignment baselines call in full, counted as
+  `fedcourts merits-alignment-baseline` counts them and rendered under each
+  Term's heading as its "Lineup shapes" line (descriptive counts a
+  merits cell reads as a prior on its vote block's shape, pooled strictly
+  before its grant Term like the rest of the section, with nothing scored
+  against them, and absent from a pack built before they existed, whose
+  digest is therefore unchanged); per Justice, `sat`, `majority` (voting
   with the judgment), `in_part` (a vote in part on each side, in `sat` and on
   neither side), `disturb_eligible` and `disturb` (of the whole-side votes on a
   judged decision, those voting to disturb the judgment below); per pair,
@@ -3494,13 +3650,26 @@ the rendered table) and
   an application is labeled from its caption, docket entries and, where stored,
   its own filing rather than from questions presented, and its scope string
   counts the rows read from the docket alone, where `unclassifiable` is a rule
-  rather than a finding. A **topic mix by stage** then reads both cuts as
+  rather than a finding. The **petitions with no stored questions** get a
+  third cut from the `qp-topic-v2` docket-read labels file, labeled from the
+  caption, court below and docket entries. It shares no row with the
+  question-presented cut and is never summed with it: a petition labeled both
+  ways is counted under the label read from its questions. Its frame is the
+  petitions this project keeps a case directory for, filled newest Term first,
+  so its shares describe that selection as labeled so far and its scope
+  string says so (`docs/qp-topic.md`, *Petitions with no stored questions*).
+  A **topic mix by stage** then reads the cuts as
   shares: of the labeled cert petitions, of the labeled petitions granted
-  plenary review (a GVR recorded as such is left out), and of the labeled applications,
+  plenary review (a GVR recorded as such is left out), of the petitions
+  labeled from their docket (`cert-docket-only`), and of the labeled applications,
   each column a share of its own stage rather than of the docket and each with
-  its own scope string. The committed copy of the document names the missing
-  distribution among its gaps until someone runs `fedcourts docket` where the
-  corpus is pulled — it is on demand, on no schedule. The document names the other statistics it
+  its own scope string. That third cut is the one section of the pack whose
+  population is this project's own listing rather than a docket population,
+  which is why its base rates are not the docket's; it still carries no claim
+  about a forecast. The weekly metrics refresh runs `fedcourts docket`, so the
+  committed copy follows the labels files `main` holds; a copy with no
+  gate-passing question-presented labels behind it names the missing
+  distribution among its gaps. The document names the other statistics it
   cannot yet compute the same way (summary reversals, which have a disposition
   label no resolver mints — `Outcome.disposition_route` marks the class on a
   resolving grant, but that marker feeds no published cut, so the pack's
@@ -3801,7 +3970,8 @@ the rendered table) and
   one whose reads all predate the freeze can never be refilled into scope — a
   case first predicted after the freeze stays in scope through its own
   resolution. The re-predict rule (`REPREDICT_MOMENTS` in `pipeline/pull.py`)
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert **arrival**, **sg-brief**, **relist** or
   **response-requested** moment, or
   at any **merits** moment, is never refilled however long it waits. Those are a floor rather than the whole

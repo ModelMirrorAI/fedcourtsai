@@ -1,0 +1,26 @@
+# Evaluation of `claude-baseline` (`scotus/9026000552`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+On December 7, 2026, the Supreme Court denied Don Hou's petition for a writ of certiorari (`actual_disposition = "denied"`, `actual_granted = 0`) following its first scheduled conference (`distribution_count = 1`, `cvsg_date = null`, `noted_dissent_from_denial = false`).
+
+`claude-baseline` predicted `"denied"` with grant probability `0.004`, earning `correct = 1` and `brier_score = 0.000016`, substantially beating the stamped segment base rate. Because the committed `metrics/statpack.md` advanced after prediction run `20261120T030648Z`, `claude-baseline`'s base-rate references were checked via `fedcourts statpack-at` against the statpack build in force when the prediction ran (`7ea07eba62d321e1f52ef4712b1dfecf7cda8ede`, digest `sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4`), where its rounded terminal-band and D.C. Circuit origin figures are completely consistent with that build.
+
+## Reasoning Quality (`0.84`)
+
+`claude-baseline`'s `reasoning.md` is compact, disciplined, and right on every first-order legal and statistical driver of the outcome:
+
+- **Sound base-rate calibration**: `claude-baseline` explicitly notes why both the frozen `baseline` risk-set rate and the zero-amicus reference overstate the odds here—because both pool petitions that later escalated out of the `baseline` band—contrasting them with the lower terminal `baseline` rate in statpack build `7ea07eba62d3` and explaining why the D.C. Circuit's higher originating-court grant rate reflects counseled agency litigation rather than uncounseled appeals from unpublished summary judgments.
+- **Clean identification of all four decisive downward factors**: From the provisioned documents alone, `claude-baseline` identifies (1) the *pro se* petitioner posture, (2) the Solicitor General's November 13 response waiver and absence of any Call for a Response prior to distribution, (3) the one-paragraph unpublished D.C. Circuit per curiam judgment applying settled circuit precedent (*Kennedy* and *Li*) in a statutory scheme where § 7623 whistleblower appeals route to the D.C. Circuit so no inter-circuit split develops (and no judge requested an en banc vote), and (4) the vehicle defect that the questions presented argue § 7623(c) and deference without engaging the jurisdictional dismissal ground below. It also checks `same-question.json` for hold candidates and accounts for the February 9 to October 27, 2026 docketing gap.
+- **Depth limitations**: As `claude-baseline` candidly notes in its caveats, it read only truncated heads (`head -c 7000` and `head -c 5000`) of `petition.txt` and `appendix.txt`, did not inspect *Li* or *Kennedy* (or verify whether a cert petition was pending in *Kennedy*) via CourtListener, and did not follow up with a valid targeted corpus query after its initial `--era modern` flag was rejected. While those shortcuts missed secondary record details (such as the Tax Court's recounting of *Li*'s cert denial in the second half of `appendix.txt`), the core legal and quantitative synthesis remains solid.
+
+## Predicted reasoning
+
+`predicted_reasoning_quality = 0.85`. `claude-baseline`'s `predicted_reasoning.md` is direct, unhedged, and notably specific on every testable procedural and timing dimension: it commits outright to (1) denial of the petition on the order list following the December 4, 2026 conference, specifically identifying December 7, 2026 as the expected order-list date, (2) decision at the first conference with zero relists and no Call for a Response from the Commissioner, (3) no CVSG because the United States is already respondent, and (4) a plain, unsigned denial with no noted dissent or statement, while also noting conditionally that any hypothetical grant would require reformulating the question presented to the *Li v. Commissioner* jurisdictional ground (with summary remand roughly as likely as plenary review).
+
+Every testable claim held up exactly against `outcome.json` and snapshot `2026-12-07.json`—including the exact December 7, 2026 denial date, `distribution_count = 1`, `cvsg_date = null`, and `noted_dissent_from_denial = false`—while the conditional grant remarks are `unresolved` and carry neither credit nor penalty. Committing cleanly without hedging to every observable procedural signal and the exact order-list date earns `0.85`, capped below `1.0` only because plain first-conference denial was already the strong modal expectation on the pre-decision record.
+
+## Leakage and Salience Notes
+
+- **Leakage**: `forward` mode (`2026-11-20`, nineteen days prior to the `2026-12-07` resolution). `retrieval_log.json` confirms the case was genuinely undecided at prediction time, no `data/qp-topics/` paths were touched, and no external web or CourtListener calls were made (`retrieved_outcome_material = false`, `influenced_prediction = "not_applicable"`, `leakage_suspected = false`).
+- **Big-case read**: My independent stakes assessment is `0.04`—formed from the provisioned record before inspecting the candidates' files—reflecting a routine *pro se* challenge to an unpublished D.C. Circuit jurisdictional affirmance with off-point questions presented, an SG waiver, zero amici, and summary first-conference denial.

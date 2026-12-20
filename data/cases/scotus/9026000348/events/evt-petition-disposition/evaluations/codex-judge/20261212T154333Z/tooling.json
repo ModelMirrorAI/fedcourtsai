@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "jq",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The December 11 docket entry states both consolidation and the time granted for argument.",
+    "The pinned statpack resolved conflicting counts quoted in the rationales."
+  ]
+}

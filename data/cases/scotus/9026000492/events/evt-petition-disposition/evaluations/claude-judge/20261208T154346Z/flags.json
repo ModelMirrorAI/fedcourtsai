@@ -1,0 +1,15 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/9026000492",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-petition-disposition",
+      "message": "gemini-baseline's reasoning.md states case facts the staged record contradicts or does not contain: ~540 plaintiffs (record: 180); decision below cited as 2025 IL App (1st) 241362-U, 'December 2025' (record: 2026 IL App (1st) 250614-U, Feb 20 2026); waivers dated Oct 26/28 (docket: both Oct 19); docketed Oct 2 (docket: Oct 14); Sanofi counsel given as Mayer Brown / Jones Day (docket: Arnold & Porter); and six cases attributed to the petition's split argument that do not appear in the staged petition text. Direction of the forecast unaffected; reflected in reasoning_quality only. No score changes.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0"
+}

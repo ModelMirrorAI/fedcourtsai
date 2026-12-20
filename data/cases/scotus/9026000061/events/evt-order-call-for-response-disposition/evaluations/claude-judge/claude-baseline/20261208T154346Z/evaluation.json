@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Private copyright dispute over the Ninth Circuit's extrinsic-test filtering at summary judgment, attached to a famous film (Top Gun: Maverick), with three cert-stage amicus briefs and a call for a response. Doctrinally meaningful for the entertainment and publishing industries but not constitutional or governmental; it ended in an unexplained denial with no noted writing, so it left no law."
+  },
+  "brier_score": 0.0064,
+  "brier_skill_score": -1.4385039786055258,
+  "case_id": "scotus/9026000061",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": -0.0037754400008566395
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.005,
+          "Gorsuch": 0.015,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.015
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0037754400008566395,
+    "total": -0.0037754400008566395
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:51:25.321717Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction written 2026-10-29 on the 2026-08-17 baseline; the petition was denied 2026-12-07. No logged call carries a document date on or after the resolution and no call or prose cites an order resolving this petition. Result capture 1.0; every call is a local file read, a statpack read or a generic corpus query. No CourtListener or web call was made.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket entry Dec 07 2026 'Petition DENIED.'",
+        "claim": "The Court will deny the petition once the response is in.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial is a one-line order giving no reasons. The staged brief in opposition does press Sedlik as a reason to deny, which is consistent with the forecast but does not show what moved the Court.",
+        "claim": "The pending Ninth Circuit en banc rehearing in Sedlik is the decisive vehicle-timing problem that drives the denial.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Docket: distributed Nov 04 2026 for the 12/4/2026 conference; denied Dec 07 2026 with no relist.",
+        "claim": "The petition will be redistributed after the response and decided at its first post-response conference without a further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null.",
+        "claim": "No CVSG will issue.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; votes empty.",
+        "claim": "No dissent from or statement respecting the denial is expected.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:51:25.321717Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

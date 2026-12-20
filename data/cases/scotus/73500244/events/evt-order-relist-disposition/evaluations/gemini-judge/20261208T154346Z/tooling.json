@@ -1,0 +1,32 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/73500244",
+  "gaps": [
+    "mcp:courtlistener:search_document returned 'No text is available for this document' on opinion_ids 11071905 and 11203410"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "staged cert filings in record/documents/",
+    "mcp:courtlistener:analyze_citations",
+    "mcp:courtlistener:search",
+    "fedcourts query"
+  ],
+  "notes": "Having untruncated petition.txt, brief-in-opposition.txt, cert-reply.txt, and appendix.txt staged locally alongside fedcourts statpack-at allowed immediate verification of historical base-rate citations and clear detection of fabricated record citations in gemini-baseline.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "fedcourts query",
+    "mcp:courtlistener:analyze_citations",
+    "mcp:courtlistener:search",
+    "mcp:courtlistener:search_document"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

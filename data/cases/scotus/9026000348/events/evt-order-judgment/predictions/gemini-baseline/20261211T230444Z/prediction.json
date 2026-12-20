@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Major separation-of-powers ruling\u2014only the Court's second merits construction of the FVRA\u2014governing temporary leadership and delegation across 93 U.S. Attorneys' Offices and ~1,200 PAS posts nationwide amid high-profile grand jury subpoenas to a State Attorney General.",
+  "big_case_score": 0.84,
+  "case_id": "scotus/9026000348",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.06,
+        "Barrett": 0.135,
+        "Gorsuch": 0.11,
+        "Jackson": 0.065,
+        "Kagan": 0.1,
+        "Kavanaugh": 0.13,
+        "Roberts": 0.26,
+        "Sotomayor": 0.055,
+        "Thomas": 0.07,
+        "per-curiam": 0.015
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.38,
+        "Barrett": 0.16,
+        "Gorsuch": 0.3,
+        "Jackson": 0.28,
+        "Kagan": 0.24,
+        "Kavanaugh": 0.22,
+        "Roberts": 0.08,
+        "Sotomayor": 0.34,
+        "Thomas": 0.42
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.46
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-11T23:46:01.484151Z",
+  "engine": "gemini",
+  "event_id": "evt-order-judgment",
+  "granted": 0,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "affirmed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.46,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:46:01.484151Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Construing 5 U.S.C. 3345(a)(1) alongside subsections (a)(2)-(3) and NLRB v. SW General, Inc., 580 U.S. 288 (2017), the majority holds that paragraph (a)(1)'s automatic-succession rule applies only to an incumbent first assistant already in office when the PAS vacancy arises\u2014rejecting post-1998 Executive Branch practice\u2014and holds under 5 U.S.C. 3347(a)-(b) that the Attorney General cannot use general vesting and delegation statutes (28 U.S.C. 509, 510, 515) to vest a non-acting official with the full set of delegable duties of a vacant U.S. Attorney office."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a categorical statutory rule across all FVRA-covered PAS offices barring post-vacancy first assistants from acting under Section 3345(a)(1) and barring wholesale delegation of a vacant PAS office's duties to a single non-acting official under Section 3347(a)-(b), while expressly leaving undisturbed ordinary, partial, or matter-specific delegations of non-exclusive duties during a vacancy and declining to reach constitutional Appointments Clause challenges or unpreserved remedial questions."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

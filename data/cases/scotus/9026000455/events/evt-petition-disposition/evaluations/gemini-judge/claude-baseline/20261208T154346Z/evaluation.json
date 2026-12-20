@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Paid pro se cert petition challenging an unpublished Eighth Circuit Rule 47B summary affirmance of a jurisdictional dismissal (Younger abstention and Rooker-Feldman, sealed district court order) in an individual parent's section 1983 suit over a warrantless child removal. Although federal-forum availability for pre-proceeding child-removal damages claims is a real doctrinal question in the abstract, this vehicle carried no reasoned appellate opinion, no genuine circuit split on the questions presented, zero amicus participation, respondent waivers across the board, and a routine first-conference denial without noted dissent."
+  },
+  "brier_score": 6.4e-05,
+  "brier_skill_score": 0.9756149602139448,
+  "case_id": "scotus/9026000455",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.008,
+        "score": 0.002560559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.75,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002560559999143361,
+    "total": 0.002560559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:20:18.980017Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-06, two months before the 2026-12-07 cert denial, with 100% result capture coverage (23/23 calls captured). Retrieval consisted of local inputs, committed statpack, a pre-October-2026 corpus check, the snapshot-linked petition PDF, and the January 20, 2026 Eighth Circuit unpublished per curiam opinion from ecf.ca8.uscourts.gov; no outcome material existed or was accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Certiorari was denied without noted dissent or separate writing on December 7, 2026 (actual_disposition = denied, resolved_at = 2026-12-07, noted_dissent_from_denial = false).",
+        "claim": "The petition will be denied without comment on an order list in December 2026 or January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "All three respondent groups filed waivers of the right to respond (on November 2, 3, and 4, 2026\u2014at rather than well before the November 4 deadline) and the Court issued no call for a response (context.response_requested = null).",
+        "claim": "Respondents will waive their right to respond (predicted well before November 4) and the Court will not call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Following the November 2\u20134 waivers, the petition was distributed once on November 17, 2026 for the December 4, 2026 conference (~4.5 weeks post-waiver), signals.distribution_count = 1, and denied at that conference.",
+        "claim": "From the post-26M8 baseline of zero petition distributions, the petition will be distributed once for a conference three to five weeks after the waivers land and denied at that conference with no relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null and no CVSG order appears on the docket.",
+        "claim": "The Court will not call for the views of the Solicitor General (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant; certiorari was denied (actual_disposition = denied), leaving the conditional grant scope and route untested.",
+        "claim": "If granted, review would be confined to the Younger question and take the form of a GVR in light of intervening precedent rather than plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261006T142731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:20:18.980017Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

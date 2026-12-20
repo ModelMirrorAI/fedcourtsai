@@ -1,0 +1,8 @@
+- Consulted the committed `metrics/statpack.md` tables for modern dispositions, originating court, the high salience band, relists, CVSGs and amicus participation.
+- Ran `uv run fedcourts query --help` for the structured query options.
+- Ran `uv run fedcourts query --court scotus --citation '525 U.S. 316' --citation '536 U.S. 452' --citation '592 U.S. 125' --limit 3`. No rows matched. The service reported limited reporter-citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- Ran `uv run fedcourts query --court scotus --docket-number 01-714 --limit 2` to find the earlier appeal in *Utah v. Evans*. The first call yielded before returning output. Its transfer count was not captured.
+- Repeated `uv run fedcourts query --court scotus --docket-number 01-714 --limit 2`. It returned two records with the matching docket number. Both lacked an opinion body and a disposition. `ranged corpus reads: 770 GET(s), 201785344 byte(s)`
+- CourtListener MCP `search` for opinions in `scotus` with citation `536 U.S. 452` filed before January 1, 2003 returned *Utah v. Evans*, decided June 20, 2002, and identified the majority and separate opinions.
+- CourtListener MCP `search_document` for “parties agree” in majority opinion 9434294 returned the passage recording agreement that imputation had shifted one House seat from Utah to North Carolina.
+- CourtListener MCP `search_document` for “I agree” in separate opinion 9434296 returned HTTP 502. The jurisdictional statement supplies the cited passage from Justice Thomas’s opinion.

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v7",
+  "base_rate_statpack_digest": "sha256:17f38fd88c014731f55c236faa1e9878525fc40e69898293166611c0ffb59f25",
+  "big_case": {
+    "evaluator_score": 0.15,
+    "notes": "The limitations ruling foreclosed review of Green\u2019s constitutional claims. The timing issue could affect other defendants with consolidated appeals and staggered certiorari denials, but the petition identifies few comparable cases and no conflicting appellate holdings. The denial left the legal rule undecided."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9905787966591705,
+  "case_id": "scotus/9026000531",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0005,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.0003,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0015,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:12:31.283134Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 6 forward run preceded the December 7 disposition. The log records call outcomes only, so result contents cannot be checked directly. The queries identify the earlier direct-review dockets 22-508 and 22-729, historical citations, and a general finality question. The 2023 denials in the rationale also appear in the petition appendix. No query or cited fact points to the eventual disposition of No. 26-531.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket runs directly from the first distribution to denial, with no response request. The final distribution count is one.",
+        "claim": "There will be no further distribution, relist, or request for a government response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records distribution for December 4 and denial on Monday, December 7.",
+        "claim": "The Court will deny the petition on the orders list immediately following the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG date. The United States was the respondent.",
+        "claim": "The Court will not call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial left the questions, the choice of route and any merits ground undecided.",
+        "claim": "If certiorari is granted, the Court will take the finality question, leave the certificate question aside, and more likely proceed to plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 entry lists only the denial, and the outcome records no noted dissent.",
+        "claim": "The denial will draw no dissent or statement from a Justice.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261106T030335Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:12:31.283134Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

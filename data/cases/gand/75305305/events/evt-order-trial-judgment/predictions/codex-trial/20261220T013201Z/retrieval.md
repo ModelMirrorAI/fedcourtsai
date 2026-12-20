@@ -1,0 +1,1 @@
+One CourtListener MCP opinion search in the Eleventh Circuit and Northern District of Georgia used `"2511(2)(d)" AND ("tortious" OR "tracking")` to look for decisions on the federal interception exception. The server returned HTTP 429 (hourly rate limit) and no decisions. No other external or corpus lookups were attempted.

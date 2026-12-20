@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "The choice of congressional map affects Black voters\u2019 opportunity to elect representatives in Alabama and raises recurring questions about race and party affiliation under Section 2. The stay had already allowed use of the State\u2019s map for 2026. Vacatur on mootness grounds left the substantive standard and future elections undecided."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.8153221996055475,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.3480207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.40363868797903946
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.07,
+          "Barrett": 0.05,
+          "Gorsuch": 0.08,
+          "Jackson": 0.4,
+          "Kagan": 0.12,
+          "Kavanaugh": 0.07,
+          "Roberts": 0.03,
+          "Sotomayor": 0.35,
+          "Thomas": 0.15
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.7516593935651341,
+    "total": 0.7516593935651341
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:05:48.273292Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 9 forward log captures all 15 calls, including live docket requests for 26-116 and 26-117 and a November relist article. The retrieval note reports 26-116 through November 9 and the cases still pending. The rationale uses three distributions and the fallback request in Alabama's reply. Nothing shows the later distributions or December 16 order were available to the predictor.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.94,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 16 order grants before judgment, vacates the district court judgment and expressly cites Munsingwear.",
+        "claim": "The Court will grant certiorari before judgment and vacate under Munsingwear in the same order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order directs the Eleventh Circuit to dismiss the appeal as moot and resolves none of the statutory or constitutional questions.",
+        "claim": "The remand will instruct dismissal of the preliminary-injunction appeal as moot without deciding the four merits questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records two more distributions, for December 4 and December 11.",
+        "claim": "Another distribution after the November 13 conference is slightly less likely than resolution without one.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation and the outcome records no CVSG date.",
+        "claim": "There will be no call for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16 order identifies Justice Jackson as dissenting and links a detached opinion.",
+        "claim": "On vacatur, Jackson or Sotomayor, or both, will dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:05:48.273292Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

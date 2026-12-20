@@ -1993,6 +1993,27 @@ def test_a_lead_entry_naming_no_filer_is_not_borrowed() -> None:
     assert KIND_MERITS_BRIEF_PETITIONER not in refs
 
 
+def test_a_member_borrows_its_respondents_sur_reply_from_the_lead() -> None:
+    member = _member_of("25-501", "Brightwater Collective", "Ellery Vance")
+    lead = _lead_with(
+        "Sur-reply of respondent Ellery Vance filed.  VIDED. (Distributed)",
+        "Sur-reply of respondents Northgate Mutual, et al. filed.",
+    )
+    refs = {r.kind: r.url for r in select_documents(member, lead=lead)}
+    assert refs[KIND_MERITS_REPLY_RESPONDENT] == "https://www.supremecourt.gov/lead-0.pdf"
+    # A sur-reply of a party the member does not serve is another docket's.
+    other = _lead_with("Sur-reply of respondents Northgate Mutual, et al. filed.")
+    assert KIND_MERITS_REPLY_RESPONDENT not in {
+        r.kind for r in select_documents(member, lead=other)
+    }
+
+
+def test_the_filer_clause_of_a_sur_reply_is_its_party() -> None:
+    assert documents_module._filer_tokens(
+        "Sur-reply of respondent Ellery Vance filed."
+    ) == documents_module._filer_tokens("Reply of respondent Ellery Vance filed.")
+
+
 # --- extraction -------------------------------------------------------------------
 
 
@@ -5224,6 +5245,11 @@ def test_the_scrub_leaves_the_shapes_an_extracted_filing_is_full_of(survivor: st
         "Post Office Box 4417",
         "PO BOX 4417",
         "Box 4417",
+        # A box named by its three initials, plain, dotted, or with a zero.
+        "POB 4417",
+        "P.O.B. 4417",
+        "P. O. B. #4417",
+        "P0B 4417",
         # A domain broken by a blank, its dot dropped or misread, `c0m`.
         "jane.doe@g mail .com",
         "jane.doe@mail:com",
@@ -5251,6 +5277,10 @@ def test_the_scrub_withholds_the_shapes_a_scanned_caption_leaves(detail: str) ->
         "Post Office Box 4417",
         "PO BOX 4417",
         "Box 4417",
+        "POB 4417",
+        "P.O.B. 4417",
+        "P. O. B. #4417",
+        "P0B 4417",
     }
     city = CONTACT_PLACEHOLDER if mailing else "Houston, TX 77002"
     assert scrubbed.text == (f"Jane Doe, Petitioner Pro Se\n{CONTACT_PLACEHOLDER}\n{city}\n")
@@ -5313,6 +5343,19 @@ def test_the_widened_shapes_leave_legal_text_alone(survivor: str) -> None:
         # The prison-mailbox rule names the box with no number.
         ("he placed it in the post office box at the prison", None),
         ("P.O. Box was empty", None),
+        # A box's initials with no number behind them, or set apart as a list.
+        ("the POB was empty", None),
+        ("POB, the applicant's place of birth", None),
+        ("Exhibits P, O, B 12", None),
+        ("P O B 12", None),
+        ("see POBA 12", None),
+        # The initials closing a clause or a sentence before a number, as a
+        # survey's point of beginning does, and in lower case.
+        ("to the P.O.B.; 2) thence east", None),
+        ("returning to the POB, 12.5 acres", None),
+        ("to the POB. 3 witnesses", None),
+        ("at p. 0b 12", None),
+        ("pob 4417", None),
         # A colon is read for a domain's dot only set hard between its labels.
         ("the court @ trial: me", None),
     ],
@@ -5833,6 +5876,566 @@ def test_a_line_past_the_gap_under_a_withheld_line_is_no_residual(below: str) ->
 
     assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
     assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "1234 Maple Street, Cedar Hollow, VT 05999",
+        # A unit in words the unit list does not hold, named by its number.
+        "1234 Maple Street, Lot 52, Cedar Hollow, VT 05999",
+        "1234 Maple Street Space 14 Cedar Hollow VT 05999",
+        "1234 Maple Street, #52, Cedar Hollow, Vermont 05999-0001",
+        # A unit the street shape takes itself, and a compass quadrant.
+        "1234 Maple Street, Apt 4B, Cedar Hollow, VT 05999",
+        "1234 Maple Street, N.E., Lot 52, Cedar Hollow, VT. 05999",
+        "P.O. Box 4417, Cedar Hollow, VT 05999",
+        "1234 Maple Street, 12th Floor, Cedar Hollow, VT 05999",
+        "P.O. BOX 4417, CAPITOL STATION, CEDAR HOLLOW, VERMONT 05999",
+        # A box named by its initials, with the city, state and ZIP behind it.
+        "POB 441712, CEDAR HOLLOW, VT 05999",
+        # A state as initials behind a quadrant, and a city opening on a
+        # compass letter.
+        "1234 Maple Ave., N.W., Washington, D. C. 20530-0001",
+        "1234 Maple Street, N. Cedar Hollow, VT 05999",
+    ],
+)
+def test_an_address_written_on_one_line_is_withheld_whole(address: str) -> None:
+    text = f"Jane Doe\n{address}\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n\nQUESTION PRESENTED\n"
+    assert scrubbed.replacements == 1
+    assert scrubbed.residuals == 0
+
+
+def test_the_rest_of_a_one_line_address_behind_an_address_value_is_withheld() -> None:
+    # The docket's value holds the street alone, in a spelling the shape pass
+    # does not read; the filing sets the unit, city, state and ZIP after it.
+    text = "Jane Doe\n1234 maple dr, Lot 52, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Drive",))
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n"
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "line",
+    ["POB 441712", "P.O.B. 441712", "P. O. B. #441712", "pob441712", "P0B 441-712"],
+)
+def test_the_value_pass_reads_a_box_value_under_its_initials(line: str) -> None:
+    # The docket spells the box out; the filing abbreviates it to its initials.
+    text = f"Jane Doe\n{line}\nfiled it\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\nfiled it\n"
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # Another box's number, the number inside a longer one, and initials
+        # that only open a longer word.
+        "POB 441713",
+        "POB 4417129",
+        "POBA 441712",
+        "the POB was empty",
+    ],
+)
+def test_the_value_pass_reads_a_box_value_under_its_initials_by_its_number_alone(
+    line: str,
+) -> None:
+    text = f"Jane Doe\n{line}\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",), shape=False)
+
+    assert scrubbed.text == text
+    assert scrubbed.replacements == 0
+
+
+@pytest.mark.parametrize(
+    ("value", "line"),
+    [
+        # A number below the floor, initials set apart as a list, and a value
+        # that only opens like a box.
+        ("Post Office Box 7", "see p. 0b 7 of the record"),
+        ("PO Box 441", "POB 441"),
+        ("P.O. Box 441712", "Exhibits P, O, B 441712"),
+        ("Box Elder Road 1200", "POB Elder Road 1200"),
+        ("PO Boxwood Lane 1200", "POB 1200"),
+    ],
+)
+def test_the_value_pass_adds_no_initials_reading_below_its_floor_or_off_a_box(
+    value: str, line: str
+) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n", (value,), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{line}\n"
+
+
+def test_a_box_value_that_goes_on_to_its_city_is_read_under_its_initials_by_the_number() -> None:
+    text = "Jane Doe\nPOB 4417\nfiled it\n"
+
+    scrubbed = scrub_contact_details(text, ("PO Box 4417, Cedar Hollow, VT 05999",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\nfiled it\n"
+
+
+def test_a_box_by_its_initials_takes_nothing_from_a_box_spelled_out_behind_it() -> None:
+    # The initials pattern is matched beside the box pattern, never in its
+    # place, so a box the scrub withheld without it is withheld with it.
+    text = "see POB 1987-Box 4417, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"see {CONTACT_PLACEHOLDER}\n"
+    assert scrubbed.residuals == 0
+
+
+def test_a_box_value_under_its_initials_takes_its_one_line_tail_with_it() -> None:
+    text = "Jane Doe\nPOB 441712, CEDAR HOLLOW, VT 05999\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text, ("P.O. Box 441712",))
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n\nQUESTION PRESENTED\n"
+    assert scrubbed.replacements == 1
+    assert scrubbed.passes == ("value", "shape")
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "box",
+    [
+        "pob #4417",
+        "P O B 4417",
+        "P, O. B: 4417",
+        "P-O-B 4417",
+        "POB No. 4417",
+        "POB - 4417",
+        "POB, 4417",
+    ],
+)
+def test_a_box_named_by_its_initials_is_a_residual_shape(box: str) -> None:
+    # None of these spellings is withheld, so each is what the detector is for.
+    scrubbed = scrub_contact_details(f"Jane Doe\n{box}\n")
+
+    assert scrubbed.replacements == 0
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == ["box"]
+
+
+@pytest.mark.parametrize("line", ["the POB was empty", "POBA 12", "stop ob 12", "pp. 0-12"])
+def test_initials_that_name_no_numbered_box_are_no_residual(line: str) -> None:
+    assert documents_module.contact_residuals(f"Jane Doe\n{line}\n") == 0
+
+
+def test_a_one_line_address_behind_a_value_broken_across_lines_keeps_its_line_count() -> None:
+    text = "lives at 1234 Maple\nDrive, Lot 52, Cedar Hollow, VT 05999\nnext\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Drive",))
+
+    assert scrubbed.text == f"lives at {CONTACT_PLACEHOLDER}\n\nnext\n"
+    assert scrubbed.replacements == 1
+
+
+def test_the_value_pass_alone_takes_no_one_line_tail() -> None:
+    text = "Jane Doe\n1234 Maple Street, Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("1234 Maple Street",), shape=False)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}, Cedar Hollow, VT 05999\n"
+
+
+@pytest.mark.parametrize(
+    ("after", "kept"),
+    [
+        (", by mail.", ", by mail."),
+        # A sentence ending on the ZIP code keeps the number opening the next.
+        (". 2019 was the year.", ". 2019 was the year."),
+        # A telephone number after it is a detail of its own.
+        (" (802) 555-0147", f" {CONTACT_PLACEHOLDER}"),
+    ],
+)
+def test_a_line_keeps_what_follows_a_one_line_address(after: str, kept: str) -> None:
+    text = f"She was served at 1234 Maple Street, Cedar Hollow, VT 05999{after}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"She was served at {CONTACT_PLACEHOLDER}{kept}\n"
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        # Two capitals that are no postal code.
+        ", See RE 12345 and following.",
+        # The ZIP code on the next line, and a page break before the city.
+        ", Cedar Hollow, VT\n05999",
+        ",\x0cCedar Hollow, VT 05999",
+    ],
+)
+def test_a_tail_the_one_line_shape_does_not_read_is_left(tail: str) -> None:
+    text = f"She lived at 1234 Maple Street{tail}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+
+
+@pytest.mark.parametrize(
+    "debris",
+    [
+        # The stray characters a scan sets behind a street address.
+        " 9 Ab 9 ( XYZabcde 9ABCDEFg",
+        " ~~ |",
+        # A unit in a word the unit list does not hold, and a sentence that
+        # runs on to the end of the line.
+        ", Lot 52",
+        " until she moved to",
+    ],
+)
+@pytest.mark.parametrize("address", ["1234 Maple Street", "P.O. Box 4417", "POB 4417"])
+def test_the_city_line_below_a_line_holding_a_withheld_address_is_withheld(
+    address: str, debris: str
+) -> None:
+    text = f"Jane Doe\n{address}{debris}\nCedar Hollow, VT 05999\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER}{debris}\n{CONTACT_PLACEHOLDER}\nPetitioner\n"
+    )
+    assert scrubbed.replacements == 2
+    assert scrubbed.residuals == 0
+
+
+def test_the_city_line_below_an_address_value_with_scan_debris_is_withheld() -> None:
+    # The value pass withholds the street; the line does not end on it.
+    text = "Jane Doe\n12345 Oak Ridge Ln 9 Ab 9 ( XYZabcde\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("12345 Oak Ridge Lane",))
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER} 9 Ab 9 ( XYZabcde\n{CONTACT_PLACEHOLDER}\n"
+    )
+    assert scrubbed.passes == ("value", "shape")
+    assert scrubbed.residuals == 0
+
+
+def test_a_block_with_scan_debris_on_its_street_line_is_read_past_blank_and_unit_lines() -> None:
+    text = "Jane Doe\n1234 Maple Street ~ |\n\nSuite 12\n\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ |\n\n{CONTACT_PLACEHOLDER}\n\n{CONTACT_PLACEHOLDER}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        # A withheld telephone number or email with words behind it, a line
+        # with no detail on it, and a street two lines up with prose between.
+        "Tel. (802) 555-0147 evenings",
+        "jane.doe@example.com (preferred)",
+        "Clerk of the Court",
+        "1234 Maple Street\nwas where she lived, not",
+    ],
+)
+def test_the_city_line_below_a_line_holding_no_withheld_address_is_left(above: str) -> None:
+    text = f"Jane Doe\n{above}\nCedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.endswith("\nCedar Hollow, VT 05999\n")
+
+
+def test_a_street_line_with_scan_debris_leaves_the_line_below_that_is_no_city_line() -> None:
+    text = "Jane Doe\n1234 Maple Street ~ |\nappeals from the judgment below.\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert (
+        scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ |\nappeals from the judgment below.\n"
+    )
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "below",
+    [
+        # A word after the ZIP code, and a city in lower case: lines the
+        # scrub's city-line shape does not read.
+        "Cedar Hollow, VT 05999 USA",
+        "cedar hollow, VT 05999",
+    ],
+)
+def test_a_postal_code_line_below_a_withheld_line_with_scan_debris_is_a_residual(
+    below: str,
+) -> None:
+    text = f"Jane Doe\n1234 Maple Street ~ | 9Ab\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER} ~ | 9Ab\n{below}\n"
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "city-line"
+    ]
+
+
+@pytest.mark.parametrize(("rest", "counted"), [(120, 1), (121, 0)])
+def test_the_rest_of_a_placeholder_line_is_read_to_a_bounded_length(
+    rest: int, counted: int
+) -> None:
+    text = f"{CONTACT_PLACEHOLDER}{'x' * rest}\ncedar hollow, VT 05999\n"
+
+    assert documents_module.contact_residuals(text) == counted
+
+
+def test_a_postal_code_line_below_a_line_holding_two_placeholders_is_counted_once() -> None:
+    text = f"{CONTACT_PLACEHOLDER} and {CONTACT_PLACEHOLDER} x\ncedar hollow, VT 05999\n"
+
+    assert documents_module.contact_residuals(text) == 1
+
+
+def test_the_city_line_below_a_street_line_with_scan_debris_and_a_crlf_is_withheld() -> None:
+    text = "Jane Doe\r\n1234 Maple Street ~ |\r\nCedar Hollow, VT 05999\r\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (f"Jane Doe\r\n{CONTACT_PLACEHOLDER} ~ |\r\n{CONTACT_PLACEHOLDER}\r\n")
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "To: jdoe example.com",
+        "To: jdoe  example.com",
+        "To: jdoe\xa0example.com",
+        "To: jdoe example .com",
+        "To: JDoe Example.Com",
+        "To: jdoe example,com",
+        # The spellings read before, with the sign in place.
+        "To: jdoe@example.com",
+        "To: jdoe @example.com",
+    ],
+)
+def test_the_value_pass_reads_an_email_value_whose_at_sign_is_a_blank(line: str) -> None:
+    text = f"From: the clerk\n{line}\nSubject: filing\n"
+
+    scrubbed = scrub_contact_details(text, ("jdoe@example.com",), shape=False)
+
+    assert scrubbed.text == f"From: the clerk\nTo: {CONTACT_PLACEHOLDER}\nSubject: filing\n"
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No blank where the sign was, a line break there, another local part
+        # or domain, the value inside longer words, and three words with no
+        # mark between the domain's labels.
+        "To: jdoeexample.com",
+        "To: jdoe\nexample.com",
+        "To: jroe example.com",
+        "To: jdoe example.org",
+        "To: xjdoe example.com",
+        "To: jdoe example.community",
+        "To: jdoe example com",
+        # A blank behind the mark, another mark, and four blanks for the sign.
+        "To: jdoe example. com",
+        "To: jdoe example, com",
+        "To: jdoe example-com",
+        "To: jdoe    example.com",
+        "To: jdoe at example.com",
+    ],
+)
+def test_the_blank_at_sign_reading_keys_on_the_whole_value(line: str) -> None:
+    text = f"{line}\n"
+
+    scrubbed = scrub_contact_details(text, ("jdoe@example.com",), shape=False)
+
+    assert scrubbed.text == text
+    assert scrubbed.replacements == 0
+
+
+@pytest.mark.parametrize(
+    ("value", "line"),
+    [
+        # Too few letters and digits in all, a one-letter local part, a
+        # domain with no dot, and a firm's name read as three words.
+        ("al@ab.io", "al ab.io"),
+        ("j@example.com", "j example.com"),
+        ("jdoe@localhost", "jdoe localhost"),
+        ("bob@jones.law", "Bob Jones Law"),
+        # A filer's name in prose, with a mark and a blank before the word
+        # the top-level label spells.
+        ("bob@jones.law", "Bob Jones, Law Clerk"),
+        ("john@smith.co", "John Smith & Co."),
+        ("john@smith.co", "John Smith, Co-Petitioner"),
+        ("jane@doe.us", "Jane Doe (US citizen)"),
+        ("mary@roe.me", "Mary Roe. Me and my"),
+    ],
+)
+def test_the_value_pass_adds_no_blank_at_sign_reading_below_its_floor(
+    value: str, line: str
+) -> None:
+    scrubbed = scrub_contact_details(f"see {line} there\n", (value,), shape=False)
+
+    assert scrubbed.text == f"see {line} there\n"
+
+
+@pytest.mark.parametrize(
+    ("value", "text", "scrubbed_text"),
+    [
+        # A local part that is also a label of its domain: the blank reading
+        # starts ahead of the address and ends inside it.
+        ("net@net.net", "net net.net@net.net", CONTACT_PLACEHOLDER),
+        (
+            "com@example.com",
+            "see com example.com@example.com now",
+            f"see {CONTACT_PLACEHOLDER} now",
+        ),
+    ],
+)
+def test_the_blank_at_sign_reading_takes_nothing_from_the_value_set_beside_it(
+    value: str, text: str, scrubbed_text: str
+) -> None:
+    # The two readings are matched as patterns of their own and merged, so
+    # the address with its sign is withheld whole whatever stands before it.
+    scrubbed = scrub_contact_details(text, (value,), shape=False)
+
+    assert scrubbed.text == scrubbed_text
+    assert scrubbed.replacements == 1
+
+
+def test_the_shape_pass_reads_no_email_whose_at_sign_is_a_blank() -> None:
+    # Without the docket's value the spelling is a word and a web address.
+    text = "the notice at uscourts example.com was served\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Email: jdoe example.com",
+        "E-mail address: j.doe mail.example.org",
+        "EMAIL : jdoe example.com",
+    ],
+)
+def test_a_labelled_email_whose_at_sign_is_a_blank_is_a_residual_shape(line: str) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n")
+
+    assert scrubbed.replacements == 0
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "email"
+    ]
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No label, no colon behind it, no dotted domain, and a domain on a
+        # top-level label the email shapes do not read.
+        "To: jdoe example.com",
+        "by email from example.com",
+        "Email: served on counsel of record",
+        "Email: jdoe example.pdf",
+        "Email: example.com",
+        "Email: see www.supremecourt.gov for the rules",
+    ],
+)
+def test_an_unlabelled_word_and_web_address_is_no_residual(line: str) -> None:
+    assert documents_module.contact_residuals(f"Jane Doe\n{line}\n") == 0
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        # Words between the street and the city.
+        ", in the town of Cedar Hollow, VT 05999",
+        # A city in lower case.
+        ", Lot 52, cedar hollow, Vermont 05999",
+        # A second unit.
+        ", Lot 52, Bldg 3, Cedar Hollow, VT 05999",
+    ],
+)
+def test_a_postal_code_left_on_a_withheld_line_is_a_residual(tail: str) -> None:
+    text = f"Jane Doe\n1234 Maple Street{tail}\n\nQUESTION PRESENTED\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace("1234 Maple Street", CONTACT_PLACEHOLDER)
+    assert [name for name, _ in documents_module.contact_residual_matches(scrubbed.text)] == [
+        "city-line"
+    ]
+    assert scrubbed.residuals == 1
+
+
+def test_a_postal_code_behind_a_withheld_telephone_number_is_left_and_counted() -> None:
+    # The tail is withheld behind a street address or box alone; the
+    # placeholder does not say which detail it stands for, so the detector
+    # counts a state and ZIP code behind any of them.
+    text = "Jane Doe\n(713) 555-0147, Houston, TX 77002\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}, Houston, TX 77002\n"
+    assert scrubbed.residuals == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # No state and ZIP code behind the withheld street.
+        "1234 Maple Street, Lot 52",
+        "1234 Maple Street was sold for 12345 dollars",
+        # Two capitals that are no state, as a reporter is cited.
+        "1234 Maple Street, 42 US 12345",
+        # The state and ZIP code stand before the withheld detail.
+        "Houston, TX 77002, (713) 555-0147",
+        # A code section cited after a withheld detail.
+        "(713) 555-0147 see 42 U.S.C. 12101 and the ADA",
+    ],
+)
+def test_a_withheld_line_with_no_postal_code_behind_it_is_no_residual(line: str) -> None:
+    scrubbed = scrub_contact_details(f"Jane Doe\n{line}\n")
+
+    assert scrubbed.replacements == 1
+    assert scrubbed.text.startswith(f"Jane Doe\n{CONTACT_PLACEHOLDER}") or scrubbed.text.endswith(
+        f"{CONTACT_PLACEHOLDER}\n"
+    )
+    assert scrubbed.residuals == 0
+
+
+def test_two_withheld_details_before_one_postal_code_count_once() -> None:
+    text = "1234 Maple Street; (713) 555-0147; cedar hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"{CONTACT_PLACEHOLDER}; {CONTACT_PLACEHOLDER}; cedar hollow, VT 05999\n"
+    )
+    assert scrubbed.residuals == 1
+
+
+def test_the_one_line_tail_shapes_scan_long_withheld_lines_in_linear_time() -> None:
+    line = f"1234 Maple Street, {'Lot 5 ' * 40}{'Cedar ' * 40}\n"
+    scrubbed_line = f"{CONTACT_PLACEHOLDER}, {'Cedar Hollow, VT ' * 40}\n"
+    start = time.perf_counter()
+    scrub_contact_details(line * 2_000)
+    documents_module.residual_shape_matches(scrubbed_line * 2_000)
+
+    assert time.perf_counter() - start < 5.0
 
 
 def test_the_blank_gap_shapes_scan_runs_of_blank_lines_in_linear_time() -> None:

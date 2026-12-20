@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000205",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Full staged text of Jurisdictional Statement + three-judge opinions, both Motions to Affirm (Intervenors and SG), and Appellants' Opposition in record/documents/",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "Explicit mandatory-appeal Disposition mapping docstring in schemas/prediction.schema.json",
+    "websearch MCP lookups on supremecourt.gov order lists and dockets for three-judge mandatory appeals"
+  ],
+  "gaps": [
+    "A structured posture filter on fedcourts query (e.g., --mandatory-appeal or --three-judge) would make pulling the small cohort of direct appeals from three-judge district courts faster than looking up known docket numbers"
+  ],
+  "notes": "All provisioned filings extracted cleanly without OCR or truncation gaps."
+}

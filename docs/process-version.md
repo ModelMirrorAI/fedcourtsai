@@ -295,8 +295,8 @@ outcomes), so its cells carry digests no SCOTUS cell carries, under a label of
 the slice's own that opens counting windows of its own. That is what keeps a
 slice from moving a SCOTUS figure: switching one on re-blesses no SCOTUS
 digest, and a SCOTUS window never holds a slice cell. Two slices never share a
-label, so they never pool either. One slice process is registered, the
-`ai-watchlist` slice's under `ai-watchlist-v1`. A slice's first label is
+label, so they never pool either. One slice is registered, the `ai-watchlist`
+slice, whose labels run from `ai-watchlist-v1`. A slice's first label is
 registered in the change that switches the slice on, with a dated
 freeze-record entry like any other label.
 
@@ -684,11 +684,21 @@ the slice's label, leaves every SCOTUS row and `CURRENT_PROCESS_LABEL` as they
 are, and refuses a digest another population's label already blesses. A
 SCOTUS registration likewise leaves a slice's rows untouched. A label
 registration of either kind waits behind any other still pending, so a
-promotion carries one label. A change that moves the digests of two
+promotion carries one label. A pending label no merge has carried may be
+registered again where a further change joins it: the registry is put back
+to its state before the first run, the command is run again, and the
+label's freeze-record entry dates both runs and states that no committed
+cell names a digest of the first. A change that moves the digests of two
 populations at once (an engine's default model, a shared MCP pin) therefore
 has no single registration while a slice has enabled actors: Step 0 wants
 every enabled actor registered and one new label. The `ai-watchlist` slice
-has six enabled actors, so such a change cannot be registered as the rule stands: it
+has six enabled actors, so such a change is registered one population at a
+time. Where the registries can hold the other population's digest input
+still, they do: a moved engine default is registered for one population
+while the other's actors on that engine name the earlier model in their
+`model` field, which keeps their digests under the label that blessed them,
+and that population's own next label, in a later promotion, removes the pin.
+A change no registry field can hold for one population (a shared MCP pin)
 waits for the rule to admit one new label for each population in a
 promotion. Where a
 predictor digest moved, the label's counting instant, its new windows and its
@@ -963,7 +973,8 @@ published:
   resolves against nothing, so there is no performance claim for a partition to
   protect. The default stays all-versions because scoping it does not thin the
   board evenly: a resolved case is never re-predicted, and the re-predict rule
-  re-owes only the cert distribution, the CVSG and the three interim moments, so
+  re-owes only the cert distribution, the CVSG and the interim arrival and
+  response-requested moments, so
   a case sitting at the cert arrival, sg-brief or relist moment, or at any
   merits moment, is never refilled either. The frozen build is therefore a live-cert-and-interim slice of
   a selected population rather than a smaller copy of the whole, which is a

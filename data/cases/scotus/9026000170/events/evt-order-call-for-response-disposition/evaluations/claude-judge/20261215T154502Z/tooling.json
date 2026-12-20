@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000170",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot and the staged brief in opposition were enough to check each forecast's procedural and response-content claims."
+  ],
+  "gaps": [],
+  "notes": "Did not run statpack-at: no candidate's base-rate figure was marked wrong, so no rebuild was needed."
+}

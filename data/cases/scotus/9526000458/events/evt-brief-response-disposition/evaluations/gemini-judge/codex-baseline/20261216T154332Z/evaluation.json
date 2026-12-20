@@ -1,0 +1,111 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.62,
+    "notes": "Substantively implicates the major unresolved post-West Virginia v. B.P.J. (2026) Title IX question\u2014whether Title IX requires sex-separated girls' sports or opt-out/notice accommodations where state policy permits transgender participation\u2014and drew a response call, four amicus briefs (including Iowa), a two-month hold with supplemental letter inquiries on Washington Initiative 638, referral to the full Court, and a detached dissent by Justice Alito joined by Justice Thomas. Stakes as an adjudicative vehicle are moderated below a plenary merits appeal because this event was an interlocutory, single-athlete emergency request for a first-instance mandatory injunction on an undeveloped record that ended in a bare denial."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -3.1984009999999996,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.04388049107267267
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.91,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.04388049107267267,
+    "total": -0.04388049107267267
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:58:49.423820Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-brief-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run on 2026-10-14 while the application was genuinely unresolved (decided 2026-12-15). retrieval_log.json (result_capture_coverage = 0.909) shows only pre-cutoff CourtListener and Supreme Court opinion queries for West Virginia v. B.P.J. (June 30, 2026) and Mirabelli v. Bonta (March 2, 2026), all faithfully disclosed in retrieval.md.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition and interim_reading as 'denied' (interim_granted = 0), and record/snapshots/2026-12-16.json records the December 15, 2026 denial of Application 26A458 with no grant of certiorari before judgment.",
+        "claim": "The Court will deny the application for an injunction pending appeal, leaving the underlying Ninth Circuit appeal to proceed, and the alternative request for certiorari before judgment will not displace the ordinary appeal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court = true, and record/snapshots/2026-12-16.json records referral on December 15, 2026 alongside 'Application (26A458) for an injunction pending appeal presented to Justice Kagan and by her referred to the Court is denied.'",
+        "claim": "Justice Kagan will refer the application to the full Court, possibly in the same docket entry that records disposition, rather than disposing of it in chambers alone.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested = true and amicus_briefs = 4, and record/snapshots/2026-12-16.json shows no amicus briefs filed after October 9, 2026.",
+        "claim": "No additional call for a response will issue, and the counted amicus total will not increase beyond the four entries already on the docket.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "record/snapshots/2026-12-16.json records a single-sentence denial order on December 15, 2026 with no majority opinion (accompanied by a detached dissent by Justice Alito joined by Justice Thomas).",
+        "claim": "The denial will take the form of a short order rather than a comprehensive merits opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records resolved_at = '2026-12-15', and record/snapshots/2026-12-16.json shows a prolonged two-month hold through November and December supplemental filings before the December 15, 2026 denial.",
+        "claim": "The Court will issue its order during October 15-23, 2026, rather than holding the application for a prolonged period.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261014T142540Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:58:49.423820Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

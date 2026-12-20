@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000512",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts query",
+    "mcp_courtlistener_search"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v8 statpack build (ca0c9e1a49e2) so candidates were not penalized against the newer committed sal-v10 statpack",
+    "mcp_courtlistener_search verified Supreme Court and Arizona Supreme Court authorities cited across candidate rationales",
+    "provisioned petition.txt included the state appellate dismissal orders and trial court double-jeopardy ruling in Appendices A-F"
+  ],
+  "gaps": [],
+  "notes": "All three blinded candidates ran forward 27 days prior to the December 7, 2026 cert denial; no data-quality or leakage issues arose."
+}

@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Solicitor General petition on whether FLPMA disposal/exchange authority reaches ceded Fort Hall lands despite the 1900 Act's 'only' clause; the government claims effects on millions of acres under analogous statutes (contested by the Tribes), five cert-stage amici including three Western governors, a divided Ninth Circuit, tribal usufructuary rights at stake. Granted and consolidated for argument. Significant public-lands and Indian-law statutory case, specialised rather than a top-tier national controversy."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": -0.5991155432440749,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": -0.04331003915984334
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.25,
+        "score": 0.05805270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.08,
+          "Barrett": 0.02,
+          "Gorsuch": 0.05,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.06
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.014742668534420716,
+    "total": 0.014742668534420716
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:49:55.070673Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-11-10 with one distribution on the docket; the petition was granted 2026-12-16. No retrieved_doc_date on or after resolution, no query for the disposing order, no read under data/qp-topics/, and the reasoning treats the Dec 4 conference as future. Log fully captured (16 calls): provisioned files, statpack, two corpus queries for recent granted rows as a sanity check; no web or CourtListener calls.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition granted, disposition_route plenary; Dec 16 2026 docket entry 'Petition GRANTED' with one hour allotted for oral argument.",
+        "claim": "The Court grants review, with a plenary grant the most likely form (a Munsingwear GVR only if Congress ratifies the exchange).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: 'DISTRIBUTED for Conference of 12/11/2026' on Dec 7; granted Dec 16 2026; outcome distribution_count 2. The stated reason (waiting out the NDAA) is not something the record can show.",
+        "claim": "At least one further distribution or reschedule after the Dec 4 conference is more likely than not, with a grant in December or January the modal path.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 16 order grants the petition without limitation, grants No. 26-109 and consolidates the cases for briefing and argument.",
+        "claim": "The QP is taken as written, and Nos. 26-96 and 26-109 are granted together and consolidated.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "disposition_route plenary; argument time allotted.",
+        "claim": "A summary route is unlikely absent congressional ratification.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:49:55.070673Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

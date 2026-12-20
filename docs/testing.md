@@ -852,7 +852,8 @@ of any step that applies a fan-out label, the 10-input `workflow_dispatch`
 cap the UI enforces silently, the fail-closed shape every input gate must have
 on a scheduled workflow, the word-for-word pairing between each fail-fast
 validator and the step of record that re-checks it, `run-repair`'s credential
-split — its parse job holding no `id-token`, environment or secret, its two
+split — its parse job holding no `id-token`, environment or secret, its lend
+job holding the link source's token in one step and nothing else, its
 handoff artifacts one-day and named per run, its writers on an apply only,
 fetching nothing and pulling the corpus fresh inside the lock, and the
 application plan's PII carve-out held to its limits (the one artifact, no plan
@@ -862,7 +863,7 @@ workflow's OIDC tripwire true: a job that asserts the OIDC request pair is
 absent may not hold `id-token`, since the runner hands that pair to every step
 of a job holding `id-token` after the step's own `env:`, and no step may blank the pair in
 its `env:` at all — covering run-repair's parse job; the jobs that call
-Claude under a Claude-only environment hold `id-token` for the federated
+Claude under a Claude-only environment (the labeler, the case summaries, the contest reconciliation) hold `id-token` for the federated
 sign-in instead, and `test_workflow_auth_gate.py` pins their tripwire, which
 mints a probe token and fails unless it names a `claude-` environment), and the predict plan job's stranded-run
 guard (`test_workflow_plan_census`: the census runs before the matrix step and

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000277",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The Oct 2, 2026 docket entry 'Brief of Federal Respondents in support filed. VIDED.' (Solicitor General's party cert response supporting petitioners, URL on snapshot: https://www.supremecourt.gov/DocketPDF/26/26-277/427585/20261002150644462_Kentucky_Chamber_cert_response.pdf) was not staged in record/documents/; brief-in-opposition.txt captured only the two Nov 17, 2026 intervenor briefs 'in opposition'. In forward mode I retrieved the OSG brief from justice.gov/osg, but staging respondent cert briefs 'in support' (or acquiescing) would prevent blind spots on replay cells."
+    }
+  ]
+}

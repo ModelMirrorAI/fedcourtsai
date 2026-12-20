@@ -1,0 +1,13 @@
+# Evaluation: gemini-baseline
+
+**Outcome.** Cert stage. The petition was granted on 2026-12-16 on the plenary route, with companion No. 26-109 granted and the cases consolidated for one hour of argument. The grant came off the December 11 conference with no further distribution.
+
+**Scores.** Predicted `granted` at 0.77: correct = 1, Brier = (0.77 - 1)^2 = 0.0529. The segment base rate and skill are the harness's to stamp; no votes are scored on a cert cell.
+
+**Reasoning (0.82).** The most thorough and best-structured rationale of the three. It anchors on the frozen federal-band rate, explicitly declines to compound the amicus-line reference with the relist lift, and builds a structural baseline near 0.84 from a small but relevant comparison set (OT2026 SG petitions relisted once, all granted at the second distribution). It read the full provisioned record, identified the en banc dissenters, and stated the three counterweights precisely (no square split, section 1292(b) posture with three unreached alternative grounds, legislative exits). Its internal decomposition (about 0.63 plenary, 0.14 GVR, 0.20 denied, 0.03 dismissed) put the weight on the route that happened, and its legislative check was specific about what had and had not passed. Reservations: the seven-point downward adjustment made it the least confident of the three on an outcome that occurred, the four-of-four sample is thin for the weight it carries, and the precision of some figures outruns their basis.
+
+## Predicted reasoning
+
+Grade 0.88. Central claims: a plenary grant as the primary route (about 82% of grants); disposition out of the December 11 conference without a third distribution as the single likeliest path (58%); consolidation with No. 26-109 for one hour; the question taken as written. All four were borne out against the docket order and the outcome, and the timing and consolidation calls were ones a competent reader could have made otherwise, given the government's own invitation to wait for Congress. Short of the top only because the timing call was held at 58% with a substantial January alternative laid out beside it. The denial-writing and merits-outlook sections are conditional or unresolved and earn neither credit nor penalty. One detail I could not match: the document dates the first distribution to November 18, while this docket shows November 4; it is marginal and did not move the grade.
+
+**Leakage.** Forward cell predicted nine days before the resolution. The log is outcome-only throughout, so it is graded on queries; all are dated December 7 and concern legislative status, the lower-court opinions, a cited precedent and the open docket. Nothing shows the disposition as already decided. `not_applicable`.

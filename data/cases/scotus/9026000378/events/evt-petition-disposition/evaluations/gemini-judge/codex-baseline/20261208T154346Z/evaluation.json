@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Pro se paid cert petition seeking review of an unpublished Fifth Circuit per curiam affirmance of a 28 U.S.C. \u00a7 1915(e)(2)(B)(ii) pre-service screening dismissal in a local \u00a7 1983 malicious-prosecution suit. No response was filed or requested, zero amicus briefs were filed, the Fifth Circuit decision applied settled circuit precedent (McLin v. Ard) to case-specific pleading deficiencies rather than announcing a rule conflict, and certiorari was summarily denied on first conference without noted dissent."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9623151866366818,
+  "case_id": "scotus/9026000378",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.0025893422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.045,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0015,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.007,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.009,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0025893422009496724,
+    "total": 0.0025893422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:45:25.829412Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-11-08, nearly one month before the 2026-12-04 conference and 2026-12-07 denial order. retrieval_log.json (result_capture_coverage = 0.9231) shows local reads of prompt/schema/statpack and provisioned 2026-11-08 record files, one prior-Term corpus query (--decided-before 2026), two captured CourtListener lookups of McLin v. Ard (866 F.3d 682), and three unobserved web lookups whose queries targeted 28 U.S.C. \u00a7 1915 on Cornell LII and the 2024 Chiaverini slip opinion on supremecourt.gov. No data/qp-topics/ access and no outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.83,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and actual_granted = 0 on 2026-12-07, the Monday orders list immediately following the December 4, 2026 conference, with a bare 'Petition DENIED.' docket entry.",
+        "claim": "The Court will deny the petition without explanation, most likely on the orders list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1, and record/snapshots/2026-12-07.json shows no distribution after the November 4, 2026 entry for the December 4, 2026 conference.",
+        "claim": "The modal trajectory is zero additional distributions before disposition (with a 4.5% chance of at least one further distribution).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and record/snapshots/2026-12-07.json shows no CVSG entry.",
+        "claim": "The Court will not call for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-07, so conditional grant scope and plenary-versus-summary route were never reached.",
+        "claim": "Conditional on a grant, the Court would narrow review to a combined QP1/QP2 question on pleading grand-jury taint and amendment opportunity, favoring plenary review (75%) over summary disposition (25%).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and writing_roles = null; record/snapshots/2026-12-07.json contains no dissent or separate statement.",
+        "claim": "The denial will carry no separate writing or noted dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:45:25.829412Z"
+  },
+  "reasoning_quality": 0.94,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ded/75385786",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "mcp_courtlistener (throttled HTTP 429)",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full 44-page Complaint plain_text provisioned directly inside record/snapshots/2026-12-20.json",
+    "record/trial.json pre-extracted assigned judge (Gregory B. Williams) and trial-judgment moment metadata",
+    "google_web_search in forward mode for verifying recent Third Circuit (Thomson Reuters v. Ross) and Judge Williams (Voxer v. Google) rulings when CourtListener MCP was rate-limited"
+  ],
+  "gaps": [
+    "CourtListener MCP server returned HTTP 429 rate-limit errors (300/hour quota exhausted across concurrent cells)",
+    "Exhibits 1-14 to the Complaint (copyright registration certificates, Dkt. 1-1) had empty plain_text in RECAP, preventing direct inspection of collective-work certificate scope"
+  ],
+  "notes": "Degraded gracefully from CourtListener MCP HTTP 429 throttling by relying on the complete Complaint text in the provisioned snapshot and targeted forward-mode precedent searches."
+}

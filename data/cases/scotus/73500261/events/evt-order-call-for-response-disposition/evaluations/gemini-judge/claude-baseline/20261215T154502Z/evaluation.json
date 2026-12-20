@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "The underlying constitutional conflict \u2014 whether a State may require permanent Ten Commandments displays in every public-school classroom, testing whether Stone v. Graham survives Kennedy v. Bremerton School District alongside Free Exercise claims after Mahmoud v. Taylor \u2014 carries high national salience across multiple states. This specific docket (No. 25-1360), however, was Louisiana's protective conditional petition from an en banc Fifth Circuit per curiam ruling that had already vacated the preliminary injunction against H.B. 71 on pre-enforcement Article III ripeness grounds, and the Court denied review without comment, leaving the substantive First Amendment merits to cleaner vehicles or post-implementation litigation."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": -0.10604216639313213,
+  "case_id": "scotus/73500261",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.2282051282051282,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.24,
+        "score": -0.005522419460881001
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.03,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.05
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.005522419460881001,
+    "total": -0.005522419460881001
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:00:44.647333Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29, more than six weeks before the 2026-12-14 denial order. retrieval_log.json (19 calls, 1.0 capture coverage) shows corpus queries and live supremecourt.gov docket fetches for No. 25-1360 and companion No. 26-257 (Nathan v. Alamo Heights) plus one web search on Nathan's August 2026 cert petition. Retrieving pre-resolution post-cutoff docket entries (two response extensions and the 2026-10-19 BIO on 25-1360; the 2026-08-17 petition and 2026-11-10 response deadline on 26-257) is legitimate, transparently disclosed forward retrieval on a genuinely open case, with no outcome material existing or retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted 0) on 2026-12-14.",
+        "claim": "The Court will deny Louisiana's conditional petition (about 76% probability), either alongside a denial of Nathan v. Alamo Heights (No. 26-257) or because Nathan alone is a cleaner merits vehicle than Roake's preliminary-injunction ripeness posture.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "2026-12-14.json and outcome.json show that after the October 19 BIO, No. 25-1360 was distributed November 4 for the December 4 conference, rescheduled November 5, and redistributed November 24 \u2014 after Nathan's November 10 response due date \u2014 for the December 11 conference (distribution_count 3).",
+        "claim": "Because the response arrived after the September 28 conference passed, the petition is near-certain to be redistributed at least once more, likely considered alongside or after Nathan once Nathan's response (due November 10, 2026) is filed, with plausible relists or a hold.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and 2026-12-14.json records no CVSG invitation.",
+        "claim": "The Court will not issue a CVSG because no federal interest requires the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on 2026-12-14 (actual_disposition 'denied'), leaving the grant-conditional question scope and plenary-versus-GVR route untested.",
+        "claim": "Conditional on a grant, the Court would take both questions presented consolidated with Nathan, with summary disposition unlikely (~20%, chiefly via a hold-then-GVR if Nathan went against the States).",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial as false, and 2026-12-14.json records a bare 'Petition DENIED.' entry with no separate writing.",
+        "claim": "Denial will most likely issue without a dissent or separate statement because denial is the mechanical consequence of denying Nathan or taking Nathan alone, so any separate writing would attach to Nathan rather than this conditional petition.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:00:44.647333Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.2282051282051282,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

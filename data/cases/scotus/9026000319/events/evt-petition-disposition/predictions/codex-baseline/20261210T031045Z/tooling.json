@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000319",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener search, read_document and search_document",
+    "websearch (attempted)"
+  ],
+  "helpful": [
+    "The cert reply identified the specific St. Mary holding that could justify a remand.",
+    "The frozen amicus comparison supplied a prior for a first distribution with outside briefs."
+  ],
+  "gaps": [
+    "CourtListener found two panel opinions whose text reader returned no text.",
+    "The web search for the separate state-law proceeding required interactive approval in a headless cell."
+  ]
+}

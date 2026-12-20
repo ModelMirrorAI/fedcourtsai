@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000318",
+  "run_id": "20261208T010842Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The November 13, 2026 docket entry describes an extension request to January 26, 2026, a date already past. The November 16 order expressly sets December 15, 2026 as the response deadline, which the forecast uses."
+    }
+  ]
+}

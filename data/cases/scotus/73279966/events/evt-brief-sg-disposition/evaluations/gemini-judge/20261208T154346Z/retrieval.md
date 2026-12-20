@@ -1,0 +1,1 @@
+No retrieval beyond the provisioned inputs (consulted only the provisioned case record, `metrics/statpack.md`, and `uv run fedcourts statpack-at` / `uv run fedcourts paths` against local git history).

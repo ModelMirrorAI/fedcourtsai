@@ -1,0 +1,24 @@
+{
+  "case_id": "scotus/9026000071",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "run_shell_command",
+    "write_file",
+    "fedcourts query",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "fedcourts query",
+    "provisioned cert-stage briefs and snapshot",
+    "harness-captured retrieval_log.json"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v4 statpack build (0918fb18e74f), allowing exact verification of each candidate's OT2017-OT2025 reached-elevated pooling after the live checkout moved to sal-v10."
+}

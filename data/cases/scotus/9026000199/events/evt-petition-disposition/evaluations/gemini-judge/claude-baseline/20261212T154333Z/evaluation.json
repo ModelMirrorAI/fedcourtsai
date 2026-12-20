@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.78,
+    "notes": "Plenary consolidated grant (with the Solicitor General's parallel petition in No. 26-201) reviewing the Fifth Circuit's facial invalidation of an Act of Congress\u2014the enforcement provisions of the Horseracing Integrity and Safety Act\u2014under the private-nondelegation doctrine, resolving a square post-Consumers' Research circuit split with the Sixth Circuit and carrying broader structural administrative-law implications for federal agency oversight of private self-regulatory organizations."
+  },
+  "brier_score": 0.009999999999999995,
+  "brier_skill_score": 0.9888825328749422,
+  "case_id": "scotus/9026000199",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.9,
+        "score": 0.8889716059944613
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.11895270769426405
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.03,
+          "Barrett": 0.01,
+          "Gorsuch": 0.035,
+          "Jackson": 0.015,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.03
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 1.0079243136887255,
+    "total": 1.0079243136887255
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:07:00.528701Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-10 (31 days before the 2026-12-11 grant order) while the petition was genuinely open after its first conference distribution. All 11 logged tool calls in retrieval_log.json (result_capture_coverage = 1.0, all captured) accessed provisioned case files, metrics/statpack.md, or companion/prior corpus rows via fedcourts query; no outcome material existed or surfaced, and data/qp-topics/ was untouched.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'granted' on 2026-12-11, and the December 11, 2026 docket entry in 2026-12-12.json grants No. 26-199 and No. 26-201 and consolidates them for one hour of oral argument.",
+        "claim": "Certiorari will be granted in No. 26-199 together with the Solicitor General's parallel petition in No. 26-201, and the two cases will be consolidated.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 2 and resolved_at = '2026-12-11'; 2026-12-12.json shows one relist on Dec 7, 2026 for the Dec 11, 2026 Conference followed by the grant order on Dec 11, 2026.",
+        "claim": "After the initial December 4, 2026 conference distribution, the petition will receive one relist and be granted at the following conference in December 2026 or early January 2027 (with a direct December 4 grant as the main alternative).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and 2026-12-12.json contains no CVSG order.",
+        "claim": "The Court will not issue a Call for the Views of the Solicitor General because the United States is already a petitioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 order in 2026-12-12.json grants No. 26-199 (whose sole question in questions-presented.txt is that enforcement question), limits No. 26-201 to that exact verbatim question, and consolidates only those two petitions.",
+        "claim": "The Court will take the petition's question as written\u2014whether HISA's enforcement provisions are facially unconstitutional under the private-nondelegation doctrine\u2014without adding the cross-petitions' Appointments Clause or rulemaking questions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_route = 'plenary', and the December 11, 2026 order allots one hour for consolidated oral argument.",
+        "claim": "Plenary review for argument will follow rather than a summary disposition or GVR.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:07:00.528701Z"
+  },
+  "reasoning_quality": 0.87,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

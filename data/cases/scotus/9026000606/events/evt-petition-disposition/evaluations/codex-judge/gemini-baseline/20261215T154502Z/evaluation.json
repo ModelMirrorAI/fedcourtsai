@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:43224abac2bb0f0345ecf1f208a4c5c1229f4514030d2604ba6ab51a139bed19",
+  "big_case": {
+    "evaluator_score": 0.41,
+    "notes": "A merits ruling could have changed which defense juries may hear in federal production prosecutions carrying a 15-year minimum. Its direct reach would concentrate in cases with a genuine dispute over age verification. The denial left the circuit disagreement in place."
+  },
+  "brier_score": 0.00032399999999999996,
+  "brier_skill_score": 0.8791759356038072,
+  "case_id": "scotus/9026000606",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.018,
+        "score": 0.0023627966807884876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.14,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.014,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0004,
+          "Gorsuch": 0.004,
+          "Jackson": 0.003,
+          "Kagan": 0.0004,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.004,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0023627966807884876,
+    "total": 0.0023627966807884876
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T17:05:11.880515Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 25 forward log records call outcomes without returned content. Its queries and retrieval note identify Kucera\u2019s district and appellate proceedings, other petitioners\u2019 certiorari histories and general corpus samples. The reasoning treats the December 11 conference as upcoming. Neither the query targets nor the reasoning indicates access to Kucera\u2019s December 14 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 24 distribution named the December 11 conference. The next docket entry, on December 14, reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court would deny certiorari on the order list following the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After the November 17 waiver, the docket records only the November 24 distribution and the December 14 denial. The outcome records one distribution.",
+        "claim": "The petition would receive no further distribution for a response or a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains the United States\u2019 waiver and no invitation to the Solicitor General. The outcome records no CVSG date.",
+        "claim": "The Court would issue no CVSG because the United States was the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied the petition. It neither granted review on a question nor issued a merits judgment.",
+        "claim": "If the Court took the case, it would most likely hear the sole constitutional question in plenary review and affirm the Eighth Circuit.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The entire December 14 entry reads \u201cPetition DENIED.\u201d It names no Justice or separate writing, and the outcome records no noted dissent.",
+        "claim": "The denial would carry no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T011516Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T17:05:11.880515Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v6",
+  "base_rate_statpack_digest": "sha256:25e503d614f67cd9f396993ea846302b54a24c202e68287b7c893383385e55e2",
+  "big_case": {
+    "evaluator_score": 0.26,
+    "notes": "The vacated judgment awarded Cesari $666,214 in profits and the same amount in fees (App. 11a). The reach of a registration ruling matters to trademark litigants who later sue for infringement. The nonprecedential remand turned on what the Board considered about the use of LIANA on wine, and the denial left that broader question open."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.7677478909368491,
+  "case_id": "scotus/9026000527",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.0522205569140964,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.002101986564418381
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.18,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.009,
+          "Barrett": 0.002,
+          "Gorsuch": 0.004,
+          "Jackson": 0.002,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.012
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002101986564418381,
+    "total": 0.002101986564418381
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:55:47.952374Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 5 forward log shows the provisioned docket, a corpus search for other denials and a B&B Hardware citation lookup. The three unobserved web calls targeted historical authority and Court rules. The dated return predates resolution, and the rationale treats December 4 as a future conference. There is no indication the December 7 cert order reached the candidate.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The sole distribution was for December 4. The December 7 order states only \u201cPetition DENIED.\u201d",
+        "claim": "The Court would deny certiorari without explanation shortly after the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket passes directly from waiver to the November 4 distribution to denial. The final distribution count is one.",
+        "claim": "The Court would act on the first distribution without requesting a response or distributing the petition again.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket proceeds from distribution to denial, and outcome.json records a null cvsg_date.",
+        "claim": "The Court would leave the Solicitor General out of the proceeding.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court denied certiorari, so it selected no question for review.",
+        "claim": "If the Court granted review, it would most likely narrow the case to QP2 on the effect of a use within an unrestricted application.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The December 7 docket entry reads \u201cPetition DENIED.\u201d No Justice is named and the outcome records no noted dissent.",
+        "claim": "The denial would draw no noted dissent or separate statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261105T015156Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:55:47.952374Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.0518752467429925,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

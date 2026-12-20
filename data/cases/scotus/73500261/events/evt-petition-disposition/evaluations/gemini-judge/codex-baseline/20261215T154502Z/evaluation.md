@@ -1,0 +1,28 @@
+# Evaluation of `codex-baseline`
+
+## Outcome and Quantitative Accuracy
+
+On December 14, 2026, the Supreme Court denied Louisiana officials' conditional petition for a writ of certiorari without noted dissent (`actual_disposition: "denied"`, `actual_granted: 0`, `noted_dissent_from_denial: false`), after two post-briefing redistributions brought `distribution_count` from 1 to 3 with no CVSG (`cvsg_date: null`). `codex-baseline` predicted `"denied"` (`correct = 1`) with `probability = 0.22`, yielding `brier_score = 0.0484`, slightly outperforming the stamped segment base rate.
+
+## Reasoning Quality (`0.83`)
+
+`codex-baseline`'s `reasoning.md` demonstrates disciplined reading of the provisioned petition and careful statistical hygiene:
+
+- **Posture and epistemic discipline:** From `petition.txt` and the October 5, 2026 snapshot, `codex-baseline` immediately identified the decisive structural feature of No. 25-1360: Louisiana had *prevailed* in the en banc Fifth Circuit by obtaining vacatur of the preliminary injunction on pre-enforcement ripeness grounds, and filed a conditional protective petition asking for certiorari only if the Court granted review in the Texas companion case (*Nathan*), seeking outright dismissal rather than mere vacatur. `codex-baseline` also properly accounted for the unavailable brief in opposition (due October 19 after the Court's July 28 response request following an initial waiver) and treated petitioners' characterization of circuit consensus and respondents' arguments as advocacy rather than verified fact.
+- **Base-rate methodology:** Checked against the statpack build in force when `codex-baseline` ran (`1c4f550b7b758c0f5dbb4d505b8159cd8e93fee5`, `sal-v4`, reconstructed via `fedcourts statpack-at` because the currently committed pack is `sal-v10`), `codex-baseline` accurately pooled the `state` band's risk-set (`reached`) grant-family rate from unrounded `statpack.json` fields across strictly prior Terms `2017–2024` (`n = 392`), explicitly excluding `2025` (this docket's own Term) and `2026`, and rightly treated the terminal relist and CVSG cuts as descriptive shape rather than forward increment hazards.
+- **Limitations:** Because `codex-baseline`'s two external `web.run` attempts returned no usable content and it ran no follow-up queries on the companion dockets, it left the status of the *Nathan* Supreme Court petition and whether the *Roake* plaintiffs had separately petitioned unverified. Without those companion-docket facts or an explicit joint-probability decomposition (`P(companion granted) * P(conditional petition granted | companion granted)`), its concluding judgment that downward posture effects and upward response-request/salience effects "roughly offset" to `0.22`—nearly unchanged from an unconditional `state` risk-set anchor despite petitioners themselves urging denial—was somewhat heuristic, and its 40% conditional summary-disposition share was generous given the lack of an established intervening decision.
+
+## Predicted Reasoning (`0.84`)
+
+`codex-baseline`'s `predicted_reasoning.md` committed to concrete, testable calls across every cert-stage axis that the record resolved, and all four resolved central claims were borne out:
+
+1. **Denial leaving the ripeness vacatur intact:** Specific and borne out by the December 14, 2026 order (`Petition DENIED.`).
+2. **Post-briefing redistributions and modal timing:** Specific and borne out. Rather than treating the existing September 28 conference distribution as final or guessing an open-ended hold, `codex-baseline` explained that completion of briefing after the October 19 response and reply opportunity would produce one additional distribution with a second possible, culminating in a late-2026 or early-2027 order. In fact, after the October 19 BIO and November 4 reply, the petition was distributed twice more (November 4 for December 4, rescheduled November 5, and November 24 for December 11) and denied on December 14, 2026 (`distribution_count = 3`).
+3. **No CVSG:** Specific and borne out (`cvsg_date: null`), distinguishing the July 28 request to respondents from an invitation to the Solicitor General.
+4. **No separate writing on denial:** Specific and borne out (`noted_dissent_from_denial: false`), grounded in the observation that a denial of a prevailing state's protective petition rarely draws a separate statement.
+
+Its conditional-on-grant analysis (initial focus on QP 1 justiciability alongside related Ten Commandments litigation, 60% plenary vs. 40% cert-order GVR) remained `unresolved` upon denial and neither adds nor subtracts credit. The grade sits solidly above `0.75` and slightly below the top of the scale because the distribution-count and timing calls carried mild hedging ("one additional distribution... with a second additional distribution possible"; "late-2026 or early-2027") and lacked companion-docket synchronization detail.
+
+## Leakage and Retrieval Hygiene
+
+Clean forward prediction (`mode: "forward"`, recorded `2026-10-06T00:19:43Z`, more than two months prior to the `2026-12-14` disposition). `retrieval_log.json` records 28 calls (`result_capture_coverage: 0.9286`); the two `unobserved` rows are provider-side `web-search` calls targeting *Kennedy v. Bremerton* (`21-418`) on `supremecourt.gov`, neither targeting post-cutoff developments in this docket, and no call read `data/qp-topics/`. `retrieval.md` faithfully matches the captured log (mentioning a second Rule 10 query within its `web.run` attempt alongside the *Kennedy* search and PDF open, while accurately reporting local statpack reads and zero `fedcourts query` or CourtListener MCP calls).

@@ -1,0 +1,142 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "5df6fe32c2c6829a",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:36.157Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d8504d65f1862ace",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000674; find . -type f | xargs ls -la; cat record/context.json | head -c 6000",
+      "result_capture": "captured",
+      "result_digest": "823b41e64d9a8608",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:37.099Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "772821c3c7265cd0",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\", \"limit\": 700, \"offset\": 909}",
+      "result_capture": "captured",
+      "result_digest": "1e5d23133245baed",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:38.763Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "9c1280f923ec40f0",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000674; cat events/evt-petition-disposition/event.yaml record/snapshots/*.json record/documents/documents.json record/documents/questions-presented.txt record/same-question.json; cat /home/runner/work/fedcourtsai/fedcourtsai/schemas/prediction.schema.json",
+      "result_capture": "captured",
+      "result_digest": "11a2f4ec71160db6",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:40.263Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "456dbc482b385062",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000674; python3 -I -c \"\nimport json\nd=json.load(open('record/snapshots/2026-12-10.json'))\nfor e in d['ProceedingsandOrder']: print(e['Date'],'|',e['Text'])\nprint(d.get('Respondent'))\n\"; cat record/documents/documents.json record/documents/questions-presented.txt record/same-question.json; head -c 9000 record/documents/petition.txt; cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nimport json\ns=json.load(open('schemas",
+      "result_capture": "captured",
+      "result_digest": "b991ce574bff6920",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:43.614Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "771f4fa1246476b4",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I - <<'E'\nt=open('data/cases/scotus/9026000674/record/documents/petition.txt').read()\ni=t.find('INTRODUCTION',9500); print(t[i:i+5000])\nj=t.find('aggravates a circuit split',i+100); print('-----',t[j-200:j+4500])\nk=t.find('APPENDIX A',j); print('-----',t[k:k+7000])\nE\nuv run fedcourts query --court scotus --disposition granted --era modern 2>&1 | head -30; grep -n \"relist count\" -A 14 metrics/statpack.md | head -40",
+      "result_capture": "captured",
+      "result_digest": "986a1b56b2b826e3",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:48.189Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "5fc7856906138934",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --era 2020s --disposition granted --limit 5 2>&1 | cut -c1-400 | head -30; grep -n \"baseline\" metrics/statpack.md | head -12",
+      "result_capture": "captured",
+      "result_digest": "7d274a31ebe2b2df",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:58:51.620Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "aaece84775503738",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z; mkdir -p $D; cd $D\ncat > prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000674\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261210T031045Z\",\n  \"created_at\": \"2026-12-10T03:10:45Z\",\n  \"input_snapshot\": \"2026-",
+      "result_capture": "captured",
+      "result_digest": "721fb2346d0ff2b4",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:59:28.426Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f522e9cdfcfc1157",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000674/events/evt-petition-disposition/predictions/claude-baseline/20261210T031045Z; python3 -I - \"$D/tooling.json\" <<'E'\nimport json,sys\np=sys.argv[1]; d=json.load(open(p)); d['notes']=' '.join(d['notes']); json.dump(d,open(p,'w'),indent=2)\nE\nuv run fedcourts validate data --cell $D 2>&1 | tail -5",
+      "result_capture": "captured",
+      "result_digest": "5a7af5847c9274f5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-10T03:59:40.445Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000674",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 1,
+    "queries_ok": 1
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==3.4.10"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261210T031045Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

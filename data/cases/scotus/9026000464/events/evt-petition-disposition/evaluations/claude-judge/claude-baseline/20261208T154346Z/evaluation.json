@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:ee2644959f1b1c8b09295bb1139e97ba360028d975e5741c04ade0e4edff8469",
+  "big_case": {
+    "evaluator_score": 0.06,
+    "notes": "Fact-bound Contract Disputes Act appeal over a roughly $4M differing-site-conditions claim on one Army Corps canal project; Federal Circuit affirmed the ASBCA on substantial evidence with forfeiture holdings. No amici, government waived response, denied at first conference without a call for a response or any writing. Some sectoral relevance to federal construction contractors (FAR 52.236-2 is a standard clause), nothing beyond that."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940208148616048,
+  "case_id": "scotus/9026000464",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.002,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:15:40.308722Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-11-15, before the 2026-12-07 denial. Log fully captured: provisioned files, schema reads, statpack and two corpus queries for granted priors; no web or CourtListener calls. No retrieved_doc_date on or after resolution and no outcome material; reasoning treats the event as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket snapshot 2026-12-07: waiver Nov 2, 'DISTRIBUTED for Conference of 12/4/2026' Nov 10, 'Petition DENIED.' Dec 7; no other entries. outcome.json: denied, resolved_at 2026-12-07.",
+        "claim": "The Court will deny certiorari on the order list following the December 4 conference, expected December 7, 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No response request appears on the docket between the Nov 2 waiver and the Dec 7 denial.",
+        "claim": "The denial will come without a call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.distribution_count = 1; single distribution for the 12/4 conference.",
+        "claim": "No further distribution; the petition is decided at its first conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null; noted_dissent_from_denial false; bare 'Petition DENIED.' entry.",
+        "claim": "No CVSG, and no dissent or statement accompanying the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; neither credited nor penalized.",
+        "claim": "If anything were taken it would be a narrowed Question 2, with roughly a three-in-ten chance of a cert-order disposition.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261115T141636Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:15:40.308722Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -36,7 +36,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from . import process_version
 from .ids import parse_run_id
 from .integrity import cell_clock, latest_evaluation_runs
-from .leaderboard import build_leaderboard, cell_facts, skill_components, vote_scores
+from .leaderboard import (
+    build_leaderboard,
+    cell_facts,
+    merits_forecasts,
+    skill_components,
+    vote_scores,
+)
 from .paths import CasePaths
 from .prediction_slices import SCOTUS_POPULATION
 from .process_version import co_current, graded_in_window, window_of
@@ -501,6 +507,7 @@ def revoked_window_board(
             skills=skill_components(cells, data_root, statpack),
             facts=cell_facts(cells, data_root),
             vote_scores=vote_scores(cells, data_root),
+            merits=merits_forecasts(cells, data_root),
             cell_windows=run.cell_windows,
         )
     return RevokedWindowRecord(

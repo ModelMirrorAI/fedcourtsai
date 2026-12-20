@@ -19,7 +19,7 @@ documents: `provision-opinion` stages a majority opinion in its own slot
 | Step | What happens | Code | Specified in |
 | --- | --- | --- | --- |
 | Select | Each docket's proceedings entries are read for the filings of each kind below, by the filing's own wording. A consolidated member reads its merits filings off the lead docket. | `pipeline/documents.py`: `select_documents`, `consolidation_lead` | live-sources.md, *What is selected, and under which kind* |
-| Fetch | `live.provision_documents` fetches when a lane queues a case for prediction: on the distribution transition, on a pending application's change, and in the frontier catch-up. The salience selection sweep fetches for selected cases, which is how the merits kinds arrive. Every live cycle ends with a freshness pass over the cases it polled. A `(kind, url)` already stored is never fetched again. Multi-respondent oppositions are combined into one row, and so are a docket's supplemental briefs and its party letters, one row per kind. Losses are recorded by reason. | `pipeline/documents.py`: `fetch_case_documents`; `pipeline/live.py`: `provision_documents`, `refresh_stale_documents` | live-sources.md, *Document freshness* |
+| Fetch | `live.provision_documents` fetches when a lane queues a case for prediction: on the distribution transition, on a pending application's change, and in the frontier catch-up. The salience selection sweep fetches for selected cases, which is how the merits kinds arrive. Every live cycle ends with a freshness pass over the cases it polled. A `(kind, url)` already stored is never fetched again. Multi-respondent oppositions are combined into one row, and so are a docket's cert-stage replies, its respondents' briefs in support, its supplemental briefs and its party letters, one row per kind. Losses are recorded by reason. | `pipeline/documents.py`: `fetch_case_documents`; `pipeline/live.py`: `provision_documents`, `refresh_stale_documents` | live-sources.md, *Document freshness* |
 | Transcripts | The argument transcript is linked by no docket entry, so each live cycle reads the Court's per-Term transcript lists and stores the transcripts a corpus case lacks, dated by the argument day. | `supremecourt.py`: `parse_transcript_listing`; `pipeline/live.py`: `fetch_argument_transcripts` | live-sources.md, *Argument transcripts* |
 | Argument features | Not a document: a deterministic parse of the transcript a post-argument cell is staged counts each Justice's turns and words by the side of the advocate whose time it was, read from the segment headers, and reports what it could not attribute. Written beside the documents as `record/argument-features.json`, from the staged copy, so the counts describe the text the cell reads; a parse whose totals do not reconcile writes no file. | `pipeline/argument_features.py`: `parse_argument_features`; `provision.py`: `staged_argument_features`; `fedcourts argument-features` | live-sources.md, *Argument transcripts* |
 | Paper-only fill | On a docket the Court keeps on paper only (Rule 34.6), where no filing has a link, the Solicitor General's own posted petition, opposition or cert-stage reply is read from the Office's pages on www.justice.gov and stored under that kind, dated by the docket's entry for the filing. `run-pull`'s live job runs it on four dockets each full window. | `pipeline/sg_briefs.py`: `fill_candidates`, `fill_sg_briefs`; `fedcourts enrich-sg-briefs` | data-sources.md, *The Solicitor General's posted briefs* |
@@ -30,7 +30,7 @@ documents: `provision-opinion` stages a majority opinion in its own slot
 | Cut at the moment | A document is kept only if its proceedings entry is dated before the cell's moment cutoff, so a grant-moment cell never reads the merits briefs. The argument transcript is kept only for a post-argument cell, and a stored-not-staged kind for no cell. | `provision.py`: `moment_cutoff`, `documents_for_moment`, `documents_before` | data-pipeline.md, *Provisioning: how a cell gets its record* |
 | Scrub | On a docket with a self-represented side, contact details are withheld from the staged text and the staged snapshot. Where the shape pass ran, a residual detector re-reads the scrubbed text's opening and closing, and any match records the document as **not** scrubbed. The document is still staged. | `pipeline/documents.py`: `scrub_contact_details`, `contact_residual_matches`, `scrub_snapshot_contacts`; `provision.py`: `staged_scrub` | live-sources.md, from the paragraph introducing the contact-detail scrub through *What the scrub does not reach*; data-sources.md, *PII stance* |
 | Stage | Each kept document is written to `record/documents/<kind>.txt`, with a manifest at `record/documents/documents.json`. | `provision.py`: `write_cell_record`, `document_manifest` | predicted-artifacts.md, *Where the files land*; cli.md, `provision-snapshot` |
-| Companions | Not a document: a predict cell also gets the snapshot of each docket its placed snapshot links as `Vide`, and of each docket sharing a VIDED filing its placed snapshot shows (`vided-amicus` for an amicus brief, `vided-party` for a party filing entered the same day on a petition from the same case below, each with the number shared), cut by the date rule to its cutoff (or its own snapshot date where it has none) and redacted of undated outcome markers, under `record/related/` with a `related.json` listing every link and its relation. No filing text of a companion is staged. | `pipeline/vide_links.py`: `vide_docket_numbers`; `pipeline/vided.py`: `vided_keys`, `companion_relation`; `provision.py`: `read_vided`, `place_related`, `related_manifest` | cli.md, `provision-snapshot` |
+| Companions | Not a document: a predict cell also gets the snapshot of each docket its placed snapshot links as `Vide`, of each docket an order on it consolidates it with by number where the Court does not link the two (`consolidated`), and of each docket sharing a VIDED filing its placed snapshot shows (`vided-amicus` for an amicus brief, `vided-party` for a party filing entered the same day on a petition from the same case below, each with the number shared), cut by the date rule to its cutoff (or its own snapshot date where it has none) and redacted of undated outcome markers, under `record/related/` with a `related.json` listing every link and its relation. No filing text of a companion is staged. | `pipeline/vide_links.py`: `vide_docket_numbers`, `consolidated_docket_numbers`; `pipeline/vided.py`: `vided_keys`, `companion_relation`; `provision.py`: `read_vided`, `place_related`, `related_manifest` | cli.md, `provision-snapshot` |
 
 ## What a cell can be given
 
@@ -46,6 +46,7 @@ transcript, which only a post-argument cell is given.
 | `appendix` | The opening filing's or application's separately linked appendix | Cert, Application |
 | `brief-in-opposition` | Every respondent's opposition, or on a direct appeal every appellee's motion to dismiss or affirm, combined into one row | Cert |
 | `cert-reply` | Every reply of the petitioner to the opposition, combined into one row, or on a direct appeal the appellant's answer to the motion to dismiss or affirm | Cert |
+| `brief-in-support` | Every respondent's cert-stage brief in support of the petition (a respondent that agrees the Court should grant review, the Solicitor General for federal respondents among them), combined into one row | Cert |
 | `sg-invited-brief` | The Solicitor General's brief when the Court called for it | Cert |
 | `supplemental-brief` | Every party's Rule 15.8 supplemental brief while the petition is pending, combined into one row | Cert |
 | `party-letter` | Every party's letter to the Clerk bearing on the case while the petition is pending (mootness, settlement, withdrawal, an intervening decision), combined into one row | Cert |
@@ -54,7 +55,7 @@ transcript, which only a post-argument cell is given.
 | `merits-amicus-united-states` | The United States' amicus brief on the merits, filed after the grant | Granted |
 | `merits-brief-appointed-amicus` | The merits brief of a Court-appointed amicus defending the judgment, filed after the grant; stored, staged for no cell yet | Granted |
 | `argument-transcript` | The oral argument transcript, from the Court's per-Term list rather than the docket | Argued |
-| `decision-below` | The federal court of appeals' opinion under review, read from CourtListener: the opinion on the judgment date (where the court entered judgment by order, the earliest opinion filed after it) and any amended opinion or opinion on rehearing filed after it and before the SCOTUS docketing, the newest first, dated by the newest it holds | Cert, Granted |
+| `decision-below` | The federal court of appeals' opinion under review, read from CourtListener: the opinion on the judgment date (where the court entered judgment by order, the earliest opinion filed after it) and any amended opinion or opinion on rehearing filed after it and before the SCOTUS docketing, the newest first, dated by the newest it holds; an opinion CourtListener carries only as HTML is stored with the markup removed, under a header that says so | Cert, Granted |
 | `lower-court-docket` | A short record of that court's docket: panel, the opinion clusters and their opinion ids, and whether rehearing en banc was sought, how it was disposed of and any dissent, with the date the entries read run through | Cert, Granted |
 | `application` | The application to a Justice or the Court | Application |
 | `application-response` | The first response to the application | Application |
@@ -66,12 +67,13 @@ it ([process-version.md](process-version.md)), so a kind is staged only in the
 re-bless whose prompt tells cells about it. Until then
 `provision.WITHHELD_KINDS` keeps it from every cell at every moment, and the
 case-summary plan leaves it out of the record it reads. One kind is held
-there now: `merits-brief-appointed-amicus`. Two record inputs that are not documents are held back on the same rule:
+there now: `merits-brief-appointed-amicus`. One record input that is not a document is held back on the same rule:
 the post-argument merits cell's `record/authorship-tally.json`, the Term's
 tally of who has written from each argument sitting
-(`provision.AUTHORSHIP_TALLY_WITHHELD`), and a merits cell's
+(`provision.AUTHORSHIP_TALLY_WITHHELD`). A merits cell's
 `record/similar-questions.json`, the decided cases whose questions presented
-read most like its own (`provision.SIMILAR_QUESTION_WITHHELD`).
+read most like its own, has a switch of the same kind
+(`provision.SIMILAR_QUESTION_WITHHELD`), which is not set, so the list is staged.
 
 Amicus briefs other than the United States' and a Court-appointed amicus's are
 never selected: the Solicitor General's invited brief at the cert stage, the
@@ -88,6 +90,7 @@ upstream.
 | `live.argument_transcripts_per_run` | 5 | Transcripts the argument-transcript pass downloads in one live cycle |
 | `historical.sweep_caps.ocr` | 50 | Documents the OCR sweep recovers in one walker window |
 | `historical.document_floor_term` | 21 | The oldest Term whose historical petitions get documents fetched; the Court's document links reach back only about five Terms |
+| `historical.link_source.terms` | 20, 19, 18, 17 | The Terms below that floor whose document addresses the back-fill's link-source mode borrows from CourtListener's Supreme Court entries; the documents themselves are fetched from the Court |
 
 The values are the ones in [config/tracking.yaml](../config/tracking.yaml),
 which overrides the code's defaults.
@@ -105,9 +108,10 @@ which overrides the code's defaults.
 
 Each of these is stated, with its reason, where the code makes the choice:
 
-- **A petition raising the same question without a `Vide` link or a shared
-  VIDED filing is not staged.**
-  Only linked companions, and those sharing a VIDED filing, reach
+- **A petition raising the same question without a `Vide` link, a
+  consolidating order or a shared VIDED filing is not staged.**
+  Only linked companions, those an order consolidates the docket with, and
+  those sharing a VIDED filing, reach
   `record/related/`. `fedcourts same-question`
   lists the unlinked ones by questions-presented text similarity, cut to a date,
   and `fedcourts same-question-lists` builds a cert cell's list at its own
@@ -115,7 +119,7 @@ Each of these is stated, with its reason, where the code makes the choice:
   `record/same-question.json` (`pipeline/same_question.py`; the harness
   boundary `cert-same-question-list`).
 
-- **A merits cell is not given the decided cases on questions like its own.**
+- **A forward merits cell is given a short list of decided cases on questions like its own.**
   The corpus's topic column is empty on the Court's rows, so `fedcourts query`
   cannot find the prior merits decisions on a cell's statute or doctrine. The
   index `same-question` reads answers it in part: `fedcourts similar-questions` lists, for a docket and
@@ -131,25 +135,27 @@ Each of these is stated, with its reason, where the code makes the choice:
   is the decided cases in the labeling frame with a stored questions
   presented, which leaves out most cases decided before the Court's docket
   carried the text, and each docket is its own entry, so a consolidated
-  decision can take more than one place. Provisioning can stage a forward merits cell's list as
-  `record/similar-questions.json`, and stages none: the list is held back from
-  every cell (`provision.SIMILAR_QUESTION_WITHHELD`) until the re-bless whose
-  prompt tells cells about it, which clears the flag and registers the list's
-  harness boundary.
+  decision can take more than one place. Provisioning stages a forward merits cell's list as
+  `record/similar-questions.json`, which the predict prompt describes; the
+  harness boundary `similar-question-list` dates the cells that read it, and
+  `provision.SIMILAR_QUESTION_WITHHELD` holds the list back from every cell
+  where set. A replay cell is given none, since the list reads each judgment
+  as the row carries it now.
 
 - **A combined opposition is cut brief by brief, its page count estimated.**
   Each brief is placed by the docket date in its header, so a cell placed
   between two respondents' briefs reads the earlier one alone. The stored row
   keeps no per-brief page count, so a cut row's `pages` is the row's count
   scaled by the share of text kept (`documents_before`). A `cert-reply` row
-  of more than one reply is cut reply by reply on the same terms.
+  of more than one reply is cut reply by reply on the same terms, and a
+  `brief-in-support` row of more than one brief is cut brief by brief.
 - **A corrected filing replaces the original.** The latest fetch of a kind wins,
   so a cell can read the text as later amended (`documents_before`), or lose
   the kind if the correction is dated after its cutoff (live-sources.md,
   *Document freshness*).
 - **An unchanged link is never re-extracted.** A row stored under an older cut
   keeps that cut (live-sources.md, *Document freshness*).
-- **A combined opposition is never OCR'd**, nor a row of several replies. Its URL is a set key, not a link to
+- **A combined opposition is never OCR'd**, nor a row of several replies or of several briefs in support. Its URL is a set key, not a link to
   fetch. An all-scan combined opposition still carries its per-brief headings,
   so the coverage report's per-kind cuts count it as having text. The report
   sizes it on a separate line, which reads it brief by brief (live-sources.md,
@@ -206,7 +212,22 @@ Each of these is stated, with its reason, where the code makes the choice:
   filed its opinion later: the earliest opinion filed after the judgment date
   is then stored as the opinion on that judgment, under a header and a record
   line that say the reading is an inference from the dates, unless the SCOTUS
-  docket states a rehearing denial on or before the day it was filed. The record words an
+  docket states a rehearing denial on or before the day it was filed.
+  CourtListener can hold one opinion twice in a cluster: the court's own
+  file, with its extracted text, and a copy harvested later from a reporter
+  scan, split into its writings and carried as markup only. The cluster can
+  list the copy first, so its sub-opinions are read lowest id first, which
+  puts the file CourtListener received first ahead of the other. That is
+  usually the court's own, so the three-opinion cap cuts the copy and not
+  the court's text; where CourtListener held the copy first, the order does
+  not help. Where none of
+  a cluster's read opinions carries extracted text, each one's HTML copy is stored
+  with the tags removed, a reporter page break kept as `[*754]`, a footnote
+  reference as `[1]` and each footnote opened by its label, and its header says
+  the text was taken from the HTML copy; that copy opens on the opinion's
+  body and carries no caption. Where any read opinion of the cluster does carry
+  extracted text the HTML copies are left out, since a cluster can hold the
+  court's own file beside a harvested copy of the same opinion. The record words an
   absence as one among the entries read, names the date those entries run
   through, and says so where they stop before a rehearing denial the SCOTUS
   docket states, since CourtListener holds a circuit docket only as far as it
@@ -214,15 +235,27 @@ Each of these is stated, with its reason, where the code makes the choice:
   documents', whichever upstream fills; where an entry carries neither, or the
   entries reach the stated denial and none records an order denying
   rehearing, the record says the answer could not be read and reports no
-  absence. Where the court published an opinion cluster on the day rehearing
+  absence. An entry is about rehearing en banc where only joining words
+  stand between "rehearing" and "en banc" ("by the panel and the Court"). An
+  order whose text negates the grant and states no other (a poll order
+  reciting that the court voted against granting rehearing) is read as a
+  denial. A denial order that lists the judges who would grant rehearing en
+  banc is read as a denial with a dissent noted. A judge's note about panel
+  rehearing alone or about other relief (a motion, a stay of the mandate)
+  notes none, and neither does a note that names neither rehearing on an
+  order that also names panel rehearing. Where the entries read as a grant
+  and the SCOTUS docket states a rehearing denial, the record states both
+  and says to check the order.
+  Where the court published an opinion cluster on the day rehearing
   was disposed of and no entry names a dissent, the record names the cluster
   and reports no absence of one either: a court can docket an order with its
   writings attached as an order and nothing more, and CourtListener's record
   of the cluster does not say whether it holds an amended opinion, a dissent,
   a concurrence or a statement. Nor is an absence reported where a cluster
   list ran past one page, since such a cluster may sit unseen. A stored case is walked again once its stamp is 30 days
-  old and the rotation reaches it, until cert is denied or the merits are
-  decided; `run-pull`'s live job runs it on six petitions each full
+  old and the rotation reaches it, or sooner where `run-repair`'s
+  `decision-below-reread` pass clears its stamp, until cert is denied or the
+  merits are decided; `run-pull`'s live job runs it on six petitions each full
   window, four windows a day, and the predict backlog holds a cert arrival
   cell until the fill has attempted its petition (`held_decision_below`,
   `pipeline/pull.py`). The en banc reading is matched from entry text filed

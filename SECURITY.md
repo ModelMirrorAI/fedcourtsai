@@ -30,10 +30,9 @@ runbook, [docs/security.md](docs/security.md).
   and grants only what each job needs.
 - **No static key in the runner's process env where untrusted code runs.** The
   Codex engine action keeps its model credential behind a localhost proxy so
-  the CLI never holds it, and where the bound environment holds the OpenAI
-  federation variables that credential is not a key at all: the proxy signs in
-  by workload identity federation, from the job's OIDC token, and the step is
-  handed no key (*Codex cells sign in by workload identity federation* in
+  the CLI never holds it, and that credential is not a key at all: the proxy
+  signs in by workload identity federation, from the job's OIDC token, and no
+  workflow reads an OpenAI key (*Codex cells sign in by workload identity federation* in
   [docs/security.md](docs/security.md)); the Claude engine action would hand a key to the CLI's
   environment, so no workflow gives it one: the Claude cells, and
   the engine-actions-smoke leg that invokes them, sign in by workload identity
@@ -44,12 +43,9 @@ runbook, [docs/security.md](docs/security.md).
   replays and the integration suite's engine-smoke cascade — federate the same
   way, from a token file the `claude-federation` composite keeps fresh, and
   its bare-CLI Codex cells sign in through the same federated proxy as the
-  codex-action cells wherever the environment federates Codex, holding the
-  key only where it does not. The
-  engines this repo drives directly — Gemini everywhere, and Codex
-  in the back-test and the integration suite's engine smoke in an environment
-  that does not federate it — are the
-  exception: their key is a scoped step env on the agent
+  codex-action cells, holding no key. Gemini, which this repo drives
+  directly everywhere, is the
+  exception: its key is a scoped step env on the agent
   step, so the control there is the Gemini
   CLI's own sanitizer, which strips every env var it has not been asked to
   allowlist and **refuses to allowlist** any name matching
@@ -69,7 +65,7 @@ runbook, [docs/security.md](docs/security.md).
   **aggregate step**, where the secret scan (below) needs the live value to
   search the run's output for it — a step that parses agent bytes with
   jq/git/tested Python but never executes them. (Pull's ingestion, the
-  opinion enrichment, run-pull's decision-below fill and `run-analytics`' order-scan, appeal-sample and decision-below steps hold the same secret
+  opinion enrichment, run-pull's decision-below fill, `run-repair`'s link-source lend step and `run-analytics`' order-scan, appeal-sample, ai-candidates, ai-follow-ons and decision-below steps hold the same secret
   under its own name, each in a deterministic step that runs no agent; the two
   kinds here are the agent workflows'. A new caller of the composite is a new *call site*, never a new
   kind of place — the token reaches the launch step's env and stops there.) **No agent step holds it, and no file an agent can read
@@ -184,10 +180,10 @@ runbook, [docs/security.md](docs/security.md).
   closed: a hit, a misconfigured scan, or a kept entry that is not a regular
   file withholds the artifact while the run's report still lands. Two gaps in
   that gate are accepted rather than closed. The scanner runs from the
-  checkout the cells held, with all three engine keys in its environment, so
+  checkout the cells held, with the Gemini key in its environment, so
   its import path is not a fresh tree; and a process a cell left behind can
   swap a scanned file before the upload step reads it. Neither reaches a
-  credential a cell lacked: a replay cell's parent carries those keys and the
+  credential a cell lacked: a replay cell's parent carries that key and the
   job's read-only corpus credentials throughout (the same-user residual in
   [docs/security.md](docs/security.md)), and the cell holds web tools under
   the replay contract, so it already has egress. What the gaps defeat is the
@@ -253,7 +249,8 @@ runbook, [docs/security.md](docs/security.md).
   that environment's service account: OpenAI API spend on its project. And it
   is the Anthropic federation rule of the job's environment,
   which admits only the workflows that run a Claude cell or its smoke (and,
-  for the Claude-only environments, the labeler and the summaries) and
+  for the Claude-only environments, the labeler, the summaries and the
+  contest reconciliation) and
   yields a short-lived token on the workspace those cells spend, to any job of
   those workflows holding `id-token: write`: Claude API spend behind the
   workspace's spend limit, on a workspace that stores no files or batches.
@@ -309,7 +306,13 @@ runbook, [docs/security.md](docs/security.md).
   never overwrites, and the cell artifact carries only the cell's own event
   directory, which the collect union adds without modifying committed bytes —
   so a planted file is at most an addition the agent could have written into
-  its own event directory directly.
+  its own event directory directly. The stash covers those two trees only:
+  `metrics/big-cases.json` and `data/contest/` stay in the checkout and list
+  predictors' probabilities by case, and `data/contest/` also holds, per
+  predictor, a short model-written rationale of how that predictor's forecast
+  expects a pending case to come out: a derived copy of what the stash hides,
+  and model output over untrusted prose. All of it is read under each
+  prompt's prohibition and the logged-tool-call audit, and nothing else.
 - **The reaper gives a cell one runner-local switch, and it is bounded by what a
   cell already faces.** The watchdog ends a step whose required output files all
   exist, parse, and stop changing — so an agent can end its own step early by
@@ -430,7 +433,8 @@ runbook, [docs/security.md](docs/security.md).
   fails before its first credential-bearing step if an AWS credential is
   reachable or a token it mints names anything but a `claude-` environment
   (*The Claude-only environments* in [docs/security.md](docs/security.md),
-  where the labeler and its smoke hold the same shape); the staged record
+  where the labeler, its smoke and the contest reconciliation hold the same
+  shape); the staged record
   crosses as a
   one-day run artifact, which on this public repository any signed-in user
   can download while it exists, and which the lane therefore fills only with
@@ -438,7 +442,9 @@ runbook, [docs/security.md](docs/security.md).
   nothing but the record it is sent. The sign-in spends the same Anthropic
   workspace as the cells, held in this lane by the generate job alone and
   sharing the cells' spend limit, so every run spends only behind the `review` hold or
-  the budgeted auto-release that routes a small round past it.
+  the budgeted auto-release that routes a small round past it. The contest
+  reconciliation signs in to the same workspace from the same environments
+  with no hold; its bound is stated with the `review` hold, below.
   `tests/test_workflow_summarize.py` pins the split; the lane's contract is
   [docs/case-summaries.md](docs/case-summaries.md).
 - **One scoped exception: developer corpus access.** Three developer flows,
@@ -624,11 +630,32 @@ runbook, [docs/security.md](docs/security.md).
   branch-policied environments, `corpus-check` and `corpus-check-auto`
   admitted for their own workflow alone — so a workflow added later inherits
   the boundary. Behind all of it the `review` hold remains the
-  thing between a plan and any spend, on every round alike — save one bounded
-  carve-out: a predict, evaluate, summarize or topic-label round whose own plan is within
+  thing between a plan and any spend, on every round alike — save two bounded
+  exceptions. The first: a predict, evaluate, summarize or topic-label round whose own plan is within
   the auto-release caps and budget (`config/review-hold.yaml`; any knob at 0
   turns it off) binds the reviewer-less `review-auto` instead. The back-test
-  has no such carve-out. The per-round and daily caps bound **estimated**
+  has no such carve-out. A second exception has no hold at all and sits
+  outside those caps and that budget: the contest reconciliation
+  (`run-analytics`' `contest-reconcile` job), twice a day, on the cells'
+  workspace and inside its spend limit. No budget, backstop or spend record
+  counts it. What bounds it is its own code and config: a request is answered
+  at most once per prompt, model, effort, output cap, reviewed question row and
+  forecast: a response the harness will not write is committed as a refusal
+  rather than asked again, save that one refused for its shape alone, its
+  values in order or unreadable, is sent a second and last time; a call that
+  failed outright is recorded nowhere and repeated; every send, second asks
+  included, counts against the run's cap; each call is
+  one tool-less request of one forecast, with its two documents and its
+  response capped; and a run makes at most the contest's
+  `reconciler.max_calls` calls inside a time budget, so the standing worst
+  case is that cap twice a day. The mapping and its caps
+  (`config/contest.yaml`), the prompt, and the code that enforces the bounds
+  are maintainer-owned (`.github/CODEOWNERS`). A reading's two numbers are
+  bounded in direction by the reviewed side and not in size, so planted text
+  in a forecast document can move a contest number, which nothing scores and
+  a person enters by hand, and can reach no other surface; a response
+  malformed on purpose buys such text at most a second draw at those numbers,
+  which the row's `asks` records. The per-round and daily caps bound **estimated**
   spend (the planning rates over the round's own minted matrix, or a summary
   or label plan's upper estimate); actual spend can exceed the estimate, since retries
   spend and the rates price some engines low. The trailing budget projects
@@ -688,7 +715,7 @@ runbook, [docs/security.md](docs/security.md).
   App** that bypasses no required check. `main: require approval` requires
   one approving review, which only the `maintainers` team can give, and
   bypasses it for the dev App's pull requests (what lets its unattended
-  lanes land — the collect runs, the big-case board, the update history, the
+  lanes land — the collect runs, the big-case board, the contest forecast, the update history, the
   metrics refresh, the case summaries and the labeling runs — by the jobs' own merge call — GitHub's auto-merge never
   exercises a bypass, and the call's doing so is unverified until its first
   production run; still bound by the checks), for the data App, and for any pull request an
@@ -785,7 +812,10 @@ runbook, [docs/security.md](docs/security.md).
   decision beside it, which quote whatever the parties put in front of the
   Court. A cert or merits predict cell may also read
   `record/documents/decision-below.txt` and `lower-court-docket.txt`:
-  CourtListener's extraction of the lower court's opinion and docket, reached
+  CourtListener's extraction of the lower court's opinion and docket (the
+  opinion's extracted text, or where CourtListener carries it only as markup,
+  such as a copy harvested from a reporter, that markup reduced to its text
+  with every attribute but a footnote's label dropped), reached
   by a match on the lower court's docket number, on a docket row or in an
   opinion's caption, that can be wrong, and neither
   party-authored nor the Court's own record. A district-court cell of a

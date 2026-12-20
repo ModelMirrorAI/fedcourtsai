@@ -1,0 +1,10 @@
+# Forecast: Ramirez v. Lopez, No. 26-493
+
+The docket shows one distribution (for the December 4, 2026 conference), followed two days later by a call for a response due December 21, 2026 after respondents had waived.
+
+- **Further distribution.** The petition will be distributed again once the brief in opposition is in (or after any extension), most likely for a January or February 2027 conference. Beyond that one redistribution I expect at most one true relist; the likeliest path is denial at the first conference that has the response before it.
+- **CVSG.** None. No federal interest is at stake in a school-board First Amendment retaliation suit against local officials.
+- **Disposition.** Denial is the most likely result. The Fifth Circuit's decision is unpublished and rests expressly on the "peculiar (and tortured)" history of the case; the ordered mediation was never held, the district court's order let petitioners refile their immunity motion, and the case has been reassigned to a new district judge, so a brief in opposition can argue that the question has little continuing practical effect. The claimed conflict (one 1996 Eleventh Circuit sovereign-immunity decision) is thin.
+- **If the Court acts, the route.** A grant is slightly more likely to come as a summary disposition than as plenary review: a per curiam summary reversal or vacatur holding that an order denying an immunity motion and compelling mediation first is appealable under Mitchell v. Forsyth, the position of the seven Fifth Circuit judges who voted for rehearing en banc. Plenary review, if granted, would take the question as written, possibly consolidated with or considered alongside respondents' cross-petition, No. 26-644.
+- **Separate writing.** On a denial I expect no noted dissent or statement; a small chance exists of a dissent from a Justice concerned about qualified-immunity defendants being denied a prompt ruling.
+- **Cross-petition No. 26-644** will be disposed of together with this petition, and if this petition is denied, so will the cross-petition be.

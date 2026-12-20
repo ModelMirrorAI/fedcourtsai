@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000187",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The provisioned decided-docket snapshot and the staged brief in opposition, which let the candidates' vehicle analysis be checked against what the respondent actually argued.",
+    "Per-call result_capture markers in the staged retrieval logs."
+  ],
+  "gaps": [],
+  "notes": "Cert-stage forward cell; three candidates graded from the blinded staging area only."
+}

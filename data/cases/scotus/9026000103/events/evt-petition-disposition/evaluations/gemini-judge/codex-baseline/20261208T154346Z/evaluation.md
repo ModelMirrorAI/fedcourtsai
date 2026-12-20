@@ -1,0 +1,24 @@
+# Evaluation — `codex-baseline` (`scotus/9026000103` / `evt-petition-disposition`)
+
+## Quantitative Summary
+- **Stage**: `cert` (`moment: distribution`)
+- **Predicted vs. Actual Disposition**: `"denied"` (`probability = 0.025`) vs. `"denied"` (`actual_granted = 0`, resolved `2026-12-07`)
+- **`correct`**: `1`
+- **`brier_score`**: `0.000625`
+- **Baseline & Mechanical Claims**: `segment_base_rate`, `brier_skill_score`, `base_rate_basis`, and `claim_scores` are left to the harness stamp (the prediction improves on the stamped segment base rate on this denial). Per cert-stage rules, `vote_accuracy`, `judgment_correct`, and `semantic_grades` are omitted/null.
+
+## Reasoning Quality (`reasoning_quality = 0.88`)
+`codex-baseline` provided a thorough, methodologically careful analysis of both the statistical priors and the full provisioned record:
+
+1. **Statistical Discipline**: Every statpack figure cited (`45,129` modern cert petitions with `1,282` grant-family outcomes, `cadc` `n=671`, zero-amicus `n=11,188` at `3.7%`, relist buckets `n=10,284` / `2,539` / `498`, and CVSG `n=166` / `13,638`) was verified against the reconstructed prediction-time statpack build `7ea07eba62d3` (`sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4`). `codex-baseline` carefully distinguished terminal-bucket base rates from forward hazard rates, avoided multiplying overlapping statpack cuts, and correctly refused to reclassify a private petitioner into a federal-petitioner band merely because the United States was respondent.
+2. **Record & Legal Analysis**: `codex-baseline` read the petition, the BIO, and `appendix.txt` (both Judge Garcia's D.C. Circuit opinion and Judge Moss's Appendix B opinion at 20a–22a). It accurately distinguished all three alleged conflict circuits (*Rife*, *Davila-Mendoza*, and *Weingarten*), highlighted that the D.C. Circuit relied on admitted allegations of substantial effects on U.S. domestic energy prices rather than claiming plenary power over all foreign transactions, and balanced the *Microsoft Corp. v. Baker* consent-judgment finality question against the D.C. Circuit's acceptance of jurisdiction under *LeFande* alongside the statutory framing and alternative Article I arguments.
+3. **Minor Limitations**: Like `claude-baseline`, `codex-baseline` noted that later amicus briefs could still arrive without accounting for Rule 37.2's already-expired 30-day cert-stage deadline on a July 2026 docket already distributed for conference. It also assigned moderately elevated probabilities to a relist (`0.18`) and a dissent/statement respecting denial (`0.14`, with Thomas at `0.11`) despite documenting why the admitted U.S. oil-price effects and manufactured-finality posture made the case an unappealing vehicle, and did not verify external circuit precedents via CourtListener.
+
+## Predicted reasoning (`predicted_reasoning_quality = 0.85`)
+`codex-baseline`'s `predicted_reasoning.md` clearly articulated the expected procedural trajectory and dispositional reasoning:
+- **Central claims borne out**: (1) certiorari denied via an unsigned order following the December 4, 2026 conference in December with no additional distribution (`resolved_at = 2026-12-07`, `distribution_count = 1`); (2) no CVSG invitation given the United States' party participation and filed BIO (`cvsg_date = null`); and (3) modal forecast of no dissent or statement respecting denial notwithstanding Justice Thomas's *Baston* dissent (`noted_dissent_from_denial = false`, `votes = []`).
+- **Unresolved conditional claims**: Grant-conditional forecasts (full briefing and argument over summary disposition on a narrowed statutory framing of 18 U.S.C. § 2339B(d)(1)(E) after clearing appellate jurisdiction) were untested because certiorari was denied. The forecast earns `0.85` — accurate and well-grounded across all unconditional central claims, though slightly more hedged on immediate December 7 timing ("disposition in December" with "a meaningful chance of a short delay" at 18% relist / 14% writing) than the other two forecasts.
+
+## Leakage & Big-Case Assessment
+- **Leakage (`not_applicable`, `leakage_suspected = false`)**: `codex-baseline` ran in `forward` mode on `2026-11-18T14:35Z–14:38Z`, 19 days before the `2026-12-07` cert denial (`result_capture_coverage = 0.39` reflecting paired engine `other` wrapper rows). Review of all logged commands confirms only local reads of the prompt, schemas, statpack, and provisioned pre-decision record (`retrieved_doc_date = 2026-04-30`), plus two `--decided-before 2026` corpus queries, with zero CourtListener or web lookups.
+- **Big-Case Read (`0.22`)**: Despite the broader theoretical stakes of Foreign Commerce Clause limits and ~$50M in forfeited oil proceeds, zero amici, stipulated U.S. market-effects pleadings, vehicle defects, and a silent first-conference cert denial kept this case's actual significance modest.

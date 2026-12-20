@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4",
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Routine first-conference pro se certiorari denial with a Solicitor General waiver, no call for a response, zero amicus briefs, and no circuit split possible given default D.C. Circuit venue over Tax Court whistleblower appeals under 26 U.S.C. 7482(b)(1). Slightly above zero only because the consolidated published D.C. Circuit opinion below (with court-appointed amicus) addressed a recurring specialist Tax Court jurisdictional line under 26 U.S.C. 7623(b)(4)."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940333795359905,
+  "case_id": "scotus/9026000598",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.75,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0002,
+          "Barrett": 5e-05,
+          "Gorsuch": 0.001,
+          "Jackson": 0.0001,
+          "Kagan": 5e-05,
+          "Kavanaugh": 0.0001,
+          "Roberts": 5e-05,
+          "Sotomayor": 0.0001,
+          "Thomas": 0.0004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:27:26.607134Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-22, fifteen days before the 2026-12-07 cert denial. Audited retrieval_log.json query-by-query (all calls outcome_only, result_capture_coverage 0.0): corpus, CourtListener, and websearch queries targeted prior 26 U.S.C. 7623(b)(4) comparators, lower-court history, and H.R. 7959, with no data/qp-topics/ access and no outcome material existing at run time.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.87,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied', resolved_at '2026-12-07', and signals.distribution_count = 1; snapshot 2026-12-07.json records 'Dec 07 2026: Petition DENIED.' following the December 4, 2026 Conference with no call for a response, relist, or hold.",
+        "claim": "The Supreme Court will deny certiorari on the order list following the December 4, 2026 Conference at its first conference, without requesting a response or relisting or holding the case.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshot 2026-12-07.json shows no CVSG order.",
+        "claim": "The Court will not issue a CVSG because the Commissioner is a federal respondent already represented by the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, and snapshot 2026-12-07.json records a bare 'Petition DENIED.' entry with no noted dissent or statement.",
+        "claim": "No Justice will note a dissent or file a statement respecting the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted = 0, so the grant condition never occurred.",
+        "claim": "Conditional on a grant, the Court would favor a summary GVR over plenary review (~3:1) or else confine plenary review to a single narrowed question under 26 U.S.C. 7623(b)(4).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261122T141632Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:27:26.607134Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

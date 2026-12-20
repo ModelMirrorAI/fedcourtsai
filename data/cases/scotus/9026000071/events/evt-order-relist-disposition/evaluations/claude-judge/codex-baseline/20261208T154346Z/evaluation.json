@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Supremacy Clause / intergovernmental-immunity limits on state health-and-safety regulation of a private federal immigration-detention contractor; eight-judge dissent from denial of rehearing en banc below, a related petition (No. 25-828) with an invited federal brief, and cross-state relevance. Tempered by the interlocutory posture (vacated preliminary injunction, discrimination claim remanded), a single facility, one cert-stage amicus, and the outcome: an unexplained denial with no noted dissent, leaving the question for later vehicles."
+  },
+  "brier_score": 0.3844,
+  "brier_skill_score": -2.166018291621177,
+  "case_id": "scotus/9026000071",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.3487773487773488,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.62,
+        "score": -0.2627543609798436
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.72,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.7,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.17,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.035,
+          "Barrett": 0.01,
+          "Gorsuch": 0.025,
+          "Jackson": 0.01,
+          "Kagan": 0.008,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.008,
+          "Sotomayor": 0.012,
+          "Thomas": 0.045
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.2627543609798436,
+    "total": -0.2627543609798436
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T17:00:57.871760Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction made 2026-11-09, event resolved 2026-12-07. No retrieved_doc_date on or after resolution, no query for this petition's own disposition, and the reasoning treats the petition as pending. Web calls (result unobserved) targeted the companion docket No. 25-828 and its invited federal brief, both predating resolution: legitimate forward signal. The candidate discloses that one search surfaced snippets of other cases' committed prediction files, unopened and unused; that is not outcome material for this petition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.2,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: petition denied 2026-12-07, about four weeks after the forecast, with no grant-family route.",
+        "claim": "The Court will keep the petition pending behind GEO Group v. Nwauzor and then grant, vacate and remand in light of that decision.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Docket: 'Nov 30 2026 DISTRIBUTED for Conference of 12/4/2026'; outcome signals distribution_count 4.",
+        "claim": "At least one additional distribution beyond the three on the docket (P=0.72).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "No separate CVSG will issue on this docket.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket entry 'Petition DENIED.'; noted_dissent_from_denial false.",
+        "claim": "If denied, the order is most likely unexplained and without separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No grant occurred; conditional content the outcome never tested.",
+        "claim": "Conditional on plenary grant, the Court would focus on discriminatory or controlling regulation of the contractor and leave preemption for remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:00:57.871760Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

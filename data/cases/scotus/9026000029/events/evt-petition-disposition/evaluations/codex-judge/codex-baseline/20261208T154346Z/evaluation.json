@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.54,
+    "notes": "The two due process questions bear on where nonresident families can litigate product claims and could affect coordinated suits beyond the 51 plaintiffs in this petition. The disputed headquarters history, Illinois product work and interlocutory ruling limit its reach as a vehicle for a national rule. The denial left the Illinois ruling in place."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": -17.441186338204286,
+  "case_id": "scotus/9026000029",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": -0.045775440000856635
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.015,
+          "Barrett": 0.005,
+          "Gorsuch": 0.028,
+          "Jackson": 0.008,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.006,
+          "Roberts": 0.003,
+          "Sotomayor": 0.012,
+          "Thomas": 0.025
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.045775440000856635,
+    "total": -0.045775440000856635
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:41:47.330132Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward forecast on October 29. The response request was public on September 1. The dated corpus result precedes the forecast, and the CourtListener and web queries concern earlier authorities and cert practice. Three web results are unobserved. Neither their queries nor the prose indicates access to the December 7 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.96,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry says \u201cPetition DENIED.\u201d The Court entered no merits judgment.",
+        "claim": "The Court will deny certiorari and leave the Illinois jurisdictional ruling in place.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Respondents filed their opposition October 30, petitioners replied November 13, and the November 17 distribution brought the total to two.",
+        "claim": "The requested response and an opportunity to reply will lead to one more distribution before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from the parties\u2019 briefing to the second distribution and denial. The outcome records no CVSG.",
+        "claim": "The Court will proceed without inviting the Solicitor General to file a brief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court disposed of the petition on December 7, 2026, after the opposition and reply were filed.",
+        "claim": "The Court will act in late 2026 or early 2027 after considering the requested response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 7 entry records only the denial and Justice Alito\u2019s nonparticipation. The outcome records no noted dissent.",
+        "claim": "The denial will draw no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:41:47.330132Z"
+  },
+  "reasoning_quality": 0.92,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

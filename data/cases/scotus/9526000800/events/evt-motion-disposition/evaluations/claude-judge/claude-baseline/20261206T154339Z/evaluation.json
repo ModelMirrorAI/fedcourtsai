@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Stay application on the day of the scheduled execution of the Fort Hood shooter, which would be the first U.S. military execution in decades, raising the scope of civilian habeas review of courts-martial under Burns v. Wilson. High public and historical visibility; doctrinal footprint is small because the Court disposed of the application and the linked petition in an unexplained one-line order the same day, a day after denying a first application."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000800",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.015,
+          "Jackson": 0.08,
+          "Kagan": 0.02,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-06T15:47:22.281549Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; the event resolved the same day (2026-12-05) the prediction was written. Checked the log and prose for this application's own disposition surfacing as already decided: none found. Log is fully captured: corpus queries for the earlier application No. 26A785 (doc date 2026-12-04, legitimate prior signal) and the linked petition No. 26-6325 (no row returned), and a web fetch of the supremecourt.gov docket page for No. 26A785 only. The candidate states it deliberately did not open the live 26A800 docket, and the log agrees. No read of data/qp-topics.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.'",
+        "claim": "The Court will deny the stay in the standard one-line form: the application, presented to Justice Gorsuch and by him referred to the Court, is denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.'",
+        "claim": "The linked certiorari petition (No. 26-6325) will be denied in the same order or alongside it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "No formal call for a response will issue; the government files uninvited or the Court acts without a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json resolved_at 2026-12-05 and interim_signals.amicus_briefs 0.",
+        "claim": "The Court will act on December 5, 2026, with no amicus filing on the docket before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The disposing docket entry notes no dissent or statement; outcome.json records no noted dissent and no writing roles.",
+        "claim": "Most likely no Justice writes; any writing or noted dissent would come from Justice Sotomayor or Justice Jackson.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T173438Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "103a4aa272f21ac0b62a47a85c3a8ab4c320356e",
+    "stamped_at": "2026-12-06T15:47:22.281549Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261206T154339Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

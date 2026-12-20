@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000367",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Blinded retrieval logs",
+    "Local docket snapshot and appendix",
+    "Committed statpack descriptions",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The docket reproduced the complete denial entry.",
+    "The appendix explained why the panel treated the existing banking relationship as immaterial to foreseeability."
+  ]
+}

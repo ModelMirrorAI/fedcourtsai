@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73279966",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "provisioned sg-invited-brief.txt and supplemental-brief.txt",
+    "harness-captured retrieval_log.json"
+  ],
+  "gaps": [],
+  "notes": "fedcourts statpack-at cleanly reconstructed the prediction-time sal-v4 statpack build (1c4f550b7b75) after the committed pack had moved to sal-v10, allowing exact verification of every candidate's cited base-rate figures. Having sg-invited-brief.txt and supplemental-brief.txt ingested in record/documents/ at evaluation time eliminated any need for external web fetches."
+}

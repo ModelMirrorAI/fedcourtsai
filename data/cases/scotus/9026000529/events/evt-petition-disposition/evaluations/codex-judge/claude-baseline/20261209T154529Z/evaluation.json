@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:86f2abefec9e0321c5007631d1abc7bf17ab2188b12eda8f922d31c9905f9d14",
+  "big_case": {
+    "evaluator_score": 0.18,
+    "notes": "Becker is serving life without parole. The question concerns the exclusion of one exchange about the decedent\u2019s mental health at his court-martial. The petition identifies no competing rule that would govern evidence in other trials, and the denial leaves the governing law in place."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9906304112425067,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.006,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:03:35.173345Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 14 forward run read the pending snapshot, statpack and broad samples of grants and denials. The logged queries do not target Becker\u2019s result. December 7 was a forecast of the order-list date after the already scheduled December 4 conference, not a citation to an issued order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket lists that conference and records \u201cPetition DENIED.\u201d on December 7.",
+        "claim": "The Court will deny the petition on the December 7 order list after the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records the government\u2019s waiver, the single distribution, and then denial. There is no intervening response request.",
+        "claim": "The first distribution will be the last and no Justice will call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No invitation appears in the proceedings and the outcome has a null CVSG date.",
+        "claim": "The Court will issue no CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial left the conditional forecast of question scope and grant procedure untested.",
+        "claim": "On a grant the Court would likely take the question as written and proceed to plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The denial entry names no Justice and records no accompanying writing. The outcome explicitly records no noted dissent.",
+        "claim": "The denial will be unsigned with no noted dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261114T011216Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:03:35.173345Z"
+  },
+  "reasoning_quality": 0.71,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051654687623410474,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

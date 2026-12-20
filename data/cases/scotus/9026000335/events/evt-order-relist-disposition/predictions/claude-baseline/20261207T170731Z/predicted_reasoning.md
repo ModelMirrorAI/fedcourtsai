@@ -1,0 +1,10 @@
+# Forecast: Texas v. Black, No. 26-335 (relist moment)
+
+The docket shows two distributions: the conference of 12/4/2026 and, after a relist, the conference of 12/11/2026. Four sibling petitions from the same Fifth Circuit judgment (26-199 and 26-201 by the Authority and the FTC on the enforcement holding; 26-332 and 26-430 by private challengers on rulemaking and the Appointments Clause) were relisted the same day.
+
+- **Disposition.** The Court will most likely grant the government's and the Authority's petitions (26-201 / 26-199) on the enforcement question, where the Fifth Circuit held part of a federal statute unconstitutional and stands against the Sixth and Eighth Circuits, and will **deny** this cross-petition on the rulemaking question, on which every circuit to rule has upheld HISA as amended. The live alternative (a bit over one in four) is that the Court takes the whole package, granting Texas's rulemaking question and consolidating, or holds this petition and later disposes of it summarily.
+- **Further relists.** More likely than not the Court acts on the 12/11 conference (orders by 12/14) and this petition is not distributed again. About a one-in-three chance of another distribution: a second relist of the package, or a hold for the lead case followed by redistribution after it is decided.
+- **CVSG.** None. The United States is already a respondent and has filed.
+- **Question presented.** If granted, the Court takes Texas's single QP essentially as written (whether HISA's rulemaking provisions delegate legislative power to a private entity), consolidated with the enforcement petitions for one argument.
+- **Summary route.** Unlikely as an immediate matter; there is no intervening decision to GVR on now. A summary disposition arises only if the petition is held for the lead case and then vacated in light of it. Conditional on any grant, about one in four.
+- **Separate writing on a denial.** Probably none. If any, a notation or short statement by Justice Gorsuch or Justice Thomas, who dissented in Consumers' Research.

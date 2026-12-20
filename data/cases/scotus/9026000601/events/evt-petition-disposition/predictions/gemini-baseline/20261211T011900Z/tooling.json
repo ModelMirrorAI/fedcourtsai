@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000601",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired with metrics/statpack.md segment tables.",
+    "Provisioned petition.txt preserving the full petition text, full D.C. Circuit Rule 36 judgment, and full NLRB Gissel discussion.",
+    "fedcourts query --docket-number lookup for inspecting Macy's Inc. v. NLRB (25-627) and companion-conference petition Vermont Information Processing v. NLRB (26-637).",
+    "CourtListener and websearch MCP servers for verifying recent 2025-2026 circuit decisions on Thryv pecuniary remedies and Seventh Amendment preservation."
+  ],
+  "gaps": [
+    "CourtListener search_document had no stored text for D.C. Circuit cluster 10864258 (Vermont Information Processing, Inc. v. NLRB, May 2026), requiring websearch fallback.",
+    "Cert-stage amicus brief text (Manhattan Institute brief submitted Dec 9, 2026) is not staged in record/documents/."
+  ],
+  "notes": "CourtListener MCP returned a transient 8-second HTTP 429 rate-limit error on an initial parallel pair of search calls and succeeded immediately on retry."
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000238",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed exact historical build 1c4f550b7b75 (sal-v4) so candidate base-rate citations could be verified without false drift warnings against the sal-v10 committed statpack",
+    "provisioned appendix.txt and brief-in-opposition.txt in record/documents/ allowed direct comparison between pre-BIO predictor anticipations and Judge Menashi's Second Circuit opinion / NACPA's opposition arguments"
+  ],
+  "gaps": [],
+  "notes": "All provisioned record documents, blinded predictions, retrieval logs, and outcome artifacts were complete and self-sufficient; no live corpus or external lookups were needed."
+}

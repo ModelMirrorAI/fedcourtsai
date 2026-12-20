@@ -1,0 +1,1 @@
+Consulted local statpack history to check the sal-v4 table available for the September 28 predictions. The latest statpack revision before the shared prediction run was `808f812e9`. Read that revision’s `metrics/statpack.md` and `metrics/statpack.json` with `git show`. All case-specific evidence came from the staged record. No corpus, CourtListener or web lookups.

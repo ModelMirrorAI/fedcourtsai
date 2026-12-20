@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000319",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener.search",
+    "courtlistener.read_document",
+    "websearch.web_search"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "Full provisioned cert filings including the Fourth Circuit panel opinions in petition.txt",
+    "fedcourts query --docket-number for companion and prior petitions (26-438, 25-133, 25-581, 25A1342, 21-1143)",
+    "CourtListener opinion text for Second Circuit en banc dissents in Miller v. McDonald",
+    "Web search verification of pending WV Supreme Court state-RFRA timeline and No. 26-438 BIO filing"
+  ],
+  "gaps": [
+    "An --attorney or --counsel-of-record filter on fedcourts query to pull an advocate's historical cert grant rate directly",
+    "An --originating-court filter on fedcourts query"
+  ],
+  "notes": "Provisioned inputs and frozen context anchors were complete and clean; ranged corpus reads cached smoothly after the initial pull."
+}

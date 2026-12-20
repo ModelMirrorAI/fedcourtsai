@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "Nationwide NVRA precedent governing state-form documentary proof of citizenship, 90-day pre-election noncitizen list-maintenance removals, and collateral injunctions enforcing prior state officials' election consent decrees.",
+  "big_case_score": 0.86,
+  "case_id": "scotus/73281056",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.21,
+        "Barrett": 0.175,
+        "Gorsuch": 0.125,
+        "Jackson": 0.017,
+        "Kagan": 0.03,
+        "Kavanaugh": 0.145,
+        "Roberts": 0.215,
+        "Sotomayor": 0.018,
+        "Thomas": 0.055,
+        "per-curiam": 0.01
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.14,
+        "Barrett": 0.16,
+        "Gorsuch": 0.2,
+        "Jackson": 0.38,
+        "Kagan": 0.38,
+        "Kavanaugh": 0.24,
+        "Roberts": 0.05,
+        "Sotomayor": 0.38,
+        "Thomas": 0.42
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.92
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 5,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-09",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 6,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-08",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-08T23:24:42.355361Z",
+  "engine": "gemini",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-08.json",
+  "judgment": "reversed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.92,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:e99894c6b05fbde2dcaa664ed2566a84eace23e83694072c8648d9922a0de7bb",
+    "label": "proc-v26",
+    "pipeline_sha": "ff5ff19011d805ebeddad1a93cd21082a0f6c4eb",
+    "stamped_at": "2026-12-08T23:24:42.355361Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261208T230655Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Extending Arizona v. Inter Tribal Council of Arizona, Inc., 570 U.S. 1 (2013), the majority holds that NVRA Sections 6, 7, and 9 (52 U.S.C. \u00a7\u00a7 20505(a)(2), 20506(a)(6)(A)(ii), 20508(b)(1)) permit a State to require documentary proof of citizenship on its state registration form because 'necessary' means reasonably adapted and not excessive to verify eligibility rather than strictly indispensable, and 'equivalent' means functionally corresponding rather than identical to the attestation-only Federal Form backstop; that the district court erred in issuing a new collateral injunction enforcing the 2018 LULAC consent decree against non-parties after Arizona enacted H.B. 2492; and that NVRA Section 8's 90-day quiet period (52 U.S.C. \u00a7 20507(c)(2)(A)), read in structure with \u00a7\u00a7 20507(a)(3)-(4), governs systematic removal of once-eligible registrants rather than persons who were never U.S. citizens eligible to register."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority adopts a broad, categorical statutory rule on both NVRA holdings\u2014permitting any NVRA-covered State nationwide to require ordinary documentary proof of citizenship on its own state registration forms (so long as it accepts and uses the Federal Form as a backstop) and excluding systematic noncitizen removal programs from Section 8's 90-day pre-election quiet period\u2014while keeping its consent-decree ruling narrow to the remedial error of entering a new collateral injunction in a separate lawsuit rather than vacating the underlying 2018 LULAC consent decree itself or authorizing bound parties to disregard an unmodified decree outside Rule 60(b)."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

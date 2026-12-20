@@ -15,7 +15,9 @@ of them while every gate stays green:
   checkout, and every clause of that is step order and one restore source;
   the big-case board (`metrics/big-cases.{json,md}`), which names decided
   cases beside their outcomes and moments, leaves and comes back from the
-  commit on the same terms, before the review PR step stages `metrics/`;
+  commit on the same terms, before the review PR step stages `metrics/`, and
+  so does the merits-cuts fit (`metrics/merits-cuts.json`), which lists every
+  merits-opening docket beside thin per-class outcome counts;
 * the **qp labels push guard** — the labeler's PR step refuses a push whose
   batch ledger does not strictly extend `main`'s or whose labeler-sourced rows
   do not contain `main`'s byte for byte, reading both operands from files
@@ -109,7 +111,7 @@ import pytest
 import yaml
 from pydantic import AliasChoices
 
-from fedcourtsai import repair_passes
+from fedcourtsai import contest, repair_passes
 from fedcourtsai.agent_feedback import (
     _GH_ATTEMPTS,
     _GH_BACKOFF_SECONDS,
@@ -121,14 +123,18 @@ from fedcourtsai.collect import (
     BOARD_ARTIFACTS,
     BOARD_BRANCH,
     BOARD_JAIL_PATHS,
+    CONTEST_BRANCH,
     LABEL_BRANCHES,
     REFRESH_BRANCH,
     SUMMARIES_BRANCH,
     UPDATES_BRANCH,
+    PathChange,
+    assert_contest_within_jail,
     is_agent_context_path,
 )
 from fedcourtsai.config import Settings
 from fedcourtsai.mcp import CODEX_CELL_PERMISSION_PROFILE, codex_mcp_config
+from fedcourtsai.metrics_refresh import REFRESH_ARTIFACTS
 from fedcourtsai.ops import DAILY_DIGEST_LABEL
 from fedcourtsai.paths import CasePaths
 from fedcourtsai.pipeline.documents import TextCoverage, TextCoverageCut
@@ -614,6 +620,28 @@ def test_the_backtest_replay_brackets_its_cells_with_the_update_history_removal(
     assert remove < first <= last < restore
     assert f"git status --porcelain -- {staged})" in runs[restore]
     assert steps[restore].get("if") == "${{ !cancelled() }}"
+
+
+def test_the_backtest_replay_brackets_its_cells_with_the_merits_cuts_fit_removal() -> None:
+    """The merits-cuts fit lists every merits-opening docket and thin per-class
+    outcome counts, so it leaves the replay's tree unconditionally and comes
+    back from the commit, where the commit holds it, before the salience arm."""
+    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
+    runs = [str(step.get("run") or "") for step in steps]
+    [fit] = [path for path in REFRESH_ARTIFACTS if path.endswith("merits-cuts.json")]
+    fences = [i for i, run in enumerate(runs) if run.strip() == f"rm -f {fit}"]
+    assert len(fences) == 1, f"expected exactly one bare removal of {fit}, found {fences}"
+    remove = fences[0]
+    assert "if" not in steps[remove]
+    first, last = _backtest_cell_steps(runs)
+    restore = next(i for i, run in enumerate(runs) if f"git checkout HEAD -- {fit}" in run)
+    assert remove < first <= last < restore
+    assert f"git ls-tree --name-only HEAD {fit})" in runs[restore]
+    assert f"git status --porcelain -- {fit})" in runs[restore]
+    assert steps[restore].get("if") == "${{ !cancelled() }}"
+    assert "continue-on-error" not in steps[restore]
+    salience = next(i for i, run in enumerate(runs) if "fedcourts salience-replay" in run)
+    assert restore < salience
 
 
 def _backtest_cell_steps(runs: list[str]) -> tuple[int, int]:
@@ -2324,6 +2352,7 @@ REPAIR_PASS_STEPS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     ("repair", "Converge disposition labels", ()),
     ("repair", "Record the lost outcomes", ()),
     ("repair", "Back-fill the committed event definitions", ()),
+    ("repair", "Clear the decision-below fill stamps", ()),
     ("regrade", "Re-grade named cells", ()),
     ("regrade", "Remove named refused attempts", ()),
     ("handoff-projection", "Write the application back-fill projection", ()),
@@ -3982,8 +4011,7 @@ def test_the_claude_cells_sign_in_by_federation() -> None:
 
 # The federated sign-in of a codex-action step: the `codex-federation` action
 # starts the Responses API proxy under the bound environment's three OpenAI
-# federation variables, and the step is handed the key only where that action
-# reports it started nothing.
+# federation variables, and the step is handed a placeholder, never a key.
 CODEX_FEDERATION_ENV = {
     "OPENAI_IDENTITY_PROVIDER_ID": "${{ vars.OPENAI_IDENTITY_PROVIDER_ID }}",
     "OPENAI_SERVICE_ACCOUNT_ID": "${{ vars.OPENAI_SERVICE_ACCOUNT_ID }}",
@@ -3998,8 +4026,8 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
     started with the CLI that action installs, so the sign-in follows a setup
     step and reads its prefix; it runs under the setup step's condition, which
     the engine step's includes, so no other leg mints an OpenAI token; and the
-    engine step passes the key only on the sign-in's `started` output, so an
-    environment that holds the federation variables never sends one.
+    engine step passes the action a placeholder where a key would go, so
+    nothing but the federated proxy can sign it in.
     """
     seen = 0
     for name in ("run-predict.yml", "run-evaluate.yml", "integration-test.yml"):
@@ -4011,20 +4039,19 @@ def test_every_codex_action_step_signs_in_through_the_federation_action() -> Non
                 seen += 1
                 where = f"{name}:{job_name}:{step.get('id')}"
                 assert job["permissions"].get("id-token") == "write", where
-                key = str(step["with"]["openai-api-key"])
+                assert step["with"]["openai-api-key"] == "workload-identity", where
                 signed_in = [
                     (at, earlier)
                     for at, earlier in enumerate(steps[:index])
                     if earlier.get("uses") == "./.github/actions/codex-federation"
-                    and key
-                    == (
-                        f"${{{{ steps.{earlier.get('id')}.outputs.started == 'true' "
-                        "&& 'workload-identity' || secrets.OPENAI_API_KEY }}"
-                    )
+                    and earlier.get("if") == steps[at - 1].get("if")
+                    and str(earlier["if"]).strip("${} ") in str(step["if"])
+                    and (earlier.get("with") or {}).get("codex-user")
                 ]
-                assert len(signed_in) == 1, f"{where}: the key is not gated on a federated sign-in"
+                assert len(signed_in) == 1, f"{where}: no single federated sign-in precedes it"
                 ((at, sign_in),) = signed_in
                 assert sign_in.get("env") == CODEX_FEDERATION_ENV, where
+                assert "continue-on-error" not in sign_in, where
                 assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), where
                 setup = steps[at - 1]
                 assert setup.get("uses") == "./.github/actions/codex-user-setup", where
@@ -4043,27 +4070,17 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
     the federation action too.
 
     The back-test's replay steps and the engine-smoke cascade hand the seam
-    `OPENAI_API_KEY`. Each is preceded by one `codex-federation` step that
+    the proxy's port. Each is preceded by one `codex-federation` step that
     names no codex account and starts the proxy from the CLI `engine-cli`
-    installed; the step gets the proxy's port, and the key only on the
-    sign-in's own report that it started nothing (`started == 'false'`), so
-    an environment that holds the federation variables never sends one and a
-    run whose sign-in step was skipped, which reports nothing, reads none.
-    The merits scan looks for the key on the same report: a lane that held
-    none leaves none to find, and the scan refuses to run on a key name that
-    is unset.
+    installed; the step gets the port and no key. The merits scan names no
+    OpenAI key either: no lane held one, and the scan refuses to run on a key
+    name that is unset.
     """
     lanes = {
-        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", "", 3),
-        "integration-test.yml": (
-            "scenario",
-            "cascade-codex-federation",
-            "engine-cli",
-            "matrix.engine == 'codex' && ",
-            1,
-        ),
+        "run-backtest.yml": ("backtest", "codex-federation", "codex-cli", 3),
+        "integration-test.yml": ("scenario", "cascade-codex-federation", "engine-cli", 1),
     }
-    for name, (job_name, sign_in_id, cli_id, guard, expected) in lanes.items():
+    for name, (job_name, sign_in_id, cli_id, expected) in lanes.items():
         job = _load(name)["jobs"][job_name]
         steps = job["steps"]
         assert job["permissions"].get("id-token") == "write", name
@@ -4072,52 +4089,47 @@ def test_every_bare_cli_codex_step_signs_in_through_the_federation_action() -> N
         ]
         assert sign_in["uses"] == "./.github/actions/codex-federation", name
         assert sign_in.get("env") == CODEX_FEDERATION_ENV, name
+        assert "continue-on-error" not in sign_in, name
         assert sign_in["with"] == {"cli-prefix": f"${{{{ steps.{cli_id}.outputs.prefix }}}}"}, name
         assert "OPENAI_API_KEY" not in yaml.safe_dump(sign_in), name
         [install] = [index for index, step in enumerate(steps) if step.get("id") == cli_id]
         assert install < at, f"{name}: the proxy starts from a CLI not yet installed"
-        key = (
-            f"${{{{ {guard}steps.{sign_in_id}.outputs.started == 'false' "
-            "&& secrets.OPENAI_API_KEY || '' }}"
-        )
         port = f"${{{{ steps.{sign_in_id}.outputs.port }}}}"
-        keyed = [
+        cells = [
             (index, step)
             for index, step in enumerate(steps)
-            if "OPENAI_API_KEY" in (step.get("env") or {})
+            if "FEDCOURTS_CODEX_PROXY_PORT" in (step.get("env") or {})
         ]
-        cells = [(index, step) for index, step in keyed if step.get("id") != "forecasts"]
-        assert len(cells) == expected, f"{name}: {len(cells)} keyed codex step(s)"
-        for index, step in keyed:
+        assert len(cells) == expected, f"{name}: {len(cells)} codex step(s) given the port"
+        for index, step in cells:
             where = f"{name}:{step.get('name')}"
             assert at < index, where
-            assert step["env"]["OPENAI_API_KEY"] == key, where
-        for _index, step in cells:
-            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, f"{name}:{step.get('name')}"
-    steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
-    [scan] = [step for step in steps if step.get("id") == "forecasts"]
-    keyed_report = "${{ steps.codex-federation.outputs.started == 'false' }}"
-    assert scan["env"]["CODEX_KEYED"] == keyed_report
-    run = str(scan["run"])
-    assert 'if [ "$CODEX_KEYED" = true ]; then' in run
-    assert run.index('"$CODEX_KEYED" = true') < run.index("--known-secret-env OPENAI_API_KEY")
-    assert '"${known[@]}"' in run
+            assert step["env"]["FEDCOURTS_CODEX_PROXY_PORT"] == port, where
+            assert "OPENAI_API_KEY" not in step["env"], where
 
 
-def test_no_workflow_names_the_openai_key_outside_a_federation_gate() -> None:
-    """Every place a workflow reads the OpenAI key is one a federated sign-in
-    switches off, so the key can leave an environment that federates."""
-    for path in sorted(WORKFLOWS.glob("*.yml")):
-        for line in path.read_text().splitlines():
-            if "secrets.OPENAI_API_KEY" not in line:
-                continue
-            gated = (
-                "federation.outputs.started == 'false' && secrets.OPENAI_API_KEY || ''" in line
-                or "federation.outputs.started == 'true' && 'workload-identity' "
-                "|| secrets.OPENAI_API_KEY"
-                in line
-            )
-            assert gated, f"{path.name}: {line.strip()}"
+def test_no_workflow_or_action_names_the_openai_key() -> None:
+    """No workflow and no composite action reads an OpenAI key, as a secret or
+    as an environment name, so there is none for an environment to hold and no
+    sign-in a Codex step could take in place of the federated one."""
+    for path in [*sorted(WORKFLOWS.glob("*.yml")), *sorted(ACTIONS.rglob("*.yml"))]:
+        text = path.read_text()
+        assert "OPENAI_API_KEY" not in text, path.name
+        assert not re.search(r"secrets\.[A-Z0-9_]*(OPENAI|CODEX)", text), path.name
+
+
+def test_the_codex_sign_in_fails_without_its_variables() -> None:
+    """The federation action has no unconfigured outcome: an environment that
+    does not hold all three variables fails the step, and the action reports
+    a port and nothing a caller could read as leave to sign in another way."""
+    action = yaml.safe_load((ACTIONS / "codex-federation" / "action.yml").read_text())
+    assert set(action["outputs"]) == {"port"}
+    [start] = action["runs"]["steps"]
+    run = str(start["run"])
+    refusal = 'if [ -z "$provider" ] || [ -z "$account" ] || [ -z "$audience" ]; then'
+    assert refusal in run
+    assert "exit 1" in run[run.index(refusal) : run.index(refusal) + 400]
+    assert "exit 0" not in run
 
 
 RUNNER_FEDERATION_ENV = {
@@ -5049,9 +5061,10 @@ def test_run_analytics_environments_resolve_from_the_dispatching_branch() -> Non
             "coverage-verdict-alarm",
         }:
             assert "environment" not in job, f"{job_id} reaches nothing; no environment"
-        elif job_id == "qp-topic-label":
-            # The labeler binds the Claude-only counterpart of the same
-            # resolution (test_workflow_auth_gate.py pins it).
+        elif job_id in {"qp-topic-label", "contest-reconcile"}:
+            # The labeler and the contest reconciliation bind the Claude-only
+            # counterpart of the same resolution (test_workflow_auth_gate.py
+            # pins it).
             assert job.get("environment") == (
                 "${{ format('claude-{0}', "
                 "github.ref_name == 'main' && 'prod' || github.ref_name) }}"
@@ -5094,6 +5107,7 @@ def test_run_analytics_publish_steps_are_fenced_to_the_main_ref() -> None:
     assert set(publishing_jobs) == {
         "metrics-refresh",
         "big-cases",
+        "contest-forecast",
         "public-updates",
         "qp-topic-publish",
         "alignment-fit-publish",
@@ -5221,6 +5235,67 @@ def test_every_run_analytics_mode_is_gated_by_a_job_and_every_job_by_a_mode() ->
         condition = str(job.get("if") or "")
         named = {mode for mode in options if f"inputs.mode == '{mode}'" in condition}
         assert named or own_needs(job), f"{job_id} gates on no declared mode"
+
+
+def test_the_contest_branch_is_spelled_the_same_in_all_three_places() -> None:
+    """The contest-forecast lane auto-merges into `main` behind the same three
+    literals as the board's, and the `paths` jail's non-match path is a pass, so
+    the producer's push, the jail's selector and `main-base`'s allowlist are
+    held to `collect.CONTEST_BRANCH`. The producer must also run the jail
+    itself, on the artifact path the command writes."""
+    analytics_wf = (WORKFLOWS / "run-analytics.yml").read_text()
+    ci = (WORKFLOWS / "ci.yml").read_text()
+    assert f"BRANCH: {CONTEST_BRANCH}" in analytics_wf, "the producer does not push the branch"
+    assert f"\n            {CONTEST_BRANCH}) jail=contest ;;" in ci, (
+        "ci.yml's paths jail does not select the contest branch"
+    )
+    assert f"github.head_ref == '{CONTEST_BRANCH}'" in ci, (
+        "main-base's allowlist does not carry the contest branch"
+    )
+    job = _load("run-analytics.yml")["jobs"]["contest-forecast"]
+    dumped = "\n".join(str(step.get("run") or "") for step in job["steps"])
+    assert "uv run fedcourts contest-forecast --contest" in dumped
+    assert "uv run fedcourts assert-contest-paths --name-status-file" in dumped
+    staged = contest.forecast_path(Path("data"), job["env"]["CONTEST"]).as_posix()
+    assert_contest_within_jail([PathChange("A", staged)])
+    assert 'artifact="data/contest/${CONTEST}/contest-forecast.json"' in dumped
+    assert job["env"]["CONTEST"] in {
+        c.id for c in contest.load_contests(Path(__file__).resolve().parents[1] / "config")
+    }
+
+
+def test_the_contest_build_runs_exactly_when_its_reconciliation_did() -> None:
+    """The contest-forecast job mints the dev App token, and its grant now rests
+    on the reconcile job's: it names no cron or mode of its own, so it must
+    need that job, run on any result but `skipped`, and take that job's file
+    only behind the hand-off flag and before the token exists. The reconcile
+    job names the lane's cron and mode and holds no token at all."""
+    jobs = _load("run-analytics.yml")["jobs"]
+    reconcile, forecast = jobs["contest-reconcile"], jobs["contest-forecast"]
+    assert "contest-reconcile" in forecast["needs"]
+    assert " ".join(str(forecast["if"]).split()).startswith(
+        "${{ !cancelled() && needs.contest-reconcile.result != 'skipped' "
+        + "&& needs.authorize.result == 'success'"
+    )
+    assert "github.event.schedule" not in str(forecast["if"])
+    condition = " ".join(str(reconcile["if"]).split())
+    assert condition.startswith(
+        "${{ ((github.event_name == 'schedule' && startsWith(github.event.schedule, '24 ')) "
+        + "|| inputs.mode == 'contest-forecast') && needs.authorize.result == 'success'"
+    )
+    assert reconcile["env"]["CONTEST"] == forecast["env"]["CONTEST"]
+    assert "create-github-app-token" not in str(reconcile["steps"])
+    names = [str(step.get("name") or "") for step in forecast["steps"]]
+    handoff = ("Download the reconciliations", "Check the reconciliations before building on them")
+    for name in handoff:
+        step = forecast["steps"][names.index(name)]
+        assert step["if"] == "${{ needs.contest-reconcile.outputs.written == 'true' }}"
+        assert names.index(name) < names.index("Mint app token")
+    check = str(forecast["steps"][names.index(handoff[1])]["run"])
+    for command in ("assert-contest-paths", "fedcourts validate data", "scan-diff-for-secrets"):
+        assert command in check
+    readings = contest.reconciliations_path(Path("data"), reconcile["env"]["CONTEST"]).as_posix()
+    assert_contest_within_jail([PathChange("M", readings)])
 
 
 def test_the_big_case_board_branch_is_spelled_the_same_in_all_three_places() -> None:
@@ -5469,6 +5544,39 @@ def test_the_parse_job_holds_no_credential_of_any_kind() -> None:
     assert setup.get("with", {}).get("save-cache") == "false", "the parse job must not save a cache"
 
 
+def test_the_lend_job_holds_the_link_source_token_and_nothing_else() -> None:
+    """The one token holder of the link-source split reads JSON and writes the link book."""
+    lend = _repair_job("handoff-lend")
+    for name in SPLIT_PASSES:
+        # The parse needs it, so it runs wherever the parse does.
+        assert f"inputs.repair == '{name}'" in str(lend["if"]), name
+    assert own_needs(lend) == ["validate", "handoff-projection"]
+    assert lend["permissions"] == {"contents": "read"}, "no id-token: no AWS role, no corpus"
+    dumped = yaml.safe_dump(lend)
+    assert "corpus-readonly" not in dumped and "AWS_ROLE" not in dumped
+    assert "create-github-app-token" not in dumped
+    holders = [
+        str(step.get("name")) for step in lend["steps"] if "secrets." in yaml.safe_dump(step)
+    ]
+    assert holders == ["Read the link source"]
+    calls = [
+        argv
+        for step in lend["steps"]
+        for argv in command_argv(str(step.get("run", "")), ("uv", "run", "fedcourts"))
+    ]
+    (call,) = calls
+    assert call[0] == "backfill-documents" and "--lend-out" in call
+    assert "--plan-out" not in call and "--apply" not in call
+    # Every step but the first-party no-op guard is gated on the one pass that lends.
+    for step in lend["steps"]:
+        assert "document-backfill" in str(step.get("if")) or "steps.mode" in str(step.get("if"))
+    # The parse takes the book by the id this job published, and holds no secret.
+    parse = _repair_job("handoff-parse")
+    assert "secrets." not in yaml.safe_dump(parse)
+    book = next(s for s in parse["steps"] if s.get("name") == "Download the link book")
+    assert "needs.handoff-lend.outputs.book-artifact" in str(book["with"]["artifact-ids"])
+
+
 def test_the_split_passes_run_projection_then_parse_then_an_apply_only_writer() -> None:
     """The job graph: projection -> parse -> writer, the writer on an apply only."""
     projection, parse = _repair_job("handoff-projection"), _repair_job("handoff-parse")
@@ -5478,7 +5586,7 @@ def test_the_split_passes_run_projection_then_parse_then_an_apply_only_writer() 
     assert projection["permissions"] == {"contents": "read", "id-token": "write"}
     assert "corpus-readonly" in yaml.safe_dump(projection)
     assert "AWS_ROLE_TO_ASSUME }}" not in yaml.safe_dump(projection), "the projection reads only"
-    assert own_needs(parse) == ["validate", "handoff-projection"]
+    assert own_needs(parse) == ["validate", "handoff-projection", "handoff-lend"]
     for writer in ("votes", "applications", "opinion-record", "documents"):
         job = _repair_job(writer)
         # A writer that binds its plan to the projection needs that job too,
@@ -5524,7 +5632,11 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         for step in job.get("steps", [])
         if str(step.get("uses", "")).startswith("actions/upload-artifact@")
     ]
-    assert {job_id for job_id, _ in uploads} == {"handoff-projection", "handoff-parse"}
+    assert {job_id for job_id, _ in uploads} == {
+        "handoff-projection",
+        "handoff-lend",
+        "handoff-parse",
+    }
     for job_id, step in uploads:
         with_ = step["with"]
         assert with_["retention-days"] == 1, job_id
@@ -5538,7 +5650,10 @@ def test_the_handoff_artifacts_are_short_lived_and_named_per_run() -> None:
         if str(step.get("uses", "")).startswith("actions/download-artifact@")
     ]
     by_name = {str(with_["name"]) for _, with_ in downloads if "name" in with_}
-    assert by_name == {str(step["with"]["name"]) for _, step in uploads}
+    # The plan alone is read by name, by the writers that bind nothing to the
+    # projection. The projection and the link book are read by id, each from
+    # the output of the job that uploaded it.
+    assert by_name == {"repair-plan-${{ github.run_id }}"}
     # A download by id reads another job's output, which a parse cannot forge:
     # the upload step's own id, published by the job that ran it.
     published = {
@@ -6090,8 +6205,8 @@ def test_the_merits_forecasts_leave_without_their_record_and_only_after_a_scan()
     provisioned record holds stored snapshot and document text, which never
     leaves the runner: the kept tree is the harness's allowlist, so the upload
     reads it and nothing else, and refuses a tree holding anything but regular
-    files and directories. The cells ran with the engine keys in their
-    environment and wrote free text, so the upload waits on a scan for the keys
+    files and directories. The cells ran with their engine's credential in
+    reach and wrote free text, so the upload waits on a scan for the key
     and for credential shapes, and a fault there withholds the forecasts
     without failing the job that hands off the report."""
     steps = _load("run-backtest.yml")["jobs"]["backtest"]["steps"]
@@ -6104,8 +6219,8 @@ def test_the_merits_forecasts_leave_without_their_record_and_only_after_a_scan()
     assert run.index("! -type f ! -type d") < run.index("scan-diff-for-secrets")
     assert "uv run fedcourts scan-diff-for-secrets" in run
     assert '--run-id "$run_id"' in run
-    for key in ("OPENAI_API_KEY", "GEMINI_API_KEY"):
-        assert f"--known-secret-env {key}" in run
+    assert "--known-secret-env GEMINI_API_KEY" in run
+    assert "OPENAI_API_KEY" not in run, "the codex lane held a proxy port, not a key"
     assert "ANTHROPIC_API_KEY" not in run, "the claude lane held a token file, not a key"
     assert run.index("scan-diff-for-secrets") < run.index('echo "present=true"')
     assert steps[collect].get("continue-on-error") is True

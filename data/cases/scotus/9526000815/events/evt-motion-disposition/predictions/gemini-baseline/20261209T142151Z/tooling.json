@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000815",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "courtlistener MCP (search, get_endpoint_item, call_endpoint, read_document, search_document)"
+  ],
+  "helpful": [
+    "Provisioned application.txt and context.json made the arrival posture and capital-stay ask immediately clear.",
+    "metrics/statpack.json per-Term applicant_cuts revealed the sharp recent OT2024-OT2025 contraction in private capital grants (0/88) inside the 10-Term OT2016-OT2025 pool (10/288 = 3.5% vs. 156/1337 = 11.7% overall).",
+    "fedcourts query over recent OT2026 denied applications exposed the empirical procedural pattern on active death-warrant applications (9/9 referred to the full Court, 8/9 carrying a filed response while 0/9 carried a formal response_requested docket entry).",
+    "CourtListener RECAP and opinion tools recovered Judge Mizelle's full 13-page M.D. Fla. dismissal order, Crain's 37-page COA brief, Cassidy/Batson (119 F.4th 1336), and SCOTUS's October 6, 2025 cert denial in Batson (146 S. Ct. 130)."
+  ],
+  "gaps": [
+    "A structured --application-kind or --capital filter on fedcourts query would let interim predictors pull capital substantive stay priors directly without paging past Monday order-list cert denials using --decided-before dates.",
+    "CourtListener held metadata for CA11's December 7, 2026 unpublished opinion (opinion_id 11960004) but had not yet extracted plain_text/html_with_citations."
+  ],
+  "notes": "All needed legal and procedural context was recoverable from the provisioned application, M.D. Fla. RECAP filings, and corpus priors without touching open-web search."
+}

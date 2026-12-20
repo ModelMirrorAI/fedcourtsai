@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/9026000298",
+  "run_id": "20261209T142151Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The docket's Oct 2 2026 'Brief of Federal Respondents in support' (the Solicitor General supporting certiorari as a respondent) was not staged under record/documents/ (brief-in-opposition.txt carries only the two intervenor BIOs), and the frozen band is 'baseline' although a federal respondent's support for cert is the strongest signal on this docket. My probability (0.80) departs far from cert_anchor.rate (0.052) for that reason."
+    }
+  ]
+}

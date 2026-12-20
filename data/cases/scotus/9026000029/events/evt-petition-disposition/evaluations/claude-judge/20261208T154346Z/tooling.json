@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000029",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot and the staged brief in opposition made the procedural-path and forecast-of-opposition claims directly checkable."
+  ],
+  "gaps": [
+    "A candidate's own input snapshot is not staged, so a docket misstatement in its prose can only be checked against the decided docket's earlier-dated entries, not against what it was actually handed."
+  ],
+  "notes": "Did not rebuild per-candidate statpacks; no candidate's base-rate figure was marked wrong, so the comparison was not needed."
+}

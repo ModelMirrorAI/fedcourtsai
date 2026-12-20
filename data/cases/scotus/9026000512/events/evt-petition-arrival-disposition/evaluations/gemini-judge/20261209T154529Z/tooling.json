@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000512",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the historical sal-v4 statpack build (886549a3ac32) in force on 2026-10-17 so each candidate's base-rate anchoring could be verified accurately despite later salience-version and corpus refreshes."
+  ],
+  "gaps": [],
+  "notes": "All provisioned inputs, blinded candidate files, and outcome records were complete and unambiguous."
+}

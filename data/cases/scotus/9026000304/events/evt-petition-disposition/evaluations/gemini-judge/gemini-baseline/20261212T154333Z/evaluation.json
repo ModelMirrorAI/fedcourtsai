@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:a7d6f5cde0a4c0e9f80d0491dd08e65cd303aa7b14ce6ec1133e915c88af92a4",
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "Most consequential Federal Vacancies Reform Act case since NLRB v. SW General (2017): plenary review consolidated across the Ninth and Second Circuits (Nos. 26-304 and 26-348) governing post-vacancy first-assistant acting service under 5 U.S.C. \u00a7 3345(a)(1) and full duty delegation under \u00a7 3347 across U.S. Attorneys' Offices and Senate-confirmed Executive Branch posts nationwide, though bounded as statutory interpretation of temporary vacancy mechanics rather than permanent constitutional restructuring."
+  },
+  "brier_score": 0.0576,
+  "brier_skill_score": 0.203208864265928,
+  "case_id": "scotus/9026000304",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.76,
+        "score": 0.01468996084015664
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.73,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.12015270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.26,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.02,
+          "Barrett": 0.004,
+          "Gorsuch": 0.014,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.012,
+          "Roberts": 0.003,
+          "Sotomayor": 0.003,
+          "Thomas": 0.018
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.1348426685344207,
+    "total": 0.1348426685344207
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:26:00.805558Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-23, eighteen days before the 2026-12-11 grant order. All tool calls (outcome_only capture) read provisioned 2026-11-23 record files, committed statpack base rates, corpus priors, companion docket No. 26-348 metadata, and CourtListener circuit opinions (Second, Third, and Federal Circuits); no outcome existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records resolved_at='2026-12-11', signals.distribution_count=2, and signals.cvsg_date=null; the 2026-12-12 snapshot shows relist distribution on Dec. 7 for the Dec. 11 conference and the grant order on Dec. 11.",
+        "claim": "The Court will relist the petition once from the December 4, 2026 conference to the December 11, 2026 conference (ending at distribution_count = 2) before granting certiorari, without issuing a CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition='granted', disposition_route='plenary', and disposition_basis='standard', and the Dec. 11, 2026 grant order imposes no question limitation or added jurisdictional question.",
+        "claim": "The Court will enter a plenary grant of certiorari on both Questions Presented without adding a threshold jurisdictional question on collateral-order appealability, rather than a summary reversal or GVR.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 docket entry granted certiorari in No. 26-348 as well and consolidated the two cases for one hour of oral argument rather than holding No. 26-348.",
+        "claim": "The Court will hold companion petition No. 26-348 pending its merits decision in Jackson rather than consolidating the two petitions (treated as the less likely alternative).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 11, 2026 grant order in the 2026-12-12 snapshot notes no separate opinion or statement, and outcome.json records writing_roles=null.",
+        "claim": "On the predicted plenary grant, no Justice will author a separate opinion at the cert stage.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261123T011140Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:26:00.805558Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

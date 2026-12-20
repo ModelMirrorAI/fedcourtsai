@@ -75,9 +75,10 @@ from .salience import salience_band
 FEDERAL_BAND = "federal"
 
 #: Term-to-date reachable recall below this raises the alarm. Set under the
-#: salience replay's 0.76-0.80 at the shipped cap (``config/tracking.yaml``), so
-#: the cap's own cost does not trip it. The replay's denominator is its own
-#: reconstructable pool, so the two figures are neighbours, not the same
+#: salience replay's 0.76-0.80 at a per-conference cap of 12
+#: (``docs/salience.md``, *Capacity N*), so that cap's own cost does not trip
+#: it; a smaller shipped cap selects fewer of the grants and can. The replay's
+#: denominator is its own reconstructable pool, so the two figures are neighbours, not the same
 #: quantity, and the alarm is a prompt to read the list, not a test.
 RECALL_ALARM_BELOW = 0.70
 

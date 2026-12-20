@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:b122cc43052b1328321031e3615601101a1b85c7dcdc87d23e5436373b03f133",
+  "big_case": {
+    "evaluator_score": 0.1,
+    "notes": "The rules governing summer benefits can affect other school support workers. This suit concerned one driver\u2019s benefits for two summers. The unpublished affirmance rested on pleading and preservation, and the denial left the broader questions open."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9984926074654673,
+  "case_id": "scotus/9026000386",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.002685342200949672
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0001,
+          "Gorsuch": 0.0005,
+          "Jackson": 0.0003,
+          "Kagan": 0.0001,
+          "Kavanaugh": 0.0001,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0003,
+          "Thomas": 0.0005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002685342200949672,
+    "total": 0.002685342200949672
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:48:04.824672Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 8 forward log identifies the November snapshot, filings, statpack and a generic query for denied 2020s cases. Its calls have outcome-only capture, so their returned contents cannot be verified from the log. The retrieval note identifies other dockets, and the rationale treats December 4 as a future conference. Nothing points to advance knowledge of the December 7 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 4 entry set the December 4 conference. The next entry, on December 7, reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court would deny certiorari on the orders following the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The October 22 state-respondent waiver was followed by distribution and denial. The docket records no call for a response. The November 4 distribution is the only one in the docket. The resolved outcome records distribution_count = 1.",
+        "claim": "The Court would proceed without a response request or another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket contains no invitation to the Solicitor General, and the outcome records no CVSG date.",
+        "claim": "The Court would issue no invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial left the proposed scope of review untested.",
+        "claim": "If granted, review would be limited to the viability of the \u00a7 1983 due-process claim.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The disposition entry says only \u201cPetition DENIED.\u201d The outcome records no noted dissent and the docket lists no accompanying statement.",
+        "claim": "The denial entry would carry no dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261108T010928Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:48:04.824672Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

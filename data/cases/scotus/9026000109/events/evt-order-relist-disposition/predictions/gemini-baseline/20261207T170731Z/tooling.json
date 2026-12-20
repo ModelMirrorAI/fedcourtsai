@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000109",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned record/related/26-96.json immediately surfaced that the Solicitor General is petitioning in lockstep in vided companion case No. 26-96.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md band, relist, and amicus tables.",
+    "Forward-mode access to justice.gov allowed reading the Solicitor General's Reply Brief in No. 26-96, which directly explained the January 3, 2027 NDAA hold option.",
+    "fedcourts query --docket-number quickly verified consolidation dispositions across recent paired SG and private-intervenor companion petitions."
+  ],
+  "gaps": [
+    "Provisioning the companion vided petition's filings (here, the SG's petition and reply brief in No. 26-96) alongside record/related/26-96.json would benefit replay cells that cannot fetch justice.gov.",
+    "CourtListener had opinion metadata/snippets for the April 2026 Ninth Circuit en banc order (173 F.4th 1012) but lacked full opinion bodies for read_document, while appendix.txt hit the 150,000-character truncation cap midway through the en banc dissents."
+  ],
+  "notes": "Clean provisioning across snapshot, context, related vided docket, and five cert-stage filings."
+}

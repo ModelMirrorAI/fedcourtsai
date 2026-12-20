@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500260",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "fedcourts statpack-at cleanly reconstructed the historical sal-v4 statpack build (7bcde3b105cb) matching the candidates' 20261029T160941Z run_id after the repo's committed statpack had advanced to sal-v10.",
+    "Provisioned full-text Brief in Opposition and Reply Brief alongside petition.txt and appendices in record/documents/ allowed direct verification of every doctrinal, split, and vehicle claim without external retrieval."
+  ],
+  "gaps": [],
+  "notes": "Passing --out-dir inside the project temp directory (/home/runner/.gemini/tmp/fedcourtsai/statpack-at/...) works smoothly for statpack-at inspection when read_file restricts reads outside the workspace and project temp directory."
+}

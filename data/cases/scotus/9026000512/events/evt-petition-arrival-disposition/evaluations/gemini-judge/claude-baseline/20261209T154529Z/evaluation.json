@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "Routine, jurisdictionally flawed state criminal interlocutory cert petition seeking pre-sentence review after the Arizona Court of Appeals dismissed for lack of state appellate jurisdiction and the petitioner remained outside the country under a bench warrant. Misframes its lead question around 28 U.S.C. \u00a7 2241 federal habeas on direct review from state court, presents no split of authority, drew zero amici and a state waiver, and was denied at first conference without dissent."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9904745938335722,
+  "case_id": "scotus/9026000512",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.002599559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002599559999143361,
+    "total": 0.002599559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:56:41.755849Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-10-17, 51 days before the 2026-12-07 denial, with 100% tool-result capture coverage (10/10 calls). All calls were local reads of the prompt, schemas, committed statpack, and provisioned arrival inputs; no external retrieval occurred and the case was genuinely unresolved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.96,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The 2026-12-07 docket snapshot shows Arizona filed a waiver of right to respond on Oct 21, 2026, followed by denial on Dec 7, 2026 after the Dec 4, 2026 Conference (outcome.json actual_disposition 'denied').",
+        "claim": "The Court will deny certiorari at the petition's first conference, most likely after Arizona waives or files a short brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1; the 2026-12-07 snapshot shows a single Nov 4, 2026 distribution for the Dec 4, 2026 Conference and immediate denial on Dec 7, 2026 with no relist.",
+        "claim": "The petition will be distributed once for conference in roughly late November or December 2026 and will not be relisted.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null and no CVSG entry appears on the docket.",
+        "claim": "The Court will not call for the Solicitor General's views (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and the 2026-12-07 snapshot records a bare 'Petition DENIED.' order.",
+        "claim": "There will be no noted dissent and no statement respecting the denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Explicitly conditional on certiorari being granted; untested because the Court issued a bare one-line denial.",
+        "claim": "Conditional on any grant, the Court would take a reformulated version of Question Presented 1 rather than the 28 U.S.C. \u00a7 2241 framing or state-law Question Presented 2, with roughly a one-in-four conditional share for summary vacatur.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:56:41.755849Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

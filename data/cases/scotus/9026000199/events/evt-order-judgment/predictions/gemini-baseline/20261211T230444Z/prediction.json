@@ -1,0 +1,157 @@
+{
+  "big_case_rationale": "Major constitutional sequel to FCC v. Consumers' Research and Trump v. Slaughter determining whether federal agencies may rely on private self-regulatory bodies like HISA (and by analogy FINRA and NFA) to investigate and enforce federal law.",
+  "big_case_score": 0.78,
+  "case_id": "scotus/9026000199",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.045,
+        "Barrett": 0.145,
+        "Gorsuch": 0.07,
+        "Jackson": 0.075,
+        "Kagan": 0.185,
+        "Kavanaugh": 0.175,
+        "Roberts": 0.17,
+        "Sotomayor": 0.08,
+        "Thomas": 0.04,
+        "per-curiam": 0.015
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.26,
+        "Barrett": 0.19,
+        "Gorsuch": 0.46,
+        "Jackson": 0.26,
+        "Kagan": 0.11,
+        "Kavanaugh": 0.2,
+        "Roberts": 0.03,
+        "Sotomayor": 0.14,
+        "Thomas": 0.44
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.84
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 2,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 6,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": [
+      "26-201"
+    ]
+  },
+  "created_at": "2026-12-11T23:21:30.771718Z",
+  "engine": "gemini",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "reversed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.84,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ad5fae7b9c2f3954508dd10ccb3f98ab221c116deafc4ea9ed8afb84aad44d81",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:21:30.771718Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Applying Sunshine Anthracite Coal Co. v. Adkins and FCC v. Consumers' Research, the majority holds that HISA's enforcement provisions satisfy the private-nondelegation doctrine because the Authority functions subordinately to the FTC's pervasive authority and surveillance: administrative sanctions are subject to two-tier de novo review and stay power by an ALJ and the FTC under 15 U.S.C. 3058, and the FTC's plenary rulemaking authority under 15 U.S.C. 3053(e) to abrogate, add to, and modify Authority rules empowers the Commission to direct, condition, or require pre-approval for investigative, subpoena, and civil-action enforcement activities, rejecting the Fifth Circuit's reliance on Whitman v. American Trucking Associations to demand statutory ex ante agency sign-off on each individual enforcement action."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority confines its holding to the facial posture under United States v. Salerno, upholding HISA's enforcement scheme on its face because the FTC's statutory oversight and Section 3053(e) rulemaking power supply constitutional applications across the Act's core disciplinary enforcement regime, while expressly leaving open as-applied challenges to particular coercive enforcement actions\u2014such as standalone federal-court civil suits under 15 U.S.C. 3054(j), investigative subpoenas or searches, or un-stayed provisional suspensions\u2014rather than announcing a categorical rule immunizing all private enforcement actions whenever an agency holds unexercised general rulemaking authority."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

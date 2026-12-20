@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000674",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener search",
+    "courtlistener read_document",
+    "courtlistener search_document"
+  ],
+  "helpful": [
+    "Provisioned petition.txt included the full Fifth Circuit opinion, district court opinion, prior remand, en banc denial order, and municipal ordinance, providing complete lower-court context despite respondent's waiver.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md cuts.",
+    "CourtListener read_document had the full text of the August 2026 Sixth Circuit opinion in O'Connor v. Eubanks (189 F.4th 527), allowing direct verification of petitioners' claimed circuit split."
+  ],
+  "gaps": [
+    "fedcourts query does not offer a counsel/attorney filter flag on the CLI to quickly pull prior cert grant/denial rates for repeat public-interest counsel (e.g., Texas Public Policy Foundation attorneys).",
+    "CourtListener lacked full text for recently ingested Fifth and Third Circuit reporters (154 F.4th 345 and 45 F.4th 662), though snippets and the petition appendix covered their holdings."
+  ],
+  "notes": "Clean forward cert-stage provisioning; all base-rate anchors and petition appendices were readable and consistent."
+}

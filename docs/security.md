@@ -38,7 +38,7 @@ jail (the dev App's unattended merges), the writer jail (the data App), or
   `run-evaluate`; no job that runs an agent names it), the reviewed-PR openers (`run-backtest`'s publish job
   and `run-analytics`'s alignment-fit-publish job),
   the PR openers that merge their own PRs unattended (`run-analytics`'s
-  big-cases, public-updates, metrics-refresh and qp-topic-publish jobs — the
+  big-cases, contest-forecast, public-updates, metrics-refresh and qp-topic-publish jobs — the
   last leaving a side-coding batch for review — and `summarize`'s publish job),
   `sync-staging`, and the promotion train (`promotion-prep`'s `write` job),
   which cuts each frozen `promote/<date>` candidate, opens its PR and merges
@@ -98,11 +98,12 @@ also on `corpus-write`, for the corpus writer jobs that bind it. Each workflow m
 | `run-pull` | data | contents | commit facts to `main`; publish the verdict/frontier JSONs to `ops-metrics`. Its one issue write — the failure-only run-log issue — must trigger nothing and so rides the ambient token, never this one |
 | `run-seed` | data | contents (walker steps; the order-vote, OCR and opinion-record sweeps' writers); none at all on any sweep's projection and parse jobs; ambient issues + actions:read (guard) | commit historical facts to `main`; publish the verdict; the guard raises the `pipeline-health` issue on the ambient token. The daily window's sweeps also read stored live snapshots from the content store (the merits-judgment, response-signal and decision-record sweeps) and fill index columns from them; nothing parsed leaves the job but the response-signal and decision-record sweeps' ledger line and per-row report in the run summary |
 | `promotion-record` (write job only) | data | contents | on a staging→main promotion merge only (a no-secret, read-only `classify` job decides that first): push the annotated `promotion/` and `prereg/` tags and the one-parent record commit that fills the placeholders the merge added and stamps its pending registrations. The job runs up to three attempts. In each, the plan, the tags, the apply, the commit, the jail and a validation of the jailed SHA run holding no write credential; only then is a token minted, and only that attempt's push and revoke steps read it, the push refusing one that is not the data App's. The push never re-plans: where `main` advanced it records the rejection, the attempt's token is revoked, and the next attempt prepares again from a fresh fetch holding no credential, running `write.sh` from the newly fetched main tip — the same trust the data App already places in main. Every token still live after the last attempt is revoked before the job ends, and the check that main holds no pending registration runs in the report job, so no repo code runs in the write job while a write token is live. The step split is a least-exposure ordering within one job, not a credential boundary: the planner's code is main's own reviewed code, and a hostile planner would need a job boundary to be contained. A tag push never replaces one, the commit is pushed with a lease on the base it was jailed against, and every push blanks any ambient header and runs no hook. The failure issue and the PR comment ride the ambient token in a separate job |
-| `run-repair` | data | contents (the corpus, re-grade, vote, application back-fill, decision-record, opinion-record and document jobs); none at all on the selector-validation, `handoff-projection`, `handoff-parse` and `documents-dry-run` jobs | commit one dispatched maintenance pass's corpus and/or ledger writes to `main`; publish the verdict. Every pass that fetches and parses the Court's content (`opinion-votes`, `order-votes`, `application-backfill`, `opinion-record`, `ocr-recovery`, `recut`, `document-backfill`) runs as a credential split: a read-only projection job, a parse job holding **no** credential (no environment, no `id-token`, no secret), and on an apply only a writer job that re-validates the parse's plan whole and applies it, fetching nothing; the re-cut's dry run reads its plan in `documents-dry-run`, which holds the read-only session alone and writes nothing. The vote writer holds the App token and nothing else — no AWS role and no `id-token` — and mints it only after the planned stamps are applied; the application back-fill, opinion-record and document (OCR recovery, re-cut and document back-fill) writers take the read-write role, pull, apply and push, and mint the App token only after the push, for a commit step that blanks the AWS session's variables and asserts it. The corpus job's dry run holds the read-only session and no App token, and pushes nothing; its apply holds the read-write role and the App token. The decision-record job is one job (it fetches nothing and parses only private stored snapshots): its dry run holds the read-only session, its apply the read-write one, and its commit step blanks and asserts the AWS session's variables. In every job here that holds `id-token: write`, each step can mint a token for every role its environment is trusted by — both corpus roles under `corpus-write` (the corpus, application back-fill, decision-record, opinion-record and document jobs), and under `prod` (`handoff-projection`, `documents-dry-run`) the read-only role alone, since the read-write role's trust names `corpus-write` only (*`corpus-write` holds the production read-write role* below) — the runner injects the OIDC request pair into every step after the step's own `env:`, so a step env cannot blank it and only a job boundary removes it; the validation, `handoff-parse`, vote-writer and re-grade jobs hold no `id-token` |
+| `run-repair` | data | contents (the corpus, re-grade, vote, application back-fill, decision-record, opinion-record and document jobs); none at all on the selector-validation, `handoff-projection`, `handoff-lend`, `handoff-parse` and `documents-dry-run` jobs | commit one dispatched maintenance pass's corpus and/or ledger writes to `main`; publish the verdict. Every pass that fetches and parses the Court's content (`opinion-votes`, `order-votes`, `application-backfill`, `opinion-record`, `ocr-recovery`, `recut`, `document-backfill`) runs as a credential split: a read-only projection job, a parse job holding **no** credential (no environment, no `id-token`, no secret), and on an apply only a writer job that re-validates the parse's plan whole and applies it, fetching nothing; the re-cut's dry run reads its plan in `documents-dry-run`, which holds the read-only session alone and writes nothing. The vote writer holds the App token and nothing else — no AWS role and no `id-token` — and mints it only after the planned stamps are applied; the application back-fill, opinion-record and document (OCR recovery, re-cut and document back-fill) writers take the read-write role, pull, apply and push, and mint the App token only after the push, for a commit step that blanks the AWS session's variables and asserts it. The corpus job's dry run holds the read-only session and no App token, and pushes nothing; its apply holds the read-write role and the App token. The decision-record job is one job (it fetches nothing and parses only private stored snapshots): its dry run holds the read-only session, its apply the read-write one, and its commit step blanks and asserts the AWS session's variables. In every job here that holds `id-token: write`, each step can mint a token for every role its environment is trusted by — both corpus roles under `corpus-write` (the corpus, application back-fill, decision-record, opinion-record and document jobs), and under `prod` (`handoff-projection`, `documents-dry-run`) the read-only role alone, since the read-write role's trust names `corpus-write` only (*`corpus-write` holds the production read-write role* below) — the runner injects the OIDC request pair into every step after the step's own `env:`, so a step env cannot blank it and only a job boundary removes it; the validation, `handoff-lend`, `handoff-parse`, vote-writer and re-grade jobs hold no `id-token` |
 | `run-predict`, `run-evaluate` (`collect` job only) | dev | contents, pull-requests | the cell jobs name no App credential: a Claude cell's action gets the job's own token, capped at `contents: read` by the cell job's permissions, and the codex and gemini cells get none. The workflow commits, and `collect` merges its run PR once the required checks pass with a second workflow token minted for that step alone. The engine watchdog that brackets every engine step holds no token: it reports only on the runner, through the cell's own tail |
 | `run-backtest` (publish job only) | dev | contents, pull-requests | open the reviewed back-test PR. The replay job holds no App credential: it hands the arm's one report, and the run's pooled-record file where a model ran, to the publish job as a one-day artifact, and the publish job, which runs no engine and assumes no role, derives both paths for itself from the dispatch and the run id (`fedcourts backtest-handoff-plan`), checks that the hand-off holds those regular files alone, that the record file is new, that a comparison report and the record are what the run's mode writes (`fedcourts backtest-handoff-check`: rows of names and numbers, one run, the mode's arms and predictors), that the tree differs from the commit there alone, and scans the change and the PR prose for secrets, all before it mints. A merits replay also uploads its cells' scanned forecasts as the 30-day `merits-forecasts` artifact from the replay job itself, on the runtime token, with no App credential (SECURITY.md states that artifact's gate and residuals). The `cadence` guard holds no App token either, only an ambient `actions: read` over this workflow's own run history, for the overlap check that keeps a fortnight from replaying behind a run still going |
 | `run-analytics` (metrics-refresh job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** metrics-refresh PR, whose diff the required `paths` check bounds independently (`assert-refresh-paths`: the artifacts the refresh regenerates, written, nothing else — `metrics/README.md` is outside it); the read-only analysis modes hold no write token. Minted on `main`-branch (prod-bound) runs only — a staging rehearsal fences the mint, identity and refresh-PR steps and publishes nothing |
 | `run-analytics` (big-cases job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** big-case-board PR — one of the PR openers in this repo not reviewed by a human (with the public-updates, metrics-refresh, qp-topic-publish and summarize rows), which is why its diff is bounded independently by the required `paths` check (`assert-board-paths`: the board's two files, written, nothing else). The job assumes no role and holds no `id-token`: it reads the committed ledger and nothing else. Minted on `main`-branch (prod-bound) runs only, on the same terms as the row above |
+| `run-analytics` (contest-forecast job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** contest-forecast PR, whose diff is bounded independently by the required `paths` check (`assert-contest-paths`: a written `data/contest/<contest>/contest-forecast.json` or `contest-reconciliations.json` and nothing else). The job assumes no role and holds no `id-token`: it reads the committed ledger and config, and the reconciliations file the `contest-reconcile` job handed off, which it holds to the jail, the schema and the secret scan before use. The reconcile job holds no App token. Minted on `main`-branch (prod-bound) runs only, on the same terms as the row above |
 | `run-analytics` (public-updates job only) | dev | contents, pull-requests | open and, once its required checks pass, merge the **unattended** update-history PR, whose diff the required `paths` check bounds independently (`assert-update-paths`: added `metrics/updates/<YYYY-Www>.md` files, nothing else). The job assumes no role, holds no `id-token` and does not bind `website`: it reads the committed ledger and nothing else. Minted on `main`-branch (prod-bound) runs only, on the same terms as the rows above |
 | `run-analytics` (qp-topic-publish job only) | dev | contents, pull-requests | open the qp-topic labels PR (on the side-coding frame, the side-codes PR on `merits-alignment/side-codes`), or a spend-record PR, and merge it once its required checks pass — **unattended**, except a PR carrying side codes, which has no reference gate and waits for the maintainer; the required `paths` check bounds each branch's diff independently (`assert-label-paths`: the frame's labels file, written, and spend records, added) — from a job that runs no agent and takes only the measured labels file, the measured block and the run's spend record from `qp-topic-label`, as a one-day artifact: the labels and the block once the gate has passed, the spend record on any outcome it was written on — a refused or incomplete run hands off the record (and a refused run its block) alone, and the job re-validates the record, holds it to this run's id and frame, and scans every handed-off file before it mints. The mint is fenced to `main`-branch (prod-bound) runs, so a rehearsal exercises the hand-off and publishes nothing. The labeling job itself holds no App token on any ref — the agent step is passed the job's own ambient token as `github_token` (the action requires one, and its OIDC fallback would mint an App installation token defaulting to contents/issues/pull-requests *write*), capped at `contents: read` by the job's permissions block |
 | `run-analytics` (alignment-fit-publish job only) | dev | contents, pull-requests | open or update the reviewed frozen-fit PR on `merits-alignment/fits` (never auto-merged), after `assert-alignment-fits` holds the handed-off file to adding one Term to `main`'s. The job assumes no role and holds no `id-token`; the fit job that computed the file holds the read-only role and no App token. Minted on `main`-branch (prod-bound) runs only |
@@ -389,7 +390,7 @@ this policy.
     runs — and fails — only on a PR to `main` whose head
     is not a same-repo `staging` or non-feature lane, so a feature PR
     cannot ride around the promotion path by mistake. The big-case board, the
-    weekly update history, the metrics refresh, the case summaries and the
+    contest forecast, the weekly update history, the metrics refresh, the case summaries and the
     labeling branches merge unattended behind the `paths` jail below; the
     back-tests, the salience replay and the frozen fit are reviewed, as is a
     side-coding batch. One reviewed lane is not a
@@ -441,7 +442,10 @@ this policy.
     other unattended lanes' jails: `run-analytics`'s daily `big-cases` job opens
     its board PR on the `metrics/big-cases` branch, and there `paths` runs
     `fedcourts assert-board-paths`, which admits writes of
-    `metrics/big-cases.{json,md}` and nothing else; its weekly `public-updates`
+    `metrics/big-cases.{json,md}` and nothing else; its twice-daily
+    `contest-forecast` job opens its PR on the `contest/forecast` branch, and
+    there `paths` runs `fedcourts assert-contest-paths`, which admits writes of
+    `data/contest/<contest>/contest-forecast.json` and `contest-reconciliations.json` and nothing else; its weekly `public-updates`
     job opens its PR on the `metrics/public-updates` branch, and there `paths`
     runs `fedcourts assert-update-paths`, which admits added
     `metrics/updates/<YYYY-Www>.md` files and nothing else; the weekly
@@ -523,7 +527,7 @@ this policy.
   never the maintainer's, so the rule would not block its approval either way;
   it stays off for the hand promotions. **Bypass**, each scoped to what it lands:
   - the **dev App**, for pull requests only — the unattended lanes
-    (`collect`, the big-case board, the weekly update history, the metrics
+    (`collect`, the big-case board, the contest forecast, the weekly update history, the metrics
     refresh, the case summaries and the labeling runs) land without a human, still bound by
     `main: require PR`'s checks and the `paths` jail, because that ruleset
     does not list it. They land by the job's own merge call
@@ -748,16 +752,16 @@ this policy.
 
 ## Repository merge settings
 
-Settings → General → Pull Requests. Six lanes ask GitHub to merge a PR when the
+Settings → General → Pull Requests. Seven lanes ask GitHub to merge a PR when the
 required checks pass — the predict and evaluate `collect` jobs, one PR per run,
-`run-analytics`'s daily big-case board, its weekly update history, its metrics
+`run-analytics`'s daily big-case board, its contest forecast, its weekly update history, its metrics
 refresh and its topic-label publish, and `summarize`'s publish job; `sync-staging`
 arms the same auto-merge on its sync PR. These settings are what let that
 happen and keep the branch list clean. To reproduce the repo (or use it as a template), set:
 
 | Setting | Value | Why |
 |---------|-------|-----|
-| **Allow auto-merge** | **on** | The `collect`, `big-cases`, `public-updates`, `metrics-refresh` and `qp-topic-publish` jobs and `summarize`'s `publish` job each run `gh pr merge --auto --merge` before merging the PR themselves, so a PR their own merge gives up on (a slow check, a refusal) still lands the moment the maintainer approves it; `sync-staging` arms it on the sync PR. With it off that call errors and each degrades gracefully (log a warning and carry on); the jobs' own merge does not depend on it. |
+| **Allow auto-merge** | **on** | The `collect`, `big-cases`, `contest-forecast`, `public-updates`, `metrics-refresh` and `qp-topic-publish` jobs and `summarize`'s `publish` job each run `gh pr merge --auto --merge` before merging the PR themselves, so a PR their own merge gives up on (a slow check, a refusal) still lands the moment the maintainer approves it; `sync-staging` arms it on the sync PR. With it off that call errors and each degrades gracefully (log a warning and carry on); the jobs' own merge does not depend on it. |
 | **Allow squash merging** | **off** | No lane squashes. A data-run PR lands as a merge commit whose subject is the PR's title and number when its job or the armed auto-merge lands it (`scripts/merge-when-green.sh`, and the same subject on the auto-merge arm), so `main`'s first-parent log reads one line per run and carries the auto-released mark the review hold counts its daily cap from. A hand merge — a reviewed lane's PR, and a data PR whose own merge gave up or that carried an open PR's content — takes the default subject the next row sets to the same title. |
 | **Default merge commit message** | **Pull request title** | A hand-merged PR's merge commit takes `<title> (#N)` as its subject, the subject the jobs' own merges set. With the platform's `Merge pull request #N from <branch>` instead, an auto-released round merged by hand keeps its mark only on the branch commit beneath, dated when it was built rather than when it landed, so a PR that waited a day under review drops out of the review hold's daily count. |
 | **Automatically delete head branches** | **on** | A new `predict/run-<id>` branch is pushed every run; without this they accumulate. (It cannot touch `main`: GitHub skips the default branch, and `main: protect history` refuses deletion from anyone.) |
@@ -775,7 +779,8 @@ on the ruleset that requires them (above), so the checks bind; it bypasses only
 the approval requirement. A bounded diff is what makes merging unattended safe, and the `paths`
 check carries one per lane: the append-only `data/` jail for agent output, and
 `assert-board-paths` — the board's two files, written, nothing else — for the
-big-case board, and `assert-update-paths` — added week files under
+big-case board, `assert-contest-paths` — a contest's forecast and its
+reconciliations, written, nothing else — for the contest forecast, and `assert-update-paths` — added week files under
 `metrics/updates/`, nothing else — for the weekly update history. The
 reviewed record-fill lane gets the same treatment from `assert-record-fill`:
 in-place fills of the freeze-record placeholders the base already holds,
@@ -881,10 +886,10 @@ the few names the writer jobs read: *`corpus-write` holds the production
 read-write role* below) — the dev and data Apps'
 credentials (the engine keys have per-environment twins on `staging`,
 recorded where those holders are described, and `staging` also still holds the
-unused `fedcourtsai-staging` App pair until an admin deletes it), the
-Codex/OpenAI key, the three OpenAI federation variables where the environment
-federates its Codex cells (provider, service account and audience: *Codex
-cells sign in by workload identity federation* below), the Gemini API key,
+unused `fedcourtsai-staging` App pair until an admin deletes it), the three
+OpenAI federation variables (provider, service account and audience, on
+`staging` too: *Codex cells sign in by workload identity federation* below),
+the Gemini API key,
 the four Anthropic federation
 variables (rule, organization, service account and workspace, on `staging`
 too: *Claude cells sign in by workload identity federation* below),
@@ -892,6 +897,9 @@ the CourtListener API token (used by pull's ingestion; by the opinion
 enrichment — the dispatched enrich job's step and, step-scoped, the live job's
 awaiting-grading enrichment step and its decision-below fill step, the only two
 steps of that job holding it; by
+`run-repair`'s `handoff-lend` job, step-scoped to the step that reads the
+link source for the document back-fill's link-source mode, in a job that
+assumes no cloud role, mints no App token and fetches no filing; by
 `run-analytics`'s order-scan job, step-scoped to its scan step, in a job that
 assumes no cloud role and mints no App token; by its appeal-sample job,
 step-scoped to its sample step, in a job that likewise assumes no role and
@@ -1030,11 +1038,10 @@ promotion gate's `contexts` stage checks the environment
 time): it exists, its required reviewers are exactly the approver — no other
 user, no team — its branch policy admits exactly `main`, it holds no secret,
 and its variables are among the three above. The stage runs by hand with an
-admin-read token: after any settings change, and on a promotion its
-`contexts-due` verdict marks *due* because it changes the approver
+admin-read token, as an optional one-off read; a promotion's
+`contexts-due` line names a batch that changes the approver
 (`config/corpus-check.yaml` or `corpus_check.py`) or the check itself
-(*Promotion* in [pipeline.md](pipeline.md) says when a *due* verdict can be
-skipped). The lane's plan job reads the environment too, with its
+(*Promotion* in [pipeline.md](pipeline.md) says what the stage judges). The lane's plan job reads the environment too, with its
 `actions: read` grant, and plans nothing while the reviewer or the policy is
 missing; it cannot see secrets or variables, so the gate is the check that
 holds.
@@ -1077,7 +1084,7 @@ stage checks it whenever it runs (`fedcourtsai.environment_checks`): it
 exists, its branch policy admits exactly `main`, it holds no secret, and its
 variables are among the three — so the stage fails until it is provisioned.
 The promotion carrying the `run-auto` job changes a workflow, so its
-`contexts-due` verdict marks it *due*.
+`contexts-due` line names it.
 The plan job reads its existence and branch policy on every poll, and while
 either is missing routes every request to the approval.
 
@@ -1470,13 +1477,11 @@ real credential is the ambient read-only token that lists and fetches the
 run's own synthetic cell artifacts.
 
 The workflow's three engine scenarios additionally — beyond the role
-variables — hold one engine's credential: the Codex or Gemini API key, chosen
-by expression ternary (or, on the engine-actions-smoke legs and each
-repro-family leg, by the step conditions the legs are partitioned on) so the
-other engine's key never enters the job, or, on a Claude leg, the federated
-sign-in and no secret. A Codex leg in an environment that holds the
-OpenAI federation variables signs in the same way and is passed no key
-(*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
+variables — hold one engine's credential: the Gemini API key, chosen
+by expression ternary (or, on the engine-actions-smoke legs, by the step
+conditions the legs are partitioned on) so the key never enters another
+engine's job, or, on a Claude or a Codex leg, the federated sign-in and no
+secret (*Codex cells sign in by workload identity federation* below). One further job signs in to Claude outside that
 partition: the `qp-labeler-smoke` job, federated under its own resolved
 Claude-only environment, and it is the one agent leg here that runs
 outside the runner-seam scrub — on the labeling lane's own terms, which are
@@ -1495,15 +1500,12 @@ here, since building it is how that lane avoids running the agent's own
 workspace Python. Those tokens are the credential worth a check there: the
 job's own `github.token` is capped at `contents: read` and dies with the job.
 A `gate` dispatch fans one engine-smoke and one engine-actions-smoke leg per
-engine, so a single run reads the Gemini key, mints the Claude
-legs' federated sign-in, and reads the Codex key or, where its environment
-holds the OpenAI federation variables, mints the Codex legs' federated
-sign-in — each confined to its own job — and spends three
+engine, so a single run reads the Gemini key and mints the Claude legs' and
+the Codex legs' federated sign-ins — each confined to its own job — and spends three
 cells plus three boot probes; `offline-gate`, the same suite without either
 family, reads no engine key and spends nothing. An `all` dispatch reads no
 further key — the labeler smoke federates under its Claude-only environment
-and the repro leg holds the OpenAI key, or the federated Codex sign-in where
-its environment holds the OpenAI federation variables, each confined to its
+and the repro leg holds the federated Codex sign-in, each confined to its
 own job — and it
 spends the repro's evaluate cell and the labeler's cents on top;
 `all-offline` reads no engine key. The keys live on
@@ -1590,8 +1592,7 @@ sudo) — accepted for the same reason as in the back-test residual below:
 same-user co-residency is already conceded as a non-boundary, the userns knob
 is a runner-wide relaxation on a throwaway runner, and this job holds only the
 read-only role, one engine credential (the Gemini key, the Claude leg's
-federated sign-in, or the Codex leg's federated sign-in or, in an environment
-that does not federate Codex, its key), and the read-only CourtListener token. Within
+federated sign-in, or the Codex leg's federated sign-in), and the read-only CourtListener token. Within
 a run, the engine credential rides the single cascade step's env,
 alongside the corpus sidecar's step-scoped read-only AWS credentials for the
 cascade's own provisioning reads; the spawned agent sees neither, because the
@@ -1668,8 +1669,9 @@ whatever else the workspace holds, which for these workspaces is nothing (the
 pipeline stores no files or batches there).
 
 **The Claude-only environments.** The labeler (`run-analytics`'
-`qp-topic-label`, and `integration-test`'s `qp-labeler-smoke`) and the
-case-summary `generate` job call Claude with no cloud credential by design: a
+`qp-topic-label`, and `integration-test`'s `qp-labeler-smoke`), the
+case-summary `generate` job and the contest reconciliation (`run-analytics`'
+`contest-reconcile`) call Claude with no cloud credential by design: a
 job that could read the corpus and call the model could send the corpus
 anywhere the model's output reaches. Under `prod` or `staging`, the
 `id-token: write` their exchange needs would let the agent, or anything in the
@@ -1687,7 +1689,7 @@ privileged step is preceded by the `claude-federation` composite's
 `assert-claude-only` mode, which mints a token for a probe audience and fails
 the job unless its `environment` claim is a `claude-` one: an edit that binds
 one of these jobs back to `prod` while it keeps `id-token: write` stops before
-the agent runs. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
+the agent runs or the first model call is made. `tests/test_workflow_auth_gate.py` pins which jobs bind them,
 that they name no secret, and that the tripwire comes first.
 The promotion gate's `contexts` stage checks both environments whenever it
 runs (`fedcourts assert-claude-only-environment`): each exists, its branch
@@ -1697,7 +1699,7 @@ rule and organization identifiers and no variable but the four federation
 identifiers, and no repository or organization secret shares the Anthropic
 key's name. The Console rules are outside its
 read and the maintainer's to keep.
-The summaries call the Messages API directly, so their exchange is the
+The summaries and the contest reconciliation call the Messages API directly, so their exchange is the
 harness's own (`fedcourtsai.claude_auth`): a fresh OIDC token per exchange, an
 access token replaced three minutes before it expires, and each response
 scanned for every access token the run held. The scans over what these jobs
@@ -1734,13 +1736,12 @@ The codex-action steps (`run-predict`'s and `run-evaluate`'s Codex cells, and
 which invoke the action the way the cells do) and the Codex cells the
 repository drives through the bare CLI (the back-test's replays and the
 engine-smoke cascade, below) sign in to the OpenAI API by
-workload identity federation wherever the bound environment holds the three
+workload identity federation, from the bound environment's three
 OpenAI federation **variables**: the workload identity provider, the service
 account and the audience. They are identifiers, not credentials, set on an
-environment and never at repository or organization level. An environment
-that holds none of them leaves its Codex steps on the OpenAI key, so setting
-the variables is the switch and deleting them is the rollback; one that holds
-only some fails the step.
+environment and never at repository or organization level. No workflow reads
+an OpenAI key, so an environment that does not hold all three fails its
+Codex steps at the sign-in.
 
 codex-action never hands the CLI a credential: it starts a localhost proxy
 that adds the credential to each Responses API request. Under federation the
@@ -1753,8 +1754,8 @@ exchanged token never outlives the GitHub token behind it, which is minutes,
 so the proxy's own renewal is what carries a cell that runs for most of an
 hour. The action finds the proxy already announced in its server-info file,
 starts none of its own, and is passed a placeholder where the key would go.
-A proxy that does not start fails the job before the engine step, and a
-federated step never falls back to the key. The proxy reports a refused
+A proxy that does not start fails the job before the engine step: there is
+no key for the step to fall back to. The proxy reports a refused
 exchange as a status code alone, so the failed step then mints one more OIDC
 token, prints the claims a provider and a mapping match on (issuer, audience,
 subject, repository, environment and workflow: identifiers, never the token)
@@ -1763,7 +1764,7 @@ and makes the documented exchange itself to print OpenAI's own error.
 Federation changes how the proxy obtains its credential and nothing in the
 request: the endpoint, model, prompt, config, engine pin and process digest
 are the same, and usage meters to the project of the mapped service account,
-which is the project that environment's key belongs to.
+which is that environment's own OpenAI project.
 
 **Console setup** (an organization owner, OpenAI Platform → *Organization
 settings → Security → Workload Identity Provider*):
@@ -1776,8 +1777,8 @@ settings → Security → Workload Identity Provider*):
 2. A **service account mapping** for `prod` and one for `staging` on that
    provider, and for no other environment (`corpus-check`,
    `corpus-check-auto` and the `claude-` environments must match no mapping),
-   each to a service account of its own in the project that environment's key belongs
-   to (the provider admits one mapping for each service account). Every row
+   each to a service account of its own in that environment's own OpenAI
+   project (the provider admits one mapping for each service account). Every row
    of a mapping must match:
    - `repository_id` equal to `1279067239`, so a renamed or recreated
      repository does not inherit the mapping;
@@ -1800,12 +1801,12 @@ The mapping is held to the environment, and each environment admits only
 its own branches (`staging` also the promotion train's `promote/*`
 candidates), so a PR-branch job matches neither mapping.
 
-**What it changes, and what it does not.** No OpenAI key reaches a federated
+**What it changes, and what it does not.** No OpenAI key reaches a Codex
 step, and the proxy holds no credential that outlives the job. What the proxy
 holds instead is the job's OIDC request credential, on stdin and out of its
 environment, as codex-action passes a key: it runs as the runner user, and
 the agent runs as the separate `codexcell` account, which can call the
-proxy's port (model spend, as on a keyed leg) and cannot read its memory. The job's
+proxy's port (model spend) and cannot read its memory. The job's
 OIDC request pair, the residual SECURITY.md states for every cell job, also
 reaches this mapping: any job that binds the environment and holds
 `id-token: write` (the plan jobs, the Claude and Gemini cells and every
@@ -1824,32 +1825,27 @@ engine-smoke cascade run `codex exec` through the runner seam
 config for them. The same composite starts the same proxy, from the CLI
 `engine-cli` installed, keeps the server-info file in its own directory under
 the runner's temp directory, and reports the proxy's port. The step that runs
-the cells is given that port and an empty key, and the seam points each
+the cells is given that port and no key, and the seam points each
 `codex exec` at the port as a model provider of its own, by command-line
 overrides that carry the provider table codex-action writes and no
 credential; it runs no `codex login`, so no `auth.json` is written, and it
 refuses a cell handed both a port and a key. The proxy's own renewal is what
-carries a replay that runs for hours. These steps read the key only where
-the sign-in step ran and reported that it started nothing; a replay with no
-codex lane, or on the stub, runs no sign-in and reads no key, and the
-back-test's merits scan looks for the OpenAI key on the same report. The
-residual, stated: these cells
+carries a replay that runs for hours. A replay with no codex lane, or on
+the stub, runs no sign-in, and the back-test's merits scan has no OpenAI key
+to look for: an exchanged token a cell dug out is left to its shape and
+entropy rules. The residual, stated: these cells
 run as the runner user, which the proxy does too, so the separate-account
 boundary of the codex-action cells is absent here, as it is for everything
 else in those jobs (*same-user co-residency*, above). A cell that reads the
 proxy's memory carries away the job's OIDC request credential, which every
 step of a job that mints OIDC tokens holds, the cell's own parent process
-among them, and which dies with the job; the key an unfederated
-environment's cell holds does not expire. And any process on the runner can
+among them, and which dies with the job. And any process on the runner can
 call the proxy's port, the back-test's Claude and Gemini cells included:
-that is OpenAI spend on the mapped service account and nothing else, as a
-key in a same-user-readable `auth.json` allows where an environment does not
-federate.
+that is OpenAI spend on the mapped service account and nothing else.
 
-**What still holds the key.** Only an environment that holds no federation
-variables: its Codex steps, codex-action and bare-CLI alike, take the OpenAI
-key. An environment that holds them reads the key nowhere, so the key can be
-removed from it.
+**What holds a key.** No workflow reads one, so no environment needs one. The runner seam
+keeps its key path for a run outside the workflows, where a developer
+supplies a key of their own (*Local iteration* in `docs/cli.md`).
 
 ### Run-time installs are refused in a cell
 
@@ -2153,7 +2149,8 @@ Access mirrors each workflow's role in the pipeline:
 | `run-backtest`                            | read-only     | replay: full index `corpus-pull` + redacted snapshots from the content store |
 | `run-repair` — `handoff-projection` job | read-only | the credential split's first job, for the vote, application back-fill, opinion-record, OCR recovery, re-cut and document back-fill passes: a full index `corpus-pull`, then the pass's public projection (docket numbers, stored serials, recorded listing keys; for the OCR recovery and the re-cut the class walk through the content store and a worklist of case ids, kinds, Court URLs and page counts, the OCR recovery's also carrying each stored row's character count; for the document back-fill the dedupe applied to the runner's copy alone, then the class walk and a worklist of case ids, missing kinds, upstream addresses, Terms and the Court URLs of each case's stored documents) as a one-day artifact; it fetches nothing from the Court |
 | `run-repair` — `documents-dry-run` job | read-only | the re-cut's dry run only: a full index `corpus-pull`, the plan and worklist downloaded by artifact id, and the class walk through the content store that judges each re-cut against the stored text; no lock, no App token, the remote-writes switch off, no push |
-| `run-repair` — `handoff-parse` job | none | every fetch from supremecourt.gov and every parse of what it served: no environment, no `id-token: write`, no secret, and a step asserts the AWS and OIDC variables are absent first; its only output is the dry-run ledger and, on an apply, the plan artifact — for the re-cut, the plan artifact in both modes, its dry-run ledger read by `documents-dry-run`; for the document back-fill, the whole dry-run ledger, with nothing handed on |
+| `run-repair` — `handoff-lend` job | none | the document back-fill's link-source step: no `id-token: write`, no role, no corpus, no App token; binds the environment for the CourtListener token and the account's rate ceilings alone, which reach one step. That step fetches docket JSON from supremecourt.gov and entry JSON from CourtListener and writes the link book (entry dates and texts, document labels, Court addresses), a one-day artifact the parse downloads by id; it fetches no filing and parses no PDF. On a document back-fill worklist naming no link source it reads the worklist and stops, with no token step and no upstream request; on every other split pass every step is skipped, so those dispatches gain one `prod` deployment record and nothing else |
+| `run-repair` — `handoff-parse` job | none | every fetch of a filing from supremecourt.gov and every parse of what it served (the lend job reads docket JSON there too, and no filing): no environment, no `id-token: write`, no secret, and a step asserts the AWS and OIDC variables are absent first; its only output is the dry-run ledger and, on an apply, the plan artifact — for the re-cut, the plan artifact in both modes, its dry-run ledger read by `documents-dry-run`; for the document back-fill, the whole dry-run ledger, with nothing handed on |
 | `run-repair` — votes writer | none | on an apply only: re-validates the plan against the ledger and stamps `outcome.json`; no corpus, no role, no `id-token` — the data App token pushes the commit |
 | `run-seed` — `order-votes-projection`, `order-votes-parse`, `order-votes` jobs | read-only, none, none | the order-list vote sweep: the same three-job split as run-repair's `order-votes` pass on the daily window — a projection job with the read-only role (a full index `corpus-pull`, then each population case's docket number), a parse job holding no credential (no environment, no `id-token`, no secret, and the same AWS/OIDC guard), and a writer holding only the data App token, minted after the planned stamps are applied |
 | `run-seed` — `opinion-record-projection`, `opinion-record-parse`, `opinion-record` jobs | read-only, none, read-write | the opinion-record sweep: the same three-job split as run-repair's `opinion-record` pass on the daily window, over the current and previous Term — a projection job with the read-only role (the record's listing keys), a parse job holding no credential (the same AWS/OIDC guard) that reads at most the window's slice of documents, and a writer under `corpus-write` that pulls fresh, re-validates, stores each writing's text in the content store and inserts, pushes the blob, and mints the data App token only after the push |
@@ -2166,6 +2163,8 @@ Access mirrors each workflow's role in the pipeline:
 | `run-analytics` — qp-topic-extract        | read-only     | the labeler's extract (full `corpus-pull`), handed to the labeling job as an artifact |
 | `run-analytics` — tool-usage              | none          | rolls up the committed `data/` retrieval logs — no corpus, no network, so it binds no environment and assumes no role |
 | `run-analytics` — big-cases               | none          | rolls the committed `data/` predictions into the big-case board — no corpus, no network, no `id-token`. It binds the branch-resolved environment (unlike tool-usage) because it publishes, and mints the PR token there; it assumes no role |
+| `run-analytics` — contest-forecast        | none          | combines the committed `data/` merits predictions into the contest forecast under `config/contest.yaml` — no corpus, no network, no `id-token`. It binds the branch-resolved environment because it publishes, and mints the PR token there; it assumes no role |
+| `run-analytics` — contest-reconcile       | none          | reads committed `data/` forecasts against `config/contest.yaml`'s questions, one tool-less Messages API request each: no corpus, no agent, no App token. It assumes no role, and its `id-token: write` serves the Claude sign-in under the Claude-only environment, whose subject no AWS role trusts; steps assert before the first call that the AWS variables are absent and that a token it mints names a `claude-` environment |
 | `run-analytics` — public-updates          | none          | adds the committed `data/` ledger's missing weeks to the update history — no corpus, no network, no `id-token`. It binds the branch-resolved environment, never `website`, because it publishes, and mints the PR token there; it assumes no role |
 | `run-analytics` — order-scan              | none          | reads CourtListener's REST API only — no corpus, no `id-token`, no App token. It binds the branch-resolved environment for the CourtListener token, scoped to its scan step. Its runtime token adds `actions: read`, to fetch the previous run's report artifact the scan resumes |
 | `run-analytics` — appeal-sample           | none          | reads CourtListener's docket search, dockets and docket entries only — no corpus, no `id-token`, no App token. It binds the branch-resolved environment for the CourtListener token, scoped to its sample step; its runtime token is `contents: read` alone, and it uploads no artifact |
@@ -2414,12 +2413,11 @@ parent, so the same-user non-boundary above is more direct in this job. A
 merits replay publishes from that same job: the cells' forecasts, scanned by
 a scanner run from the tree the cells held, which that non-boundary is why
 SECURITY.md accepts rather than closes.
-(Codex's API-key auth, where an environment does not federate Codex, adds
-one file to that same non-boundary: the pinned CLI
+(Codex's API-key auth, which only a run outside the workflows uses, writes
+one file: the pinned CLI
 only accepts a key via `codex login`, so the runner seam logs in to a
 run-scoped temp `CODEX_HOME` whose `auth.json` holds codex's own key for the
-rest of the job — same-user readable, like the parent's environment already
-is. A federated lane writes no such file. The temp home is what the seam picks when the caller names none; a caller
+rest of the run. The workflows' federated lanes write no such file. The temp home is what the seam picks when the caller names none; a caller
 that pins `CODEX_HOME` keeps it, and the engine-smoke codex leg does pin it —
 to the workspace `.codex`, because that bare-CLI leg runs codex as the runner
 user, so codex reads the MCP config written there and writes its session

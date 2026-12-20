@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.84,
+    "notes": "The stay would determine whether a military death sentence could be carried out on the scheduled day while Hasan sought civilian habeas review of his Fort Hood court-martial. The stakes for Hasan, the victims and their families were immediate. The unexplained order left the reach of civilian habeas review under Burns unresolved."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000800",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.93,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.01,
+          "Gorsuch": 0.015,
+          "Jackson": 0.08,
+          "Kagan": 0.02,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.08,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-06T15:48:37.504927Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward arrival forecast with captured calls. The dated corpus result and the live web fetch concern 26A785, which was denied December 4. The same corpus call queried linked petition 26-6325, for which the candidate reports no row. The query and forecast show no access to the December 5 order disposing of 26A800 and its linked petition. The application itself identifies the simultaneously filed petition and requests expedited consideration.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The same docket entry denies application 26A800 and immediately adds, \u201cThe petition for a writ of certiorari is denied.\u201d",
+        "claim": "The Court will deny the stay and deny the linked certiorari petition in the same order or alongside it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows a response filed by respondent, and the outcome records response_requested as false.",
+        "claim": "The Court will proceed without a formal response request.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final order expressly says he referred it to the Court.",
+        "claim": "Gorsuch will refer the stay application to the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final amicus count is zero and the disposing entry lists no separate writing.",
+        "claim": "No amicus will file and the likely order will have no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 5 order confirms the date. The docket provides no time of issuance to compare to the scheduled 1 p.m. CST execution.",
+        "claim": "The Court will act on December 5 before or very near the scheduled execution time.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T173438Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:93effb84fe9a7e92cfacd6af8c11b1b43aa2ccf00ff24a8a9286acc4f5c0c022",
+    "label": "proc-v24",
+    "pipeline_sha": "103a4aa272f21ac0b62a47a85c3a8ab4c320356e",
+    "stamped_at": "2026-12-06T15:48:37.504927Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261206T154339Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

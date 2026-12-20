@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281056",
+  "run_id": "20261208T230655Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Full 144-page oral argument transcript (argument-transcript.txt) and deterministic turn/word breakdown (argument-features.json) with zero unmatched turns",
+    "Provisioned related companion-petition snapshots (25-1019.json and 25-1022.json) and combined cert-stage briefs in opposition",
+    "statpack.md strictly-prior grant-Term merits table (with pre-guard excluded counts) and per-Justice complete-lineup vote tables",
+    "CourtListener oral-argument search for mapping all six argued cases in the December 2026 sitting"
+  ],
+  "gaps": [
+    "In multi-respondent Rule 12.6 dockets where nominal respondents (here, the State of Arizona and the United States) file merits briefs supporting reversal in whole or in part on the petitioner's briefing schedule, the single-slot merits-brief-respondent/merits-reply-respondent selector captures the respondent-supporting-reversal briefs and omits the opposing plaintiff-respondents' later merits briefs (Oct. 13, 2026) as well as the United States' party-respondent merits brief (which does not match merits-amicus-united-states.txt).",
+    "CourtListener shadow-docket cluster 11116720 (24A164, 145 S. Ct. 108) carries an empty lead-opinion text stub and 24A407 (Beals) was unindexed in opinion search, requiring open-web search to verify the noted dissents on the two 2024 interim stay orders."
+  ],
+  "notes": "No blockers; oral argument transcript, combined BIOs, and petitioner's reply brief provided complete coverage of the opposing respondents' and Solicitor General's merits arguments despite the Rule 12.6 respondent-slot collision."
+}

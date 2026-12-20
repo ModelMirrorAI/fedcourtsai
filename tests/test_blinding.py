@@ -297,6 +297,7 @@ def _forbidden_terms() -> list[str]:
     terms: set[str] = {
         *ENGINE_TERMS,
         *CELL_ACCOUNT_TERMS,
+        *blinding.VENDOR_TOOL_TERMS,
         *DEFAULT_MODELS.values(),
         *MODEL_RATES,
     }
@@ -394,7 +395,7 @@ def test_a_model_whose_name_extends_another_priced_model_is_scrubbed_whole() -> 
 def test_every_engine_default_model_is_scrubbed_whole() -> None:
     """The model each engine runs today is masked as one token.
 
-    A dotted id (``gpt-6.2-astra``) shares its head with an earlier id of the
+    A dotted id (``gpt-6.3-astra``) shares its head with an earlier id of the
     same family (``gpt-6-astra``) without extending it, so the prefix walk
     above does not reach it; this names the live defaults directly.
     """
@@ -470,6 +471,181 @@ def test_a_judge_naming_its_own_cell_account_is_not_counted_as_naming_a_candidat
     assert "codexcell" in blinding._own_identity(CONFIG_ROOT, "codex-judge")
     assert "codexcell" not in blinding._own_identity(CONFIG_ROOT, "claude-judge")
     assert set(blinding.CELL_ACCOUNTS) <= set(ENGINE_TERMS)
+
+
+def test_every_raw_tool_name_spelling_out_a_vendor_is_a_scrub_term() -> None:
+    """A tool named for its vendor names the engine, so the scrub's list follows the vocabulary.
+
+    The vendor's bare name is not a term (it is a party name too), so a raw tool
+    name carrying it has to be listed itself. This walks the raw names the
+    respelling knows, so a new one fails here until it is listed.
+    """
+    vendors = ("google", *ENGINE_TERMS)
+    raw = [
+        name for name in blinding._NEUTRAL_TOOL_CLASSES if any(vendor in name for vendor in vendors)
+    ]
+    assert raw, "no raw tool name spells out a vendor: this guard has nothing to walk"
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    for name in raw:
+        assert blinding.scrub_text(f"`{name}`", pattern) == f"`{blinding.IDENTITY_REDACTION}`", name
+    listed = {name for names in blinding.VENDOR_TOOL_NAMES.values() for name in names}
+    assert listed <= set(blinding._NEUTRAL_TOOL_CLASSES), (
+        "VENDOR_TOOL_NAMES names a tool the respelling does not know"
+    )
+    assert listed <= set(blinding.VENDOR_TOOL_TERMS)
+    assert set(blinding.VENDOR_TOOL_NAMES) <= set(ENGINE_TERMS)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "No web searches (`google_web_search` / `web_fetch`) were attempted.",
+        "Ran three Google Web Search queries.",
+        "google-web-search returned nothing",
+        "Two google_web_searches for the docket number.",
+        "default_api.google_web_search(query=...)",
+    ],
+)
+def test_a_vendor_named_tool_is_scrubbed_in_each_spelling(text: str) -> None:
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    scrubbed = blinding.scrub_text(text, pattern)
+    assert "google" not in scrubbed.lower(), scrubbed
+    assert scrubbed.count(blinding.IDENTITY_REDACTION) == 1, scrubbed
+
+
+@pytest.mark.parametrize(
+    ("raw", "staged"),
+    [
+        ("google_web_search", "web-search"),
+        ("mcp__courtlistener__search", "mcp:courtlistener:search"),
+        ("mcp__codex__search", f"mcp:{blinding.IDENTITY_REDACTION}:search"),
+        ("mcp__websearch__google_web_search", f"mcp:websearch:{blinding.IDENTITY_REDACTION}"),
+        (
+            "mcp__courtlistener__claude-baseline",
+            f"mcp:courtlistener:{blinding.IDENTITY_REDACTION}",
+        ),
+    ],
+)
+def test_a_staged_tool_class_is_read_from_the_raw_name_and_carries_no_term(
+    raw: str, staged: str
+) -> None:
+    """A vendor-named tool keeps its class; an MCP name's own segments are still scrubbed."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    log = {"actor_id": "x", "engine": "x", "calls": [{"tool": raw, "query": "q"}]}
+    masked = blinding.mask_retrieval_log(log, alias="candidate-a", pattern=pattern)
+    assert masked["calls"][0]["tool"] == staged
+
+
+def test_a_judge_naming_its_own_vendor_named_tool_is_not_counted_as_naming_a_candidate() -> None:
+    assert "google_web_search" in blinding._own_identity(CONFIG_ROOT, "gemini-judge")
+    assert "google web searches" in blinding._own_identity(CONFIG_ROOT, "gemini-judge")
+    assert "google_web_search" not in blinding._own_identity(CONFIG_ROOT, "claude-judge")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '"engine": {"provider": "google", "model": "x"}',
+        '\\"engine\\": {\\n    \\"provider\\": \\"google\\",\\n',
+        '\\\\\\"provider\\\\\\": \\\\\\"Google LLC\\\\\\"',
+        "{'provider': 'google'}",
+        '"Provider":"google"',
+        '"model_provider": "google"',
+        '"provider": "google-openai"',
+        '\\"provider\\": \\"goo',
+    ],
+)
+def test_a_serialized_provider_value_is_scrubbed(text: str) -> None:
+    """The vendor under a ``provider`` key is redacted by key, at any escaping depth."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    scrubbed = blinding.scrub_text(text, pattern)
+    assert "goo" not in scrubbed.lower(), scrubbed
+    assert blinding.IDENTITY_REDACTION in scrubbed
+    assert scrubbed.lower().startswith(text.lower().split("goo")[0]), (
+        "the key and its quoting are kept; only the value is replaced"
+    )
+    assert scrubbed.count(blinding.IDENTITY_REDACTION) == 1, scrubbed
+    assert blinding.scrub_text(scrubbed, pattern) == scrubbed, "the scrub is idempotent"
+
+
+def test_a_provider_redaction_is_bounded_and_leaves_an_empty_or_null_value_alone() -> None:
+    """A predictor cannot blank a whole query slice by opening it like a provider value."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    for text in ('"provider": "", "x": "Google LLC"', '"provider": null, "x": "Google LLC"'):
+        assert blinding.scrub_text(text, pattern) == text
+    tail = "cert denied in the case below " * 10
+    scrubbed = blinding.scrub_text(f'provider": "{tail}', pattern)
+    assert scrubbed.endswith(tail[blinding._PROVIDER_VALUE_WIDTH :])
+
+
+def test_a_decoded_provider_key_has_its_string_value_replaced() -> None:
+    """The decoded twin of the serialized shape: key and value are separate strings there."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    scrubbed = blinding.scrub_json(
+        {"engine": {"provider": "google", "Model_Provider": "google", "n": 1, "provider_id": "g"}},
+        pattern,
+    )
+    assert scrubbed == {
+        "engine": {
+            "provider": blinding.IDENTITY_REDACTION,
+            "Model_Provider": blinding.IDENTITY_REDACTION,
+            "n": 1,
+            "provider_id": "g",
+        }
+    }
+    assert blinding.scrub_json({"provider": ""}, pattern) == {"provider": ""}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Sophia v. Google LLC in E.D. Tex.",
+        "Authors Guild v. Google, Inc., 804 F.3d 202",
+        "the provider: Google Workspace for Education",
+        "a health-care provider's duty",
+        '"query": "Google Workspace for Education Terms of Service"',
+    ],
+)
+def test_a_vendor_name_that_is_a_party_name_is_left_alone(text: str) -> None:
+    """The bare name is a party to forecast cases, so only the keyed value is redacted."""
+    pattern = blinding.scrub_pattern(blinding.identity_terms(CONFIG_ROOT))
+    assert blinding.scrub_text(text, pattern) == text
+
+
+def test_a_staged_log_quoting_an_engine_object_and_a_vendor_tool_names_no_vendor(
+    ledger: Path,
+) -> None:
+    """A captured prediction write and the predictor's own tool list stage without the vendor."""
+    source = blinding.latest_prediction_dirs(CasePaths(ledger, COURT, DOCKET).event(EVENT))[
+        "gemini-baseline"
+    ]
+    notes = source / "retrieval.md"
+    write_text(notes, notes.read_text() + "\nNo web searches (`google_web_search`) were run.\n")
+    log_path = source / "retrieval_log.json"
+    log = json.loads(log_path.read_text())
+    written = json.dumps({"engine": {"provider": "google", "model": "m"}}, indent=2)
+    log["calls"][0]["tool"] = "write_file"
+    log["calls"][0]["query"] = json.dumps({"file_path": "prediction.json", "content": written})
+    log["calls"].append(
+        {**log["calls"][0], "tool": "google_web_search", "query": "Sophia v. Google LLC"}
+    )
+    log_path.write_text(json.dumps(log))
+
+    result = _blind(ledger)
+    alias = next(c.alias for c in result.candidates if c.predictor_id == "gemini-baseline")
+    alias_dir = CasePaths(ledger, COURT, DOCKET).blinded_prediction_dir(alias)
+    staged_notes = (alias_dir / "retrieval.md").read_text()
+    staged = json.loads((alias_dir / "retrieval_log.json").read_text())
+    assert f"(`{blinding.IDENTITY_REDACTION}`)" in staged_notes
+    assert "google" not in staged_notes.lower()
+    assert "google" not in staged["calls"][0]["query"].lower()
+    assert f'provider\\": \\"{blinding.IDENTITY_REDACTION}' in staged["calls"][0]["query"]
+    assert staged["calls"][0]["tool"] == "file-write"
+    # The class is read from the raw name: a tool that is itself a scrub term
+    # still stages as its class, and a party name in its query is kept.
+    assert staged["calls"][-1]["tool"] == "web-search"
+    assert staged["calls"][-1]["query"] == "Sophia v. Google LLC"
+    assert "google_web_search" in notes.read_text(), "the committed notes are not rewritten"
 
 
 def test_the_shared_runner_home_path_is_left_alone() -> None:

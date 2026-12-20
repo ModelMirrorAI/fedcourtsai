@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.8360655737704918,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.86,
+    "notes": "Substitution could defeat an $83.3 million defamation judgment against a sitting President because the United States retains immunity for defamation. The certification rule could affect federal employees across changes of administration. The unusual withdrawal and posttrial renewal limit its immediate reach, and the grant decides no constitutional immunity issue."
+  },
+  "brier_score": 0.48999999999999994,
+  "brier_skill_score": -5.778257925515542,
+  "case_id": "scotus/9026000142",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.3,
+        "score": -0.4177100391598433
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.08,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.04,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.04,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.31155733146557923,
+    "total": -0.31155733146557923
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:18:17.379711Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 17 calls in the November 18 forward log were captured. The web request for a denial and rehearing history targeted No. 25-573, an earlier proceeding. The corpus queries also covered the open companion No. 26-141. The rationale distinguishes both from No. 26-142, then listed once. No call or cited event shows this petition\u2019s December 16 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.3,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry distributes the petition for the December 11 conference.",
+        "claim": "The petition will survive the December 4 conference listing and be distributed again.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket shows just one further distribution before disposition, for two in total.",
+        "claim": "Several additional listings are the most likely course.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 16 grant defeats the denial forecast. The order does not explain the Court\u2019s assessment of the vehicle.",
+        "claim": "The Court will ultimately deny review because of the unusual posture and alternative grounds below.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket goes from the United States\u2019 reply through two distributions to the grant. The outcome records no CVSG date.",
+        "claim": "The Court will proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition presents one Westfall Act question. The December 16 entry says \u201cPetition GRANTED.\u201d without qualification, and outcome.json records plenary review.",
+        "claim": "If granted, the Westfall Act question will be taken as presented for plenary review.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261118T010747Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:18:17.379711Z"
+  },
+  "reasoning_quality": 0.67,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

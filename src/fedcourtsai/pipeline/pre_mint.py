@@ -56,6 +56,7 @@ from typing import Any, Literal, Protocol
 
 import httpx
 
+from ..corpus import strip_docket_annotation
 from ..supremecourt import (
     BROWSER_USER_AGENT,
     DeadlineExceeded,
@@ -230,11 +231,17 @@ class DocketPoll:
 def docket_coordinates(
     docket_number: str,
 ) -> tuple[int, int, Literal["cert", "application"]] | None:
-    """``(term, serial, form)`` for a Term-form or application docket number, or ``None``."""
-    application = parse_scotus_application_number(docket_number)
+    """``(term, serial, form)`` for a Term-form or application docket number, or ``None``.
+
+    Read with the Court's ``*** CAPITAL CASE ***`` marking removed: the served
+    ``CaseNumber`` of a capital case carries it, and it is a flag on the case,
+    not part of the number the docket is addressed by.
+    """
+    number = strip_docket_annotation(docket_number)
+    application = parse_scotus_application_number(number)
     if application is not None:
         return application[0], application[1], "application"
-    cert = parse_scotus_docket_number(docket_number)
+    cert = parse_scotus_docket_number(number)
     if cert is not None:
         return cert[0], cert[1], "cert"
     return None
@@ -250,14 +257,17 @@ def poll_docket(
 ) -> DocketPoll:
     """Poll the docket once and say whether ``event_id``'s outcome shows on it.
 
-    ``polled_at`` is when the fetch began, in UTC. ``decided`` carries the outcome
+    ``polled_at`` is when the fetch began, in UTC. The number polled and
+    recorded is ``docket_number`` without the Court's ``*** CAPITAL CASE ***``
+    marking, so the post-run poll, which reads the number from this one's
+    record, addresses the same docket. ``decided`` carries the outcome
     scan's reason; ``unavailable`` names why the poll could not answer. Nothing
     here raises: an unexpected error anywhere in the fetch or the scan reads
     ``unavailable`` with the error's type, because a poll must never be the
     reason a cell is lost.
     """
     polled_at = now()
-    number = docket_number.strip()
+    number = strip_docket_annotation(docket_number).strip()
     state, reason, signals = _read_docket(court, number, event_id, fetcher)
     return DocketPoll(polled_at, number, state, reason, signals)
 

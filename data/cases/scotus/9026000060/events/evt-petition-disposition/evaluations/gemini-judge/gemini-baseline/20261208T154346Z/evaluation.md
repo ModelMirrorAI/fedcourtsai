@@ -1,0 +1,31 @@
+# Evaluation of `gemini-baseline` — `scotus/9026000060` (`evt-petition-disposition`)
+
+## Outcome and Quantitative Accuracy
+
+On December 7, 2026, the Supreme Court denied certiorari in *Daniel Defense, LLC v. Lowy*, No. 26-60, without noted dissent or separate statement (`actual_disposition: "denied"`, `actual_granted: 0`, `noted_dissent_from_denial: false`), following its first post-briefing conference on December 4, 2026 (`signals.distribution_count: 2`, `signals.cvsg_date: null`).
+
+`gemini-baseline` predicted `"denied"` with `P(grant) = 0.35`, earning `correct = 1` and `brier_score = 0.1225`. The cell is a `cert`-stage distribution event whose prediction froze `band: "baseline"` under `sal-v4`; `segment_base_rate`, `brier_skill_score`, and `base_rate_basis` are left null for harness stamping against the stamped segment base rate. Checking the statpack in force when the prediction was placed (`fedcourts statpack-at` build `1c4f550b7b75`, `sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`, rather than the current `sal-v10` committed pack) confirms that `gemini-baseline` read the `sal-v4` `baseline` risk-set table then committed.
+
+## Reasoning Quality (`0.45`)
+
+`gemini-baseline`'s `reasoning.md` follows a sensible anchor-and-adjust structure: it starts from the `sal-v4` `baseline` risk-set base rate, identifies three genuine upward signals on the October 5, 2026 docket (the August 26 call for a response after respondents' initial waiver, the 22-state amicus brief alongside NRA and NSSF filings, and Clement & Murphy representation), and recognizes that cert grants remain discretionary enough to keep `P(grant)` below `0.50`.
+
+Beyond that surface structure, however, the legal and record analysis is quite thin:
+
+1. **Unexamined petition and appendix.** As `retrieval_log.json` confirms, `gemini-baseline` read only `questions-presented.txt` and `2026-10-05.json` and never opened `petition.txt` or its appended Fourth Circuit opinion. Consequently, it labeled the case an "attractive vehicle" and took petitioners' circuit-split framing at face value, missing every substantive vehicle obstacle that ultimately explained the Court's swift denial: the interlocutory Rule 12(b)(1) remand posture with unresolved statutory PLCAA Rule 12(b)(6) defenses pending below, the Fourth Circuit panel majority's explicit alternative holding that the complaints also satisfied *Bennett v. Spear*'s stricter "determinative or coercive effect" test (Pet. App. 32–37), and the panel's reliance on online-purchase allegations to support a pleading-stage inference of marketing exposure (Pet. App. 35–37 & n.11).
+2. **Minor record inaccuracies.** `reasoning.md` names Paul Clement as petitioners' counsel, whereas the October 5 snapshot lists Erin E. Murphy as sole Counsel of Record for petitioners, and it treats the NSSF filing as a filed brief rather than a pending motion for leave to file (granted only on December 7, 2026).
+3. **Unexplained and miscalibrated secondary claims.** `reasoning.md` provides no justification for its secondary `claims` probabilities (`relist-increment: 0.40`, `dissent-from-denial: 0.50`). Assigning `0.40` to `relist-increment` missed the basic docket mechanics of the August 26 call for a response: because the initial August 19 distribution preceded the CFR (which pulled the petition from the Long Conference pending the October 26 BIO), a second distribution entry upon completion of briefing was near-certain even without a post-briefing relist.
+
+## Predicted Reasoning (`0.25`)
+
+`predicted_reasoning.md` is brief, largely conditional, and missed on its two sharpest affirmative commitments:
+
+- **Conditional grant framing (`unresolved`).** Rather than stating an affirmative headline forecast that the Court would deny certiorari, the document opens conditionally ("If certiorari is granted...") and later pairs it with a conditional denial paragraph ("If the Court denies certiorari..."). Because certiorari was denied, its grant-scope discussion went untested.
+- **Relist prediction (`not-borne-out`).** The document commits to the claim that, having been distributed once so far, the petition "is very likely to be relisted at least once before a final disposition is reached." While `distribution_count` incremented mechanically from `1` to `2` when the petition was redistributed on November 10 for the December 4, 2026 conference after post-CFR briefing finished, the Court denied certiorari immediately on December 7, 2026 with zero post-briefing relists.
+- **Expected dissent from denial (`not-borne-out`).** Conditional on the realized denial, the document affirmatively instructs the reader to "expect a dissent from denial (likely from Justices Thomas or Alito)." The December 7 denial order was completely silent (`noted_dissent_from_denial: false`).
+- **Negative procedural calls (`borne-out`).** Its two borne-out claims—that a CVSG was unlikely and that a summary GVR route was highly unlikely—correctly tracked the absence of federal-government or intervening-precedent hooks, but both were low-base-rate negative calls that do not offset the failed relist and dissent-from-denial forecasts or the lack of an unconditional disposition thesis in the forecast document itself.
+
+## Leakage and Big-Case Read
+
+- **Leakage (`not_applicable`, `leakage_suspected: false`).** This was a genuinely open `forward` prediction placed on October 6, 2026, two months prior to the December 7, 2026 denial. All 26 calls in `retrieval_log.json` (`result_capture: "unobserved"`) are local file/shell reads of contract files, schemas, the statpack, and the provisioned `2026-10-05` record, with no external searches, no `data/qp-topics/` access, and no post-cutoff information.
+- **Big-case read (`0.38`).** Independently of `gemini-baseline`'s `0.85` score, this petition carried above-routine stakes and attention (elite advocates, 22 State amici plus NSSF and NRA/SAF, and a CFR on Article III third-party traceability in firearms-marketing tort litigation), but its broader systemic impact at this juncture was constrained by its interlocutory remand posture—with PLCAA statutory immunity still awaiting adjudication below—and its unremarked cert denial.

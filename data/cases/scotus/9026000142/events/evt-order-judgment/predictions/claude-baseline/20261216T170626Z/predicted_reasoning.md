@@ -1,0 +1,13 @@
+# Forecast: United States v. Carroll, No. 26-142 (judgment after the 16 Dec 2026 grant)
+
+**Judgment class.** The Court reverses the Second Circuit's denial of the government's motion to substitute the United States under the Westfall Act and remands. The entry will read "reversed and remanded" (a "vacated and remanded" entry is the main alternative label and the same side of the disturbed line). An outright affirmance is the minority outcome; a DIG or an equally divided Court is conceivable but not live — no recusal is expected.
+
+**Vote.** 6–3: Roberts, Thomas, Alito, Gorsuch, Kavanaugh and Barrett in the majority; Sotomayor, Kagan and Jackson in dissent. The most likely departure from that lineup is Kagan (or Kagan and Sotomayor) joining a narrow textual opinion, giving 7–2 or 8–1.
+
+**Ground.** The Court decides the single question presented on statutory text and structure: in § 2679(d)(2), "at any time before trial" modifies removal from state court, not certification-for-substitution once the case sits in federal court; Lamagno treated removal and substitution as discrete; § 2679(d)(3) shows Congress knew how to write a "before trial" limit for employee petitions; and cases commenced in federal court concededly carry no such limit. The panel's two fallback grounds (the district court's July 2023 deadline / government waiver, and "fairness and equity") are rejected as incompatible with a statutory substitution right, or at most left for the remand in a narrowed form. The Court does not reach presidential immunity; the opinion may note that the statutory ground avoids the constitutional question raised in No. 26-141.
+
+**Breadth.** A general Westfall Act timing rule for all federal employees in removed cases, but no decision on whether the 2019 statements were within the scope of the President's office under D.C. law. That question — and whether Attorney General Garland's 2023 withdrawal was itself effective — goes back to the Second Circuit or district court. The $83.3 million judgment is not itself extinguished by the Court's opinion; it is unsettled pending remand.
+
+**Who writes.** The Chief Justice is the single most likely author (a case about the presidency's exposure to personal liability, decided on a narrow statutory ground), then Kavanaugh, Barrett and Gorsuch. Expect a principal dissent from Jackson or Sotomayor stressing the three independent grounds below, the government's own disclaimer in 2023, and the upending of a jury verdict; a Thomas or Gorsuch concurrence (on decertification power or on scope of office) is plausible.
+
+**Timing.** Argument in March or April 2027; decision by the end of June 2027.

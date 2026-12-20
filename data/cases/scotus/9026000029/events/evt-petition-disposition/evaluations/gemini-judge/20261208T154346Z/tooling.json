@@ -1,0 +1,23 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000029",
+  "gaps": [],
+  "helpful": [
+    "Provisioned full text of petition.txt, appendix.txt, brief-in-opposition.txt, cert-reply.txt, and 2026-12-07.json snapshot enabled direct verification of every factual and procedural claim across candidates.",
+    "fedcourts statpack-at cleanly reconstructed the exact historical statpack build (7bcde3b105cb) in force at each candidate's prediction run, distinguishing genuine statpack citation from confabulated table counts.",
+    "Blinded retrieval_log.json transcripts made it straightforward to audit forward-mode cleanliness and diagnose unpaginated file-read truncation issues."
+  ],
+  "notes": "Evaluated three blinded cert-stage forward predictions using provisioned cell artifacts and fedcourts statpack-at; no live corpus queries, CourtListener MCP calls, or web searches were needed.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

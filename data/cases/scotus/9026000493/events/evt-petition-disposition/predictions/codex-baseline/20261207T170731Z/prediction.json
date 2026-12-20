@@ -1,0 +1,112 @@
+{
+  "big_case_rationale": "A ruling would affect when public officials facing civil rights suits can appeal an order to mediate while their immunity defense remains unresolved.",
+  "big_case_score": 0.42,
+  "case_id": "scotus/9026000493",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.011,
+        "Barrett": 0.002,
+        "Gorsuch": 0.005,
+        "Jackson": 0.004,
+        "Kagan": 0.001,
+        "Kavanaugh": 0.003,
+        "Roberts": 0.001,
+        "Sotomayor": 0.004,
+        "Thomas": 0.016
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.12
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.99
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.008
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.38
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.045
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": {
+      "arm": "none",
+      "arm_resolved": 10350,
+      "basis": "arm",
+      "fit_digest": "sha256:97945273a86e5c2a1fd50a7f4c4961e1f1172ae47da3f0f89316d9872c33a570",
+      "rate": 0.026859903381642514,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05185886810324414,
+      "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-07",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": [
+      "26-644"
+    ]
+  },
+  "created_at": "2026-12-07T19:43:54.291120Z",
+  "engine": "codex",
+  "event_id": "evt-petition-disposition",
+  "granted": 0,
+  "input_snapshot": "2026-12-07.json",
+  "judgment": null,
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.12,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:994ad4915108f40317402167c52801161dd00366fd94ebcc4a6b25c7729f6dfa",
+    "label": "proc-v25",
+    "pipeline_sha": "94225f6dda5476f1af007525e0884c971947c3bb",
+    "stamped_at": "2026-12-07T19:43:54.291120Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000318",
+  "run_id": "20261208T010842Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "provisioned petition.txt and appendix.txt (full 9th Cir. majority and dissent)",
+    "record/context.json frozen cert_anchor and cert_amicus_line anchors",
+    "metrics/statpack.md paid-segment base-rate cuts",
+    "fedcourts query ranged corpus lookups for 24-1027 and 22-601",
+    "mcp_websearch_web_search fallback for precedent cert history"
+  ],
+  "gaps": [
+    "CourtListener MCP returned HTTP 429 daily quota errors and HTTP 504 timeout",
+    "a CFR-conditioned base-rate cut in statpack.md for response-requested cells"
+  ],
+  "notes": "Ranged corpus queries via fedcourts query worked reliably and resolved the two key comparator cert dockets (Invenergy Thermal No. 24-1027 and NextEra No. 22-601) despite upstream CourtListener MCP HTTP 429/504 errors."
+}

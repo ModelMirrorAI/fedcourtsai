@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000201",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "Local record reads",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The docket gives the operative question and consolidation order.",
+    "The historical statpack matches the predictors’ frozen salience version."
+  ]
+}

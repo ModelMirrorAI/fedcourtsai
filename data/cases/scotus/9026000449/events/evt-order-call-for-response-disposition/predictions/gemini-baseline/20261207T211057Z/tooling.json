@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000449",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned supplemental-brief.txt, petition.txt, and appendix.txt gave complete trial-court and appellate orders framing the Marschner v. Marschner (No. 25-1349) hold posture.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md salience, relist, CVSG, and merits-disturbed base-rate cuts.",
+    "fedcourts query retrieved the live-polled corpus row for the lead granted case (scotus/73500251, Marschner v. Marschner, No. 25-1349), confirming first-distribution grant without CVSG and current counsel/amici."
+  ],
+  "gaps": [
+    "CourtListener MCP hit daily HTTP 429 rate limits (1400/day quota exhausted), preventing full-text lookup of 2026 ND 66 and state appellate opinions.",
+    "A --docket-number or --case-name substring filter on fedcourts query would let predictors pull a known companion/lead SCOTUS docket (such as 25-1349) directly without scanning recent --disposition granted rows."
+  ],
+  "notes": "CourtListener MCP returned HTTP 429 throttling on both opinion lookups; provisioned filings, corpus priors, and websearch verification of the lead granted case (No. 25-1349) were sufficient to complete the forecast without degradation."
+}

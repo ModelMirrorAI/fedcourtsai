@@ -1,0 +1,10 @@
+- `uv run fedcourts paths --court scotus --docket 9026000645 --event evt-order-call-for-response-disposition --role predictor` resolved the event path. `uv run fedcourts query --help` showed the docket-number and citation filters. Neither command returned corpus rows.
+- Read `metrics/statpack.md`, including the modern cert, paid relist-count, CVSG and amicus cuts and the prior-Term salience table. Used the frozen figures from `record/context.json` for the numerical anchor.
+- `uv run fedcourts query --court scotus --docket-number 24-1180 --limit 1` returned *Thomas v. Humboldt County*, with three distributions, no recorded CVSG and a denial on October 14, 2025. Transfer report: `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- CourtListener opinion search for `529 P.3d 599` in Colorado, May 14–16, 2023, and opinion search for SCOTUS docket `24-1180` before October 15, 2025, each returned HTTP 429 on the first attempt.
+- `uv run fedcourts query --court scotus --citation '241 U.S. 211' --limit 1 --full` returned zero rows for *Bombolis* and a notice of sparse citation coverage. Transfer report: `ranged corpus reads: 9 GET(s), 2359296 byte(s)`.
+- Retried both CourtListener searches with the same filters. The Colorado search returned the May 2023 decision, cluster 11313250, opinion 11965256. The SCOTUS docket-number search returned zero opinions.
+- CourtListener `search_document` for “Seventh Amendment” in opinion 11965256 returned “No text is available for this document.”
+- Web search for `site:supremecourt.gov/opinions "HUMBOLDT COUNTY" "Bombolis" "vehicle" Gorsuch October 14 2025` was cancelled because interactive approval was unavailable. It returned no material.
+- CourtListener Colorado opinion search by case name “Center for Excellence” for May 14–16, 2023, returned the same opinion record. A SCOTUS opinion search for “Bombolis” for October 12–16, 2025, returned zero opinions.
+- CourtListener Colorado opinion search for `"Seventh Amendment" AND "civil penalties"` for May 14–16, 2023, returned HTTP 429.

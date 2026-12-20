@@ -1,0 +1,112 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Application 26A458 directly pressed the open post-West Virginia v. B.P.J. (2026) Title IX question (whether Title IX requires excluding transgender girls from girls' contact sports) alongside Fourteenth Amendment parental-rights claims after Mahmoud (2025) and Mirabelli (2026). Despite its party-specific interlocutory posture and disputed factual/mootness record around Washington Initiative 638, it drew ADF representation, four amicus briefs, three oppositions, two supplemental-briefing rounds, full-Court referral, and a detached dissent from denial by Justice Alito joined by Justice Thomas."
+  },
+  "brier_score": 0.09,
+  "brier_skill_score": -5.560001562499999,
+  "case_id": "scotus/9526000458",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.1171303074670571,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": -0.07628049107267267
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "mask_reason": "signal-before-run",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v1",
+    "floor": 0.0,
+    "lift": -0.07628049107267267,
+    "total": -0.07628049107267267
+  },
+  "correct": 1,
+  "created_at": "2026-12-16T15:57:52.334660Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run on 2026-10-07 while Application 26A458 was genuinely unresolved (decided 2026-12-15). Captured retrieval log shows strictly provisioned input reads, four general-precedent web searches (`Wisconsin Right to Life`, `Nken v. Holder`, `West Virginia v. B.P.J.`, `Mirabelli v. Bonta`) returning no usable hits, and CourtListener lookup/read of Wisconsin Right to Life, Inc. v. FEC, 542 U.S. 1305 (2004) (`opinion_id=137724`). No target-case docket or outcome material was queried or retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "On Dec. 15, 2026, the full Court denied Application 26A458 without granting certiorari before judgment or issuing a merits opinion, leaving the preliminary-injunction appeal in the Ninth Circuit.",
+        "claim": "The Court will most likely deny the injunction pending appeal (and will not grant certiorari before judgment or an immediate merits decision), leaving the preliminary-injunction appeal in the Ninth Circuit.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Kagan requested a response on Oct. 6, 2026 and referred the application to the full Court on Dec. 15, 2026 (`response_requested: true`, `referred_to_court: true`).",
+        "claim": "A response will be requested (85%) and the application will be referred to the full Court (80%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Four qualifying amicus briefs arrived between Oct. 7 and Oct. 9, 2026 (`amicus_briefs: 4`), confirming the binary >0 increment while slightly exceeding the 1-3 central count estimate.",
+        "claim": "At least one additional qualifying amicus submission will appear (70%), with a central forecast of one to three entries.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Two rounds of supplemental briefing over Washington Initiative 638 (passed Nov. 3, enjoined Dec. 3) postponed disposition until December 15, 2026.",
+        "claim": "Disposition will occur during October or early November 2026, before the mid-November wrestling season identified in the application.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Dec. 15, 2026 denial order carried no majority opinion explaining the Court's ground, and the conditional narrow-grant scenario did not occur.",
+        "claim": "The impediment to relief will be the demanding showing for affirmative emergency relief on a disputed factual record (without endorsing the Ninth Circuit's mandatory-injunction standard), and any grant would be applicant-specific.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261007T142810Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "051a37f9e8740627373712efb97e084cee2b4b17",
+    "stamped_at": "2026-12-16T15:57:52.334660Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.1171303074670571,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

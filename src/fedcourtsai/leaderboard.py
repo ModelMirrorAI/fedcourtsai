@@ -102,6 +102,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Final, Literal
 
+from . import merits_cuts as merits_cut_rule
 from .amicus_line import AMICUS_LINE_RULE
 from .integrity import (
     FORWARD,
@@ -127,6 +128,7 @@ from .pipeline.evaluate import (
     scores_finer_reading,
     stage_correct,
 )
+from .pipeline.justices import normalize_justice_name
 from .pipeline.moments import first_moment, scores_votes
 from .prediction_slices import SCOTUS_POPULATION
 from .process_version import (
@@ -173,6 +175,7 @@ from .schemas import (
     Evaluation,
     EvaluatorAgreement,
     ForwardClaimRecord,
+    JusticeVote,
     Leaderboard,
     LeaderboardEntry,
     LeaderboardSetAsideLine,
@@ -181,6 +184,10 @@ from .schemas import (
     LeaderboardStageEntry,
     LeaderboardStratum,
     LeakageExclusionRecord,
+    MeritsCut,
+    MeritsCutLine,
+    MeritsCutsFit,
+    MeritsCutsReference,
     Moment,
     Outcome,
     PairedEngine,
@@ -198,6 +205,7 @@ from .schemas import (
     StatPack,
     Stratum,
     VoidedEventsRecord,
+    VoteValue,
     self_provisioned_fetches,
     target_blind_fetches,
 )
@@ -211,6 +219,7 @@ from .store import (
     scored_prediction,
     scored_prediction_cell,
 )
+from .supremecourt import october_term_year
 from .voids import voided_reason
 
 #: A big-case agreement's key: the predictor and the label of the counting
@@ -1052,6 +1061,8 @@ def _paired(  # noqa: PLR0913 - one keyword per per-cell reading the figure list
     vote_scores: Mapping[EvaluationKey, VoteScore] | None = None,
     sides: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
+    merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> PairedEvents | None:
     """A population's paired-event figure, or ``None`` while no engine qualifies.
 
@@ -1139,8 +1150,104 @@ def _paired(  # noqa: PLR0913 - one keyword per per-cell reading the figure list
         common_record=_common_record(
             qualifying, paired, entries, skills, facts, vote_scores, provisioning
         ),
-        engine_mean=_engine_mean(qualifying, engines, paired, facts),
+        engine_mean=_engine_mean(qualifying, engines, paired, facts, merits),
         amicus_line=_amicus_line(qualifying, engines, paired, facts),
+        merits_cuts=_merits_cuts_line(qualifying, engines, paired, merits, merits_cuts),
+    )
+
+
+@dataclass(frozen=True)
+class MeritsCutsInput:
+    """The committed merits-cuts fit and the lookback window its lines pool under."""
+
+    fit: MeritsCutsFit
+    lookback_terms: int = 0
+
+
+def _merits_cuts_line(
+    qualifying: Mapping[str, Mapping[tuple[str, str], Sequence[Evaluation]]],
+    engines: Sequence[str],
+    paired: Collection[tuple[str, str]],
+    merits: Mapping[EvaluationKey, MeritsForecast] | None,
+    cuts: MeritsCutsInput | None,
+) -> MeritsCutsReference | None:
+    """The merits-cuts reference lines over the paired events, or ``None``.
+
+    The registered rule (``fedcourtsai.merits_cuts``, dated in
+    ``docs/freeze-record.md``). An event enters where every engine's every
+    qualifying grading carries a scored merits prediction and outcome, the fit
+    classes its case, and the unsplit pool meets the rule's minimum; a fit
+    written under another rule name draws no line. Its grant
+    Term is the fit's for the case, and its forecast Term the October Term of
+    the earliest of those predictions by harness clock, so every engine's
+    forecast was made no earlier than the judgments the lines pool.
+    """
+    if merits is None or cuts is None or cuts.fit.rule != merits_cut_rule.MERITS_CUTS_RULE:
+        return None
+    classed = {case.case_id: case for case in cuts.fit.cases}
+    rows: list[
+        tuple[dict[str, float], int, float, dict[MeritsCut, merits_cut_rule.MeritsCutForecast]]
+    ] = []
+    for event in sorted(paired):
+        case = classed.get(event[0])
+        gradings = [ev for pid in engines for ev in qualifying[pid][event]]
+        read = [merits.get(_evaluation_key(ev)) for ev in gradings]
+        if case is None or not read or any(forecast is None for forecast in read):
+            continue
+        forecasts = [forecast for forecast in read if forecast is not None]
+        made = min(forecast.prediction.created_at for forecast in forecasts)
+        lines: dict[MeritsCut, merits_cut_rule.MeritsCutForecast] = {}
+        for cut in merits_cut_rule.MERITS_CUTS:
+            line = merits_cut_rule.forecast(
+                cuts.fit,
+                cut=cut,
+                key=case.court_below if cut == "court_below" else case.united_states,
+                grant_term=case.term,
+                forecast_term=october_term_year(made.date()),
+                lookback_terms=cuts.lookback_terms,
+            )
+            if line is not None:
+                lines[cut] = line
+        if len(lines) != len(merits_cut_rule.MERITS_CUTS):
+            continue
+        by_engine: dict[str, float] = {}
+        for pid in engines:
+            own = [
+                merits[_evaluation_key(ev)].prediction.probability for ev in qualifying[pid][event]
+            ]
+            by_engine[pid] = sum(own) / len(own)
+        rows.append(
+            (
+                by_engine,
+                forecasts[0].outcome.actual_granted,
+                lines["court_below"].unsplit_rate,
+                lines,
+            )
+        )
+    if not rows:
+        return None
+
+    def cut_line(cut: MeritsCut) -> MeritsCutLine:
+        return MeritsCutLine(
+            brier=sum((lines[cut].rate - target) ** 2 for _, target, _, lines in rows) / len(rows),
+            disturbed_forecast=sum(lines[cut].rate for _, _, _, lines in rows),
+            fallback_events=sum(
+                1 for _, _, _, lines in rows if lines[cut].basis == "unsplit-fallback"
+            ),
+        )
+
+    return MeritsCutsReference(
+        rule=cuts.fit.rule,
+        events=len(rows),
+        left_out=len(paired) - len(rows),
+        disturbed=sum(target for _, target, _, _ in rows),
+        unsplit_brier=sum((unsplit - target) ** 2 for _, target, unsplit, _ in rows) / len(rows),
+        court_below=cut_line("court_below"),
+        united_states=cut_line("united_states"),
+        engine_brier={
+            pid: sum((by_engine[pid] - target) ** 2 for by_engine, target, _, _ in rows) / len(rows)
+            for pid in engines
+        },
     )
 
 
@@ -1221,36 +1328,65 @@ def _engine_mean(
     engines: Sequence[str],
     paired: Collection[tuple[str, str]],
     facts: Mapping[EvaluationKey, CellFacts] | None,
+    merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
 ) -> EngineMeanReference | None:
     """The mean-of-engines reference line over the paired events, or ``None``.
 
     Each engine's forecast on an event is the mean of its qualifying gradings'
-    :attr:`CellFacts.probability`; the reference is the unweighted mean of
-    those across ``engines``, scored per event against :attr:`CellFacts.granted`
-    beside each engine's own per-event Brier. An event enters only where every
-    one of those gradings carries facts, so every figure is over one event set.
-    ``None`` with fewer than two engines (one engine's mean is itself), with no
-    facts, or with no such event.
+    scored-prediction probability; the reference is the unweighted mean of
+    those across ``engines``, scored per event against the binary target
+    beside each engine's own per-event Brier. A cert cell's probability and
+    target are its :class:`CellFacts`; a merits cell's are its
+    :class:`MeritsForecast`. An event enters only where every one of those
+    gradings carries one or the other, so every figure is over one event set.
+    ``None`` with fewer than two engines (one engine's mean is itself), with
+    neither mapping, or with no such event.
+
+    The vote line (:func:`_majority_vote_line`) is over the merits events
+    among them on which every engine's qualifying gradings name **one** scored
+    run: an engine graded on two runs of one event has two vote blocks and no
+    single ballot, so the event stays in the Brier figures, where its
+    probabilities average, and out of the vote line.
     """
-    if facts is None or len(engines) < 2:
+    if (facts is None and merits is None) or len(engines) < 2:
         return None
     rows: list[tuple[dict[str, float], int]] = []
+    ballots: list[tuple[dict[str, Prediction], Outcome]] = []
     for event in sorted(paired):
         forecasts: dict[str, float] = {}
         target: int | None = None
+        scored: dict[str, Prediction] = {}
+        runs: dict[str, set[str]] = defaultdict(set)
+        outcome: Outcome | None = None
         for pid in engines:
-            found = [facts.get(_evaluation_key(ev)) for ev in qualifying[pid][event]]
-            present = [fact for fact in found if fact is not None]
-            if len(present) != len(found):
+            points: list[tuple[float, int]] = []
+            for ev in qualifying[pid][event]:
+                key = _evaluation_key(ev)
+                fact = facts.get(key) if facts is not None else None
+                forecast = merits.get(key) if merits is not None else None
+                if fact is not None:
+                    points.append((fact.probability, fact.granted))
+                elif forecast is not None:
+                    points.append(
+                        (forecast.prediction.probability, forecast.outcome.actual_granted)
+                    )
+                    scored.setdefault(pid, forecast.prediction)
+                    runs[pid].add(forecast.prediction.run_id)
+                    outcome = forecast.outcome
+            if len(points) != len(qualifying[pid][event]):
                 break
-            forecasts[pid] = sum(fact.probability for fact in present) / len(present)
-            target = present[0].granted
+            forecasts[pid] = sum(probability for probability, _ in points) / len(points)
+            target = points[0][1]
         else:
             if target is not None:
                 rows.append((forecasts, target))
+                one_run_each = all(len(runs[pid]) == 1 for pid in engines)
+                if outcome is not None and one_run_each:
+                    ballots.append((scored, outcome))
     if not rows:
         return None
     means = [sum(forecasts.values()) / len(forecasts) for forecasts, _ in rows]
+    vote_events, vote_accuracy, engine_vote_accuracy = _majority_vote_line(engines, ballots)
     return EngineMeanReference(
         events=len(rows),
         grants=sum(target for _, target in rows),
@@ -1261,6 +1397,83 @@ def _engine_mean(
             pid: sum((forecasts[pid] - target) ** 2 for forecasts, target in rows) / len(rows)
             for pid in engines
         },
+        vote_events=vote_events,
+        vote_accuracy=vote_accuracy,
+        engine_vote_accuracy=engine_vote_accuracy,
+    )
+
+
+#: The fewest paired engines the majority vote call is built over. With two a
+#: majority is unanimity, whose hits are a subset of each engine's own.
+MAJORITY_CALL_MIN_ENGINES: Final = 3
+
+
+def majority_votes(predictions: Sequence[Prediction]) -> list[JusticeVote]:
+    """For each Justice, the vote value more than half of ``predictions`` called.
+
+    A prediction's call for a Justice is the one
+    :func:`fedcourtsai.pipeline.evaluate.bench_vote_accuracy` reads: names go
+    through :func:`fedcourtsai.pipeline.justices.normalize_justice_name`, and a
+    Justice named twice with different votes has no call. A Justice no value
+    carries a majority for is left out, which the bench rule scores as a miss.
+    """
+    calls: list[dict[str, VoteValue | None]] = []
+    for prediction in predictions:
+        own: dict[str, VoteValue | None] = {}
+        for vote in prediction.votes:
+            name = normalize_justice_name(vote.justice)
+            if name is None:
+                continue
+            own[name] = vote.vote if own.get(name, vote.vote) == vote.vote else None
+        calls.append(own)
+    majority: list[JusticeVote] = []
+    for justice in sorted({name for own in calls for name in own}):
+        counts: dict[VoteValue, int] = defaultdict(int)
+        for own in calls:
+            value = own.get(justice)
+            if value is not None:
+                counts[value] += 1
+        for value, count in counts.items():
+            if 2 * count > len(predictions):
+                majority.append(JusticeVote(justice=justice, vote=value))
+    return majority
+
+
+def _majority_vote_line(
+    engines: Sequence[str], ballots: Sequence[tuple[Mapping[str, Prediction], Outcome]]
+) -> tuple[int | None, float | None, dict[str, float] | None]:
+    """The reference's vote line: its event count, its accuracy, and each engine's.
+
+    Over the ballots whose outcome the bench rule scores (a declared merits
+    moment with a complete vote record), the majority call
+    (:func:`majority_votes`) is scored exactly as each engine's own vote block
+    is, on the same events. All ``None`` while no ballot is scorable, and with
+    fewer than three engines: with two the call needs both, so it can never
+    score above the weaker of them and the comparison would be decided by
+    arithmetic.
+
+    Each figure is a mean **per event**, one ballot an engine; a stratum's
+    ``mean_vote_accuracy`` is grading-weighted and is a different average.
+    """
+    if len(engines) < MAJORITY_CALL_MIN_ENGINES:
+        return None, None, None
+    scores: list[tuple[float, dict[str, float]]] = []
+    for scored, outcome in ballots:
+        own = {pid: bench_vote_accuracy(scored[pid], outcome) for pid in engines}
+        first = scored[engines[0]]
+        reference = bench_vote_accuracy(
+            first.model_copy(update={"votes": majority_votes([scored[pid] for pid in engines])}),
+            outcome,
+        )
+        if reference is None or any(score is None for score in own.values()):
+            continue
+        scores.append((reference, {pid: score for pid, score in own.items() if score is not None}))
+    if not scores:
+        return None, None, None
+    return (
+        len(scores),
+        sum(reference for reference, _ in scores) / len(scores),
+        {pid: sum(own[pid] for _, own in scores) / len(scores) for pid in engines},
     )
 
 
@@ -2324,6 +2537,45 @@ def vote_scores(cells: Iterable[StratifiedCell], data_root: Path) -> dict[Evalua
     return scores
 
 
+@dataclass(frozen=True)
+class MeritsForecast:
+    """One merits cell's scored prediction beside the outcome it resolves against.
+
+    What the mean-of-engines reference reads on a merits stage block
+    (:func:`_engine_mean`): the prediction's ``probability`` is P(disturbed),
+    the outcome's ``actual_granted`` is the disturbed binary, and the two vote
+    lists are what the majority call is built from and scored against.
+    """
+
+    prediction: Prediction
+    outcome: Outcome
+
+
+def merits_forecasts(
+    cells: Iterable[StratifiedCell], data_root: Path
+) -> dict[EvaluationKey, MeritsForecast]:
+    """Each merits cell's scored prediction and committed outcome.
+
+    The scored prediction is the run the evaluation names, as every board reads
+    it. A cell of any other stage, and a merits cell with no readable scored
+    prediction, is absent, which leaves its event out of the reference line
+    rather than averaging fewer engines than the paired figure names.
+    """
+    cases_dir = data_root / "cases"
+    outcomes: dict[tuple[str, str], Outcome] = {}
+    forecasts: dict[EvaluationKey, MeritsForecast] = {}
+    for evaluation, _stratum, stage, _moment in cells:
+        if stage != Stage.merits:
+            continue
+        scored = _scored_prediction(cases_dir, evaluation)
+        if scored is None:
+            continue
+        forecasts[_evaluation_key(evaluation)] = MeritsForecast(
+            prediction=scored, outcome=_read_outcome(cases_dir, evaluation, outcomes)
+        )
+    return forecasts
+
+
 def _baseline_brier(base_rate: float | None, actual_granted: int) -> float | None:
     """The Brier a constant ``base_rate`` forecaster scored on this outcome.
 
@@ -2667,7 +2919,7 @@ def _cut_series(
     ]
 
 
-def _stage_board(
+def _stage_board(  # noqa: PLR0913 - one keyword per per-cell reading the block lists
     cells: Sequence[tuple[Evaluation, Stratum]],
     skills: Mapping[EvaluationKey, CellSkill],
     facts: Mapping[EvaluationKey, CellFacts] | None,
@@ -2677,6 +2929,8 @@ def _stage_board(
     vote_scores: Mapping[EvaluationKey, VoteScore] | None = None,
     sides: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
+    merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> LeaderboardStage:
     """One non-cert stage's unranked block: pooled entries, the cut, and the paired figure.
 
@@ -2737,6 +2991,8 @@ def _stage_board(
             vote_scores=vote_scores,
             sides=sides,
             provisioning=provisioning,
+            merits=merits,
+            merits_cuts=merits_cuts,
         ),
     )
 
@@ -2757,6 +3013,8 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
     cell_windows: Mapping[EvaluationKey, CountingWindow] | None = None,
     boundaries: Mapping[EvaluationKey, CellSides] | None = None,
     provisioning: Mapping[EvaluationKey, Provisioning] | None = None,
+    merits: Mapping[EvaluationKey, MeritsForecast] | None = None,
+    merits_cuts: MeritsCutsInput | None = None,
 ) -> Leaderboard:
     """Roll stratified evaluations up into a best-first leaderboard.
 
@@ -2829,6 +3087,11 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
         is what ``mean_vote_accuracy`` and the floor fields average
         (``vote_cells_scored`` counts the cells).
         Unsupplied, every vote mean is null and every count zero.
+
+    ``merits`` (from :func:`merits_forecasts` over the same cells) is each
+        merits cell's scored prediction and outcome: what the mean-of-engines
+        reference on a merits stage block's paired figure is taken over
+        (:func:`_engine_mean`). Unsupplied, a merits block carries no reference.
 
     ``cell_windows`` (``store.StratifiedRun.cell_windows`` from the same pass)
         names the counting window each cell's scored prediction sits in: what each
@@ -2965,6 +3228,8 @@ def build_leaderboard(  # noqa: PLR0913 - one keyword per stratify-pass input th
                 vote_scores=vote_scores,
                 sides=boundaries,
                 provisioning=provisioning,
+                merits=merits,
+                merits_cuts=merits_cuts,
             )
             for key in sorted(stage_cells)
         },

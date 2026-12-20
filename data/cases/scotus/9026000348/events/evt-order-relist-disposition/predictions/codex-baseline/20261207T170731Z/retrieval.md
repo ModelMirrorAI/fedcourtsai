@@ -1,0 +1,6 @@
+- `uv run fedcourts query --help` listed the supported filters and exact docket-number lookup.
+- `uv run fedcourts query --court scotus --docket-number 26-304 --limit 1` returned the pending Ninth Circuit petition in *United States v. Jackson*, distributed twice, most recently for December 11, 2026. Transfer was `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 18-428 --limit 1` returned *United States v. Salas*, a hold example cited in the reply. The corpus records denial on June 28, 2019, after two distributions. Transfer was `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 24-1248 --limit 1` returned *United States v. Daniels*, another example cited in the reply. The corpus records denial on June 29, 2026, after four distributions. Transfer was `ranged corpus reads: 1 GET(s), 262144 byte(s)`.
+- Read the committed `metrics/statpack.md` tables for modern cert petitions, originating circuits, relists, CVSGs, amici and prior-Term salience bands. Read the relist counts in `metrics/statpack.json` to pool the resolved groups.
+- Attempted `websearch.web_search` with query `site:congress.gov/nomination "George Kelesis" "Nevada" latest action 119th Congress`. The tool required approval unavailable in this cell and returned no results.

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Coordinated Pacific Legal Foundation Fifth Amendment takings-ripeness petition challenging New York's Rent Stabilization Law as applied to a six-unit mixed-use Manhattan building, backed by five cert-stage amicus briefs (four vided with companion No. 26-107, Walls) and a call for responses from New York City and New York State. While a broad merits ruling on administrative futility or prudential ripeness after Pakdel would have affected land-use and rent-regulation litigation nationwide, the petition raised threshold procedural questions rather than the facial validity of rent stabilization, suffered severe vehicle defects (a state-court forum not governed by Article III alongside an unchallenged alternative Lucas/Penn Central merits affirmance), and was denied cleanly at its first post-opposition conference without a relist or separate writing."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.8505203715401201,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.0022867966807884874
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.96,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.015,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.02
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0022867966807884874,
+    "total": 0.0022867966807884874
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:37:11.948936Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-19 (snapshot_date 2026-11-19), 25 days before the December 14, 2026 denial. All 12 calls in retrieval_log.json are fully captured (result_capture_coverage 1.0) with null retrieved_doc_date, covering only the prompt, schemas, metrics/statpack.md, provisioned case files and staged No. 26-107 metadata, and fedcourts query calls for 2020s SCOTUS grants and No. 26-107 (Walls, denied 2026-11-09). No MCP calls, web searches, data/qp-topics/ reads, or outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Following petitioner's November 20, 2026 reply brief, the petition was distributed once more on November 24, 2026 for the December 11, 2026 conference and decided at that conference with outcome.signals.distribution_count = 2 and zero post-opposition relists.",
+        "claim": "The petition will be distributed once more after the reply period for a conference in December 2026 or early January 2027 and decided at that conference with no true relist beyond it.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null and no CVSG entry appears on the December 14, 2026 docket snapshot.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and actual_granted = 0 on December 14, 2026 ('Petition DENIED.'), the Monday order list immediately following the December 11, 2026 conference.",
+        "claim": "Certiorari will be denied on the order list following that post-reply conference (mid-December 2026 to mid-January 2027).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false and the December 14, 2026 docket entry reads simply 'Petition DENIED.' with no separate writing.",
+        "claim": "The denial will issue without a noted dissent or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; certiorari was denied on December 14, 2026.",
+        "claim": "If the Court took anything, it would grant on Question 2 rather than Question 1 and proceed without summary disposition.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:37:11.948936Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

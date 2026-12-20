@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.36,
+    "notes": "The weight federal courts give later evidence can change the value of an IDEA hearing and the placement a child receives. A nationwide rule would matter to families and districts. The evidentiary posture of this single placement dispute limited its reach, and the denial left existing review standards in place."
+  },
+  "brier_score": 0.0025000000000000005,
+  "brier_skill_score": 0.047459383357216334,
+  "case_id": "scotus/9026000171",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.00012455999914336028
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.008,
+          "Barrett": 0.001,
+          "Gorsuch": 0.005,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00012455999914336028,
+    "total": 0.00012455999914336028
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:19:02.156381Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 29 forward log includes an own-docket corpus query and two throttled CourtListener searches. The log records call outcomes only. The retrieval note describes an open row with an amicus appearance and a null disposition. The amicus brief was filed October 27, before both the forecast and the December 7 denial. Neither the queries nor the analysis shows the deciding order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The opposition was filed November 2 and the reply November 16. The sole ensuing distribution was for December 4, followed by denial on December 7.",
+        "claim": "After the opposition, the petition will return to conference and most likely be denied at the first post-response conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The opposition expressly invokes Pet. App. 18a n.2 and points out that the district itself offered later evidence. The district\u2019s reply contests the significance of that objection.",
+        "claim": "The opposition will identify preservation problems with the district\u2019s challenge to the admission of later evidence.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket runs from briefing to conference and denial. The outcome records a null CVSG date.",
+        "claim": "The Court is unlikely to invite the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final entry reads \u201cPetition DENIED.\u201d It names no writer, and the outcome records no noted dissent.",
+        "claim": "Denial will draw no public dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T160941Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:19:02.156381Z"
+  },
+  "reasoning_quality": 0.63,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.22,
+    "notes": "Becker was serving a life sentence. The right to present a complete defense applies across criminal trials, but the petition turns on the exclusion of two pages of messages in surrebuttal. The service court treated the messages under existing evidence rules in a nonbinding decision. The record identifies no competing rule that would govern other courts."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9618983753342887,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.002524559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.985,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002524559999143361,
+    "total": 0.002524559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:58:37.447137Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 21 forward run preceded the December 7 order. All call results are marked unobserved. The logged queries concern the staged record, general disposition samples, related legal authorities and United States v. Maebane. The prose describes Becker at filing and the waiver as a future possibility. Neither the queries nor the reasoning indicate access to Becker\u2019s disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.95,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The waiver was filed November 5 and distribution followed November 10. The forecast allowed either response path.",
+        "claim": "The Clerk would distribute the petition after the Solicitor General waived a response or filed an opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket lists just the December 4 conference and the December 7 denial. The outcome confirms one distribution.",
+        "claim": "The Court would dispose of the petition at the first conference without a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The United States was the respondent. The docket records its waiver and the outcome records no CVSG date.",
+        "claim": "There would be no call for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 7 entry says only \u201cPetition DENIED.\u201d The outcome records no noted dissent.",
+        "claim": "The Court would deny certiorari without comment or a separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial selected no question for review and expressed no view on admissibility or harmlessness.",
+        "claim": "If granted, the Court would likely take the question as written for plenary review and uphold the judgment on admissibility or harmlessness grounds.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261021T191329Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:58:37.447137Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -46,7 +46,7 @@ token or role, so privilege and outside reachability stay disjoint — see
 | `run-backtest`   | biweekly schedule (even ISO weeks, Sat 06:23 UTC — pinned cert parameters over the paid population, spends only on the manual `review` release), manual dispatch (replay/engine/limit/terms params; `replay: merits` replays the predictors over decided argued cases at the merits grant and briefed moments instead, dispatch only; `replay: cert-compare` / `merits-compare` replay one predictor against the model `candidate` names, dispatch only; `replay: salience-gate` runs the token-free gate replay instead of the predictors) | Claude Code + Codex + Gemini (replay) |
 | `run-ops`        | daily schedule (ops report, weekly performance digest on the run summary, public status snapshot, prediction-reading digest), manual | script (no agent)    |
 | `post-public-update` | weekly schedule (Mon 12:57 UTC), manual dispatch (`week`; re-dispatching a missed week is safe, since the post is idempotent per week) | script (no agent); creates up to three Buttondown drafts (the Court update, the forecasts update and the AI-cases update), or, while the `website` environment's switch is on, one combined draft whose sections show by the reader's tags (there a quiet AI-cases week drops its section instead of posting a note, and a missing tag id fails the job), or, while the switch reads `choices`, that one draft narrowed to each reader's stored choices, a condition per case, addressed to the readers shown at least one block (its ranking and topics follow the ledger as it stands, so a re-dispatch after new forecasts or labels can find the week's unsent draft addressed differently and fail, naming it); the switch is read per run, so change it between weeks and follow a change with a fresh dispatch, not a re-run of failed jobs; never sends |
-| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Sat 09:08 UTC, applications Sun 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-label-petition-dockets`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
+| `run-analytics`  | manual dispatch + weekly schedule (metrics refresh, Mon 05:41 UTC) + daily schedule (big-case board, 04:36 UTC) + weekly schedule (update history, Mon 12:59 UTC) + weekly schedules (topic labeling: petitions Sat 09:08 UTC, applications Sun 09:04 UTC, merits side coding Thu 09:14 UTC, behind the `review` hold) + weekly schedule (AI-case candidates, Fri 21:11 UTC) + weekly schedule (follow-on dockets of listed AI cases, Tue 21:21 UTC) + weekly schedule (merits coverage check, Wed 09:22 UTC) + daily schedule (order-list reconciliation, 15:33 UTC) + daily schedule (forecast-coverage verdict, 16:09 UTC) + twice-daily schedule (contest forecast, 05:24 and 20:24 UTC, whose reconcile job makes one tool-less Messages API call per reading owed, behind no hold) | script; the `qp-topic-label`, `qp-topic-label-applications`, `qp-topic-label-petition-dockets`, `qp-topic-replicate`, `qp-topic-replicate-applications` and `alignment-side-code` modes each run one Claude Code labeler |
 | `summarize`      | daily schedule (03:43 UTC), manual dispatch (`limit`); every run spends only on the `review` release, or on auto-release within the trailing spend budget (*Auto-release*) | script; one Messages API call per case (two when a rejected response is retried), no tools and no agent |
 | `integration-test` | manual dispatch + daily canary  | script; engine-smoke runs one real agent cell, engine-actions-smoke one boot probe per engine (the canary), engine-tool-smoke one tool probe per engine, each repro-family scenario one real cell against its pinned record, and qp-labeler-smoke one labeling agent over a synthetic extract |
 | `corpus-check`   | schedule every 30 minutes (:19, :49), input-less manual dispatch; a check of PR code runs only on the maintainer's `corpus-check` approval, an allowlisted `at: main` query unapproved under `corpus-check-auto` | script — the PR's own declared command, or `main`'s code for an `at: main` query (no agent) |
@@ -714,6 +714,8 @@ queues behind the production run of the same mode. The modes:
   and `metrics/backtest.json` / `metrics/statpack.{json,md}` /
   `metrics/amicus-line.json` (the amicus-adjusted reference line's fit, written
   by the statpack command from the same corpus read) /
+  `metrics/merits-cuts.json` (the merits reference lines' fit, written the
+  same way) /
   `metrics/docket.{json,md}` (the docket pack, regenerated after the statpack it
   reads, with the committed topic labels) / `data/scope/scope.json`
   (input: the corpus) are deterministic stage commands that otherwise change
@@ -746,9 +748,8 @@ queues behind the production run of the same mode. The modes:
   stale one six days in seven. What each figure may and may not be read as is
   [metrics/README.md](../metrics/README.md)'s section for the board; the short
   version is that a stakes read is neither scored nor ranked.
-
-  It is one of the **two PR lanes here that merge unattended** (with
-  `public-updates` below), and the argument is about the
+  It is one of the **PR lanes here that merge unattended** (with
+  `contest-forecast` and `public-updates` below), and the argument is about the
   artifact rather than the cadence. The board is a byte-stable pure function of
   the committed ledger and the committed schedule (whose rows carry no build
   day, so it moves only when a case's date does), so a day that changed
@@ -766,6 +767,30 @@ queues behind the production run of the same mode. The modes:
   waits for an approval. (That the job's own call does exercise it is
   unverified until its first production run; its summary says which.) The job arms it anyway, so where its own merge gives
   up the PR stays open and lands on the maintainer's approval.
+- **`contest-forecast`** (schedule 05:24 and 20:24 UTC, or dispatch) rebuilds
+  the contest forecast, `data/contest/<contest>/contest-forecast.json`
+  ([contest.md](contest.md)), and lands any change as a PR to `main` on the
+  fixed, force-pushed `contest/forecast` branch, whose body is the refresh
+  note: the numbers that moved, the committed numbers not yet entered by hand,
+  and participation against the contest's eligibility floor. The same note
+  goes to the run summary on every run. It runs as two jobs.
+  `contest-reconcile` binds the Claude-only environment and makes the
+  readings that are owed (`fedcourts contest-reconcile`): one tool-less model
+  call per predictor's forecast behind an approximately matched question,
+  behind no hold and bounded by a per-run cap and time budget, written to
+  `data/contest/<contest>/contest-reconciliations.json` and handed off as a
+  run artifact. `contest-forecast` reads `config/` and `data/` only, like
+  `big-cases`, holds that file to the jail, the schema and the secret scan
+  again, and builds the numbers; it runs whenever the reconcile job did,
+  failed or not, on the committed readings where nothing was handed off. The
+  PR merges unattended: the forecast is a byte-stable function of the
+  committed ledger, the reviewed mapping and the reconciliations, each
+  reconciliation is two probabilities and a short rationale the harness wrote
+  only after checking it keeps Yes likelier on the reviewed side, and the diff is
+  bounded by the `paths` check's `assert-contest-paths` jail to the two
+  contest files and nothing else. The evening slot follows the day's predict rounds, so a
+  new forecast of a contest case reaches the committed number the same day.
+  Entry on the contest site is by hand and nothing here reaches it.
 - **`public-updates`** (weekly schedule Mon 12:59 UTC, or dispatch) adds each
   missing week's forecasts update to the site's running history,
   `metrics/updates/<YYYY-Www>.md`, with `fedcourts archive-public-updates`, and
@@ -1751,13 +1776,18 @@ The per-file list is in the step log. Its bound is the dry run's file count.
 
 Every pass that fetches and parses the Court's content — `opinion-votes`,
 `order-votes`, `application-backfill`, `opinion-record`, `ocr-recovery`,
-`recut` and `document-backfill` — runs as a **credential split** of three jobs
+`recut` and `document-backfill` — runs as a **credential split** of three jobs, four with the link-source option
 (run-seed's OCR sweep is the split, scheduled route to the OCR recovery). `handoff-projection` holds the read-only
 role, pulls the corpus and writes the few public facts the parse needs;
 `handoff-parse` holds no credential at all (no environment, no `id-token`, no
 secret), fetches and parses, prints the dry-run ledger, and on an apply writes
 the plan; and on an apply only, a writer job takes `corpus-write`, re-validates
-the plan whole as untrusted input and applies it, fetching nothing. The OCR
+the plan whole as untrusted input and applies it, fetching nothing. The
+document back-fill's `link-source` option adds a fourth, `handoff-lend`,
+between the first two: it holds the CourtListener token and nothing else,
+reads docket JSON from the Court and entries from CourtListener, and hands
+the parse a link book of public docket facts; it fetches no filing, and on
+any other pass its steps do nothing. The OCR
 recovery's, the re-cut's and the document back-fill's writer (`documents`) also binds the plan to the
 projection's own worklist, which it downloads by artifact id, as does the
 re-cut's dry-run reader, which holds the read-only role and writes nothing. The
@@ -1908,6 +1938,24 @@ call differently from the stored `call_for_response_at` is reported as
 `pair_mismatch` and left NULL. It is dispatched rather than
 swept for the same reason: every poll writes the three columns on the row it
 reads, so the class does not regrow once the history is filled.
+
+`decision-below-reread` is corpus-only too, and writes one index column: it
+clears the decision-below fill's `decision_below_attempted_at` stamp on the
+cases `repair_target` names (`fedcourts reread-decision-below`), so `run-pull`'s
+fill takes each as never attempted and stores the decision below and the lower
+court's docket record as the reader now produces them. A case the ledger
+forecasts or the salience selection holds is walked within a window or two, at
+six cases a window; any other waits its turn in the rotation. The walk
+replaces the rows it builds and removes none, so a reading the reader no
+longer produces is not taken out by this route. It is
+for a stored reading a reader change is known to move, which would otherwise
+stand until its 30-day stamp went stale. The pass makes no CourtListener
+request and stores no document, so the repair job holds no CourtListener token
+for it. A named case the fill no longer walks (cert denied, the merits
+decided, or a lower court the fill does not join) is listed `not_walked` and
+left as it is. It is dispatched rather than swept because which stored
+readings a change moves is known only by reading the lower court's entries
+again, so the cases come from a comparison a maintainer has read.
 
 `application-reread` is corpus-only as well: it fills the `application_kind_wide`
 column (the ask under the widened vocabulary the OT2027 interim pool counts on)
@@ -2486,7 +2534,8 @@ The mechanics:
   `merits-alignment/side-codes` PR and the frozen fit's
   `merits-alignment/fits` PR, the case-summary lane's
   `summaries/refresh` PR, the big-case board's
-  `metrics/big-cases` PR and the update history's `metrics/public-updates`
+  `metrics/big-cases` PR, the contest forecast's `contest/forecast` PR and the
+  update history's `metrics/public-updates`
   PR), or a `record-fill/…` PR, which the `paths` jail holds to in-place fills
   of freeze-record placeholders `main` already carries (*Pending
   registrations* in [process-version.md](process-version.md)); on those
@@ -2575,22 +2624,23 @@ The mechanics:
   refuses any other name).
   Re-run that check right before merging — quiescence is point-in-time (the
   train re-fires it by a body edit when it alone stands red). `all` then
-  prints whether the batch owes the admin-read `contexts` stage, an advisory
-  verdict that never fails it (next).
-- **When a promotion owes the admin-read `contexts` stage.** `contexts`
+  prints what the batch changes for the optional admin-read `contexts` stage,
+  an informational line that never fails it (next).
+- **The admin-read `contexts` stage is optional, always.** `contexts`
   (*Adding a required status check*, below) needs an admin-read token no CI
-  job holds, so it runs by hand rather than on every promotion. What it guards
-  drifts when a setting is changed by hand — run it after any settings change
-  — or when a batch changes what the settings are judged against: a workflow
+  job holds, so it runs by hand, as a one-off read when the maintainer wants
+  one. No promotion requires it, no owed list carries it, and no promotion
+  waits on its result; the one-time setup procedures that name it still do.
+  What it guards drifts when a setting is changed by hand, which is when a
+  one-off read is most useful, or when a batch changes what the settings are judged against: a workflow
   (the required jobs, and every environment a job names, which GitHub creates
   unprotected), the gate script, `required_checks.py`, `ruleset_checks.py`,
   `environment_checks.py`, or the corpus-check approver it checks against
   (`config/corpus-check.yaml` and `corpus_check.py`, which parses it).
-  `promotion-gate.sh all` ends with a `contexts-due` verdict naming any such
+  `promotion-gate.sh all` ends with a `contexts-due` line naming any such
   path (`fedcourts contexts-due`), and the promotion PR's generated block
-  repeats it as *due* or *not due*. It never fails the gate, and running the
-  stage is optional: *due* is a path match, not a finding. Most batches touch
-  a workflow, so most come out *due*, and a workflow edit that changes only
+  repeats it. The line is a path match, not a finding, and asks for no run:
+  most batches touch a workflow, and a workflow edit that changes only
   steps moves nothing the stage judges. In a workflow file it judges two
   things. The first is the contexts `main` requires: on a workflow that
   produces one, a change that renames, deletes or fails to parse the file,
@@ -2600,12 +2650,10 @@ The mechanics:
   unattended collect PRs first). The second is the first reference on `main`
   to the `review` or `review-auto` environment, which the stage checks only
   once a workflow names it; the other environments it judges are checked on
-  every run, and an environment it does not know is not judged at all. Skip
-  the stage when a batch's workflow diffs do none of that and it changes none
-  of the other paths above; otherwise run
-  `scripts/promotion-gate.sh contexts` with your own token — before merging
-  for what it reads from the checkout, and again once the promotion merges
-  for workflow changes, since it reads `main`'s own workflows; the verdict
+  every run, and an environment it does not know is not judged at all. A
+  one-off run is `scripts/promotion-gate.sh contexts` with your own token: before a merge
+  for what it reads from the checkout, and once the promotion has merged
+  for workflow changes, since it reads `main`'s own workflows; the line
   says which applies.
 - **The engine-smoke skip, and how far it reaches.** Waiving the six
   token-spending engine runs costs every piece of evidence that real engines
@@ -2824,8 +2872,8 @@ The full path of a change, operator's view:
    quiescence, provenance and freshness. The body already lists the batch's
    **stated effect checks** — what should be true once it is live and the
    command that shows it — gathered from the feature PRs' handover notes
-   (AGENTS.md asks each for one), and names any PR that left none, and says
-   whether the batch owes the admin-read `contexts` stage and when to run it;
+   (AGENTS.md asks each for one), and names any PR that left none, and names
+   what the batch changes for the optional admin-read `contexts` stage;
    write the missing checks, and any narrative, outside the generated block. On a hand
    promotion, edit the body once after the integration run is green to
    re-fire `promotion-gate`, re-run the check right before merging, and merge
@@ -3099,7 +3147,8 @@ event forecast only as de-counted cells reads as covered, resolves, is graded, a
 result is dropped from the frozen partition. So it is re-owed a cell while it
 is still genuinely forward (nothing in the ledger or the corpus records its
 stage decided) and its declared moment is still open (`REPREDICT_MOMENTS` —
-cert distribution and CVSG plus the interim moments; cert arrival and the
+cert distribution and CVSG plus the interim arrival and response-requested
+moments; cert arrival and the
 merits moments are held out, and a distribution is refused once the conference
 it was distributed for has considered the petition — the first-time fan-out's
 own bound, `store.distribution_conference_considered`, so the two paths refuse
@@ -3176,7 +3225,7 @@ never forecast is either declined by design (out of scope, not a forecastable
 moment, not funded, the predictor not yet producing forecasts, resolved
 before a scheduled round could run, or open across rounds none of which fell
 inside the moment's own window: after its cells were first admitted and, for
-a relist, sg-brief or cert call-for-response moment, before the conference
+an sg-brief moment, before the conference
 that next considered the petition) or **missed**, and each miss is annotated
 by name — as is a decided event with no outcome record on a selected row (resolved
 in the corpus, or a declared moment left open on a row that records its stage
@@ -3369,7 +3418,7 @@ spend, not a live figure: a round a maintainer released by hand and whose
 collect PR has not landed, an auto-released round whose collect PR is still
 open more than 24 hours on, a summaries PR still open (except to the summarize
 plan, which carries that PR's summaries and counts them), a rejected
-summary response's tokens, and an unmerged labels or spend-record PR (except to
+summary response's tokens, every call of the contest reconciliation, and an unmerged labels or spend-record PR (except to
 that frame's next label round, whose extract job carries its spend records in)
 are all invisible to it. That is why the budget must sit
 below the `spend` backstop's ceiling (`tracking.yaml`): the backstop stops
@@ -3649,6 +3698,10 @@ log and uploads no transcript, so an agent's own stdout in the expiring run log
 is the only record a tool call leaves. The same two hold for the `data/qp-topics`
 oracle the job deletes beside it and for the big-case board, which carries a
 third: it is published, and a cell's web tools can reach the public repository.
+`run-backtest` removes `metrics/merits-cuts.json` from its replay tree on the
+same terms: the fit lists every merits-opening docket, which discloses a
+replayed petition's grant, and its thinnest class counts can state a
+judgment.
 
 A predict cell refuses to run for four reasons, all landing on the same gate in
 `run-predict` (`refused=true`, which skips the event materialization, the MCP
@@ -3931,10 +3984,12 @@ each cell job deletes the round's file once provisioning has read it, so an
 agent reads only what was staged for it.
 A forward cert cell gets its own list as `record/same-question.json`; the
 harness boundary `cert-same-question-list` dates the cells that read it.
-The same file would carry each merits-stage cell's **similar-question list**
-of decided cases, staged as `record/similar-questions.json`; that list is held
-back (`provision.SIMILAR_QUESTION_WITHHELD`), so the plan builds none and no
-cell is given one.
+The same file carries each merits-stage cell's **similar-question list** of
+decided cases, read from the same month's index as the cert lists
+(`same_question.round_lists`) and staged for a forward merits cell as
+`record/similar-questions.json`; the harness boundary `similar-question-list`
+dates the cells that read it. `provision.SIMILAR_QUESTION_WITHHELD` holds the
+list back where set: the plan then builds none and no cell is given one.
 
 ### The evaluate cell grades blind
 

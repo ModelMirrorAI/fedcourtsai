@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000681",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The petition’s jurisdiction paragraph gives April 7, 2026 for entry of judgment. The appended panel opinion says April 17. CourtListener records the April 17 opinion and a May 1 public reissue, which accounts for the snapshot’s May 1 decision date. The discrepancy does not affect the forecast."
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.7,
+    "notes": "Stay application on the day of the scheduled execution of the Fort Hood shooter, which would be the first U.S. military execution in decades, raising the scope of civilian habeas review of courts-martial under Burns v. Wilson. High public and historical visibility; doctrinal footprint is small because the Court disposed of the application and the linked petition in an unexplained one-line order the same day, a day after denying a first application."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000800",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 1,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.003,
+          "Gorsuch": 0.01,
+          "Jackson": 0.04,
+          "Kagan": 0.015,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.002,
+          "Sotomayor": 0.06,
+          "Thomas": 0.005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-06T15:47:22.281549Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; the event resolved the same day (2026-12-05) the prediction was written. Checked the log and prose for this application's own disposition surfacing as already decided: none found. Every call in the log is outcome_only, so results were not seen and calls are graded on their queries: corpus queries for No. 26A785 and No. 24-5225 and recent application rows, and CourtListener lookups of the D. Kan. and Tenth Circuit dockets and orders below (dated through the morning of Dec 5, before this application was decided) plus precedent searches. None targets the 26A800 docket or its order; the reasoning describes no response yet docketed and nothing about a disposition. No read of data/qp-topics.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' outcome.json resolved_at 2026-12-05; the hour is not in the record.",
+        "claim": "The full Court will deny the stay in full in a brief unsigned order on December 5, 2026, at or shortly before the scheduled execution time.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket order of Dec 5 2026: 'Application (26A800) for stay of execution of sentence of death presented to Justice Gorsuch and by him referred to the Court is denied. The petition for a writ of certiorari is denied.' outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "Justice Gorsuch will refer the application to the full Court rather than act in chambers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "No formal docketed request for a response will issue; the Solicitor General will file an opposition on the government's own initiative or the Court will act without one.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: referred_to_court true, response_requested false, amicus_briefs 0; the docket shows the respondent's response filed Dec 5 with no call for it.",
+        "claim": "No amicus submissions will be filed before the order issues.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The disposing docket entry notes no dissent or statement; outcome.json records no noted dissent and no writing roles.",
+        "claim": "Most likely no Justice writes separately on the denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T173438Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ed3295d92108cc1c45ab03f10e24f469ea3705204e1f7836aee9b5524d9d5cd5",
+    "label": "proc-v24",
+    "pipeline_sha": "103a4aa272f21ac0b62a47a85c3a8ab4c320356e",
+    "stamped_at": "2026-12-06T15:47:22.281549Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261206T154339Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

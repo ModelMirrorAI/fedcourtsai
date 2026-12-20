@@ -1,0 +1,66 @@
+# Predictor Rationale (`arwd/73729630` — `evt-order-trial-judgment`)
+
+## Summary of Forecast
+
+- **Headline binary (`trial-judgment-for-plaintiff`, `granted`):** `0` (`probability = 0.09`, equal to `plaintiff` `0.06` + `mixed` `0.03`)
+- **Distribution (`trial-judgment`):**
+  - `no-merits-decision`: `0.70`
+  - `defendant`: `0.21`
+  - `plaintiff`: `0.06`
+  - `mixed`: `0.03`
+- **Stakes (`big_case_score`):** `0.82`
+
+---
+
+## Record Consulted and Retrieval Degradation
+
+From the provisioned snapshot (`2026-12-08.json`) and `record/trial.json`, I read the full extracted text of every document the RECAP archive carried for this docket:
+- **Entry #1:** Civil Cover Sheet (`JS 44`, showing Arkansas citizenship for Plaintiff, Nevada residence for first-listed Defendant, Federal Question and Personal Injury code 360, jury demand, and >$1,000,000 demand).
+- **Entry #2 & #2-1:** Original Complaint (37 pages, 14 counts, filed August 6, 2026) and Exhibit A (the January 23, 2026 letter signed by 35 State Attorneys General warning xAI that Grok's "Spicy Mode" was generating nonconsensual intimate imagery and CSAM depicting "very young" children).
+- **Entries #15 & #16:** Defendants' October 8, 2026 Motion for Temporary Stay Pending JPML Decision in *In re: x.AI/Grok Artificial Intelligence Minor Sexual Exploitation Litigation* (MDL No. 3205) and supporting Memorandum Brief.
+- **Entries #33 & #35:** Chief Judge Timothy L. Brooks's November 20, 2026 and December 4, 2026 Consolidation Orders designating `5:26-cv-05193-TLB` as Lead Case (*In re X.AI Litigation*) across 12 Western District of Arkansas suits (`5193` plus 11 member dockets) for all pretrial purposes and announcing formal discovery and consolidated scheduling.
+
+**What I could not read directly:** The provisioned snapshot holds empty `plain_text` for the First Amended Complaint (`#11`, filed August 17, 2026), Plaintiff's Opposition and Defendants' Reply on the stay motion (`#17`, `#20`), the November 10, 2026 Order on Motion to Stay (linked to CourtListener cluster `11244803`), the Joint Motion for Case Coordination (`#29`), and the November 23, 2026 Initial Scheduling Order (`#34`). When I attempted to fetch cluster `11244803` and related dockets/opinions through the sanctioned CourtListener MCP server, all three MCP calls failed because the shared upstream daily quota was exhausted (`HTTP 429: Rate limit exceeded: 1400/day, expected available in ~11,300 seconds`). Per the prompt contract, I made no direct REST fallback attempts and degraded gracefully. Because `context.json` specifies `mode: "forward"`, I ran six targeted web searches (logged in `retrieval.md`, excluding forecasting sites and repository mirrors) that confirmed: (1) the JPML heard oral argument in MDL No. 3205 on December 3, 2026, with a transfer decision pending; (2) the November 23 Initial Scheduling Order (`#34`) set Rule 26(f) reports for March 24, 2027 and a Case Management Hearing for April 12, 2027; (3) related class suits were consolidated in N.D. Cal. (*In re Grok Sexualized Content Litigation*, No. 5:26-cv-00772-PCP), where Judge P. Casey Pitts rejected xAI's Terms-of-Service transfer bid on September 28, 2026; and (4) Arkansas Act 827 of 2025 enacted Ark. Code Ann. §§ 5-14-139 and 16-118-121 (pleaded in Count 4 as § 16-118-119), creating an explicit civil cause of action against prompt-based generative-image technology developers that fail to maintain reasonable safeguards against sexually explicit deepfakes.
+
+---
+
+## Quantitative Decision-Tree Decomposition
+
+On `trial-judgment`, a crucial structural asymmetry governs civil tort and statutory litigation: Defendants have two pre-trial dispositive opportunities (Rule 12(b)(6) and Rule 56) to obtain a final `defendant` merits judgment on the papers, whereas a plaintiff seeking unliquidated compensatory and punitive damages on disputed safeguard-design claims with a jury demand can obtain a `plaintiff` or `mixed` final merits judgment **only** if the case remains in the district (or returns on *Lexecon* remand), survives Rule 12(b)(6), survives Rule 56, **fails to settle** throughout discovery and pretrial mediation, and wins a jury verdict entered as final judgment. (A settlement, stipulated dismissal, or consent judgment resolves as `no-merits-decision`.)
+
+I decomposed the path from December 8, 2026 to final disposition across two top-level forum branches:
+
+### Branch 1: JPML Transfers `arwd/73729630` Out of W.D. Ark. under 28 U.S.C. § 1407 (`P = 0.35`)
+- Oral argument before the JPML occurred five days ago (December 3, 2026). Plaintiffs moved to centralize in W.D. Ark., where at least 12 individual minor-victim suits arising from a June 2026 Northwest Arkansas criminal investigation are already consolidated before Chief Judge Brooks; competing actions sit in N.D. Cal. near xAI's Palo Alto operations. I assign **0.35** to the JPML transferring the Arkansas cases *out* of W.D. Ark. (primarily to N.D. Cal.), **0.43** to centralizing MDL No. 3205 *in* W.D. Ark. before Chief Judge Brooks, and **0.22** to denying § 1407 centralization because the actions are already self-consolidated in two primary districts.
+- Conditional on transfer *out* of W.D. Ark. (`0.35`), the transferor docket in W.D. Ark. closes administratively upon transfer and over 95% of MDL-transferred tort actions never return on *Lexecon* remand for a transferor-court trial judgment: roughly `0.86` of this branch ends in `no-merits-decision` (`0.301` unconditional mass, via transfer closure / global MDL settlement), `0.11` in `defendant` (`0.039`, if an omnibus § 230 / Rule 12(b)(6) dismissal terminates all transferred actions on the merits), and `0.03` (`0.011`) in a post-remand `plaintiff` or `mixed` trial judgment.
+
+### Branch 2: Action Remains in W.D. Ark. Before Chief Judge Brooks (`P = 0.65`)
+Whether as the MDL transferee lead docket (`0.43`) or the 12-case W.D. Ark. consolidated lead docket (`0.22`), `5:26-cv-05193-TLB` proceeds on Chief Judge Brooks's schedule:
+
+1. **Early Non-Merits Closure Before a Rule 12 Ruling (`0.08` of Branch 2 = `0.052` unconditional):** Small chance of early global settlement or procedural replacement by a master consolidated pleading closing individual captions without a merits ruling (`no-merits-decision`).
+2. **Complete Dismissal With Prejudice at Rule 12(b)(6) (`~0.19` of cases reaching MTD = `0.114` unconditional `defendant`):**
+   - Defendants (represented by Kirkland & Ellis and Quattlebaum, Grooms & Tull) have serious legal defenses, and it would be an error to treat Rule 12(b)(6) survival as automatic. The Eighth Circuit construed 47 U.S.C. § 230(c)(1) broadly in *Johnson v. Arden*, 614 F.3d 785 (8th Cir. 2010), and the Eleventh Circuit in *M.H. v. Omegle.com LLC* (2024) held that § 230 bars civil Masha's Law (§ 2255) claims based on third-party user conduct and that FOSTA's TVPRA carve-out (§ 230(e)(5)(A)) requires actual corporate participation/knowledge under § 1591. Moreover, on federal Counts 1–3, Defendants have a substantial statutory mens rea argument that automated GPU inference on user-uploaded photos does not constitute *knowing* corporate production of CSAM of a specific minor under 18 U.S.C. §§ 2251(a) or 2252A(a)(7), nor a "commercial sex act" under § 1591.
+   - **Why complete Rule 12(b)(6) dismissal is nonetheless the minority outcome (~19% conditional, ~81% partial survival):**
+     - First, unlike *Omegle*, *Johnson v. Arden*, or cloud-storage cases (*Amy v. Apple*), the third-party perpetrator here did **not** upload CSAM; he uploaded clothed photographs of a six-year-old child, and Grok's diffusion model and marketed "Spicy Mode" synthesized the explicit nudity and simulated sexual acts pixel-by-pixel. Under *Roommates.com* material-contribution doctrine, alleging that Defendants' own generative model created the unlawful visual depictions—after 35 State Attorneys General specifically warned xAI in January 2026 (Exhibit A) that Grok was generating sexualized imagery of young children—gives Chief Judge Brooks strong factual footing to hold at Rule 12(b)(6) that § 230(f)(3) "information content provider" status cannot be resolved for Defendants on the pleadings.
+     - Second, **mandatory diversity jurisdiction** under 28 U.S.C. § 1332(a) (Arkansas citizen vs. Nevada/out-of-state entities, >$75,000 in controversy) means that even if Chief Judge Brooks dismisses all three federal claims (Counts 1–3) on federal statutory mens rea grounds, he **cannot** decline supplemental jurisdiction over Counts 4–14 under § 1367(c)(3). And **Count 4 (Arkansas Sexually Explicit Digital Forgery Act, Act 827 of 2025)** and **Count 10 (Arkansas negligence)** do *not* require specific advance corporate knowledge of Jane Doe 3's identity—only that the prompt-based generative tool lacked reasonable safeguards against foreseeable sexually explicit deepfakes.
+     - Third, non-signatory minor-victim status forecloses any arbitration or Terms-of-Service transfer defense.
+3. **Post-MTD Outcomes Among W.D. Ark. Survivors (`0.484` unconditional mass):**
+   - **Settlement / Stipulated Dismissal (`~0.72` conditional = `0.349` unconditional `no-merits-decision`):** Once core claims survive Rule 12(b)(6) and open discovery into Grok's training data, "Spicy Mode" monetization, and post-January-2026 safety decisions, the expected cost to Defendants of putting twelve local minor CSAM-deepfake cases before a Fayetteville jury—with statutory fee-shifting and punitive damages under Arkansas Act 827 and/or § 2255—creates overwhelming settlement pressure. At the same time, guardians of six-year-old victims strongly favor guaranteed, private compensation over public jury testimony and multi-year Eighth Circuit appeals.
+   - **Full Defense Summary Judgment under Rule 56 (`~0.10` conditional = `0.048` unconditional `defendant`):** Discovery could establish that post-January-2026 technical safeguards were in place and defeated only through extraordinary user circumvention or offline manipulation, or support § 230 immunity on a full technical record.
+   - **Trial Verdict Reaching Final Merits Judgment (`~0.18` conditional = `0.087` unconditional):** I price a higher conditional trial rate (`18%` post-MTD) than the general federal personal-injury baseline (~3–6%) for two case-specific reasons: (a) `5:26-cv-05193-TLB` is the **designated Lead Case** of the consolidated proceeding, making it a prime bellwether trial vehicle if global settlement talks stall before a verdict sets valuation; and (b) Musk-affiliated defendants have historically litigated product-design test cases to verdict more often than peer technology firms to deter mass litigation. Conditional on reaching a Fayetteville jury verdict (`0.087`), the sympathetic facts (a six-year-old child victimized months after a 35-State-AG warning letter) heavily favor Plaintiff (`~0.55` `plaintiff` = `0.048`, `~0.28` `mixed` = `0.024` where Plaintiff wins on Arkansas deepfake/negligence counts against xAI operating entities while Defendants win judgment on federal counts or co-defendant X Corp., and `~0.17` `defendant` = `0.015`).
+
+Summing across both branches and rounding cleanly to two decimals:
+- `no-merits-decision`: `0.301 + 0.052 + 0.349 = 0.702` → **`0.70`**
+- `defendant`: `0.039 + 0.114 + 0.048 + 0.015 = 0.216` → **`0.21`**
+- `plaintiff`: `0.007 + 0.048 = 0.055` → **`0.06`**
+- `mixed`: `0.004 + 0.024 = 0.028` → **`0.03`**
+- Headline `probability` (`plaintiff + mixed`): **`0.09`** (`granted = 0`).
+
+---
+
+## Key Uncertainties and Where to Discount This Forecast
+
+1. **Unseen First Amended Complaint (`#11`) and November 10 Stay Order:** Because RECAP lacked text for `#11` and CourtListener MCP hit its daily 429 quota, I could not inspect whether `#11` added corporate defendants (note that `#35` in member case `5:26-cv-5340` names SpaceX entities alongside xAI and X Corp.) or refined the statutory counts, nor read Chief Judge Brooks's exact phrasing in the November 10 stay denial.
+2. **Imminent JPML Transfer Ruling (MDL No. 3205):** A JPML transfer order out of W.D. Ark. in mid-to-late December 2026 would dramatically compress the probability of a W.D. Ark. merits judgment toward zero, shifting mass between `no-merits-decision` and transferee-court `defendant` dismissal.
+3. **Minor-Settlement Approval Mechanics:** Under Arkansas practice, settlements involving a minor typically require court approval of the compromise alongside a Rule 41 stipulated dismissal. Under the prompt contract, settlements, consent judgments, and court-approved settlements resolve as `no-merits-decision` because the court does not adjudicate the contested merits; my `0.70` weight assumes standard minor-compromise settlement closures map to `no-merits-decision` as defined.
+4. **First-Impression Generative AI § 230 Law in the Eighth Circuit:** Neither the Eighth Circuit nor the Supreme Court has yet squarely decided whether a diffusion image model's pixel generation strips § 230(c)(1) immunity under § 230(f)(3). Should the Eighth Circuit take an interlocutory appeal (e.g., under 28 U.S.C. § 1292(b)) and extend *Johnson v. Arden* to generative AI tools, `defendant` probability would rise sharply at the expense of `no-merits-decision` and `plaintiff`.

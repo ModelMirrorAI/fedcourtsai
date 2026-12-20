@@ -1,0 +1,9 @@
+- Read the committed `metrics/statpack.md` tables for modern cert petitions, originating circuit, paid relists, CVSGs, amicus briefs and the prior-Term salience bands.
+- `uv run fedcourts query --help` returned the CLI options.
+- `uv run fedcourts query --court scotus --citation '544 U.S. 280' --limit 1` returned no rows. The corpus reported sparse reporter-citation coverage. Transfer report: `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- `uv run fedcourts query --court scotus --disposition denied --decided-before 2025 --limit 2` returned *National Rifle Association v. Glass* and *Bivens v. Second Amendment Foundation*. Both recorded four distributions. Neither supplies a comparable jurisdictional issue or a grant-rate estimate. Transfer report: `ranged corpus reads: 48 GET(s), 12517376 byte(s)`.
+- CourtListener opinion search for `University of Maryland Medical System`, SCOTUS, January 1 through December 1, 2026. I stopped the pending lookup batch after several minutes and received no results from it.
+- CourtListener opinion search for `Great Western Mining`, Third Circuit, 2010. Same pending batch, no results received.
+- CourtListener opinion search for `Exxon Mobil Corp. v. Saudi Basic`, SCOTUS, 2005. Same pending batch, no results received.
+- CourtListener opinion search for `Kougasian`, Ninth Circuit, 2004. Same pending batch, no results received.
+- Web search for `site:supremecourt.gov/opinions "T. M." "Maryland Medical" Rooker-Feldman` returned no results because the tool required interactive approval in this headless session.

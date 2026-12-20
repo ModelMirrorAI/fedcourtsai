@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000523",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "record/context.json freezes salience_version 'sal-v10' (with a non-null cert_anchor.rate of 0.05178402273444901), while the checked-out metrics/statpack.md renders its segment table under heading '(sal-v9)' and stores 'sal-v10' in metrics/statpack.json alt_segments. For a private petitioner in 'baseline', both sal-v10 and the sal-v9 private caption-class floor pool to the exact same reached rate over OT2017-OT2025 (656/12668 = 0.05178402273444901), so anchoring is unaffected."
+    }
+  ]
+}

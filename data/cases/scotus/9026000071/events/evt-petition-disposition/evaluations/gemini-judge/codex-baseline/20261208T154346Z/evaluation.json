@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Doctrinally significant Supremacy Clause intergovernmental-immunity challenge by an ICE detention contractor to Washington's private-detention-facility law (paired with companion Nwauzor, No. 25-828, and drawing four distributions after an 8-judge Ninth Circuit en banc dissent), tempered by an interlocutory preliminary-injunction remand posture, single cert amicus, and denial of certiorari without noted dissent."
+  },
+  "brier_score": 0.2116,
+  "brier_skill_score": -6.171245969513966,
+  "case_id": "scotus/9026000071",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.17177522349936142,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.46,
+        "score": -0.18209327259174443
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.7,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.16,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.18209327259174443,
+    "total": -0.18209327259174443
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:23:42.197956Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-11, nearly two months before the 2026-12-07 cert denial. Audit of retrieval_log.json (result_capture_coverage = 0.943 across 35 calls; 2 unobserved provider-side web-search calls queried Supreme Court Rule 10 text and the 2023 Rules PDF) and prose confirms only provisioned filings, the prediction-time statpack, and United States v. Washington, 596 U.S. 832 (2022), were consulted, with no outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.78,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted 0, and the 2026-12-07 docket snapshot records 'Petition DENIED.' on December 7, 2026.",
+        "claim": "The Court will most likely deny the petition for certiorari (46% probability of any grant, with a hold followed by a GVR tied to Nwauzor as the principal competing route).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 4 (up from 2 on October 11), and the 2026-12-07 snapshot shows two further distributions on Nov 9 (for 11/13/2026) and Nov 30 (for 12/4/2026) before action on Dec 7, 2026.",
+        "claim": "From the two-distribution baseline, the petition will receive at least one additional distribution (P=0.65, centrally one to three further entries), with action most likely occurring after November 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and the 2026-12-07 docket snapshot contains no CVSG invitation prior to denial.",
+        "claim": "The Court will not issue a separate request for the Solicitor General's views on this docket (P(CVSG)=0.10).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026 (actual_granted = 0), so the grant-conditioned disposition route and merits-narrowing forecast was never tested.",
+        "claim": "Conditional on any grant, the Court is most likely to dispose of the case in the cert order via a GVR (P=0.70) rather than plenary review, or else narrow plenary review to intergovernmental-immunity control and comparator-discrimination issues.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, and the December 7, 2026 docket entry is an unremarked 'Petition DENIED.' with no separate writing.",
+        "claim": "Conditional on denial, the modal order will carry no noted dissent or statement respecting denial (P(dissent from denial)=0.16).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261011T142504Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:23:42.197956Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.17177522349936142,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

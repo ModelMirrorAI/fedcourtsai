@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.06,
+    "notes": "Pro se petition from an unpublished D.C. Circuit Rule 36 judgment applying settled circuit precedent (Li, Kennedy) on Tax Court jurisdiction over IRS whistleblower-award rejections under 26 U.S.C. 7623(b)(4). No amici, response waived, denied at first conference without comment. The underlying jurisdictional rule recurs for tax whistleblowers, but this petition did not present it and the stakes are confined to one claimant."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940208148616048,
+  "case_id": "scotus/9026000552",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:12:35.050193Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction run 20261120T030648Z on the 2026-11-20 snapshot, 17 days before the 2026-12-07 denial. Log fully captured (coverage 1.0): prompt/schema/record reads, statpack greps, and two generic corpus queries (one a usage error, one returning five recent denied rows not specific to this case). No CourtListener or web calls, no document date on or after resolution, and the reasoning treats the case as pending.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, resolved_at 2026-12-07; docket 'Petition DENIED.' dated Dec 07 2026.",
+        "claim": "The Court will deny the petition on the order list following the December 4 conference, most likely December 7, 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "distribution_count 1; docket shows no entry between the Nov 17 distribution and the denial.",
+        "claim": "No relist: the petition is decided at its first conference and no response is called for.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null; no CVSG entry.",
+        "claim": "No CVSG, the United States already being the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false; votes empty; order text 'Petition DENIED.'",
+        "claim": "A plain, unsigned denial with no noted dissent or statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur; earns neither credit nor penalty.",
+        "claim": "If ever taken, the question would have to be reformulated to the jurisdictional holding; a summary remand about as likely as plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261120T030648Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:12:35.050193Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

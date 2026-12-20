@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000467",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "provisioned decision-below.txt (included both amended CA7 opinion and rehearing denial order)",
+    "frozen cert_anchor and cert_amicus_line in record/context.json",
+    "fedcourts query --docket-number and --disposition granted (verified OT2026 merits grants and prior tribal-lending petition 21-1138)",
+    "mcp_courtlistener_search (checked lower-court opinions for OT2026 cert grants 25-1408 and 25-944)"
+  ],
+  "gaps": [
+    "A party-name or case-name substring filter on fedcourts query (e.g. --party or --case-name) would make locating thematic cert priors faster without knowing docket numbers beforehand.",
+    "A committed statpack cut conditioning cert grant rates on Call-for-Response (CFR) status within the baseline band would complement the relist and CVSG cuts."
+  ],
+  "notes": "All provisioned filings were complete and non-empty, and both MCP sidecars and the ranged corpus query service responded cleanly."
+}

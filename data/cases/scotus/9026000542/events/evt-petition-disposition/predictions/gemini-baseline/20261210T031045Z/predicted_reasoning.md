@@ -1,0 +1,16 @@
+# Predicted Court Trajectory and Disposition: No. 26-542
+
+## 1. Pre-Disposition Docket Trajectory
+
+- **Response request (CFR):** The Court will **not** call for a response from any respondent prior to or out of the January 8, 2027 Conference. All five represented respondent groups waived their right to respond between October 26 and November 25, 2026, and the petition was distributed on December 2, 2026 for the January 8, 2027 Conference without a CFR.
+- **Additional distributions / relists (`relist-increment = 0.035`):** The petition will be resolved at its first scheduled Conference on **January 8, 2027**, without any substantive relist or hold (`96.5%` probability of resolving at `distribution_count = 1`). The small `3.5%` residual mass reflects almost entirely the mechanical possibility of an administrative Conference reschedule rather than substantive Conference consideration.
+- **Solicitor General invitation (`cvsg-increment = 0.001`):** The Court will **not** invite the Solicitor General to file a brief expressing the views of the United States. The dispute implicates only routine federal appellate jurisdiction under 28 U.S.C. § 1291, Federal Rule of Civil Procedure 54(b), and 9 U.S.C. § 16(b) in a private employment and tort suit.
+
+## 2. Predicted Disposition Order
+
+- **Disposition:** On the regular post-Conference order list following the January 8, 2027 Conference (expected Monday, January 11, 2027), the Court will enter a standard, unsigned summary order **denying** the petition for a writ of certiorari (`The petition for a writ of certiorari is denied.`), with `P(denied / non-grant) = 99.7%`.
+- **Separate writings (`dissent-from-denial = 0.002`):** No Justice will author or note a dissent from, or statement respecting, the denial of certiorari (`99.8%` conditional probability of an unadorned order-list line). Because the Fourth Circuit's unpublished per curiam dismissal straightforwardly applied Rule 54(b) and 9 U.S.C. § 16(b) to a multi-defendant action that remains stayed pending arbitration as to one defendant—and because the District Court independently enforced the employment contract's arbitration clause under the Federal Arbitration Act rather than relying on the dismissed state-court suit—no Justice will view the petition as presenting an unsettled or cert-worthy question.
+
+## 3. Conditional Forecast on the Counterfactual Grant Branch (`P = 0.003`)
+
+- **Summary disposition vs. plenary review (`summary-disposition-route = 0.62`):** In the remote event (`0.3%`) that the Court grants certiorari rather than denying the petition, the Court is predicted to dispose of the case summarily in the cert order itself—via a **grant, vacatur, and remand (GVR)** (for instance, on an intervening procedural or mootness development) (`62%` conditional share)—rather than setting a pro se, unpublished, nine-defendant vehicle with an unpreserved 9 U.S.C. § 3 argument for plenary merits briefing and oral argument (`38%` conditional share). If plenary review were ever granted, it would be limited strictly to Question Presented 1 (appellate finality under 28 U.S.C. § 1291 and 9 U.S.C. § 16(b)), not Question Presented 2's fact-bound challenge to the scope of the employment arbitration clause.

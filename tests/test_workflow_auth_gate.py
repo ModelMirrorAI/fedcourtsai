@@ -155,6 +155,7 @@ def _claude_only(form: str) -> str:
 # such job's own tripwire is pinned below.
 CLAUDE_ONLY_ENVIRONMENTS: dict[tuple[str, str], str] = {
     ("run-analytics.yml", "qp-topic-label"): _claude_only(BRANCH_RESOLVED_ENVIRONMENT),
+    ("run-analytics.yml", "contest-reconcile"): _claude_only(BRANCH_RESOLVED_ENVIRONMENT),
     ("integration-test.yml", "qp-labeler-smoke"): _claude_only(COMPUTED_ENVIRONMENT),
     ("summarize.yml", "generate"): _claude_only(BRANCH_RESOLVED_ENVIRONMENT),
 }

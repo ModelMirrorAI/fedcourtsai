@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75500153",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate data --cell",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_get_endpoint_item",
+    "google_web_search"
+  ],
+  "helpful": [
+    "Full extracted text of Complaint (ECF No. 1) and 79-page Exhibit A (ECF No. 1-1) embedded directly in record/snapshots/2026-12-20.json",
+    "CourtListener MCP docket-entries lookups on sibling SpaceX Super Intelligence copyright suits (3:26-cv-13187, 3:26-cv-13188, 4:26-cv-13189, 5:26-cv-15533), which identified the December 18, 2026 Civil L.R. 7-11 administrative motion in Cambronne before Judge Orrick corresponding to ECF No. 5 on this docket",
+    "CourtListener MCP access to parallel Stris & Maher / Freedman Normand Friedland / ClaimsHero AI copyright dockets against Anthropic and Meta, including Joint Statement of Recent Decision (ECF No. 241 in 5:25-cv-10897-PCP)"
+  ],
+  "gaps": [
+    "ECF No. 5 (Notice (Other), filed Dec. 18, 2026) and the corresponding Civil L.R. 7-11 administrative motion (ECF No. 12 in 3:26-cv-13187-WHO) are not available in the RECAP archive (is_available=false)",
+    "Shared CourtListener MCP 300/hour rate limit was reached on the 25th MCP call when fetching cluster metadata for In re OpenAI (No. 25-1756, 2d Cir. Dec. 4, 2026), preventing full-text opinion read via read_document",
+    "record/trial.json related_dockets was empty because the December 18, 2026 administrative motion to relate the sibling SpaceX Super Intelligence cases is newly filed and not yet ruled upon"
+  ],
+  "notes": "Degraded gracefully after the 25th CourtListener MCP call hit the shared 300/hour upstream limit; the provisioned Complaint and Exhibit A plus earlier MCP docket retrievals and two factual doctrinal web searches provided complete context."
+}

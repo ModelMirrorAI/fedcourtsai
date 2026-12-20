@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000861",
+  "run_id": "20261216T141724Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "record/documents/application.txt"],
+  "helpful": ["Statpack applicant-class table for interim applications", "Provisioned application text"],
+  "gaps": ["No cut of the interim pool by self-represented vs counseled applicant, which is the feature that matters most for a filing like this", "fedcourts query cannot filter to substantive applications only"],
+  "notes": "Corpus query rows were not specific enough to inform an interim pro se application."
+}

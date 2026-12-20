@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000604",
+  "run_id": "20261207T211057Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned petition.txt, decision-below.txt, and appendix.txt (including the district court suppression order and hearing transcript) gave complete visibility into the alternative Davis good-faith holding.",
+    "fedcourts query --docket-number quickly surfaced companion docket 26-208 (including its 10 amicus counsel appearances), 26-6011, and historical border-search petitions 20-1043 and 23-199.",
+    "context.json frozen cert_anchor and cert_amicus_line made base-rate anchoring transparent and exact."
+  ],
+  "gaps": [
+    "CourtListener MCP hit daily HTTP 429 rate limiting (1400/day) on lower-court opinion searches, requiring fallback to web search for companion Fifth and Fourth Circuit opinions.",
+    "A committed statpack cut conditioning on response_requested (CFR after waiver) for paid cert petitions would sharpen the post-CFR trajectory anchor."
+  ],
+  "notes": "Auto-provisioning same-question.json or related/ snapshots for companion pending petitions explicitly cited in the petition (here 26-208 and 26-6011) would also benefit replay cells that cannot fetch live companion BIOs."
+}

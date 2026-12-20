@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.42,
+    "notes": "Doctrinally significant Supremacy Clause intergovernmental-immunity challenge by an ICE detention contractor to Washington's private-detention-facility law (paired with companion Nwauzor, No. 25-828, and drawing four distributions after an 8-judge Ninth Circuit en banc dissent), tempered by an interlocutory preliminary-injunction remand posture, single cert amicus, and denial of certiorari without noted dissent."
+  },
+  "brier_score": 0.0729,
+  "brier_skill_score": -1.47062302068794,
+  "case_id": "scotus/9026000071",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.17177522349936142,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.27,
+        "score": -0.04339327259174444
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.15,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.04339327259174444,
+    "total": -0.04339327259174444
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:23:42.197956Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-11, nearly two months before the 2026-12-07 cert denial. Audit of retrieval_log.json (result_capture_coverage = 1.0 across all calls) and prose confirms only provisioned filings, the prediction-time statpack, a 0-result CourtListener search for Nwauzor, a local snapshot grep for companion '25-828', and a rejected '--q' fedcourts query invocation while both petitions were genuinely open, with no outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' and actual_granted 0 on 2026-12-07, bearing out rejection of plenary review and the outright-denial branch over a multi-month hold.",
+        "claim": "The Court will not grant plenary review in this interlocutory case, instead either holding the petition behind companion Nwauzor (No. 25-828) or denying it outright.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The staged record for No. 26-71 settles that this petition was denied on December 7, 2026 rather than held into 2027, leaving the hold-conditioned GVR branch untested and carrying no docket record of No. 25-828's own disposition.",
+        "claim": "The Court will grant companion Nwauzor (No. 25-828) and, if this petition is held until a spring or June 2027 Nwauzor merits decision rejecting the Ninth Circuit's approach, dispose of this petition by GVR.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 4 (up from 2 on October 11), and the 2026-12-07 snapshot shows two distributions after the Nov 6 conference\u2014on Nov 9 (for 11/13/2026) and Nov 30 (for 12/4/2026).",
+        "claim": "More likely than not (about 55%), the petition will appear on at least one further conference distribution list after the November 6, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date as null, and the 2026-12-07 docket snapshot shows no invitation to the Solicitor General.",
+        "claim": "A separate CVSG on this docket is very unlikely (about 5%) because the Solicitor General already addressed these doctrines in Nwauzor.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, and the December 7, 2026 docket entry is an unremarked 'Petition DENIED.' with no noted dissent.",
+        "claim": "A noted dissent from denial is unlikely (about 15%).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261011T142504Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:23:42.197956Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.17177522349936142,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

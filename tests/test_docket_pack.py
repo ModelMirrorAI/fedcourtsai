@@ -36,6 +36,8 @@ from fedcourtsai.schemas import (
     QpTopicLabel,
     QpTopicLabelAgreement,
     QpTopicLabels,
+    QpTopicPetitionDocketLabels,
+    QpTopicPetitionDocketPublishedEntry,
     QpTopicPublishedEntry,
     QpTopicShadow,
     StatPackSection,
@@ -1451,3 +1453,289 @@ def test_docket_cli_reads_the_default_application_labels(
     assert pack.application_topics is not None
     assert pack.topic_mix is not None
     assert [stage.stage for stage in pack.topic_mix.stages] == ["interim"]
+
+
+def _petition_docket_labels(
+    path: Path,
+    primaries: dict[str, QpTopicLabel],
+    *,
+    gate_passed: bool = True,
+    reference_cases: frozenset[str] = frozenset(),
+    frame_rows: int | None = None,
+    measured: int | None = None,
+) -> Path:
+    """Write a docket-read petition labels artifact for ``case_id -> primary``."""
+    artifact = QpTopicPetitionDocketLabels(
+        labeler="stub-labeler",
+        cases=len(primaries),
+        agreement=QpTopicAgreement(
+            overall_agree=233,
+            overall_n=240,
+            overall_rate=233 / 240,
+            uncovered=0,
+            floor=0.34,
+            per_label=[
+                QpTopicLabelAgreement(label="tax", agree=1, n=1),
+                QpTopicLabelAgreement(label="unclassifiable", agree=78, n=81, rate=78 / 81),
+            ],
+            gate_passed=gate_passed,
+        ),
+        shadow=QpTopicShadow(texts=len(primaries), fired=0, disagreements=0),
+        batches=[
+            QpTopicBatchEntry(
+                batch=1,
+                labeler="stub-labeler",
+                published=len(primaries),
+                labeler_rows=len(primaries) - len(reference_cases),
+                measured=len(primaries) if measured is None else measured,
+                agree=233,
+                n=240,
+                floor=0.34,
+                frame_rows=frame_rows,
+            )
+        ],
+        entries=[
+            QpTopicPetitionDocketPublishedEntry(
+                case_id=case_id,
+                docket_number=case_id.removeprefix("scotus/"),
+                label=label,
+                source="reference" if case_id in reference_cases else "labeler",
+                batch=1,
+            )
+            for case_id, label in sorted(primaries.items())
+        ],
+    )
+    write_json(path, artifact)
+    return path
+
+
+def test_petition_docket_topic_cut_is_a_section_of_its_own(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json",
+        {"scotus/102": "immigration", "scotus/103": "unclassifiable"},
+        reference_cases=frozenset({"scotus/103"}),
+        frame_rows=5,
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db, qp_topics_petition_dockets_path=docket_read
+    )
+    # No questions labels, so no questions cut: the docket-read cut stands alone.
+    assert pack.qp_topics is None
+    topics = pack.petition_docket_topics
+    assert topics is not None
+    assert [(b.key, b.cases) for b in topics.section.buckets] == [
+        ("immigration", 1),
+        ("unclassifiable", 1),
+    ]
+    assert (topics.labeled_cases, topics.superseded_cases, topics.matched_cases) == (2, 0, 2)
+    assert (topics.reference_rows, topics.frame_rows) == (1, 5)
+    assert [(s.label, s.rows, s.reference_rows) for s in topics.support] == [
+        ("immigration", 1, 0),
+        ("unclassifiable", 1, 1),
+    ]
+    # `tax` has a withheld rate; `immigration` has no reference row at all, so
+    # its bucket is as unmeasured and is named with it.
+    assert topics.unmeasured_labels == ["tax", "immigration"]
+    note = topics.section.scope_note or ""
+    # The scope is the whole cert population, three petitions, not the frame.
+    assert note.startswith(
+        "Docket-read petitions only — 2 of 3 in-scope ingested rows labeled from caption, "
+        "court below and docket entries; primaries only; not docket-representative."
+    )
+    assert "counted 5 petition(s) in the frame it cut from, and the artifact held 2" in note
+    assert "(at most 40.0% of that frame)" in note
+    assert "1 are reference-block members" in note
+    assert "1 were filled newest Term first" in note
+    rendered = analytics.render_docket_markdown(pack)
+    assert (
+        "## Cert petitions with no stored questions by topic, read from the docket (`qp-topic-v2`)"
+    ) in rendered
+    assert "docket-only petition reference block's adjudicated labels on 233 of 240" in rendered
+    assert "**not yet quotable**" in rendered
+    # A stage of its own in the mix, with its subject-bearing companion column.
+    assert pack.topic_mix is not None
+    assert [(s.stage, s.vocabulary) for s in pack.topic_mix.stages] == [
+        ("cert-docket-only", "qp-topic-v2")
+    ]
+    assert (
+        "| topic | cert-docket-only (n=2) | cert-docket-only, subject-bearing only |"
+    ) in rendered
+    assert "| immigration | 50.0% (1) | 100.0% |" in rendered
+
+
+def test_petition_docket_topic_cut_refuses_a_failed_gate(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json",
+        {"scotus/102": "immigration"},
+        gate_passed=False,
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db, qp_topics_petition_dockets_path=docket_read
+    )
+    assert pack.petition_docket_topics is None
+    assert pack.topic_mix is None
+
+
+def test_petition_docket_topic_cut_never_pools_with_the_questions_cut(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    petitions = _qp_labels(
+        tmp_path / "qp-topics.json",
+        {"scotus/101": "criminal-law", "scotus/102": "tax"},
+    )
+    # 102 is labeled both ways: its questions were stored after its docket was read.
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json",
+        {"scotus/102": "immigration", "scotus/103": "civil-procedure"},
+    )
+    applications = _application_labels(
+        tmp_path / "qp-topics-applications.json",
+        {"scotus/a1": ("immigration", "application-text")},
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db,
+        qp_topics_path=petitions,
+        qp_topics_applications_path=applications,
+        qp_topics_petition_dockets_path=docket_read,
+    )
+    assert pack.qp_topics is not None
+    assert pack.petition_docket_topics is not None
+    # The questions cut is what it is without the docket-read file.
+    alone = analytics.build_docket_pack(corpus_db_path=db, qp_topics_path=petitions)
+    assert pack.qp_topics == alone.qp_topics
+    # The petition labeled both ways is counted under its questions label only.
+    topics = pack.petition_docket_topics
+    assert [(b.key, b.cases) for b in topics.section.buckets] == [("civil-procedure", 1)]
+    assert (topics.labeled_cases, topics.superseded_cases, topics.matched_cases) == (2, 1, 1)
+    assert "1 petition(s) labeled from the docket are also labeled in the" in (
+        topics.section.scope_note or ""
+    )
+    assert pack.topic_mix is not None
+    stages = {stage.stage: stage for stage in pack.topic_mix.stages}
+    assert list(stages) == ["cert", "merits", "cert-docket-only", "interim"]
+    assert stages["cert"].cases == 2
+    assert stages["cert-docket-only"].cases == 1
+    # Each cut reads its own counters wherever it sits in the scan.
+    assert [(s.label, s.cases) for s in stages["interim"].shares] == [("immigration", 1)]
+    rendered = analytics.render_docket_markdown(pack)
+    assert (
+        "| topic | cert (n=2) | merits (n=1) | cert-docket-only (n=1) | interim (n=1) "
+        "| cert-docket-only, subject-bearing only | interim, subject-bearing only |"
+    ) in rendered
+    assert "| civil-procedure | — | — | 100.0% (1) | — | 100.0% | — |" in rendered
+    for stage in pack.topic_mix.stages:
+        assert stage.scope_note in rendered
+
+
+def test_a_questions_artifact_below_its_gate_supersedes_no_docket_read_row(
+    tmp_path: Path,
+) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    petitions = _qp_labels(tmp_path / "qp-topics.json", {"scotus/102": "tax"}, gate_passed=False)
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json", {"scotus/102": "immigration"}
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db, qp_topics_path=petitions, qp_topics_petition_dockets_path=docket_read
+    )
+    assert pack.qp_topics is None
+    assert pack.petition_docket_topics is not None
+    assert pack.petition_docket_topics.superseded_cases == 0
+    assert pack.petition_docket_topics.matched_cases == 1
+
+
+def test_docket_cli_reads_the_default_petition_docket_labels(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    corpus_root = tmp_path / "corpus"
+    corpus_root.mkdir()
+    _stage_corpus(corpus.corpus_db_path(corpus_root))
+    data_root = tmp_path / "data"
+    (data_root / "qp-topics").mkdir(parents=True)
+    _petition_docket_labels(
+        data_root / "qp-topics" / "qp-topics-petition-dockets.json",
+        {"scotus/102": "immigration"},
+    )
+    monkeypatch.setenv("FEDCOURTS_CORPUS_ROOT", str(corpus_root))
+    monkeypatch.setenv("FEDCOURTS_DATA_ROOT", str(data_root))
+    monkeypatch.setenv("FEDCOURTS_METRICS_ROOT", str(tmp_path / "metrics"))
+    result = runner.invoke(app, ["docket"])
+    assert result.exit_code == 0, result.output
+    pack = DocketPack.model_validate_json((tmp_path / "metrics" / "docket.json").read_text())
+    assert pack.petition_docket_topics is not None
+    assert pack.topic_mix is not None
+    assert [stage.stage for stage in pack.topic_mix.stages] == ["cert-docket-only"]
+
+
+def test_petition_docket_frame_smaller_than_the_artifact_states_no_share(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    # Labeled petitions leave the frame when their questions are stored and keep
+    # their rows, so the newest frame can be smaller than the artifact.
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json",
+        {"scotus/102": "immigration", "scotus/103": "unclassifiable"},
+        frame_rows=1,
+        measured=1,
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db, qp_topics_petition_dockets_path=docket_read
+    )
+    topics = pack.petition_docket_topics
+    assert topics is not None
+    assert topics.frame_rows == 1
+    note = topics.section.scope_note or ""
+    assert "counted 1 petition(s) in the frame it cut from, and the artifact held 2" in note
+    assert "at most" not in note
+    assert "records no frame count" not in note
+
+
+def test_petition_docket_cut_reads_its_own_counters_beside_cuts_that_match_no_row(
+    tmp_path: Path,
+) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    # Gate-passing artifacts that match no corpus row still hold their slots in
+    # the scan, so the docket-read cut must not read theirs.
+    petitions = _qp_labels(tmp_path / "qp-topics.json", {"scotus/999": "tax"})
+    applications = _application_labels(
+        tmp_path / "qp-topics-applications.json",
+        {"scotus/a999": ("tax", "docket-only")},
+    )
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json", {"scotus/102": "immigration"}
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db,
+        qp_topics_path=petitions,
+        qp_topics_applications_path=applications,
+        qp_topics_petition_dockets_path=docket_read,
+    )
+    assert pack.qp_topics is None
+    assert pack.application_topics is None
+    assert pack.petition_docket_topics is not None
+    assert [(b.key, b.cases) for b in pack.petition_docket_topics.section.buckets] == [
+        ("immigration", 1)
+    ]
+    assert pack.topic_mix is not None
+    assert [stage.stage for stage in pack.topic_mix.stages] == ["cert-docket-only"]
+
+
+def test_a_docket_read_file_whose_rows_are_all_superseded_publishes_no_cut(tmp_path: Path) -> None:
+    db = tmp_path / "corpus.db"
+    _stage_corpus(db)
+    petitions = _qp_labels(tmp_path / "qp-topics.json", {"scotus/102": "tax"})
+    docket_read = _petition_docket_labels(
+        tmp_path / "qp-topics-petition-dockets.json", {"scotus/102": "immigration"}
+    )
+    pack = analytics.build_docket_pack(
+        corpus_db_path=db, qp_topics_path=petitions, qp_topics_petition_dockets_path=docket_read
+    )
+    assert pack.petition_docket_topics is None
+    assert pack.topic_mix is not None
+    assert [stage.stage for stage in pack.topic_mix.stages] == ["cert"]

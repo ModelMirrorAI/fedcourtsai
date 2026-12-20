@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.39948119325551235,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Plenary consolidated grant testing whether FLPMA's uniform public-land exchange authority overcomes disposal-limiting provisos in the 1900 Fort Hall Cession Act (and roughly two dozen similarly worded pre-1976 land/cession statutes) and how far the Indian canon constrains statutory harmonization. Backed by a Solicitor General companion petition, a 7-judge Ninth Circuit en banc dissent, and five cert-stage amicus briefs including three western Governors and the U.S. Chamber, it is a consequential federal public-lands and Indian-law statutory case, though well short of a landmark constitutional or nationwide blockbuster."
+  },
+  "brier_score": 0.10239999999999996,
+  "brier_skill_score": 0.8177120992879409,
+  "case_id": "scotus/9026000109",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.68,
+        "score": 0.46010000000000006
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": 0.10615270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.01,
+          "Barrett": 0.001,
+          "Gorsuch": 0.007,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.012
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.5662527076942642,
+    "total": 0.5662527076942642
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:05:09.457306Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-07 (run 20261207T170731Z), nine days before the petition was granted on 2026-12-16. Audit of all 73 tool calls in retrieval_log.json (provisioned record reads, corpus queries on companion 26-96 and 2020s vide pairs, and 9 web searches on 26-96/26-109 docket status and FY2027 NDAA section 1091(b)) confirms the case was genuinely open, no data/qp-topics/ paths were accessed, and no outcome or third-party forecast material existed or was retrieved.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='granted' and disposition_route='plenary'; the December 16, 2026 docket order grants both No. 26-109 and No. 26-96, consolidates them, and allots one hour total for oral argument (VIDED).",
+        "claim": "The Court will grant certiorari outright for plenary review in No. 26-109 and consolidate it with No. 26-96 for one hour of total oral argument rather than holding or summarily reversing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 grant order imposes no question limitation, reformulation, or added threshold question, and disposition_basis is 'standard'.",
+        "claim": "The Court will grant on the single statutory question presented across the consolidated petitions without rewriting, narrowing, or adding a threshold jurisdictional or remedial question.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null and signals.distribution_count=2, with the grant order issuing on December 16, 2026 directly out of the December 11, 2026 Conference without a third distribution (only the parenthetical December 14 weekday guess missed by two days).",
+        "claim": "No CVSG will issue and the Court will act following the December 11, 2026 Conference (either on the December 14 order list or after one final conference check).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "This cert-stage event resolved with the December 16, 2026 plenary grant order; no merits decision exists in the staged record, and the conditional pre-grant legislative mootness branch did not occur.",
+        "claim": "On the merits, the Court will likely reverse the Ninth Circuit on statutory harmonization grounds, while pre-disposition enactment of FY2027 NDAA section 1091(b) would instead produce a Munsingwear GVR.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:05:09.457306Z"
+  },
+  "reasoning_quality": 0.93,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.250501002004008,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

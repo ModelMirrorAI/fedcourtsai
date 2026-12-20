@@ -1,0 +1,26 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000061",
+  "gaps": [
+    "Writing statpack-at output inside project tmp rather than /tmp would allow direct file-read tool inspection without a shell reader"
+  ],
+  "helpful": [
+    "fedcourts statpack-at",
+    "provisioned record/documents and 2026-12-07 snapshot"
+  ],
+  "notes": "fedcourts statpack-at cleanly reconstructed the historical sal-v4 statpack build (7bcde3b105cb) from prediction run 20261029T142045Z, which proved decisive: it verified codex-baseline and claude-baseline's exact 5.111% (660/12,913) base-rate pooling while exposing that gemini-baseline confabulated its entire statpack table.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

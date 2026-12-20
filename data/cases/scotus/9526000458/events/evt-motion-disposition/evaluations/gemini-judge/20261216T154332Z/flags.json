@@ -1,0 +1,15 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000458",
+  "flags": [
+    {
+      "category": "capture-gap",
+      "event_id": "evt-motion-disposition",
+      "message": "The Dec. 15, 2026 disposing docket entry in `record/snapshots/2026-12-16.json` notes a detached dissenting opinion with a clerical typo in the Supreme Court's docket text (`\"Justice Alito, which whom Justice Thomas joins, dissenting.  (Detached Opinion)\"`). `outcome.json` currently has `noted_dissent_from_denial: null` and `writing_roles: null`, and no detached dissent text is staged under `record/opinion/`. None of the three 2026-10-07 predictions declared `order-writers`, so no mechanical claim score is affected; for `predicted_reasoning_quality`, the docket entry establishes the existence and Alito/Thomas lineup of the dissent while leaving its internal text unresolved.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261216T154332Z",
+  "schema_version": "1.0"
+}

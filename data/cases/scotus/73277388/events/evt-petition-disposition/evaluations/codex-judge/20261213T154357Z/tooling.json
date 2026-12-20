@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73277388",
+  "run_id": "20261213T154357Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged docket and blinded retrieval logs",
+    "fedcourts statpack-at",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The dated docket entries distinguish the filing of the joint stipulation from dismissal.",
+    "statpack-at recovered the sal-v4 build used for the October forecasts."
+  ]
+}

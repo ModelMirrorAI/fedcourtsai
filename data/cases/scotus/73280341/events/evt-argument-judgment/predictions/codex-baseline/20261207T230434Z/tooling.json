@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73280341",
+  "run_id": "20261207T230434Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener MCP search",
+    "metrics/statpack.md and metrics/statpack.json",
+    "argument-features.json"
+  ],
+  "helpful": [
+    "The staged transcript preserved the exchange where Justice Kagan proposed a remand. The party-aligned counts alone would have obscured that signal."
+  ],
+  "gaps": [
+    "The corpus citation search had sparse reporter coverage. The CourtListener search for Driehaus returned HTTP 504."
+  ]
+}

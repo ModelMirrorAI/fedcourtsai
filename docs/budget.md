@@ -60,17 +60,24 @@ measured and part projected, engine by engine.
   2026-12-01, which at equal tokens, and with the cached rate doubling
   too, makes the runs about $5.28 and $3.94. Carbon's rate is the one
   reported at its release, not yet read from an invoice.
-- **Codex, projected.** `gpt-6.2-astra` runs from `proc-v24` and has no
-  measured cell. It is priced at $8 / $40 with cached input at $0.40, four
-  times `gpt-6.1-sol`'s $2 / $10 and $0.10 in every bucket (Astra's rate as
-  reported at its release, not yet read from an invoice). The `gpt-6.1-sol`
+- **Codex, projected.** `gpt-6.3-astra` runs from `proc-v28`, at the rate of
+  the `gpt-6.2-astra` it succeeds, and has no measured cell. The figure here
+  is the projection made before `gpt-6.2-astra` had any, and that model's
+  recorded cells on `main` at `7da80ccd3` sit below it: 150 prediction runs
+  at a mean of about $1.45 and 84 grading runs at about $1.22.
+  Both are priced at $8 / $40 with cached input at $0.40, four
+  times `gpt-6.1-sol`'s $2 / $10 and $0.10 in every bucket (the provider's
+  published rate, not yet read from an invoice). The `gpt-6.1-sol`
   cells on `main` at `f3754248d` (266 prediction runs and 83 grading runs
   from 2026-10-20 on) measure about $0.52 and $0.44, and repriced at Astra's
   rates, token for token, about $2.08 and $1.78. The projection holds only if
   Astra spends tokens as Sol did. Most of those cells ran on Codex CLI
   releases before the pinned one, and the pinned CLI gives Astra a
   272,000-token context window against Sol's 500,000, so a long cell compacts
-  sooner; either can move its token counts.
+  sooner; either can move its token counts. That window is also the size
+  above which the provider bills a request at twice the rate, so no cell
+  request is expected to reach the higher rate; the ledger records tokens
+  per cell, not per request, and cannot show that none did.
 
 One run of each predictor is then about $6.08 and one of each judge about
 $5.13, $11.20 an event; from 2026-12-01 they are about $8.72 and $7.10,
@@ -83,7 +90,7 @@ run of each predictor (codex still on Sol) came to about $4.45 on a cert
 petition at distribution (13 events) and $6.80 on an argued case (3). Both
 samples are small, a week of cells: the grading runs are mostly cert-stage
 gradings, which read less than a merits one, and the figures are owed a
-re-measure once Astra has cells and the doubled rate is on the ledger.
+re-measure on the Astra cells and the doubled rate the ledger now holds.
 The evaluator count holds at 3 as `P` grows.
 Per-run token usage and cost are recorded on the ledger (`usage.json`, rolled
 up by `fedcourts usage-summary`), so the rates can be re-anchored from
@@ -158,7 +165,16 @@ replay arm; [outcome-decomposition.md](outcome-decomposition.md), *The pilot,
 and what it reports*). Neither writes under `data/`, so the trailing-spend
 window the auto-release budget and the `spend` backstop read never sees them:
 each is bounded on its own terms instead. (The cells, the case summaries and
-the topic labeler's runs are what that window counts.)
+the topic labeler's runs are what that window counts.) So does **the contest
+reconciliation** ([contest.md](contest.md)): one tool-less model call per
+predictor's forecast behind an approximately matched contest question, made
+twice a day behind no hold and counted by no window, backstop or off-ledger
+record. It is bounded by its per-run call cap, its document and output caps,
+and by sending each request once, or twice where the first response was
+refused for its shape; a first run over the eighteen mapped
+questions is 48 calls, a few dollars at most at the configured model's rate
+with every response at its output cap, and a
+later run pays only for forecasts that changed and second asks still owed.
 
 - **The replay** (`run-backtest`, `replay: merits`) runs every routable
   predictor on each drawn case at two moments, the grant and the briefed
@@ -243,30 +259,33 @@ The current state. Three predictors (Anthropic, OpenAI, Google), each graded
 by three judges, forecast a salience-ranked slice of the paid SCOTUS cert
 docket plus every interim and merits event it leads to.
 
-**What is forecast.** Twelve moments are declared and every one is forecast
+**What is forecast.** Twelve moments are declared and nine are forecast
 (`fedcourtsai.pipeline.moments`); each is its own event, with its own frozen
-record and its own score:
+record and its own score. Three are declared and switched off, the cert
+moment after the Court calls for a response to a petition
+(`evt-order-call-for-response-disposition`), the cert moment at a petition's
+first relist (`evt-order-relist-disposition`) and the interim moment after a
+response is filed (`evt-brief-response-disposition`): their events open and
+resolve and no cell is minted at them.
 
 | Stage | Moment | Event |
 |---|---|---|
 | Cert | First distribution for conference | `evt-petition-disposition` |
-| Cert | Arrival, for the sampled arrival cohort | `evt-petition-arrival-disposition` |
-| Cert | Call for a response | `evt-order-call-for-response-disposition` |
-| Cert | First relist | `evt-order-relist-disposition` |
+| Cert | Arrival, for the arrival cohort | `evt-petition-arrival-disposition` |
 | Cert | Call for the views of the Solicitor General | `evt-order-cvsg-disposition` |
 | Cert | The Solicitor General's invited brief | `evt-brief-sg-disposition` |
 | Interim | Arrival of the application | `evt-motion-disposition` |
 | Interim | Response requested | `evt-order-response-requested-disposition` |
-| Interim | Response filed | `evt-brief-response-disposition` |
 | Merits | Cert grant | `evt-order-judgment` |
 | Merits | Briefed | `evt-brief-judgment` |
 | Merits | Argued, once the transcript is out | `evt-argument-judgment` |
 
 Which cases reach those moments is the salience gate's choice
-([salience.md](salience.md)): up to 12 petitions of a regular conference's
-cohort and 24 of the long conference's, less the interim reserve's slots in
-use, a 1-in-20 sample of paid petitions at
-arrival, and a reserve of five interim applications at a time. The AI-case
+([salience.md](salience.md)): up to 4 petitions of a regular conference's
+cohort and 8 of the long conference's, at arrival a 1-in-20 sample of the paid
+petitions filed through 2026-12-31 and every petition the federal government
+files, and a reserve of five interim applications at a time, beside the
+cohort caps. The AI-case
 watchlist's five district-court moments are forecast beside them, by the
 slice's own three predictors and three judges, from the moments' switch-on
 day ([trial-stage.md](trial-stage.md)); this scenario's figures do not cost
@@ -286,6 +305,11 @@ pace comes to roughly 1,400–2,000 events a Term, before the summer's few. The
 range is an extrapolation from six weeks, not a count, and its spread is the
 choice of weekly pace, not an interval: the first relists (15 of the 17 came
 in one week) may be start-up fill, and a full Term on the ledger settles it.
+Every count in this paragraph was taken under per-conference caps of 12 and
+24, with the call-for-response and first-relist moments forecast and the
+arrival sample open. The caps are 4 and 8, and the pace under them has not
+been measured; the caps bound the rank fill and, through it, the later cert
+moments its petitions reach.
 
 | | Monthly | Yearly |
 |---|---:|---:|

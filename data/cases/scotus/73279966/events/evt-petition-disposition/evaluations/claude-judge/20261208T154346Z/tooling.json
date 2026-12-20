@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/73279966",
+  "gaps": [
+    "gemini-baseline had no retrieval.md staged and no captured call results, so its leakage grade rests on queries alone"
+  ],
+  "helpful": [
+    "The blinded staging with retrieval_log.json per candidate",
+    "The 2026-12-07 snapshot's docket entries, which settled the relist and timing claims"
+  ],
+  "notes": "Did not run statpack-at: no candidate's base-rate figure was marked wrong, so the rebuild was not needed.",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "used_base_rates": false,
+  "used_corpus_query": false
+}

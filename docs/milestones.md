@@ -2,9 +2,11 @@
 
 Where the project is, and what each increment of funding buys. The scaling
 plan is five milestones taken in order, each with the annual funding level the
-project needs to reach **before committing to it**. Dollar figures are rough
-planning estimates built on the rates in [budget.md](budget.md); the ledger
-re-measures them as each step lands. (The project's accountable forecasts are
+project needs to reach **before committing to it**. Through the end of OT2026
+the plan is held at milestones 1 and 2, whatever the funding
+([Near-term focus](#near-term-focus-through-the-end-of-ot2026)). Dollar
+figures are rough planning estimates built on the rates in
+[budget.md](budget.md); the ledger re-measures them as each step lands. (The project's accountable forecasts are
 its committed predictions, not this planning document.)
 
 ## Where things stand
@@ -12,8 +14,10 @@ its committed predictions, not this planning document.)
 The pipeline runs end to end at the **bootstrapping** level
 ([budget.md](budget.md)): three predictors (Anthropic, OpenAI, Google), each
 cross-evaluated by three judges, forecasting a salience-ranked slice of the
-paid SCOTUS cert docket and every interim and merits event downstream of it,
-at twelve declared moments across the cert, interim and merits stages
+paid SCOTUS cert docket and every interim event downstream of it, plus the
+merits events of every plenary grant in predict scope, which sit outside the
+gate ([salience.md](salience.md)),
+at nine moments across the cert, interim and merits stages
 ([budget.md](budget.md), *What is forecast*, lists them). Milestone 1 below is
 reached apart from its late-Term moment; milestone 2's watchlist is followed
 and published as a feed, and its district-stage moments are forecast. Measured
@@ -51,7 +55,9 @@ release between them measures the Court's record itself:
   evidence plan for its merits part).
 
 None of the releases depends on the funding below. Funding changes how much of
-the docket, how many moments, and how many models each release covers.
+the docket, how many moments, and how many models a release covers, from the
+first release after the end-of-Term one; through it, coverage is held
+([Near-term focus](#near-term-focus-through-the-end-of-ot2026)).
 
 Between releases, the site's email list carries three optional updates a
 subscriber chooses: a **weekly Court update** (what the Court decided and did
@@ -66,6 +72,64 @@ model that wrote it, from the summary lane. Still to come for the feed: that
 slice's forecasts as an opt-in addition.
 The feeds cost almost nothing beyond those summaries, so they sit outside the
 scaling plan.
+
+## Near-term focus: through the end of OT2026
+
+Until the end-of-Term release, the project holds at milestones 1 and 2 and
+works on the evidence the merits part of that release owes. Milestones 3 to 5
+are not started before it. Data quality and bugs stay first, as in the
+standing rank ([work-cycle.md](work-cycle.md)); the list below orders the
+method work behind them:
+
+1. **Data quality on the merits stream.** What a merits cell sees, and the
+   vote, authorship and writing records stamped as opinions issue, since every
+   Justice-level figure rests on them.
+2. **The end-of-Term merits release.** What the merits part leads with, and in
+   what order its evidence is read, is registered in a dated entry in
+   [freeze-record.md](freeze-record.md), written while most of the merits
+   docket was still undecided, and restated at the head of
+   [release-ot2026-merits.md](release-ot2026-merits.md). The items
+   [release-ot2026-merits.md](release-ot2026-merits.md) lists as owed are
+   closed before publication, each by the deadline that document gives it.
+3. **Evidence below the outcome.** Whether the Court affirms or reverses is
+   the axis public crowds and published model studies already forecast. The
+   ledger's distinctive record is the level beneath it: each Justice's vote
+   read against the alignment baselines
+   ([merits-alignment-baseline.md](merits-alignment-baseline.md)), the
+   authorship claims, and the graded forecast of the Court's reasoning
+   ([outcome-decomposition.md](outcome-decomposition.md)). Milestone 1's
+   late-Term authorship moment belongs here.
+4. **Merits forecast quality.** Each candidate change is read on a back-test
+   comparison before it is registered (*What a back-test comparison is for*
+   in [process-version.md](process-version.md)). The replay runs the grant
+   and briefed moments only, and its figures are evidence for the decision,
+   never a published score.
+
+The watchlist's unbuilt parts under milestone 2 (the appeal stage, a listed
+case at the Supreme Court, and forecasts in the feed) rank after these four.
+The mid-Term release reads the ledger as it stands and needs none of the
+scaling steps.
+
+The cert stage is narrowed over the same period: the salience gate's
+capacity is 4 petitions a regular conference and 8 the long conference
+([salience.md](salience.md), *Capacity `N`*), a third of what milestone 1 was
+reached at, the call-for-response and first-relist re-forecasts are switched
+off, and the arrival random slice is closed to petitions filed after
+2026-12-31. The merits stream sits outside that gate, so the narrowing
+removes no merits forecast, and the interim reserve is a quota of its own
+beside the capacity.
+
+The reason for holding is that scale would not add to what the merits part of
+that release can say, and that part carries the evidence item 3 describes.
+The merits stream forecasts every plenary grant in predict scope, at each
+merits moment the case reaches, by three predictors; `fedcourts
+merits-coverage` censuses every grant for a committed merits forecast and
+names each one without. More predictors would add cost at every stage without
+adding a decided merits case, and the merits sample is the number of cases
+the Court decides. More petitions would add to the cert retrospective's
+sample, at milestone 3's cost. The hold does not reorder the scaling plan
+below. Whether and when to resume it is decided after the release, on what
+the release shows.
 
 ## The scaling plan
 
@@ -148,13 +212,13 @@ except the late-Term one:
   against strictly-prior baselines; the late-Term moment still owes the eight
   tests.
 - **First-relist re-forecast** and **call for response** — the strongest public
-  cert-stage signals. Both are declared, parsed and minted. The first relist
-  (`evt-order-relist-disposition`, moment `relist`), which fires once per
-  petition rather than at every relist, is forecast, and so is the call for
-  response (`evt-order-call-for-response-disposition`, moment
-  `response-requested` on the cert stage). Both are bounded by the next
-  conference after their trigger, so an event the poll opened for a petition
-  called on long before is never filed: a conference has already sat on it.
+  cert-stage signals. Both are declared, parsed and minted, and both are
+  switched off: the first relist (`evt-order-relist-disposition`, moment
+  `relist`), which fires once per petition rather than at every relist, and
+  the call for response (`evt-order-call-for-response-disposition`, moment
+  `response-requested` on the cert stage). Their events open and resolve,
+  their committed cells stay counted, and no new cell is minted at them,
+  which leaves that spend to the interim and merits stages.
 
 These are sized at a few hundred events a Term at most, so the cost is
 engineering rather than inference: each moment is a
@@ -163,7 +227,7 @@ transcripts) move the registered process version. On the ledger so far
 (`main` at `d7840ec19`, 2026-11-11) the call for response holds 65 events, 52
 of them the backlog open when the moment was first forecast, the first relist
 17, the argued moment 10 and the Solicitor General's brief 3. The call for
-response is the largest of them, with 13 new events in the 11 days since.
+response was the largest of them, with 13 new events in the 11 days since.
 
 ### 2. The AI-case watchlist — within bootstrapping (≈$43K / yr)
 
@@ -225,7 +289,8 @@ What the step adds:
 - **The AI-cases feed before any forecast.** The feed carries new filings and
   rulings on watchlist dockets, with links to the public record; forecasts are
   added from the district moments' switch-on day. The feed is live and the
-  district stage is registered under the slice's label `ai-watchlist-v1`, with
+  district stage is registered under the slice's own labels, from
+  `ai-watchlist-v1`, with
   its moments switched on from the day `TRIAL_SWITCH_ON` names
   (`pipeline/moments.py`); apart from the slice's forecast and grading cells,
   the step's model spend is the ruling summaries, a few cents each.

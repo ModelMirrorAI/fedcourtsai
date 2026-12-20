@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "Public-lands disposal authority under FLPMA versus a tribe-specific 1900 cession statute; matters to federal land management, industry and Indian law, but limited general-public salience.",
+  "big_case_score": 0.5,
+  "case_id": "scotus/9026000109",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.13,
+        "Barrett": 0.15,
+        "Gorsuch": 0.08,
+        "Jackson": 0.06,
+        "Kagan": 0.08,
+        "Kavanaugh": 0.17,
+        "Roberts": 0.11,
+        "Sotomayor": 0.06,
+        "Thomas": 0.14,
+        "per-curiam": 0.02
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.13,
+        "Barrett": 0.15,
+        "Gorsuch": 0.55,
+        "Jackson": 0.3,
+        "Kagan": 0.14,
+        "Kavanaugh": 0.15,
+        "Roberts": 0.04,
+        "Sotomayor": 0.25,
+        "Thomas": 0.2
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.83
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 5,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-17",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-16",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+    "term": 2026,
+    "vide_links": [
+      "26-96"
+    ]
+  },
+  "created_at": "2026-12-16T17:13:42.196789Z",
+  "engine": "claude-code",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-16.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.83,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:84c0816fc2e2ab6a125fe3bc8fa036938ef7a81b02a289462080605811099945",
+    "label": "proc-v28",
+    "pipeline_sha": "20c3fcd4136a4ffa9ad683e1604ec1605da41992",
+    "stamped_at": "2026-12-16T17:13:42.196789Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261216T170626Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that FLPMA's exchange authority (43 U.S.C. 1716), which reaches all BLM-administered \"public lands\" \"without regard to how the United States acquired ownership\" (1702(e)), is an additional, later-enacted grant of disposal authority that applies to the ceded Fort Hall lands; Section 5 of the 1900 Act limited disposal under the laws then in force but could not bind a later Congress, so applying FLPMA is not an implied repeal barred by FLPMA 701(f), and neither the specific-governs-the-general canon nor an Indian-law clear-statement rule applies because the 1900 Act's disposal clause does not itself secure a treaty right and the Tribes' use rights last by their own terms only while the lands remain public."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states its ground as a general rule about FLPMA rather than one confined to the Fort Hall cession: FLPMA's sale and exchange authorities apply to any BLM-administered public land notwithstanding an earlier land-specific statute that listed exclusive disposal methods, unless Congress expressly preserved that restriction; the Court does not decide the FLPMA public-interest, appraisal or NEPA challenges and remands them."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

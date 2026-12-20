@@ -1,0 +1,27 @@
+# Evaluation of `codex-baseline` (`scotus/9026000552`, `evt-petition-disposition`)
+
+## Outcome and Quantitative Summary
+
+On December 7, 2026, the Supreme Court denied Don Hou's petition for a writ of certiorari (`actual_disposition = "denied"`, `actual_granted = 0`) on the order list following its first scheduled conference (`distribution_count = 1`, `cvsg_date = null`, `noted_dissent_from_denial = false`).
+
+`codex-baseline` predicted `"denied"` with grant probability `0.002`, earning `correct = 1` and `brier_score = 0.000004`, beating the stamped segment base rate cleanly. Because the committed `metrics/statpack.md` was refreshed after prediction run `20261120T030648Z`, `codex-baseline`'s base-rate and count citations were checked via `fedcourts statpack-at` against the statpack build in force at prediction time (`7ea07eba62d321e1f52ef4712b1dfecf7cda8ede`, digest `sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4`), where every cited figure matches exactly.
+
+## Reasoning Quality (`0.88`)
+
+`codex-baseline`'s `reasoning.md` offers a concise, perceptive, and well-researched legal rationale for a `0.002` grant probability:
+
+- **Sharp vehicle and record diagnosis**: By reading Question Presented 2 and Appendix E directly against Appendix A and Appendix D, `codex-baseline` demonstrates why answering Hou's substantive § 7623(c) "collected proceeds" argument (whether corporate tax payments reported in SEC Forms 10-Q and 10-K qualify) would leave the D.C. Circuit's judgment intact. Both courts below dismissed for lack of jurisdiction because the IRS commenced no administrative or judicial action against the identified taxpayers, and Hou's complaint about a missing IRS acknowledgment letter underscores how heavily his claim turns on reconstructing a disputed individual record rather than presenting a clean legal question.
+- **Targeted doctrinal verification**: `codex-baseline` retrieved and read *Kennedy v. Commissioner* (D.C. Cir. July 8, 2025) on CourtListener, accurately explaining *Kennedy*'s distinction between a tip that triggers an audit and one that leads only to an internal referral, the D.C. Circuit's appellate role over Tax Court whistleblower determinations under § 7623(b)(4), the absence of any competing appellate holding or request for an en banc poll below, and the prior Supreme Court cert denial in *Li v. Commissioner* noted in Appendix D.
+- **Accurate statpack grounding**: `codex-baseline` anchors appropriately on the frozen `sal-v8` risk-set reference, the zero-amicus comparison, and the paid-segment relist and CVSG counts in statpack build `7ea07eba62d3`.
+- **Omissions relative to a top-tier write-up**: Inside `reasoning.md` itself, `codex-baseline` does not explicitly discuss two strong downward procedural signals on the docket snapshot—that Hou is proceeding *pro se* and that the Solicitor General affirmatively waived a response prior to distribution (so a grant would require calling for a response first)—nor does it explicitly distinguish the risk-set salience anchor (which includes petitions that later escalated out of `baseline`) from the lower terminal `baseline` rate.
+
+## Predicted reasoning
+
+`predicted_reasoning_quality = 0.78`. `codex-baseline`'s `predicted_reasoning.md` commits to four testable claims in its opening paragraph—(1) likely denial after the December 4 conference, (2) zero further distributions and no request for the Commissioner to respond, (3) no separate writing or noted dissent on denial, and (4) no CVSG invitation because the Solicitor General already represents the Commissioner—followed by a second paragraph conditionally forecasting that, if review were granted, the Court would narrow Question 3 to whether the Tax Court may review threshold IRS whistleblower rejections where no enforcement action was commenced and hear the case on plenary briefing rather than issuing a summary order.
+
+All four unconditional claims were borne out by `outcome.json` and snapshot `2026-12-07.json` (`actual_disposition = "denied"` on `2026-12-07`, `distribution_count = 1`, no CFR, `cvsg_date = null`, `noted_dissent_from_denial = false`), while the second paragraph's conditional grant analysis is `unresolved` and neither helps nor hurts the grade. Within the testable claims, `codex-baseline` identifies the specific conference and procedural signals accurately, though its repeated hedging ("will likely deny", "I expect zero further distributions...", "I expect no invitation...") keeps the document slightly below an unhedged forecast of the same procedural path under the prompt's specificity rule.
+
+## Leakage and Salience Notes
+
+- **Leakage**: `forward` mode (`2026-11-20`, nineteen days before the `2026-12-07` denial). `retrieval_log.json` confirms the case was genuinely open when predicted, no `data/qp-topics/` files were accessed, and external retrieval was confined to *Boechler* (`20-1472`) in the corpus and *Kennedy v. Commissioner* (2025) on CourtListener (`retrieved_outcome_material = false`, `influenced_prediction = "not_applicable"`, `leakage_suspected = false`).
+- **Big-case read**: My independent stakes assessment is `0.04`, reflecting an uncounseled appeal from an unpublished D.C. Circuit Rule 36 order applying settled circuit precedent on a threshold whistleblower rejection, with off-point questions presented, an SG waiver, zero amici, and routine first-conference denial (`codex-baseline`'s `0.24` overstates the realistic institutional salience of this vehicle).

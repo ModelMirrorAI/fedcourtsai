@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se application to stay Massachusetts SJC orders dismissing appeals for want of proof of service; denied by the Circuit Justice alone without a response, referral, amicus or writing. Stakes are real for the applicant (housing) but confined to her; no question of wider legal reach."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000857",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0003,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0004,
+          "Jackson": 0.0015,
+          "Kagan": 0.0003,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.001,
+          "Thomas": 0.0005
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-19T15:48:44.670841Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction created 2026-12-15, event resolved 2026-12-18). Scanned the retrieval log and prose for this application's own disposition: no retrieved_doc_date on or after 2026-12-18, no query for the 26A857 docket or its disposing order, and the reasoning treats the application as pending. Lookups were the committed statpack, one corpus citation query, and CourtListener reads of the 2026-10-22 SJC opinion (the judgment below, reproduced in the application) and of M.L.B. and Hollingsworth; the only legible document date is 2026-10-22. Most call rows are unobserved wrappers, graded on their queries, none of which seeks the outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, interim_granted 0; docket entry of Dec 18 2026 'Application (26A857) denied by Justice Jackson.'",
+        "claim": "Justice Jackson will deny the application in a short order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested false, referred_to_court false; the denial entry is the Circuit Justice's own.",
+        "claim": "Jackson will act on the application herself, without calling for a response and without referral to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.amicus_briefs 0; writing_roles null and the docket shows a bare denial entry.",
+        "claim": "There will be no further outside (amicus) briefs and no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket dates submission Nov 21 2026 and denial Dec 18 2026 (27 days), but the filed PDF's URL carries a 2026-12-14 posting stamp; the staged record does not show when the papers reached chambers, so the claim as worded cannot be settled.",
+        "claim": "The denial will come within a week of the papers reaching chambers.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261215T030632Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v29",
+    "pipeline_sha": "b39658927677ec4e11b8d8a3aa4c5a271a626d0b",
+    "stamped_at": "2026-12-19T15:48:44.670841Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261219T154340Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

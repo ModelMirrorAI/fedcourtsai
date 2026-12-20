@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.6887417218543046,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Two FVRA questions governing who may lead U.S. Attorney's offices during vacancies and how far the Attorney General may delegate an office's duties; three circuits rejected the Executive's practice within a year, with an asserted Federal Circuit tension. Solicitor General petitioner, a politically charged subpoena fight with a State attorney general, and the Court granted plenary review and consolidated it with No. 26-304 for argument. No cert-stage amici."
+  },
+  "brier_score": 0.27040000000000003,
+  "brier_skill_score": -2.740491720529394,
+  "case_id": "scotus/9026000348",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.48,
+        "score": -0.19811003915984338
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.8,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.95,
+        "score": -0.7819472923057359
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.007,
+          "Barrett": 0.001,
+          "Gorsuch": 0.006,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.004,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.008
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.9800573314655793,
+    "total": -0.9800573314655793
+  },
+  "correct": 0,
+  "created_at": "2026-12-12T18:24:47.742693Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-12-07. Log shows provisioned-record reads, corpus queries (No. 26-304; recent gvr/granted/denied priors), CourtListener lookups of lower-court FVRA opinions and SW General, and a fetch of the Court's docket pages for 26-304 and 26-348, all four days before resolution. Every call is outcome_only, so results are unseen and the grade rests on the queries, the dates and the prose; the reasoning treats both petitions as pending and nothing in it presupposes the Dec 11 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.15,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 11 2026 docket entry: 'Petition GRANTED. The petition for a writ of certiorari in No. 26-304 is GRANTED. The cases are consolidated, and a total of one hour is allotted for oral argument. VIDED.'",
+        "claim": "The Court will grant plenary review in Jackson at or shortly after the December 11 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The petition was granted and consolidated for argument on Dec 11 2026; outcome.json disposition_route plenary.",
+        "claim": "No. 26-348 will be held in abeyance pending Jackson, its disposition riding a post-Jackson cleanup order list rather than plenary briefing.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json: actual_disposition granted, actual_granted 1.",
+        "claim": "Across all paths, denial of certiorari is slightly more likely than any grant.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome signals distribution_count 2; disposed of off the 12/11 conference.",
+        "claim": "The petition will very likely receive at least one further conference distribution, for a terminal count of three or four.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The order grants without limiting the questions and consolidates the cases; it adds no mootness question, which the record does not otherwise settle.",
+        "claim": "In the unlikely event of plenary review, the Court takes both questions as framed, by consolidation with Jackson, while confronting mootness.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261207T170731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:24:47.742693Z"
+  },
+  "reasoning_quality": 0.35,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

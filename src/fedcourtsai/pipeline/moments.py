@@ -185,6 +185,10 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         # waived: the Court's first sign that a petition has a reader. It shares
         # the interim moment's name, as `arrival` does, because the moment is the
         # same act at a different stage; aggregation keys on the pair.
+        # Declared and switched off: the petition already carries its
+        # first-distribution forecast, and the re-forecast is spend the cert
+        # stage no longer makes. The event still opens and resolves, so the
+        # moment's population stays measurable.
         event_id=ids.event_id(EventKind.order.value, "call-for-response-disposition"),
         kind=EventKind.order,
         stage=Stage.cert,
@@ -195,11 +199,16 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
             "Disposition of the petition, forecast after the Court called for a response to it."
         ),
         claim_set_version=CLAIM_SET_CERT_V3,
+        forecastable=False,
     ),
     MomentSpec(
         # The cert stage's first relist: a conference considered the petition and
         # the Court listed it again rather than deciding it. Only the first relist
         # opens it; a later one repeats the same signal.
+        # Declared and switched off, as the call for a response is: the
+        # petition already carries its first-distribution forecast, and the
+        # re-forecast is spend the cert stage no longer makes. The event still
+        # opens and resolves, so the moment's population stays measurable.
         event_id=ids.event_id(EventKind.order.value, "relist-disposition"),
         kind=EventKind.order,
         stage=Stage.cert,
@@ -211,6 +220,7 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
             "for another conference."
         ),
         claim_set_version=CLAIM_SET_CERT_V3,
+        forecastable=False,
     ),
     MomentSpec(
         event_id=ids.event_id(EventKind.motion.value, "disposition"),
@@ -235,6 +245,11 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         claim_set_version=CLAIM_SET_INTERIM_V3,
     ),
     MomentSpec(
+        # Declared and switched off. Where the Court asked for the response,
+        # the application already carries a response-requested forecast; where
+        # the response came uninvited, the moment rarely yielded a cell scored
+        # as forward. The event still opens and resolves, so the moment's
+        # population stays measurable.
         event_id=ids.event_id(EventKind.brief.value, "response-disposition"),
         kind=EventKind.brief,
         stage=Stage.interim,
@@ -243,6 +258,7 @@ DECLARED_MOMENTS: tuple[MomentSpec, ...] = (
         decision_target="disposition",
         description=("Disposition of the application, forecast once a response has been filed."),
         claim_set_version=CLAIM_SET_INTERIM_V3,
+        forecastable=False,
     ),
     MomentSpec(
         event_id=ids.event_id(EventKind.order.value, "judgment"),

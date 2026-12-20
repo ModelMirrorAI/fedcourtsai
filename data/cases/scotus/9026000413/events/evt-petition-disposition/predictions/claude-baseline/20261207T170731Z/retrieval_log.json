@@ -1,0 +1,208 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "066abc507bb8cba9",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat .github/prompts/predict.md; ls -la data/cases/scotus/9026000413/record/ data/cases/scotus/9026000413/events/evt-petition-disposition/",
+      "result_capture": "captured",
+      "result_digest": "995837d5e769ea25",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:53:58.426Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f318bd1a023090e9",
+      "query": "{\"file_path\": \"/home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/7d591017-cb37-4ffd-88ec-9dcbc7957d69/tool-results/b9grnh0lo.txt\", \"allow_large\": true}",
+      "result_capture": "captured",
+      "result_digest": "9c8555bac04e6929",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:00.979Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2bad190c02761c9e",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; cat schemas/prediction.schema.json | head -c 6000; echo; cat schemas/agent_tooling.schema.json | head -c 2500; echo; D=data/cases/scotus/9026000413; cat $D/events/evt-petition-disposition/event.yaml $D/record/context.json $D/record/same-question.json; ls -la $D/record/documents $D/record/snapshots; cat $D/record/documents/documents.json; cat $D/record/snapshots/*.json | head -c 8000",
+      "result_capture": "captured",
+      "result_digest": "07f9801bedcb7de5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:03.584Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "98d914b2239c5205",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; grep -n -i -A22 \"salience band\" metrics/statpack.md | head -120; grep -n -A14 \"by relist count (paid\" metrics/statpack.md | head -40",
+      "result_capture": "captured",
+      "result_digest": "d58e18be65630de8",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:04.740Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "947fe6823b70096c",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000413/record/documents; cat $D/questions-presented.txt $D/lower-court-docket.txt; head -c 30000 $D/petition.txt",
+      "result_capture": "captured",
+      "result_digest": "7a44c713bf650f05",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:07.260Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4142a7826f2a3180",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --help 2>&1 | head -50",
+      "result_capture": "captured",
+      "result_digest": "9a060a87761df973",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:07.941Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ae245551a4bba609",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --docket-number 25-1427 2>&1 | cut -c1-2500; uv run fedcourts query --court scotus --disposition granted --era roberts 2>&1 | cut -c1-400 | head -8; sed -n 60,330p /home/runner/.claude/projects/-home-runner-work-fedcourtsai-fedcourtsai/7d591017-cb37-4ffd-88ec-9dcbc7957d69/tool-results/bzab16f1j.txt",
+      "result_capture": "captured",
+      "result_digest": "dc40d35e7e67e24d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:13.196Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "dfa96772aabaa647",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; for n in 25-1383 25-1427; do uv run fedcourts query --court scotus --docket-number $n --include-open 2>&1 | cut -c1-3000; done; grep -n -i -B3 -A12 \"25-1383\\|Vinton\" data/cases/scotus/9026000413/record/documents/petition.txt | sed -n 1,140p",
+      "result_capture": "captured",
+      "result_digest": "833b6a19765fe452",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-06-15",
+      "timestamp": "2026-12-07T18:54:20.507Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "dbae79bf14c4ffa2",
+      "query": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/25-1383.html\nList every docket entry (date and text) verbatim, especially distributions, relists, CVSG, responses, amicus briefs, and any orders.",
+      "result_capture": "captured",
+      "result_digest": "c5f5a59662943d92",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:34.327Z",
+      "tool": "WebFetch"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "15efbd541f55fe68",
+      "query": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/26-413.html\nList every docket entry (date and text) verbatim.",
+      "result_capture": "captured",
+      "result_digest": "ad0bab2d25695290",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:35.067Z",
+      "tool": "WebFetch"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d712f7ecd1d34807",
+      "query": "\"Town of Vinton\" \"Indian Harbor\" Supreme Court certiorari equitable estoppel Convention petition 25-1383",
+      "result_capture": "captured",
+      "result_digest": "0ae67ca4f3beb929",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:48.328Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "793e8d4811d91a7d",
+      "query": "\"Kim v. Jump Trading\" Seventh Circuit equitable estoppel New York Convention certiorari",
+      "result_capture": "captured",
+      "result_digest": "1e06b0f107abef99",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:54:48.959Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ce2ad2359df6e9cc",
+      "query": "https://www.supremecourt.gov/search.aspx?filename=/docket/docketfiles/html/public/26-507.html\nList every docket entry (date and text) verbatim, and the case title.",
+      "result_capture": "captured",
+      "result_digest": "a4cafe89bf1841df",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:55:07.021Z",
+      "tool": "WebFetch"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b4911e97c3f2663a",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000413/record/documents; head -c 2500 $D/decision-below.txt; echo ....; grep -n -i -B2 -A10 \"equitable estoppel\" $D/decision-below.txt | sed -n 1,90p; grep -n -A8 \"by CVSG status (paid\" metrics/statpack.md | tail -5",
+      "result_capture": "captured",
+      "result_digest": "c10ce1297e6a2be3",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:55:08.812Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2d7931429c65c00f",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; O=data/cases/scotus/9026000413/events/evt-petition-disposition/predictions/claude-baseline/20261207T170731Z; mkdir -p $O; cd $O\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000413\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261207T170731Z\",\n  \"created_at\": \"2026-12-07T19:00:00Z\",\n  \"input_snapshot\": \"202",
+      "result_capture": "captured",
+      "result_digest": "334bb04581c63a91",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-07T18:55:56.748Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000413",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 2,
+    "queries_ok": 2
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==3.4.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261207T170731Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

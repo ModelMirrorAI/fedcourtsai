@@ -178,9 +178,9 @@ logger = logging.getLogger(__name__)
 # side's case, the reply answers what the other side actually argued. A cell
 # reading only the openings sees two theories that never meet.
 #
-# Three cert-stage kinds sit beside the opposition. The appendix and the invited
+# Four cert-stage kinds sit beside the opposition. The appendix and the invited
 # brief are one row at one URL each, for the reason the merits kinds are; the
-# reply is a combined row, as the opposition it answers is:
+# reply and the brief in support are combined rows, as the opposition is:
 #
 # - `appendix` is the **separately linked appendix** to the case-opening filing
 #   or the application — the PDF the entry posts under its own `Appendix` link,
@@ -194,6 +194,12 @@ logger = logging.getLogger(__name__)
 #   docket order, combined into one row: a respondent whose response is filed
 #   after the first reply draws a second, and a row holding one reply beside
 #   two oppositions would leave the later opposition unanswered.
+# - `brief-in-support` is a **respondent's cert-stage brief in support of the
+#   petition**: the brief of a respondent that agrees the Court should take the
+#   case, which the opposition row refuses by its wording. A respondent aligned
+#   with the petitioner below files one, and so does the Solicitor General for
+#   federal respondents who acquiesce in certiorari. Every one in docket order,
+#   combined into one row.
 # - `sg-invited-brief` is the **Solicitor General's invited brief**: the brief for
 #   the United States as amicus curiae filed after the Court called for the
 #   views of the Solicitor General. The one cert-stage amicus filing any arm
@@ -244,7 +250,8 @@ logger = logging.getLogger(__name__)
 #
 # Both are dated by their *latest* constituent rather than their earliest
 # (:func:`_combine_documents`), where the opposition and the reply are dated by
-# their earliest and cut filing by filing (:data:`CUT_BY_CONSTITUENT_KINDS`).
+# their earliest and cut filing by filing (:data:`CUT_BY_CONSTITUENT_KINDS`),
+# as the brief in support is.
 KIND_PETITION = "petition"
 KIND_APPLICATION = "application"
 KIND_APPLICATION_RESPONSE = "application-response"
@@ -252,6 +259,7 @@ KIND_APPLICATION_REPLY = "application-reply"
 KIND_APPENDIX = "appendix"
 KIND_BRIEF_IN_OPPOSITION = "brief-in-opposition"
 KIND_CERT_REPLY = "cert-reply"
+KIND_BRIEF_IN_SUPPORT = "brief-in-support"
 KIND_SG_INVITED_BRIEF = "sg-invited-brief"
 KIND_MERITS_BRIEF_PETITIONER = "merits-brief-petitioner"
 KIND_MERITS_BRIEF_RESPONDENT = "merits-brief-respondent"
@@ -305,6 +313,7 @@ BIO_URL_JOIN = "|"
 COMBINED_KINDS: tuple[str, ...] = (
     KIND_BRIEF_IN_OPPOSITION,
     KIND_CERT_REPLY,
+    KIND_BRIEF_IN_SUPPORT,
     KIND_SUPPLEMENTAL_BRIEF,
     KIND_PARTY_LETTER,
 )
@@ -312,10 +321,14 @@ COMBINED_KINDS: tuple[str, ...] = (
 # The combined kinds provisioning places **constituent by constituent**
 # (:func:`fedcourtsai.provision.documents_before`): the opposition and the
 # petitioner's replies to it, which are filed in answer to one another, so a
-# cell placed between two of them reads the earlier and not the later. Their
+# cell placed between two of them reads the earlier and not the later, and the
+# respondents' briefs in support, each a party's whole position, so a cell
+# placed after the first reads it without waiting on the last. Their
 # row is dated by its earliest constituent; the other combined kinds are dated
 # by their latest and placed whole (:func:`_combine_documents`).
-CUT_BY_CONSTITUENT_KINDS: frozenset[str] = frozenset({KIND_BRIEF_IN_OPPOSITION, KIND_CERT_REPLY})
+CUT_BY_CONSTITUENT_KINDS: frozenset[str] = frozenset(
+    {KIND_BRIEF_IN_OPPOSITION, KIND_CERT_REPLY, KIND_BRIEF_IN_SUPPORT}
+)
 
 # The proceedings entry whose link carries the case-opening filing on a
 # cert-form docket, in the Court's own words. Seven entry shapes open one:
@@ -513,6 +526,69 @@ def _is_bio_entry(text: str, *, filed: date | None, granted_on: date | None) -> 
     return bool(_BIO_OPPOSITION_RE.search(text) or _BIO_RESPONDENT_BRIEF_RE.search(text))
 
 
+# A respondent's cert-stage brief **in support of the petition**, as the Clerk
+# enters it:
+#
+#   "Brief of respondent United States in support filed."
+#   "Brief of Federal Respondents in support filed. VIDED."
+#   "Brief of respondents California, et al. in support filed."
+#   "Brief of respondent <name> in support of the petition filed."
+#   "Brief in support of petition from respondent Arizona, et al. filed."
+#
+# The opening is the opposition's own respondent's-brief anchor, so an amicus
+# ("Brief amicus curiae of … in support of respondents") never reaches the
+# test, and "in support" has to be the brief's own caption: directly before
+# the verb, or before it with only "of the petition" (with or without "for a
+# writ of certiorari"), "of certiorari", "of granting the petition" or "of
+# the petitioner(s)" between. That is what keeps out the collateral papers
+# that carry the words (a reply or a letter "in support of motion …", a
+# response "in support of the application"), a brief in support of anything
+# else, and an opposition whose correction note recites them ("… in opposition
+# filed. (Docket entry corrected to show this as a brief in opposition not
+# brief in support)"). The exclusions read the entry up to that verb alone,
+# so the Clerk's notes after it ("(Reply due …)", a correction note naming
+# the opposition) refuse nothing.
+_SUPPORT_CAPTION = (
+    r"\bin\s+support(?:\s+of\s+(?:granting\s+)?(?:the\s+)?"
+    + r"(?:petition(?:ers?)?(?:\s+for\s+(?:a\s+)?writ\s+of\s+certiorari)?|certiorari)\b)?"
+)
+_SUPPORT_BRIEF_RE = re.compile(
+    r"^\s*(?:redacted\s+)?brief\s+(?:of|for)\s+(?:the\s+)?(?:\S+\s+){0,3}?respondents?\b"
+    + r".*?"
+    + _SUPPORT_CAPTION
+    + r"\s*,?\s+(?:filed|submitted)\b"
+    + r"|^\s*(?:redacted\s+)?brief\s+"
+    + _SUPPORT_CAPTION
+    + r"\s+from\s+(?:the\s+)?(?:\S+\s+){0,3}?respondents?\b.*?\s(?:filed|submitted)\b",
+    re.IGNORECASE,
+)
+_SUPPORT_BRIEF_EXCLUDE_RE = re.compile(
+    r"\bamic|\breply\b|\bsupplement|\bin\s+opposition\b|\bmotion\b|\bapplication\b"
+    + r"|\brehearing\b",
+    re.IGNORECASE,
+)
+_SUPPORT_BRIEF_REFUSED_RE = re.compile(r"\bnot\s+accepted\b", re.IGNORECASE)
+
+
+def is_brief_in_support_entry(text: str) -> bool:
+    """Whether an entry is a respondent's cert-stage brief in support of the petition.
+
+    A respondent's brief captioned "in support" (:data:`_SUPPORT_BRIEF_RE`):
+    the filing of a respondent that agrees certiorari should be granted, which
+    the opposition arm refuses on those words (:func:`_is_bio_entry`). Text
+    alone: the selector supplies the stage, before the grant and before the
+    first disposition entry, where the same respondent's merits brief
+    supporting the petitioner is the merits arms' to read.
+    """
+    caption = _SUPPORT_BRIEF_RE.search(text)
+    return (
+        caption is not None
+        and _SUPPORT_BRIEF_EXCLUDE_RE.search(text[: caption.end()]) is None
+        # A filing the Clerk did not accept is refused wherever the note sits.
+        and _SUPPORT_BRIEF_REFUSED_RE.search(text) is None
+    )
+
+
 # The United States' merits amicus brief under the caption that names the side
 # it supports straight after the filer:
 #
@@ -524,7 +600,8 @@ def _is_bio_entry(text: str, *, filed: date | None, granted_on: date | None) -> 
 # punctuation or the end of the text after it, which is what keeps out an
 # amicus whose name opens with the same words; this one admits only
 # "supporting" or "in support of" there, so "United States Conference of
-# Catholic Bishops … supporting petitioners" is still not the government. The
+# Catholic Bishops … supporting petitioners" is still not the government. Both
+# read the filer under its full name as well, "United States of America". The
 # singular "amicus" is deliberate: the United States files alone, and "amici
 # curiae of United States Senators" does not. An entry saying the brief was
 # "not accepted" for filing is refused whatever follows, since the note beside
@@ -532,7 +609,7 @@ def _is_bio_entry(text: str, *, filed: date | None, granted_on: date | None) -> 
 # own, because the shared anchor also locates the invited brief and dates the
 # cert stage's sg-brief moment, and neither may move.
 _US_AMICUS_SUPPORTING_RE = re.compile(
-    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states\s+"
+    r"^\s*brief\s+amicus\s+curiae\s+of\s+(?:the\s+)?united\s+states(?:\s+of\s+america)?\s+"
     + r"(?:supporting|in\s+support\s+of)\b(?!.*\bnot\s+accepted\b)"
     + r".*\b(?:filed|submitted)\b",
     re.IGNORECASE,
@@ -573,7 +650,8 @@ def _is_post_grant(filed: date | None, granted_on: date | None) -> bool:
 #   "Reply of petitioners Jose Trevino, et al. filed."
 #   "Reply brief of petitioner Acme Corp. filed."
 #
-# The opening is the merits reply's (:data:`merits_signals._REPLY_OPENING`) on
+# The opening is the merits reply's (:data:`merits_signals._REPLY_OPENING`)
+# less the sur-reply, which the cert stage has no slot for, on
 # purpose: the two filings are spelled word for word alike, and what separates
 # them is the stage, which this arm reads as the merits arms do — off the grant
 # date (:func:`_is_post_grant`) — plus the docket order of the disposition, so a
@@ -629,9 +707,13 @@ _CERT_REPLY_EXCLUDE_RE = re.compile(
 #
 # The name says who filed and not what the paper answers, so the caller opens
 # this reading only where the answer can be nothing else
-# (:func:`_select_own`): after an opposition has been read on the docket, and
-# on a docket carrying no application, whose response draws a reply entered
-# the same way.
+# (:func:`_select_own`): at the cert stage after an opposition has been read
+# on the docket, and on a docket carrying no application, whose response draws
+# a reply entered the same way; after the grant below the respondent's brief
+# on the merits or a Court-appointed amicus's, on a docket that is not a
+# consolidation lead. An application above the grant does not close the merits
+# reading: the entry must be dated after the grant and sit below the brief it
+# answers, which an applicant's reply to the response cannot.
 _NAMED_REPLY_RE = re.compile(
     r"^\s*(?:redacted\s+)?reply\s+(?:brief\s+)?(?:of|for)\s+(?P<filer>.+?)\s+"
     + r"(?:filed|submitted)\b(?:\s*[.,;]|\s*\([^)]*\)|\s*vided\b)*\s*$",
@@ -1390,12 +1472,12 @@ def select_documents(
     **lead**, its merits kinds prefer the filings made for the lead over a
     member's (:func:`_select_lead_own`).
 
-    Sixteen arms, all entry-keyed rather than form-keyed — the payload says which
-    filings it carries, and nothing here needs to be told the docket's form. Eleven
+    Seventeen arms, all entry-keyed rather than form-keyed — the payload says which
+    filings it carries, and nothing here needs to be told the docket's form. Twelve
     of them are additionally **stage**-keyed, on the grant date read off the same
     payload (:func:`cert_signals.cert_grant_date`), because the cert stage and the
     merits stage spell a party's brief and a party's reply identically and only
-    the date separates them; four read the stage in docket order as well, before
+    the date separates them; five read the stage in docket order as well, before
     the first disposition entry (and the invited brief after the Court's call for
     the Solicitor General's views).
 
@@ -1504,8 +1586,21 @@ def select_documents(
       a reply to the BIO as merits advocacy across a large part of the docket
       stock. Under Rule 25.3 the petitioner is the side that ordinarily
       replies; the respondent arm reaches the postures where the last word is its
-      own — a cross-petition, or a case the Court appointed an amicus to defend
-      the judgment in.
+      own — a cross-petition, a case the Court appointed an amicus to defend
+      the judgment in, or a **sur-reply** the Court's amended briefing schedule
+      allows ("Sur-reply of respondents … filed."), which is read as that
+      side's reply and takes the slot only where no reply of the side holds it.
+      Neither reading is closed at the merits judgment, as the sided one is
+      not: a reply filed after it takes a slot still empty.
+      A petitioner's reply whose entry **names the filer and no side** ("Reply
+      of Department of Homeland Security, et al. filed.", as on a case granted
+      from an application) is read by name
+      (:func:`_names_petitioner_alone`): the filer clause must equal a party
+      the docket serves under ``Petitioner`` and none it serves under
+      ``Respondent`` or ``Other``, and the entry must sit below the respondent's
+      merits brief or a Court-appointed amicus's. Read on a docket's own
+      entries only: a consolidation lead's side-less reply, and a respondent's,
+      stay unread.
     - The **United States' amicus brief on the merits**
       (:func:`is_united_states_merits_amicus_entry`, after the grant), stored
       as ``merits-amicus-united-states``: the first such entry in docket order
@@ -1518,7 +1613,7 @@ def select_documents(
       vacatur filed." are read and an amicus whose name opens with the same
       words is not; the post-grant bound is what keeps the invited brief, filed
       before the grant, under its own kind. It follows every party arm, and the
-      two arms after it read only pre-grant entries, so an entry any other arm
+      three arms after it read only pre-grant entries, so an entry any other arm
       reads is never offered to it and no other kind's selection moves.
     - The **Court-appointed amicus's brief on the merits**
       (:func:`merits_signals.is_appointed_amicus_merits_brief`, after the
@@ -1539,16 +1634,30 @@ def select_documents(
       grant and before the first disposition entry, and combined by
       :func:`fetch_case_documents` into one row per kind. Read by the last two
       arms of the chain, so no entry an earlier arm takes reaches them.
+    - **Every** respondent's **cert-stage brief in support of the petition**
+      (:func:`is_brief_in_support_entry`), stored as ``brief-in-support``:
+      each from its ``Main Document`` link alone, distinct URLs in docket
+      order, read before the grant and before the first disposition entry,
+      and combined by :func:`fetch_case_documents` into the one row. The
+      opposition arm refuses these entries on the words "in support", and
+      this arm sits after every arm but the two above, which refuse them too
+      (neither is a supplemental brief or a letter), so no other kind's
+      selection moves.
 
     ``QPLink`` is deliberately never selected: it is generated at grant time and
     leaks the outcome; the questions presented are derived from the petition
     text instead (:func:`extract_questions_presented`).
     """
+    # A docket's own entries are read against its own party lists, so the
+    # merits reply's by-name reading opens on them. A consolidation lead
+    # carries every member's filings, and a name on it places nothing.
     if lead is None:
         return (
-            _select_lead_own(payload) if _is_consolidation_lead(payload) else _select_own(payload)
+            _select_lead_own(payload)
+            if _is_consolidation_lead(payload)
+            else _select_own(payload, merits_reply_by_name=True)
         )
-    own = _select_own(payload)
+    own = _select_own(payload, merits_reply_by_name=True)
     held = {ref.kind for ref in own}
     borrowed = [ref for ref in _lead_merits_refs(lead, member=payload) if ref.kind not in held]
     if not borrowed:
@@ -1560,8 +1669,16 @@ def select_documents(
     return sorted([*own, *borrowed], key=lambda ref: order[ref.kind])
 
 
-def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR0912,PLR0915 - one arm per kind
-    """:func:`select_documents` over one docket's own entries."""
+def _select_own(  # noqa: PLR0912,PLR0915 - one arm per kind
+    payload: Mapping[str, Any], *, merits_reply_by_name: bool = False
+) -> list[DocumentRef]:
+    """:func:`select_documents` over one docket's own entries.
+
+    ``merits_reply_by_name`` opens the petitioner's merits reply to an entry
+    that names its filer and no side (:func:`_names_petitioner_alone`). The
+    caller sets it only where ``payload`` is one docket's own entries and
+    party lists, never a consolidation lead's.
+    """
     granted_on = cert_grant_date(payload)
     petition: DocumentRef | None = None
     application: DocumentRef | None = None
@@ -1579,6 +1696,8 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
     application_reply: DocumentRef | None = None
     bios: list[DocumentRef] = []
     seen_bio_urls: set[str] = set()
+    support_briefs: list[DocumentRef] = []
+    seen_support_urls: set[str] = set()
     supplemental_briefs: list[DocumentRef] = []
     party_letters: list[DocumentRef] = []
     seen_combined_urls: set[str] = set()
@@ -1608,6 +1727,11 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
     # Whether an application entry has been read, link or no link: it closes
     # the cert-stage reply's by-name reading for the rest of the docket.
     application_seen = False
+    # Whether the respondent's brief on the merits, or a Court-appointed
+    # amicus's, has been read after the grant, link or no link: the
+    # petitioner's merits reply answers it, so the by-name reading of that
+    # reply opens only below it.
+    merits_answered = False
     position = -1
     for entry in payload.get("ProceedingsandOrder") or []:
         if not isinstance(entry, Mapping):
@@ -1731,7 +1855,18 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
         elif (
             reply_petitioner is None
             and _is_post_grant(filed, granted_on)
-            and is_petitioner_merits_reply(text)
+            and (
+                is_petitioner_merits_reply(text)
+                # A reply naming its filer alone is read as the answer to the
+                # respondent's brief only below that brief, where a paper
+                # opening "Reply of" and running straight to its verb has
+                # little else to answer.
+                or (
+                    merits_reply_by_name
+                    and merits_answered
+                    and _names_petitioner_alone(text, payload)
+                )
+            )
         ):
             reply_petitioner = _merits_filing_ref(entry, KIND_MERITS_REPLY_PETITIONER, entry_date)
         elif (
@@ -1756,7 +1891,20 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
             appointed_amicus = _merits_filing_ref(
                 entry, KIND_MERITS_BRIEF_APPOINTED_AMICUS, entry_date
             )
-        # The two combined cert-stage arms come last in the chain, so an entry
+        # A respondent's brief in support of the petition, which the opposition
+        # arm above refuses on its wording. After every other arm's reading,
+        # so it takes only an entry none of them does.
+        elif (
+            not disposed
+            and not _is_post_grant(filed, granted_on)
+            and is_brief_in_support_entry(text)
+        ):
+            _add_distinct(
+                support_briefs,
+                seen_support_urls,
+                _merits_filing_ref(entry, KIND_BRIEF_IN_SUPPORT, entry_date),
+            )
+        # The last two combined cert-stage arms close the chain, so an entry
         # any arm above takes never reaches them and they cannot change what
         # those arms select. Bounded to the pending petition on both readings
         # the cert-stage reply is — before the grant, and before the first
@@ -1777,6 +1925,12 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
         disposed = disposed or (
             match_disposition_signal(text, direct_appeal_exit=exit_gates[position]) is not None
         )
+        merits_answered = merits_answered or (
+            _is_post_grant(filed, granted_on)
+            and (
+                is_respondent_merits_brief_document(text) or is_appointed_amicus_merits_brief(text)
+            )
+        )
     return [
         ref
         for ref in (
@@ -1788,6 +1942,7 @@ def _select_own(payload: Mapping[str, Any]) -> list[DocumentRef]:  # noqa: PLR09
             *bios,
             *cert_replies,
             sg_brief,
+            *support_briefs,
             merits_petitioner,
             merits_respondent,
             reply_petitioner,
@@ -1834,9 +1989,10 @@ def _merits_filing_ref(
 ) -> DocumentRef | None:
     """One party filing from its ``Main Document`` link, or ``None``.
 
-    Each side's merits brief and reply, and the cert-stage reply, the Solicitor
-    General's invited brief, and each supplemental brief and party letter, which
-    post the same companion papers.
+    Each side's merits brief and reply, and the cert-stage reply, a respondent's
+    brief in support of the petition, the Solicitor General's invited brief, and
+    each supplemental brief and party letter, which post the same companion
+    papers.
 
     No any-link fallback, for the reason the application arm has none: a merits
     filing posts its certificate of word count and its proof of service on the
@@ -2006,10 +2162,11 @@ def fetch_consolidation_lead(
 _AS_TO_RE = re.compile(r"\(\s*as\s+to\s+([^)]*)\)", re.IGNORECASE)
 _DOCKET_NUMBER_RE = re.compile(r"\b\d{2}-\d{1,5}\b")
 # The filer clause of a merits entry: what follows the opening ("Brief of",
-# "Brief for the", "Reply Brief of", a leading "Redacted") up to the verb or the
-# first parenthesis. The side word inside it is dropped with the stopwords below.
+# "Brief for the", "Reply Brief of", "Sur-reply of", a leading "Redacted") up to
+# the verb or the first parenthesis. The side word inside it is dropped with the
+# stopwords below.
 _FILER_OPENING_RE = re.compile(
-    r"^\s*(?:redacted\s+)?(?:reply\s+)?(?:brief\s+)?(?:of|for)\s+", re.IGNORECASE
+    r"^\s*(?:redacted\s+)?(?:(?:sur[-\s]?)?reply\s+)?(?:brief\s+)?(?:of|for)\s+", re.IGNORECASE
 )
 _FILER_END_RE = re.compile(r"\bfiled\b|\bsubmitted\b|\(", re.IGNORECASE)
 # Words that say nothing about *which* party filed: the side words, the
@@ -3543,6 +3700,23 @@ _PO_BOX_RE = re.compile(
     r")"
 )
 
+# A box named by its three initials and a number (`POB 4417`), a pattern of
+# its own so that it can only add to what the box pattern withholds. The
+# initials are capitals, the `O` read as a zero too, set plain (`POB`, with
+# no dot after them, since "the POB. 3 witnesses" ends a sentence) or each
+# with its dot and an optional blank behind it (`P.O.B. 4417`,
+# `P. O. B. 4417`, the last dot optional); a colon may follow. A comma, a
+# dash or a blank alone between or after the letters is not read, since three
+# capitals set apart are a list of exhibits as often as a box, and a comma
+# after them opens the next clause. Its cost is the same initials standing
+# for something else before a number: a place of birth and its year, or a
+# survey's point of beginning in a metes-and-bounds description
+# (`P.O.B. 2.`).
+_POB_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:P[O0]B|P\.[ \t]?[O0]\.[ \t]?B\.?)(?![A-Za-z]):?"
+    r"[ \t]*+#?[ \t]*+(?=[\w-]{0,40}\d)[\w-]+"
+)
+
 # The street types an address line ends on. Three common abbreviations are
 # deliberately absent, because in *these* documents the word is overwhelmingly
 # not naming a street at all: `Ct.` is the institution every filing is addressed
@@ -3628,11 +3802,15 @@ _OHIO_REPORTER = (
 # speck read as `?` or `.`). A word or a number after it is another line's
 # shape.
 # On its own the line is left alone, since the Court's own address line is set
-# the same way; it is withheld only as the line below a line ending on a
-# withheld street address or box, directly or past the few blank lines a
-# double-spaced filing sets between the two (`_city_line_spans`), and directly
+# the same way; it is withheld only as the line below a line holding a
+# withheld street address or box (whatever that line goes on to, a scan's
+# stray characters behind the address included), directly or past the few
+# blank lines a double-spaced filing sets between the two
+# (`_city_line_spans`), and directly
 # below one it is what makes a street line ending on `Dr`, `Ct` or `Pl` an
-# address (`_SHORT_SUFFIX_STREET_RE`).
+# address (`_SHORT_SUFFIX_STREET_RE`). A city, state and ZIP code behind a
+# withheld street address or box on the same line are read by a shape of
+# their own (`_ADDRESS_TAIL_RE`).
 # Every gap is `[ \t]`, so the line never reaches past its own line break.
 _STATE_NAMES = (
     "Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|"
@@ -3643,28 +3821,28 @@ _STATE_NAMES = (
     "Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|"
     "Washington|West Virginia|Wisconsin|Wyoming"
 )
+_STATE_CODES = (
+    "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
+    "NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY"
+)
 _ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*.][ \t]?\d{4})?"
 _CITY_LINE_TAIL = r"(?:[ \t]*+(?:[^\w\s]|_)){0,3}+[ \t]*+\r?$"
 # Every blank run is possessive, so a line of blanks that is not a city line
 # fails in one pass rather than retrying each way of splitting the run.
+_CITY_WORDS = r"[A-Z][A-Za-z'\u2019.-]{0,30}+(?:[ \t]++[A-Za-z][A-Za-z'\u2019.-]{0,30}+){0,3}"
+_STATE_INITIALS_OR_NAME = rf"[A-Z]\.[ \t]?[A-Z]\.|(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')})"
 _CITY_LINE = (
     r"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,2}+"
-    r"[A-Z][A-Za-z'\u2019.-]{0,30}+(?:[ \t]++[A-Za-z][A-Za-z'\u2019.-]{0,30}+){0,3}"
-    r"[ \t]*+,?[ \t]*+"
-    rf"(?:[A-Z]{{2}}|[A-Z]\.[ \t]?[A-Z]\.|(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))[.,]{{0,2}}+"
+    rf"{_CITY_WORDS}[ \t]*+,?[ \t]*+"
+    rf"(?:[A-Z]{{2}}|{_STATE_INITIALS_OR_NAME})[.,]{{0,2}}+"
     rf"[ \t]++{_ZIP_CODE}{_CITY_LINE_TAIL}"
 )
 _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 
-# What may sit on a street line after the withheld street address before its
-# line ends, for the line below to count as the same mailing block: punctuation
-# and a compass quadrant (`1 First Street, N.E.`).
-_STREET_LINE_TAIL_RE = re.compile(r"[ \t.,]*(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)?[ \t.,]*\r?\Z")
-
 # A mailing block's unit set on a line of its own between the street line and
 # the city line (`Suite 12`, `Apt. 4B`, `# 12`), the whole of its line. It is
 # withheld, with the city line below it, only where the line above it (past
-# any blank lines of a double-spaced block) ends on a withheld street address
+# any blank lines of a double-spaced block) holds a withheld street address
 # or box (`_city_line_spans`): on its own a line
 # reading `Room 5` is as often a heading or a caption's courtroom.
 _UNIT_WORDS = (
@@ -3683,6 +3861,40 @@ _UNIT_LINE_RE = re.compile(rf"{_UNIT_LINE}\r?\Z")
 MAILING_BLOCK_BLANK_LINES = 2
 _NUMBER_UNIT_LINE_RE = re.compile(r"[ \t]*+No\b")
 _BLOCK_BLANK_LINES = rf"(?:[ \t]*+\r?\n){{0,{MAILING_BLOCK_BLANK_LINES}}}+"
+
+# An address written on one line: what follows a withheld street address or
+# box on the same line and is withheld with it (`_address_tail_spans`). Behind
+# punctuation and a compass quadrant (`N.E.`), an optional unit and then a
+# city, a state and a ZIP code. The unit is a unit word with its designator
+# (`Apt B`), any one word with a designator carrying a digit (`Lot 52`,
+# `Space 14`: a filer names the unit in more words than the list holds, and
+# the digit is what keeps a city's first word out), `#` and a designator, a
+# numbered floor (`12th Floor`), or a named postal station (`Capitol
+# Station`, which a box at a state capital's courts carries). The tail can
+# end mid-sentence, so it is
+# read more narrowly than the city line, which owns its whole line: the state
+# is a postal code, initials or a name, never any two capitals (`Appeal No.
+# CA 12345` set after a street is still a state code's shape, and is taken),
+# and a `+4` is set off by a hyphen or the mark a scan reads one as, or by a
+# dot with no blank beside it, so a sentence ending on the ZIP code keeps the
+# number that opens the next. The ZIP code must end its token; what follows
+# it on the line is left, so a sentence that goes on past an address keeps
+# its words.
+_TAIL_UNIT = (
+    rf"(?:(?:{_UNIT_WORDS})\b\.?[ \t]*+#?[ \t]*+[\w-]{{1,8}}"
+    r"|\d{1,3}(?:st|nd|rd|th)[ \t]++(?:Floor|Fl|FLOOR)\b\.?"
+    r"|[A-Z][A-Za-z]{1,20}[ \t]++(?:Station|STATION)\b"
+    r"|[A-Za-z]{1,12}\b\.?[ \t]*+#?[ \t]*+(?=[\w-]{0,7}\d)[\w-]{1,8}"
+    r"|#[ \t]*+[\w-]{1,8})"
+)
+_TAIL_ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*][ \t]?\d{4}|\.\d{4})?"
+_ADDRESS_TAIL_RE = re.compile(
+    r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?"
+    rf"(?:{_TAIL_UNIT}(?![\w-])[ \t]*+[.,]?[ \t]*+)?"
+    rf"{_CITY_WORDS}[ \t]*+,?[ \t]*+"
+    rf"(?:(?:{_STATE_CODES})|{_STATE_INITIALS_OR_NAME})[.,]{{0,2}}+"
+    rf"[ \t]++{_TAIL_ZIP_CODE}(?![\w-])"
+)
 
 # What follows a street line for it to open a mailing block: a "City, State
 # ZIP" line directly below it, or below a unit line directly below it, with
@@ -3747,6 +3959,7 @@ _CONTACT_PATTERNS: tuple[re.Pattern[str], ...] = (
     _LABELLED_PHONE_RE,
     _LINE_PHONE_RE,
     _PO_BOX_RE,
+    _POB_RE,
     _STREET_RE,
     _CAPITAL_STREET_RE,
     _CAPITAL_BLOCK_STREET_RE,
@@ -3757,6 +3970,7 @@ _CONTACT_PATTERNS: tuple[re.Pattern[str], ...] = (
 _ADDRESS_PATTERNS: frozenset[re.Pattern[str]] = frozenset(
     {
         _PO_BOX_RE,
+        _POB_RE,
         _STREET_RE,
         _CAPITAL_STREET_RE,
         _CAPITAL_BLOCK_STREET_RE,
@@ -3807,6 +4021,18 @@ _EMAIL_ANCHOR_RE = re.compile(r"@|[(\[{][ \t]?at[ \t]?[)\]}]", re.IGNORECASE)
 # the kind of string legal prose can repeat, and the shape pass is left to it —
 # where the shape pass runs at all: on a docket scrubbed by the value pass alone
 # (see `scrub_contact_details`), a value below its floor is not withheld.
+#
+# An email value is also read where the scan set a blank for its `@`
+# (`jdoe example.com` for the docket's `jdoe@example.com`): the local part,
+# one to three blanks where the `@` was, then the domain with a dot or a comma
+# set hard between each two of its labels (`_blank_at_email_pattern`). No
+# shape-pass pattern may read that spelling, since a word, a blank and a
+# dotted word is prose as often as an address; keyed on the docket's own
+# value it is specific, and it is added, as a pattern of its own beside the
+# value's, only where the value has `_MIN_BLANK_AT_EMAIL_CHARS` letters and
+# digits or more, two of them before the `@`, and a dotted domain. A scan
+# that dropped the `@` and left no blank, set a line break or another mark
+# there, or spelled it `at`, is not read.
 
 _VALUE_GAP = r"[\W_]{0,3}"
 # Every character a line split reads as a boundary — a page break in OCR text
@@ -3815,6 +4041,8 @@ _LINE_BOUNDARIES = frozenset("\n\r\f\v\x1c\x1d\x1e\x85\u2028\u2029")
 _VALUE_FIELDS = ("Email", "Phone", "Address")
 _MIN_PHONE_DIGITS = 10
 _MIN_ADDRESS_CHARS = 8
+_MIN_BLANK_AT_EMAIL_CHARS = 8
+_MIN_BLANK_AT_LOCAL_CHARS = 2
 
 SCRUB_PASS_SHAPE = "shape"
 """The pass that withholds every contact-detail shape the patterns above name."""
@@ -3908,6 +4136,23 @@ _STREET_TYPE_VARIANTS: dict[str, tuple[str, ...]] = {
 }
 # A run of an address value's significant characters (letters and digits).
 _ADDRESS_TOKEN_RE = re.compile(r"[^\W_]+")
+# An address value that opens on a post-office box (the words, `Box` alone,
+# or the three initials), and the box's own number, its first token carrying
+# a digit. The value pass reads such a value under the initials too
+# (`POB 4417` for the docket's `P.O. Box 4417`), keyed on the number and not
+# on the rest of the value, so a value that goes on to the city is read where
+# the filing sets the box on a line of its own. The initials are read plain
+# or dotted, in either case, never set apart by a comma or a blank alone; and
+# the reading is added only for a number of `_MIN_BOX_NUMBER_CHARS` or more
+# letters and digits, the value pass's own floor less one for the two letters
+# the abbreviation drops. A box behind an institution's name in the value has
+# no such reading.
+_BOX_VALUE_RE = re.compile(
+    r"[\W_]*+(?i:(?:(?:P[\W_]*+[O0]|Post[\W_]++Office)[\W_]*+)?Box|P[\W_]*+[O0][\W_]*+B)"
+    r"(?![A-Za-z])[\W_]*+(?P<number>[^\W_]*\d[^\W_]*(?:-[^\W_]+)*)"
+)
+_BOX_VALUE_INITIALS = r"p\.?[ \t]?[o0]\.?[ \t]?b\.?"
+_MIN_BOX_NUMBER_CHARS = 4
 
 
 def _address_token_pattern(token: str) -> str:
@@ -3918,6 +4163,44 @@ def _address_token_pattern(token: str) -> str:
     spellings = _STREET_TYPE_VARIANTS.get(token.lower(), (token,))
     runs = [_VALUE_GAP.join(re.escape(ch) for ch in spelling) for spelling in spellings]
     return runs[0] if len(runs) == 1 else "(?:" + "|".join(runs) + ")"
+
+
+def _blank_at_email_pattern(value: str) -> re.Pattern[str] | None:
+    """An email value as a scan spells it with a blank for the `@`, or None.
+
+    A pattern of its own beside the value's (`_value_pattern`), never an
+    alternative inside it: both are matched over the original text and their
+    spans merged, so this reading can only add to what the value's own
+    withholds. It reads the local part's letters and digits as the value pass
+    reads them, one to three blanks where the `@` was, then the domain's
+    labels with a dot or a comma set hard between each two, or a dot behind
+    one blank (`example .com`). A blank after the mark is not read, and no
+    other mark is: `Jane Doe. Us` and `John Smith, Co-Petitioner` are a
+    filer's name in prose. None where the value has more than one `@`, a
+    local part under `_MIN_BLANK_AT_LOCAL_CHARS` letters and digits, a domain
+    with no dot, or fewer than `_MIN_BLANK_AT_EMAIL_CHARS` letters and digits
+    in all: below those a word, a blank and a dotted word is too short to be
+    the filer's alone.
+    """
+    local, at, domain = value.partition("@")
+    if not at or "@" in domain:
+        return None
+    local_chars = [ch for ch in local if ch.isalnum()]
+    labels = [[ch for ch in label if ch.isalnum()] for label in domain.split(".")]
+    labels = [label for label in labels if label]
+    if (
+        len(local_chars) < _MIN_BLANK_AT_LOCAL_CHARS
+        or len(labels) < 2
+        or len(local_chars) + sum(len(label) for label in labels) < _MIN_BLANK_AT_EMAIL_CHARS
+    ):
+        return None
+    run = _VALUE_GAP.join(re.escape(ch) for ch in local_chars)
+    dotted = r"(?:[.,]|[ \t]\.)".join(
+        _VALUE_GAP.join(re.escape(ch) for ch in label) for label in labels
+    )
+    return re.compile(
+        rf"(?<![A-Za-z0-9]){run}[ \t\xa0]{{1,3}}{dotted}(?![A-Za-z0-9])", re.IGNORECASE
+    )
 
 
 def _value_pattern(value: str) -> re.Pattern[str] | None:
@@ -3938,6 +4221,12 @@ def _value_pattern(value: str) -> re.Pattern[str] | None:
         body = _VALUE_GAP.join(re.escape(ch) for ch in significant)
     else:
         body = _VALUE_GAP.join(_address_token_pattern(t) for t in _ADDRESS_TOKEN_RE.findall(value))
+        box = _BOX_VALUE_RE.match(value)
+        if box is not None:
+            number = [ch for ch in box.group("number") if ch.isalnum()]
+            if len(number) >= _MIN_BOX_NUMBER_CHARS:
+                digits_run = _VALUE_GAP.join(re.escape(ch) for ch in number)
+                body = f"(?:{body}|{_BOX_VALUE_INITIALS}{_VALUE_GAP}{digits_run})"
     if all(ch.isdigit() for ch in significant):
         # A telephone number's parenthesized area code or `+` opens on
         # punctuation the significant characters leave out; take it with the
@@ -3979,8 +4268,9 @@ class ScrubbedText:
 # opening of the document — the cover page, where a self-represented filer's
 # caption sets their address and telephone number — or on its closing, where
 # the signature block and a bundled proof of service sit, that is telephone-,
-# street-, box- or email-shaped under a wider reading, or a postal-code line
-# the scrub's city-line shape left below a withheld line. Nothing it finds is
+# street-, box- or email-shaped under a wider reading, a postal-code line
+# the scrub's city-line shape left below a withheld line, or a state and a ZIP
+# code left behind a placeholder on its line. Nothing it finds is
 # withheld (the looser shapes would cost legal text the scrub keeps); a document
 # with a residual is recorded as **not** contact-scrubbed. A clean reading is a
 # claim about those two stretches alone, and only where the shape pass ran: the
@@ -4002,11 +4292,17 @@ class ScrubbedText:
 # withheld line, directly or past the blank lines of a double-spaced block,
 # that the scrub's city-line shape does not read (a word
 # after the ZIP code, a city in lower case), which below a withheld street or
-# box is a mailing block's second line the scrub took the first of;
-# `box` and a number in any case; and an `@` with two letters or digits on
+# box is a mailing block's second line the scrub took the first of, whatever
+# the withheld line goes on to behind its placeholder; a state
+# and a ZIP code after a placeholder on the placeholder's own line, which is
+# the rest of an address written on one line;
+# `box` and a number in any case, or a box's three initials and a number in
+# any case, with up to three blanks or marks between the initials and a mark,
+# a dash or `No.` before the number; and an `@` with two letters or digits on
 # one side of it and two letters on the other, a blank allowed on one side
 # only (OCR noise sets a lone `@` between single characters), or opening a
-# dotted domain whose local part a line break took away. The opening is the first
+# dotted domain whose local part a line break took away, or read as a blank
+# behind an email label and its colon. The opening is the first
 # `OPENING_WINDOW_CHARS` characters, which holds the cover page and the
 # questions presented on every petition shape; the closing is as many at the
 # end, not overlapping the opening.
@@ -4039,8 +4335,9 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
     rf"{_CITY_LINE}",
     re.MULTILINE,
 )
-# A postal-code line the scrub left below a line ending on a withheld detail
-# (punctuation or a compass quadrant may follow it), or below a unit line
+# A postal-code line the scrub left below a line holding a withheld detail
+# (whatever the line goes on to behind it, up to a bounded length; a line
+# holding several is counted once), or below a unit line
 # under one, directly or past the blank lines of a double-spaced block
 # (`MAILING_BLOCK_BLANK_LINES`): a state, then a ZIP code as the city line reads it, anywhere
 # on a line of bounded length, whatever else the scan set before or after it.
@@ -4050,17 +4347,16 @@ _RESIDUAL_SHORT_SUFFIX_STREET_RE = re.compile(
 # telephone number or email, where the scrub leaves it on purpose. The
 # placeholder does not say which detail it stands for, so the line below a
 # withheld telephone number or email is read too.
-_STATE_CODES = (
-    "AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|"
-    "NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|PR|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY"
-)
+# The rest of a line behind a placeholder, of bounded length: what a scan or
+# a sentence set after the withheld detail before the line ends.
+_LINE_REST = r"[^\n]{0,120}+"
 _RESIDUAL_STATE = (
     rf"(?:(?<![A-Za-z])(?:{_STATE_CODES})|[A-Z]\.[ \t]?[A-Z]\."
     rf"|(?<![A-Za-z])(?i:{_STATE_NAMES.replace(' ', r'[ \t]+')}))"
 )
 _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{re.escape(CONTACT_PLACEHOLDER)}"
-    r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?\r?\n"
+    rf"{_LINE_REST}\n"
     rf"{_BLOCK_BLANK_LINES}"
     rf"(?:{_UNIT_LINE}\r?\n{_BLOCK_BLANK_LINES})?"
     rf"(?!{_CITY_LINE})"
@@ -4068,10 +4364,38 @@ _RESIDUAL_CITY_LINE_RE = re.compile(
     rf"{_ZIP_CODE}(?![\w-])[^\n]{{0,40}}+$",
     re.MULTILINE,
 )
-_RESIDUAL_BOX_RE = re.compile(r"\bbox[ \t]*#?[ \t]*\d+", re.IGNORECASE)
+# A state and a ZIP code left after a placeholder on the same line (no line
+# feed between them): the rest of an address written on one line (a unit, a
+# city, a state and a ZIP code behind the withheld street) where the scrub's
+# one-line tail (`_ADDRESS_TAIL_RE`) did not read it. The state does not
+# continue a dotted abbreviation, so a code section cited after a withheld
+# detail (`42 U.S.C. 12101`) is not one. A line holding two placeholders
+# before the state is counted once; a postal code on a line that also sits
+# below a withheld line is counted by both city-line shapes.
+_RESIDUAL_LINE_TAIL_RE = re.compile(
+    rf"{re.escape(CONTACT_PLACEHOLDER)}"
+    rf"[^\n]{{0,80}}?(?<![A-Za-z.]){_RESIDUAL_STATE}[.,]{{0,2}}+[ \t]++{_ZIP_CODE}(?![\w-])"
+)
+_RESIDUAL_BOX_RE = re.compile(
+    r"\bbox[ \t]*#?[ \t]*\d+"
+    r"|\bp[ \t.,;:/_-]{0,3}[o0][ \t.,;:/_-]{0,3}b(?![a-z])[ \t\xa0.,;:_-]{0,4}"
+    r"(?:(?:no|num|number)\b\.?[ \t\xa0]*)?#?[ \t\xa0]*\d+",
+    re.IGNORECASE,
+)
 _RESIDUAL_EMAIL_RE = re.compile(
     r"[A-Za-z0-9]{2}[ \t]?@[A-Za-z]{2}|[A-Za-z0-9]{2}@[ \t]?[A-Za-z]{2}"
     r"|(?<!\S)@[ \t]?[A-Za-z][\w-]*[ \t]?\.[ \t]?[A-Za-z]"
+)
+# An address whose `@` the scan read as a blank, counted only where the text
+# labels it: `Email` or `E-mail`, `address` after either or not, a colon, and
+# then a local part, one to three blanks and a dotted domain ending on one of
+# the top-level labels the email shapes read, never opening on `www.`.
+# Without the label and its colon the spelling is a word and a web address,
+# which prose sets side by side.
+_RESIDUAL_LABELLED_EMAIL_RE = re.compile(
+    r"(?i:\be-?mail(?:[ \t]+address)?)[ \t]*+:[ \t]*+"
+    r"[A-Za-z0-9][A-Za-z0-9._%+-]{1,63}[ \t]{1,3}"
+    rf"(?!(?i:www)\.)(?:{_EMAIL_LABEL}\.){{1,4}}(?i:{_EMAIL_TLDS})(?![\w-])"
 )
 
 RESIDUAL_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
@@ -4079,8 +4403,10 @@ RESIDUAL_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("street", _RESIDUAL_STREET_RE),
     ("street", _RESIDUAL_SHORT_SUFFIX_STREET_RE),
     ("city-line", _RESIDUAL_CITY_LINE_RE),
+    ("city-line", _RESIDUAL_LINE_TAIL_RE),
     ("box", _RESIDUAL_BOX_RE),
     ("email", _RESIDUAL_EMAIL_RE),
+    ("email", _RESIDUAL_LABELLED_EMAIL_RE),
 )
 """The residual detector's shapes, by name — what a census may count by."""
 
@@ -4144,32 +4470,31 @@ def _merged_spans(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 
 
 def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """The "City, State ZIP" lines below a line ending on one of ``spans``.
+    """The "City, State ZIP" lines below a line holding one of ``spans``.
 
     ``spans`` are the withheld street addresses and boxes. A mailing block's
     second line carries the filer's city and ZIP code, and is withheld with the
-    line above it where that line ends on one of them (punctuation or a compass
-    quadrant may follow it). Where the block sets its unit on a line of its own
-    between the two (`_UNIT_LINE_RE`), the unit line and the city line below it
-    are both withheld. A double-spaced filing sets blank lines between the
-    lines of its block, so "the line above" is the nearest line that is not
-    blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines up; a line
-    of anything else between the two ends the block, a page break's form feed
-    included, and a unit line reading `No. 12` is one only with no blank line
-    on either side of it, since a caption's docket number is set that way.
-    Each is withheld as a span of its own, so the block's lines each keep a
-    placeholder rather than one spanning the line break. A city line under
-    anything else is left alone, since the Court's own address line is set the
-    same way with no street line above it; under a court or clerk street
-    address it is withheld like any other.
+    line above it where one of them ends on that line, whatever the line goes
+    on to after it: punctuation, a compass quadrant, or the stray characters a
+    scan sets behind a street address. Where the block sets its unit on a line
+    of its own between the two (`_UNIT_LINE_RE`), the unit line and the city
+    line below it are both withheld. A double-spaced filing sets blank lines
+    between the lines of its block, so "the line above" is the nearest line
+    that is not blank, no more than `MAILING_BLOCK_BLANK_LINES` blank lines
+    up; a line of anything else between the two ends the block, a page break's
+    form feed included, and a unit line reading `No. 12` is one only with no
+    blank line on either side of it, since a caption's docket number is set
+    that way. Each is withheld as a span of its own, so the block's lines each
+    keep a placeholder rather than one spanning the line break. A city line
+    under anything else is left alone, since the Court's own address line is
+    set the same way with no street line above it; under a court or clerk
+    street address it is withheld like any other, and so is one under a
+    sentence that names a street address and runs on to the end of its line.
     """
     found: list[tuple[int, int]] = []
 
-    def ends_on_withheld(line_start: int, line_end: int) -> bool:
-        return any(
-            line_start < end <= line_end and _STREET_LINE_TAIL_RE.match(text, end, line_end)
-            for _, end in spans
-        )
+    def holds_withheld(line_start: int, line_end: int) -> bool:
+        return any(line_start < end <= line_end for _, end in spans)
 
     def trimmed(line_start: int, line_end: int) -> tuple[int, int]:
         # A line's leading and trailing blanks stay, as a shape match's do.
@@ -4194,16 +4519,33 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
         above = line_above(line_start)
         if above is None:
             continue
-        if ends_on_withheld(*above):
+        if holds_withheld(*above):
             found.append(trimmed(line_start, line_start + len(match.group())))
         elif _UNIT_LINE_RE.match(text, *above):
             street = line_above(above[0])
-            if street is None or not ends_on_withheld(*street):
+            if street is None or not holds_withheld(*street):
                 continue
             adjacent = street[1] == above[0] - 1 and above[1] == line_start - 1
             if adjacent or not _NUMBER_UNIT_LINE_RE.match(text, *above):
                 found.append(trimmed(*above))
                 found.append(trimmed(line_start, line_start + len(match.group())))
+    return found
+
+
+def _address_tail_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The rest of an address written on one line, behind each of ``spans``.
+
+    ``spans`` are the withheld street addresses and boxes. Where the filing
+    sets the whole address on one line, what follows the street on that line
+    (an optional unit, then the city, state and ZIP code: `_ADDRESS_TAIL_RE`)
+    is withheld with it. Each is returned as one span from the street's start
+    to the ZIP code's end, so the line keeps a single placeholder.
+    """
+    found: list[tuple[int, int]] = []
+    for start, end in spans:
+        tail = _ADDRESS_TAIL_RE.match(text, end)
+        if tail is not None:
+            found.append((start, tail.end()))
     return found
 
 
@@ -4236,11 +4578,15 @@ def scrub_contact_details(
     readings a scan makes, and the blank-separated spelling where a label or a
     line of its own says what it is), a post-office box, and a street address
     (house number, name, street type, and any unit after it), with the "City,
-    State ZIP" line below a line ending on a withheld street address or
-    box, or below a unit line (`Suite 12`) below one, which is then
+    State ZIP" line below a line holding a withheld street address or
+    box (whatever the line goes on to behind it), or below a unit line
+    (`Suite 12`) below one, which is then
     withheld too, each read directly below or past the one or two blank lines
     of a double-spaced block — each withheld as a span of its own, so each
-    line keeps its placeholder.
+    line keeps its placeholder. Where the address is written on one line, the
+    rest of it behind the withheld street address or box (an optional unit,
+    then the city, state and ZIP code) is withheld in the same span
+    (`_address_tail_spans`).
     Nothing else is a target — a
     docket number, a date, a pin cite and a reporter citation all lack the
     shapes above, which is why the patterns are anchored on what a contact
@@ -4277,15 +4623,27 @@ def scrub_contact_details(
     a city line more than `MAILING_BLOCK_BLANK_LINES` blank lines below a
     withheld street address or box;
     a city line below a withheld one with a word after its ZIP code or its
-    city in lower case, which the residual detector counts, and one whose
+    city in lower case, and the city, state and ZIP code behind a withheld
+    detail on the same line where words stand between the two, the city is
+    in lower case or the detail is a telephone number or an email, each of
+    which the residual detector counts; a one-line address whose street is
+    set in capitals past the opening, which it counts as a street where the
+    line opens on it; one whose street ends on `Dr`, `Ct` or `Pl`, whose
+    state is two capitals that are no postal code or a code in lower case,
+    or whose ZIP code the line break took, none of which it
+    counts; a city line whose
     state code is in lower case or whose `+4` is set off by a blank alone,
     which it does not;
     and an incarcerated filer's register number beside an institution name,
     which has no shape at all. The value-keyed pass
     closes the first two for the values the docket serves, and only those: a
-    spelling that drops or substitutes a character of a value is still missed,
-    as is a detail the docket does not carry. The scrub narrows what reaches the
-    ledger; it does not make a filing anonymous.
+    spelling that drops or substitutes a character of a value is still missed
+    (save an email's `@` read as a blank, which it reads for a value long
+    enough to be specific; with no such value the detector counts that
+    spelling behind an email label and its colon alone, and an `@` dropped
+    with no blank left, set as a line break or another mark, or spelled
+    `at`, is read by neither), as is a detail the docket does not carry. The
+    scrub narrows what reaches the ledger; it does not make a filing anonymous.
 
     Where the shape pass ran, ``residuals`` counts what the looser residual
     detector (:func:`contact_residuals`) still finds on the scrubbed text's
@@ -4296,6 +4654,9 @@ def scrub_contact_details(
     """
     keyed = [(v, p) for v, p in ((v, _value_pattern(v)) for v in values) if p is not None]
     patterns = [p for _, p in keyed]
+    # An email value's blank-for-`@` spelling, matched beside the value's own
+    # pattern so the two can only add to each other.
+    patterns += [p for p in (_blank_at_email_pattern(v) for v, _ in keyed) if p is not None]
     # The patterns whose match is a street line a city line can sit below: the
     # street and box shapes, and every value that is neither an email nor a
     # run of telephone digits (a number with a lettered extension counts, which
@@ -4319,7 +4680,9 @@ def scrub_contact_details(
     ]
     withheld = [span for _, span in matched]
     if shape:
-        withheld += _city_line_spans(text, [span for p, span in matched if p in addresses])
+        streets = [span for p, span in matched if p in addresses]
+        withheld += _city_line_spans(text, streets)
+        withheld += _address_tail_spans(text, streets)
     spans = _merged_spans(withheld)
     parts: list[str] = []
     cursor = 0
@@ -5159,6 +5522,7 @@ def combined_set_key(refs: Sequence[DocumentRef]) -> str:
 _COMBINED_HEADINGS: Mapping[str, str] = {
     KIND_BRIEF_IN_OPPOSITION: "Brief in opposition",
     KIND_CERT_REPLY: "Reply of petitioner",
+    KIND_BRIEF_IN_SUPPORT: "Brief of respondent in support",
     KIND_SUPPLEMENTAL_BRIEF: "Supplemental brief",
     KIND_PARTY_LETTER: "Letter",
 }
@@ -5359,7 +5723,8 @@ def _combine_documents(
     of that kind. Written for the opposition and read as such below. The
     petitioner's cert-stage replies (``cert-reply``) are combined on the same
     terms throughout, dating included, except that their losses are recorded
-    per document alone; ``supplemental-brief`` and ``party-letter`` are
+    per document alone, and so are the respondents' briefs in support
+    (``brief-in-support``); ``supplemental-brief`` and ``party-letter`` are
     combined the same way, with the two differences stated at the end.
 
     A petition with several respondents draws a BIO from each; they are stored
@@ -5565,8 +5930,9 @@ def fetch_case_documents(
             FETCH_LOSS_NOT_SELECTED,
             case_id,
             _NOT_SELECTED_KIND,
-            "no case-opening, application, opposition, reply, invited-brief, merits,"
-            " supplemental-brief or letter entry carried a document link",
+            "no case-opening, application, opposition, reply, brief-in-support,"
+            " invited-brief, merits, supplemental-brief or letter entry carried a"
+            " document link",
         )
         return []
     documents: list[corpus.CaseDocument] = []
@@ -5932,6 +6298,7 @@ FETCHED_DOCUMENT_KINDS: tuple[str, ...] = (
     KIND_BRIEF_IN_OPPOSITION,
     KIND_CERT_REPLY,
     KIND_SG_INVITED_BRIEF,
+    KIND_BRIEF_IN_SUPPORT,
     KIND_MERITS_BRIEF_PETITIONER,
     KIND_MERITS_BRIEF_RESPONDENT,
     KIND_MERITS_REPLY_PETITIONER,
@@ -5985,6 +6352,8 @@ FETCHED_DOCUMENT_KINDS: tuple[str, ...] = (
 # the case — and share the opposition's asymmetry, as a `cert-reply` row of
 # several replies does: a multi-filing row's headings
 # are text, so a row of scans reads as covered, and nothing here sizes that.
+# A `brief-in-support` row exists only where a respondent filed a cert-stage
+# brief supporting the petition, and shares that asymmetry.
 TEXT_COVERAGE_KINDS: tuple[str, ...] = (*FETCHED_DOCUMENT_KINDS, KIND_QUESTIONS_PRESENTED)
 
 # One sentence per kind, written into every row of a cell's `documents.json`
@@ -6049,6 +6418,12 @@ KIND_DESCRIPTIONS: Mapping[str, str] = {
         "A petitioner that replies more than once has "
         "every reply here in docket order, each under a '=== <docket entry> ===' header. "
         + _COMBINED_CUT_DESCRIPTION
+    ),
+    KIND_BRIEF_IN_SUPPORT: (
+        "Every respondent's cert-stage brief in support of the petition: the brief of a "
+        "respondent that agrees the Court should grant review, the Solicitor General's "
+        "for federal respondents among them, combined in docket order, each under a "
+        "'=== <docket entry> ===' header where there is more than one. " + _COMBINED_CUT_DESCRIPTION
     ),
     KIND_SG_INVITED_BRIEF: (
         "The brief of the United States as amicus curiae, filed by the Solicitor General "

@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.6,
+    "notes": "Title VI hostile-environment pleading standard and its First Amendment limit for campus antisemitism claims: a nationally salient, recurring question with eight cert-stage amicus briefs (including sitting Senators), a called-for response and five relists. Tempered by the outcome: a pleading-stage affirmance with an unchallenged alternative ground, denied without any noted dissent or statement, leaving no national rule."
+  },
+  "brier_score": 0.09,
+  "brier_skill_score": 0.28361553050775834,
+  "case_id": "scotus/73514289",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": 0.035630864197530865
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.07,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.5,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.035630864197530865,
+    "total": 0.035630864197530865
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:16:38.270776Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-10-13 (snapshot 2026-10-13, three distributions); the petition was denied 2026-12-07. Nothing in the log or prose shows this petition's disposition surfacing: no retrieved_doc_date on or after resolution, no query for the case's later docket. All calls captured (coverage 1.0): prompt, snapshot, provisioned briefs, statpack, schema reads. One shell call listed another case's prediction.json of its own as a format template \u2014 not material about this petition. No web or MCP calls.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.6,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, 2026-12-07. The denial is unexplained, so the stated reason is not settled by the record.",
+        "claim": "More likely denied than granted (P(grant) about 0.30), because the First Circuit rested on an independent alternative ground the questions presented do not challenge.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributions for the 11/6, 11/13 and 12/4 conferences; distribution_count 6. The further-relist call held; which explanation lay behind the relists is not shown by the record.",
+        "claim": "At least one further distribution after the 10/16 conference (about 55%), the relists looking more like a separate writing in preparation or a Justice holding out for a grant than a quick resolution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null; no invitation on the docket.",
+        "claim": "A CVSG is unlikely (about 6%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; the Dec 07 2026 docket entry reads only 'Petition DENIED.' The document put this at 50%, so it was a lean rather than a commitment.",
+        "claim": "On denial, a dissent from or statement respecting denial is about a coin flip, the twice-relisted no-CVSG pattern being the classic signature of a writing in progress; likeliest authors Thomas, Alito and/or Gorsuch.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261013T174813Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:16:38.270776Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

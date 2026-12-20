@@ -1,0 +1,132 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.01,
+    "notes": "Pro se emergency stay application seeking relief from a Colorado Supreme Court order closing an ancillary C.A.R. 52 proceeding tied to a $46,220.60 private attorney-fee award and $58,278.25 supersedeas bond; resolved eight days after submission by a single-Justice chambers denial as moot with no response, referral, amicus participation, opinion, or broader legal or institutional impact."
+  },
+  "brier_score": null,
+  "brier_skill_score": null,
+  "case_id": "scotus/9526000795",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "mask_reason": "dismissed-moot",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0004,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0015,
+          "Jackson": 0.0005,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.0006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": null,
+    "lift": null,
+    "total": null
+  },
+  "correct": null,
+  "created_at": "2026-12-10T15:56:03.191166Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-12-05 (run 20261205T141636Z), four days before the 2026-12-09 denial-as-moot order. Harness-captured retrieval_log.json shows only staged record reads, statpack queries, corpus lookups of Hollingsworth (558 U.S. 183) and related SCOTUS dockets 25-27 and 26-480 (the latter still unresolved on 2026-12-05), and CourtListener lookups of Hollingsworth v. Perry (2010). No post-resolution or own-outcome material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.62,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot 2026-12-09.json records a one-line chambers entry by Justice Gorsuch alone on December 9, 2026 (eight days after submission), and outcome.json records actual_disposition 'denied' with writing_roles null and votes empty.",
+        "claim": "Justice Gorsuch will dispose of the application himself in a short order within roughly two weeks of the December 1, 2026 submission, denying relief with no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-09.json records 'Application (26A795) denied as moot by Justice Gorsuch' and outcome.json records interim_reading 'dismissed-moot', showing the application was denied as moot rather than on live stay-factor merits.",
+        "claim": "The denial will rest on the stay request's remedial mismatch and lack of irreparable harm from fee collection during review, rather than threshold mootness.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested as false, and 2026-12-09.json contains no response request or respondent filing.",
+        "claim": "Justice Gorsuch will decide on the papers already filed without calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court as false, and 2026-12-09.json shows single-Justice disposition by Justice Gorsuch.",
+        "claim": "Justice Gorsuch will not refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs as 0, and 2026-12-09.json shows no amicus filings.",
+        "claim": "Zero additional amicus briefs will be filed prior to disposition.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T141636Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:56:03.191166Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

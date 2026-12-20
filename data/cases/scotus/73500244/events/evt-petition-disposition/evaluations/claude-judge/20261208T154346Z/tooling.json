@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500244",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The case-level snapshot's docket entries settled the relist path and the statement on denial.",
+    "retrieval_log.json result_capture markers made the forward leakage check quick."
+  ],
+  "gaps": [
+    "The statement respecting denial is not staged, so forecasts about what a writing would say could not be checked."
+  ],
+  "notes": "Candidates' base-rate figures were consistent with their frozen cert_anchor, so no statpack-at rebuild was run. A case-level summaries/2026-12-07.md was read for the outcome description; it names a model in its frontmatter but no predictor."
+}

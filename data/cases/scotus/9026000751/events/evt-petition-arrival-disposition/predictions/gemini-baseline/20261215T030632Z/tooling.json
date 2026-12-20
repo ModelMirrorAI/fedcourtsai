@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000751",
+  "run_id": "20261215T030632Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, read_document)"
+  ],
+  "helpful": [
+    "fedcourts query --docket-number surfaced petitioner's prior SCOTUS petition (No. 25-1374, scotus/73500276) presenting the identical Rule 4(i)(1)(A)(ii) service dispute, denied on its first conference on 2026-10-05",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md",
+    "Complete untruncated petition, appendix, and Fifth Circuit opinion in record/documents/",
+    "CourtListener MCP retrieved the prior Fifth Circuit opinion in No. 25-10921 (opinion 11261363) and the two 2026 SCOTUS decisions cited in the petition (No. 24-808 and No. 25-767)"
+  ],
+  "gaps": [
+    "A statpack cut splitting paid cert petitions by pro se vs. bar-counseled petitioner status within the baseline salience band would sharpen arrival-moment calibration on paid pro se filings"
+  ],
+  "notes": "All provisioned files were complete, non-empty, and untruncated."
+}

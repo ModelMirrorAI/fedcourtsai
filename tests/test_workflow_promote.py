@@ -165,7 +165,7 @@ def test_the_contexts_stage_stays_out_of_the_automated_gates() -> None:
     `all` — or into either automated call site — would turn a 403 on an advisory
     fact into a blocked promotion, so it stays the maintainer's to run. The
     `contexts_due` verdict is not this stage: it reads git alone, needs no
-    token, and is in `all` on purpose, to say which promotions owe it."""
+    token, and is in `all` on purpose, to say what an optional run would read."""
     script = GATE_SCRIPT.read_text()
     assert "contexts)" in script, "the stage exists"
     all_stage = script.split("  all)", 1)[1].split(";;", 1)[0]

@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.76,
+    "notes": "Part of the nationally prominent Alabama VRA Section 2 redistricting litigation (Milligan/Singleton/Caster) testing post-Callais standards on its third trip to the Court and drawing a detached dissent from Justice Jackson, tempered by Caster's auxiliary single-judge preliminary-injunction posture bounded to the 2026 election and its procedural Munsingwear mootness disposition while the permanent-injunction remand remains pending below."
+  },
+  "brier_score": 0.09000000000000002,
+  "brier_skill_score": 0.7879974230165725,
+  "case_id": "scotus/9026000116",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.34699103713188223,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.7,
+        "score": 0.3364207055860947
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.7,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 1,
+        "probability": 0.9,
+        "score": 0.41613868797903947
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.17,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.055,
+          "Barrett": 0.025,
+          "Gorsuch": 0.035,
+          "Jackson": 0.26,
+          "Kagan": 0.18,
+          "Kavanaugh": 0.035,
+          "Roberts": 0.025,
+          "Sotomayor": 0.34,
+          "Thomas": 0.07
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.7525593935651342,
+    "total": 0.7525593935651342
+  },
+  "correct": 0,
+  "created_at": "2026-12-17T17:12:51.198792Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-09, 37 days before the 2026-12-16 resolution. 32 of 34 logged calls carry result_capture: captured (coverage 0.941); the 2 unobserved provider-side web-search queries sought pre-cutoff stay-opinion citations ('Allen v. Milligan' June 2026 / '608 U.S. 511') and 'Alexander v. South Carolina State Conference of the NAACP', and no call touched data/qp-topics/ or target-case post-snapshot material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.55,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court granted certiorari before judgment and disposed of the case in the cert order, but did not summarily reverse on the merits; instead it vacated the judgment and remanded to the Eleventh Circuit with instructions to dismiss the appeal as moot under Munsingwear (actual_disposition: gvr, disposition_basis: mootness).",
+        "claim": "The Court will most likely grant the petition and summarily reverse the renewed preliminary injunction in the cert order alongside Milligan and Singleton (45% modal outcome; 90% conditional summary disposition), with vacatur and remand (including mootness-based vacatur) as the secondary grant route.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Exactly two additional distributions occurred (Nov 30 for the 12/4/2026 conference and Dec 7 for the 12/11/2026 conference, bringing distribution_count from 3 to 5) before the December 16, 2026 disposition, and no CVSG issued (cvsg_date: null).",
+        "claim": "Expect one or two additional conference distributions beyond the three on the November 9 snapshot (70% probability of at least one more) followed by disposition within weeks, and no Call for the Views of the Solicitor General (1%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 order issued no merits per curiam under Callais or Gingles; it disposed of the petition in an unreasoned Munsingwear mootness vacatur-and-remand order without reaching the VRA or Fourteenth Amendment merits.",
+        "claim": "On the modal summary-reversal branch, the Court will issue a short per curiam opinion (likely centered on Milligan and Singleton with Caster riding alongside) enforcing Callais, legislative good-faith presumption, and race-versus-party separation under Gingles.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The December 16, 2026 vacatur order carried a public detached dissenting opinion by Justice Jackson ('Justice Jackson, dissenting. (Detached Opinion)').",
+        "claim": "A summary disposition disturbing the injunction is appreciably more likely to draw a public dissent from Justice Sotomayor or Justice Jackson than a denial is to draw a dissent from denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:12:51.198792Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

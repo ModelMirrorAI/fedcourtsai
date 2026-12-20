@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000492",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged petition/appendix text and the decided-docket snapshot made it possible to check candidates' factual assertions (dates, counsel, citations, paragraph cites) by grep."
+  ],
+  "gaps": [
+    "The candidates' own input snapshot (2026-11-18) is not staged, so docket facts were checked against the 2026-12-07 snapshot; fine here since the earlier entries are unchanged history."
+  ],
+  "notes": "Straightforward cert denial cell; no corpus or web lookups were needed."
+}

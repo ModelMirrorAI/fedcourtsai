@@ -1,0 +1,5 @@
+The Court will likely grant Simplot’s petition and hear it together with the Interior Department’s petition in No. 26-96. Each petition has been distributed twice, first for December 4 and then for December 11. I expect one more distribution, likely in January, to allow time for Congress to act on the proposed ratification of the exchange. I expect no invitation to the Solicitor General, who has already sought review for Interior.
+
+On plenary review, I expect the Court to frame the question around Fort Hall. Does the 1976 Federal Land Policy and Management Act authorize the Bureau of Land Management to exchange these ceded lands despite the disposal methods specified in the 1900 Act? That formulation leaves the appraisal and environmental review issues for the lower courts.
+
+Full briefing and argument are the likeliest route on a grant. If Congress ratifies the exchange and thereby ends the dispute, the Solicitor General’s request to vacate the judgment and remand becomes the likeliest route instead. If the Court denies Simplot’s petition, I expect no noted dissent or separate statement.

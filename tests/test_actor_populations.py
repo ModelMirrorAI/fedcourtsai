@@ -20,6 +20,7 @@ from fedcourtsai.prediction_slices import (
     Population,
     routing_population,
 )
+from fedcourtsai.pricing import DEFAULT_MODELS
 from fedcourtsai.registry import (
     enabled_evaluators,
     enabled_predictors,
@@ -157,6 +158,43 @@ def test_the_committed_slice_predictors_forecast_a_slice_docket() -> None:
 
     assert {r["predictor_id"] for r in cells if r["court"] == "cand"} == set(SLICE_PREDICTORS)
     assert {r["predictor_id"] for r in cells if r["court"] == "scotus"}.isdisjoint(SLICE_PREDICTORS)
+
+
+def test_a_slice_actor_that_pins_a_model_runs_it_rather_than_the_engine_default(
+    tmp_path: Path,
+) -> None:
+    """A registry ``model`` is what the matrix resolves into the cell.
+
+    It comes ahead of the engine default and is a digest input, which is what
+    lets one population's actors hold an earlier model, and the label that
+    blessed it, while the engine default moves for the other population's.
+    No committed actor pins one; the slice's actors run the engine defaults.
+    """
+    pinned = [p.id for p in load_predictors(PREDICTORS) if p.model is not None]
+    pinned += [e.id for e in load_evaluators(EVALUATORS) if e.model is not None]
+    assert pinned == []
+    predictors = _with_slice_actor(tmp_path, PREDICTORS, "predictors")
+    data = yaml.safe_load(predictors.read_text())
+    data["predictors"][-1].update(engine="codex", model="gpt-6.2-astra")
+    predictors.write_text(yaml.safe_dump(data))
+    cases = [CaseRequest("cand", 77, ("evt-a",)), CaseRequest("scotus", 1, ("evt-b",))]
+
+    cells = predict_matrix(predictors, cases, "RID", slices=SLICE)["include"]
+
+    models = {r["predictor_id"]: r["model"] for r in cells}
+    assert models["slice-actor"] == "gpt-6.2-astra" != DEFAULT_MODELS["codex"]
+    assert models["codex-baseline"] == DEFAULT_MODELS["codex"]
+
+    evaluators = _with_slice_actor(tmp_path, EVALUATORS, "evaluators")
+    data = yaml.safe_load(evaluators.read_text())
+    data["evaluators"][-1].update(engine="codex", model="gpt-6.2-astra")
+    evaluators.write_text(yaml.safe_dump(data))
+
+    graded = evaluate_matrix(evaluators, cases, "RID", slices=SLICE)["include"]
+
+    judges = {r["evaluator_id"]: r["model"] for r in graded}
+    assert judges["slice-actor"] == "gpt-6.2-astra"
+    assert judges["codex-judge"] == DEFAULT_MODELS["codex"]
 
 
 def test_a_request_may_not_narrow_a_docket_to_another_populations_predictor(

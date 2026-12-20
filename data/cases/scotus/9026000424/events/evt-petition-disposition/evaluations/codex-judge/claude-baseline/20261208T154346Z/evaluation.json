@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.25,
+    "notes": "The sale affected purchasers in the Belize receivership. A ruling on process for nonparty owners could have mattered in other federal receiverships. The unpublished decision turned on Boddie\u2019s own attempts to participate, and the denial left the scope of FTC remedies undecided."
+  },
+  "brier_score": 0.000144,
+  "brier_skill_score": 0.9461873337544432,
+  "case_id": "scotus/9026000424",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": 0.002545342200949672
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.001,
+          "Gorsuch": 0.005,
+          "Jackson": 0.003,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.002545342200949672,
+    "total": 0.002545342200949672
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:58:40.989433Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The November 16 forward log captures reads of the November snapshot, lower-court materials and the statpack, plus broad corpus queries for other dispositions. The successful query selected recent grants. The rationale treats the December 4 conference as upcoming and shows no knowledge of this petition\u2019s December 7 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket schedules the petition for December 4 and records the denial on December 7.",
+        "claim": "Denial will most likely appear on the December 7 order list after the December 4 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The sole distribution is followed immediately by the denial entry. No response request appears.",
+        "claim": "The first conference will suffice, with no further distribution or call for a response expected.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "There is no invitation on the docket and the outcome\u2019s CVSG date is null.",
+        "claim": "The Court will not invite the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial left no grant specifying a question or a route to decision.",
+        "claim": "Any grant would be confined to the nonparty appeal or intervention issue, with a cert-order remand about as likely as argument.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The docket entry is an unattributed \u201cPetition DENIED.\u201d The outcome records no noted dissent.",
+        "claim": "The denial will be unsigned and carry no noted dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261116T143731Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:58:40.989433Z"
+  },
+  "reasoning_quality": 0.81,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

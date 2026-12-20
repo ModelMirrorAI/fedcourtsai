@@ -1,0 +1,14 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000029",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-petition-disposition",
+      "message": "gemini-baseline describes an October 9 response waiver and an October 28 distribution for November 13. The resolved docket shows an August 19 distribution, a September 1 response request, and a November 17 redistribution for December 4. This conflicts with a central premise of the candidate\u2019s rationale. Its October 30 snapshot read has outcome-only capture, so the record here cannot distinguish an input discrepancy from a misreading.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z"
+}

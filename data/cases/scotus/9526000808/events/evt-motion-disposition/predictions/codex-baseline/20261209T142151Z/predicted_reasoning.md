@@ -1,0 +1,3 @@
+I expect Justice Kagan to deny the stay on her own in a short order, within roughly two weeks of the November 30 submission. The Washington ruling closed Huffman’s attempt to compel the trial judge to act. A pause of that ruling would leave the child’s placement and the North Carolina contact restriction in place. Granting the requested change in custody would require the Court to resolve disputed facts while state proceedings continue.
+
+At submission there had been no call for a response, no referral to the full Court, and no amicus briefs. I expect no response request, no referral, and zero additional amicus briefs before disposition. The denial will likely carry no written explanation or separate opinion.

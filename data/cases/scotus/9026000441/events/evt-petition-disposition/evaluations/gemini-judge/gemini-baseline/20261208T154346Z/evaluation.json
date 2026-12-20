@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v7",
+  "base_rate_statpack_digest": "sha256:12982c9a25e7998d76e1aafb22b3a4e1058f56190eb0966126deae0fd1c3c54d",
+  "big_case": {
+    "evaluator_score": 0.16,
+    "notes": "Low-salience federal criminal statutory petition challenging whether FECA medical benefits qualify as a 'health care benefit program' under 18 U.S.C. 24(b) alongside an abstract rule-of-lenity question, arising from an unpublished Fifth Circuit per curiam affirmance with an alternative private-insurer (BCBS) conspiracy object, zero amicus briefs, an SG response waiver, and a silent first-conference denial."
+  },
+  "brier_score": 6.4e-05,
+  "brier_skill_score": 0.9758817194474764,
+  "case_id": "scotus/9026000441",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.008,
+        "score": 0.0026253422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.006,
+          "Jackson": 0.0015,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.002,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026253422009496724,
+    "total": 0.0026253422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:08:59.230392Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed 2026-11-07 (30 days before the 2026-12-07 cert denial). Captured CourtListener MCP calls (latest retrieved_doc_date 2025-07-02) and outcome-only local/corpus CLI calls queried only pre-decision record files, statpack, prior 18 U.S.C. 24(b) case law, and the still-open 26-441 row; no outcome material or data/qp-topics/ paths were accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied' (actual_granted 0) with resolved_at '2026-12-07', and snapshot 2026-12-07.json shows 'Dec 07 2026: Petition DENIED.' with no call for a response.",
+        "claim": "The Court will deny certiorari on the order list immediately following the December 4, 2026 Conference without requesting a response from the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1, and snapshot 2026-12-07.json shows only the single November 4, 2026 distribution entry.",
+        "claim": "The petition will not be relisted or redistributed after the December 4, 2026 Conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshot 2026-12-07.json contains no CVSG entry.",
+        "claim": "No CVSG will issue because the United States is already the respondent represented by the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, votes = [], and writing_roles = null; snapshot 2026-12-07.json records a bare 'Petition DENIED.' entry.",
+        "claim": "The denial order will issue without any dissent or separate statement respecting denial despite Question Presented III's rule-of-lenity framing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, so conditional grant selection, plenary-versus-summary route, and merits holdings were never tested.",
+        "claim": "Conditional on a grant, the Court would take Question Presented I (likely alongside Question Presented II, dropping Question Presented III) via plenary review rather than summary disposition and affirm or leave the conviction undisturbed.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261107T010601Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:08:59.230392Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051512996760685784,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

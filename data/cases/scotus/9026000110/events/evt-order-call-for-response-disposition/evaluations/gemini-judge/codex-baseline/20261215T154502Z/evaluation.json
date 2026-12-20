@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.28,
+    "notes": "Recurring Fifth Amendment takings-ripeness and administrative-futility questions against the backdrop of New York City's Rent Stabilization Law, backed by five institutional cert-stage amicus briefs and a call for a response, lift this above routine error-correction petitions. However, the First Department's unchallenged alternative merits holding under Lucas and Penn Central, severe preservation gaps on both questions presented, weak building-specific facts, and the Court's clean denial without relist, CVSG, or separate statement confirm modest actual doctrinal and public significance."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.381266624555678,
+  "case_id": "scotus/9026000110",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011713203319211512
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.99,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.28,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.075,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.009,
+          "Barrett": 0.002,
+          "Gorsuch": 0.015,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.002,
+          "Thomas": 0.042
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011713203319211512,
+    "total": -0.011713203319211512
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:31:25.696539Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-19 while the petition was genuinely open (certiorari was denied nearly four weeks later on 2026-12-14). The harness-captured retrieval_log.json shows local reads of provisioned filings and statpack, corpus queries on historical takings petitions (Pakdel, 74 Pinehurst, 335-7 LLC), and CourtListener lookups of prior opinions, with no post-resolution or outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and noted_dissent_from_denial = false; the 2026-12-14 docket snapshot shows a plain 'Petition DENIED.' order with no separate statement or dissent.",
+        "claim": "The Court will deny Tedford's petition for certiorari without a noted dissent or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "After an extension to November 10, City and State BIOs were filed November 10 and petitioner's reply November 24; the petition was distributed once more on November 25 for the December 11 conference (distribution_count = 2), no CVSG issued (cvsg_date = null), and cert was denied December 14 off that first post-BIO conference.",
+        "claim": "There will be one additional distribution after the brief in opposition arrives and a denial off the first post-response conference, with no invitation to the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No post-BIO relist occurred (total distributions = 2) and neither Justice Thomas nor any other Justice wrote separately on the denial.",
+        "claim": "An extra relist is only a minority possibility and Justice Thomas is unlikely to write separately because Tedford's dispute concerns economic loss under rent caps rather than physical eviction restrictions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so the conditional grant scope and plenary-versus-summary route were never tested by the record.",
+        "claim": "If the Court instead grants review, it is more likely to take or reframe Question 2 on regulatory-takings ripeness and set the case for full briefing and argument rather than issue a summary order.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261119T141840Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:31:25.696539Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

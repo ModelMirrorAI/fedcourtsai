@@ -1,0 +1,132 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "The fee award and bond had concrete financial consequences for Brannberg. The application sought to suspend one Colorado order in her dispute with the fee creditor. The mootness order established no rule for other litigants or charter schools."
+  },
+  "brier_score": null,
+  "brier_skill_score": null,
+  "case_id": "scotus/9526000795",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "mask_reason": "dismissed-moot",
+        "outcome": null,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": null,
+    "lift": null,
+    "total": null
+  },
+  "correct": null,
+  "created_at": "2026-12-10T15:49:58.510200Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 5 forward transcript records call outcomes only for all 69 calls. Its queries target the arrival papers, prior petitions, the separate No. 26-480 and examples selected by disposition. The December 4 conference on No. 26-480 was also mentioned in the application. The queries and prose show no use of the December 9 order in this case.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The order names Gorsuch as the deciding Justice and the outcome records no referral. The entry gives no separate recusal ruling.",
+        "claim": "Despite the recusal request and the cover addressed to Thomas, Gorsuch would retain the application and act alone.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records response_requested as false and amicus_briefs as zero through disposition.",
+        "claim": "Chambers would decide the matter without a response request or any amicus filing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The lone December 9 disposition falls eight days after submission. The snapshot lists no accompanying writing.",
+        "claim": "Gorsuch would issue a one-line denial within roughly two to ten days of submission, with no separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Gorsuch gave mootness as the reason for denial and did not reach the recusal theory or the prospects for review.",
+        "claim": "The expected denial would turn on the lack of a fair prospect of certiorari or reversal, including the weakness of the recusal theory.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "No interim relief issued. The docket provides no test of the proposed ground for a grant.",
+        "claim": "If interim relief issued, it would be a narrow temporary or administrative stay concerning collection pending a check of the recusal issue.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261205T141636Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:49:58.510200Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

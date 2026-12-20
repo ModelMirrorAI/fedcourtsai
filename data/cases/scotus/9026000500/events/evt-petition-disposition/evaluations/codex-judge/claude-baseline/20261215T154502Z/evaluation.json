@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.026859903381642514,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v10",
+  "base_rate_statpack_digest": "sha256:76409158d6699efccd41f2a12dc63b157ef05e500bece67d03a42949643cfa5e",
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "When a teacher\u2019s disciplinary referrals give a school district notice of harassment matters beyond Hudson\u2019s classroom, including to employers that maintain separate incident and harassment reporting systems. The unpublished decision turned on what these referrals communicated in this school. The denial leaves that ruling in place without establishing a national notice rule."
+  },
+  "brier_score": 4.9000000000000005e-05,
+  "brier_skill_score": 0.9817272248289709,
+  "case_id": "scotus/9026000500",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05183431952662722,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.007,
+        "score": 0.0026377966807884876
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.005,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.005,
+          "Thomas": 0.004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026377966807884876,
+    "total": 0.0026377966807884876
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:55:00.760556Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 3 forward log captured all nine calls. It shows reads of the November waiver and conference setting in the provisioned record and general corpus queries for other grants and denials. The reasoning treats December 14 prospectively as the expected order date. Hudson\u2019s own denial first appears on the docket on December 14.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The November 24 entry set the petition for December 11. The next docket entry, dated December 14, reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court will deny certiorari at the December 11 conference, with the denial appearing on the next order list, expected December 14.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records one distribution in total, the same count the candidate had on December 3.",
+        "claim": "The Court will dispose of the petition on its first distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no CVSG date. The docket goes directly from distribution to denial.",
+        "claim": "The Court will proceed without calling for the Solicitor General\u2019s views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denial ended the petition without a grant order, a reformulated question or a merits proceeding.",
+        "claim": "If the Court takes the case, it will narrow the question to employer notice, with summary vacatur about as likely as plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The complete denial entry records only \u201cPetition DENIED.\u201d The outcome explicitly records no noted dissent.",
+        "claim": "No Justice will publish a dissent from or statement respecting denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261203T142436Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:55:00.760556Z"
+  },
+  "reasoning_quality": 0.79,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

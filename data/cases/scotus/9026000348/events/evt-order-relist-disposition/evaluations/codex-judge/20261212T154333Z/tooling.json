@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Staged docket, briefs and blinded retrieval logs",
+    "Committed statpack",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The December 11 docket entry names both petitions and gives the terms of consolidation. The opposition and reply document the competing requests."
+  ]
+}

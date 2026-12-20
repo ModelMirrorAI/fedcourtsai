@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/9026000170",
+  "gaps": [
+    "The staged record does not carry the snapshot each candidate was given, so whether a docket entry (here the VLSI amicus line, later marked not accepted) read differently at prediction time cannot be checked"
+  ],
+  "helpful": [
+    "statpack-at made it quick to confirm which band figure (risk-set vs terminal) each candidate anchored on",
+    "the combined brief-in-opposition document let the forecast of the government's position be checked against the staged record"
+  ],
+  "notes": "Statpack build was resolved from gemini-baseline's directory only; the three candidates share one prediction run id.",
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "fedcourts statpack-at",
+    "shell file reads"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

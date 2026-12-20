@@ -130,8 +130,12 @@ the output directory you will write to.
    live cert petition typically `questions-presented.txt` (the petition's QP
    section), `petition.txt`, `brief-in-opposition.txt`, and where filed
    `appendix.txt` (an appendix filed under its own link), `cert-reply.txt`
-   (the petitioner's reply to the opposition) and `sg-invited-brief.txt` (the
-   Solicitor General's brief, once invited), `supplemental-brief.txt` (every
+   (the petitioner's reply to the opposition, every reply where it filed more
+   than one), `brief-in-support.txt` (every respondent's brief in support of
+   the petition, combined: a respondent that agrees the Court should grant
+   review, the Solicitor General for federal respondents among them) and
+   `sg-invited-brief.txt` (the Solicitor General's brief as amicus curiae,
+   once invited), `supplemental-brief.txt` (every
    party's supplemental brief while the petition is pending, combined) and
    `party-letter.txt` (the parties' letters to the Clerk bearing on the case
    while it is pending — mootness, settlement, withdrawal, an intervening
@@ -200,19 +204,30 @@ the output directory you will write to.
    own snapshot's date where you have none. After those links, the same
    directory can also hold, cut the same way, a docket that shares an amicus
    brief the Court marks `VIDED` with this one: the same filer's brief, filed
-   the same day, entered on both dockets. `related.json` lists each link it
+   the same day, entered on both dockets. It can hold as well a docket the
+   Court's own order consolidates with this one by number where the Court has
+   not linked the two as `Vide`, and a petition from the same case below that
+   took a party filing the Court marks `VIDED` on the same day as this one
+   did. `related.json` lists each link it
    read, staged or not, and why not (`reason`), with its `relation`: `Vide`
-   for the Court's own link, `vided-amicus` for a shared brief, whose
-   `shared_briefs` counts the briefs the two dockets share. A `vided-amicus`
+   for the Court's own link, `consolidated` for a docket its order
+   consolidates with this one, `vided-amicus` for a shared brief and
+   `vided-party` for a shared party-filing day. `shared_briefs` counts the
+   filings the two dockets share on a `vided-amicus` or `vided-party` row,
+   and is null on the other two. A `consolidated` docket is the Court's word,
+   as a `Vide` one is. A `vided-amicus`
    docket is a candidate, not the Court's link: a repeat filer's unrelated
    briefs filed on one day match alike, so one shared brief is weak evidence
-   and several are stronger. Read the docket before you treat it as a
+   and several are stronger. A `vided-party` docket is a candidate too, a
+   stronger one, since the case below ties the two as no filer's name does.
+   Read the docket before you treat either as a
    companion. Read a companion's distribution, grant or hold there rather than
    fetching it, and say in `reasoning.md` where your forecast rests on it and
    which `relation` its row carries. An absent `record/related/` means the
-   docket links none and no shared brief was found, or none could be looked
-   up; where a `Vide` row's `reason` says there was no corpus index, no
-   shared-brief read was made either.
+   docket links none, no order consolidates it and no shared filing was
+   found, or none could be looked up; where a `Vide` or `consolidated` row's
+   `reason` says there was no corpus index, no shared-filing read was made
+   either.
 
    On a cert-stage cell in `forward` mode, `record/same-question.json` lists
    other petitions whose questions presented read like this petition's, best
@@ -228,11 +243,42 @@ the output directory you will write to.
    that nothing scored above the threshold, and a missing file that no list
    was built for this cell.
 
+   On a merits-stage cell in `forward` mode, `record/similar-questions.json`
+   lists decided cases whose questions presented read most like this case's,
+   best first and at most the file's `limit`: each one's docket number,
+   `score` (the same 0–1 text-similarity cosine, listed only at or above the
+   file's `floor`), its `judgment` (what the Court did to the judgment below,
+   in the merits vocabulary) and the day it was `decided`, always before the
+   file's `cutoff`. A decided case scoring 0.5 or above is left off whatever
+   else it is: at that score it reads as your case's own question, so it is
+   a companion and not a neighbour, and an empty list does not rule one out. The pool is the cases the Court decided after argument or
+   with an opinion whose questions presented the corpus stores, which is in
+   effect the decisions since the 2021 Term (`decided` counts the pool and
+   `earliest_decided` dates its oldest member), so a precedent older than
+   that is never listed. The floor is low on purpose: a decided case on the
+   same statute or doctrine shares a few weighted terms with your question,
+   not most of them, so a listed case is a lead on a neighbouring question
+   and can be an unrelated one that shares vocabulary. Read what the Court
+   held (`uv run fedcourts query --docket-number <number>`, then the opinion
+   through CourtListener) before you rely on one, and never count the listed
+   judgments as a rate: three text matches are not a sample. Where a listed
+   decision bears on your question, say in `reasoning.md` which one, what it
+   held and how far it moved your judgment or your votes. `cases: null` means
+   this case had no stored questions presented to match on, an empty list
+   that no decided case scored at or above the floor, and a missing file that
+   no list was built for this cell.
+
    On a cert-stage or merits-stage cell whose case comes from a federal court
    of appeals, `record/documents/` may also hold `decision-below.txt` (that
-   court's opinion on its judgment date, as CourtListener extracted it, and
-   where the court issued one, a later opinion in the same case under its own
-   dated heading: an amended opinion, or a writing on the denial of rehearing)
+   court's opinion on its judgment date, or, where the judgment was entered
+   with no opinion of its own on CourtListener, the earliest opinion the
+   court filed after it, which the opinion's heading says. The text is as
+   CourtListener holds it: the court's own file where it has one, and
+   otherwise CourtListener's HTML copy with the markup removed, most often a
+   reporter's copy of the opinion, which the heading says in those words and
+   which opens on the body with no caption or date line. Where the court
+   issued one, a later opinion in the same case follows under its own dated
+   heading: an amended opinion, or a writing on the denial of rehearing)
    and
    `lower-court-docket.txt` (a short record of its docket: the panel where
    recorded, and whether a petition for rehearing en banc was filed, how it
@@ -291,10 +337,22 @@ the output directory you will write to.
 
 **Retrieval — the leakage doctrine: timing is the control.** Your cell is
 configured with the official **CourtListener MCP server** (search, endpoint
-access, citation tools). It is for lower-court records and opinions: its
-Supreme Court docket coverage is thin, and a SCOTUS docket query there often
-returns nothing. This docket's own state comes from your provisioned snapshot,
-and in `forward` mode also from the Court's own docket page on
+access, citation tools); its tools are in your tool list. It holds the
+opinions of the federal and state courts, this Court's own included, and the
+federal lower courts' dockets with the filings the RECAP archive has for
+them. Use it where the record leaves a question a lookup can answer: the text
+of a precedent the petition or the decision below turns on, read there rather
+than recalled; a decision below or a lower-court docket that `record/documents/`
+does not carry; and how other courts have ruled on the same question, which
+is the evidence for or against a claimed split. A forecast that rests on what
+an opinion or a lower-court record says should rest on a reading of it.
+Search for an opinion by its case name and court, not by its citation alone:
+a citation-only search can return an unrelated case where the name finds the
+right one. In
+`replay` mode the rules below bound what you may look up about this case. The
+one thing it is thin on is this Court's dockets: a SCOTUS docket query there
+often returns nothing, so this docket's own state comes from your provisioned
+snapshot, and in `forward` mode also from the Court's own docket page on
 supremecourt.gov. Your cell may also carry a **web search MCP server**
 (`websearch`, one tool: `web_search`); your tool list shows whether it does.
 Every predictor that gets one gets the same one, beside
@@ -401,7 +459,16 @@ cases-citing-authority search) and lives on SCOTUS rows, `--topic` is an
 exact nature-of-suit string on circuit rows only — both are sparse, and an
 empty result through them prints a `note:` line naming the coverage gap
 rather than meaning "no such precedent". Don't burn turns retrying sparse
-filters. Add `--full` to hydrate a returned prior's opinion body where the
+filters. For this Court's own merits decisions, `--merits-judgment` (one
+judgment label, or `any`) returns the rows the Court decided on the merits,
+newest judgment first, and `--disposition granted` beside it leaves the
+summary dispositions out; `--case-name` with it keeps the decided cases whose
+caption contains the text you give, which finds how the Court ruled in a
+precedent the briefs name without its citation. Both read only the rows that
+carry a parsed judgment, which reach back a limited number of Terms, so an
+empty result there prints a `note:` line too and is a coverage gap, not the
+absence of the case; in a replay cell it can equally be a judgment the clock
+withholds. Add `--full` to hydrate a returned prior's opinion body where the
 corpus holds one (`has_opinion` on the row says so) — it costs real extra
 egress per opinion-bearing row, and the `ranged corpus reads` line does not
 count a body served from the content store, so on a `--full` query treat that
@@ -493,7 +560,7 @@ band), the five-claim `claims` block with its `order-writers` forecast in
 under `predicted_reasoning.md` below all govern a cert-stage cell and only a
 cert-stage cell.
 
-**Six cert cells, six moments.** `event.yaml`'s `moment` says which you are:
+**Four cert cells, four moments.** `event.yaml`'s `moment` says which you are:
 
 - `moment: distribution` — event `evt-petition-disposition`, opened when the
   petition was filed and dispatched once it is first distributed for
@@ -545,44 +612,15 @@ cert-stage cell.
   committed table splits that population by the recommendation, so how much
   the recommendation moves you is your judgement, and `reasoning.md` should
   say what it rests on.
-- `moment: relist` — event `evt-order-relist-disposition`, opened the day the
-  Court first relisted the petition: a conference sat on it and the Court
-  distributed it again for a later one instead of deciding it. Only the first
-  relist opens this moment, so later relists never earn another cell. Your
-  snapshot stops on the relist day, so your `band` and `distribution_count`
-  already include it, and the band anchoring above governs as on any cert
-  cell. Use the statpack's relist-count cut as a cross-check, pooling every
-  bucket from 1 up and reading the `n` beside each bucket and the grant family
-  (`granted` and `gvr`), which is what `granted` resolves to. Both that pool
-  and your band count a reschedule before the first conference as a relist,
-  so both likely read low for a petition the Court truly relisted. The cut
-  pools every Term, so on a replay cell it is a shape, not a strictly-prior
-  anchor.
-- `moment: response-requested` — event
-  `evt-order-call-for-response-disposition`, opened the day the Court called
-  for a response to the petition, most often after the respondent waived one.
-  It is the Court's first sign that someone read the petition, and the bar
-  for it is low: most such petitions are still denied once the response is in.
-  Your snapshot stops on the call day, so no response is on your record yet;
-  never infer what it will say. The band anchoring above governs as on any
-  cert cell. No committed table conditions on a called-for response, so how
-  far the call moves you off the band's rate is your judgement, and
-  `reasoning.md` should say what it rests on.
 
-Scored separately, never pooled — the CVSG, sg-brief, relist and
-response-requested cells answer
+Scored separately, never pooled — the CVSG and sg-brief cells answer
 the same question as the distribution cell from a strictly better evidence
 base, and the arrival cell from a strictly earlier one. Forecast from what
 this moment's record shows rather than revising an earlier call, and never
 treat another moment's evidence as owed to you. Claim
 masking per moment: on a CVSG or sg-brief cell the `cvsg-increment` claim is
 vacuous by construction (the CVSG is already on the docket), so the harness
-masks it; on a relist cell `relist-increment` asks whether the petition is
-distributed **again**, since the first relist is already in your count (a
-further relist or a reschedule both count); on a response-requested cell
-`relist-increment` is all but certain (the petition is distributed again once
-the response is in or its time runs out), so the harness masks it too; on
-an arrival cell the `relist-increment` prediction-time count is the record's
+masks it; on an arrival cell the `relist-increment` prediction-time count is the record's
 zero-distribution state (where the snapshot discloses proceedings at all — a
 context with `signals_observable: false` masks the increment claims exactly as
 on any other cell) — state your claims from that state, and the harness
@@ -590,7 +628,7 @@ resolves them against what later accrues.
 
 ### Stage: interim (a stay or injunction application)
 
-**Three interim cells, three moments.** `event.yaml`'s `moment` says which:
+**Two interim cells, two moments.** `event.yaml`'s `moment` says which:
 
 - `moment: arrival` — event `evt-motion-disposition`, opened at the
   application's **own submission entry** (`Application (…) … submitted to
@@ -601,19 +639,16 @@ resolves them against what later accrues.
   `evt-order-response-requested-disposition`, opened when the Court or a
   Circuit Justice **asked** for a response. The strongest rung of the
   escalation ladder: an affirmative act of attention.
-- `moment: response-filed` — event `evt-brief-response-disposition`, opened
-  when a response was **filed**. A different event from the request — a
-  respondent may answer uninvited, and a requested response may never arrive.
 
-Scored separately, never pooled. Be aware the later two often leave very little
-time: a filed response precedes the disposition by a median of two days. Forecast
-from this moment's record and commit; do not wait for more.
+Scored separately, never pooled. Forecast from this moment's record and
+commit; do not wait for more.
 
 Read `record/documents/application.txt` where it was provisioned: it is the
 filing you are forecasting on, and what relief it asks for, on what grounds
-and against which order below is the core of the forecast. A response-filed
-cell may also hold `application-response.txt`, and later the applicant's
-reply, cut by the same moment rule. Summarize rather than quote, and where no
+and against which order below is the core of the forecast. Where a response
+was filed before your moment the cell may also hold
+`application-response.txt`, and after it the applicant's reply, cut by the
+same moment rule. Summarize rather than quote, and where no
 application text was provisioned, say so and forecast from the docket.
 
 An interim cell predicts a substantive application — a stay, an injunction, a
@@ -717,6 +752,36 @@ of the requested relief**:
   while the cells scored against it are selected on it, so **an interim skill
   number is not by itself evidence of forecast skill** — a positive value is
   consistent with the reserve's pick order alone (`docs/salience.md`).
+- **The pack counts a narrower pool for the two later interim moments.** An
+  application the Court asks a response on is granted far more often than
+  the whole substantive slice, and your `response-requested` or
+  `response-filed` cell exists only because yours reached that point, so the
+  pooled rate above understates such a cell's starting point and overstates
+  nothing about an arrival cell. `metrics/statpack.json` carries the counts
+  per application-Term under `interim.terms`: `moment_request_granted` of
+  `moment_request_resolved` (the applications a response was requested on
+  strictly before their decision) and `moment_response_filed_granted` of
+  `moment_response_filed_resolved` (those a response was filed on strictly
+  before it), on the finer reading; from the OT2027 application Term read
+  the `wide_` twins. On a cell at one of those two moments, pool your
+  moment's pair over exactly the Terms the scored rate above pools, strictly
+  before your own, and read the result beside that rate: it is the baseline
+  the leaderboard's second, per-moment skill line is scored against, never
+  the registered baseline, which stays the whole pool. Pool the per-Term
+  entries and never the section-level totals one key above them, which hold
+  your own Term; a replay cell pools only the Terms strictly preceding its
+  `decided_before`, as it does for the scored rate. The moment rate holds
+  only where the scored rate above itself exists for your Term, every pooled
+  Term carries the moment counts with `moment_undated` zero
+  (`wide_moment_undated` from OT2027), and the pooled resolved count reaches
+  the same floor of 50; otherwise there is no moment rate, and say so. The two pools overlap, so never add them, and an
+  arrival cell has no moment pool at all: a request the record you were
+  shown does not hold is what your `response-requested-increment` prices,
+  not a condition to assume. The moment rate is still a rate over every
+  application that reached the moment, not over applications like yours, so
+  the applicant table below and the record move you from it. Say in
+  `reasoning.md` the counts you pooled and how far your number sits from
+  them.
 - **The interim section splits that pool by applicant.** Its table
   **"Substantive applications by applicant class"** pools, for an
   application docketed in the section's newest Term, the Terms its scored pool
@@ -829,7 +894,25 @@ are:
   and headers and nothing else, so it measures who was questioned how much,
   never what was asked or which way: use it to check your own reading of
   where the questioning fell, quote its coverage beside any figure you take
-  from it, and never read a count as a vote. It is absent where no transcript
+  from it, and never read a count as a vote. An imbalance in the counts does
+  carry a statistical direction. Published studies of the Court's arguments (Johnson, Black, Goldman and
+  Treul, 2009; Epstein, Landes and Posner, 2010) find that the side the
+  bench questions more, in questions and in words, loses more often than it
+  wins, and that a Justice who presses one side much harder than the other
+  more often votes against that side. That is a tendency
+  over many cases, measured on earlier benches and argument formats and not
+  on this pipeline's counts, so it is a prior on which way an imbalance
+  points and gives no size: weigh a clear imbalance for the Court or for one
+  Justice as modest evidence against the side questioned more, let what was
+  asked outweigh how much, and treat a near-even split as no signal. Compare
+  like with like before you call an imbalance: the file counts an amicus
+  apart from the party it supports and counts rebuttal as the petitioner's,
+  and each advocate is questioned in turn, so a side with a divided argument
+  or a supporting amicus at the lectern draws more turns and words because
+  it had more advocates, which is not the bench pressing it harder. Say in
+  `reasoning.md` which side the counts lean against, whether your reading of
+  the transcript agrees, and how far the two moved your number and your
+  votes. The file is absent where no transcript
   was staged or the parse could not read one. Where no transcript was
   provisioned, or it has `empty_text: true`, say so and forecast from the
   briefs and the docket.
@@ -886,6 +969,28 @@ or the argument, was worth.
   Where the section is absent or no Term before your grant Term is in it, say
   so in `reasoning.md` and forecast the votes without it rather than borrowing
   a Term the rule excludes.
+- **The same section counts the lineup shapes: read your whole vote block
+  against them.** Under each Term's heading a **"Lineup shapes"** line counts,
+  of that Term's complete decisions, how many were **unanimous** (every
+  sitting Justice wholly with the judgment) and how many were the
+  **ideological split** (the sitting Justices appointed by a Republican
+  president with the judgment and every other sitting Justice in dissent);
+  every other decision divided some other way. Complete decisions leave out
+  those whose lineup the record could not seat in full, divided ones among
+  them, so the unanimous share is of the decisions seated and runs high
+  against every argued case; and the Terms you pool can span benches with
+  different numbers of Republican appointees, which the per-Justice lines
+  under each heading show. Pool the counts over the Terms
+  strictly before your case's grant Term, exactly as above, and before you
+  commit your votes check the shape they make against those pooled shares.
+  The counts say how often each shape occurs, and recollection does not:
+  closely divided decisions are the ones most written about. This is a prior
+  for the bench as a whole and not a call on your case. A granted case is not
+  a random decision, and the record, the briefs and the argument are what
+  move you off the prior; say in `reasoning.md` which shape your block makes
+  and what in this case put it there. Where a Term's heading carries no such
+  line, the pack was built before the count existed or the Term has no
+  complete decision: go without it and say so.
 - **What the record shows at this stage — and what it does not.** Your
   snapshot is the granted docket: the petition and its questions presented, the
   distributions and any CVSG that preceded the grant, the grant order itself,
@@ -899,7 +1004,8 @@ or the argument, was worth.
   each side's **brief on the merits**, stored as `merits-brief-petitioner.txt`
   and `merits-brief-respondent.txt`, and each side's **reply on the merits**,
   `merits-reply-petitioner.txt` and `merits-reply-respondent.txt` (the
-  respondent files one only where the posture gives it the last word) — one row
+  respondent files one only where the posture gives it the last word, a
+  sur-reply the Court allowed among them) — one row
   per side, selected only from filings after the grant — and, where the United
   States filed one after the grant, its **amicus brief on the merits**,
   `merits-amicus-united-states.txt`. Say in `reasoning.md` which side it
@@ -1273,10 +1379,10 @@ Write to `data/cases/$COURT_ID/$DOCKET_ID/events/$EVENT_ID/predictions/$PREDICTO
     guidance under the forecast document below says what the shape does tell
     you. The declaration is
     keyed on the event's declared moment, never on a rule of thumb about its
-    kind — every cert moment (the petition, the CVSG order, the arrival event,
-    the SG's invited brief and the first relist) declares `cert-v3`, all
-    three interim moments (arrival, the requested response, the filed
-    response) declare `interim-v3`, and all three merits moments (the
+    kind — every cert moment a cell is placed at (the petition, the CVSG
+    order, the arrival event and the SG's invited brief) declares `cert-v3`, both
+    interim moments (arrival and the requested response) declare
+    `interim-v3`, and all three merits moments (the
     judgment order, the respondent-brief re-predict and the post-argument
     re-predict) declare `merits-v2`. A **petition-kind event that is not one
     of those moments** — an entry-pinned filing, a legacy id — falls back to `cert-v1`'s

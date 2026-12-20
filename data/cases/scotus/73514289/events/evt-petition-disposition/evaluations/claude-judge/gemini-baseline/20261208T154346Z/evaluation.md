@@ -1,0 +1,15 @@
+# Evaluation — gemini-baseline
+
+**Cell.** Cert-stage petition disposition, forward mode. Outcome: **denied** on 2026-12-07 after six distributions, no CVSG, no noted dissent from denial.
+
+**Scores.** `predicted_disposition` denied vs. actual denied → `correct` = 1. Brier = (0.45 − 0)² = **0.2025**. The segment base rate, skill score and claim scores are the harness's and are left unwritten; no vote accuracy on a cert cell.
+
+**Reasoning (`reasoning_quality` 0.40).** The rationale found the feature that mattered — the First Circuit's independent alternative holding on deliberate indifference, which the questions presented do not reach — and correctly read it as cutting against a grant. But it then set the grant probability *above* its own stated band anchor, on the strength of "clear" circuit splits that the brief in opposition specifically contested and that the candidate took at the petition's word, and of "immense public interest". Weighing an acknowledged serious vehicle defect as smaller than contested split claims is the analytical weak point, and it is what produced a near coin-flip number on a petition that was denied without comment. Two factual slips in reading the record: it counts "~19 amicus curiae entries" (the docket carries eight amicus briefs; the figure looks like a raw line count of matches in the snapshot), and it says the Court had considered the petition "at 3 conferences" when, on 2026-10-13, two had occurred and the third was scheduled. The reading of the relists as "possibly drafting a dissent from denial" was offered with confidence and did not pan out. The document is short and gives no account of the other claim probabilities.
+
+## Predicted reasoning
+
+`predicted_reasoning_quality` **0.35**. Central claims, in the document's own weighting: (1) denial slightly more likely, on vehicle grounds — borne out in direction, though barely committed to; (2) on denial, "expect a strong dissent from denial by Justices Alito and/or Thomas" — the document's most specific and most confident call, and it failed: the denial issued with no noted dissent or statement; (3) one further relist — at least one happened (three did); (4) no CVSG — borne out, but a low-information call in a no-CVSG posture. The if-granted content (both QPs taken, plenary route) is conditional on an event that did not occur and earns neither credit nor penalty. A confident central call that failed, with the remainder right but generic, sits a little above the 0.25 anchor.
+
+**Leakage.** Forward cell; prediction made 2026-10-13, eight weeks before the denial. The log's calls are all `unobserved` (graded on their queries): prompt and context reads, the provisioned documents, greps of the 2026-10-13 snapshot, and the committed statpack. No web or CourtListener calls. Nothing shows this petition's disposition surfacing. `not_applicable`.
+
+**Big case.** My own read 0.6: nationally salient recurring Title VI / First Amendment question with heavy amicus interest, tempered by a quiet denial on a flawed vehicle.

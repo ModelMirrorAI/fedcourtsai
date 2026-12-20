@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "The decision will govern what proof states can demand from citizens registering for federal elections and when states can use citizenship checks to remove people from the rolls.",
+  "big_case_score": 0.91,
+  "case_id": "scotus/73281056",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.24,
+        "Barrett": 0.13,
+        "Gorsuch": 0.16,
+        "Jackson": 0.015,
+        "Kagan": 0.025,
+        "Kavanaugh": 0.13,
+        "Roberts": 0.2,
+        "Sotomayor": 0.015,
+        "Thomas": 0.08,
+        "per-curiam": 0.005
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.12,
+        "Barrett": 0.19,
+        "Gorsuch": 0.15,
+        "Jackson": 0.27,
+        "Kagan": 0.46,
+        "Kavanaugh": 0.18,
+        "Roberts": 0.07,
+        "Sotomayor": 0.32,
+        "Thomas": 0.32
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.94
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "elevated",
+    "band_refused": null,
+    "cert_amicus_briefs": 5,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-09",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 6,
+      "sides": [
+        "Other"
+      ]
+    },
+    "snapshot_date": "2026-12-08",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-08T23:19:13.148795Z",
+  "engine": "codex",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-08.json",
+  "judgment": "reversed",
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.94,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:55ec224e4a754762b5ad449ccb4efa33a72ec8d0475a7ccffb47f96f93b3f8f0",
+    "label": "proc-v26",
+    "pipeline_sha": "ff5ff19011d805ebeddad1a93cd21082a0f6c4eb",
+    "stamped_at": "2026-12-08T23:19:13.148795Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261208T230655Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Under 52 U.S.C. \u00a7 20508(b)(1), a state may seek documentary evidence reasonably suited to assessing citizenship on its own registration form even when an applicant has sworn to citizenship. Arizona need not first prove that attestation has failed."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The state-form holding will apply across states covered by the National Voter Registration Act. Each may require ordinary citizenship documents on its own form while a completed federal form remains an independent route to registration for federal elections."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

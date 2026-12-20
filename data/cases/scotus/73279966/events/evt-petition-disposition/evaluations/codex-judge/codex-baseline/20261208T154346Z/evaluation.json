@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The roughly $37 million judgment gives the wage question immediate stakes for detained workers and GEO. The limits of state authority over ICE contractors could matter nationwide. The judgment covers one facility under earlier compensation terms, and the denial leaves the broader federal question open."
+  },
+  "brier_score": 0.4624000000000001,
+  "brier_skill_score": -2.6806242077023623,
+  "case_id": "scotus/73279966",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.35444444444444445,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.68,
+        "score": -0.33676913580246925
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.62,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.0,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.33676913580246925,
+    "total": -0.33676913580246925
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T15:56:46.176888Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The October 8 forward log and retrieval note identify the September 15 government brief and the two September 29 supplements. The two unobserved web calls target the government brief PDF. The rationale uses those filings and the October 7 distribution. The December 7 denial does not appear in the queries or rationale.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.34,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 docket entry reads \u201cPetition DENIED.\u201d",
+        "claim": "The Court will grant certiorari for plenary review.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "After the October 7 distribution, the docket records distributions on November 9 and November 30.",
+        "claim": "At least one further distribution is more likely than immediate action.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The count rose from two at prediction to four at disposition, an increment of two.",
+        "claim": "One further distribution is the most likely count before action.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The order issued December 7, following the December 4 conference.",
+        "claim": "The Court will act in November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The entry records only the denial. The outcome records no noted dissent.",
+        "claim": "If the Court denies review, the likeliest order is unexplained and without a separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T15:56:46.176888Z"
+  },
+  "reasoning_quality": 0.87,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.35444444444444445,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

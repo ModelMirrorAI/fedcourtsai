@@ -1247,6 +1247,20 @@
       "additionalProperties": false,
       "description": "One October Term of per-Justice merits votes.",
       "properties": {
+        "bloc_coalition": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Of `complete`, the decisions in which the sitting Justices with the judgment were exactly the sitting Justices appointed by a Republican president (`alignment_baseline.CONSERVATIVE_BLOC`) and no vote was in part: the ideological split; absent from a pack built before the count existed",
+          "title": "Bloc Coalition"
+        },
         "complete": {
           "description": "Of `documents`, those with a complete lineup",
           "minimum": 0,
@@ -1283,6 +1297,20 @@
           "description": "The October Term of the opinions listing",
           "title": "Term",
           "type": "integer"
+        },
+        "unanimous": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Of `complete`, the decisions in which every sitting Justice voted wholly with the judgment; absent from a pack built before the count existed",
+          "title": "Unanimous"
         }
       },
       "required": [

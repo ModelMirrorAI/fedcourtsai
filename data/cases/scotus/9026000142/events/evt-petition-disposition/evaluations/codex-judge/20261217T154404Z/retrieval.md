@@ -1,0 +1,1 @@
+Consulted the local `metrics/statpack.md` for the definitions of the federal risk set and the relist and amicus tables. Used the frozen prediction contexts for the contemporaneous anchors. No corpus queries, CourtListener lookups or web searches.

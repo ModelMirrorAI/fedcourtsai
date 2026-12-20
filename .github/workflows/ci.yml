@@ -151,9 +151,9 @@ jobs:
     # check on all PRs. The data jail also runs producer-side in each collect job;
     # this required check enforces both independently of the workflow that
     # produced the branch. Logic lives in the tested `assert-paths` /
-    # `assert-board-paths` / `assert-update-paths` / `assert-refresh-paths` /
-    # `summary-paths --strict` / `assert-label-paths` / `assert-record-fill`
-    # commands; this step only runs git.
+    # `assert-board-paths` / `assert-contest-paths` / `assert-update-paths` /
+    # `assert-refresh-paths` / `summary-paths --strict` / `assert-label-paths` /
+    # `assert-record-fill` commands; this step only runs git.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 10
@@ -192,6 +192,7 @@ jobs:
           case "${HEAD_REF,,}" in
             predict/run-*|evaluate/run-*) jail=data ;;
             metrics/big-cases) jail=board ;;
+            contest/forecast) jail=contest ;;
             metrics/public-updates) jail=updates ;;
             metrics/refresh) jail=refresh ;;
             summaries/refresh) jail=summaries ;;
@@ -210,6 +211,8 @@ jobs:
               --before record-before.md --after record-after.md
           elif [ "$jail" = board ]; then
             uv run fedcourts assert-board-paths --name-status-file changes.txt
+          elif [ "$jail" = contest ]; then
+            uv run fedcourts assert-contest-paths --name-status-file changes.txt
           elif [ "$jail" = updates ]; then
             uv run fedcourts assert-update-paths --name-status-file changes.txt
           elif [ "$jail" = refresh ]; then
@@ -419,10 +422,11 @@ jobs:
     # comparison's per-run PR, the qp-topic
     # labeling runs' labels PRs (one fixed branch per frame), the frozen
     # alignment fit's PR, the case-summary lane's `summaries/refresh`
-    # PR, the daily big-case board's and the weekly update history's — or a
+    # PR, the daily big-case board's, the contest forecast's and the weekly
+    # update history's — or a
     # `record-fill/` PR, which the `paths` jail holds to in-place fills of the
     # freeze-record placeholders `main` already carries. The board, the
-    # history, the metrics refresh, the summaries and the labeling branches
+    # contest forecast, the history, the metrics refresh, the summaries and the labeling branches
     # merge unattended behind the `paths` jail above; the rest are reviewed. This job runs (and fails) only on a
     # PR to `main` from any other head; every legitimate PR skips it, and the
     # skipped run satisfies the requirement. It is among `main`'s required
@@ -450,6 +454,7 @@ jobs:
           startsWith(github.head_ref, 'record-fill/') ||
           github.head_ref == 'metrics/refresh' ||
           github.head_ref == 'metrics/big-cases' ||
+          github.head_ref == 'contest/forecast' ||
           github.head_ref == 'metrics/public-updates' ||
           github.head_ref == 'metrics/cert-backtest' ||
           github.head_ref == 'metrics/merits-backtest' ||

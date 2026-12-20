@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "A pro se parent's emergency application arising from a state mandamus dismissal in a private interstate custody dispute; denied by the Circuit Justice alone in a one-line entry eight days after submission, with no response, referral, amicus or writing. Grave stakes for one family, none beyond it."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000808",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.003,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-10T15:47:47.858367Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward, and the prediction's baseline is an arrival-position cut at the 2026-11-30 submission entry (snapshot 2026-12-01). The run (2026-12-09) postdates the event's recorded resolution (2026-12-08), so I checked specifically for this application's own disposition surfacing: none found. All calls are captured shell commands: prompt/schema/record reads (snapshot 2026-12-01 and the application), the statpack interim section, and corpus queries filtered only by '--court scotus --disposition denied', which the candidate reports returned generic cert denials. No CourtListener or web call; no query for 26A808. The reasoning notes the run date fell after the application's 3 Dec date and expressly draws nothing from it, and says the live docket was not fetched.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 08 2026 entry 'Application (26A808) denied by Justice Kagan.'; interim_signals.response_requested false.",
+        "claim": "Justice Kagan denies the application herself, without calling for a response, by a one-line docket entry with no opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Resolved 2026-12-08, eight days after the 2026-11-30 submission.",
+        "claim": "The denial comes within about two weeks of submission, by mid-December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "interim_signals.referred_to_court false and the docket as stored on 2026-12-10 shows no renewal or referral; the majority-side call held, on a record that ends two days after the denial.",
+        "claim": "More likely than not the matter ends with the single-Justice denial, with roughly a three-in-ten chance of renewal to another Justice and referral to the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "interim_signals.amicus_briefs 0; no writing recorded on the docket or in outcome.json.",
+        "claim": "No amicus filings and no Justice writes.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261209T142151Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "6d3caef82a9ef94c162642b3ba137e9f690a984b",
+    "stamped_at": "2026-12-10T15:47:47.858367Z"
+  },
+  "reasoning_quality": 0.75,
+  "run_id": "20261210T154349Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

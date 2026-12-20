@@ -30,7 +30,8 @@ description: >-
   the engine step's env; nothing is exported job wide.
 
   The assert-claude-only mode is the tripwire for the jobs that hold this
-  sign-in and nothing else (the labeler and the case summaries): they bind a
+  sign-in and nothing else (the labeler, the case summaries and the contest
+  reconciliation): they bind a
   Claude-only environment, whose OIDC subject no AWS role trusts, so the
   `id-token: write` their exchange needs mints nothing that reaches the corpus.
   The mode mints one token for a probe audience and fails unless its

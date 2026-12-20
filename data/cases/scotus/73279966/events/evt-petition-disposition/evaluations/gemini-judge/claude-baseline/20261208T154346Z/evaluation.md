@@ -1,0 +1,36 @@
+# Evaluation — `claude-baseline` (`scotus/73279966`, `evt-petition-disposition`)
+
+## Quantitative summary
+
+- **Outcome:** Petition denied on December 7, 2026 (`actual_disposition: "denied"`, `actual_granted: 0`, `noted_dissent_from_denial: false`), following four total conference distributions (`distribution_count: 4`) and a May 18, 2026 CVSG.
+- **Prediction:** `claude-baseline` predicted `granted` (`granted: 1`) with `probability: 0.78`.
+- **Scores:** `correct = 0`, `brier_score = 0.6084` (`(0.78 - 0)^2`). This is a cert-stage cell, so `judgment_correct` is null, `vote_accuracy` and `semantic_grades` are omitted, and the segment base rate, skill score, and mechanical claim scores are left to the post-run stamp.
+
+## Reasoning quality (`0.80`)
+
+`claude-baseline` conducted the deepest factual and doctrinal investigation in this cell, verifying authorities first-hand and surfacing every relevant upward and downward consideration, but under-discounted the vehicle defects it uncovered when setting its `0.78` grant probability.
+
+1. **Base-rate verification:** Evaluated against the reconstructed prediction-time statpack build via `fedcourts statpack-at` (`1c4f550b7b75`, `sha256:6686e96900da7521a4a61b621aa78c4a04231c24a834f547cd36848f501f675e`, landed `2026-09-28`, `sal-v4`), `claude-baseline`'s strictly prior-Term `high`-band pooling (aligned with the stamped segment base rate) and paid-segment CVSG cut match build `1c4f550b7b75` accurately. `claude-baseline` also correctly noted that both anchors precede conditioning on what the Solicitor General recommended.
+2. **Thorough record engagement and citation verification:** `claude-baseline` read substantial portions of `petition.txt` and both briefs in `brief-in-opposition.txt`, extracted and read the full text of the SG's September 15 CVSG brief and both September 29 supplemental briefs, checked the companion Supreme Court docket (*GEO Group v. Inslee*, No. 26-71), and used the CourtListener MCP (`opinion_id=11314033`) to read the syllabus and holding of *Hencely v. Fluor Corp.* (April 22, 2026) directly rather than taking the parties' characterizations on faith.
+3. **Doctrinal sophistication:** `claude-baseline` accurately distinguished between the petitioner's direct-regulation / derivative contractor-immunity theory (which *Hencely* sharply weakened and which the SG omitted) and the *United States v. Washington* (2022) discrimination-immunity and conflict-preemption theories that the SG foregrounded. It also documented the Third Circuit's express distinction of *Nwauzor* in *CoreCivic*, GEO's state-law-compliance contract clause, disputed comparator-facility facts in Washington, and ICE's June 2026 revised National Detention Standards.
+4. **Where calibration slipped:** Despite assembling every piece of the denial case, `claude-baseline` anchored on an informal external prior of roughly `0.78–0.82` for SG grant recommendations, treated the synchronized October 7 redistribution of companion petition No. 26-71 as an *upward* grant indicator (rather than recognizing that joint conference scheduling can reflect vehicle comparison or joint scrutiny of a superseded record), and took off "only a few points" for *Hencely* and the June 2026 ICE detention standards—treating the revised standards as "cutting both ways" when, in cert practice, an intervening agency revision that confines a damages judgment to superseded contract and regulatory terms severely erodes certworthiness. That modest miscalibration relative to its own surfaced vehicle warnings places `reasoning_quality` at `0.80`.
+
+## Predicted reasoning (`0.24`)
+
+`claude-baseline`'s `predicted_reasoning.md` made five central commitments, three of which were resolved by the staged record:
+
+1. **Headline disposition (`not-borne-out`):** Confidently forecast that the Court would grant certiorari for plenary briefing and argument (`P = 0.78`), which failed when certiorari was denied on December 7, 2026.
+2. **Post-baseline relist and timing path (`borne-out`):** Specifically forecast at least one further distribution past the baseline two (`P = 0.60`, "more likely one or two than many"), with action after the November 6 conference or "the one or two conferences that follow it." That procedural call was spot-on: the petition was redistributed twice more (for the November 13 and December 4 conferences, reaching `distribution_count: 4`) before the December 7 order.
+3. **Grant-conditioned plenary route, question framing, and companion hold (`unresolved`):** Forecast plenary review (`P(cert-order route | grant) = 0.05`) on the single Supremacy Clause question foregrounding discrimination immunity, with a likely hold on No. 26-71. Untested given the denial.
+4. **Denial-conditioned dissent forecast (`borne-out` numerically, internally conflicted/hedged):** Wrote that a denial "would draw a written objection more often than not, but silent denials of SG-backed petitions are not rare: P(dissent or statement respecting denial | denial) = 0.45." Keying on the explicit `0.45` probability (`55%` silent denial), the numeric commitment leans slightly toward the realized silent denial (`noted_dissent_from_denial: false`), but the near-50/50 hedge and direct contradiction with the prose phrase "more often than not" prevent this commitment from earning meaningful specificity credit under the forecast-document rubric.
+5. **Conditional merits ground (`unresolved`):** Forecast reversal on *United States v. Washington* discrimination immunity rather than *Hencely*-weakened direct-regulation immunity. Untested given the denial.
+
+With the primary grant call failing, the relist path nailed, and the denial-writing call hedged and internally conflicted around 50/50, `predicted_reasoning_quality` lands right near the `0.25` anchor at `0.24`.
+
+## Leakage check
+
+`retrieval_log.json` confirms `mode: "forward"` (`run_id: "20261008T143010Z"`, 40 calls, `result_capture_coverage: 1.0`). Every call executed on October 8, 2026—nearly two months before the December 7, 2026 denial—and accessed only local repository inputs, the September 15 and September 29, 2026 Supreme Court PDFs from this docket, companion docket No. 26-71 as of October 8, 2026, prior corpus rows (`retrieved_doc_date: "2026-03-26"`), and the April 22, 2026 *Hencely v. Fluor Corp.* opinion via CourtListener MCP (`retrieved_doc_date: "2026-04-22"`). No `data/qp-topics/` reads or post-resolution materials appeared (`retrieved_outcome_material: false`, `influenced_prediction: "not_applicable"`, `leakage_suspected: false`).
+
+## Big-case assessment (`0.32`)
+
+Evaluating the stakes of *The GEO Group, Inc. v. Nwauzor* independently with post-decision context in view: the petition carried major cert-stage salience markers (a ~$37 million judgment, Supremacy Clause limits on state wage regulation of federal immigration-detention contractors, seven dissenting Ninth Circuit judges en banc, and an SG grant recommendation after CVSG), but certiorari was denied without noted dissent after ICE's June 2026 revised National Detention Standards had already altered the prospective regulatory baseline. That leaves the resolved event well above routine cert denials (`~0.05–0.15`) without reaching the doctrinal or national impact of a granted merits decision (`0.32`).

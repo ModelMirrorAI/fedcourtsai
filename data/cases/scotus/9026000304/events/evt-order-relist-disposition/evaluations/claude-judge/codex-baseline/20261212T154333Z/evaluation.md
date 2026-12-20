@@ -1,0 +1,13 @@
+# codex-baseline — evaluation
+
+**Outcome.** Certiorari granted on 2026-12-11 (plenary route), out of the conference the relist pointed to; No. 26-348 was granted in the same order and the cases consolidated. The cell is a cert-stage, forward cell.
+
+**Scores.** Predicted `granted` at 0.90: `correct` = 1, Brier = (0.90 − 1)² = 0.01. The segment base rate and skill are the harness's to stamp. No votes are scored at cert.
+
+**Reasoning (0.78).** The document anchors on the frozen federal-band rate and the zero-amicus reference, notes that the federal baseline already prices in the petitioner's identity, and then moves up for case-specific reasons: the first conference had passed, the Ninth Circuit declined to follow the Federal Circuit on delegation, and the government named this petition as its preferred case. It uses the relist-count cut for the right job, as a check on the chance of another distribution rather than on the grant odds of a federal petitioner. The treatment of the split is balanced: it confines the conflict to the second question, gives respondents' point about *Arthrex* its due, and explains why the government's answer still carries weight. Vehicle risks (appealability, the expired statutory period, confirmation mootness) are set out with the reply's answers, and the failed search on the nomination is disclosed. The weakest part is the companion analysis, which reads the government's hold request as settling that 26-348 would be held and does not consider a grant of both. The jump from about 0.73 to 0.90 is asserted more than derived, though the outcome is consistent with it.
+
+## Predicted reasoning
+
+Grade 0.70. Central claims: a plenary grant after the December 11 conference, zero further distributions, both questions as presented, and a hold of No. 26-348. The first three held against the docket order. The fourth failed: the Court granted 26-348 and consolidated it. That is a secondary claim about the procedural path, stated without hedge, so the document sits a little under the 0.75 anchor. The denial-branch claim (an unsigned order with no noted dissent) is conditional on a denial that did not happen.
+
+**Leakage.** Forward cell, run 2026-12-07. Under a third of the logged calls carry captured results, so I graded the rest on their queries: the provisioned record, the statpack, corpus queries for the companion and for *SW General*, and one web search on the Nevada nomination that the document says returned nothing. The legible document dates (2026-09-15, 2016-04-07) predate the resolution, and no query reaches for this petition's disposition. `not_applicable`.

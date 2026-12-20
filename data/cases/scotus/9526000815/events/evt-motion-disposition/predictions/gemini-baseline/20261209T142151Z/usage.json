@@ -1,0 +1,56 @@
+{
+  "actor_id": "gemini-baseline",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 2578243,
+  "case_id": "scotus/9526000815",
+  "created_at": "2026-12-09T14:21:51Z",
+  "engine": "gemini",
+  "engine_version": "0.72.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 4.781328599999999,
+  "event_id": "evt-motion-disposition",
+  "input_tokens": 832915,
+  "model": "gemini-4-carbon",
+  "output_tokens": 46701,
+  "pipeline_sha": "404686c9a96500ebaad9257c68e361a95372f6a8",
+  "post_run_poll": {
+    "docket_number": "26A815",
+    "polled_at": "2026-12-09T15:25:19.089156Z",
+    "reason": null,
+    "signals": {
+      "cvsg": null,
+      "referred_to_court": {
+        "entry_date": null,
+        "present": false
+      },
+      "response_requested": {
+        "entry_date": null,
+        "present": false
+      }
+    },
+    "state": "open"
+  },
+  "pre_mint_poll": {
+    "docket_number": "26A815",
+    "polled_at": "2026-12-09T15:08:15.524337Z",
+    "reason": null,
+    "signals": {
+      "cvsg": null,
+      "referred_to_court": {
+        "entry_date": null,
+        "present": false
+      },
+      "response_requested": {
+        "entry_date": null,
+        "present": false
+      }
+    },
+    "state": "open"
+  },
+  "role": "predictor",
+  "run_id": "20261209T142151Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gemini-4-carbon"
+  ]
+}

@@ -1,0 +1,13 @@
+# Forecast: Department of the Interior v. Shoshone-Bannock Tribes (No. 26-96, consolidated with No. 26-109)
+
+**Judgment.** The Court will reverse the Ninth Circuit and remand. The judgment line will read "reversed and remanded" rather than "vacated": the Ninth Circuit decided one pure question of statutory law, and the Court will answer it the other way. A plain affirmance is the main alternative (about one in four). A dismissal as improvidently granted is unlikely despite the interlocutory posture and the district court's three alternative grounds, because the Court granted over the respondents' vehicle objections and both the United States and Simplot petitioned.
+
+**Vote.** 5-4. Majority: Roberts, Thomas, Alito, Kavanaugh, Barrett. Dissent: Gorsuch, Sotomayor, Kagan, Jackson. Kagan and Barrett are the least certain votes. A 6-3 reversal with Kagan in the majority is the next most likely lineup, and the affirmance path runs through Barrett or Roberts joining Gorsuch and the three others on the word "only" and FLPMA's no-implied-repeal clause.
+
+**Ground.** The majority will harmonize the statutes rather than find a repeal. Section 5 of the 1900 Act set the terms of the disposal authority that Act conferred and pointed to the land laws then in force. It did not disable a later Congress's general grant. FLPMA's definition of "public lands" covers BLM land "without regard to how the United States acquired ownership", and neither of its two express exceptions applies. With no conflict, the implied-repeal presumption, FLPMA section 701(f), the specific-over-general canon and the Indian canon do no work. The Tribes' usufructuary rights last, by the 1898 agreement's own terms, only while the land remains in the public domain, so the Court will say no treaty right is abrogated. The Court will probably note Judge Collins's point that Congress in 1926 and 1932 added disposal routes and FLPMA repealed the 1926 addition, but it will not rest on it.
+
+**Breadth.** Narrow in form: the holding will address the 1900 Act and leave other cession statutes for later cases, though its reasoning will in practice reach similar "only" clauses. The Court will not reach the FLPMA public-interest, appraisal or NEPA rulings, which the Ninth Circuit never addressed. Those go back on remand.
+
+**Writings.** Kavanaugh is the single likeliest author of the opinion of the Court, with Thomas and Barrett close behind. Gorsuch will write the principal dissent, stressing the text of "only", the promise made in the 1898 agreement and the savings clause. Jackson may add a short separate dissent. A Thomas concurrence is possible.
+
+**Timing.** Argument in the April 2027 sitting, decision by the end of June 2027.

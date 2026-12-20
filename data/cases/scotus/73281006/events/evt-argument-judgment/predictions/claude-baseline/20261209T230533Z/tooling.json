@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281006",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "provisioned transcript and argument-features.json"
+  ],
+  "helpful": [
+    "argument transcript",
+    "statpack merits section",
+    "docket snapshot"
+  ],
+  "gaps": [
+    "no view of the December sitting's other argued cases, which would inform the majority-author distribution"
+  ],
+  "notes": "The transcript alone carried most of the forecast; the generic corpus query added nothing case-specific."
+}

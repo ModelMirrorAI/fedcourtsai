@@ -1,0 +1,23 @@
+{
+  "case_id": "scotus/9026000742",
+  "run_id": "20261211T011900Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener MCP",
+    "websearch MCP (cancelled)",
+    "Supreme Court docket",
+    "fedcourts pdf-text"
+  ],
+  "helpful": [
+    "The lower-court opinion supplied the split even though the petition was paper-only.",
+    "The docket-number query and the Court’s linked question verified that a lead case was already on the merits docket."
+  ],
+  "gaps": [
+    "The paper petition’s wording and requested disposition were unavailable."
+  ]
+}

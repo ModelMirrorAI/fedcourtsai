@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000424",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "git show",
+    "jq",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Appendix A supplied the Fourth Circuit’s opinion, which resolved the ambiguity about the proceeding below. The dated docket entries allowed the conference and timing forecasts to be checked directly."
+  ]
+}

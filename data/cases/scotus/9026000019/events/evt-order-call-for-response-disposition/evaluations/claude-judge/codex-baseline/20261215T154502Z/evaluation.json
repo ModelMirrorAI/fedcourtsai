@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.2,
+    "notes": "A one-question petition from a Louisiana intermediate court's supervisory-writ ruling on whether firearm disabilities lift a six-month domestic-abuse misdemeanor out of Blanton's petty-offense presumption. The issue would matter to misdemeanor dockets if decided, but the petition drew no cert-stage amicus, the State's opposition showed the petitioner was already firearm-disabled by a prior felony, and the Court denied without comment after a single post-response conference."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": -4.4917302908881815,
+  "case_id": "scotus/9026000019",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.12,
+        "score": -0.011777875598899618
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.14,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.02,
+          "Barrett": 0.008,
+          "Gorsuch": 0.04,
+          "Jackson": 0.012,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.008,
+          "Roberts": 0.003,
+          "Sotomayor": 0.012,
+          "Thomas": 0.045
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.011777875598899618,
+    "total": -0.011777875598899618
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:01:11.385704Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell run 2026-10-29, about six weeks before the 2026-12-14 denial. Log shows provisioned-record reads, statpack arithmetic, one corpus citation lookup, CourtListener reads of Blanton and Andersen, and two web searches (result unobserved) whose queries name only Blanton; the prose says it did not retrieve the live docket. Nothing in the log or prose shows this petition's disposition surfacing as decided.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.7,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Petition DENIED on 2026-12-14 in a standard order with no noted dissent or statement (outcome.json: actual_disposition denied, noted_dissent_from_denial false).",
+        "claim": "The Court will most likely deny certiorari after receiving Louisiana's requested response and the reply period.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Decided docket: response extended to Nov 9, BIO filed Nov 6, reply Nov 13, second distribution Nov 24 for the 12/11/2026 conference, denied Dec 14; outcome signals distribution_count 2, cvsg_date null. The window was wide and the relist alternative left open, so the claim committed to little.",
+        "claim": "One further distribution after the response, with the decision on that conference cycle or after one more relist, in a late-October-through-December 2026 window.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null; no invitation on the docket.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false; the docket entry reads only 'Petition DENIED.'",
+        "claim": "No separate writing on denial is the principal forecast (Thomas or Gorsuch if any).",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T212853Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:01:11.385704Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000205",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["cert_anchor in context.json", "staged motions to affirm and reply"],
+  "gaps": ["No base rate for direct appeals (jurisdictional statements) by relist count; the cert band pools fit a mandatory-jurisdiction appeal loosely", "No staged three-judge district court opinion"],
+  "notes": "The predict prompt does not itself say how a direct appeal's summary affirmance maps to the disposition labels; I found it in docs/cli.md."
+}

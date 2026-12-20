@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Self-represented school bus driver's individual unemployment-benefits dispute; idiosyncratic questions presented, no split, no amici, state respondents waived response, denied without comment after a single distribution. No reach beyond the claimant."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9618983753342887,
+  "case_id": "scotus/9026000386",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.002524559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002524559999143361,
+    "total": 0.002524559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:43:58.260051Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; log shows only provisioned inputs, the committed statpack and two corpus query calls bounded --decided-before 2026-09-23. All call results are unobserved in the log (coverage 0.0), so graded on queries: none targets this petition's disposition. Prediction dated 2026-09-27, resolution 2026-12-07; nothing in the prose presupposes the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.5,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json actual_disposition denied; docket entry Dec 7 2026 'Petition DENIED.'",
+        "claim": "The petition will be denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Single distribution (Nov 4, for the Dec 4 conference); outcome signals distribution_count 1.",
+        "claim": "No distributions past the standard first conference; no relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no such docket entry.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false.",
+        "claim": "No separate writing on denial.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:43:58.260051Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

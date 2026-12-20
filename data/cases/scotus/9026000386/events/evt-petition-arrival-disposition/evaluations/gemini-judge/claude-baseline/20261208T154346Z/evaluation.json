@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Individual pro se \u00a7 1983 dispute by a Michigan public-school bus driver over between-terms summer unemployment benefits, affirmed below in an unpublished Sixth Circuit order resting on forfeiture of the pleaded due process claims, an unpleaded Equal Protection theory raised first on appeal, and a state statutory subsection restricted to higher-education institutions. Zero amici, no circuit conflict, and negligible doctrinal or policy reach beyond the litigant even if decided."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9904745938335722,
+  "case_id": "scotus/9026000386",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.002599559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.85,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002599559999143361,
+    "total": 0.002599559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:50:22.700305Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created on 2026-09-27T18:57:00Z, over two months before the December 7, 2026 denial; CourtListener MCP lookups retrieved only pre-docketing Sixth Circuit (No. 25-1514) and Eastern District of Michigan (No. 1:24-cv-11604) records from 2025 through June 2026.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', actual_granted = 0, and noted_dissent_from_denial = false; the petition was denied December 7, 2026 immediately following its sole December 4, 2026 conference.",
+        "claim": "The Court will deny certiorari by unsigned order at the first conference at which the petition is considered, with no separate writing or dissent from denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The terminal snapshot (2026-12-07.json) records the October 22, 2026 waiver filed by the State of Michigan and UIA respondents, no brief in opposition, and no call for a response prior to distribution.",
+        "claim": "Respondents will waive their right to respond rather than file a brief in opposition, and the Court will not call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1 with zero relists; the petition was distributed on November 4, 2026, though for the December 4, 2026 conference rather than a November conference date.",
+        "claim": "The petition will be distributed exactly once with zero relists (forecast for a conference in late October or November 2026).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no CVSG entry appears on the docket.",
+        "claim": "The Court will not invite the Solicitor General to file a brief (no CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not occur (actual_disposition = 'denied').",
+        "claim": "If the Court were somehow to grant, it would not take any question as written and any grant would be a nominal GVR rather than plenary review.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:50:22.700305Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

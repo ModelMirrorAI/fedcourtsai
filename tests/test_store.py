@@ -1018,12 +1018,15 @@ def _response_events(case_id: str) -> list[corpus.CorpusEvent]:
     ]
 
 
-def test_forecastable_events_fans_out_the_interim_response_moments(tmp_path: Path) -> None:
-    """The interim admission carries the later response moments too: the
-    order-kind requested event and the brief-kind filed event ride the same
-    `_interim_forecastable` arm as the motion baseline, because the arm reads
-    the register's kind/stage pair rather than hard-coding the motion kind —
-    so a substantive application fans out every declared interim moment."""
+def test_forecastable_events_fans_out_the_requested_response_and_not_the_filed_one(
+    tmp_path: Path,
+) -> None:
+    """The interim admission carries the response-requested moment: the
+    order-kind event rides the same `_interim_forecastable` arm as the motion
+    baseline, because the arm reads the register's kind/stage pair rather than
+    hard-coding the motion kind. The brief-kind response-filed event is
+    declared and switched off, so a substantive application earns no cell at
+    it while its ground truth stays tracked."""
     db = corpus.corpus_db_path(tmp_path)
     case_id = "scotus/9525000005"
     with corpus.connect(db) as conn:
@@ -1041,6 +1044,10 @@ def test_forecastable_events_fans_out_the_interim_response_moments(tmp_path: Pat
         corpus.upsert_events(conn, [_application_event(case_id), *_response_events(case_id)])
 
     assert set(forecastable_events(db, "scotus", 9525000005)) == {
+        "evt-motion-disposition",
+        "evt-order-response-requested-disposition",
+    }
+    assert set(open_events(db, "scotus", 9525000005)) == {
         "evt-motion-disposition",
         "evt-order-response-requested-disposition",
         "evt-brief-response-disposition",
@@ -2262,6 +2269,24 @@ _RELISTED = [
 ]
 
 
+@pytest.fixture
+def relist_switched_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The relist moment read as switched on.
+
+    The moment is declared and switched off, and the conference bound it keeps
+    for the day it is switched on again is only reachable through an admitted
+    cell, so the tests of that bound read the table with the switch set.
+    """
+    spec = moments.spec_for("evt-order-relist-disposition")
+    assert spec is not None and not spec.forecastable
+    monkeypatch.setattr(
+        moments,
+        "_BY_EVENT_ID",
+        {**moments._BY_EVENT_ID, spec.event_id: dataclasses.replace(spec, forecastable=True)},
+    )
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 @pytest.mark.parametrize(
     ("event_id", "kind", "entries", "today", "admitted"),
     [
@@ -2288,8 +2313,8 @@ _RELISTED = [
         ),
         # The first conference after the brief has sat: closed.
         ("evt-brief-sg-disposition", EventKind.brief, _RELISTED, date(2026, 10, 19), False),
-        # A call for a response takes the petition off the conference it was
-        # distributed for before the call, which never counts: open.
+        # A call for a response is declared and switched off: no cell is
+        # offered at it, whatever its conference did.
         (
             "evt-order-call-for-response-disposition",
             EventKind.order,
@@ -2298,9 +2323,9 @@ _RELISTED = [
                 {"Date": "Oct 05 2026", "Text": "Response Requested. (Due November 4, 2026)"},
             ],
             date(2026, 10, 19),
-            True,
+            False,
         ),
-        # Redistributed after the call, for a conference that has since sat: closed.
+        # Redistributed after the call, for a conference that has since sat.
         (
             "evt-order-call-for-response-disposition",
             EventKind.order,
@@ -2326,7 +2351,8 @@ def test_a_conference_bounded_cert_cell_closes_once_the_next_conference_sits(
     admitted: bool,
 ) -> None:
     """Each moment forecasts the next conference, so a petition that conference left
-    undecided has moved to another population and earns no cell placed back at it."""
+    undecided has moved to another population and earns no cell placed back at it.
+    The relist rows read the moment as switched on."""
     db = corpus.corpus_db_path(tmp_path)
     _bounded_moment_case(db, event_id, kind, entries)
     with corpus.connect(db) as conn:
@@ -2334,6 +2360,17 @@ def test_a_conference_bounded_cert_cell_closes_once_the_next_conference_sits(
     assert (event_id in offered) is admitted
 
 
+def test_a_relist_earns_no_cell_while_the_moment_is_switched_off(tmp_path: Path) -> None:
+    """Declared and switched off: the event exists and no cell is offered at it,
+    with the relisted-for conference still ahead."""
+    db = corpus.corpus_db_path(tmp_path)
+    _bounded_moment_case(db, "evt-order-relist-disposition", EventKind.order, _RELISTED)
+    with corpus.connect(db) as conn:
+        offered = forecastable_event_ids(conn, "scotus", 91, today=date(2026, 10, 12))
+    assert "evt-order-relist-disposition" not in offered
+
+
+@pytest.mark.usefixtures("relist_switched_on")
 def test_a_relist_cell_refuses_without_a_readable_payload(tmp_path: Path) -> None:
     """No live payload is no evidence the conference has not sat, so the cell waits."""
     db = corpus.corpus_db_path(tmp_path)

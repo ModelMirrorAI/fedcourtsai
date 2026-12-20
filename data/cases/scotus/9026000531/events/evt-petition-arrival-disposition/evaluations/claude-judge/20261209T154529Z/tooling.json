@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000531",
+  "run_id": "20261209T154529Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The staged decided-docket snapshot made every forecast-document claim (waiver, distribution, denial date) checkable without retrieval.",
+    "The staged petition text let me verify the record facts each rationale relied on."
+  ],
+  "gaps": [],
+  "notes": "Simple cell: three forward predictions, all denied-at-about-1%, against a first-conference denial. No statpack rebuild was needed because no candidate's base-rate figure was in question."
+}

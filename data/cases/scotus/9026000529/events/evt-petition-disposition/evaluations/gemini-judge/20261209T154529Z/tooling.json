@@ -1,0 +1,25 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000529",
+  "gaps": [
+    "grep_search respects ignore files on untracked/staged case directories by default, requiring read_file line-range reads for large staged documents like appendix.txt."
+  ],
+  "helpful": [
+    "Provisioned petition.txt and appendix.txt made it possible to verify lower-court NMCCA holdings directly and catch fabricated exhibits, dates, quotes, and case citations in gemini-baseline's reasoning.md.",
+    "Harness-captured retrieval_log.json with 100% capture on claude-baseline exposed that claude-baseline never opened appendix.txt and only ran a 40-line grep on petition.txt despite claiming to have read petition.txt and skimmed appendix.txt.",
+    "fedcourts statpack-at cleanly reconstructed historical statpack build 8a8367f41747 (sha256:86f2abef...) under sal-v8 so candidates' base-rate figures could be checked accurately after main moved to sal-v10."
+  ],
+  "notes": "Clean forward cert-stage evaluation across three blinded candidates; no flags required.",
+  "role": "evaluator",
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command (fedcourts statpack-at)"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

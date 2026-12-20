@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.4,
+    "notes": "Due-process personal-jurisdiction limits (general jurisdiction at a former headquarters; specific jurisdiction over non-resident plaintiffs) in a large coordinated infant-formula mass tort in Illinois state court. Real commercial stakes, four cert-stage amicus filings and a call for a response, but an interlocutory, error-correction petition from an intermediate state court applying settled doctrine; denied without noted dissent (Justice Alito not participating), so it leaves no national rule."
+  },
+  "brier_score": 0.0006250000000000001,
+  "brier_skill_score": 0.761864845839304,
+  "case_id": "scotus/9026000029",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": 0.0019995599991433606
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.11,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.001,
+          "Gorsuch": 0.005,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0019995599991433606,
+    "total": 0.0019995599991433606
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:40:37.604147Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction run 2026-10-29/30, event resolved 2026-12-07. Retrieval log shows only provisioned record, statpack, corpus queries and older precedent lookups; no retrieved_doc_date on or after resolution and no query for this petition's disposition. Reasoning treats the outcome as open. All rows are outcome_only (results not captured), so graded on queries: two CourtListener opinion searches for the decision below and a related district-court case, and three generic corpus queries; none reaches for this petition's disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.35,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied.",
+        "claim": "The Court will deny the petition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: distributed Aug 19 for the 9/28 conference, 'Response Requested' Sep 1, BIO filed Oct 30, second distribution Nov 17 for the 12/4 conference, denied Dec 7. No waiver and no Nov 13 conference appear; Nov 13 is the reply's filing date.",
+        "claim": "Denial will come on the first distribution after a November 13, 2026 conference, respondents having waived and no response having been called for.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome distribution_count 2 against a frozen count of 1; a further distribution occurred.",
+        "claim": "Only a modest (~11%) chance of any further distribution.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "cvsg_date null.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false.",
+        "claim": "A routine unsigned denial with no noted dissent or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261030T142128Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:40:37.604147Z"
+  },
+  "reasoning_quality": 0.4,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,27 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9026000163",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reconstructed the exact prediction-time statpack build (00ea7cdbd898) for verifying candidates' cited counts",
+    "courtlistener.read_document verified Abouammo v. United States slip opinion holdings and footnote 3 against candidates' claims",
+    "provisioned appendix.txt and briefs allowed line-by-line verification of record citations and detection of fabricated facts"
+  ],
+  "notes": "Clean forward cert-stage evaluation cell; statpack-at and CourtListener read_document resolved all external references cleanly.",
+  "role": "evaluator",
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at",
+    "courtlistener.search",
+    "courtlistener.read_document",
+    "fedcourts validate"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

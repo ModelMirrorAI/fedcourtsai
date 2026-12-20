@@ -1,0 +1,25 @@
+{
+  "actor_id": "gemini-baseline",
+  "case_id": "scotus/9026000681",
+  "gaps": [
+    "CourtListener MCP metadata records existed for recent D.C. Circuit opinions (113 F.4th 943 and 989 F.3d 4) without stored full opinion text in search_document.",
+    "fedcourts query lacks an --originating-court filter to slice SCOTUS cert petitions by originating circuit directly."
+  ],
+  "helpful": [
+    "Full untruncated provisioning of petition.txt including the complete D.C. Circuit opinion (176 F.4th 32), rehearing orders, and SEC order.",
+    "Pre-computed cert_anchor and cert_amicus_line in record/context.json alongside metrics/statpack.md cuts.",
+    "same-question.json confirming no companion or overlapping pending petitions."
+  ],
+  "notes": "All provisioned inputs were complete and consistent; mode was forward and no leakage or third-party forecast exposure occurred.",
+  "role": "predictor",
+  "run_id": "20261211T011900Z",
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_search_document",
+    "mcp_websearch_web_search"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

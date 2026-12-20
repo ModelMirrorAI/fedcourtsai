@@ -1,0 +1,14 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9026000492",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-petition-disposition",
+      "message": "gemini-baseline\u2019s rationale cites 2025 IL App (1st) 241362-U and roughly 540 plaintiffs. The appealed order in Appendix A is 2026 IL App (1st) 250614-U and concerns 180 plaintiffs. The rationale uses an unsupported post-divestiture percentage and a different packager to justify its vehicle assessment. These discrepancies affect the rationale grade. The disposition and Brier scores use the staged prediction as filed.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261208T154346Z"
+}

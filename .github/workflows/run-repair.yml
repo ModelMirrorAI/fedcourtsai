@@ -81,6 +81,7 @@ on:
           - cert-amicus-rederive
           - salience-cert-backfill
           - application-reread
+          - decision-below-reread
           - live-snapshot-restore
           - regrade-stale
           - refused-attempt-removal
@@ -105,7 +106,7 @@ on:
         default: ""
         type: string
       repair_target:
-        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut."
+        description: "The pass's subject: a distribution parse label, the cells to re-grade or whose refused attempts to remove, the Term to back-fill, or the cases to re-cut or whose decision below to re-read."
         required: false
         default: ""
         type: string
@@ -216,7 +217,7 @@ jobs:
     # future selector value the full writer credential set by default, which is
     # the wrong direction for a list that is expected to grow.
     if: >-
-      ${{ contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","live-snapshot-restore"]'), inputs.repair)
+      ${{ contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","decision-below-reread","live-snapshot-restore"]'), inputs.repair)
       && needs.authorize.result == 'success'
       && (needs.authorize.outputs.attempt == github.run_attempt
       || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor))) }}
@@ -238,7 +239,7 @@ jobs:
     # overlap a writer's push; the blob is content-addressed, so it reads one
     # consistent version either way.
     concurrency:
-      group: ${{ (needs.authorize.result == 'success' && (needs.authorize.outputs.attempt == github.run_attempt || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor)))) && contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","live-snapshot-restore"]'), inputs.repair) && inputs.repair_mode == 'apply' && 'corpus-write' || format('corpus-write-skip-{0}', github.run_id) }}
+      group: ${{ (needs.authorize.result == 'success' && (needs.authorize.outputs.attempt == github.run_attempt || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor)))) && contains(fromJSON('["unlatch-overselected","qp-backfill","rederive-distribution-parse","normalize-docket-markings","response-backfill","arrival-backfill","merits-phantom-removal","disposition-convergence","lost-outcomes","event-definition-backfill","amicus-rederive","cert-amicus-rederive","salience-cert-backfill","application-reread","decision-below-reread","live-snapshot-restore"]'), inputs.repair) && inputs.repair_mode == 'apply' && 'corpus-write' || format('corpus-write-skip-{0}', github.run_id) }}
       cancel-in-progress: false
     runs-on: ubuntu-26.04
     # Headroom over the longest chain of capped steps a dispatch can run: the
@@ -333,7 +334,7 @@ jobs:
       # wipe remote objects. The 1h session outlasts the whole run.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
         if: ${{ inputs.repair_mode == 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -352,7 +353,7 @@ jobs:
       # credential steps runs on any dispatch.
       - name: Configure AWS credentials (corpus S3 remote, read-only)
         if: ${{ inputs.repair_mode != 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME_READONLY }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -1535,6 +1536,98 @@ jobs:
             exit 0
           fi
 
+      # Bring forward the decision-below fill's next walk of named cases
+      # (`fedcourts reread-decision-below`; docs/data-pipeline.md): a stored
+      # `lower-court-docket` or `decision-below` row is a reading as of the
+      # case's fill stamp, and the fill walks a stamped case again only once
+      # the stamp is 30 days old. Where the reader has changed and a stored
+      # reading is known to be wrong, this pass clears the stamp of each case
+      # `repair_target` names, and run-pull's fill takes it as never
+      # attempted: at its next full live window where the ledger forecasts the
+      # case, else when the rotation reaches it. It asks CourtListener nothing and writes no
+      # document, so this job holds no CourtListener token for it: the fill
+      # does both, in the job that already holds one.
+      #
+      # Corpus-only: the stamp is an index column, so a pointer-only commit,
+      # and no fetch/ff-only ahead of it. Re-dispatching in `dry-run` straight
+      # after the apply, before the fill stamps the cases again, is the
+      # control: it must report `total_changes = 0`.
+      - name: Clear the decision-below fill stamps
+        if: ${{ inputs.repair == 'decision-below-reread' && steps.dedupe-live-rows.outcome == 'success' }}
+        # Index-only: one row read a named case, at most 50 of them.
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPAIR: ${{ inputs.repair }}
+          REPAIR_MODE: ${{ inputs.repair_mode }}
+          REPAIR_BOUND: ${{ inputs.repair_bound }}
+          REPAIR_TARGET: ${{ inputs.repair_target }}
+        run: |
+          set -euo pipefail
+          # The bound before anything else, as every bounded pass here.
+          # `Validate the repair selector` duplicates it word for word so a bad
+          # dispatch dies before any credential is minted; this copy is the one
+          # of record.
+          if [ "${REPAIR_MODE}" = "apply" ] \
+            && ! [[ "${REPAIR_BOUND}" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::repair=${REPAIR} with repair_mode=apply needs repair_bound set to a positive integer — the count read off a previous dry-run dispatch's ledger. Re-dispatch with that number."
+            exit 1
+          fi
+          # `repair_target` names the cases. It is maintainer-typed free text
+          # entering a shell, so it is handled as data throughout: expanded
+          # from the environment (never interpolated into this script), split
+          # on whitespace, and every line matched against the case grammar
+          # before the command sees it.
+          case_grammar='^scotus/[0-9]{1,12}$'
+          case_args=()
+          case_malformed=0
+          named_cases=" "
+          while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            if ! [[ "$line" =~ $case_grammar ]]; then
+              echo "::error::malformed case (want scotus/<docket id>, e.g. scotus/9026000654): ${line}"
+              case_malformed=1
+            elif [[ "$named_cases" == *" ${line} "* ]]; then
+              echo "::error::case named twice: ${line}"
+              case_malformed=1
+            else
+              named_cases+="${line} "
+              case_args+=(--case "$line")
+            fi
+          done < <(printf '%s\n' "${REPAIR_TARGET}" | tr -s ' \t\r' '\n')
+          if [ "$case_malformed" -ne 0 ]; then
+            echo "::error::refusing the whole case list — correct the lines above and re-dispatch."
+            exit 1
+          fi
+          # Two arguments a case.
+          if [ "${#case_args[@]}" -gt 100 ]; then
+            echo "::error::repair=${REPAIR} takes at most 50 cases in repair_target — split the list across dispatches."
+            exit 1
+          fi
+          if [ "${#case_args[@]}" -eq 0 ]; then
+            echo "::error::repair=${REPAIR} names no cases — set repair_target."
+            exit 1
+          fi
+          # No committed pointer means no corpus — no stamp to clear.
+          if [ ! -f corpus/corpus.db.ref ]; then
+            echo "no corpus pointer yet; skipping the decision-below re-read"; exit 0
+          fi
+          if [ "${REPAIR_MODE}" = "apply" ]; then
+            gh auth setup-git # persist-credentials is false on checkout
+          fi
+          # One pass, whichever mode: the command's plan IS its write set.
+          # Declared outside the guard so the expansion is total under `set -u`.
+          apply_args=()
+          if [ "${REPAIR_MODE}" = "apply" ]; then
+            apply_args+=(--apply --max-changes "${REPAIR_BOUND}")
+          fi
+          uv run fedcourts reread-decision-below "${case_args[@]}" "${apply_args[@]}" 2>&1 \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "${REPAIR_MODE}" != "apply" ]; then
+            echo "dry-run only; nothing written."
+            exit 0
+          fi
+
       # Restore a day's live snapshot where a same-day CourtListener refresh
       # stored over it. A case has one snapshot key per day, shared by the live
       # channel and the refresh; the refresh leaves a stored live snapshot in
@@ -1697,11 +1790,18 @@ jobs:
   # attacker-shaped bytes is the step most likely to run code nobody wrote.
   # So for these seven the parse runs in a job of its own that holds NO
   # credential,
-  # and the jobs on either side talk to it only through two small JSON files
-  # with versioned, validated schemas:
+  # and the jobs on either side talk to it only through small JSON files with
+  # versioned, validated schemas (the projection and the plan; for the
+  # document back-fill's link-source mode, the link book too):
   #
   #   handoff-projection  read-only role; pulls the corpus and writes the few
   #                       PUBLIC facts the parse needs (fedcourtsai/handoff.py)
+  #   handoff-lend        the link-source mode only, and the one exception
+  #                       to "no credential beside third-party bytes": it
+  #                       holds the CourtListener token, in one step, and
+  #                       nothing else, and what it reads is JSON alone
+  #                       (the Court's dockets, CourtListener's entries),
+  #                       never a filing; it writes the link book
   #   handoff-parse       no environment, no `id-token`, no secret; fetches
   #                       and parses, prints the dry-run ledger, writes the
   #                       plan, and on an apply uploads it
@@ -1720,9 +1820,11 @@ jobs:
   # A job without the permission has no pair at all, and its guard is true.
   #
   # The repository is public, so a run artifact is downloadable by any
-  # signed-in user while it exists. Both files therefore carry public Court
+  # signed-in user while it exists. The files therefore carry public Court
   # data only — case ids, docket numbers, listing keys, docket JSON as the
-  # Court serves it, facts read off the Court's own documents — never a corpus
+  # Court serves it, facts read off the Court's own documents, and in the link
+  # book the public docket's entry dates and texts, document labels and Court
+  # addresses as CourtListener carries them — never a corpus
   # row, a snapshot or a stored document; each model's docstring says why its
   # fields are public. One day of retention, and named per run. Four plans
   # carry what a self-represented filer's contact details sit in: the
@@ -2023,13 +2125,14 @@ jobs:
           REPAIR: ${{ inputs.repair }}
           REPAIR_MODE: ${{ inputs.repair_mode }}
           REPAIR_BOUND: ${{ inputs.repair_bound }}
+          REPAIR_OPTIONS: ${{ inputs.repair_options }}
           HANDOFF_PROJECTION: ${{ runner.temp }}/handoff/projection.json
         run: |
           set -euo pipefail
-          # Validate the bound before anything else. `repair_passes.py`
-          # duplicates each refusal word for word so a bad dispatch dies before
-          # any credential is minted; this copy is the one of record, because
-          # the step has to be safe on whatever reaches it.
+          # Validate the bound and the option vocabulary before anything else.
+          # `repair_passes.py` duplicates each refusal word for word so a bad
+          # dispatch dies before any credential is minted; this copy is the one
+          # of record, because the step has to be safe on whatever reaches it.
           if [ "${REPAIR_MODE}" = "apply" ] \
             && ! [[ "${REPAIR_BOUND}" =~ ^[1-9][0-9]*$ ]]; then
             echo "::error::repair=${REPAIR} with repair_mode=apply needs repair_bound set to a positive integer — the count read off a previous dry-run dispatch's ledger. Re-dispatch with that number."
@@ -2042,6 +2145,29 @@ jobs:
             echo "::error::repair=${REPAIR} reads repair_bound in BOTH modes, so it must be a positive integer wherever it is set — a bound its dry run would also spend. Clear the field or correct the number."
             exit 1
           fi
+          # `link-source` walks the link-source mode's class instead: the gap
+          # rows of the Terms whose docket JSON names no document address. The
+          # worklist then names the mode, and every later job reads it there.
+          accepted_options="link-source"
+          class_args=()
+          option_malformed=0
+          while IFS= read -r option; do
+            [ -n "$option" ] || continue
+            case " ${accepted_options} " in
+              *" ${option} "*) ;;
+              *)
+                echo "::error::repair=${REPAIR} does not accept the option '${option}' — it accepts: ${accepted_options:-none}."
+                option_malformed=1
+                continue ;;
+            esac
+            case "$option" in
+              link-source) class_args=(--link-source courtlistener) ;;
+            esac
+          done < <(printf '%s\n' "${REPAIR_OPTIONS}" | tr -s ', \t\r' '\n')
+          if [ "$option_malformed" -ne 0 ]; then
+            echo "::error::refusing the whole option list — correct the switches above and re-dispatch."
+            exit 1
+          fi
           slice_args=()
           if [ -n "${REPAIR_BOUND}" ]; then
             slice_args+=(--max-cases "${REPAIR_BOUND}")
@@ -2049,7 +2175,7 @@ jobs:
           # The summary is capped: GitHub errors the file command past 1 MiB.
           # The head reaches the summary; the full ledger is in the step log.
           uv run fedcourts backfill-documents --emit-worklist "${HANDOFF_PROJECTION}" \
-            "${slice_args[@]}" > /tmp/document-projection.txt
+            "${class_args[@]}" "${slice_args[@]}" > /tmp/document-projection.txt
           cat /tmp/document-projection.txt
           head -n 60 /tmp/document-projection.txt >> "$GITHUB_STEP_SUMMARY"
 
@@ -2065,8 +2191,134 @@ jobs:
           # because it exists to hand one file to the next job.
           retention-days: 1
 
-  # The parse: every fetch from the Court's site and every parse of what it
-  # served happens here and nowhere else. No `environment:`, so no environment
+  # The lend step of the document back-fill's link-source mode: the one job of
+  # the split that holds the CourtListener token, and it holds nothing else. No
+  # `id-token`, so no AWS role and no corpus; no App token. It reads the
+  # worklist, fetches docket JSON from the Court and entry JSON from
+  # CourtListener, and writes the link book the parse lends from: entry dates
+  # and texts, document labels and addresses on the Court's host. It fetches no
+  # filing and parses no PDF.
+  #
+  # It runs on every pass that crosses the hand-off, because the parse needs
+  # it and a skipped job would skip the parse with it. On any other pass every
+  # step is skipped; on a document back-fill worklist that names no link
+  # source it reads the worklist and stops, with no token step and no
+  # upstream request. The token is bound to the one step that reads the link
+  # source.
+  handoff-lend:
+    needs: [authorize, validate, handoff-projection]
+    if: >-
+      ${{ (inputs.repair == 'opinion-votes' || inputs.repair == 'order-votes' || inputs.repair == 'application-backfill' || inputs.repair == 'opinion-record' || inputs.repair == 'ocr-recovery' || inputs.repair == 'recut' || inputs.repair == 'document-backfill')
+      && needs.authorize.result == 'success'
+      && (needs.authorize.outputs.attempt == github.run_attempt
+      || contains(needs.authorize.outputs.rerunners, format(',{0},', github.triggering_actor))) }}
+    runs-on: ubuntu-26.04
+    # Setup plus the read's own cap below.
+    timeout-minutes: 40
+    environment: prod
+    permissions:
+      contents: read
+    outputs:
+      # Empty where the worklist names no link source. The parse downloads the
+      # book by this id, so no other job's upload can stand in for it.
+      book-artifact: ${{ steps.upload-book.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ inputs.repair == 'document-backfill' }}
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Sync the working tree to the current tip of the default branch
+        if: ${{ inputs.repair == 'document-backfill' }}
+        # The same tree the projection and the parse run, so the worklist's
+        # link class is checked against the configuration that wrote it. The
+        # repo is public, so this read-only fetch needs no credentials.
+        run: |
+          set -euo pipefail
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard FETCH_HEAD
+
+      - uses: ./.github/actions/setup-python-env
+        if: ${{ inputs.repair == 'document-backfill' }}
+        with:
+          restore-cache: "false"
+
+      - name: Download the projection
+        if: ${{ inputs.repair == 'document-backfill' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.handoff-projection.outputs.projection-artifact }}
+          path: ${{ runner.temp }}/handoff
+          merge-multiple: true
+
+      - name: Read whether the worklist names a link source
+        id: mode
+        if: ${{ inputs.repair == 'document-backfill' }}
+        env:
+          HANDOFF_PROJECTION: ${{ runner.temp }}/handoff/projection.json
+        run: |
+          set -euo pipefail
+          # The file name is an argument and the field name a literal, so
+          # nothing read from the file is interpolated into a program.
+          link_source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_PROJECTION}")"
+          if [ "${link_source}" = "courtlistener" ]; then
+            echo "lend=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lend=false" >> "$GITHUB_OUTPUT"
+            echo "the worklist names no link source; nothing to lend."
+          fi
+
+      - name: Read the link source
+        if: ${{ steps.mode.outputs.lend == 'true' }}
+        # One paced docket GET from the Court per item and its lead, and the
+        # link source's requests, which its client paces under the account's
+        # ceilings and stops at the `document-links` share: 200 requests, at
+        # least eight minutes at 25 a minute and about a hundred dockets at
+        # most. Once the share is spent every later item is refused without a
+        # request to either upstream, so an unbounded dry run's worklist ends
+        # in seconds and the book names what it reached.
+        timeout-minutes: 30
+        env:
+          FEDCOURTS_COURTLISTENER_API_TOKEN: ${{ secrets.COURTLISTENER_API_TOKEN }}
+          FEDCOURTS_COURTLISTENER_RPM: ${{ vars.COURTLISTENER_RPM || '25' }}
+          FEDCOURTS_COURTLISTENER_RPH: ${{ vars.COURTLISTENER_RPH || '300' }}
+          FEDCOURTS_COURTLISTENER_RPD: ${{ vars.COURTLISTENER_RPD || '1400' }}
+          HANDOFF_PROJECTION: ${{ runner.temp }}/handoff/projection.json
+          HANDOFF_BOOK: ${{ runner.temp }}/handoff/book/book.json
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "${HANDOFF_BOOK}")"
+          # The read's warnings can quote upstream's error text, so stderr
+          # stays in the log, under suspended workflow commands, and only the
+          # command's ledger (counts and docket numbers) reaches the summary.
+          stop_token="$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          echo "::stop-commands::${stop_token}"
+          status=0
+          uv run fedcourts backfill-documents --worklist "${HANDOFF_PROJECTION}" \
+            --lend-out "${HANDOFF_BOOK}" > /tmp/document-lend.txt || status=$?
+          cat /tmp/document-lend.txt
+          head -c 100000 /tmp/document-lend.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "::${stop_token}::"
+          exit "${status}"
+
+      - name: Upload the link book
+        id: upload-book
+        if: ${{ steps.mode.outputs.lend == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repair-link-book-${{ github.run_id }}
+          path: ${{ runner.temp }}/handoff/book/book.json
+          if-no-files-found: error
+          overwrite: true
+          # Public docket facts only (entry dates and texts, document labels
+          # and Court addresses); one day, because it exists to hand one file
+          # to the next job.
+          retention-days: 1
+
+  # The parse: every fetch of a filing from the Court's site and every parse
+  # of what it served happens here and nowhere else (the lend job above reads
+  # docket JSON there for the link-source mode, and no filing). No `environment:`, so no environment
   # secret or variable is in reach; no `id-token`, so no OIDC request pair; no
   # App token. The guard below asserts the two properties a job could still
   # be handed by mistake, and is true here because the permission is absent.
@@ -2079,7 +2331,7 @@ jobs:
   # produced; the uv cache is never saved from here, and the remaining cache
   # path is stated in docs/security.md, *S3 / the private stores*.
   handoff-parse:
-    needs: [authorize, validate, handoff-projection]
+    needs: [authorize, validate, handoff-projection, handoff-lend]
     if: >-
       ${{ (inputs.repair == 'opinion-votes' || inputs.repair == 'order-votes' || inputs.repair == 'application-backfill' || inputs.repair == 'opinion-record' || inputs.repair == 'ocr-recovery' || inputs.repair == 'recut' || inputs.repair == 'document-backfill')
       && needs.authorize.result == 'success'
@@ -2169,11 +2421,26 @@ jobs:
             pdftoppm -v 2>&1 | head -n 1 || true
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # By the id the projection job published: the lend job runs between the
+      # two and holds this run's artifact token, so the name alone is not the
+      # binding.
       - name: Download the projection
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: repair-projection-${{ github.run_id }}
+          artifact-ids: ${{ needs.handoff-projection.outputs.projection-artifact }}
           path: ${{ runner.temp }}/handoff
+          merge-multiple: true
+
+      # The link-source mode's book, by the id its own job published. A
+      # worklist that names a link source and finds no book here is refused by
+      # the command; so is a book beside a worklist that names none.
+      - name: Download the link book
+        if: ${{ inputs.repair == 'document-backfill' && needs.handoff-lend.outputs.book-artifact != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.handoff-lend.outputs.book-artifact }}
+          path: ${{ runner.temp }}/handoff/book
+          merge-multiple: true
 
       # Read each outcome's record off the Court's documents. An outcome
       # carrying the same record is planned as unchanged, which makes a re-run
@@ -2459,6 +2726,7 @@ jobs:
           REPAIR_MODE: ${{ inputs.repair_mode }}
           HANDOFF_PROJECTION: ${{ runner.temp }}/handoff/projection.json
           HANDOFF_PLAN: ${{ runner.temp }}/handoff/plan.json
+          HANDOFF_BOOK: ${{ runner.temp }}/handoff/book/book.json
         run: |
           set -euo pipefail
           # Read off the machine-readable ledger the dry run prints last; the
@@ -2468,6 +2736,12 @@ jobs:
             grep -h '^{"applied"' "$1" | tail -n 1 \
               | uv run python -c 'import json,sys; print(json.load(sys.stdin)[sys.argv[1]])' "$2"
           }
+          # The link book, where the lend job wrote one. Whether the worklist
+          # needs it is the command's refusal, in both directions.
+          link_args=()
+          if [ -f "${HANDOFF_BOOK}" ]; then
+            link_args=(--links "${HANDOFF_BOOK}")
+          fi
           # The slice's wall clock, measured from the moment the command starts.
           # The step has 30 minutes (1800 s); the class walk is the
           # projection's, and the write, the witness, the push and the commit
@@ -2509,11 +2783,11 @@ jobs:
           status=0
           if [ "${REPAIR_MODE}" = "apply" ]; then
             uv run fedcourts backfill-documents --worklist "${HANDOFF_PROJECTION}" \
-              --plan-out "${HANDOFF_PLAN}" --deadline-seconds 1500 > /tmp/document-parse.txt \
-              || status=$?
+              "${link_args[@]}" --plan-out "${HANDOFF_PLAN}" --deadline-seconds 1500 \
+              > /tmp/document-parse.txt || status=$?
           else
             uv run fedcourts backfill-documents --worklist "${HANDOFF_PROJECTION}" \
-              --deadline-seconds 1680 > /tmp/document-parse.txt || status=$?
+              "${link_args[@]}" --deadline-seconds 1680 > /tmp/document-parse.txt || status=$?
           fi
           cat /tmp/document-parse.txt
           # Bounded into the summary: GitHub discards a step summary above
@@ -2865,7 +3139,7 @@ jobs:
       # and rewrites rows and mirrors each snapshot to the content store, and
       # can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3092,7 +3366,7 @@ jobs:
       # index columns and pushes the blob, and can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
         if: ${{ inputs.repair_mode == 'apply' }}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3263,7 +3537,7 @@ jobs:
 
       # Same read-write (append-only) role as the corpus job's.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3610,7 +3884,7 @@ jobs:
       # replaces stored document rows in the content store and the index, and
       # can never wipe a remote object.
       - name: Configure AWS credentials (corpus S3 remote, read-write)
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -3926,7 +4200,15 @@ jobs:
           # stamp reads as standing on the re-read (the probe date against the
           # row's own live-poll stamp), so a mismatch here can also be a clock
           # rather than the content-store failure the error names.
-          uv run fedcourts backfill-documents --max-cases 0 > /tmp/document-verify.txt
+          # A link-source worklist's class is the mode's, so the re-read walks
+          # that class: it sends nothing to the link source and needs no token.
+          witness_args=()
+          link_source="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("link_source") or "")' "${HANDOFF_WORKLIST}")"
+          if [ "${link_source}" = "courtlistener" ]; then
+            witness_args=(--link-source courtlistener)
+          fi
+          uv run fedcourts backfill-documents "${witness_args[@]}" --max-cases 0 \
+            > /tmp/document-verify.txt
           summarize /tmp/document-verify.txt
           expected="$(ledger_field /tmp/document-apply.txt remaining)"
           found="$(ledger_field /tmp/document-verify.txt candidates)"
@@ -4264,7 +4546,7 @@ jobs:
   # not pass or this attempt is neither the one the gate judged nor a re-run by
   # a login the gate published. No checkout, no token, no environment.
   run-gate:
-    needs: [authorize, validate, repair, handoff-projection, handoff-parse, votes, applications, decision-record, opinion-record, documents-dry-run, documents, regrade]
+    needs: [authorize, validate, repair, handoff-projection, handoff-lend, handoff-parse, votes, applications, decision-record, opinion-record, documents-dry-run, documents, regrade]
     if: always()
     runs-on: ubuntu-26.04
     timeout-minutes: 5

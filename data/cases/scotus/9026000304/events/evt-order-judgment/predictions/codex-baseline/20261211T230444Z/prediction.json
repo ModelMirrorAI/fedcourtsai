@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "The succession rule governs temporary leadership across federal agencies, with immediate consequences for who may supervise federal prosecutions during a vacancy.",
+  "big_case_score": 0.82,
+  "case_id": "scotus/9026000304",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.075,
+        "Barrett": 0.15,
+        "Gorsuch": 0.11,
+        "Jackson": 0.045,
+        "Kagan": 0.072,
+        "Kavanaugh": 0.225,
+        "Roberts": 0.195,
+        "Sotomayor": 0.042,
+        "Thomas": 0.07,
+        "per-curiam": 0.016
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.17,
+        "Barrett": 0.14,
+        "Gorsuch": 0.26,
+        "Jackson": 0.28,
+        "Kagan": 0.45,
+        "Kavanaugh": 0.09,
+        "Roberts": 0.06,
+        "Sotomayor": 0.33,
+        "Thomas": 0.34
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.76
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-12",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-11",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-11T23:20:50.804054Z",
+  "engine": "codex",
+  "event_id": "evt-order-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-11.json",
+  "judgment": "reversed",
+  "model": "gpt-6.2-astra",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.76,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:98ce207b16cb6c2cbdadf22051f59a0c877bbf83f49410606a596aefd7e38263",
+    "label": "proc-v27",
+    "pipeline_sha": "930b0109259efda718955636109fceaf2c25ae23",
+    "stamped_at": "2026-12-11T23:20:50.804054Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261211T230444Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Section 3345(a)(1) assigns acting duties to the current first assistant to the vacant office. Congress specified prior service elsewhere in \u00a7 3345, so the Court will reject an implied requirement that the assistant already held that position when the vacancy arose."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The eligibility holding will extend to first assistants across offices covered by the Federal Vacancies Reform Act, including those outside the Justice Department."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "scotus/73281006",
+  "run_id": "20261209T230533Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "CourtListener search, get_more_results and read_document",
+    "fedcourts pdf-text",
+    "metrics/statpack.md and metrics/statpack.json",
+    "argument-features.json"
+  ],
+  "helpful": [
+    "The transcript records both sides' responses to the same proposed rule. The separate amicus segment made it possible to check who accepted which part of it."
+  ],
+  "gaps": [
+    "Recognizing a docketed respondent sur-reply would have supplied the City's final mootness argument in the provisioned text."
+  ]
+}

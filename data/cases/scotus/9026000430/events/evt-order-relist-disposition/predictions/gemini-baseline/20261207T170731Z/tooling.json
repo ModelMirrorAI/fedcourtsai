@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000430",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener search",
+    "courtlistener search_document",
+    "courtlistener read_document"
+  ],
+  "helpful": [
+    "Provisioned record/related/ Vide-linked companion snapshots (26-199, 26-201, 26-332, 26-335) immediately exposed that 26-430 is an opposed cross-petition relisted synchronously with two unopposed main petitions.",
+    "fedcourts query --docket-number allowed rapid lookup of parallel Sixth Circuit petition 25-1325 (Oklahoma v. United States), the OT2024 HISA GVR cluster, and four recent SCOTUS main-petition/cross-petition pairs (22-448/22-663, 23-235/23-395, 24-316/24-475, 22-277/22-393).",
+    "CourtListener MCP search_document and read_document retrieved the exact text and 6-3 lineup of FCC v. Consumers' Research, 606 U.S. 656 (2025)."
+  ],
+  "gaps": [
+    "Cert-stage amicus brief PDFs (Repole Stable, Inc., NAARV, Scott Dilworth) are counted on the docket and in context.json (cert_amicus_briefs=3) but their extracted text is not staged under record/documents/.",
+    "A structured Vide / cross-petition filter or originating_docket_number filter on fedcourts query would let predictors pull empirical cross-petition grant/denial base rates directly in one query."
+  ],
+  "notes": "All provisioned filings (petition, combined federal and Authority oppositions, cert reply, and Fifth Circuit opinion below) were clean, complete, and non-truncated."
+}

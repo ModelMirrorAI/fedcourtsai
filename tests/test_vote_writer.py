@@ -760,6 +760,65 @@ def test_a_record_the_ledger_check_would_refuse_is_held_back(tmp_path: Path) -> 
     assert "`participating` is 8" in reason
 
 
+@pytest.mark.parametrize("served", [None, "<table></table>"])
+def test_a_listing_that_is_not_served_or_prints_no_row_refuses_the_apply(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, served: str | None
+) -> None:
+    """A Term with a decided merits outcome has an opinion: an empty listing was not read."""
+    _stub_extraction(monkeypatch, opinion_lineups)
+    data_root, conn = _merits_ledger(tmp_path)
+
+    def handle(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(404) if served is None else httpx.Response(200, text=served)
+
+    with _client(handle) as client:
+        result = stamp_opinion_votes(
+            conn,
+            data_root,
+            OpinionFetcher(client),
+            lambda _t: GRANTED_NOTED,
+            apply=True,
+            max_stamps=5,
+        )
+    assert result.refused and not result.stamps
+    assert result.failures == ["OT25 opinions listing: not served, or it prints no opinion row"]
+    assert {reason for _, reason in result.skipped} == {
+        "the opinions listing could not be read: OT25"
+    }
+
+
+def test_a_listing_older_than_the_outcome_says_so(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A served copy that predates the decision is named, since a later read can differ."""
+    _stub_extraction(monkeypatch, opinion_lineups)
+    data_root = tmp_path / "data"
+    _outcome(
+        data_root,
+        7,
+        event_id="evt-order-judgment",
+        stage=Stage.merits,
+        resolved_at=date(2026, 9, 28),
+    )
+    _outcome(
+        data_root,
+        8,
+        event_id="evt-order-judgment",
+        stage=Stage.merits,
+        resolved_at=date(2026, 6, 1),
+    )
+    conn = _corpus(tmp_path, {7: "25-7", 8: "25-8"})
+    result = _stamp_opinions(data_root, conn, GRANTED_NOTED, apply=False)
+    reasons = dict(result.skipped)
+    newer = reasons["scotus/7/evt-order-judgment"]
+    assert newer.startswith("no opinion on the listing names the docket: 25-7 (the listing")
+    assert "the newest dated 2026-09-25, before this outcome's 2026-09-28" in newer
+    assert reasons["scotus/8/evt-order-judgment"] == (
+        "no opinion on the listing names the docket: 25-8"
+    )
+    assert not result.failures
+
+
 def test_a_dockets_own_listing_row_is_never_replaced_by_a_group_mates(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

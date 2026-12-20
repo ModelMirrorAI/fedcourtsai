@@ -1,0 +1,346 @@
+{
+  "$defs": {
+    "ContestInput": {
+      "additionalProperties": false,
+      "description": "One predictor's committed forecast as a contest number read it.",
+      "properties": {
+        "clock": {
+          "description": "When the harness ran the cell (`integrity.cell_clock`)",
+          "format": "date-time",
+          "title": "Clock",
+          "type": "string"
+        },
+        "event_id": {
+          "description": "The merits-stage event the cell forecast",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "forecast_exposure": {
+          "description": "Whether the cell's `flags.json` discloses a `forecast-exposure` note: someone else's forecast of the case surfaced while it worked",
+          "title": "Forecast Exposure",
+          "type": "boolean"
+        },
+        "judgment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Judgment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The cell's `judgment` label (`reversed`, `vacated`, ...), carried so a reviewer can see where the predicted disposition and a question's wording part ways"
+        },
+        "predictor_id": {
+          "title": "Predictor Id",
+          "type": "string"
+        },
+        "probability_disturbed": {
+          "description": "The cell's `probability`: P(the judgment below is disturbed)",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Probability Disturbed",
+          "type": "number"
+        },
+        "probability_yes": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "This predictor's P(Yes): `probability_disturbed` carried through the two conditionals; null where the row carries no number",
+          "title": "Probability Yes"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "yes_given_disturbed": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P(the question resolves Yes | the judgment below is disturbed) as this forecast was read against the question's wording: 1 or 0 by the mapped side on a `clean` match, the reconciliation's figure on an `approximate` one, null where the row carries no number",
+          "title": "Yes Given Disturbed"
+        },
+        "yes_given_undisturbed": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "P(the question resolves Yes | the judgment below is left undisturbed), on the same terms as `yes_given_disturbed`",
+          "title": "Yes Given Undisturbed"
+        }
+      },
+      "required": [
+        "predictor_id",
+        "event_id",
+        "run_id",
+        "clock",
+        "probability_disturbed",
+        "judgment",
+        "forecast_exposure"
+      ],
+      "title": "ContestInput",
+      "type": "object"
+    },
+    "ContestQuestionForecast": {
+      "additionalProperties": false,
+      "description": "One contest question's row on a contest forecast.",
+      "properties": {
+        "case_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The ledger case the question maps to, if any",
+          "title": "Case Id"
+        },
+        "inputs": {
+          "description": "Each predictor's newest merits-stage forecast of the case, by predictor id",
+          "items": {
+            "$ref": "#/$defs/ContestInput"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "match": {
+          "anyOf": [
+            {
+              "enum": [
+                "clean",
+                "approximate",
+                "none"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How the question's resolution lines up with the ledger's binary, as the mapping records it: an `approximate` number is built from each forecast's reconciliation to the question's wording",
+          "title": "Match"
+        },
+        "mixed_moments": {
+          "description": "Whether the inputs sit on different merits moments, so the number blends reads taken at different points of the case",
+          "title": "Mixed Moments",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The mapping's note on why the match is what it is",
+          "title": "Note"
+        },
+        "percent_yes": {
+          "anyOf": [
+            {
+              "maximum": 99,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "`probability_yes` as the whole percentage to enter, rounded half up and held inside 1-99; null unless `status` is `forecast`",
+          "title": "Percent Yes"
+        },
+        "percent_yes_on_the_binary": {
+          "anyOf": [
+            {
+              "maximum": 99,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "What `percent_yes` would be with the mapped side taken as the whole answer and no reconciliation, shown beside it so the size of each reconciliation is visible; null unless `status` is `forecast`",
+          "title": "Percent Yes On The Binary"
+        },
+        "probability_yes": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The aggregate P(Yes); null unless `status` is `forecast`",
+          "title": "Probability Yes"
+        },
+        "question_id": {
+          "title": "Question Id",
+          "type": "string"
+        },
+        "status": {
+          "description": "`forecast` (a number to enter), `unreviewed` (the mapping awaits its hand review), `unmapped` (reviewed as `match: none`), `too-few-forecasts` (fewer predictors hold a merits forecast than the rule needs), `reconciliation-owed` (an `approximate` match where a predictor's newest forecast has no current reconciliation), `reconciliation-refused` (one of those forecasts drew a response the harness would not write, which waits for a person) or `resolved` (a merits outcome is committed)",
+          "enum": [
+            "forecast",
+            "unreviewed",
+            "unmapped",
+            "too-few-forecasts",
+            "reconciliation-owed",
+            "reconciliation-refused",
+            "resolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "yes_when": {
+          "anyOf": [
+            {
+              "enum": [
+                "disturbed",
+                "undisturbed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which side of the ledger's binary the question's Yes is; null where the mapping names none",
+          "title": "Yes When"
+        }
+      },
+      "required": [
+        "question_id",
+        "title",
+        "case_id",
+        "status",
+        "yes_when",
+        "match",
+        "note",
+        "probability_yes",
+        "percent_yes",
+        "inputs",
+        "mixed_moments"
+      ],
+      "title": "ContestQuestionForecast",
+      "type": "object"
+    },
+    "Judgment": {
+      "description": "What the Court did to the judgment below \u2014 the **merits** axis.\n\nDeliberately not members of :class:`Disposition`. A dismissal as improvidently\ngranted has no coherent value on the cert binary: certiorari *was* granted, and\nthe merits event resolved to nothing. Forcing it onto that axis would corrupt\nthe comparability anchor every grant-rate figure in this project rests on.\n\nOn the merits **binary** \u2014 P(disturbed), the axis a merits cell's Brier is\nscored on \u2014 ``dig`` and ``equally_divided`` count as *undisturbed*, because\nboth leave the judgment below standing (a DIG dissolves the writ, an\nequally divided Court affirms by operation of law). They stay in the scored\npool rather than being routed out, because the pooled baseline's\ndenominator (the statpack merits section's ``parsed``) includes them, and a\nscored population that dropped them would face a baseline computed over a\ndifferent one. ``judgment_correct`` keeps them as their own labels, so the\nexact-match axis never confuses a DIG with an affirmance.",
+      "enum": [
+        "affirmed",
+        "reversed",
+        "vacated",
+        "affirmed-in-part-reversed-in-part",
+        "dismissed-as-improvidently-granted",
+        "affirmed-by-an-equally-divided-court"
+      ],
+      "title": "Judgment",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "``contest-forecast.json`` \u2014 one probability per contest question.\n\nA separate product from the canonical ledger: each number is combined from\nthe predictors' committed merits forecasts under ``rule`` and scored by\nnothing in this repository. It carries no clock of its own, so a rebuild\nover an unchanged ledger and mapping reproduces it byte for byte, and the\ncommit that lands it is the record of when a number existed.",
+  "properties": {
+    "contest_id": {
+      "title": "Contest Id",
+      "type": "string"
+    },
+    "predictors": {
+      "description": "The predictor ids the rule combined, sorted",
+      "items": {
+        "type": "string"
+      },
+      "title": "Predictors",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/ContestQuestionForecast"
+      },
+      "title": "Questions",
+      "type": "array"
+    },
+    "reconcile_prompt_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "sha256 of the reconciliation prompt those reconciliations were made under, so an entered number names what produced it",
+      "title": "Reconcile Prompt Digest"
+    },
+    "reconciler_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The model id the reconciliations behind `approximate` numbers must carry to be current",
+      "title": "Reconciler Model"
+    },
+    "rule": {
+      "description": "The name of the aggregation rule the numbers were built under",
+      "title": "Rule",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contest_id",
+    "rule",
+    "predictors",
+    "questions"
+  ],
+  "title": "ContestForecast",
+  "type": "object"
+}

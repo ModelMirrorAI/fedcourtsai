@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Supremacy Clause / intergovernmental-immunity limits on state health-and-safety regulation of a private federal immigration-detention contractor; eight-judge dissent from denial of rehearing en banc below, a related petition (No. 25-828) with an invited federal brief, and cross-state relevance. Tempered by the interlocutory posture (vacated preliminary injunction, discrimination claim remanded), a single facility, one cert-stage amicus, and the outcome: an unexplained denial with no noted dissent, leaving the question for later vehicles."
+  },
+  "brier_score": 0.06760000000000001,
+  "brier_skill_score": 0.44322883321126016,
+  "case_id": "scotus/9026000071",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.3487773487773488,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.26,
+        "score": 0.0540456390201564
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.42,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.13,
+          "Barrett": 0.01,
+          "Gorsuch": 0.08,
+          "Jackson": 0.01,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.03,
+          "Roberts": 0.01,
+          "Sotomayor": 0.01,
+          "Thomas": 0.11
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0540456390201564,
+    "total": 0.0540456390201564
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:00:57.871760Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Log mode is forward; prediction made 2026-11-09, event resolved 2026-12-07. No retrieved_doc_date on or after resolution, no query for this petition's own disposition, and the reasoning treats the petition as pending. All calls are outcome_only (results not captured), so graded on their queries: provisioned record files, the statpack, and one corpus lookup of companion No. 25-828. No web search or own-docket query appears.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json actual_disposition denied; docket 'Dec 07 2026 Petition DENIED.'",
+        "claim": "The Court will most likely deny the petition for a writ of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "The Court will not call for the views of the Solicitor General on this docket.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial is an unexplained order; the staged record carries no statement of reasons and no disposition of No. 25-828.",
+        "claim": "The Court declines review because of the interlocutory remand posture and the availability of Nwauzor as a final-judgment vehicle.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "Docket: 'Nov 30 2026 DISTRIBUTED for Conference of 12/4/2026'; distribution_count 4. The document did name the one-to-two-further-relists path as the alternative.",
+        "claim": "A further distribution beyond the three is less likely than not (P=0.42).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "noted_dissent_from_denial false; no writing recorded on the order.",
+        "claim": "On denial, a dissent or statement respecting denial is unlikely (P=0.22), Alito, Thomas or Gorsuch if any.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:00:57.871760Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

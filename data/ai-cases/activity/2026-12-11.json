@@ -1,0 +1,23 @@
+{
+  "available": [
+    {
+      "case": "Concord Music Group v. Anthropic",
+      "category": "copyright",
+      "court": "cand",
+      "date_filed": "2026-12-04",
+      "docket_id": 72199828,
+      "docket_number": "5:26-cv-00880",
+      "documents": 1,
+      "entry_id": 487985728,
+      "entry_number": 147,
+      "kind": "complaint",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/72199828/147/concord-music-group-inc-v-anthropic-pbc/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-11",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}

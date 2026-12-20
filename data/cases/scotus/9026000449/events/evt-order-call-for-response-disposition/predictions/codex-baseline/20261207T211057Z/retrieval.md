@@ -1,0 +1,7 @@
+- `uv run fedcourts paths --court scotus --docket 9026000449 --event evt-order-call-for-response-disposition --role predictor` resolved the input paths. `uv run fedcourts query --help` supplied filter syntax. Neither was a corpus lookup.
+- `uv run fedcourts query --court scotus --docket-number 25-1349 --limit 1` returned *Roxane M. Marschner v. Richard A. Marschner*, a grant on October 1, 2026, from the Supreme Court of North Dakota. `ranged corpus reads: 21 GET(s), 5505024 byte(s)`
+- `uv run fedcourts query --court scotus --citation '581 U.S. 214' --limit 1` returned no row for *Howell*. The service reported sparse citation coverage. `ranged corpus reads: 10 GET(s), 2621440 byte(s)`
+- CourtListener MCP opinion search for `Marschner`, court `nd`, docket `20250066`, limit 1, returned HTTP 429 and no opinion.
+- CourtListener MCP opinion search for `Howell v. Howell`, court `scotus`, filed between January 1, 2017 and January 1, 2018, limit 1, returned HTTP 429 and no opinion.
+- Web search for `site:supremecourt.gov 25-1349 Marschner briefs indemnification United States Solicitor General amicus November 2026`, limit 4, required unavailable approval and returned no results.
+- Read the committed `metrics/statpack.md` modern-cert, originating-court, relist, CVSG, amicus and prior-Term salience cuts and checked the Florida Second District row in `metrics/statpack.json`.

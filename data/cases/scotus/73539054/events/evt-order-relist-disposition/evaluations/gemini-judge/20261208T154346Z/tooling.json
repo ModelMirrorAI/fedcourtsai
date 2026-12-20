@@ -1,0 +1,29 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/73539054",
+  "gaps": [
+    "Opinion text for SCOTUS opinion_id 11337518 (FCC v. AT&T, 608 U.S. 531) returned 'No text is available for this document' via CourtListener search_document, though provisioned cert briefs quoted the relevant passages in full"
+  ],
+  "helpful": [
+    "fedcourts statpack-at reconstructed exact build ca0c9e1a49e2 so candidate base-rate citations could be checked fairly after a later statpack refresh",
+    "provisioned appendix.txt containing the full D.C. Circuit opinion and rehearing orders enabled direct verification of lower-court forfeiture vs. merits holdings",
+    "CourtListener citation search quickly distinguished real F.4th citations (151 F.4th 347, 156 F.4th 86) from gemini-baseline's fabricated First Circuit citation (158 F.4th 189)"
+  ],
+  "notes": "Used UV_NO_CACHE=1 uv run --no-sync for fedcourts CLI commands (`fedcourts paths --court scotus --docket 73539054 --event evt-order-relist-disposition --role evaluator`, `fedcourts query --court scotus --docket-number 25-1422`, and `fedcourts query --court scotus --docket-number 25-567`).",
+  "role": "evaluator",
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "fedcourts query",
+    "mcp:courtlistener:search",
+    "mcp:courtlistener:search_document"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

@@ -1,0 +1,120 @@
+{
+  "actual_disposition": "other",
+  "actual_granted": 1,
+  "case_id": "scotus/73278510",
+  "disposition_basis": "standard",
+  "disposition_route": null,
+  "event_id": "evt-brief-judgment",
+  "interim_signals": null,
+  "judgment": "reversed",
+  "merits_author": "Gorsuch",
+  "merits_decision_method": "argued-signed",
+  "noted_dissent_from_denial": null,
+  "resolved_at": "2026-12-09",
+  "schema_version": "1.0",
+  "signals": {
+    "cvsg_date": null,
+    "distribution_count": 2,
+    "distribution_parse": "dist-v3"
+  },
+  "source": null,
+  "vote_provenance": {
+    "complete": true,
+    "documents": [
+      "https://www.supremecourt.gov/opinions/26pdf/25-459_new_o7jp.pdf"
+    ],
+    "grammars": [
+      {
+        "grammar": "scotus-syllabus",
+        "version": 6
+      }
+    ],
+    "participating": 9,
+    "source": "supremecourt-opinions"
+  },
+  "votes": [
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": "none"
+    }
+  ],
+  "writing_roles": [
+    {
+      "justice": "Thomas",
+      "writing": "none"
+    },
+    {
+      "justice": "Roberts",
+      "writing": "none"
+    },
+    {
+      "justice": "Alito",
+      "writing": "none"
+    },
+    {
+      "justice": "Sotomayor",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "writing": "none"
+    },
+    {
+      "justice": "Gorsuch",
+      "writing": "majority"
+    },
+    {
+      "justice": "Kavanaugh",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Jackson",
+      "writing": "none"
+    }
+  ]
+}

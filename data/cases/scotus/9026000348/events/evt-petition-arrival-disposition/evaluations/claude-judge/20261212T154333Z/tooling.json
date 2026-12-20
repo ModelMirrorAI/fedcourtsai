@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000348",
+  "run_id": "20261212T154333Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The decided-docket snapshot and the staged brief in opposition and reply settled every forecast claim without outside lookups."
+  ],
+  "gaps": [],
+  "notes": "Cert cell with a plenary grant; no base-rate dispute arose, so statpack-at was not needed."
+}

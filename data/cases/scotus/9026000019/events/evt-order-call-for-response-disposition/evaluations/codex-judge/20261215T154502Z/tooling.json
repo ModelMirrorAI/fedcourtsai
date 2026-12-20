@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000019",
+  "run_id": "20261215T154502Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts statpack-at",
+    "staged docket and briefs",
+    "blinded retrieval logs",
+    "JSON Schema validation"
+  ],
+  "helpful": [
+    "The opposition brief made both predictions about Louisiana’s arguments checkable.",
+    "The dated docket entries distinguished redistribution in November from the conference in December."
+  ]
+}

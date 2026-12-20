@@ -1,0 +1,155 @@
+{
+  "big_case_rationale": "Recurring ripeness question for religious land-use (RLUIPA/First Amendment) suits with a circuit split, SG participation and ~25 merits amici, but likely a narrow Article III holding on a messy vehicle.",
+  "big_case_score": 0.55,
+  "case_id": "scotus/73281006",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.09,
+        "Barrett": 0.12,
+        "Gorsuch": 0.24,
+        "Jackson": 0.04,
+        "Kagan": 0.09,
+        "Kavanaugh": 0.11,
+        "Roberts": 0.1,
+        "Sotomayor": 0.06,
+        "Thomas": 0.09,
+        "per-curiam": 0.06
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.22,
+        "Barrett": 0.1,
+        "Gorsuch": 0.15,
+        "Jackson": 0.5,
+        "Kagan": 0.08,
+        "Kavanaugh": 0.15,
+        "Roberts": 0.04,
+        "Sotomayor": 0.25,
+        "Thomas": 0.22
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.84
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "high",
+    "band_refused": null,
+    "cert_amicus_briefs": 9,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-10",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 5,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 1,
+      "fields": 4,
+      "sides": [
+        "Petitioner"
+      ]
+    },
+    "snapshot_date": "2026-12-09",
+    "snapshot_provenance": "dated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-09T23:12:26.766071Z",
+  "engine": "claude-code",
+  "event_id": "evt-argument-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-09.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.84,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:18ec450369831a9bb4abb5bca828514c77d63c12213e59e8d09198d477b1b619",
+    "label": "proc-v26",
+    "pipeline_sha": "516737fd93ca867559c5b32a1126471b77ac454d",
+    "stamped_at": "2026-12-09T23:12:26.766071Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261209T230533Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that Williamson County's finality requirement is not a freestanding prudential or land-use-specific ripeness rule but only an application of ordinary Article III injury-in-fact: finality matters when the plaintiff's injury depends on the outcome of the zoning process, and a plaintiff who alleges that a credible government threat of enforcement (the cease-and-desist letter and the mayor's statements) objectively chilled his religious exercise has alleged a completed, independent injury that is ripe without a final zoning decision."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a general rule reaching beyond this plaintiff \u2014 Article III governs land-use cases like all others, so no special finality prerequisite applies to claims whose injury does not turn on the zoning outcome \u2014 but resolves little else: it does not decide the merits of the First Amendment or RLUIPA claims, does not decide whether damages are available for chill, and leaves mootness of the prospective claims and the respondents' forfeiture arguments to the Sixth Circuit on remand."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

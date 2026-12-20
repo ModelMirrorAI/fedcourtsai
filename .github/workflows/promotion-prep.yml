@@ -329,9 +329,9 @@ jobs:
             # when it is what the merge is waiting on.
             { gate_line freshness "$f" fresh.log; gate_line registry "$r" registry.log; } > gate.ndjson
           fi
-          # Whether the batch owes the admin-read contexts stage, read at the
-          # commit the body describes: advisory, so a read that fails leaves
-          # the body silent on it rather than red.
+          # What the batch changes for the optional admin-read contexts stage,
+          # read at the commit the body describes: informational, so a read
+          # that fails leaves the body silent on it rather than red.
           uv run fedcourts contexts-due --at "$target_sha" --main-ref origin/main --json \
             > contexts-due.json 2> contexts-due.log || { cat contexts-due.log; rm -f contexts-due.json; }
           printf '%s\n' "${args[@]}" > step-args.txt

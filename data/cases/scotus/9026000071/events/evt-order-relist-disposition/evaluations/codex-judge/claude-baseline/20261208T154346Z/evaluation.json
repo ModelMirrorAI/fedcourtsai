@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.66,
+    "notes": "The choice of comparison facilities could affect which state health and inspection rules apply to federally contracted detention centers. The dispute has consequences beyond Tacoma, but arose on a preliminary injunction. The denial left the constitutional question open."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -1.4914686087809734,
+  "case_id": "scotus/9026000071",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.3487773487773488,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.55,
+        "score": -0.18085436097984364
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.4,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.25,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.07,
+          "Barrett": 0.01,
+          "Gorsuch": 0.03,
+          "Jackson": 0.02,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.02,
+          "Thomas": 0.08
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.18085436097984364,
+    "total": -0.18085436097984364
+  },
+  "correct": 0,
+  "created_at": "2026-12-08T17:03:57.005729Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-relist-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward run on November 9. The captured web request for conference entries and any disposition targeted companion No. 25-828. The corpus queries concerned that case and prior grants or GVRs. The reasoning treats Ferguson as pending, and nothing indicates the December 7 order was available to the candidate.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.16,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 7 order denied the petition, foreclosing both grant routes.",
+        "claim": "The Court will most likely grant review, either outright or by a later GVR.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The Ferguson denial contains no reference to Nwauzor. The staged record does not establish how the Court coordinated its treatment of the petitions.",
+        "claim": "The Court will act on Ferguson in tandem with Nwauzor.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "There was one additional distribution on November 30, but the predicted condition of a grant never occurred.",
+        "claim": "A grant would probably come without a further relist after November 13.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The proceedings end in denial with no CVSG entry, consistent with the null cvsg_date.",
+        "claim": "The Court will seek no further views from the Solicitor General in this docket.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The denial resulted in no question accepted for review and no merits holding.",
+        "claim": "On plenary review the Court would take the question as written and address direct regulation and discrimination together.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:cd5c6c02e5ce9b3663345f372b71c5d73a8f9324357a189f9ec7e67d87bda295",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:03:57.005729Z"
+  },
+  "reasoning_quality": 0.65,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.3484455958549223,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

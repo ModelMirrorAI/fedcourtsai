@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/73281056",
+  "run_id": "20261208T230655Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned argument transcript", "argument-features.json"],
+  "helpful": ["Full argument transcript", "Statpack merits disturbed-rate table"],
+  "gaps": ["Earlier-sitting opinion assignments for the current Term, to inform majority-author", "fedcourts query has no merits-judgment filter"],
+  "notes": "Forecast rests mainly on the transcript; merits briefs were provisioned but not read in full."
+}

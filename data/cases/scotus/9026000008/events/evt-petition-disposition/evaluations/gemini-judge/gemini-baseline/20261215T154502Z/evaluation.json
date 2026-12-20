@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.46,
+    "notes": "Published, divided Fourth Circuit decision (Wilkinson, J., dissenting) on public-school teacher Free Speech and Free Exercise challenges under Garcetti and Smith to student gender-identity guidelines, drawing 17 cert-stage amicus briefs (including 12 states) and four distributions before a clean cert denial without noted dissent; practical reach was tempered by MCPS's April 2026 policy revisions after Mahmoud and Mirabelli, an elementary-only assignment accommodation, and an ongoing Title VII claim below."
+  },
+  "brier_score": 0.0484,
+  "brier_skill_score": 0.21389343881550316,
+  "case_id": "scotus/9026000008",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.25,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.22,
+        "score": 0.014100000000000001
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.48,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.36,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.3,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.18,
+          "Barrett": 0.01,
+          "Gorsuch": 0.04,
+          "Jackson": 0.01,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.02,
+          "Roberts": 0.01,
+          "Sotomayor": 0.01,
+          "Thomas": 0.12
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.014100000000000001,
+    "total": 0.014100000000000001
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:11:46.659339Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction run on 2026-11-09, five weeks before the 2026-12-14 cert denial. Retrieval log (outcome_only capture) shows local input/statpack reads, five corpus queries on comparator dockets and open 2020s petitions, and CourtListener lookups of Mirabelli v. Bonta and three comparator dockets, all matching retrieval.md with no outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.68,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The petition was not denied on November 16, 2026; snapshots/2026-12-14.json records two additional distributions (November 30 for 12/4/2026 and December 7 for 12/11/2026, raising outcome.json signals.distribution_count from 2 to 4) before the December 14 denial.",
+        "claim": "Immediate denial on the November 16, 2026 order list is slightly more likely than receiving another relist after the November 13 conference.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshots/2026-12-14.json contains no CVSG order.",
+        "claim": "The Court will not issue a call for the views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and actual_granted = 0 on 2026-12-14.",
+        "claim": "The final disposition will be a denial of certiorari rather than a plenary grant, GVR, or summary reversal.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_basis = 'standard' and noted_dissent_from_denial = false, matching the bare 'Petition DENIED.' docket entry on December 14, 2026.",
+        "claim": "The modal denial order is a clean, unexplained denial without a noted dissent or separate statement.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied, so conditional plenary-grant, question-limiting, GVR, and merits-vote forecasts were never tested.",
+        "claim": "Conditional on grant-family action, a Mirabelli GVR would outrank summary merits reversal, while a plenary grant would likely be limited to Question 2 and lean 6-3 toward vacatur and remand.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261109T171058Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:31d0cf922cc8e4ab94beadb22dd680654363556d3535a567bc3750a2330ddc5f",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:11:46.659339Z"
+  },
+  "reasoning_quality": 0.52,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.24813153961136025,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

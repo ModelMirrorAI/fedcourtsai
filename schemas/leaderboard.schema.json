@@ -335,7 +335,7 @@
     },
     "EngineMeanReference": {
       "additionalProperties": false,
-      "description": "A reference line on a paired figure: the mean of the engines' probabilities.\n\nOn each paired event every engine's forecast enters once (the mean of its\nqualifying gradings' scored-prediction ``probability``), and the reference\nforecast is the unweighted mean of those across the engines. Nobody forecast\nit: it exists only where every engine did, it is computed after the fact,\nand it never takes a rank. Every Brier here is **per event** against the\nbinary target, so the reference and the engines are read on one footing; an\nengine's grading-weighted ``mean_brier_score`` is a different average.\n\nA mean's Brier is never worse than the average of its members' Briers, on\nany data, so that comparison says nothing. The reading is against the\n**best** single engine on the same events (``engine_brier``). The engines'\nforecasts are not independent draws, so a gain likely understates what\nindependent forecasters would give and the absence of one may reflect\nshared information.",
+      "description": "A reference line on a paired figure: the mean of the engines' probabilities.\n\nOn each paired event every engine's forecast enters once (the mean of its\nqualifying gradings' scored-prediction ``probability``), and the reference\nforecast is the unweighted mean of those across the engines. Nobody forecast\nit: it exists only where every engine did, it is computed after the fact,\nand it never takes a rank. Every Brier here is **per event** against the\nbinary target, so the reference and the engines are read on one footing; an\nengine's grading-weighted ``mean_brier_score`` is a different average.\n\nA mean's Brier is never worse than the average of its members' Briers, on\nany data, so that comparison says nothing. The reading is against the\n**best** single engine on the same events (``engine_brier``). The engines'\nforecasts are not independent draws, so a gain likely understates what\nindependent forecasters would give and the absence of one may reflect\nshared information.\n\nOn a **merits** stage block the binary target is the disturbed judgment and\n``probability`` is P(disturbed), so ``grants`` counts disturbed judgments.\nThere the reference also carries a vote line: on each of its events whose\noutcome holds a complete vote record, the reference calls for each Justice\nthe vote value that more than half of the engines called, and makes no call\nwhere no value has that majority. It is scored by the participating-bench\nrule every engine's vote block is scored by, so a Justice with no call is a\nmiss. The vote line needs three or more engines: with two a majority is\nboth, and its hits are a subset of each engine's own. From three a majority\ncall is not bounded by its members' accuracy in either direction, so it too\nis read against the best single engine (``engine_vote_accuracy``). An event\non which an engine's qualifying gradings name more than one scored run has\nno single ballot for that engine and is outside the vote line.",
       "properties": {
         "brier": {
           "description": "Mean, over `events`, of the squared gap between the reference forecast and the binary target",
@@ -354,6 +354,24 @@
           "title": "Engine Brier",
           "type": "object"
         },
+        "engine_vote_accuracy": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Each paired engine's own mean participating-bench vote accuracy over the same `vote_events`, by `predictor_id`: the figures `vote_accuracy` is read against, the highest of them first of all",
+          "title": "Engine Vote Accuracy"
+        },
         "events": {
           "description": "Paired events the reference is over: those on which every engine's qualifying gradings all carry outcome facts. Read against `PairedEvents.events`",
           "minimum": 1,
@@ -361,7 +379,7 @@
           "type": "integer"
         },
         "grants": {
-          "description": "Events among `events` whose binary target (`Outcome.actual_granted`) is 1",
+          "description": "Events among `events` whose binary target (`Outcome.actual_granted`) is 1: grants on a cert population, disturbed judgments on a merits stage block",
           "minimum": 0,
           "title": "Grants",
           "type": "integer"
@@ -371,6 +389,35 @@
           "minimum": 0.0,
           "title": "Grants Forecast",
           "type": "number"
+        },
+        "vote_accuracy": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Mean, over `vote_events`, of the participating-bench vote accuracy of the majority call: for each Justice the vote value more than half of the engines called, a Justice with no such value counting as a miss",
+          "title": "Vote Accuracy"
+        },
+        "vote_events": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Merits stage blocks with three or more engines only: the events among `events` whose outcome carries a complete vote record and on which each engine's qualifying gradings name one scored run, which the vote line is over; omitted elsewhere and while there is none",
+          "title": "Vote Events"
         }
       },
       "required": [
@@ -1669,6 +1716,102 @@
       "title": "LeakageExclusionRecord",
       "type": "object"
     },
+    "MeritsCutLine": {
+      "additionalProperties": false,
+      "description": "One cut's reference forecast over a merits block's line events.",
+      "properties": {
+        "brier": {
+          "description": "Mean, over the line's `events`, of the squared gap between the cut's forecast and the disturbed binary",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Brier",
+          "type": "number"
+        },
+        "disturbed_forecast": {
+          "description": "The sum of the cut's forecast over `events`",
+          "minimum": 0.0,
+          "title": "Disturbed Forecast",
+          "type": "number"
+        },
+        "fallback_events": {
+          "description": "Events among `events` whose class pooled fewer parsed judgments than the rule's minimum, an empty pool among them, and so were forecast the unsplit rate",
+          "minimum": 0,
+          "title": "Fallback Events",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "brier",
+        "disturbed_forecast",
+        "fallback_events"
+      ],
+      "title": "MeritsCutLine",
+      "type": "object"
+    },
+    "MeritsCutsReference": {
+      "additionalProperties": false,
+      "description": "Reference lines on a paired merits figure: the prior disturbed rate, cut two ways.\n\nNo-model forecasts under a registered rule (`fedcourtsai.merits_cuts`, dated\nin `docs/freeze-record.md`). Each event's forecast under a cut is the\ndisturbed share of its class over the judgments of grant Terms strictly\nbefore its own, handed down in a Term strictly before the one its earliest\nqualifying forecast was made in, and the unsplit rate over the same\njudgments where the class is thin. Nobody forecast them, no cell is shown\nthem, and they take no rank. Every Brier is **per event** over this\nblock's own `events`.",
+      "properties": {
+        "court_below": {
+          "$ref": "#/$defs/MeritsCutLine",
+          "description": "The line split on the court below"
+        },
+        "disturbed": {
+          "description": "Events among `events` whose judgment was disturbed",
+          "minimum": 0,
+          "title": "Disturbed",
+          "type": "integer"
+        },
+        "engine_brier": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Each paired engine's own per-event Brier over the same `events`",
+          "title": "Engine Brier",
+          "type": "object"
+        },
+        "events": {
+          "description": "Paired events the lines are over: those whose case the fit classes, whose every engine's qualifying gradings carry a scored prediction and outcome, and whose unsplit pool meets the rule's minimum",
+          "minimum": 1,
+          "title": "Events",
+          "type": "integer"
+        },
+        "left_out": {
+          "description": "Paired events not among `events`: the fit does not list the case, a grading has no readable scored prediction, or the unsplit pool is below the minimum. With `events` it sums to `PairedEvents.events`",
+          "minimum": 0,
+          "title": "Left Out",
+          "type": "integer"
+        },
+        "rule": {
+          "description": "The registered rule the lines are computed under",
+          "title": "Rule",
+          "type": "string"
+        },
+        "united_states": {
+          "$ref": "#/$defs/MeritsCutLine",
+          "description": "The line split on the side of the caption the United States is on"
+        },
+        "unsplit_brier": {
+          "description": "The same mean for the unsplit rate: every class pooled, over the same judgments. What each cut's `brier` is read against",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Unsplit Brier",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rule",
+        "events",
+        "left_out",
+        "disturbed",
+        "unsplit_brier",
+        "court_below",
+        "united_states",
+        "engine_brier"
+      ],
+      "title": "MeritsCutsReference",
+      "type": "object"
+    },
     "PairedEngine": {
       "additionalProperties": false,
       "description": "One engine's standing over a population's paired events.\n\nThe aggregate over the engine's qualifying gradings on the events every\nengine in the paired set holds a qualifying cell on \u2014 the same events for\nevery engine, whichever windows its cells come from \u2014 which is the only\nfigure a cross-engine comparison or a rank is read off.",
@@ -1806,7 +1949,7 @@
             }
           ],
           "default": null,
-          "description": "The mean of the engines' probabilities on the paired events, as an unranked reference line (see EngineMeanReference). Cert populations with two or more engines only; omitted otherwise, and while no paired event carries outcome facts for every engine"
+          "description": "The mean of the engines' probabilities on the paired events, as an unranked reference line (see EngineMeanReference). Cert populations and merits stage blocks with two or more engines only; omitted otherwise, and while no paired event carries, for every engine, the outcome facts of a cert cell or the scored prediction and outcome of a merits cell"
         },
         "entries": {
           "description": "Per engine, its standing over the paired events: in rank order on the ranked board, by `predictor_id` on an unranked block",
@@ -1822,6 +1965,18 @@
           "minimum": 0,
           "title": "Events",
           "type": "integer"
+        },
+        "merits_cuts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeritsCutsReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The prior disturbed rate split on the court below and on the United States' side of the caption, as unranked reference lines (see MeritsCutsReference). Merits stage blocks only; omitted otherwise, while no committed fit was supplied, and while no paired event's case is classed with a pool that meets the minimum"
         },
         "predictors": {
           "description": "The engines paired, sorted: every predictor with a counting window neither closed nor revoked and at least one qualifying cell (on an all-versions build, every predictor with a qualifying cell)",

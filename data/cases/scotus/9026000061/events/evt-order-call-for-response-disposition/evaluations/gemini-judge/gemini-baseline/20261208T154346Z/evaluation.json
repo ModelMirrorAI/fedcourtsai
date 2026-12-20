@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.48,
+    "notes": "Recurring statutory/doctrinal Copyright Act question governing summary-judgment substantial-similarity methodology (Ninth Circuit extrinsic/intrinsic test vs. Second Circuit ordinary-observer comparison) across the circuits handling most national entertainment and media litigation, backed by prominent Supreme Court counsel, three cert-stage amicus briefs, high commercial visibility (Top Gun: Maverick), and a call for response after waiver; tempered below 0.50 by the purely non-constitutional private-party scope, a fact-bound nonfiction-article-versus-sequel record, pending Ninth Circuit en banc review of the same framework in Sedlik v. Von Drachenberg, and a clean first-conference cert denial without dissent."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": -0.3716584879656082,
+  "case_id": "scotus/9026000061",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": -0.0009754400008566391
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.98,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.004,
+          "Barrett": 0.001,
+          "Gorsuch": 0.008,
+          "Jackson": 0.002,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.003,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0009754400008566391,
+    "total": -0.0009754400008566391
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:00:57.786984Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-29 (run_id 20261029T142045Z) from the 2026-08-17 snapshot, 39 days before the 2026-12-07 denial order existed. All 38 calls in retrieval_log.json carry result_capture = 'outcome_only' (0.0 capture coverage, this engine's standing telemetry shape), but every call parameter is logged: local reads of the provisioned 2026-08-17 record and statpack, three generic 2020s SCOTUS fedcourts query calls, one throttled CourtListener search for Sedlik v. Von Drachenberg (9th Cir.), zero web searches, and zero data/qp-topics/ reads. No post-cutoff or outcome material on this petition was sought or existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "2026-12-07.json confirms Respondent obtained a 30-day extension to Oct 16 2026, filed its BIO on Oct 16 2026, Petitioners filed their reply on Nov 03 2026, the petition was distributed once more on Nov 04 2026 for the 12/4/2026 Conference (outcome.signals.distribution_count = 2), and the Court resolved it on Dec 07 2026 without a further relist (though paragraph 1 misstated the pre-cutoff waiver/distribution dates as Jul 23 and Jul 29 rather than Jul 29 and Aug 05).",
+        "claim": "After Respondent files its brief in opposition (likely following an extension of time) and Petitioners file a reply, the petition will be distributed once more and resolved at its first post-briefing conference without a further relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and no CVSG entry appears on the 2026-12-07.json docket.",
+        "claim": "The Court will not call for the views of the Solicitor General (CVSG).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' (actual_granted = 0) on 2026-12-07, following Paramount's Oct 16 2026 BIO (staged in record/documents/brief-in-opposition.txt), which pressed precisely that Second Circuit equivalence and fact-bound nonfiction posture alongside the pending Sedlik en banc proceeding.",
+        "claim": "The Court will deny the petition once Respondent's brief in opposition demonstrates that the decision below turns on unprotectable historical facts and scenes a faire that the Second Circuit likewise filters at summary judgment.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on Dec 07 2026, so grant-conditioned predictions were never tested.",
+        "claim": "Conditional on a grant, the Court would set the case for plenary briefing and oral argument rather than entering a summary disposition or GVR.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false, and 2026-12-07.json records a bare 'Petition DENIED.' order on Dec 07 2026 with no separate statement.",
+        "claim": "No Justice will author a dissent from or statement respecting the denial of certiorari.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:00:57.786984Z"
+  },
+  "reasoning_quality": 0.38,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

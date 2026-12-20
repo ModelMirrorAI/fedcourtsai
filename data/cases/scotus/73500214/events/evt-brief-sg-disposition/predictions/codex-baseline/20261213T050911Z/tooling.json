@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500214",
+  "run_id": "20261213T050911Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener search",
+    "CourtListener read_document",
+    "CourtListener search_document"
+  ],
+  "helpful": [
+    "The invited brief identified the government's preferred petition and the posture of both related cases.",
+    "CourtListener supplied the Second Circuit's express disagreement from the portion of the appendix cut for length."
+  ],
+  "gaps": [
+    "The CVSG base rate pools recommendations to grant, deny and hold."
+  ]
+}

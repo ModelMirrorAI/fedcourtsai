@@ -1,0 +1,60 @@
+{
+  "case_id": "scotus/9026000598",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "names_present": [],
+  "replaced": [
+    {
+      "count": 1,
+      "file": "codex-baseline/20261209T154529Z/evaluation.json",
+      "term": "codex-baseline"
+    },
+    {
+      "count": 1,
+      "file": "codex-baseline/20261209T154529Z/evaluation.md",
+      "term": "codex-baseline"
+    },
+    {
+      "count": 1,
+      "file": "claude-baseline/20261209T154529Z/evaluation.json",
+      "term": "claude-baseline"
+    },
+    {
+      "count": 1,
+      "file": "claude-baseline/20261209T154529Z/evaluation.md",
+      "term": "claude-baseline"
+    },
+    {
+      "count": 1,
+      "file": "gemini-baseline/20261209T154529Z/evaluation.json",
+      "term": "gemini-baseline"
+    },
+    {
+      "count": 1,
+      "file": "gemini-baseline/20261209T154529Z/evaluation.md",
+      "term": "gemini-baseline"
+    },
+    {
+      "count": 1,
+      "file": "20261209T154529Z/retrieval.md",
+      "term": "codex-baseline"
+    },
+    {
+      "count": 2,
+      "file": "20261209T154529Z/retrieval_log.json",
+      "term": "codex-baseline"
+    }
+  ],
+  "run_id": "20261209T154529Z",
+  "scanned_files": [
+    "codex-baseline/20261209T154529Z/evaluation.json",
+    "codex-baseline/20261209T154529Z/evaluation.md",
+    "claude-baseline/20261209T154529Z/evaluation.json",
+    "claude-baseline/20261209T154529Z/evaluation.md",
+    "gemini-baseline/20261209T154529Z/evaluation.json",
+    "gemini-baseline/20261209T154529Z/evaluation.md",
+    "20261209T154529Z/retrieval.md",
+    "20261209T154529Z/tooling.json"
+  ],
+  "schema_version": "1.0"
+}

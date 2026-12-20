@@ -1,0 +1,23 @@
+# Predicted Court Action — *Gulf Coast Racing L.L.C., et al. v. Horseracing Integrity and Safety Authority, Inc., et al.*, No. 26-332
+
+## Procedural Posture and Further Relists (`relist-increment`)
+
+The docket currently shows **two distributions** (one relist so far): an initial distribution for the Conference of December 4, 2026, followed by a relist on December 7, 2026 for the Conference of December 11, 2026, moving in lockstep with the five companion petitions arising out of the same Horseracing Integrity and Safety Act (HISA) circuit conflict (Nos. 26-199, 26-201, 26-335, 26-430, and 25-1325).
+
+The likeliest path is **zero further relists** before disposition: the Court will grant plenary review at the December 11, 2026 Conference on the direct enforcement petitions filed by the Authority (No. 26-199) and the Federal Trade Commission / Solicitor General (No. 26-201) — limiting review to the square Fifth-versus-Sixth Circuit conflict over whether HISA's enforcement provisions facially violate the private-nondelegation doctrine — and will **deny** this cross-petition (along with the splitless rulemaking cross-petitions in Nos. 26-335 and 26-430) on the ensuing December 14, 2026 order list. Should the Court not dispose of No. 26-332 immediately out of the December 11 Conference, the substantial secondary path to one more distribution (taking the docket to three total distributions) runs either through a single additional cluster-wide relist into the January 8, 2027 Conference to finalize vehicle selection and scope across the six dockets, or through holding No. 26-332 pending merits resolution of Nos. 26-199 and 26-201 and redistributing it once at a June 2027 clean-up conference, where it will still be denied.
+
+## Call for the Views of the Solicitor General (`cvsg-increment`)
+
+The Court **will not issue a CVSG**. The Federal Trade Commission and its Commissioners are already named respondents on this docket, and the Solicitor General has already filed a Memorandum in Opposition (as well as the Government's own affirmative certiorari petition in No. 26-201).
+
+## Disposition and Scope If Granted
+
+The Court will **deny** the cross-petition for a writ of certiorari.
+
+If the Court instead grants review of No. 26-332, **plenary review is substantially likelier than a summary disposition** (`summary-disposition-route`). There is no intervening decision warranting an immediate grant-vacate-remand (the Fifth Circuit already reconsidered the case on remand after *FCC v. Consumers' Research*, 606 U.S. 656 (2025)), and summary per curiam reversal on a splitless Appointments Clause question opposed by the Solicitor General will not occur; a summary GVR would arise only if the Court first holds No. 26-332 pending Nos. 26-199 and 26-201 and subsequently vacates the Fifth Circuit's judgment on broad structural grounds that reach beyond the enforcement question.
+
+If granted for plenary review, the Court will **limit the grant to Question Presented 1** — whether vesting the Authority's Directors with federal regulatory and enforcement powers violates the Appointments Clause despite the Authority's pre-enactment incorporation under Delaware law — and consolidate No. 26-332 with Nos. 26-199 and 26-201, leaving behind Question Presented 2's duplicative private-nondelegation challenge to HISA's amended rulemaking scheme. Conditionally, if the Court were to reach Question Presented 1 on the merits, a majority would affirm the Fifth Circuit's Appointments Clause holding under *Lebron v. National Railroad Passenger Corp.*, 513 U.S. 374 (1995), concluding that a privately chartered, privately governed corporation whose directors the federal government neither appoints nor removes is not part of the federal government for Article II purposes and is policed instead through the private-nondelegation doctrine.
+
+## Separate Writings on Denial (`dissent-from-denial`)
+
+Upon denial of certiorari, **no separate dissent or statement respecting the denial is expected**. Because the Court will simultaneously be taking up HISA's constitutionality on the merits in Nos. 26-199 and 26-201, Justices sympathetic to the Article II evasion concern raised by Question Presented 1 are far likelier to reserve any observations about *Lebron* and the Appointments Clause for a concurrence or footnote in the granted merits case rather than delaying the December order list to publish a separate writing on the cross-petition denial. In the small tail event that a separate statement or dissent respecting denial is published, Justice Thomas is the likeliest author, followed by Justice Gorsuch or Justice Alito.

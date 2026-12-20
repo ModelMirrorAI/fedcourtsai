@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000094",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack",
+    "CourtListener search and read_document",
+    "fedcourts pdf-text"
+  ],
+  "helpful": [
+    "The dated docket distinguishes rescheduling from a post-conference relist.",
+    "The supplement identifies the intervening opinion and the precise relief requested."
+  ],
+  "gaps": [
+    "CourtListener returned metadata for King but no readable body through read_document. Its link to the court-hosted PDF supplied the text."
+  ]
+}

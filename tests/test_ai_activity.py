@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, get_args
 
@@ -9,6 +9,8 @@ from fedcourtsai.ai_activity import (
     ACTIVITY_RULE,
     AVAILABILITY_RULE,
     PRINCIPAL_MOTIONS,
+    STATE_MAX_AGE_DAYS,
+    STATE_RULE,
     AvailableKind,
     EntryKind,
     activity_entries,
@@ -23,6 +25,8 @@ from fedcourtsai.ai_activity import (
     numbered_twin,
     principal_motion,
     record_activity,
+    record_state_entries,
+    state_entries,
 )
 from fedcourtsai.ai_cases_update import (
     AVAILABLE_PER_CASE,
@@ -842,50 +846,115 @@ def test_a_placeholder_arriving_after_its_twin_records_the_twin_once() -> None:
     assert _concord([again], [PLACEHOLDER, MINUTE_ENTRY, again]) == []
 
 
-def test_the_update_lists_a_state_cases_hand_recorded_entries_dated_in_the_span(
+def _state_watchlist(entries: list[dict[str, str]]) -> AiWatchlist:
+    listed: dict[str, Any] = {
+        "categories": {"government": "Suits over AI."},
+        "cases": [
+            {
+                "name": "Doe v. Model Co.",
+                "court": "cand",
+                "docket_id": 101,
+                "docket_number": "3:26-cv-00001",
+                "category": "government",
+                "why": "A federal case.",
+                "developers": ["Model Co."],
+                "added": "2026-10-30",
+            }
+        ],
+        "state_courts": {
+            "ca-super-sf": {
+                "name": "Superior Court of California, County of San Francisco",
+                "short": "S.F. Super. Ct.",
+                "case_information": "https://court.example/case-information",
+            }
+        },
+        "state_cases": [
+            {
+                "name": "Fund v. Model Co.",
+                "court": "ca-super-sf",
+                "case_number": "CGC-26-000001",
+                "category": "government",
+                "why": "An order sought against model development.",
+                "developers": ["Model Co."],
+                "added": "2026-11-01",
+                "entries": [
+                    {"date": "2026-10-28", "kind": "complaint"},
+                    {"date": "2026-11-04", "kind": "motion", "motion": "dismiss"},
+                ],
+            }
+        ],
+    }
+    listed["state_cases"][0]["entries"] = entries
+    return AiWatchlist.model_validate(listed)
+
+
+_COMPLAINT = {"date": "2026-10-28", "kind": "complaint"}
+_DEMURRER = {"date": "2026-11-04", "kind": "motion", "motion": "dismiss"}
+
+
+def test_a_state_entry_is_recorded_the_day_a_refresh_first_sees_it(tmp_path: Path) -> None:
+    watchlist = _state_watchlist([_COMPLAINT, _DEMURRER])
+
+    # Both entries are inside the age limit on the first day and are recorded once.
+    assert record_state_entries(tmp_path, watchlist, date(2026, 11, 5)) == 2
+    record = read_model(activity_path(tmp_path, date(2026, 11, 5)), AiCaseActivity)
+    assert record.state_rule == STATE_RULE and not record.entries
+    assert [(e.register_date, e.kind, e.motion) for e in record.state] == [
+        (date(2026, 10, 28), "complaint", None),
+        (date(2026, 11, 4), "motion", "dismiss"),
+    ]
+    assert record_state_entries(tmp_path, watchlist, date(2026, 11, 5)) == 0
+    assert record_state_entries(tmp_path, watchlist, date(2026, 11, 6)) == 0
+    assert not activity_path(tmp_path, date(2026, 11, 6)).exists()
+
+    # An entry the watchlist gains later is recorded then, under its register date.
+    ruling = {"date": "2026-11-10", "kind": "ruling", "motion": "dismiss"}
+    later = _state_watchlist([_COMPLAINT, _DEMURRER, ruling])
+    assert record_state_entries(tmp_path, later, date(2026, 11, 20)) == 1
+
+    # One filled in long after its date is history, not news.
+    old = _state_watchlist([{"date": "2026-09-01", "kind": "complaint"}, _COMPLAINT])
+    assert [
+        e.register_date for e in state_entries(tmp_path / "x", old, today=date(2026, 11, 5))
+    ] == [date(2026, 10, 28)]
+    limit = date(2026, 10, 28) + timedelta(days=STATE_MAX_AGE_DAYS)
+    assert state_entries(tmp_path / "x", old, today=limit)
+    assert not state_entries(tmp_path / "x", old, today=limit + timedelta(days=1))
+
+
+def test_a_days_record_keeps_its_state_entries_beside_later_docket_entries(
     tmp_path: Path,
 ) -> None:
-    watchlist = AiWatchlist.model_validate(
-        {
-            "categories": {"government": "Suits over AI."},
-            "cases": [
-                {
-                    "name": "Doe v. Model Co.",
-                    "court": "cand",
-                    "docket_id": 101,
-                    "docket_number": "3:26-cv-00001",
-                    "category": "government",
-                    "why": "A federal case.",
-                    "developers": ["Model Co."],
-                    "added": "2026-10-30",
-                }
-            ],
-            "state_courts": {
-                "ca-super-sf": {
-                    "name": "Superior Court of California, County of San Francisco",
-                    "short": "S.F. Super. Ct.",
-                    "case_information": "https://court.example/case-information",
-                }
-            },
-            "state_cases": [
-                {
-                    "name": "Fund v. Model Co.",
-                    "court": "ca-super-sf",
-                    "case_number": "CGC-26-000001",
-                    "category": "government",
-                    "why": "An order sought against model development.",
-                    "developers": ["Model Co."],
-                    "added": "2026-11-01",
-                    "entries": [
-                        {"date": "2026-10-28", "kind": "complaint"},
-                        {"date": "2026-11-04", "kind": "motion", "motion": "dismiss"},
-                    ],
-                }
-            ],
-        }
-    )
+    day = date(2026, 11, 5)
+    record_state_entries(tmp_path, _state_watchlist([_DEMURRER]), day)
+    ruling = _activity("Doe v. Model Co.", "government", 7, "ruling", day)
 
-    update = build_ai_cases_update(tmp_path, date(2026, 11, 2), date(2026, 11, 8), watchlist)
+    path = record_activity(tmp_path, day, [ruling])
+
+    assert path is not None
+    record = read_model(path, AiCaseActivity)
+    assert [e.entry_id for e in record.entries] == [7]
+    assert record.state_rule == STATE_RULE and len(record.state) == 1
+
+    stored = record.model_dump(mode="json")
+    with pytest.raises(ValueError, match="state_rule is present exactly when"):
+        AiCaseActivity.model_validate({**stored, "state_rule": None})
+    with pytest.raises(ValueError, match="twice in state"):
+        AiCaseActivity.model_validate({**stored, "state": stored["state"] * 2})
+    with pytest.raises(ValueError, match="entries must be distinct"):
+        _state_watchlist([_DEMURRER, _DEMURRER])
+
+
+def test_the_update_lists_a_state_entry_in_the_span_it_was_first_seen(tmp_path: Path) -> None:
+    watchlist = _state_watchlist([_COMPLAINT, _DEMURRER])
+    # The demurrer is dated in the week of Nov 2 and reaches the checkout the week after.
+    record_state_entries(tmp_path, _state_watchlist([_COMPLAINT]), date(2026, 10, 30))
+    record_state_entries(tmp_path, watchlist, date(2026, 11, 12))
+
+    dated = build_ai_cases_update(tmp_path, date(2026, 11, 2), date(2026, 11, 8), watchlist)
+    assert dated.empty and "## State courts" not in render_ai_cases_update(dated)
+
+    update = build_ai_cases_update(tmp_path, date(2026, 11, 9), date(2026, 11, 15), watchlist)
     text = render_ai_cases_update(update)
 
     assert not update.empty and update.items == 1
@@ -899,5 +968,32 @@ def test_the_update_lists_a_state_cases_hand_recorded_entries_dated_in_the_span(
     assert "state court cases it follows by hand" in text
     assert "Each item links to the record on CourtListener" not in text
 
-    quiet = build_ai_cases_update(tmp_path, date(2026, 11, 9), date(2026, 11, 15), watchlist)
-    assert quiet.empty and "## State courts" not in render_ai_cases_update(quiet)
+    after = build_ai_cases_update(tmp_path, date(2026, 11, 16), date(2026, 11, 22), watchlist)
+    assert after.empty and "Nov 4" not in render_ai_cases_update(after)
+
+    # A case the watchlist no longer lists is left out of a span that saw its entry.
+    dropped = watchlist.model_copy(update={"state_cases": []})
+    gone = build_ai_cases_update(tmp_path, date(2026, 11, 9), date(2026, 11, 15), dropped)
+    assert gone.empty
+
+
+def test_a_week_with_federal_items_and_no_state_entry_says_so(tmp_path: Path) -> None:
+    watchlist = _state_watchlist([_COMPLAINT])
+    record_activity(
+        tmp_path,
+        date(2026, 11, 10),
+        [_activity("Doe v. Model Co.", "government", 7, "ruling", date(2026, 11, 10))],
+    )
+
+    text = render_ai_cases_update(
+        build_ai_cases_update(tmp_path, date(2026, 11, 9), date(2026, 11, 15), watchlist)
+    )
+
+    assert text.count("## State courts") == 1
+    assert "No new entries this week in the 1 state court case FedCourtsAI follows by hand." in text
+    assert "state court cases it follows by hand. Each federal" not in text
+    # With no watchlist, or one listing no state case, the section is absent.
+    bare = render_ai_cases_update(
+        build_ai_cases_update(tmp_path, date(2026, 11, 9), date(2026, 11, 15))
+    )
+    assert "## State courts" not in bare

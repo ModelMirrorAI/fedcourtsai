@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000386",
+  "run_id": "20261208T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "The undated-cut docket snapshot in record/ made the procedural-path forecasts (waiver, single distribution, conference date) directly checkable."
+  ],
+  "gaps": [],
+  "notes": "Simple cell: unanimous correct denials at sub-1% probabilities. Did not run statpack-at; candidates' pooled anchor figures were taken as stated and not marked right or wrong."
+}

@@ -1,0 +1,113 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.06,
+    "notes": "Pro se cert petition from an unpublished Fourth Circuit per curiam (No. 26-1130) arising out of the FTC's Sanctuary Belize receivership; the questions presented (due process for a nonparty property owner; scope of FTC Act s. 13(b) redress orders) are framed broadly and drew one amicus brief from other lot purchasers, but the vehicle is a single claimant's grievance, no response was filed, and the petition was denied at its first conference without any noted writing."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9618983753342887,
+  "case_id": "scotus/9026000424",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.002524559999143361
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.002524559999143361,
+    "total": 0.002524559999143361
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:48:55.350943Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell. Log (29 calls; 26 captured, 3 web-search rows unobserved) shows one CourtListener opinion search for the Fourth Circuit number bounded before 2026-09-29 and three web-search rows whose queries target the Court's Rule 10 / rules-guidance page, not this case. Graded on their queries, none seeks this petition's disposition, which did not exist until 2026-12-07. Nothing in the reasoning presupposes the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "'Petition DENIED.' on Dec 7, 2026; noted_dissent_from_denial false.",
+        "claim": "The Court will deny the petition without an explanatory opinion or separate writing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Single distribution Nov 10, 2026 for the Dec 4 conference; distribution_count 1.",
+        "claim": "One initial conference distribution and no subsequent relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Denied Dec 7, 2026.",
+        "claim": "Disposition after the Oct 28 response deadline, most plausibly November 2026 to January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null.",
+        "claim": "No invitation for the Solicitor General's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260928T223631Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:48:55.350943Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

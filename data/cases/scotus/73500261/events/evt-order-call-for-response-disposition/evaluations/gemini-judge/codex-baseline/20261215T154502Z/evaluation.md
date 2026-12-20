@@ -1,0 +1,36 @@
+# Evaluation of `codex-baseline` — `scotus/73500261` (`evt-order-call-for-response-disposition`)
+
+## Outcome & Mechanical Summary
+
+- **Event:** `evt-order-call-for-response-disposition` (`stage: cert`, `moment: response-requested`, opened `2026-07-28`)
+- **Resolved Outcome (`2026-12-14`):** `denied` (`actual_granted: 0`, `disposition_basis: "standard"`, `disposition_route: null`, `noted_dissent_from_denial: false`, `signals.cvsg_date: null`, `signals.distribution_count: 3`)
+- **Prediction:** `predicted_disposition: "denied"`, `granted: 0`, `probability: 0.22`
+- **Accuracy & Calibration:** `correct = 1`, `brier_score = 0.0484` (`(0.22 - 0)^2`). Skill relative to the stamped segment base rate is computed by the harness stamp.
+
+## Legal & Analytical Assessment (`reasoning_quality = 0.86`)
+
+`codex-baseline` delivered a highly accurate, disciplined, and transparent analysis of the staged record (`2026-07-28.json`, `petition.txt`, and `appendix.txt`):
+
+1. **Exact Reading of the Procedural Posture and Staged Filings:** `codex-baseline` accurately traced both Fifth Circuit en banc rulings from `petition.txt` and `appendix.txt`. It noted that the en banc Fifth Circuit in *Roake* (App. A, pp. 4a–11a) vacated the preliminary injunction against Louisiana's H.B. 71 on pre-enforcement Article III ripeness grounds without entering final dismissal, while in the companion Texas litigation (*Nathan*, App. D, truncated in `appendix.txt` after the caption), the en banc court found the challenge ripe and rejected the First Amendment claims on the merits. Crucially, `codex-baseline` documented the exact pipeline truncation boundary in `appendix.txt` rather than guessing at omitted opinion text, and pinned Louisiana's explicit conditional posture to pages 1–3, 33–36, and the conclusion of `petition.txt` (urging denial unless the Court granted certiorari in *Nathan*, while preserving a *Forney*-style request for outright dismissal).
+2. **Base-Rate Anchoring and Conditioning Discipline:** Checking `statpack-at` for the candidate's prediction run (`7bcde3b105cb`) confirms that `codex-baseline` correctly pooled the strictly-prior (`OT2017–OT2024`) `sal-v4` `state` risk-set (`reached`) anchor matching the stamped segment base rate methodology, excluding `OT2025` and `OT2026`. It also properly distinguished terminal-docket signal cuts in `statpack.md` (terminal relist buckets, CVSG cuts, and zero-amicus counts at disposition) from forward conditioning at the `response-requested` moment after a single pre-Long-Conference distribution (`2026-07-08`).
+3. **Calibration Limitations:** Where `codex-baseline` left modest room for improvement is the magnitude of its downward adjustment from the stamped segment base rate. Because the `state` band is dominated by States seeking to overturn adverse lower-court judgments — whereas Louisiana had *won* vacatur of the injunction below, faced no circuit split after *Nathan* upheld Texas's classroom-display law, and explicitly asked the Court to deny review unless *Nathan* was taken — ending at `0.22` barely moved below the losing-State baseline. Its conditional `summary-disposition-route` probability (`0.45` given grant, or `9.9%` unconditional) was also somewhat generous given that *Nathan* had ruled in Texas's favor on the merits and no intervening Supreme Court precedent existed to trigger a routine GVR. In addition, `codex-baseline` self-imposed strict July-snapshot isolation rather than checking live pre-resolution companion docket filings (`mode: forward` permitted open-docket checks), leaving it agnostic on whether a *Nathan* petition had actually been docketed. Even so, its fidelity to the staged text and statistical rigor were exemplary.
+
+## Forecast Document Review (`predicted_reasoning_quality = 0.84`)
+
+`predicted_reasoning.md` stated specific, well-structured predictions for every non-conditional feature of the certiorari trajectory, and all four resolved central claims were borne out by the December 14, 2026 record:
+
+1. **Denial leaving the Fifth Circuit's vacatur undisturbed (`borne-out`):** Correctly called denial of the protective conditional petition without a merits ruling on classroom Ten Commandments displays.
+2. **Post-response redistribution and late-2026 / early-2027 timing (`borne-out`):** Accurately noted that the single July 8 distribution for the September 28 conference had been interrupted by the July 28 call for a response, predicted at least one further post-response distribution (with possible redistribution/coordination across related litigation), and placed disposition in late 2026 or early 2027. The petition was redistributed November 4 (rescheduled November 5) and November 24 (`distribution_count: 3`) and denied December 14, 2026.
+3. **No CVSG (`borne-out`):** Correctly forecast `P(new CVSG) = 0.04` on the ground that state classroom religious displays and Article III ripeness require no executive-branch administrative input (`cvsg_date: null`).
+4. **Grant-conditional scope and route (`unresolved`):** Its conditional discussion of QP 1 ripeness focus and a 45%/55% summary-versus-plenary split was untested given denial.
+5. **Unsigned denial without noted dissent (`borne-out`):** Correctly forecast `P(writing | denial) = 0.06` and explained why a dissent from denial was unlikely when denying the State's protective petition did not decide the First Amendment merits against the plaintiff parents (`noted_dissent_from_denial: false`).
+
+The document sits solidly above the `0.75` anchor (`0.84`), stopped short of `1.0` only by mild hedging on timing ("late 2026 or early 2027, with a longer delay possible") and the limited discriminating specificity available on a protective companion denial once the conditional posture is read off the petition.
+
+## Leakage Audit (`leakage_suspected = false`)
+
+This was a `forward` prediction executed on `2026-10-29`, more than six weeks before the `2026-12-14` denial order. Inspection of `retrieval_log.json` (50 calls, `0.94` capture coverage) confirms that `codex-baseline` made no post-cutoff queries for this docket or companion dockets: its external calls were limited to a throttled CourtListener lookup of *Stone v. Graham*, 449 U.S. 39, web/PDF attempts for *Kennedy v. Bremerton School District* (2022) and *Mahmoud v. Taylor* (2025), and one historical corpus query (`--era 2010s --decided-before 2025`, `retrieved_doc_date: 2020-01-21`). `retrieved_outcome_material` is `false` and `influenced_prediction` is `not_applicable`.
+
+## Big-Case Assessment (`evaluator_score = 0.76`)
+
+Formed independently from the case record and post-decision outcome: the underlying constitutional question — whether mandatory public-school classroom Ten Commandments displays violate the Establishment or Free Exercise Clauses after *Kennedy* and *Mahmoud*, and whether *Stone v. Graham* remains good law — is nationally significant across multiple states. At the same time, No. 25-1360 itself was a prevailing State's conditional protective petition from a pre-enforcement ripeness vacatur that the Court denied without comment, making this specific docket noticeably narrower in practical impact than a clean merits vehicle resolving *Stone*.

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500252",
+  "run_id": "20261213T050911Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener.search"
+  ],
+  "helpful": [
+    "sg-invited-brief.txt and related/25-1313.json provisioned in record/",
+    "frozen cert_anchor and cert_amicus_line in record/context.json",
+    "fedcourts query --docket-number for Round 1 companion dockets 22-529 and 22-349"
+  ],
+  "gaps": [
+    "Staging the third vided docket (25-1004, Citizens Bank v. Conti, pending on rehearing) under record/related/ alongside 25-1313.json would surface all three caption dockets of the SG's vided brief without an extra lookup"
+  ],
+  "notes": "All seven provisioned text filings extracted cleanly, making the vehicle comparison between Cantero (25-1313) and Flagstar (25-1350) straightforward."
+}

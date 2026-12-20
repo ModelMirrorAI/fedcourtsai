@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000662",
+  "run_id": "20261206T141638Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned record documents"],
+  "helpful": ["frozen cert_anchor and cert_amicus_line in context.json", "decision-below.txt", "statpack relist-count cut"],
+  "gaps": ["a statpack cut conditioning on response waived / response called for", "free-text or caption filter in fedcourts query to find related petitions from the same litigation"],
+  "notes": "The statpack band table heading (sal-v9) lags the context's salience_version (sal-v10)."
+}

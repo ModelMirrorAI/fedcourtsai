@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000562",
+  "run_id": "20261217T010626Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "info",
+      "event_id": "evt-petition-disposition",
+      "message": "The OCR supplement cover reads 26-542, while the snapshot and the supplement's own Appendix B identify 26-562. The petition's extracted filing stamp also reads 2025 despite the 2026 docket entry and internal chronology. I used the docket identifiers and dates. The captions and subject matter match."
+    },
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-petition-disposition",
+      "message": "The supplemental brief's Appendix B contains apparent residual contact information in an embedded email header and signature despite zero reported contact residuals. Please check scrub coverage for OCR correspondence inside appendices. No contact details were reproduced."
+    }
+  ]
+}

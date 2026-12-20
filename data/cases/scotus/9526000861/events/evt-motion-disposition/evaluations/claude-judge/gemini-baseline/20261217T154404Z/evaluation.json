@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Pro se application to a single Justice to stay enforcement of a Montana dissolution decree (possession of one residence) affirmed in a noncitable memorandum opinion. Denied by the Circuit Justice alone in a bare docket entry, with no response, referral, amicus or writing. Serious for the applicant, no reach beyond the two parties."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000861",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.0005,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.0005,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T17:20:25.426129Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward; prediction run 20261216T141724Z, created ~14:2x-14:3xZ on 2026-12-16, the day Justice Kagan's denial was entered). Scanned the captured log, reasoning, forecast and retrieval note for this application's own disposition surfacing as decided: none found. Log coverage 0.0 (every row outcome_only, so graded on queries, not on results): prompt/record/statpack reads, three `fedcourts query` calls all bounded `--decided-before 2026-12-01`, and CourtListener citation checks on precedents cited in the application (Nken, Hollingsworth, Funk, Hart v. Massanari etc.). No query names this docket or caption; retrieval note says no lookup of 26A861 was attempted. The forecast's 2-10 day timing window, which the actual Dec 16 order falls outside, is inconsistent with knowledge of the outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.8,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket entry Dec 16 2026: 'Application (26A861) denied by Justice Kagan.'; no writing recorded.",
+        "claim": "Both the administrative stay and the stay pending certiorari will be denied by Justice Kagan in a single-line order with no opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.response_requested false.",
+        "claim": "Justice Kagan will dispose of the application on the papers without requesting a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "interim_signals.referred_to_court false; denial entered by Justice Kagan.",
+        "claim": "Justice Kagan will act alone in chambers with no referral to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Submitted Dec 1, denied Dec 16, 2026: 15 days, outside the stated 2-10 day window, though consistent with the looser 'mid-December' gloss.",
+        "claim": "The denial will come within roughly 2 to 10 days of submission (by mid-December 2026).",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The denial is an unexplained docket entry; the staged record gives no ground.",
+        "claim": "The application fails on the certiorari/reversal prong because the judgment rests on an adequate and independent state-law ground and the noncitable-opinion theory presents no federal conflict.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T141724Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T17:20:25.426129Z"
+  },
+  "reasoning_quality": 0.5,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

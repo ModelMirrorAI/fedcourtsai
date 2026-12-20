@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000404",
+  "run_id": "20261210T031045Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "provisioned documents"],
+  "helpful": ["cert_anchor and cert_amicus_line in context.json", "staged BIOs and reply"],
+  "gaps": ["No free-text or lower-court filter in fedcourts query, so priors on FERC/D.C. Circuit agency petitions could not be pulled"],
+  "notes": "Corpus query rows were generic and did not move the forecast."
+}

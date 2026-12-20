@@ -5,7 +5,7 @@ from __future__ import annotations
 import itertools
 import re
 from dataclasses import fields
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import MappingProxyType
 from typing import Literal
@@ -26,6 +26,7 @@ from fedcourtsai.pipeline.pull import _in_predict_scope
 from fedcourtsai.pipeline.salience import (
     _ARRIVAL_EVENT_ID,
     _CIRCUIT_GRANT_RATE,
+    ARRIVAL_SLICE_UNTIL,
     SALIENCE_VERSION,
     SCORERS,
     SalienceScorer,
@@ -1039,8 +1040,8 @@ def test_load_salience_config_reads_the_tracking_section(tmp_path: Path) -> None
 
 def test_load_salience_config_defaults_when_absent(tmp_path: Path) -> None:
     config = load_salience_config(tmp_path)  # no tracking.yaml
-    assert config.per_conference_capacity == 12
-    assert config.long_conference_capacity == 24
+    assert config.per_conference_capacity == 4
+    assert config.long_conference_capacity == 8
     assert config.floor == 0.28
     assert config.base_rate_lookback_terms == 0  # unbounded: every prior Term
 
@@ -1306,11 +1307,10 @@ def test_unlatch_overselected_counts_what_it_spares(tmp_path: Path) -> None:
     assert _selected_ids(db) == {"scotus/incohort", "scotus/undistributed", "scotus/ifp"}
 
 
-def test_unlatch_retains_what_a_filled_reserve_would_displace(tmp_path: Path) -> None:
-    """The reserve=0 safety claim: the reconcile ranks with no reserve, so a
-    latched petition a filled interim reserve would displace from the live
-    pass's fill is retained — permissive in exactly the destructive direction."""
-    rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "ab"]
+def test_unlatch_ranks_a_cohort_whole_beside_a_filled_reserve(tmp_path: Path) -> None:
+    """The reconcile fills a cohort to its whole capacity, as the live pass
+    does: a filled interim reserve costs neither of them a cert pick."""
+    rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "abc"]
     rows.append(_application("scotus/9525000001", "25A1"))
     db = _seed(tmp_path, rows)
     config = SalienceConfig(per_conference_capacity=2, floor=0.28, interim_reserve_slots=1)
@@ -1318,12 +1318,12 @@ def test_unlatch_retains_what_a_filled_reserve_would_displace(tmp_path: Path) ->
         reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    # The live pass funds the application + 1 cert fill; latch 'b' by hand to
-    # simulate a pre-resize latch the reserve would now displace.
+    # The live pass funds the application and both cert fills; latch 'c' by
+    # hand to simulate a latch from before a resize.
     with corpus.connect(db) as conn:
-        corpus.latch_salience_selected(conn, ["scotus/b"])
+        corpus.latch_salience_selected(conn, ["scotus/c"])
         result = unlatch_overselected(conn, config, apply=True)
-    assert result.unlatched == 0 and result.retained == 2  # 'a' and 'b' both kept
+    assert result.unlatched == 1 and result.retained == 2  # 'a' and 'b' kept
     assert _selected_ids(db) == {"scotus/9525000001", "scotus/a", "scotus/b"}
 
 
@@ -1352,10 +1352,10 @@ def test_unlatch_then_live_pass_is_stable(tmp_path: Path) -> None:
     assert _selected_ids(db) == {"scotus/a"}
 
 
-def test_reserve_selects_pending_applications_and_shrinks_the_cert_fill(tmp_path: Path) -> None:
+def test_reserve_selects_pending_applications_beside_the_cert_fill(tmp_path: Path) -> None:
     # Three below-floor petitions at N=2 beside one pending substantive
     # application, reserve 1: the application is selected and the cert rank
-    # fill shrinks to 1 — the reserve trades inside N, never adds to it.
+    # fill stays at 2 — the reserve is a quota of its own beside N.
     rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "abc"]
     rows.append(_application("scotus/9525000001", "25A1"))
     db = _seed(tmp_path, rows)
@@ -1364,12 +1364,12 @@ def test_reserve_selects_pending_applications_and_shrinks_the_cert_fill(tmp_path
         reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a"}
+    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a", "scotus/b"}
 
 
-def test_reserve_never_displaces_a_carve_out(tmp_path: Path) -> None:
-    # Carve-outs sit above N, so the reserve displaces only the rank fill: a
-    # CVSG petition survives even when the reserve consumes the whole cap.
+def test_reserve_displaces_neither_a_carve_out_nor_a_ranked_pick(tmp_path: Path) -> None:
+    # Carve-outs sit above N and the reserve beside it: a CVSG petition and
+    # the one ranked pick both survive a reserve as large as the cap.
     rows = [
         _petition("scotus/cvsg", distribution_count=1, cvsg=True),
         _petition("scotus/ranked", distribution_count=1),
@@ -1381,12 +1381,12 @@ def test_reserve_never_displaces_a_carve_out(tmp_path: Path) -> None:
         reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    assert _selected_ids(db) == {"scotus/9525000001", "scotus/cvsg"}
+    assert _selected_ids(db) == {"scotus/9525000001", "scotus/cvsg", "scotus/ranked"}
 
 
-def test_unfilled_reserve_returns_to_cert(tmp_path: Path) -> None:
-    # Slots bound the reserve; only the slots actually in use displace. One
-    # pending application under a reserve of 5 shrinks the fill by exactly 1.
+def test_reserve_slots_in_use_leave_the_cert_fill_whole(tmp_path: Path) -> None:
+    # One pending application under a reserve of 5 takes one slot and nothing
+    # from the cohort: all three petitions fill N=3.
     rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "abc"]
     rows.append(_application("scotus/9525000001", "25A1"))
     db = _seed(tmp_path, rows)
@@ -1395,7 +1395,7 @@ def test_unfilled_reserve_returns_to_cert(tmp_path: Path) -> None:
         reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a", "scotus/b"}
+    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a", "scotus/b", "scotus/c"}
 
 
 def test_reserve_picks_climb_the_escalation_ladder(tmp_path: Path) -> None:
@@ -1864,9 +1864,9 @@ def test_reconcile_refuses_a_malformed_today(
     assert "--today must be a date (YYYY-MM-DD)" in result.stderr
 
 
-def test_reserve_displaces_only_the_current_conference(tmp_path: Path) -> None:
-    # The application is live in the cycle whose conference the pass is
-    # filling — the latest cohort — so an earlier conference's fill is intact.
+def test_reserve_leaves_every_conference_fill_intact(tmp_path: Path) -> None:
+    # A pending application takes its reserve slot and no cohort's pick,
+    # neither the latest conference's nor an earlier one's.
     earlier, later = date(2026, 1, 9), date(2026, 2, 20)
     rows = [
         _petition("scotus/e1", distribution_count=1, conference=earlier),
@@ -1881,8 +1881,13 @@ def test_reserve_displaces_only_the_current_conference(tmp_path: Path) -> None:
         reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    # Earlier cohort keeps both; the later (current) one shrinks to 1.
-    assert _selected_ids(db) == {"scotus/9525000001", "scotus/e1", "scotus/e2", "scotus/l1"}
+    assert _selected_ids(db) == {
+        "scotus/9525000001",
+        "scotus/e1",
+        "scotus/e2",
+        "scotus/l1",
+        "scotus/l2",
+    }
 
 
 def test_reserve_zero_keeps_applications_deferred_and_reserve_gates_predict_scope(
@@ -1916,8 +1921,8 @@ def test_reserve_zero_keeps_applications_deferred_and_reserve_gates_predict_scop
 
 def test_reserve_pass_is_idempotent(tmp_path: Path) -> None:
     # Convergence under the sticky latch: a second pass with no corpus change
-    # latches nothing new and keeps the same displacement.
-    rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "ab"]
+    # latches nothing new and keeps the same selection.
+    rows = [_petition(f"scotus/{c}", distribution_count=1) for c in "abc"]
     rows.append(_application("scotus/9525000001", "25A1"))
     db = _seed(tmp_path, rows)
     config = SalienceConfig(per_conference_capacity=2, floor=0.28, interim_reserve_slots=1)
@@ -1928,9 +1933,9 @@ def test_reserve_pass_is_idempotent(tmp_path: Path) -> None:
         again = reconcile_salience_selection(
             conn, _data_root(tmp_path), config, apply=True, as_of=_PASS_DATE
         )
-    assert first.newly_selected == 2  # the application + the one remaining fill
+    assert first.newly_selected == 3  # the application + the cohort's two fills
     assert again.newly_selected == 0
-    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a"}
+    assert _selected_ids(db) == {"scotus/9525000001", "scotus/a", "scotus/b"}
 
 
 # --- the registry under a second version ---------------------------------------
@@ -2020,6 +2025,14 @@ def test_arrival_draw_is_deterministic_and_rate_honest() -> None:
     assert not arrival_draw("scotus/26000001", 0.05)  # digest head 1265526251733217086
     assert arrival_draw("scotus/26000058", 0.05)  # digest head 69070351232753145
     assert not arrival_draw("scotus/26000001", 0.0)
+    # The two vectors the slice's filing-window test places either side of
+    # the bound, and the federal petition it places past it.
+    assert arrival_draw("scotus/26000086", 0.05)
+    assert arrival_draw("scotus/26000088", 0.05)
+    assert not arrival_draw("scotus/26000006", 0.05)
+    # Registration-fixed: moving either bound changes the slice's population.
+    assert date(2026, 7, 1) == salience_module.ARRIVAL_COHORT_SINCE
+    assert date(2026, 12, 31) == ARRIVAL_SLICE_UNTIL
     assert arrival_draw("scotus/26000001", 1.0)
     ids = [f"scotus/26{n:06d}" for n in range(20_000)]
     realized = sum(arrival_draw(cid, 0.05) for cid in ids) / len(ids)
@@ -2077,8 +2090,32 @@ def test_sal_v2_selects_the_arrival_cohort_by_predicate() -> None:
             petitioner_title="United States",
         ).model_copy(update={"date_filed": None}),
     ]
+    after = {"date_filed": ARRIVAL_SLICE_UNTIL + timedelta(days=1)}
+    rows += [
+        # In the slice by its hash (a second golden vector), filed on the
+        # window's last day: drawn.
+        _petition(
+            "scotus/26000086", distribution_count=None, conference=None, docket="26-86"
+        ).model_copy(update={"date_filed": ARRIVAL_SLICE_UNTIL}),
+        # In the slice by its hash, filed the day after the window: not drawn.
+        _petition(
+            "scotus/26000088", distribution_count=None, conference=None, docket="26-88"
+        ).model_copy(update=after),
+        # Filed after the window, federal petitioner: the carve-in is not
+        # bounded by the slice's window.
+        _petition(
+            "scotus/26000006",
+            distribution_count=None,
+            conference=None,
+            docket="26-6",
+            petitioner_title="United States",
+        ).model_copy(update=after),
+    ]
     _, v2_select, _, _ = plan_cohorts(rows, config, version=SCORERS["sal-v2"])
     assert "scotus/26000058" in v2_select  # the draw
+    assert "scotus/26000086" in v2_select  # the draw, on the window's last day
+    assert "scotus/26000088" not in v2_select  # past the slice's filing window
+    assert "scotus/26000006" in v2_select  # the carve-in, past the window
     assert "scotus/26000002" in v2_select  # the federal carve-in
     assert "scotus/26000001" not in v2_select
     assert "scotus/26000004" not in v2_select  # pre-boundary backlog

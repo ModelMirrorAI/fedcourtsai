@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "High-profile copyright dispute over Paramount's blockbuster sequel Top Gun: Maverick following a 17 U.S.C. \u00a7 203 termination notice, litigated by elite Supreme Court appellate counsel (Jeffrey Lamken, Alex Kozinski, and Marc Toberoff against Anton Metlitsky) and drawing three cert-stage amicus briefs plus a call for response. A grant harmonizing the substantial-similarity standard across the Second and Ninth Circuits would have been a major federal copyright decision, lifting the case well above routine cert petitions, but the clean denial at the first post-BIO conference without relist or dissent \u2014 alongside pending Ninth Circuit en banc review in Sedlik and a fact-heavy nonfiction-article posture \u2014 keeps its realized institutional and doctrinal significance moderate."
+  },
+  "brier_score": 0.0324,
+  "brier_skill_score": -11.344926391690473,
+  "case_id": "scotus/9026000061",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.18,
+        "score": -0.029775440000856638
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.08,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.029775440000856638,
+    "total": -0.029775440000856638
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:13:44.734139Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction created 2026-10-08, nearly two months before the 2026-12-07 denial and eight days before the BIO was filed. Inspection of retrieval_log.json (result_capture_coverage 0.9375) and reasoning.md confirms external retrieval was limited to Second Circuit precedent (Peter F. Gaito Architecture, LLC v. Simone Development Corp., 602 F.3d 57 (2d Cir. 2010)) with no post-resolution or outcome-revealing material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.82,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied' and actual_granted = 0 on 2026-12-07.",
+        "claim": "The Court will deny certiorari, assigning an 18% probability to any grant (including GVR or summary reversal).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records Paramount's BIO on October 16, 2026, petitioners' reply on November 3, 2026, one redistribution on November 4 for the December 4 conference (outcome.signals.distribution_count = 2), and denial on December 7, 2026.",
+        "claim": "Following the requested response due October 16, the petition will receive an opposition, a reply, and a fresh distribution (modal increment of one beyond the frozen count of one), with disposition in November or December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date is null; certiorari was denied after the BIO and reply without calling for the Solicitor General's views.",
+        "claim": "The Court is unlikely to issue a CVSG (8%), preferring to resolve whether to take this private copyright dispute after adversarial briefing.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial is false and the December 7, 2026 docket entry records a plain 'Petition DENIED.' order with no separate writing.",
+        "claim": "Conditional on denial, the modal outcome is an unexplained denial order with no noted dissent or statement respecting denial (4%).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, so conditional grant-scope and merits-remedy forecasts were never tested.",
+        "claim": "Conditional on a grant, the Court would take the single methodological question for plenary review (88% vs. 12% summary route) and remand rather than adjudicate termination rights or infringement liability directly.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261008T143010Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:13:44.734139Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

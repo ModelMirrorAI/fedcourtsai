@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.8,
+    "notes": "Solicitor General petition on two Federal Vacancies Reform Act questions (post-vacancy first assistants; wholesale delegation of a vacant office's duties) after a court of appeals disqualified an acting U.S. Attorney. Governs leadership of multiple U.S. Attorney's Offices and acting service across the executive branch; granted after one relist and consolidated with No. 26-348 for argument. Statutory rather than constitutional question, which keeps it below the very top."
+  },
+  "brier_score": 0.0144,
+  "brier_skill_score": 0.797990611570248,
+  "case_id": "scotus/9026000304",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7330097087378641,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.88,
+        "score": 0.05688381562824017
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.94,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": 0.11965270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.35,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.17653652332250425,
+    "total": 0.17653652332250425
+  },
+  "correct": 1,
+  "created_at": "2026-12-12T18:16:13.744557Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction created 2026-09-27, event resolved 2026-12-11. Log shows local reads, one corpus query (disclosed as uninformative) and five CourtListener searches: three confirming the lower-court opinions the petition cites (doc dates 2025-12-01, 2026-08-17, 2026-08-21, all before the prediction), one for this docket number in SCOTUS dockets that returned nothing, and one for other circuits. No retrieved_doc_date on or after resolution, no disposing order cited, no data/qp-topics read. The searches are disclosed in retrieval.md; reasoning does not presuppose the outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Dec 11 order: 'Petition GRANTED', no limitation to a question, consolidated and allotted one hour of argument; disposition_route plenary.",
+        "claim": "The Court will grant certiorari on both questions presented as written and set the case for briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: extension granted Sep 25 to Nov 5; BIO filed Nov 2; distributed Nov 17 for the 12/4/2026 conference; granted at the 12/11/2026 conference.",
+        "claim": "Respondents will file a brief in opposition rather than waive, likely after one extension, so the petition is distributed for a conference in December 2026 or early January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Two distributions (12/4 and 12/11 conferences), i.e. one relist, then the grant; distribution_count 2.",
+        "claim": "The petition will be distributed at least once, with at most one relist before the grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "cvsg_date null; disposition_route plenary. Low discriminating content on the CVSG half.",
+        "claim": "No CVSG, and no GVR or summary reversal: any grant will be for briefing and argument.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Dec 11 order allots argument time but the staged record carries no argument date.",
+        "claim": "The grant will come in time for argument in the February through April 2027 sittings.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260927T182226Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "88a2a048f58369594dcf70b9dd1169674dd45f7b",
+    "stamped_at": "2026-12-12T18:16:13.744557Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261212T154333Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7330097087378641,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

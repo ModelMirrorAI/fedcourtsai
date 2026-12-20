@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.02677104474726974,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.04,
+    "notes": "Pro se paid cert petition seeking review of an unpublished, one-page D.C. Circuit Rule 36 judgment affirming the Tax Court's threshold jurisdictional dismissal of an individual IRS whistleblower claim under settled D.C. Circuit precedent (Li and Kennedy), where the questions presented bypass the jurisdictional holding below, the Solicitor General waived a response, zero amicus briefs were filed, and the Court denied certiorari on first conference without dissent."
+  },
+  "brier_score": 1.6e-05,
+  "brier_skill_score": 0.9940208148616048,
+  "case_id": "scotus/9026000552",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.004,
+        "score": 0.0026733422009496723
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.02,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0005,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.0005,
+          "Kavanaugh": 0.0005,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.001
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026733422009496723,
+    "total": 0.0026733422009496723
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:17:58.341320Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-11-20 (run 20261120T030648Z) against snapshot 2026-11-20.json, nineteen days before the 2026-12-07 denial. retrieval_log.json shows reads of provisioned case files and statpack plus two generic corpus CLI calls (one flag error and five generic recent denials), with no CourtListener or web lookups and no access to data/qp-topics/.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', actual_granted = 0, and resolved_at = '2026-12-07'; snapshot 2026-12-07.json records 'Dec 07 2026: Petition DENIED.'",
+        "claim": "The Court will deny the petition on the order list following the December 4, 2026 conference, most likely December 7, 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1, and snapshot 2026-12-07.json shows no response request or additional distribution between November 17 and December 7, 2026.",
+        "claim": "The petition will be decided at its first conference with zero relists and no Call for a Response from the Commissioner.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshot 2026-12-07.json shows no CVSG invitation.",
+        "claim": "There will be no CVSG because the United States is already the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026, so conditional grant reformulation and disposition route were never tested.",
+        "claim": "If the Court were ever to grant review, it would have to reformulate the questions presented to the Tax Court's jurisdictional holding under Li v. Commissioner, with summary remand roughly as likely as plenary review.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "outcome.json records noted_dissent_from_denial = false and writing_roles = null, and snapshot 2026-12-07.json records a plain 'Petition DENIED.' entry.",
+        "claim": "The Court will issue a plain, unsigned denial with no separate writing, noted dissent, or statement.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261120T030648Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:17:58.341320Z"
+  },
+  "reasoning_quality": 0.84,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

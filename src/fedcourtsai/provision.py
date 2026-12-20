@@ -21,8 +21,8 @@ payload and documents a cell actually receives.
 *What lands on disk.* :func:`write_cell_record` writes that placement to the
 gitignored ``record/`` — the dated snapshot, the ``context.json`` conditioning
 stamp, ``documents/`` with its manifest, and ``related/`` with the
-``Vide``-linked dockets, and those sharing a VIDED filing
-(:func:`read_vided`), cut to the cell's moment and redacted
+``Vide``-linked dockets, those an order consolidates the docket with by
+number, and those sharing a VIDED filing (:func:`read_vided`), cut to the cell's moment and redacted
 (:func:`place_related`), the snapshot and documents through the contact-detail
 scrubs. One writer, because a cell's record is one thing: the
 ``provision-snapshot`` command and the local cascade both reach it here, so
@@ -75,7 +75,11 @@ from .pipeline.documents import (
     unrepresented_sides,
 )
 from .pipeline.opinion_record import StoredText
-from .pipeline.vide_links import MAX_RELATED_DOCKETS, VIDE_RELATION, related_file_number
+from .pipeline.vide_links import (
+    MAX_RELATED_DOCKETS,
+    VIDE_RELATION,
+    related_file_number,
+)
 from .pipeline.vided import VIDED_PARTY_RELATION, companion_relation
 from .schemas import (
     AmicusLineFit,
@@ -116,7 +120,9 @@ class RelatedRead:
     """One related docket as the cell's read found it.
 
     ``relation`` says how it was found: linked by the Court as ``Vide``
-    (:data:`VIDE_RELATION`), or sharing a VIDED filing with the cell's docket
+    (:data:`VIDE_RELATION`), named by an order consolidating the cell's docket
+    with it (:data:`~.pipeline.vide_links.CONSOLIDATED_RELATION`), or sharing
+    a VIDED filing with the cell's docket
     (:func:`~.pipeline.vided.companion_relation`: ``vided-amicus`` for a shared
     amicus brief, ``vided-party`` for a party filing entered the same day on a
     petition from the same case below), in which case ``shared`` counts the
@@ -723,15 +729,15 @@ def carries_same_question(event_id: str) -> bool:
     return spec is not None and spec.stage == Stage.cert
 
 
-SIMILAR_QUESTION_WITHHELD = True
+SIMILAR_QUESTION_WITHHELD = False
 """Whether a cell's record goes without its similar-question list of decided cases.
 
 The list (:func:`fedcourtsai.pipeline.same_question.similar_cell_lists`) is part
 of a forward merits cell's information set, which the process digest does not
-see, so it is held back as the authorship tally is
-(:data:`AUTHORSHIP_TALLY_WITHHELD`) until the re-bless whose prompt tells cells
-about it, which flips this and registers the harness boundary. While held, no
-list is built for a cell and none is read. A replay cell is given none either
+see, so the cells that read it are dated by the ``similar-question-list``
+harness boundary and the predict prompt names the file. Set, no list is built
+for a cell and none is read, as the authorship tally is held
+(:data:`AUTHORSHIP_TALLY_WITHHELD`). A replay cell is given none either
 way, since the list reads each judgment as the row carries it now.
 """
 
@@ -826,7 +832,9 @@ def documents_before(
     cutoff falls just after the Court calls for a response — the brief a waiving
     co-respondent files after it is the called-for response itself. The
     petitioner's replies (``cert-reply``) are stored and cut the same way, so
-    the reply to a later response reaches only a cell placed after it. ``link_dates``
+    the reply to a later response reaches only a cell placed after it, and so
+    are the respondents' briefs in support of the petition
+    (``brief-in-support``). ``link_dates``
     (:func:`fedcourtsai.pipeline.documents.link_entry_dates` over the docket as
     served) names which of the row's stored links survive the cut; without it a
     cut row names none. The other combined rows, ``supplemental-brief`` and
@@ -860,7 +868,10 @@ def documents_before(
 def _opposition_before(
     document: CaseDocument, cutoff: date, link_dates: Mapping[str, frozenset[date]]
 ) -> CaseDocument | None:
-    """A combined opposition or reply row cut to the briefs filed before ``cutoff``, or ``None``.
+    """A constituent-cut combined row cut to the briefs filed before ``cutoff``, or ``None``.
+
+    The opposition, the petitioner's replies and the respondents' briefs in
+    support (:data:`~fedcourtsai.pipeline.documents.CUT_BY_CONSTITUENT_KINDS`).
 
     Each brief is placed by the docket date its header names, under the same
     strict parse and the same ``fetched_at`` fallback as a whole document
@@ -1072,8 +1083,14 @@ def read_related(
     own_case: str,
     resolve: Callable[[Sequence[str]], Mapping[str, str] | None],
     snapshot: Callable[[str], tuple[date, dict[str, Any]] | None],
+    relation: str = VIDE_RELATION,
 ) -> tuple[RelatedRead, ...]:
     """Each linked docket's row and latest stored snapshot.
+
+    ``numbers`` are the dockets the Court ties to the cell's by number, and
+    ``relation`` says how: its ``Vide`` links, or the dockets an order
+    consolidates it with
+    (:func:`~.pipeline.vide_links.consolidated_docket_numbers`).
 
     ``resolve`` maps the numbers to live case ids in one read, or answers
     ``None`` where it has no index to read
@@ -1087,7 +1104,13 @@ def read_related(
     found = resolve(numbers)
     if found is None:
         return tuple(
-            RelatedRead(number, None, None, unread="no corpus index to resolve it through")
+            RelatedRead(
+                number,
+                None,
+                None,
+                unread="no corpus index to resolve it through",
+                relation=relation,
+            )
             for number in numbers
         )
     reads: list[RelatedRead] = []
@@ -1095,7 +1118,9 @@ def read_related(
         linked = found.get(number)
         if linked == own_case:
             continue
-        reads.append(RelatedRead(number, linked, snapshot(linked) if linked else None))
+        reads.append(
+            RelatedRead(number, linked, snapshot(linked) if linked else None, relation=relation)
+        )
     return tuple(reads)
 
 
@@ -1113,9 +1138,10 @@ def read_vided(
     (:func:`~.pipeline.vided.vided_keys`), so a placed cell asks only
     about the filings its own docket showed by its moment; ``find`` answers them
     from the corpus index (:func:`~fedcourtsai.corpus.vided_companions`), most shared first.
-    A docket the cell already reads as ``Vide`` (``linked``) is not read again,
-    and the room left under :data:`MAX_RELATED_DOCKETS` is what the Court's
-    own links (every one served, staged or not) leave, so they come first. A
+    A docket the cell already reads by number (``linked``: its ``Vide`` links,
+    then the dockets an order consolidates it with) is not read again, and the
+    room left under :data:`MAX_RELATED_DOCKETS` is what those (every one
+    named, staged or not) leave, so they come first. A
     shared filing makes a candidate, not a link: the row carries its relation
     and the count it shares, which is the match's strength
     (:func:`~.pipeline.vided.companion_relation`). A ``vided-party`` companion,
@@ -1250,7 +1276,7 @@ def related_manifest(placed: Sequence[RelatedPlacement]) -> list[dict[str, Any]]
 
     ``shared_briefs`` is the number of VIDED filings a ``vided-amicus`` or
     ``vided-party`` row shares with the cell's docket, and null on a ``Vide``
-    row, which the Court linked itself.
+    or ``consolidated`` row, which the Court tied to it by number.
     """
     return [
         {

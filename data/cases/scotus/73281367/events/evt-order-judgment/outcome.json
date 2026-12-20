@@ -7,6 +7,7 @@
   "event_id": "evt-order-judgment",
   "interim_signals": null,
   "judgment": "reversed",
+  "merits_author": "Alito",
   "merits_decision_method": "argued-signed",
   "noted_dissent_from_denial": null,
   "resolved_at": "2026-06-25",
@@ -17,7 +18,103 @@
     "distribution_parse": "dist-v2"
   },
   "source": null,
-  "vote_provenance": null,
-  "votes": [],
-  "writing_roles": null
+  "vote_provenance": {
+    "complete": true,
+    "documents": [
+      "https://www.supremecourt.gov/opinions/25pdf/609us1r60_7mip.pdf"
+    ],
+    "grammars": [
+      {
+        "grammar": "scotus-syllabus",
+        "version": 6
+      }
+    ],
+    "participating": 9,
+    "source": "supremecourt-opinions"
+  },
+  "votes": [
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "vote": "dissent",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": "none"
+    }
+  ],
+  "writing_roles": [
+    {
+      "justice": "Thomas",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Roberts",
+      "writing": "none"
+    },
+    {
+      "justice": "Alito",
+      "writing": "majority"
+    },
+    {
+      "justice": "Sotomayor",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "writing": "dissent"
+    },
+    {
+      "justice": "Gorsuch",
+      "writing": "none"
+    },
+    {
+      "justice": "Kavanaugh",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "writing": "none"
+    },
+    {
+      "justice": "Jackson",
+      "writing": "none"
+    }
+  ]
 }

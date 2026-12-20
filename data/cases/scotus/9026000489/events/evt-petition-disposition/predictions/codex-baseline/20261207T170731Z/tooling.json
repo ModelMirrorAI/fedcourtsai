@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000489",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "CourtListener search and read_document",
+    "websearch (refused)"
+  ],
+  "helpful": [
+    "The docket preserved the response request after distribution.",
+    "The staged panel opinion and petition appendix supplied the remand and rehearing orders."
+  ],
+  "gaps": [
+    "CourtListener found both circuit comparators by citation, but read_document returned no opinion text for either."
+  ]
+}

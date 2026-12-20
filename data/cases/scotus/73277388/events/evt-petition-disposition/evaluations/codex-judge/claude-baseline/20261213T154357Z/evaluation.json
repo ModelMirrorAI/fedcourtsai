@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.44,
+    "notes": "The FAA question has practical reach across consumer-credit agreements that give one party power to change the terms. The American Bankers Association appeared as amicus. The unpublished Fourth Circuit decision applied existing circuit law to Maryland's consideration rule, and the Rule 46 dismissal left that law in place."
+  },
+  "brier_score": 0.004900000000000001,
+  "brier_skill_score": -0.8060867900530679,
+  "case_id": "scotus/73277388",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.07,
+        "score": -0.002186952085034616
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.65,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.1,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.04,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": -0.002186952085034616,
+    "total": -0.002186952085034616
+  },
+  "correct": 0,
+  "created_at": "2026-12-13T15:49:15.093895Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The captured October 17 searches concerned Continental Finance, No. 25-34. The reported May 5 stipulation belonged to that companion case. In Ford, No. 25-311, the stipulation was filed December 2. The candidate disclosed an inference from the companion and Ford's extension. A separate prediction-file lookup leaves its target unidentified and supplies no evidence of Ford's outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.2-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The Court dismissed the petition under Rule 46 on December 10. The recorded grant value is 0.",
+        "claim": "The petition will most likely end without a grant.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket identifies dismissal by stipulation as the route that occurred.",
+        "claim": "Of the two leading outcomes, an ordinary denial is more likely.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The parties filed a joint Rule 46.1 stipulation on December 2. Dismissal followed on December 10 with the distribution count still at one. The docket does not disclose private settlement terms.",
+        "claim": "A stipulated Rule 46 dismissal is a substantial alternative, and the most likely way this petition ends without another distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket records extensions and a stipulation without an opposition. The condition for the conference forecast never arose.",
+        "claim": "If respondents file an opposition, the petition will be distributed again and decided at the first post-briefing conference.",
+        "status": "unresolved"
+      },
+      {
+        "basis": "The staged docket has no invitation, and the outcome records no CVSG date.",
+        "claim": "The Court is unlikely to invite the Solicitor General's views.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261017T142059Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:3213d55c4c4170d920defc3e6ae09b40d19dd9227f840eaaafda6c38e06baf2d",
+    "label": "proc-v27",
+    "pipeline_sha": "562619f3657e5d8f46858981293eb1dabd2b101e",
+    "stamped_at": "2026-12-13T15:49:15.093895Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261213T154357Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

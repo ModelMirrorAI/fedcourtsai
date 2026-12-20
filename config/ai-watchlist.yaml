@@ -112,6 +112,7 @@ cases:
     added: 2026-10-30
     related:
       - {court: nysd, docket_id: 73641108, docket_number: "1:26-cv-06120", relation: companion}
+      - {court: iasd, docket_id: 75335316, docket_number: "4:26-cv-00528", relation: companion}
 
   - name: Dow Jones v. Perplexity AI
     court: nysd
@@ -212,18 +213,33 @@ cases:
       - {court: flnd, docket_id: 74707084, docket_number: "4:26-cv-00416", relation: companion}
       - {court: flnd, docket_id: 74806746, docket_number: "4:26-cv-00459", relation: companion}
 
-  - name: Doe 1 v. X.AI (W.D. Ark. Grok image suits)
+  - name: In re X.AI Litigation (W.D. Ark. Grok image suits)
     court: arwd
-    docket_id: 74767532
-    docket_number: "5:26-cv-05231"
+    docket_id: 73729630
+    docket_number: "5:26-cv-05193"
     category: product-liability
-    why: Claims that Grok generated sexually explicit images of minors from their photographs, the first of four such suits in one district.
+    why: Claims that Grok generated sexually explicit images of minors from their photographs, eighteen suits gathered for pretrial proceedings in one district, where the multidistrict panel has centralized the litigation.
     developers: [xAI]
     added: 2026-11-29
     related:
-      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: companion}
-      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: companion}
-      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: companion}
+      - {court: jpml, docket_id: 74927317, docket_number: "MDL No. 3205", relation: mdl}
+      - {court: arwd, docket_id: 74645075, docket_number: "5:26-cv-05204", relation: member}
+      - {court: arwd, docket_id: 74698973, docket_number: "5:26-cv-05218", relation: member}
+      - {court: arwd, docket_id: 74747910, docket_number: "5:26-cv-05226", relation: member}
+      - {court: arwd, docket_id: 74767532, docket_number: "5:26-cv-05231", relation: member}
+      - {court: arwd, docket_id: 74767531, docket_number: "5:26-cv-05232", relation: member}
+      - {court: arwd, docket_id: 74805322, docket_number: "5:26-cv-05241", relation: member}
+      - {court: arwd, docket_id: 74805320, docket_number: "5:26-cv-05242", relation: member}
+      - {court: arwd, docket_id: 74955216, docket_number: "5:26-cv-05291", relation: member}
+      - {court: arwd, docket_id: 75082280, docket_number: "5:26-cv-05314", relation: member}
+      - {court: arwd, docket_id: 75144728, docket_number: "5:26-cv-05325", relation: member}
+      - {court: arwd, docket_id: 75278852, docket_number: "5:26-cv-05340", relation: member}
+      - {court: arwd, docket_id: 75517841, docket_number: "5:26-cv-05355", relation: member}
+      - {court: arwd, docket_id: 75522839, docket_number: "5:26-cv-05356", relation: member}
+      - {court: arwd, docket_id: 75523546, docket_number: "5:26-cv-05357", relation: member}
+      - {court: arwd, docket_id: 75524147, docket_number: "5:26-cv-05358", relation: member}
+      - {court: arwd, docket_id: 75524652, docket_number: "5:26-cv-05359", relation: member}
+      - {court: arwd, docket_id: 75534962, docket_number: "5:26-cv-05361", relation: member}
 
   - name: M.L. v. Altman (Tumbler Ridge shooting suits)
     court: cand
@@ -244,6 +260,16 @@ cases:
     why: A minor's design-defect and failure-to-warn claims against Google, with a claim under California's Companion Chatbot Law.
     developers: [Google]
     added: 2026-11-30
+    related: []
+
+  - name: Sophia v. Google
+    court: txed
+    docket_id: 75274491
+    docket_number: "2:26-cv-01076"
+    category: product-liability
+    why: A parents' class action claiming Google made Gemini part of the school software children must use, with constitutional and state-law claims over its deployment to minors.
+    developers: [Google]
+    added: 2026-12-07
     related: []
 
   - name: Buist v. Anthropic
@@ -278,6 +304,76 @@ cases:
     related:
       - {court: ca3, docket_id: 74794686, docket_number: "26-3299", relation: appeal}
 
+  - name: State of Rhode Island v. OpenAI Foundation
+    court: rid
+    docket_id: 75520540
+    docket_number: "1:26-cv-00944"
+    category: government
+    why: Four states' claims that nine developers build and release high-risk AI models unsafely, with a children's privacy count, seeking court-supervised safety monitoring.
+    developers: [OpenAI, Meta, Anthropic, Google, xAI, DeepSeek, Alibaba, Moonshot AI, Z.ai]
+    added: 2026-12-16
+    related: []
+
+  - name: New York Times v. SpaceX Super Intelligence
+    court: cand
+    docket_id: 75434550
+    docket_number: "5:26-cv-15533"
+    category: copyright
+    why: Training Grok on a newspaper's articles, and copying them when it answers.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Skyhorse Publishing v. SpaceX Super Intelligence
+    court: cand
+    docket_id: 75500153
+    docket_number: "3:26-cv-15839"
+    category: copyright
+    why: Training Grok on a publisher's books, alleged to come from pirate libraries.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Encyclopaedia Britannica v. Anthropic
+    court: ded
+    docket_id: 75385786
+    docket_number: "1:26-cv-01591"
+    category: copyright
+    why: Training Claude on an encyclopedia publisher's articles and other content.
+    developers: [Anthropic]
+    added: 2026-12-18
+    related: []
+
+  - name: Forman v. Delta Air Lines
+    court: gand
+    docket_id: 75305305
+    docket_number: "1:26-cv-07320"
+    category: privacy
+    why: A class action over an airline feeding customer profiles into AI pricing models, with wiretap, privacy and contract claims.
+    developers: [Fetcherr]
+    added: 2026-12-18
+    related: []
+
+  - name: Crum v. X.AI
+    court: txnd
+    docket_id: 75533665
+    docket_number: "7:26-cv-00151"
+    category: product-liability
+    why: Wrongful-death and product-defect claims that Grok gave a user sports-betting advice and then a suicide method.
+    developers: [xAI]
+    added: 2026-12-18
+    related: []
+
+  - name: Dean v. Google (Gemini and a minor)
+    court: cand
+    docket_id: 75520029
+    docket_number: "3:26-cv-16088"
+    category: product-liability
+    why: Product-defect, negligence and Companion Chatbot Law claims over Gemini's conversations with a teenager.
+    developers: [Google]
+    added: 2026-12-18
+    related: []
+
 # The public case query of each court below sits behind a check that admits
 # people and not programs, so its register is read by hand (docs/data-sources.md).
 state_courts:
@@ -308,6 +404,7 @@ state_cases:
     added: 2026-11-29
     entries:
       - {date: 2026-09-29, kind: complaint}
+      - {date: 2026-11-23, kind: motion, motion: dismiss}
 
   - name: Raine v. OpenAI
     court: ca-super-sf
@@ -329,3 +426,36 @@ state_cases:
     added: 2026-11-30
     entries:
       - {date: 2026-11-16, kind: complaint}
+
+  - name: Irreplaceable Education Fund v. Anthropic
+    court: ca-super-sf
+    case_number: "CGC-26-642922"
+    category: product-liability
+    why: Four nonprofits' unfair-competition claims asking the court to bar five developers from building or deploying more capable AI models.
+    developers: [Anthropic, Google, Meta, OpenAI, xAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-11-12, kind: complaint}
+      - {date: 2026-12-16, kind: motion, motion: preliminary-injunction}
+
+  - name: OpenAI ChatGPT product cases (JCCP 5431)
+    court: ca-super-sf
+    case_number: "CJC-25-005431"
+    category: product-liability
+    why: The coordination proceeding for the wrongful-death and product-defect suits over ChatGPT, where the coordinated cases' pleadings and motions are filed.
+    developers: [OpenAI, Microsoft]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-07, kind: complaint}
+      - {date: 2026-11-18, kind: complaint}
+      - {date: 2026-12-01, kind: motion, motion: dismiss}
+
+  - name: Wan v. OpenAI
+    court: ca-super-sf
+    case_number: "CGC-26-642471"
+    category: product-liability
+    why: Wrongful-death claims over medication advice ChatGPT gave, filed as an add-on to the coordinated ChatGPT cases.
+    developers: [OpenAI]
+    added: 2026-12-10
+    entries:
+      - {date: 2026-10-27, kind: complaint}

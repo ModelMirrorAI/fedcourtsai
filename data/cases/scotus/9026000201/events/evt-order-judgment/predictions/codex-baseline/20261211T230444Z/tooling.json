@@ -1,0 +1,20 @@
+{
+  "case_id": "scotus/9026000201",
+  "run_id": "20261211T230444Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "CourtListener search, search_document and read_document",
+    "committed statpack",
+    "websearch (attempted)"
+  ],
+  "helpful": [
+    "The combined opposition preserved the separate respondents’ arguments. CourtListener provided the majority and dissent in the controlling FCC precedent."
+  ],
+  "gaps": [
+    "CourtListener located the Sixth Circuit opinion but its document-text search could not read it. The web search tool required interactive approval."
+  ]
+}

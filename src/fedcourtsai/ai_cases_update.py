@@ -23,11 +23,15 @@ court's numbered entry, is one item: an entry another entry of the span
 supersedes is left out, and so is an entry superseding one recorded before the
 span, which an earlier update already carried.
 
-A listed state trial court case has no CourtListener docket and no activity
-record. Its items come from the watchlist itself: the entries the maintainer
-recorded by hand from the court's register of actions, each a date and a kind,
-listed in a *State courts* section beside a link to the court's own case
-information page.
+A listed state trial court case has no CourtListener docket. Its items are the
+entries the maintainer recorded by hand in the watchlist from the court's
+register of actions, each a date and a kind. They reach the checkout some days
+after the date they carry, so the refresh writes each into the activity record
+of the day it first saw it (the record's ``state`` list,
+:data:`fedcourtsai.ai_activity.STATE_RULE`), and a span lists the entries first
+seen in it, under their register dates, in a *State courts* section beside a
+link to the court's own case information page. A span with other items and no
+state entry keeps the section as one line saying so.
 
 A span with nothing recorded renders as a short quiet note, so subscribers
 hear every week that the feed is alive.
@@ -50,7 +54,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
@@ -59,7 +63,12 @@ from typing import Final
 from .ai_activity import ACTIVITY_DIR, merge_available
 from .ai_rulings import RulingSummary, committed_summaries
 from .ai_watchlist import AiWatchlist, StateRegisterEntry
-from .schemas import AiCaseActivity, AiCaseActivityEntry, AiCaseAvailableEntry
+from .schemas import (
+    AiCaseActivity,
+    AiCaseActivityEntry,
+    AiCaseAvailableEntry,
+    AiCaseStateEntry,
+)
 from .serialize import read_model
 
 #: The kinds in the reader's words.
@@ -159,6 +168,8 @@ COURT_NAMES: Final = {
     "vaed": "E.D. Va.",
     "gand": "N.D. Ga.",
     "arwd": "W.D. Ark.",
+    "rid": "D.R.I.",
+    "iasd": "S.D. Iowa",
     "cod": "D. Colo.",
     "azd": "D. Ariz.",
     "nvd": "D. Nev.",
@@ -188,6 +199,7 @@ _INTRO: Final = (
     "New rulings and major filings in the {cases} FedCourtsAI "
     + "follows, read from the public docket. Each item links to the record on CourtListener."
 )
+_STATE_QUIET: Final = "No new entries {span} in the {cases} FedCourtsAI follows by hand."
 _QUIET: Final = "No new rulings or major filings {span} in the {cases} FedCourtsAI follows."
 _FOOTER: Final = (
     "More from FedCourtsAI, including its Supreme Court forecasts, at "
@@ -209,7 +221,7 @@ class CaseIntro:
 
 @dataclass(frozen=True)
 class StateCaseItems:
-    """A listed state case and the hand-recorded register entries dated in the span."""
+    """A listed state case and the hand-recorded register entries first seen in the span."""
 
     name: str
     category: str
@@ -235,8 +247,10 @@ class AiCasesUpdate:
     # by name; empty when rendered without a watchlist.
     followed: int = 0
     intros: Mapping[str, CaseIntro] = field(default_factory=dict)
-    # The listed state cases with a register entry dated in the span, in watchlist order.
+    # The listed state cases with a register entry first seen in the span, in watchlist order.
     state: tuple[StateCaseItems, ...] = ()
+    # How many state cases the watchlist follows.
+    state_followed: int = 0
 
     @property
     def empty(self) -> bool:
@@ -254,6 +268,7 @@ def build_ai_cases_update(
     """The span's items from the activity records of the days ``start`` through ``end``."""
     found: dict[int, AiCaseActivityEntry] = {}
     readable: dict[int, AiCaseAvailableEntry] = {}
+    register: dict[tuple[str, str, date, str, str | None], AiCaseStateEntry] = {}
     day = start
     while day <= end:
         path = data_root / ACTIVITY_DIR / f"{day.isoformat()}.json"
@@ -263,6 +278,8 @@ def build_ai_cases_update(
                 found.setdefault(entry.entry_id, entry)
             for later in record.available:
                 readable[later.entry_id] = merge_available(readable.get(later.entry_id), later)
+            for seen in record.state:
+                register.setdefault(seen.key, seen)
         day += timedelta(days=1)
     replaced = {e.supersedes for e in found.values() if e.supersedes is not None}
     if replaced:
@@ -293,19 +310,31 @@ def build_ai_cases_update(
         ),
         followed=len(listed),
         intros={case.name: CaseIntro(court=case.court, why=case.why) for case in listed},
-        state=_state_items(watchlist, start, end),
+        state=_state_items(watchlist, register.values()),
+        state_followed=len(watchlist.state_cases) if watchlist is not None else 0,
     )
 
 
 def _state_items(
-    watchlist: AiWatchlist | None, start: date, end: date
+    watchlist: AiWatchlist | None, seen: Iterable[AiCaseStateEntry]
 ) -> tuple[StateCaseItems, ...]:
-    """The listed state cases with a hand-recorded entry dated ``start`` through ``end``."""
+    """The listed state cases with a register entry among ``seen``, in watchlist order.
+
+    An entry is shown with the case as the watchlist gives it now; one whose
+    case the watchlist no longer lists is left out.
+    """
     if watchlist is None:
         return ()
     items = []
     for case in watchlist.state_cases:
-        dated = tuple(entry for entry in case.entries if start <= entry.date <= end)
+        dated = sorted(
+            (
+                StateRegisterEntry(date=entry.register_date, kind=entry.kind, motion=entry.motion)
+                for entry in seen
+                if (entry.court, entry.case_number) == (case.court, case.case_number)
+            ),
+            key=lambda entry: entry.date,
+        )
         if dated:
             court = watchlist.state_courts[case.court]
             items.append(
@@ -316,7 +345,7 @@ def _state_items(
                     why=case.why,
                     case_number=case.case_number,
                     url=court.case_information,
-                    entries=dated,
+                    entries=tuple(dated),
                 )
             )
     return tuple(items)
@@ -557,8 +586,8 @@ def render_ai_cases_update(
     lines = [f"# {ai_cases_subject(update)}", ""] if title else []
     n = update.followed
     followed = f"{n} federal AI case{'' if n == 1 else 's'}" if n else "federal AI cases"
+    span = "this week" if (update.end - update.start).days == 6 else "in this span"
     if update.empty:
-        span = "this week" if (update.end - update.start).days == 6 else "in this span"
         lines += [_QUIET.format(span=span, cases=followed), ""]
     else:
         intro = _INTRO_WITH_STATE if update.state else _INTRO
@@ -583,6 +612,10 @@ def render_ai_cases_update(
         lines += ["## State courts", "", _STATE_INTRO, ""]
         for case in update.state:
             lines += _state_lines(case)
+    elif update.state_followed and not update.empty:
+        n = update.state_followed
+        listed = f"{n} state court case{'' if n == 1 else 's'}"
+        lines += ["## State courts", "", _STATE_QUIET.format(span=span, cases=listed), ""]
     if note:
         lines += [note, ""]
     lines += ["---", "", _FOOTER, ""]

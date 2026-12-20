@@ -5,7 +5,7 @@
       "description": "One harness poll of a forward cell's docket, as the cell's usage record carries it.\n\nA poll reads the Court's docket JSON as served and runs the forward outcome scan\non it. ``open`` is narrower than it sounds: it means that JSON carried no\ndisposition the scan recognises at ``polled_at``, not that the event was\nundecided \u2014 the JSON can lag the order or come from a cache, the scan's recall\nis not perfect, and a disposition can land after the poll.",
       "properties": {
         "docket_number": {
-          "description": "The docket number polled, as the provisioned snapshot names it",
+          "description": "The docket number polled: the provisioned snapshot's, without the Court's capital-case marking",
           "title": "Docket Number",
           "type": "string"
         },

@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.07,
+    "notes": "Routine individual DEA practitioner registration revocation affirmed by unpublished D.C. Circuit judgment; raises a narrow, splitless agency-procedure question under 21 U.S.C. \u00a7 824(c)(3) affecting DEA corrective-action-plan practice with minimal doctrinal reach or public salience."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9624245820327432,
+  "case_id": "scotus/9026000561",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.0025893422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0008,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0015,
+          "Jackson": 0.0004,
+          "Kagan": 0.0003,
+          "Kavanaugh": 0.0002,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0004,
+          "Thomas": 0.0025
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0025893422009496724,
+    "total": 0.0025893422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:27:32.569776Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction executed on 2026-11-13T01:21Z\u201301:26Z (run 20261113T010844Z), 24 days before the 2026-12-07 denial. All 36 calls in retrieval_log.json (result_capture_coverage=0.9444; 2 provider-side web attempts for 2025 11th Cir. Ashraf / US Code text transparently disclosed in retrieval.md) accessed only pre-resolution legal authorities, provisioned inputs, and metrics/statpack.md.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied' with resolved_at='2026-12-07' and noted_dissent_from_denial=false; snapshot 2026-12-07.json shows 'Petition DENIED.' on Dec 07 2026.",
+        "claim": "The Court will deny the petition without a separate writing, most likely in the ordinary order list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.distribution_count=1 matches pre-forecast context.json distribution_count=1 (0 further distributions).",
+        "claim": "Zero further distributions will occur beyond the single November 10, 2026 distribution.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date is null and snapshot 2026-12-07.json records no CVSG.",
+        "claim": "The Court will not invite the Solicitor General's views (no CVSG) because the Solicitor General already represents the federal respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial=false, writing_roles=null, and snapshot 2026-12-07.json contains no separate-writing entry.",
+        "claim": "No Justice will file a noted dissent or statement respecting the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on review being granted, which did not occur (actual_disposition='denied').",
+        "claim": "If review is granted, the Court would take or narrow the single 21 U.S.C. \u00a7 824(c)(3) question presented, with plenary review (85%) favored over a summary route (15%).",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261113T010844Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:27:32.569776Z"
+  },
+  "reasoning_quality": 0.96,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

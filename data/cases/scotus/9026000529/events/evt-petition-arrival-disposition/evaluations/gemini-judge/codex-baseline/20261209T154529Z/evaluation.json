@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Routine, fact-bound military criminal direct-review certiorari petition under the post-FY2024-NDAA expanded 28 U.S.C. \u00a7 1259(3) jurisdiction over CAAF summary denials of review. The petition challenges an unpublished Navy-Marine Corps Court of Criminal Appeals Rule 403 balancing of two excluded text-message pages out of a 13-page surrebuttal exhibit in a single premeditated-murder court-martial, raising no circuit split or novel doctrinal question, drawing zero amici and a government waiver, and ending in a one-distribution summary denial without noted dissent."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.8475935013371546,
+  "case_id": "scotus/9026000529",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05123045968116391,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.0022245599991433606
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.95,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.002,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.3,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.03,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0022245599991433606,
+    "total": 0.0022245599991433606
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T16:06:56.328339Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-arrival-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-10-21 (run 20261021T191329Z), the day of docketing and nearly seven weeks before the 2026-12-07 denial. All tool calls in retrieval_log.json (result_capture_coverage = 1.0) inspect only provisioned arrival files, the committed statpack, general statutory/rule queries that returned no content, and Holmes v. South Carolina, 547 U.S. 319 (2006) via CourtListener; no data/qp-topics/ access occurred and no post-docketing or outcome material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition = 'denied', actual_granted = 0, and noted_dissent_from_denial = false; snapshot 2026-12-07.json records 'Dec 07 2026: Petition DENIED.' with no separate writing.",
+        "claim": "The Court will deny the petition for certiorari without a noted dissent or statement respecting denial.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.distribution_count = 1; snapshot 2026-12-07.json shows a single distribution on Nov 10, 2026 for the Dec 4, 2026 conference followed by denial on Dec 7, 2026.",
+        "claim": "The petition will receive one initial conference distribution and be disposed of at its first conference without a subsequent relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date = null, and snapshot 2026-12-07.json contains no CVSG order.",
+        "claim": "The Court will not invite the Solicitor General's views (no CVSG) because the United States is already the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Snapshot 2026-12-07.json shows the United States filed a waiver of its right to respond on Nov 5, 2026 rather than ordinary briefing, leading to distribution on Nov 10, 2026 and denial on Dec 7, 2026.",
+        "claim": "Proceeding through ordinary briefing without substantial extensions, disposition is most likely in January-March 2027 after the November 20, 2026 response deadline.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Conditional on a grant of certiorari; the petition was denied on Dec 7, 2026.",
+        "claim": "If certiorari were granted, plenary consideration of a narrowed complete-defense question would be more likely than a summary disposition in the cert order.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261021T191329Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T16:06:56.328339Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05123045968116391,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

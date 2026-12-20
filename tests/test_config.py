@@ -196,21 +196,18 @@ def test_repo_tracking_yaml_carries_the_salience_spend_controls() -> None:
 
     These values size the tournament to the bootstrapping envelope
     (``docs/budget.md``): capacities that bind at typical cohort sizes, the
-    always-include floor, and the interim reserve carved out inside the
-    per-conference envelope. A silent edit to any of them re-sizes the whole
+    always-include floor, and the interim reserve's own quota beside the
+    per-conference capacity. A silent edit to any of them re-sizes the whole
     program's spend and coverage, so it must fail a test the same way a lookback
     drift does — a deliberate diff, never a drift.
     """
     cfg = load_salience_config(Path("config"))
-    assert cfg.per_conference_capacity == 12
-    assert cfg.long_conference_capacity == 24
+    assert cfg.per_conference_capacity == 4
+    assert cfg.long_conference_capacity == 8
     assert cfg.interim_reserve_slots == 5
     assert cfg.interim_reserve_age_out_days == 180
     assert cfg.floor == 0.28
     assert cfg.arrival_sample_rate == 0.05
-    # The reserve is defined *inside* the per-conference envelope: the selection
-    # pass fills ranks up to ``capacity - reserve``, which must stay positive.
-    assert cfg.interim_reserve_slots < cfg.per_conference_capacity
 
 
 def test_repo_tracking_yaml_arms_the_spend_backstop() -> None:

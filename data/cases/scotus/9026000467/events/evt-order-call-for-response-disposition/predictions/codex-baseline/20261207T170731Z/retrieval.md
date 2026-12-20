@@ -1,0 +1,9 @@
+- `uv run fedcourts paths --court scotus --docket 9026000467 --event evt-order-call-for-response-disposition --role predictor` resolved the case and event paths.
+- Read the committed `metrics/statpack.md` tables for modern cert petitions, originating circuit, relists, CVSG, amicus counts and prior-Term salience bands. Used the frozen pooled rates in the provisioned context.
+- `uv run fedcourts query --help` returned the structured-filter documentation.
+- `uv run fedcourts query --court scotus --citation '561 U.S. 63' --decided-before 2026 --limit 2` returned no matching row for *Rent-A-Center* and reported sparse coverage of reporter citations. Transfer line was `ranged corpus reads: 10 GET(s), 2621440 byte(s)`.
+- `uv run fedcourts query --court scotus --docket-number 23-3 --decided-before 2026 --limit 1` returned the grant and later affirmance in *Coinbase v. Suski*. The row contained no opinion text. Transfer line was `ranged corpus reads: 21 GET(s), 5505024 byte(s)`.
+- CourtListener opinion search for Eleventh Circuit No. 21-10120, filed after October 2 and before October 4, 2024, returned zero matches for *Dunn*.
+- CourtListener opinion search for Ninth Circuit citation 87 F.4th 1003 returned the published *Bielski v. Coinbase* decision and snippets of the lead and concurring opinions. [Bielski](https://www.courtlistener.com/opinion/9449123/abraham-bielski-v-coinbase-inc/)
+- CourtListener `search_document` for “circuit split” in *Bielski* opinion IDs 11657283 and 11657284 reported that text was unavailable for both.
+- CourtListener opinion search by the case name “Dunn v. Global Trust Management” in the Eleventh Circuit, filed after October 1 and before October 7, 2024, also returned zero matches. Used the excerpts in the staged petition.

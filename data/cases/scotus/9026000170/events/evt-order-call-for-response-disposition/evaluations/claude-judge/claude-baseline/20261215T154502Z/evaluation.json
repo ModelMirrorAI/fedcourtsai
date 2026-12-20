@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "A single statutory question on whether 35 U.S.C. 314(d) bars review of the PTAB's refusal to resolve a real-party-in-interest dispute under 312(a)(2). It matters to inter partes review practice and estoppel, but it is confined to the patent bar, drew no accepted amicus brief, the Office had already dropped the challenged policy prospectively, and the Court denied without any noted writing."
+  },
+  "brier_score": 0.0036,
+  "brier_skill_score": -0.3729325727220454,
+  "case_id": "scotus/9026000170",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05120668316831683,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": -0.0009778755988996178
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.97,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.005,
+          "Barrett": 0.005,
+          "Gorsuch": 0.05,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.005,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.01
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.0009778755988996178,
+    "total": -0.0009778755988996178
+  },
+  "correct": 1,
+  "created_at": "2026-12-15T16:29:19.654316Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-order-call-for-response-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction written 2026-10-29, petition denied 2026-12-14. Log (14 calls, all captured) shows only prompt reads, the provisioned record, the statpack and three fedcourts query commands (a Thryv citation lookup and a generic 2020s-grants list). No web or CourtListener calls, no document date at or after resolution, and the reasoning says the responses had not been seen.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Petition DENIED' Dec 14, 2026; outcome.json actual_disposition denied.",
+        "claim": "Certiorari denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket: SG extension to Oct 28 granted; distributed Nov 17 for the Dec 4 conference, rescheduled Dec 3, redistributed Dec 7 for Dec 11, denied Dec 14. Decided in December at the first conference to take it up; the Dec 4 to Dec 11 move was a rescheduling, not a relist after consideration.",
+        "claim": "After the responses (and any extension the SG takes) the petition is distributed again for a November or December 2026 conference and decided there without a relist.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "record/documents/brief-in-opposition.txt: Qualcomm's restated question presented describes a determination 'made pursuant to a policy the Board no longer follows'; the combined briefs cite Thryv about thirty times and discuss the de-designation.",
+        "claim": "The government and Qualcomm will oppose on Thryv, the Office's changed prospective policy, and reduced continuing importance.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json signals.cvsg_date null; brief of respondent United States in opposition filed Oct 28, 2026.",
+        "claim": "No CVSG; the United States files its own brief in opposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false.",
+        "claim": "Most likely no separate writing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261029T142045Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:851a7742730bc9726a9238f8f442558880ca03a3e3be2308791c7d32d33e4165",
+    "label": "proc-v27",
+    "pipeline_sha": "a2eaf4a3ffe3f75398ec1f7b276d73d67a46318d",
+    "stamped_at": "2026-12-15T16:29:19.654316Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261215T154502Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05120668316831683,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

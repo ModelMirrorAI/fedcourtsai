@@ -1,0 +1,24 @@
+{
+  "actor_id": "gemini-trial",
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 1366224,
+  "case_id": "arwd/73729630",
+  "created_at": "2026-12-08T01:43:23Z",
+  "engine": "gemini",
+  "engine_version": "0.72.0",
+  "engine_version_discrepancy": null,
+  "estimated_cost_usd": 2.5672447999999997,
+  "event_id": "evt-order-trial-judgment",
+  "input_tokens": 286060,
+  "model": "gemini-4-carbon",
+  "output_tokens": 57488,
+  "pipeline_sha": "943bfe59375658a7f72285790525ff5dcbc0f38a",
+  "post_run_poll": null,
+  "pre_mint_poll": null,
+  "role": "predictor",
+  "run_id": "20261208T014323Z",
+  "schema_version": "1.0",
+  "served_models": [
+    "gemini-4-carbon"
+  ]
+}

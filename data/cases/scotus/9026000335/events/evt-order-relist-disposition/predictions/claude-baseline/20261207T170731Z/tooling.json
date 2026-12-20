@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000335",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "record/related snapshots"],
+  "helpful": ["record/related staging of the companion petitions", "docket-number lookup for the prior round of the same dispute", "frozen cert_anchor and cert_amicus_line"],
+  "gaps": ["No base rate for cross-petitions traveling with a government petition from the same judgment", "The responses filed in the companion dockets were not staged"],
+  "notes": "The two vided-amicus dockets were in fact the lead petitions from the same judgment."
+}

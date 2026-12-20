@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": 0.1630716134598792,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v9",
+  "base_rate_statpack_digest": "sha256:d005407bc5e0e7667224a404346e1bcb4502721df88b4e2ef618d8f8484c0767",
+  "big_case": {
+    "evaluator_score": 0.3,
+    "notes": "Capital sec. 2254 case on a vivid sleeping-lead-counsel Sixth Amendment claim (Cronic/Strickland under AEDPA, after Andrew v. White), with a long panel dissent, two cert-stage amicus briefs and elite counsel. Life-or-death for the petitioner, but error-correction in character, tied to an unusual one-lawyer-per-witness local practice, with no square split; the Court denied at the first conference with no noted writing, so it set no precedent."
+  },
+  "brier_score": 0.0081,
+  "brier_skill_score": -2.020601609904818,
+  "case_id": "scotus/9026000279",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": -0.005410657799050327
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.44,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.45,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.26,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.005,
+          "Gorsuch": 0.02,
+          "Jackson": 0.09,
+          "Kagan": 0.01,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.15,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": -0.005410657799050327,
+    "total": -0.005410657799050327
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T17:31:14.112668Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction ran 2026-11-25 on the 2026-11-25 snapshot (one distribution, for the 12/4/2026 conference); the petition was denied 2026-12-07. Checked the log and prose for this case's disposition surfacing as decided: none. All calls are outcome_only (coverage 0.0), so graded on queries: provisioned record files, statpack/amicus-line, corpus queries, and CourtListener searches for McFarland v. Lumpkin, Andrew v. White and Cronic sleeping-counsel authorities - related precedent, none aimed at this docket's disposition; no legible document date at or after resolution; no data/qp-topics read.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.6,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied, resolved 2026-12-07; docket entry 'Dec 07 2026 Petition DENIED.'",
+        "claim": "The Court will deny certiorari: four Justices will not vote for plenary argument and five will not assemble behind a summary vacatur.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows one distribution (11/17 for the 12/4 conference) and denial on 12/7; outcome signals distribution_count 1. The leading path held, though the document hedged heavily toward a relist that did not happen.",
+        "claim": "A first-conference denial on the December 7 order list is the narrow plurality path, but with about a 44% chance of at least one further distribution (then two to six more).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; no CVSG entry on the docket.",
+        "claim": "The Court will not call for the views of the Solicitor General.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json: noted_dissent_from_denial false; the docket entry is a bare denial.",
+        "claim": "Most likely the denial issues without a noted opinion (26% chance of a Sotomayor or Jackson dissent from denial).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The order is an unexplained denial; the staged record gives no reasons.",
+        "claim": "The denial will rest on AEDPA deference, the alternative Strickland prejudice holding, and the uncorroborated nine-year-late juror affidavits.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261125T173428Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T17:31:14.112668Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05178402273444901,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

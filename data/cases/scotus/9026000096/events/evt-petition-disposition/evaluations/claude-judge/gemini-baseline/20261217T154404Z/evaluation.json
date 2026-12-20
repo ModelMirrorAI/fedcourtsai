@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Solicitor General petition on whether FLPMA disposal/exchange authority reaches ceded Fort Hall lands despite the 1900 Act's 'only' clause; the government claims effects on millions of acres under analogous statutes (contested by the Tribes), five cert-stage amici including three Western governors, a divided Ninth Circuit, tribal usufructuary rights at stake. Granted and consolidated for argument. Significant public-lands and Indian-law statutory case, specialised rather than a top-tier national controversy."
+  },
+  "brier_score": 0.10889999999999997,
+  "brier_skill_score": -0.5064332409972294,
+  "case_id": "scotus/9026000096",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.7311320754716981,
+        "claim_id": "disposition",
+        "outcome": 1,
+        "probability": 0.67,
+        "score": -0.03661003915984333
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.55,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": 0.11805270769426406
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": null,
+        "probability": 0.25,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.04,
+          "Barrett": 0.005,
+          "Gorsuch": 0.05,
+          "Jackson": 0.01,
+          "Kagan": 0.005,
+          "Kavanaugh": 0.01,
+          "Roberts": 0.005,
+          "Sotomayor": 0.01,
+          "Thomas": 0.04
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.08144266853442073,
+    "total": 0.08144266853442073
+  },
+  "correct": 1,
+  "created_at": "2026-12-17T16:49:55.070673Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction created 2026-11-10 with one distribution on the docket; the petition was granted 2026-12-16. No retrieved_doc_date on or after resolution, no query for the disposing order, no read under data/qp-topics/, and the reasoning treats the Dec 4 conference as future. Log is outcome_only throughout (coverage 0.0, the engine's standing shape), so calls are graded on their queries: provisioned files, statpack, corpus queries for the companion docket 26-109 and recent grants, CourtListener reads of the Ninth Circuit en banc denial order (April 2026, pre-event), and one web search on the status of the NDAA rider S. 4784 s.1091(b) / 'Shoshone-Bannock' 2026. That search names the case but ran five weeks before resolution; legislative status is legitimate forward signal, and the candidate disclosed it in retrieval.md.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: redistributed Dec 7 for the 12/11/2026 conference; granted Dec 16; outcome distribution_count 2.",
+        "claim": "The petition is distributed at least once more after the Dec 4 conference (55%), most likely one or two additional conferences in December 2026 or early January 2027.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Dec 16 order: petition granted without limitation, No. 26-109 granted, cases consolidated with one hour for argument.",
+        "claim": "Certiorari is granted on the government's single QP as written, and No. 26-96 is likely consolidated with No. 26-109.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json disposition_route plenary; oral argument time allotted.",
+        "claim": "Conditional on a grant, plenary review is overwhelmingly likely (0.95); a summary disposition happens only if Congress enacts the NDAA rider first.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome signals cvsg_date null; entailed by the posture, so it earns no discriminating credit.",
+        "claim": "No CVSG will issue because the United States is the petitioner.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v28",
+    "pipeline_sha": "49b5a9c8053c83cee8a2503fe05d65995656345e",
+    "stamped_at": "2026-12-17T16:49:55.070673Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261217T154404Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.7311320754716981,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

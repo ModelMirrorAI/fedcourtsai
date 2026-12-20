@@ -1,0 +1,133 @@
+{
+  "amicus_line_rate": 0.1632829373650108,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:51adef9eb718f3df6423188358b9c32ada5eda492c113a279dca2a17bbba64c4",
+  "big_case": {
+    "evaluator_score": 0.07,
+    "notes": "Routine first-conference cert denial of a pro se nonparty trustee's jurisdictionally and procedurally defective challenge to a three-page unpublished Fourth Circuit per curiam intervention and appellate-standing ruling. Although arising out of the large Sanctuary Belize FTC receivership and supported by one counseled amicus brief from fellow lot purchasers, the vehicle could not reach either merits question and was summarily denied without a response request or noted dissent."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9906575232212576,
+  "case_id": "scotus/9026000424",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.0026643422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.035,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.6,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.0002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.0005,
+          "Kagan": 0.0002,
+          "Kavanaugh": 0.0003,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0026643422009496724,
+    "total": 0.0026643422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T18:06:00.008623Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction generated on 2026-11-16, three weeks before the December 4, 2026 conference and December 7, 2026 denial order. Inspection of retrieval_log.json (outcome_only capture, result_capture_coverage=0.0) and reasoning confirms all corpus and CourtListener queries targeted prior Sanctuary Belize receivership filings (2022\u2013May 2025) and published precedents; the case was genuinely open when predicted.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.88,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition='denied', actual_granted=0, resolved_at='2026-12-07', and signals.distribution_count=1; the 2026-12-07 docket snapshot records 'Dec 07 2026: Petition DENIED.'",
+        "claim": "The Court will deny the petition for a writ of certiorari on the first distribution following the December 4, 2026 Conference, issuing its denial order on the December 7, 2026 Order List.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records signals.cvsg_date=null and signals.distribution_count=1, and the 2026-12-07 docket snapshot shows no response request, CVSG, or redistribution between the November 10, 2026 distribution and the December 7, 2026 denial.",
+        "claim": "The Court will neither invite the Solicitor General (CVSG) nor call for a response (CFR) or relist/redistribute the petition for a second conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records disposition_basis='standard' and noted_dissent_from_denial=false, and the 2026-12-07 docket snapshot records a plain 'Petition DENIED.' entry with no separate statement, noted dissent, or noted recusal.",
+        "claim": "The denial order will be a standard unsigned order with all nine Justices participating and no noted dissent or statement respecting the denial of certiorari.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Certiorari was denied on December 7, 2026 without a grant or summary disposition, so the conditional grant branch was never tested.",
+        "claim": "Conditional on a remote grant after a response call and redistribution, the Court would more likely dispose of the petition summarily via a GVR on threshold nonparty participation/intervention grounds (QP 1) than grant plenary review on QP 2.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261116T143731Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:ebcdf1535837af5f1e52aa25f810a0da25709c285a9d43b6d535077442570c3d",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T18:06:00.008623Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05172958458379403,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

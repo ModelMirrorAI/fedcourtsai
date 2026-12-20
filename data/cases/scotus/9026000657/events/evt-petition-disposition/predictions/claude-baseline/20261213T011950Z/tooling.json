@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000657",
+  "run_id": "20261213T011950Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "websearch web_search"],
+  "helpful": ["context.json cert_anchor and cert_amicus_line", "statpack relist cut", "provisioned petition text"],
+  "gaps": ["A base rate conditioned on respondent waiver / call for response", "History of prior cert petitions raising the same question in earlier Terms"],
+  "notes": "The --era flag's accepted values are not obvious from the worked example; first query failed on it."
+}

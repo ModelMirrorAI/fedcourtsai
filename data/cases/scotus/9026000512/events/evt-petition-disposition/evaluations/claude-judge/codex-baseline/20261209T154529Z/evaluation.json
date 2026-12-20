@@ -1,0 +1,138 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v8",
+  "base_rate_statpack_digest": "sha256:9da7dbfa464075bfc7fab6e6b641ec9060684cd53259a76380a32823adf6f653",
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Single-defendant Arizona state prosecution; counselled paid petition asking for a novel post-verdict, pre-sentence double-jeopardy remedy, framed as a 28 U.S.C. 2241 question on direct review under 1257. Respondent waived, no amicus, no response requested, one distribution, denied without noted dissent. Negligible stakes beyond the parties."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9624245820327432,
+  "case_id": "scotus/9026000512",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05185886810324414,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.0025893422009496724
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": 0,
+        "probability": 0.001,
+        "score": null
+      },
+      {
+        "baseline": 0.34720700985761227,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.12,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.0005,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.0007,
+          "Roberts": 0.0005,
+          "Sotomayor": 0.001,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.0025893422009496724,
+    "total": 0.0025893422009496724
+  },
+  "correct": 1,
+  "created_at": "2026-12-09T15:49:56.909493Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell (log mode forward, context.cutoff null, run 2026-11-10; event resolved 2026-12-07). Scanned the log and prose for this petition's own disposition surfacing as decided: none. Only dated retrieval is 2026-11-09 (corpus priors denied that day) and Abney (1977) via CourtListener; two web-search rows are unobserved but their queries target the text of 28 U.S.C. 1257, not this case. The prose states it did not retrieve the live docket or disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Snapshot docket entry 'Dec 07 2026 Petition DENIED.'; outcome.json actual_disposition denied, resolved_at 2026-12-07.",
+        "claim": "The Court will deny certiorari, most likely without written explanation, on or about the order list following the December 4, 2026 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.distribution_count is 1; the docket shows the single Nov 4 distribution and no relist or response request.",
+        "claim": "No additional distribution is expected (6% for a reschedule, response request or relist).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.signals.cvsg_date null; no CVSG entry on the docket.",
+        "claim": "The Court will not call for the Solicitor General's views.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.noted_dissent_from_denial false; the denial entry notes no writing.",
+        "claim": "No dissent from or statement respecting denial; no Justice will write.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Conditional on a grant that did not happen; neither credit nor penalty.",
+        "claim": "If granted, the Court would focus on a narrowed QP1 and plenary review would be likelier than a summary disposition.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261110T032227Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "726f223086da6441c4a32c5f886863d1248436f1",
+    "stamped_at": "2026-12-09T15:49:56.909493Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261209T154529Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.051587928582714486,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

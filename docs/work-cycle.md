@@ -104,7 +104,7 @@ batch out sooner), one session prepares the promotion:
    `uv run fedcourts contexts-due --at origin/staging --main-ref origin/main`,
    and the local gate on `staging`'s head.
 2. **Write the owed list**: the batch, then the after-merge steps in order
-   (record check, the admin-read `contexts` stage, the sync, a metrics refresh
+   (record check, the sync, a metrics refresh
    where scoring or salience moved, any dry-run and apply a batch PR asked
    for), then every handover note's effect check, sorted into *immediate*,
    *after the first refresh or round*, and *waits days*.
@@ -119,7 +119,8 @@ batch out sooner), one session prepares the promotion:
 After the merge, the same session works the owed list: `uv run fedcourts
 promotion-record --check-main origin/main` exits 0, the immediate effect
 checks run on `main`, the sync lands, and the maintainer runs what only the
-maintainer can (the `contexts` stage, writer dispatches). A check that waits
+maintainer can (writer dispatches). The admin-read `contexts` stage is
+optional and never goes on an owed list (*Promotion* in `docs/pipeline.md`). A check that waits
 days becomes a scheduled routine on its issue (*A check that has to wait
 becomes a scheduled routine* in `AGENTS.md`), and the session ends.
 

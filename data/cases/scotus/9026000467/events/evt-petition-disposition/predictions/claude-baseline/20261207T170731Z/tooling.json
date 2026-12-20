@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000467",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "metrics/statpack.md",
+    "provisioned documents"
+  ],
+  "helpful": [
+    "frozen cert_anchor and amicus line in context.json",
+    "provisioned petition and decision below"
+  ],
+  "gaps": [
+    "a base-rate cut conditioned on a called-for response after waiver",
+    "topic or free-text corpus search for prior petitions on the same doctrine"
+  ],
+  "notes": "The corpus query surface returned nothing case-relevant for a doctrinal question; structured filters only."
+}

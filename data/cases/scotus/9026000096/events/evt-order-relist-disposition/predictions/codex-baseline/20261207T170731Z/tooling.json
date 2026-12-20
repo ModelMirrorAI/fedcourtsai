@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000096",
+  "run_id": "20261207T170731Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts query",
+    "committed statpack",
+    "websearch MCP (request refused)",
+    "GovInfo bill text and status",
+    "House and Senate legislative pages"
+  ],
+  "helpful": [
+    "Matched companion docket",
+    "Federal-petitioner and amicus reference rates",
+    "Direct comparison of the Senate and House bill texts"
+  ],
+  "gaps": [
+    "Web search required approval unavailable in this headless run."
+  ]
+}

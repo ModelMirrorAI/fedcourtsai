@@ -1,0 +1,118 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": "risk_set",
+  "base_rate_lookback_terms": 10,
+  "base_rate_salience_version": "sal-v4",
+  "base_rate_statpack_digest": "sha256:2b5675e96b1ab1ce0cc5be1239376484033d1384e31c6becac07bf2416bc3dd5",
+  "big_case": {
+    "evaluator_score": 0.35,
+    "notes": "Two major carriers challenging about $92M in FCC forfeitures over location-data sales, with CPNI-scope and penalty-counting (post-Loper Bright) questions and two industry amici. But it is a follow-on to FCC v. AT&T, the lead question sought only a GVR, the programs have ended, no clean split on the presented facts, and the Court denied without any noted writing after two relists. Moderate regulatory stakes, not a landmark."
+  },
+  "brier_score": 0.0016,
+  "brier_skill_score": 0.4102573746765493,
+  "case_id": "scotus/73539054",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.05208692652638841,
+        "claim_id": "disposition",
+        "outcome": 0,
+        "probability": 0.04,
+        "score": 0.0011130479149653847
+      },
+      {
+        "baseline": null,
+        "claim_id": "relist-increment",
+        "outcome": null,
+        "probability": 0.15,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "cvsg-increment",
+        "outcome": null,
+        "probability": 0.005,
+        "score": null
+      },
+      {
+        "baseline": 0.345367027677497,
+        "claim_id": "summary-disposition-route",
+        "outcome": null,
+        "probability": 0.5,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "dissent-from-denial",
+        "outcome": 0,
+        "probability": 0.1,
+        "score": null
+      }
+    ],
+    "declared_set_version": "cert-v2",
+    "floor": 0.0,
+    "lift": 0.0011130479149653847,
+    "total": 0.0011130479149653847
+  },
+  "correct": 1,
+  "created_at": "2026-12-08T16:25:23.395937Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-petition-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell predicted 2026-10-19 on the 2026-10-19 snapshot (one distribution); the petition was denied 2026-12-07. Nothing in the log or prose shows this petition's disposition surfacing as already decided. All rows captured: shell reads of the provisioned snapshot, documents, schemas and statpack only. No web or CourtListener call. FCC v. AT&T and the Verizon rehearing denial are taken from the brief in opposition, and the candidate says it did no external retrieval.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.45,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: actual_disposition denied; docket Dec 07 2026 'Petition DENIED.'",
+        "claim": "Disposition: denied.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Docket shows redistribution for the 11/13/2026 and 12/4/2026 conferences; denial came Dec 7 after three distributions.",
+        "claim": "The petition will be denied at the first (Nov. 6, 2026) conference without being relisted.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "There were two relists, not one, and outcome.json records no noted dissent or statement; the 'not a run-up to plenary review' half held, and the purpose of the relists is not visible in the record.",
+        "claim": "If relisted (about 15%), it would most likely be a single relist while a Justice considers a separate writing, not a run-up to plenary review.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "cvsg_date null. Little discriminating content.",
+        "claim": "No CVSG.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json noted_dissent_from_denial false; the author call is conditional on a writing that did not occur.",
+        "claim": "A dissent from or statement respecting denial is unlikely (about 10%); likeliest author Justice Thomas.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261019T142611Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2280693e4c8a0ac577ff9753ad9c47d36c190e98158028da96a4d7d9af5d02f3",
+    "label": "proc-v26",
+    "pipeline_sha": "ebe93c1b2037d2e726f288c8b5a1c3953753ed17",
+    "stamped_at": "2026-12-08T16:25:23.395937Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261208T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.05208692652638841,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}
