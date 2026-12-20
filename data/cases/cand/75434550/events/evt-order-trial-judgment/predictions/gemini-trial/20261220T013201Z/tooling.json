@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75434550",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "courtlistener MCP (search, call_endpoint, search_document, read_document)",
+    "fedcourts paths",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Full plain_text of the 41-page Complaint (Dkt. 1) inside the provisioned snapshot",
+    "CourtListener MCP read_document and search_document for reading Doe v. GitHub (9th Cir. Sept. 2026) and NYT v. Microsoft (S.D.N.Y. Apr. 2025)",
+    "CourtListener MCP docket-entries lookup across companion SpaceX Super Intelligence and N.D. Cal. AI copyright dockets"
+  ],
+  "gaps": [
+    "No responsive pleading or Rule 12 motion exists yet because Defendant's answer is not due until February 16, 2027",
+    "CourtListener 25/min shared rate limit briefly throttled a 5-call parallel batch (resolved cleanly by batching 2-3 calls at a time)"
+  ],
+  "notes": "Provisioned snapshot carried complete text of the operative Complaint; CourtListener MCP worked smoothly in smaller parallel batches of 2-3 calls."
+}

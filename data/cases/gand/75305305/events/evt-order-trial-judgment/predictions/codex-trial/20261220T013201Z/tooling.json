@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "gand/75305305",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["fedcourts paths", "Python snapshot inspection", "CourtListener MCP search", "fedcourts validate"],
+  "helpful": ["Complaint text with paragraph numbers", "RECAP document titles for entries with empty docket descriptions"],
+  "gaps": ["ECF 22 has only a generic order title and no text.", "CourtListener rate limiting prevented a local precedent check."]
+}
