@@ -23,8 +23,12 @@ forecast) are ranked with the cases the Court decided other than the usual way
 first (a grant, a reversal: :attr:`fedcourtsai.court_update.Decision.usual`),
 then by the mean ``big_case_score`` of their counted forward forecasts
 (:func:`fedcourtsai.court_update.case_stakes`), highest first, a case no model
-rated last. The first :data:`TYPE_QUOTA` are the type's quota, and
-room one type leaves unused is not given to another. Past the quota the draft
+rated last. The type's quota is the :data:`TYPE_QUOTA` highest by score, and
+with them the first :data:`TYPE_QUOTA` of the cases decided other than the
+usual way, so a grant is never left out for a higher score and never takes a
+higher-scored case's place; a week of many such decisions carries up to twice
+:data:`TYPE_QUOTA` for the type. Room one type leaves unused is not given to
+another. Past the quota the draft
 also carries, for each topic, the first :data:`TOPIC_EXTRA` cases of that topic
 in the same ranking where the quota does not already hold them, so a reader who
 chose one topic is shown its cases whenever the week has any. The AI-cases
@@ -360,7 +364,7 @@ class CaseBlock:
     caption: str
     docket_number: str | None
     brief: str | None
-    #: The ranking score: the mean ``big_case_score`` of the case's counted
+    #: The score the ranking uses: the mean ``big_case_score`` of the case's counted
     #: forward forecasts. Never shown.
     stakes: float | None
     #: What the Court did or received in the week, in the reader's words.
@@ -564,7 +568,10 @@ def _type_sections(
         )
         if not ranked:
             continue
-        quota = {case_id for case_id, _ in ranked[:TYPE_QUOTA]}
+        by_score = sorted(ranked, key=lambda pair: _rank(pair[0], pair[1], stakes)[1:])
+        decided_unusually = [case_id for case_id, held in ranked if held.unusual]
+        quota = {case_id for case_id, _ in by_score[:TYPE_QUOTA]}
+        quota.update(decided_unusually[:TYPE_QUOTA])
         carried = set(quota)
         for topic in TOPICS:
             of_topic = [case_id for case_id, _ in ranked if labels[stage].get(case_id) == topic]
@@ -723,7 +730,7 @@ def email_parts(email: ChoicesEmail) -> list[Part]:
             if block.forecasts:
                 forecast_conditions.append(with_forecasts)
                 cert_forecasts = cert_forecasts or section.stage == Stage.cert
-        if section.total > TYPE_QUOTA:
+        if section.total > sum(1 for block in section.blocks if block.in_quota):
             line = _total_line(section, site_update_url(email.week))
             type_parts.append(Part(shown, line, f"the week's count under {heading}"))
     if email.types:

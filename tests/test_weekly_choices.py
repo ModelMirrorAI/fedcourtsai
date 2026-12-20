@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import replace
 from datetime import date, timedelta
 from itertools import product
 from pathlib import Path
@@ -14,7 +15,15 @@ from typer.testing import CliRunner
 
 from fedcourtsai import weekly_choices
 from fedcourtsai.ai_activity import ACTIVITY_DIR
-from fedcourtsai.ai_cases_update import AiCasesUpdate, CaseIntro, capped, case_names
+from fedcourtsai.ai_cases_update import (
+    AiCasesUpdate,
+    CaseIntro,
+    StateCaseItems,
+    capped,
+    case_names,
+    render_ai_cases_update,
+)
+from fedcourtsai.ai_watchlist import StateRegisterEntry
 from fedcourtsai.buttondown import (
     API_KEY_ENV,
     NO_ARCHIVE,
@@ -353,12 +362,46 @@ def test_a_grant_leads_the_ranking_whatever_its_score(tmp_path: Path) -> None:
     cert = next(section for section in email.types if section.stage == Stage.cert)
     ids = [block.case_id for block in cert.blocks if block.in_quota]
 
-    # The grant is first; the denial ranks by its score and falls outside the quota.
-    assert ids[0] == "scotus/202" and len(ids) == TYPE_QUOTA
-    assert "scotus/201" not in ids
+    # The grant is first and takes no higher-scored case's place: the quota is
+    # the seven highest by score and the grant. The denial ranks by its score.
+    assert ids[0] == "scotus/202"
+    assert ids[1:] == [f"scotus/{100 + index}" for index in range(TYPE_QUOTA)]
+    assert "scotus/201" not in ids and "scotus/107" not in ids
     shown = render_for(render_choices_email(email), _everything())
     assert "**Granted v. State** — Granted: the Court will hear the case." in shown
     assert "Denied v. State" not in shown
+    assert "This week 10 petitions had activity, more than this email lists." in shown
+
+
+def test_the_cut_ai_section_does_not_call_the_state_courts_quiet() -> None:
+    state = StateCaseItems(
+        name="Fund v. Model Co.",
+        category="government",
+        court="S.F. Super. Ct.",
+        why="An order sought against model development.",
+        case_number="CGC-26-000001",
+        url="https://court.example/case-information",
+        entries=(StateRegisterEntry(date=date(2026, 11, 4), kind="complaint"),),
+    )
+    federal = tuple((f"Case {n}", "government", (_entry(f"Case {n}", n),)) for n in range(1, 4))
+    quiet = AiCasesUpdate(
+        start=date(2026, 11, 2),
+        end=date(2026, 11, 8),
+        cases=federal,
+        followed=3,
+        state_followed=1,
+    )
+    with_state = replace(quiet, state=(state,))
+
+    # Every state case cut: no claim that the state courts were quiet.
+    cut, left = capped(with_state, 3)
+    assert left == 1 and "## State courts" not in render_ai_cases_update(cut)
+    # A state case kept: its section.
+    kept, _ = capped(with_state, 4)
+    assert "Fund v. Model Co." in render_ai_cases_update(kept)
+    # No state entry in the span: the quiet line survives the cut.
+    still, _ = capped(quiet, 2)
+    assert "No new entries this week in the 1 state court case" in render_ai_cases_update(still)
 
 
 def test_forecast_lines_show_only_with_the_tag_and_counts_cover_the_whole_type(

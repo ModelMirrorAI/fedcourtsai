@@ -556,7 +556,9 @@ def capped(update: AiCasesUpdate, limit: int) -> tuple[AiCasesUpdate, int]:
 
     The cases kept are the first a reader would meet (:func:`case_names`), so
     the weightiest items survive the cut, and a kept case keeps every item it
-    has in every section.
+    has in every section. Where the cut leaves out every state case the span
+    listed, the cut update follows no state case, so it does not say the state
+    courts were quiet.
     """
     names = case_names(update)
     kept = set(names[:limit])
