@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "case_id": "gand/75305305",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "python3 snapshot parser",
+    "google_web_search",
+    "courtlistener MCP (attempted; HTTP 429 throttled)"
+  ],
+  "helpful": [
+    "Complete 172-page Class Action Complaint plain_text provisioned directly inside record/snapshots/2026-12-20.json",
+    "google_web_search for verifying Eleventh Circuit / N.D. Ga. ECPA pixel-tracking and Airline Deregulation Act preemption precedents and confirming no post-snapshot dispositive filings"
+  ],
+  "gaps": [
+    "CourtListener MCP server returned HTTP 429 rate-limit throttling (300/hour limit exhausted across parallel cells, ~1639s retry window) on all three attempted lookups",
+    "Docket entries #2-#38 in the provisioned snapshot (including initial Entry #22 Order) lacked plain_text or clerk docket descriptions beyond document titles"
+  ],
+  "notes": "Degraded gracefully when CourtListener MCP returned HTTP 429; because the action was filed December 1, 2026 and the full 172-page Class Action Complaint was provisioned in 2026-12-20.json, the MCP throttle did not impair substantive analysis of the claims."
+}

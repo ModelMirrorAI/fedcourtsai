@@ -1,0 +1,250 @@
+{
+  "actor_id": "codex-trial",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e73ada8bb5ad0c93",
+      "query": "text((await tools.exec_command({cmd:\"cat .github/prompts/predict-trial.md\"})).output)",
+      "result_capture": "captured",
+      "result_digest": "d0bd56d5f9678191",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:47.234Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "8921017f25d43930",
+      "query": "{cmd:\"cat .github/prompts/predict-trial.md\"}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:47.234Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "2e83bcbc26e8f856",
+      "query": "store(\"base\",\"data/cases/gand/75305305\");store(\"cell\",load(\"base\")+\"/events/evt-order-trial-judgment/predictions/codex-trial/20261220T013201Z\");store(\"sh\",`async(cmd,opts={})=>{let r=await tools.exec_command({cmd,...opts});text(r.output);if(r.session_id)text(r.session_id)}`);await eval(load(\"sh\"))(`cat schemas/prediction.schema.json && uv run fedcourts paths --court gand --docket 75305305 --event evt-order-trial-judgment --role predictor`)",
+      "result_capture": "captured",
+      "result_digest": "cdd1bb75f395855d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:49.744Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "b6dcf894ffdf609f",
+      "query": "{cmd,...opts}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:49.744Z",
+      "tool": "exec_command"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "77a5320cabf80ec8",
+      "query": "await eval(load('sh'))(`sed -n '265,485p' schemas/prediction.schema.json; cat schemas/agent_tooling.schema.json; cat ${load('base')}/events/evt-order-trial-judgment/event.yaml; cat ${load('base')}/record/context.json`)",
+      "result_capture": "captured",
+      "result_digest": "d25b16b02d84bcb4",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:53.723Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "312a0d68102acbc4",
+      "query": "store('py',`async (src,opts={})=>await (${load('sh')})(\\`python3 - <<'PY'\nimport json,re\ns=json.load(open('${load(\"base\")}/record/snapshots/2026-12-20.json'))\nentries=s['docket_entries']\ndef docs(n):return next(e for e in entries if e[\"entry_number\"]==n)['recap_documents']\ndef doc(n,i=0):return docs(n)[i]['plain_text']\n\\${src}\nPY\\`,opts)`)\nawait eval(load('py'))(`print({k:v for k,v in s.items() if type(v) in (str,int) and len(str(v))<200})\nprint(len(entries))\nfor e in entries: print(e['entry_num",
+      "result_capture": "captured",
+      "result_digest": "a4f84822ded54c9e",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:56.742Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "59d4fcc6f20df9f4",
+      "query": "await eval(load(\"py\"))(`for e in entries[:32]:\n d=e[\"recap_documents\"][0]\n print(e[\"entry_number\"],d['description'],d.get(\"short_description\"),d['id'])\nprint(doc(1)[:9500])\nfor l in doc(1).splitlines():\n if re.search(r'COUNT [IVX]|PRAYER|CAUSE OF ACTION|CLASS (DEFINITION|ALLEGATION)',l): print(l)`)\nawait eval(load('sh'))(`cat ${load('base')}/record/trial.json`)\ntext(ALL_TOOLS.filter(t=>t.name.includes(\"courtlistener\")).map(t=>t.name))",
+      "result_capture": "captured",
+      "result_digest": "f62e967b38431244",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:59.959Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8e138bee942e4137",
+      "query": "store('pages',`pages=['']+doc(1).split('\\\\f')\ndef clean(p):return re.sub(r'\\\\s+',' ',re.sub(r'^\\\\s*Case 1:26.*?of 172','',p)).strip()\ndef show(a,b): \n for i in range(a,b+1):print(i,clean(pages[i]))\n`)\nawait eval(load('py'))(load('pages')+`for i,p in enumerate(pages[1:],1):\n print(i,clean(p)[:80], \" / \".join(l.strip() for l in p.splitlines() if l.strip().startswith(('Count','COUNT','Claim','Cause','Violation','Breach','Against','(Against','On Behalf','(On Behalf'))))`)\ntext(ALL_TOOLS.filter(t=>t.",
+      "result_capture": "captured",
+      "result_digest": "a6eb280e09d03868",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:03.908Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "c7754d2caec13ec2",
+      "query": "store(\"search\",`async (key,opts,max=2500)=>{let result=await tools.mcp__courtlistener__search({type:'o',fields:['caseName','dateFiled','citation','opinions','court_id'],num_results:5,...opts});store(key,result.content);text(JSON.stringify(result.content).slice(0,max))}`)\nawait eval(load('search'))(\"s1\",{court:[\"ca11\",\"gand\"],q:'\"2511(2)(d)\" AND (\"tortious\" OR \"tracking\")'})",
+      "result_capture": "captured",
+      "result_digest": "0e287b98919f351b",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:07.117Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "239adfbbd9fc999c",
+      "query": "{type:'o',fields:['caseName','dateFiled','citation','opinions','court_id'],num_results:5,...opts}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:07.117Z",
+      "tool": "mcp__courtlistener__search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d000f1d4d232d461",
+      "query": "await eval(load(\"py\"))(load(\"pages\")+`show(7,10)\nshow(35,39)\nshow(50,55)\nshow(65,74)\nshow(78,82)\nshow(96,99)`)",
+      "result_capture": "captured",
+      "result_digest": "b9fc4ddbac11e5f7",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:09.673Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4f1fee34e0de33ab",
+      "query": "await eval(load(\"py\"))(load(\"pages\")+`show(104,124)`)",
+      "result_capture": "captured",
+      "result_digest": "4bc865042c9ce2b0",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:11.188Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f11b5005d75e7b60",
+      "query": "await eval(load(\"py\"))(load(\"pages\")+`show(128,134)\nshow(141,153)\nshow(166,170)`)",
+      "result_capture": "captured",
+      "result_digest": "067d84de33d03531",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:14.289Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f126fe325bef9d1e",
+      "query": "await eval(load('py'))(load(\"pages\")+`for n in range(10,33):\n p=clean(pages[n])\n for m in re.finditer(r'\\\\d{2,3}\\\\. Plaintiff \\\\w+ \\\\w+ \\\\(\u201cPlaintiff .*?\\\\) is a citizen.*?\\\\.|\\\\d{2,3}\\\\. Since .*?\\\\. ',p):print(n,m.group()[:275])\nfor w in [\"arbitr\",\"waiver\",\"consent banner\",\"opt out\",\"preempt\",\"denied\",\"lower fare\",\"cheaper\",\"comparison\",\"lawsuit\",\"published fares\",\"Airline Deregulation\"]:\n print(w, [(i,clean(p)[max(m.start()-60,0):m.end()+100]) for i,p in enumerate(pages) if (m:=re.search(w,cl",
+      "result_capture": "captured",
+      "result_digest": "a5f09691e35e6a2a",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:19.124Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "fa724d5be9859d9b",
+      "query": "await eval(load('py'))(load(\"pages\")+`show(14,15)\nshow(30,31)\nshow(125,127)\nshow(135,140)\nprint([(e['entry_number'],e['recap_documents'][0].get('is_available'),e['recap_documents'][0].get('page_count')) for e in entries if e['entry_number'] in [1,22,29,30]])`)",
+      "result_capture": "captured",
+      "result_digest": "f2f5ee88c156cd5c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:24.671Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "9fffc7cf78a3f334",
+      "query": "const cell=load('cell')\nawait eval(load(\"sh\"))(`mkdir -p ${cell} && cd ${cell} && cat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"gand/75305305\",\n  \"event_id\": \"evt-order-trial-judgment\",\n  \"predictor_id\": \"codex-trial\",\n  \"engine\": \"codex\",\n  \"model\": \"gpt-6.3-astra\",\n  \"run_id\": \"20261220T013201Z\",\n  \"created_at\": \"2026-12-20T01:32:01Z\",\n  \"input_snapshot\": \"2026-12-20.json\",\n  \"granted\": 0,\n  \"probability\": 0.05,\n  \"predicted_disposition\": \"other\",\n  \"big_case_score\":",
+      "result_capture": "captured",
+      "result_digest": "272405f7ce09c6ad",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:39.264Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "0ffa0302551acaad",
+      "query": "await eval(load('sh'))(`cat > ${load('cell')}/reasoning.md <<'EOF'\n# Forman v. Delta Air Lines, Inc.\n\nI assign 55% to closure without a merits decision and 40% to a defense judgment. That leaves 4% for a mixed judgment and 1% for a plaintiffs\u2019 judgment, or 5% for any final adjudicated win for the passengers. The largest uncertainty is whether enough of the privacy case survives to give both sides a reason to settle.\n\n## What the record supports\n\nI read the extracted complaint (ECF 1), including ",
+      "result_capture": "captured",
+      "result_digest": "61eb8661d3cf5572",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:55:04.608Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "36a9724d817ac2cd",
+      "query": "text(await tools.write_stdin({session_id:7687,chars:\"\",yield_time_ms:10000,max_output_tokens:1200}))",
+      "result_capture": "captured",
+      "result_digest": "6b469c1ab5a21702",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:55:16.540Z",
+      "tool": "exec"
+    },
+    {
+      "call_source": "code_mode_source",
+      "params_digest": "ca8026d37b5f7e28",
+      "query": "{session_id:7687,chars:\"\",yield_time_ms:10000,max_output_tokens:1200}",
+      "result_capture": "unobserved",
+      "result_digest": null,
+      "result_status": "unobserved",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:55:16.540Z",
+      "tool": "write_stdin"
+    }
+  ],
+  "case_id": "gand/75305305",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 0,
+    "queries_ok": 0
+  },
+  "engine": "codex",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 0.7894736842105263,
+  "role": "predictor",
+  "run_id": "20261220T013201Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

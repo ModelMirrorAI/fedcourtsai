@@ -1,0 +1,12 @@
+{
+  "case_id": "ded/75385786",
+  "run_id": "20261220T013201Z",
+  "role": "predictor",
+  "actor_id": "claude-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["jq", "fedcourts validate"],
+  "helpful": ["Complaint text present in the snapshot"],
+  "gaps": ["Complaint exhibits not in the archive", "No guidance on how a transfer out of the district resolves the trial-judgment event"],
+  "notes": "Docket is two weeks old; forecast is near a genre prior."
+}

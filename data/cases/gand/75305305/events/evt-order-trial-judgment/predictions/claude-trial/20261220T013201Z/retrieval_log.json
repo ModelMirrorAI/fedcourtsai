@@ -1,0 +1,129 @@
+{
+  "actor_id": "claude-trial",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "841972c635e39122",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict-trial.md\"}",
+      "result_capture": "captured",
+      "result_digest": "45d6c22502be5fad",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:03.896Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "cbd18bda9d051721",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/gand/75305305; find . -type f | head -100; wc -c record/* 2>/dev/null",
+      "result_capture": "captured",
+      "result_digest": "3dd06545d3db271c",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:04.837Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "bb233fcebdf2746e",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/gand/75305305; cat record/context.json record/trial.json events/*/event.yaml; echo; wc -c record/snapshots/*; jq 'del(.docket_entries)' record/snapshots/*.json | head -80; jq -r '.docket_entries[] | \"\\(.entry_number)\\t\\(.date_filed)\\t\\(.description[0:400])\\t\\([.recap_documents[]?|(.plain_text|length)]|tostring)\"' record/snapshots/*.json",
+      "result_capture": "captured",
+      "result_digest": "aac847abedac882d",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-12-01",
+      "timestamp": "2026-12-20T01:53:08.601Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4398720ede2705d7",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/schemas/prediction.schema.json\"}",
+      "result_capture": "captured",
+      "result_digest": "45ef60031ddb8856",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:09.046Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "31c6b03c3fde53b4",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/gand/75305305; jq -r '.docket_entries[] | select(.entry_number==1) | .recap_documents[0].plain_text' record/snapshots/*.json > /tmp/complaint.txt; head -c 9000 /tmp/complaint.txt; echo ----; grep -n -iE \"^\\s*(COUNT|CLAIM|CAUSE OF ACTION|.*CLAIM FOR RELIEF)\" /tmp/complaint.txt | head -60; grep -n -iE \"arbitrat|contract of carriage|class definition|Nationwide Class|related case|Sherman|deregulation\" /tmp/complaint.txt | head -40; jq -r '.dock",
+      "result_capture": "captured",
+      "result_digest": "d5837efd79636e9d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:14.041Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "02a1133c6b1b458c",
+      "query": "for n in 5134 5436 5634 5775 6073 6225 6445 6546 6671 6979 7228 7464 7594; do sed -n \"$((n+1)),$((n+6))p\" /tmp/complaint.txt | tr -s '\\n ' ' '; echo; done; grep -n -iE \"Airline Deregulation|preempt\" /tmp/complaint.txt | head",
+      "result_capture": "captured",
+      "result_digest": "6160351d286a45da",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:16.879Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b13fde3e449bdaef",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/gand/75305305/events/evt-order-trial-judgment/predictions/claude-trial/20261220T013201Z; mkdir -p $D\ncat > $D/prediction.json <<'E'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"gand/75305305\",\n  \"event_id\": \"evt-order-trial-judgment\",\n  \"predictor_id\": \"claude-trial\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261220T013201Z\",\n  \"created_at\": \"2026-12-20T01:45:00Z\",\n  \"input_snapshot\": \"2026-12-20.json\",\n  \"gr",
+      "result_capture": "captured",
+      "result_digest": "1af0022f58f4e223",
+      "result_status": "error",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:53:50.603Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "704c406dfb7ddc18",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/gand/75305305/events/evt-order-trial-judgment/predictions/claude-trial/20261220T013201Z; sed -i 's/\"notes\": \\[\"\\(.*\\)\"\\]/\"notes\": \"\\1\"/' $D/tooling.json; uv run fedcourts validate data --cell $D",
+      "result_capture": "captured",
+      "result_digest": "bccedb56ed3c785d",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-20T01:54:04.461Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "gand/75305305",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 0,
+    "queries_ok": 0
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261220T013201Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

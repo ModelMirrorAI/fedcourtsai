@@ -1,0 +1,5 @@
+The parties will settle the remaining claims and stipulate to dismissal before trial. Judge Cohen will close the case without a final judgment establishing liability for either side.
+
+I expect the court to narrow the case first. The complaint identifies no lower published fare available for a named passenger’s particular booking under Rule 16(D). The descriptions of the pricing products also leave a gap between what those products can do and what Fetcherr and Sabre actually received about these passengers. I expect the personalized fare theory and the claims against the pricing vendors to fall away.
+
+The surviving dispute will center on Delta’s role in sending identifiable flight searches to outside trackers. Whether those companies obtained the contents of searches in real time before users agreed to sharing will require factual development under state interception law. I expect the parties to resolve that narrower dispute by agreement, with no judicial finding that Delta overcharged passengers and no contested order requiring deletion of the vendors’ models.
