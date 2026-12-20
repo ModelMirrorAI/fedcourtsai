@@ -1,0 +1,37 @@
+{
+  "available": [
+    {
+      "case": "Joshi v. OpenAI Foundation (N.D. Fla. product-liability suits)",
+      "category": "product-liability",
+      "court": "flnd",
+      "date_filed": "2026-10-21",
+      "docket_id": 73615017,
+      "docket_number": "4:26-cv-00335",
+      "documents": 1,
+      "entry_id": 482722257,
+      "entry_number": 38,
+      "kind": "complaint",
+      "motion": null,
+      "url": "https://www.courtlistener.com/docket/73615017/38/askins-v-openai-foundation/"
+    },
+    {
+      "case": "In re OpenAI Copyright Infringement Litigation (MDL 3143)",
+      "category": "copyright",
+      "court": "nysd",
+      "date_filed": "2026-12-11",
+      "docket_id": 68117049,
+      "docket_number": "1:23-cv-11195",
+      "documents": 1,
+      "entry_id": 488859111,
+      "entry_number": 1948,
+      "kind": "exhibits",
+      "motion": "summary-judgment",
+      "url": "https://www.courtlistener.com/docket/68117049/1948/the-new-york-times-company-v-microsoft-corporation/"
+    }
+  ],
+  "available_rule": "ai-availability-v1",
+  "day": "2026-12-20",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0"
+}
