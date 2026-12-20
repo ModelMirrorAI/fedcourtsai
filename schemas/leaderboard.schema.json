@@ -1716,6 +1716,102 @@
       "title": "LeakageExclusionRecord",
       "type": "object"
     },
+    "MeritsCutLine": {
+      "additionalProperties": false,
+      "description": "One cut's reference forecast over a merits block's line events.",
+      "properties": {
+        "brier": {
+          "description": "Mean, over the line's `events`, of the squared gap between the cut's forecast and the disturbed binary",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Brier",
+          "type": "number"
+        },
+        "disturbed_forecast": {
+          "description": "The sum of the cut's forecast over `events`",
+          "minimum": 0.0,
+          "title": "Disturbed Forecast",
+          "type": "number"
+        },
+        "fallback_events": {
+          "description": "Events among `events` whose class pooled fewer parsed judgments than the rule's minimum, an empty pool among them, and so were forecast the unsplit rate",
+          "minimum": 0,
+          "title": "Fallback Events",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "brier",
+        "disturbed_forecast",
+        "fallback_events"
+      ],
+      "title": "MeritsCutLine",
+      "type": "object"
+    },
+    "MeritsCutsReference": {
+      "additionalProperties": false,
+      "description": "Reference lines on a paired merits figure: the prior disturbed rate, cut two ways.\n\nNo-model forecasts under a registered rule (`fedcourtsai.merits_cuts`, dated\nin `docs/freeze-record.md`). Each event's forecast under a cut is the\ndisturbed share of its class over the judgments of grant Terms strictly\nbefore its own, handed down in a Term strictly before the one its earliest\nqualifying forecast was made in, and the unsplit rate over the same\njudgments where the class is thin. Nobody forecast them, no cell is shown\nthem, and they take no rank. Every Brier is **per event** over this\nblock's own `events`.",
+      "properties": {
+        "court_below": {
+          "$ref": "#/$defs/MeritsCutLine",
+          "description": "The line split on the court below"
+        },
+        "disturbed": {
+          "description": "Events among `events` whose judgment was disturbed",
+          "minimum": 0,
+          "title": "Disturbed",
+          "type": "integer"
+        },
+        "engine_brier": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Each paired engine's own per-event Brier over the same `events`",
+          "title": "Engine Brier",
+          "type": "object"
+        },
+        "events": {
+          "description": "Paired events the lines are over: those whose case the fit classes, whose every engine's qualifying gradings carry a scored prediction and outcome, and whose unsplit pool meets the rule's minimum",
+          "minimum": 1,
+          "title": "Events",
+          "type": "integer"
+        },
+        "left_out": {
+          "description": "Paired events not among `events`: the fit does not list the case, a grading has no readable scored prediction, or the unsplit pool is below the minimum. With `events` it sums to `PairedEvents.events`",
+          "minimum": 0,
+          "title": "Left Out",
+          "type": "integer"
+        },
+        "rule": {
+          "description": "The registered rule the lines are computed under",
+          "title": "Rule",
+          "type": "string"
+        },
+        "united_states": {
+          "$ref": "#/$defs/MeritsCutLine",
+          "description": "The line split on the side of the caption the United States is on"
+        },
+        "unsplit_brier": {
+          "description": "The same mean for the unsplit rate: every class pooled, over the same judgments. What each cut's `brier` is read against",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Unsplit Brier",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rule",
+        "events",
+        "left_out",
+        "disturbed",
+        "unsplit_brier",
+        "court_below",
+        "united_states",
+        "engine_brier"
+      ],
+      "title": "MeritsCutsReference",
+      "type": "object"
+    },
     "PairedEngine": {
       "additionalProperties": false,
       "description": "One engine's standing over a population's paired events.\n\nThe aggregate over the engine's qualifying gradings on the events every\nengine in the paired set holds a qualifying cell on \u2014 the same events for\nevery engine, whichever windows its cells come from \u2014 which is the only\nfigure a cross-engine comparison or a rank is read off.",
@@ -1869,6 +1965,18 @@
           "minimum": 0,
           "title": "Events",
           "type": "integer"
+        },
+        "merits_cuts": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MeritsCutsReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The prior disturbed rate split on the court below and on the United States' side of the caption, as unranked reference lines (see MeritsCutsReference). Merits stage blocks only; omitted otherwise, while no committed fit was supplied, and while no paired event's case is classed with a pool that meets the minimum"
         },
         "predictors": {
           "description": "The engines paired, sorted: every predictor with a counting window neither closed nor revoked and at least one qualifying cell (on an all-versions build, every predictor with a qualifying cell)",

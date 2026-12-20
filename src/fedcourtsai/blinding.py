@@ -53,9 +53,11 @@ anything it cannot place without choosing between the judge's own files.
 **What this is, and what it is not.** It is an *anti-anchoring* measure enforced
 by a prompt contract, not a sandbox. It removes every route by which identity
 reaches the grader incidentally: no predictor id, evaluator id, engine name,
-model name, or engine-specific cell account name survives in the staged bytes
-or in a staged filename, the alias order is not the registry's order, and the
-map does not sit in the tree the grader is told to open. It does not, and
+model name, engine-specific cell account name, or tool name spelling out an
+engine's vendor survives in the staged bytes or in a staged filename, nor does
+the value of a ``provider`` key a captured string serializes, the alias order
+is not the registry's order, and the map does not sit in the tree the grader is
+told to open. It does not, and
 cannot, stop a grader that sets out to break it — the routes below stay open by
 construction, and the honest reading of any blinded number depends on naming
 them:
@@ -105,8 +107,8 @@ them:
   grader reads the rows, so nothing in the grading depends on the summary over
   them (:func:`mask_retrieval_log`).
 - **A query slice is not respelled, and a freeform call's slice is program
-  text.** The mask rewrites each call's ``tool`` and leaves ``query`` alone,
-  which the grading needs — but the engine that reaches its manifest tools from
+  text.** The mask rewrites each call's ``tool`` and leaves ``query``
+  unrespelled, which the grading needs — but the engine that reaches its manifest tools from
   inside a freeform call carries that call's *source* in its query slice, and
   the source names those tools in the engine's own ``mcp__<server>__<tool>``
   vocabulary. So the raw spelling the respelling removes from ``tool`` survives
@@ -115,6 +117,20 @@ them:
   gets, deliberately not widened for this one. The shape of a staged log says
   it too — builtin freeform rows interleaved with the manifest rows lifted out
   of them is a profile only that engine produces.
+- **A vendor's bare name is not masked, and neither is a tool name that names
+  no vendor.** One engine's vendor is a party to cases the record forecasts,
+  so its name cannot be a scrub term without redacting the case names a
+  rationale turns on. It is removed where it is unambiguous instead: as the
+  value of a serialized ``provider`` key, and inside the one raw tool name
+  that spells it out. A predictor that names its vendor in running prose is
+  staged with the name legible. And the redaction is itself a mark: only one
+  engine's tool name is a scrub term, so a marker standing where a tool name
+  would, or under a ``provider`` key, is in that engine's staged copy and no
+  other's. The vendor's name is removed from those two shapes; the cell is
+  not made less attributable to its engine. The other raw tool names a predictor writes
+  into its notes, which a query slice then carries, are engine-disjoint and
+  stay legible too: they narrow the guessing space as style does, and
+  respelling them would rewrite the notes the leakage grading reads.
 - **Style is not masked.** Three candidates over three known engines is a small
   guessing space, and an engine may recognise its own prose.
 
@@ -211,6 +227,61 @@ ENGINE_TERMS: Final[tuple[str, ...]] = (
 #: accounts to the workflows' own values.
 CELL_ACCOUNTS: Final[Mapping[str, str]] = {"codex": "codexcell"}
 CELL_ACCOUNT_TERMS: Final[tuple[str, ...]] = tuple(sorted(CELL_ACCOUNTS.values()))
+
+#: The raw tool names that spell out their engine's vendor. A predictor names its
+#: own tools in its notes, and a query slice that captures those notes carries
+#: the name too, so the vendor is legible beside the respelled ``tool`` field.
+#: The vendor's bare name is deliberately **not** a scrub term: it is also a
+#: party to cases the record forecasts, and a blanket term would redact the case
+#: names a rationale turns on. The tool name is no party's name, so it is carried
+#: whole, in each spelling prose gives it: the raw name, the name with its
+#: underscores written as spaces or hyphens, and each of those in the plural
+#: (the scrub refuses a match a letter follows, so the plural is a term of its
+#: own). Keyed by engine, since a judge on that engine names its own tools
+#: (:func:`_own_identity`). ``test_blinding.py`` holds the list to the raw
+#: vocabulary :data:`_NEUTRAL_TOOL_CLASSES` knows.
+VENDOR_TOOL_NAMES: Final[Mapping[str, tuple[str, ...]]] = {"gemini": ("google_web_search",)}
+
+
+def _tool_spellings(name: str) -> tuple[str, ...]:
+    """The spellings of one raw tool name the scrub carries as terms."""
+    spaced = [name.replace("_", separator) for separator in ("_", " ", "-")]
+    return tuple(base + suffix for base in spaced for suffix in ("", "s", "es"))
+
+
+VENDOR_TOOL_SPELLINGS: Final[Mapping[str, tuple[str, ...]]] = {
+    engine: tuple(spelling for name in names for spelling in _tool_spellings(name))
+    for engine, names in VENDOR_TOOL_NAMES.items()
+}
+VENDOR_TOOL_TERMS: Final[tuple[str, ...]] = tuple(
+    sorted(spelling for spellings in VENDOR_TOOL_SPELLINGS.values() for spelling in spellings)
+)
+
+#: A key that is, or ends in, ``provider`` and the opening of its string value,
+#: as a captured string serializes them: a predictor that writes its ``prediction.json`` through a
+#: file-write call leaves the whole document in that call's query slice, and
+#: where it wrote itself an ``engine`` object the vendor sits under this key.
+#: The value is redacted **by key** rather than by term, for the reason
+#: :data:`VENDOR_TOOL_NAMES` gives: one vendor's name is a party name elsewhere.
+#: Any run of backslashes may precede each quote, since a slice nests the
+#: document inside the call's own JSON arguments, and the value runs to the next
+#: quote, backslash or line end, so a slice cut mid-value is covered too. The
+#: run is bounded at :data:`_PROVIDER_VALUE_WIDTH` characters, which no vendor's
+#: name approaches: the redaction is keyed on text a predictor writes, and an
+#: unbounded one would let a predictor blank an arbitrary stretch of a query
+#: slice the leakage grading reads. The cost is the false positive the key
+#: implies: quoted JSON whose key ends in ``provider`` for another reason
+#: (``"service_provider": "…"``) loses the head of that value in the staged copy.
+#: :func:`scrub_json` applies the same rule to a decoded key and its value,
+#: which this pattern never sees as one string.
+_PROVIDER_VALUE_WIDTH: Final = 64
+_PROVIDER_KEY: Final = re.compile(r"(?<![A-Za-z0-9])provider$", re.IGNORECASE)
+_PROVIDER_VALUE: Final = re.compile(
+    r"""(?<![A-Za-z0-9])(provider\\*["']\s*:\s*\\*["'])[^"'\\\n]{1,"""
+    + str(_PROVIDER_VALUE_WIDTH)
+    + "}",
+    re.IGNORECASE,
+)
 
 #: The prose documents are staged under **harness-chosen** names rather than the
 #: names the prediction's pointers happen to carry, because a pointer is the
@@ -320,7 +391,8 @@ def identity_terms(config_root: Path, *, extra: Iterable[str] = ()) -> tuple[str
     disabled actor's id still names it), every value in
     :data:`fedcourtsai.pricing.DEFAULT_MODELS` and every key of ``MODEL_RATES``,
     the bare family words in :data:`ENGINE_TERMS`, the cell accounts in
-    :data:`CELL_ACCOUNT_TERMS`, and ``extra`` (the predictor directories actually
+    :data:`CELL_ACCOUNT_TERMS`, the vendor-named tools in
+    :data:`VENDOR_TOOL_TERMS`, and ``extra`` (the predictor directories actually
     present, so an id retired from the registry but still on disk is covered).
 
     Full identifiers are carried whole rather than split into components. A split
@@ -339,6 +411,7 @@ def identity_terms(config_root: Path, *, extra: Iterable[str] = ()) -> tuple[str
     terms: set[str] = {
         *ENGINE_TERMS,
         *CELL_ACCOUNT_TERMS,
+        *VENDOR_TOOL_TERMS,
         *extra,
         *DEFAULT_MODELS.values(),
         *MODEL_RATES,
@@ -371,8 +444,15 @@ def scrub_pattern(terms: Sequence[str]) -> re.Pattern[str]:
 
 
 def scrub_text(text: str, pattern: re.Pattern[str]) -> str:
-    """Replace every identifying run in ``text`` with :data:`IDENTITY_REDACTION`."""
-    return pattern.sub(IDENTITY_REDACTION, text)
+    """Replace every identifying run in ``text`` with :data:`IDENTITY_REDACTION`.
+
+    Two passes: the term alternation, then the value of a serialized
+    ``provider`` key (:data:`_PROVIDER_VALUE`), whatever that value is.
+    The second pass runs last, so a value the first already replaced collapses
+    to one marker.
+    """
+    scrubbed = pattern.sub(IDENTITY_REDACTION, text)
+    return _PROVIDER_VALUE.sub(lambda match: match.group(1) + IDENTITY_REDACTION, scrubbed)
 
 
 def scrub_json(value: Any, pattern: re.Pattern[str]) -> Any:
@@ -382,7 +462,9 @@ def scrub_json(value: Any, pattern: re.Pattern[str]) -> Any:
     name and the pass is a no-op, but this module only checks that its input
     decodes to an object — the guarantee that keys are schema names belongs to
     ``validate``, not here, and a barrier should not rest on a check it does not
-    perform. Non-string scalars pass through untouched.
+    perform. Non-string scalars pass through untouched. A non-empty string
+    under a key that is, or ends in, ``provider`` is replaced whole, the decoded
+    twin of the serialized shape :data:`_PROVIDER_VALUE` redacts.
     """
     if isinstance(value, str):
         return scrub_text(value, pattern)
@@ -390,7 +472,12 @@ def scrub_json(value: Any, pattern: re.Pattern[str]) -> Any:
         return [scrub_json(item, pattern) for item in value]
     if isinstance(value, dict):
         return {
-            scrub_text(str(key), pattern): scrub_json(item, pattern) for key, item in value.items()
+            scrub_text(str(key), pattern): (
+                IDENTITY_REDACTION
+                if isinstance(item, str) and item and _PROVIDER_KEY.search(str(key))
+                else scrub_json(item, pattern)
+            )
+            for key, item in value.items()
         }
     return value
 
@@ -542,8 +629,12 @@ def mask_retrieval_log(
     but each call's ``tool`` is respelled as its engine-neutral class
     (:func:`neutral_tool_class`): the raw vocabularies are disjoint per engine,
     so a raw name would identify the candidate on the grader's own required
-    reading path. The query slice and ``retrieved_doc_date`` pass through
-    untouched.
+    reading path. The class is read from the raw name, since a raw name that is
+    itself a scrub term (:data:`VENDOR_TOOL_NAMES`) would otherwise stage as
+    ``other``, and the class is then scrubbed, since an MCP class carries the
+    raw name's server and method. The query slice is scrubbed like any other
+    string and not otherwise respelled, and ``retrieved_doc_date`` passes
+    through untouched.
 
     So do each call's ``result_capture`` and ``result_status`` and the
     log-level ``result_capture_coverage`` and ``throttled_calls``, which is a
@@ -591,12 +682,17 @@ def mask_retrieval_log(
     masked.pop("self_provisioned_fetches", None)
     masked.pop("corpus_service", None)
     calls = masked.get("calls")
-    if isinstance(calls, list):
-        for call in calls:
-            if not isinstance(call, dict):
+    raw_calls = payload.get("calls")
+    if isinstance(calls, list) and isinstance(raw_calls, list):
+        # The scrub keeps the list one-for-one, so each masked row pairs with
+        # the raw row it was built from.
+        for raw, call in zip(raw_calls, calls, strict=True):
+            if not isinstance(call, dict) or not isinstance(raw, dict):
                 continue
-            if isinstance(call.get("tool"), str):
-                call["tool"] = neutral_tool_class(call["tool"])
+            if isinstance(raw.get("tool"), str):
+                # Scrubbed after classing: an MCP class carries the raw
+                # name's server and method through verbatim.
+                call["tool"] = scrub_text(neutral_tool_class(raw["tool"]), pattern)
             call.pop("call_source", None)
     return masked
 
@@ -1671,12 +1767,14 @@ HARNESS_CELL_FILES: Final[frozenset[str]] = frozenset(
 
 
 def _own_identity(config_root: Path, evaluator_id: str) -> frozenset[str]:
-    """The evaluator's own id, engine, model and cell account, lowercase.
+    """The evaluator's own id, engine, model, cell account and vendor-named tools, lowercase.
 
     The judge writes these about itself as a matter of course — its
     ``evaluation.json`` carries ``evaluator_id``, ``engine`` and ``model``, and
     a judge whose engine runs as an account of its own
-    (:data:`CELL_ACCOUNTS`) quotes that account in its own home path — so
+    (:data:`CELL_ACCOUNTS`) quotes that account in its own home path, as one
+    whose engine's tools carry its vendor's name (:data:`VENDOR_TOOL_NAMES`)
+    names them in its own notes — so
     they are not names of a candidate, and the names-present count leaves them
     out. Everything else in the identity set stays in, the engine family words
     included: the record is per term, so a reader can discount a judge's
@@ -1688,6 +1786,7 @@ def _own_identity(config_root: Path, evaluator_id: str) -> frozenset[str]:
             engine = str(entry.engine)
             terms.update({engine, entry.model or DEFAULT_MODELS.get(engine, "")})
             terms.add(CELL_ACCOUNTS.get(engine, ""))
+            terms.update(VENDOR_TOOL_SPELLINGS.get(engine, ()))
     return frozenset(term.lower() for term in terms if term)
 
 

@@ -100,7 +100,11 @@ level of votes, authorship and grounds?
    from three engines their majority vote call for each Justice) is a
    labelled supplement stated here after the predictors' own figures, each
    line read only against the best single engine on its own events
-   (`metrics/README.md`), with the later moments' blocks beside it.
+   (`metrics/README.md`), with the later moments' blocks beside it. The
+   block's `paired.merits_cuts` reference lines (the prior disturbed rate
+   split on the court below and on the United States' side of the caption)
+   are a second labelled supplement, stated together or not at all, each
+   read first against the unsplit rate on the same events.
 3. **Then: authorship** (section 6). The `majority-author` and
    `separate-writers` claims against their strictly-prior baselines.
 4. **Then, graded and not scored: the forecast of the Court's reasoning**
@@ -122,6 +126,7 @@ quotes, not what a board prints.
 | The coded baselines | 20 `alignment_score_events` or `alignment_vote_events`, each for its own figure |
 | The binary judgment claim, per moment | 20 `events_scored` on the forward stratum |
 | The engines' mean, and their majority vote call | 20 `events`, and 20 `vote_events`, of the block's `paired.engine_mean`, each for its own line |
+| The court-below and United States reference lines | 20 `events` of the block's `paired.merits_cuts`, each line with its `fallback_events` |
 | Each authorship claim | 20 dockets on which the claim resolved and its baseline was defined, a count the claim-score coverage section 3 owes will report |
 | The forecast-document grade | 10 distinct `cases`, beside the board's own minimum of cells |
 | The semantic grades | the summary's own minimum of graded units, and 10 distinct cases, a count that is owed |

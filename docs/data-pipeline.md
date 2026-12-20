@@ -170,7 +170,11 @@ that finds entries the stored docket lacked records the significant ones
 (`fedcourtsai.ai_activity`: opinions, judgments, rulings on principal motions,
 those motions, complaints, appeals, settlements and dismissals; routine business
 dropped) in the committed `data/ai-cases/activity/<YYYY-MM-DD>.json`, which the
-weekly AI-cases email renders. An unnumbered placeholder upstream lists beside
+weekly AI-cases email renders. The same record lists, under `state`
+(`ai-state-register-v1`), each hand-recorded register entry of a listed state
+case, dated within 30 days, on the day a refresh first finds it in the
+watchlist, since such an entry reaches the checkout some days after the date
+it carries; the limits on docket entries below do not apply to it. An unnumbered placeholder upstream lists beside
 the court's numbered entry for the same event is paired with it, and the
 numbered entry is the one recorded; a placeholder with no such entry yet is
 recorded as it stands, and the numbered entry that follows names it. An entry filed more than 14 days before it was
@@ -1085,7 +1089,9 @@ CourtListener and stores the opinion on the judgment date (or the earliest
 opinion filed after a judgment the court entered by order), with any amended
 opinion or opinion on rehearing filed after it and before the SCOTUS docketing,
 as a `decision-below`
-document and the docket record as a `lower-court-docket` document, both through
+document (an opinion's `plain_text`, or, for a cluster whose read opinions carry
+none, CourtListener's `html_with_citations` copy with the markup removed) and
+the docket record as a `lower-court-docket` document, both through
 `upsert_documents`. Its rotation key is `decision_below_attempted_at`, stamped
 with a direct column write (`stamp_decision_below_attempt`) on every case
 upstream answered about, so a docket CourtListener has not ingested is asked

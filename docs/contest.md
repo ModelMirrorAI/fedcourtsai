@@ -250,6 +250,9 @@ unattended PR. So a number moves when a predictor commits a new forecast of a
 mapped case (a new moment such as briefing or oral argument, or a re-run),
 when a reviewed row, the prompt, the reconciler's model or the predictor
 roster changes, or when a reading is made again for one of those reasons.
+A contest question starts no predict round of its own: a mapped case is
+forecast at the moments every case is, and the contest reads what those
+rounds commit.
 Where the reconcile job hands nothing off, the build uses the committed
 readings; a question whose reading is still owed carries no number until a
 later run makes it. The PR body is the refresh note, which `--note-out`

@@ -65,9 +65,9 @@ fields that mean the same thing at every stage:
   merits cell's `authorship-tally.json` is held back on the same rule
   (`provision.AUTHORSHIP_TALLY_WITHHELD`). A forward cert cell's
   `same-question.json` lists the petitions whose questions presented read like
-  its own. A merits cell's `similar-questions.json`, the decided cases whose
-  questions read most like its own, is held back as the tally is
-  (`provision.SIMILAR_QUESTION_WITHHELD`). A trial-stage cell's `trial.json` states its judge, its motion's
+  its own. A forward merits cell's `similar-questions.json` lists the decided cases whose
+  questions read most like its own, each with its judgment
+  (`provision.SIMILAR_QUESTION_WITHHELD` holds it back where set). A trial-stage cell's `trial.json` states its judge, its motion's
   briefing by docket entry, and the listed case's other dockets
   ([trial-stage.md](trial-stage.md)). `argument-features.json` is the
   deterministic parse of the transcript the cell was staged. The staged documents carry a
@@ -1067,7 +1067,8 @@ name redacted, so a non-empty `names_present` is a name the judge wrote itself,
 and the stamp says so in the cell's `flags.json`. Read the term and file before
 reading it as a broken blind: a family word in its ordinary sense (`codex` for a
 manuscript) counts too, and so does the judge's own family word, since only its
-id, engine and model are left out. What a blinded grade may be read as is in
+id, engine, model, cell account and vendor-named tools are left out. What a
+blinded grade may be read as is in
 [outcome-decomposition.md](outcome-decomposition.md); which files are staged and
 which are dropped is in [cli.md](cli.md), under
 `provision-blinded-predictions`. Briefly: a candidate's

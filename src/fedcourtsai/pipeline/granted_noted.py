@@ -121,6 +121,15 @@ _WITH_RE = re.compile(r"\(\s*" + _spaced("with") + r"\s+" + _spaced("No") + r"s?
 
 _AUTHOR_RE = re.compile(_label("Author") + r"\s*(.*?)\s*(?:" + _label("Other") + r"|$)")
 _OTHER_RE = re.compile(_label("Other") + r"\s*(.*)$")
+# "Other: 6/27/25 - Thomas (D)", printed with an en dash: a writing on a dated
+# order in the case (one restoring it for reargument, say), under that order.
+# It is not a writing on the decision, whose own ``Other:`` field carries no
+# date.
+_DATED_OTHER_RE = re.compile(r"^\s*" + _DATE + r"\s*[\u2013\u2014-]")
+# "Author: AFFIRMED": the entry's result printed under the author's label. A
+# field set in capitals throughout that resolves to no Justice names no
+# author, and is passed over only where the entry has already read one.
+_RESULT_AS_AUTHOR_RE = re.compile(r"^[A-Z][A-Z ,&/-]+$")
 # One other writing: its author or authors, then its codes in parentheses.
 _OTHER_ENTRY_RE = re.compile(r"([^;()]+?)\s*\(([^)]*)\)")
 _CODE_SPLIT_RE = re.compile(r"[,&]")
@@ -133,6 +142,9 @@ _FIELD_LABELS: Final = (
     "Court:",
     "ArgumentDate:",
     "RescheduledArgumentDate:",
+    "ReargumentDate:",
+    "Decided:",
+    "Author:",
     "Date:",
     "Order",
     "NOTE",
@@ -245,6 +257,25 @@ def _argument(lines: Sequence[str]) -> date | None:
     return max(_dates(_ARGUMENT_RE, lines), default=None)
 
 
+def _author(
+    raw: str, author: str | None, per_curiam: bool, problems: list[str]
+) -> tuple[str | None, bool]:
+    """The entry's author and per curiam flag after one more ``Author:`` field.
+
+    A field that names no Justice is a problem and clears the author, unless
+    it is a result printed under the author's label on an entry that has
+    already read who wrote.
+    """
+    if "".join(raw.split()).casefold() == "percuriam":
+        return author, True
+    if (named := _name(re.sub(r"^J\s*\.\s*", "", raw))) is not None:
+        return named, per_curiam
+    if (author is not None or per_curiam) and _RESULT_AS_AUTHOR_RE.match(" ".join(raw.split())):
+        return author, per_curiam
+    problems.append(f"the author {raw!r} is not on the roster")
+    return None, per_curiam
+
+
 def _entry(draft: _Draft) -> GrantedNotedEntry:
     problems: list[str] = []
     decided: date | None = None
@@ -253,6 +284,7 @@ def _entry(draft: _Draft) -> GrantedNotedEntry:
     joined: list[str] = []
     other_text: list[str] = []
     in_other = False
+    order_days: list[date | None] = []
     for raw_line in draft.lines:
         line = " ".join(raw_line.split())
         if (match := _DECIDED_RE.search(line)) is not None:
@@ -260,15 +292,12 @@ def _entry(draft: _Draft) -> GrantedNotedEntry:
             if (with_match := _WITH_RE.search(line[match.end() :])) is not None:
                 joined.extend(d.upper() for d in _DOCKET_RE.findall(with_match.group(1)))
         if (found := _AUTHOR_RE.search(line)) is not None:
-            raw = found.group(1)
-            solid = "".join(raw.split())
-            if solid == "PerCuriam":
-                per_curiam = True
-            else:
-                author = _name(re.sub(r"^J\s*\.\s*", "", raw))
-                if author is None:
-                    problems.append(f"the author {raw!r} is not on the roster")
+            author, per_curiam = _author(found.group(1), author, per_curiam, problems)
         if (other := _OTHER_RE.search(line)) is not None:
+            if (dated := _DATED_OTHER_RE.match(other.group(1))) is not None:
+                order_days.append(_parse_date("".join(dated.group(1).split())))
+                in_other = False
+                continue
             in_other = True
             other_text.append(other.group(1))
             continue
@@ -277,6 +306,10 @@ def _entry(draft: _Draft) -> GrantedNotedEntry:
                 in_other = False
             else:
                 other_text.append(line)
+    if any(day is None or decided is None or day >= decided for day in order_days):
+        # Only a writing dated before the decision can be set aside as an
+        # earlier order's.
+        problems.append("a dated other writing is not on an order before the decision")
     return GrantedNotedEntry(
         dockets=tuple(draft.dockets),
         decided=decided,

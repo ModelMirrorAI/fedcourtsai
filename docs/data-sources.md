@@ -138,11 +138,12 @@ what and who joined it.
   set of separate writers with the kind each wrote. Joins are not compared:
   the list prints none. The list is a check and never a source — nothing it
   says is written — and `fedcourts granted-noted-check` prints a Term's
-  disagreements. As read on 2026-09-30 over OT2020–OT2025, 282 of the 286
-  complete lineups agree with it; the four that do not are a writer the list
-  qualifies to one docket of a consolidated pair, two list errors (a
-  mistyped year, a decision dated two days early), and a reargued case whose
-  entry mixes the reargument order's dissent with the decision's writers. It also says which
+  disagreements. As read on 2026-12-19 over OT2020–OT2025, 313 of the 316
+  complete lineups agree with it; the three that do not are a writer the list
+  qualifies to one docket of a consolidated pair and two list errors (a
+  mistyped year, a decision dated two days early). A writing the list prints
+  under a dated order, such as the dissent from an order restoring a case for
+  reargument, is that order's and is not read as a writing on the decision. It also says which
   dockets one opinion decides, which the opinions listing does not: the
   listing prints only the lead docket of a consolidated case. The same list
   is the Court's roll of the cases set for argument, with each case's grant
@@ -514,7 +515,10 @@ record:
 An outcome already carrying the same record is left alone, so a re-run is a
 no-op; one carrying a different record is held back unless the dispatch
 names `replace-differing`. An apply refuses above its bound, and refuses
-outright when a listing or a Granted & Noted list could not be read.
+outright when a listing or a Granted & Noted list could not be read. For the
+opinions pass, a Term's listing that is not served, or that prints no opinion
+row, counts as one that could not be read: an empty listing cannot be told
+from an unread one.
 
 One more channel is planned and not yet adopted, **for historical depth
 only**: the **Supreme Court Database** (SCDB) — the standing academic coding
@@ -831,6 +835,8 @@ court's own site is the only source, and nothing in the pipeline requests it.
   the query.
 - **What is recorded and republished.** For each listed case the maintainer
   records the date and kind of a new register entry in the watchlist, by PR.
+  The watchlist refresh copies that date and kind, with the court's key and
+  the case number, into the activity record of the day it first finds them.
   The AI-cases update publishes that date and kind beside the court's short
   name, the case number and a link to the court's case information page. No
   entry text and no filed document is copied or stored: rule 2.504(d)(2) notes
@@ -873,6 +879,9 @@ court-record identifiers (court, docket and entry numbers, filing dates), the
 kind our rule reads from each entry (and the principal motion it names), how many of an entry's documents became readable, the watchlist's own case name, and a link
 to the entry on CourtListener, whose path carries CourtListener's slug of the
 docket caption. They copy no entry text and no CourtListener value-add field.
+A listed state case's rows carry the court's key, its case number and the date
+and kind recorded by hand from the court's register (*State trial courts: read by hand*
+above), with no link.
 There is also a **non-git** public
 channel that carries corpus-derived text: `run-analytics`' one-day
 GitHub Actions artifacts, which on a public repository any logged-in user can
@@ -1027,7 +1036,10 @@ The automated consumer stays within CourtListener's published API limits by desi
   they return: the lower court's opinion text, and a short docket record the
   fill writes, in the access-gated corpus like every other document. The
   opinion is CourtListener's text extraction of a public-domain federal
-  opinion; the record keeps upstream's panel and judges strings, which a
+  opinion, or, where CourtListener carries the opinion only as markup, the
+  text of its copy harvested from a reporter scan, which holds the judges'
+  writings and no headnotes or other publisher's matter in the copies read;
+  the record keeps upstream's panel and judges strings, which a
   staged copy carries only into a cell's gitignored record. No RECAP Fetch
   request is made ([cli.md](cli.md)).
 - **The appeal reader's sample shares it too.** `appeal-sample` draws one

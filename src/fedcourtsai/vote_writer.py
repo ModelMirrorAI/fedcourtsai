@@ -234,7 +234,8 @@ class VoteWriteResult:
     held_back: list[tuple[str, str]] = field(default_factory=list)
     #: ``(ref, reason)``: nothing to stamp — no reading, or nothing observed.
     skipped: list[tuple[str, str]] = field(default_factory=list)
-    #: A listing or list that could not be fetched; the pass is not trustworthy.
+    #: A listing or list that could not be fetched, or a listing served with no
+    #: opinion row; the pass is not trustworthy.
     failures: list[str] = field(default_factory=list)
     population: int = 0
     #: On a sweep, the records found past the window's cap, left for the next one.
@@ -528,6 +529,15 @@ def _opinion_target(
     if number is None:
         return None, "the corpus holds no docket number", False
     row, why, held = _listing_row(number, listing, entries.get(number))
+    if row is None and not held and why is not None:
+        newest = max((entry.decided for entry in listing), default=None)
+        if newest is not None and newest < target.outcome.resolved_at:
+            # The copy that was served predates the decision: say so, since a
+            # later read of the same page can print the row.
+            why += (
+                f" (the listing as served prints {len(listing)} opinion(s), the newest "
+                f"dated {newest}, before this outcome's {target.outcome.resolved_at})"
+            )
     record, why, held = (
         (None, why, held)
         if row is None
@@ -601,6 +611,18 @@ def stamp_opinion_votes(
             listing = fetcher.listing(yy)
         except httpx.HTTPError as exc:
             result.failures.append(f"OT{yy:02d} opinions listing: {exc}")
+            result.skipped.extend(
+                (t.ref, f"the opinions listing could not be read: OT{yy:02d}") for t in members
+            )
+            continue
+        if not listing:
+            # An empty listing cannot be told from one that was not read, so it
+            # refuses rather than report each docket as one the listing omits.
+            # A Term whose only merits outcomes resolved without an opinion
+            # refuses the same way until the Court prints its first.
+            result.failures.append(
+                f"OT{yy:02d} opinions listing: not served, or it prints no opinion row"
+            )
             result.skipped.extend(
                 (t.ref, f"the opinions listing could not be read: OT{yy:02d}") for t in members
             )
