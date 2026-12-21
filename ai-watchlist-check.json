@@ -1,59 +1,9 @@
 {
-  "ok": false,
-  "generated_at": "2026-12-20T19:24:23+00:00",
+  "ok": true,
+  "generated_at": "2026-12-21T01:35:10+00:00",
   "listed": 70,
   "stale_after_days": 7,
   "scotus": [],
-  "stale": [
-    {
-      "case_id": "arwd/75517841",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05355",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "arwd/75522839",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05356",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "arwd/75523546",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05357",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "arwd/75524147",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05358",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "arwd/75524652",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05359",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "arwd/75534962",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "5:26-cv-05361",
-      "last_pulled": null,
-      "days": 21
-    },
-    {
-      "case_id": "jpml/74927317",
-      "case": "In re X.AI Litigation (W.D. Ark. Grok image suits)",
-      "docket_number": "MDL No. 3205",
-      "last_pulled": null,
-      "days": 21
-    }
-  ],
+  "stale": [],
   "reading_age_days": null
 }
