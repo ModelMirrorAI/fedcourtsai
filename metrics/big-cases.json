@@ -1,16 +1,16 @@
 {
   "cases": 498,
-  "cases_at_court_next_conference": 40,
+  "cases_at_court_next_conference": 43,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 462,
+      "cases": 463,
       "n": 3
     },
     {
-      "cases": 34,
+      "cases": 33,
       "n": 2
     },
     {
@@ -19,17 +19,17 @@
     }
   ],
   "current_reads": 1491,
-  "declared_no_view": 26,
+  "declared_no_view": 25,
   "frozen_process": {
     "digests": [
-      "sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
+      "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
       "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
-      "sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
       "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+      "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
       "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
-      "sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251"
+      "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963"
     ],
-    "since": "2026-12-18T23:38:29Z",
+    "since": "2026-12-20T04:40:32Z",
     "windows": [
       {
         "closes": "2026-10-11T12:00:00Z",
@@ -472,7 +472,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-20T04:40:32Z",
         "digest": "sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
         "label": "proc-v29",
         "opens": "2026-12-18T23:38:29Z",
@@ -480,7 +480,7 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-20T04:40:32Z",
         "digest": "sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
         "label": "proc-v29",
         "opens": "2026-12-18T23:38:29Z",
@@ -488,10 +488,34 @@
         "revoked_at": null
       },
       {
-        "closes": null,
+        "closes": "2026-12-20T04:40:32Z",
         "digest": "sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
         "label": "proc-v29",
         "opens": "2026-12-18T23:38:29Z",
+        "predictor_id": "gemini-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
+        "label": "proc-v30",
+        "opens": "2026-12-20T04:40:32Z",
+        "predictor_id": "claude-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
+        "label": "proc-v30",
+        "opens": "2026-12-20T04:40:32Z",
+        "predictor_id": "codex-baseline",
+        "revoked_at": null
+      },
+      {
+        "closes": null,
+        "digest": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+        "label": "proc-v30",
+        "opens": "2026-12-20T04:40:32Z",
         "predictor_id": "gemini-baseline",
         "revoked_at": null
       }
@@ -515,7 +539,7 @@
     "leakage_note": "A leakage-flagged read is worse here than on a board that drops it. A stakes read is partly a read of the disposition, so a predictor that saw its own outcome may have read the stakes off it too \u2014 and on this board that cell is not one point inside a coefficient, it is the published number. Every read and every row carries `leakage_suspected`, set where any committed grading of that run recorded the bit. Read a marked row as evidence about the cell, not about the case. The **row** mark is moment-scoped like every other row figure: it covers the reads the row publishes, so a flagged read on an earlier moment leaves the row unmarked while staying visible, and marked, under its own event.",
     "no_time_series": "The committed ledger spans a boundary at which `big_case_score` became required with an explicit null escape (`docs/freeze-record.md`). Cells either side of it are two populations \u2014 the ask changed, so which cells carry a read changed with it \u2014 and **this build spans it**, so the board publishes no trend and no history. Nor is a movement between two consecutive builds a measurement: a row's mean, `n` and rank also move when its `moment` does, which is the **docket** advancing and the whole panel switching question at once, not a predictor changing its mind. A movement across any of these boundaries measures nothing.",
     "population": "Every case in the committed ledger carrying at least one **in-scope** scored read on its current moment, pending and decided alike. `cases_without_score` counts the predicted cases whose in-scope reads carry no number at all and which are therefore absent \u2014 including a case whose current moment drew only declining reads whilst an earlier moment carried scores, which are history here and never promoted back into a row. The list is the predictions', never the corpus's \u2014 and the predictions' list is the salience gate's deliberately non-representative selection (`docs/salience.md`), so the board inherits that gate and is **not** a sample of the docket or of any conference. `status` says only whether a committed `outcome.json` sits on the case's predicted events: `pending` means the ledger records no outcome, which is not a statement about what the Court has done.",
-    "process_label": "proc-v29",
+    "process_label": "proc-v30",
     "rank_resolution": "The `#` column is a coarse band, never an ordering. Neighbouring rows sit far closer together than the predictors inside a single row sit to each other, so the difference between two adjacent ranks is smaller than the disagreement the ranks are built from. `median_adjacent_gap` and `median_score_range` are published beside each other so that comparison can be made rather than assumed. The moment-first collapse sharpens this rather than settling it: each row is one moment, so a row's mean **is** comparable across its own predictors, but two rows on different moments are not comparable to each other and the `#` column orders across moments anyway. The panel reads stakes systematically higher at later moments, so a row's position reflects which question its panel answered as well as how big its case is.",
     "reading_rule": "A stakes read is neither scored nor ranked: it resolves against nothing, so no **stakes** figure here is an accuracy, a calibration or an ordering of predictors, and none may be quoted as one. The per-cell `probability` carried beside it **is** a forecast \u2014 the cell's raw value, unstratified, unexcluded and unscored \u2014 and it is not a claimable one either; scored forecast performance lives on the leaderboard and nowhere else. Like the leaderboard's big-case views, this board reads the ledger directly, so neither the forward-claim exclusion nor the leakage exclusion applies; it is wider still than those, since it also reads cells no judge has graded and every process version. A wider population than the scored boards, deliberately, and a caveat that has to travel with a quoted number. The mean is a panel opinion about which cases matter, and it says nothing about how likely any of them is to be granted.",
     "schedule_rule": "`schedule` and `scheduled` are joined by case id from the committed `data/schedule/schedule.json`, which the live poll writes from what each pending public docket's entries name: the conference its newest 'DISTRIBUTED for Conference of ...' entry names while it is undecided, the day its newest 'SET FOR ARGUMENT on ...' entry names while a granted case awaits decision and has not been argued on or after that day, and the newest stated response deadline while the docket is undecided and no response or waiver has followed it. `schedule` lists each such date still ahead on the day the schedule was built, earliest first; `scheduled` is its conference entry alone, or null. The row carries no build day, so the board moves only when a case's date does; a reader rendering on a later day drops a date that has since passed rather than show it as upcoming. A schedule moves on every relist, reschedule and extension, so the fields are display-only and never a ledger record: nothing predicts, evaluates or scores on them, and no cell is provisioned with them. Above the rows, `court_next_conference` is that schedule's own court-wide field, the first conference on or after the day the schedule was built in the Court's published case distribution schedule, set whether or not any case on the board is distributed for it, and null where the schedule carries none; `cases_at_court_next_conference` counts the rows whose `scheduled` conference is that day: the board's rows distributed for it so far, not the Court's conference list, since a case off the board is not counted and a relisted case joins only once its redistribution is docketed. Both follow the same reader rule: a day that has since passed is dropped, not shown as upcoming.",
@@ -5307,46 +5331,46 @@
           "event_id": "evt-petition-disposition",
           "reads": [
             {
-              "big_case_rationale": "RNC/DSCC fight over Pennsylvania's mail-ballot date requirement with a QP asking the Court to rein in Anderson-Burdick nationwide; a merits ruling would reshape constitutional review of every state ballot-casting rule.",
+              "big_case_rationale": "Constitutional standard (Anderson-Burdick) for all non-discriminatory voting rules, in a swing-State mail-ballot dispute with the RNC, the State and the United States aligned for review; national election-law stakes before 2028.",
               "big_case_score": 0.8,
-              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "confidence": 0.55,
+              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/claude-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/claude-baseline/20261221T030948Z",
+              "confidence": null,
               "granted": 1,
               "leakage_suspected": false,
-              "mode": null,
+              "mode": "forward",
               "predicted_disposition": "granted",
               "predictor_id": "claude-baseline",
-              "probability": 0.62,
-              "run_id": "20260716T205846Z"
+              "probability": 0.85,
+              "run_id": "20261221T030948Z"
             },
             {
-              "big_case_rationale": "The petition could reshape constitutional review of mail-voting rules nationwide and directly affects Pennsylvania election administration.",
-              "big_case_score": 0.86,
-              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "confidence": 0.62,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.42,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "High salience based on parties (Republican National Committee) and timing (election year).",
-              "big_case_score": 0.9,
-              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
+              "big_case_rationale": "Thousands of Pennsylvania mail ballots are at stake. A ruling on the federal standard for reviewing ordinary voting rules could reach every state and voting methods beyond mail.",
+              "big_case_score": 0.93,
+              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/codex-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/codex-baseline/20261221T030948Z",
               "confidence": null,
-              "granted": 0,
+              "granted": 1,
               "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.73,
+              "run_id": "20261221T030948Z"
+            },
+            {
+              "big_case_rationale": "Plenary review under the Solicitor General's reformulated questions would determine whether the decades-old Anderson-Burdick constitutional balancing framework applies at all to nondiscriminatory ballot-casting regulations nationwide.",
+              "big_case_score": 0.86,
+              "cell_path": "data/cases/scotus/73281002/events/evt-petition-disposition/predictions/gemini-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281002/events/evt-petition-disposition/predictions/gemini-baseline/20261221T030948Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
               "predictor_id": "gemini-baseline",
-              "probability": 0.03,
-              "run_id": "20260716T205846Z"
+              "probability": 0.72,
+              "run_id": "20261221T030948Z"
             }
           ],
           "resolved_at": null,
@@ -5371,8 +5395,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.91,
       "score_min": 0.8,
       "score_range": 0.11,
@@ -7394,46 +7426,46 @@
           "event_id": "evt-petition-disposition",
           "reads": [
             {
-              "big_case_rationale": "Constitutionality of Pennsylvania's mail-ballot date requirement in the largest swing state, with both parties' national campaign committees as parties and a potential nationwide recalibration of Anderson-Burdick scrutiny.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/claude-baseline/20260716T205846Z",
-              "confidence": 0.45,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.65,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "The case could reshape constitutional review of mail-ballot rules and election administration nationwide, with immediate stakes in a major swing state.",
-              "big_case_score": 0.84,
-              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/codex-baseline/20260716T205846Z",
-              "confidence": 0.61,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.39,
-              "run_id": "20260716T205846Z"
-            },
-            {
-              "big_case_rationale": "High-profile challenge to Pennsylvania's mail-in ballot date requirement with major election implications.",
-              "big_case_score": 0.95,
-              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/gemini-baseline/20260716T205846Z",
+              "big_case_rationale": "Constitutional standard (Anderson-Burdick) for all ballot-casting rules, in a swing state's mail-voting regime; the SG asks the Court to decide whether the framework applies at all.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/claude-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/claude-baseline/20261221T030948Z",
               "confidence": null,
               "granted": 1,
               "leakage_suspected": false,
-              "mode": null,
-              "predicted_disposition": "gvr",
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.84,
+              "run_id": "20261221T030948Z"
+            },
+            {
+              "big_case_rationale": "Thousands of Pennsylvania mail ballots are at stake, and a ruling on the standard for judging neutral voting rules could reach election systems nationwide.",
+              "big_case_score": 0.93,
+              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/codex-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/codex-baseline/20261221T030948Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.72,
+              "run_id": "20261221T030948Z"
+            },
+            {
+              "big_case_rationale": "A merits decision would reshape First and Fourteenth Amendment Anderson-Burdick scrutiny for nondiscriminatory state ballot-casting rules nationwide and determine mail-ballot validity in a pivotal swing state.",
+              "big_case_score": 0.76,
+              "cell_path": "data/cases/scotus/73281009/events/evt-petition-disposition/predictions/gemini-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281009/events/evt-petition-disposition/predictions/gemini-baseline/20261221T030948Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
               "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20260716T205846Z"
+              "probability": 0.23,
+              "run_id": "20261221T030948Z"
             }
           ],
           "resolved_at": null,
@@ -7458,8 +7490,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.88,
       "score_min": 0.72,
       "score_range": 0.16,
@@ -20236,6 +20276,234 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Missionaries of Saint John the Baptist",
+      "caption": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux.",
+      "caption_event_id": "evt-brief-judgment",
+      "case_id": "scotus/73281619",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "First Supreme Court construction of RLUIPA's land-use substantial-burden provision; heavy amicus interest and the United States participating, but the facts (one parish grotto, ordinance since repealed) are small.",
+          "big_case_score": 0.62,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261220T050205Z"
+        },
+        {
+          "big_case_rationale": "A nationwide rule for when zoning restrictions on religious construction trigger strict scrutiny would affect congregations, neighbors and local governments across faiths and communities.",
+          "big_case_score": 0.68,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261220T050205Z"
+        },
+        {
+          "big_case_rationale": "The Supreme Court's first plenary interpretation of RLUIPA's land-use substantial-burden provision in the statute's 26-year history, resolving an entrenched nationwide split across federal circuits and state supreme courts with direct impact on municipal zoning and religious facilities nationwide.",
+          "big_case_score": 0.68,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261220T050205Z"
+        }
+      ],
+      "docket_id": 73281619,
+      "docket_number": "25-1131",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1131.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "First Supreme Court construction of RLUIPA's land-use substantial-burden provision; heavy amicus interest and the United States participating, but the facts (one parish grotto, ordinance since repealed) are small.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281619/events/evt-brief-judgment/predictions/claude-baseline/20261220T050205Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-brief-judgment/predictions/claude-baseline/20261220T050205Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.87,
+              "run_id": "20261220T050205Z"
+            },
+            {
+              "big_case_rationale": "A nationwide rule for when zoning restrictions on religious construction trigger strict scrutiny would affect congregations, neighbors and local governments across faiths and communities.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/73281619/events/evt-brief-judgment/predictions/codex-baseline/20261220T050205Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-brief-judgment/predictions/codex-baseline/20261220T050205Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.84,
+              "run_id": "20261220T050205Z"
+            },
+            {
+              "big_case_rationale": "The Supreme Court's first plenary interpretation of RLUIPA's land-use substantial-burden provision in the statute's 26-year history, resolving an entrenched nationwide split across federal circuits and state supreme courts with direct impact on municipal zoning and religious facilities nationwide.",
+              "big_case_score": 0.68,
+              "cell_path": "data/cases/scotus/73281619/events/evt-brief-judgment/predictions/gemini-baseline/20261220T050205Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-brief-judgment/predictions/gemini-baseline/20261220T050205Z",
+              "confidence": 0.78,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.84,
+              "run_id": "20261220T050205Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "First Supreme Court construction of RLUIPA's land-use substantial-burden provision after 26 years of acknowledged lower-court disarray; 16 cert-stage amicus briefs including 20 States signal broad interest, but the ruling is statutory and zoning-specific rather than constitutional, so it is significant without being a blockbuster.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/claude-baseline/20261001T215439Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/claude-baseline/20261001T215439Z",
+              "confidence": 0.6,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.86,
+              "run_id": "20261001T215439Z"
+            },
+            {
+              "big_case_rationale": "A nationally consequential clarification of RLUIPA's land-use substantial-burden standard, affecting religious construction and municipal zoning; the grant excludes the separate equal-terms question.",
+              "big_case_score": 0.64,
+              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/codex-baseline/20261001T215439Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/codex-baseline/20261001T215439Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.8,
+              "run_id": "20261001T215439Z"
+            },
+            {
+              "big_case_rationale": "High-profile religious liberty case interpreting the substantial burden provision of RLUIPA.",
+              "big_case_score": 0.7,
+              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/gemini-baseline/20261001T215439Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/gemini-baseline/20261001T215439Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.85,
+              "run_id": "20261001T215439Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux."
+        },
+        {
+          "actual_disposition": "granted",
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A first-ever construction of RLUIPA's land-use substantial-burden and equal-terms provisions would reshape church-zoning litigation nationwide (20 states and 16 amici say so); the facts themselves (a 16x39-foot grotto) are small, so the stakes are doctrinal rather than headline.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
+              "confidence": 0.55,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.3,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": "A ruling could materially change nationwide RLUIPA protections for religious land use and municipal zoning, although this vehicle concerns a particular shrine and disputed preservation and record issues.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.3,
+              "run_id": "20260918T174135Z"
+            },
+            {
+              "big_case_rationale": null,
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.05,
+              "run_id": "20260918T174135Z"
+            }
+          ],
+          "resolved_at": "2026-10-01",
+          "title": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.66,
+      "moment": "evt-brief-judgment",
+      "moment_opened_at": "2026-12-16",
+      "n": 3,
+      "other_party": "Frederic",
+      "outcome_lines": [
+        {
+          "action": "reversed",
+          "line": "The Missionaries of Saint John the Baptist wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
+          "side": "disturbed"
+        },
+        {
+          "action": "affirmed",
+          "line": "Frederic wins: the lower court's decision is upheld.",
+          "side": "undisturbed"
+        },
+        {
+          "action": "vacated",
+          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
+          "side": "disturbed"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-20",
+          "kind": "argument"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.68,
+      "score_min": 0.62,
+      "score_range": 0.06,
+      "short_caption": "Missionaries of Saint John the Baptist v. Frederic",
+      "status": "partly_resolved"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "D. A.",
       "caption": "D. A., a Minor, By and Through his Mother, B. A., et al. v. Tri County Area Schools, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -21428,184 +21696,6 @@
       "score_range": 0.12,
       "short_caption": null,
       "status": "pending"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Missionaries of Saint John the Baptist",
-      "caption": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux.",
-      "caption_event_id": "evt-order-judgment",
-      "case_id": "scotus/73281619",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "First Supreme Court construction of RLUIPA's land-use substantial-burden provision after 26 years of acknowledged lower-court disarray; 16 cert-stage amicus briefs including 20 States signal broad interest, but the ruling is statutory and zoning-specific rather than constitutional, so it is significant without being a blockbuster.",
-          "big_case_score": 0.6,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261001T215439Z"
-        },
-        {
-          "big_case_rationale": "A nationally consequential clarification of RLUIPA's land-use substantial-burden standard, affecting religious construction and municipal zoning; the grant excludes the separate equal-terms question.",
-          "big_case_score": 0.64,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261001T215439Z"
-        },
-        {
-          "big_case_rationale": "High-profile religious liberty case interpreting the substantial burden provision of RLUIPA.",
-          "big_case_score": 0.7,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261001T215439Z"
-        }
-      ],
-      "docket_id": 73281619,
-      "docket_number": "25-1131",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1131.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "First Supreme Court construction of RLUIPA's land-use substantial-burden provision after 26 years of acknowledged lower-court disarray; 16 cert-stage amicus briefs including 20 States signal broad interest, but the ruling is statutory and zoning-specific rather than constitutional, so it is significant without being a blockbuster.",
-              "big_case_score": 0.6,
-              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/claude-baseline/20261001T215439Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/claude-baseline/20261001T215439Z",
-              "confidence": 0.6,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.86,
-              "run_id": "20261001T215439Z"
-            },
-            {
-              "big_case_rationale": "A nationally consequential clarification of RLUIPA's land-use substantial-burden standard, affecting religious construction and municipal zoning; the grant excludes the separate equal-terms question.",
-              "big_case_score": 0.64,
-              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/codex-baseline/20261001T215439Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/codex-baseline/20261001T215439Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.8,
-              "run_id": "20261001T215439Z"
-            },
-            {
-              "big_case_rationale": "High-profile religious liberty case interpreting the substantial burden provision of RLUIPA.",
-              "big_case_score": 0.7,
-              "cell_path": "data/cases/scotus/73281619/events/evt-order-judgment/predictions/gemini-baseline/20261001T215439Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-order-judgment/predictions/gemini-baseline/20261001T215439Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.85,
-              "run_id": "20261001T215439Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux."
-        },
-        {
-          "actual_disposition": "granted",
-          "event_id": "evt-petition-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "A first-ever construction of RLUIPA's land-use substantial-burden and equal-terms provisions would reshape church-zoning litigation nationwide (20 states and 16 amici say so); the facts themselves (a 16x39-foot grotto) are small, so the stakes are doctrinal rather than headline.",
-              "big_case_score": 0.55,
-              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/claude-baseline/20260918T174135Z",
-              "confidence": 0.55,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.3,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": "A ruling could materially change nationwide RLUIPA protections for religious land use and municipal zoning, although this vehicle concerns a particular shrine and disputed preservation and record issues.",
-              "big_case_score": 0.62,
-              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/codex-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.3,
-              "run_id": "20260918T174135Z"
-            },
-            {
-              "big_case_rationale": null,
-              "big_case_score": 0.35,
-              "cell_path": "data/cases/scotus/73281619/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73281619/events/evt-petition-disposition/predictions/gemini-baseline/20260918T174135Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.05,
-              "run_id": "20260918T174135Z"
-            }
-          ],
-          "resolved_at": "2026-10-01",
-          "title": "Missionaries of Saint John the Baptist, Inc. v. Joel Frederic, et ux."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.6467,
-      "moment": "evt-order-judgment",
-      "moment_opened_at": "2026-10-01",
-      "n": 3,
-      "other_party": "Frederic",
-      "outcome_lines": [
-        {
-          "action": "reversed",
-          "line": "The Missionaries of Saint John the Baptist wins: the lower court's decision is overturned, and any remaining issues go back to that court.",
-          "side": "disturbed"
-        },
-        {
-          "action": "affirmed",
-          "line": "Frederic wins: the lower court's decision is upheld.",
-          "side": "undisturbed"
-        },
-        {
-          "action": "vacated",
-          "line": "The lower court's decision is set aside and the case goes back to that court, without the Court deciding it for either side.",
-          "side": "disturbed"
-        }
-      ],
-      "schedule": [
-        {
-          "date": "2027-01-20",
-          "kind": "argument"
-        }
-      ],
-      "scheduled": null,
-      "score_max": 0.7,
-      "score_min": 0.6,
-      "score_range": 0.1,
-      "short_caption": "Missionaries of Saint John the Baptist v. Frederic",
-      "status": "partly_resolved"
     },
     {
       "asking_declined": null,
@@ -40360,6 +40450,168 @@
     {
       "asking_declined": "short_form",
       "asking_party": null,
+      "caption": "Roxane M. Marschner v. Richard A. Marschner",
+      "caption_event_id": "evt-brief-judgment",
+      "case_id": "scotus/73500251",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Resolves an acknowledged state-court split on enforcing agreed indemnification for waived military retired pay; matters to many military divorces but is a narrow statutory-preemption question with modest amicus interest.",
+          "big_case_score": 0.35,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261221T030948Z"
+        },
+        {
+          "big_case_rationale": "The rule could change how military families nationwide negotiate and enforce divorce settlements when disability benefits replace retirement income.",
+          "big_case_score": 0.55,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261221T030948Z"
+        },
+        {
+          "big_case_rationale": "Resolves a 5-1 state supreme court split governing indemnification clauses across hundreds of thousands of military divorce settlements, though confined to statutory veterans-benefits preemption.",
+          "big_case_score": 0.42,
+          "event_id": "evt-brief-judgment",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261221T030948Z"
+        }
+      ],
+      "docket_id": 73500251,
+      "docket_number": "25-1349",
+      "docket_number_source": "qp-topics",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1349.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-brief-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "Resolves an acknowledged state-court split on enforcing agreed indemnification for waived military retired pay; matters to many military divorces but is a narrow statutory-preemption question with modest amicus interest.",
+              "big_case_score": 0.35,
+              "cell_path": "data/cases/scotus/73500251/events/evt-brief-judgment/predictions/claude-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-brief-judgment/predictions/claude-baseline/20261221T030948Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.6,
+              "run_id": "20261221T030948Z"
+            },
+            {
+              "big_case_rationale": "The rule could change how military families nationwide negotiate and enforce divorce settlements when disability benefits replace retirement income.",
+              "big_case_score": 0.55,
+              "cell_path": "data/cases/scotus/73500251/events/evt-brief-judgment/predictions/codex-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-brief-judgment/predictions/codex-baseline/20261221T030948Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.41,
+              "run_id": "20261221T030948Z"
+            },
+            {
+              "big_case_rationale": "Resolves a 5-1 state supreme court split governing indemnification clauses across hundreds of thousands of military divorce settlements, though confined to statutory veterans-benefits preemption.",
+              "big_case_score": 0.42,
+              "cell_path": "data/cases/scotus/73500251/events/evt-brief-judgment/predictions/gemini-baseline/20261221T030948Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-brief-judgment/predictions/gemini-baseline/20261221T030948Z",
+              "confidence": 0.58,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.66,
+              "run_id": "20261221T030948Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Roxane M. Marschner v. Richard A. Marschner"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-order-judgment",
+          "reads": [
+            {
+              "big_case_rationale": "A recurring military-divorce question (roughly a quarter of two million military retirees waive retired pay for disability pay, and settlement indemnity clauses are standard drafting), with an entrenched state-high-court split; consequential for family-law practice and veterans' former spouses, but a technical preemption question of little general public salience.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/claude-baseline/20261002T191725Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/claude-baseline/20261002T191725Z",
+              "confidence": 0.5,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "claude-baseline",
+              "probability": 0.7,
+              "run_id": "20261002T191725Z"
+            },
+            {
+              "big_case_rationale": "A nationally recurring question about the security of military-divorce settlements and disability-benefit protections, with substantial household stakes but a bounded statutory and family-law reach.",
+              "big_case_score": 0.56,
+              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/codex-baseline/20261002T191725Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/codex-baseline/20261002T191725Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "codex-baseline",
+              "probability": 0.62,
+              "run_id": "20261002T191725Z"
+            },
+            {
+              "big_case_rationale": "Addresses the enforceability of contractual indemnification for VA disability waivers in divorce, which affects a specific subset of veterans but does not implicate broad constitutional or structural issues.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/gemini-baseline/20261002T191725Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/gemini-baseline/20261002T191725Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "other",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.25,
+              "run_id": "20261002T191725Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Roxane M. Marschner v. Richard A. Marschner"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.44,
+      "moment": "evt-brief-judgment",
+      "moment_opened_at": "2026-12-14",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [
+        {
+          "date": "2027-01-19",
+          "kind": "argument"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.55,
+      "score_min": 0.35,
+      "score_range": 0.2,
+      "short_caption": "Marschner v. Marschner",
+      "status": "pending"
+    },
+    {
+      "asking_declined": "short_form",
+      "asking_party": null,
       "caption": "Benjamin M. Bauer v. Anne Elizabeth Alma Marks",
       "caption_event_id": "evt-petition-disposition",
       "case_id": "scotus/73527306",
@@ -46048,118 +46300,6 @@
       "score_range": 0.16,
       "short_caption": "Pitts v. Burke",
       "status": "resolved"
-    },
-    {
-      "asking_declined": "short_form",
-      "asking_party": null,
-      "caption": "Roxane M. Marschner v. Richard A. Marschner",
-      "caption_event_id": "evt-order-judgment",
-      "case_id": "scotus/73500251",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "A recurring military-divorce question (roughly a quarter of two million military retirees waive retired pay for disability pay, and settlement indemnity clauses are standard drafting), with an entrenched state-high-court split; consequential for family-law practice and veterans' former spouses, but a technical preemption question of little general public salience.",
-          "big_case_score": 0.3,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261002T191725Z"
-        },
-        {
-          "big_case_rationale": "A nationally recurring question about the security of military-divorce settlements and disability-benefit protections, with substantial household stakes but a bounded statutory and family-law reach.",
-          "big_case_score": 0.56,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261002T191725Z"
-        },
-        {
-          "big_case_rationale": "Addresses the enforceability of contractual indemnification for VA disability waivers in divorce, which affects a specific subset of veterans but does not implicate broad constitutional or structural issues.",
-          "big_case_score": 0.3,
-          "event_id": "evt-order-judgment",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261002T191725Z"
-        }
-      ],
-      "docket_id": 73500251,
-      "docket_number": "25-1349",
-      "docket_number_source": "qp-topics",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1349.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-order-judgment",
-          "reads": [
-            {
-              "big_case_rationale": "A recurring military-divorce question (roughly a quarter of two million military retirees waive retired pay for disability pay, and settlement indemnity clauses are standard drafting), with an entrenched state-high-court split; consequential for family-law practice and veterans' former spouses, but a technical preemption question of little general public salience.",
-              "big_case_score": 0.3,
-              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/claude-baseline/20261002T191725Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/claude-baseline/20261002T191725Z",
-              "confidence": 0.5,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "claude-baseline",
-              "probability": 0.7,
-              "run_id": "20261002T191725Z"
-            },
-            {
-              "big_case_rationale": "A nationally recurring question about the security of military-divorce settlements and disability-benefit protections, with substantial household stakes but a bounded statutory and family-law reach.",
-              "big_case_score": 0.56,
-              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/codex-baseline/20261002T191725Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/codex-baseline/20261002T191725Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "codex-baseline",
-              "probability": 0.62,
-              "run_id": "20261002T191725Z"
-            },
-            {
-              "big_case_rationale": "Addresses the enforceability of contractual indemnification for VA disability waivers in divorce, which affects a specific subset of veterans but does not implicate broad constitutional or structural issues.",
-              "big_case_score": 0.3,
-              "cell_path": "data/cases/scotus/73500251/events/evt-order-judgment/predictions/gemini-baseline/20261002T191725Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/73500251/events/evt-order-judgment/predictions/gemini-baseline/20261002T191725Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "other",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.25,
-              "run_id": "20261002T191725Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Roxane M. Marschner v. Richard A. Marschner"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.3867,
-      "moment": "evt-order-judgment",
-      "moment_opened_at": "2026-10-01",
-      "n": 3,
-      "other_party": null,
-      "outcome_lines": null,
-      "schedule": [
-        {
-          "date": "2027-01-19",
-          "kind": "argument"
-        }
-      ],
-      "scheduled": null,
-      "score_max": 0.56,
-      "score_min": 0.3,
-      "score_range": 0.26,
-      "short_caption": "Marschner v. Marschner",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -69972,6 +70112,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Shaikh",
+      "caption": "Ahmed Shaikh v. Fox News Network, LLC, et al.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000583",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se suit alleging media companies surveilled and mind-read the plaintiff, dismissed as frivolous; no stakes beyond the parties.",
+          "big_case_score": 0.03,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261221T013707Z"
+        },
+        {
+          "big_case_rationale": "A ruling could clarify how courts handle sanctions after jurisdictional dismissal. The judgment gives the Court little occasion to set a national rule for electronic surveillance.",
+          "big_case_score": 0.15,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261221T013707Z"
+        },
+        {
+          "big_case_rationale": "Pro se civil suit dismissed as patently insubstantial under Bell v. Hood; even if decided on collateral Rule 11 jurisdiction (QP 2) or Rule 12(b)(1) pleading standards (QP 1), any ruling would merely reiterate settled procedural doctrine with minimal broader legal or public significance.",
+          "big_case_score": 0.04,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261221T013707Z"
+        }
+      ],
+      "docket_id": 9026000583,
+      "docket_number": "26-583",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-583.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se claims that media companies read the petitioner's thoughts via hidden cameras, dismissed below as wholly insubstantial; no stakes beyond the parties.",
+              "big_case_score": 0.01,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261103T203422Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261103T203422Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.002,
+              "run_id": "20261103T203422Z"
+            },
+            {
+              "big_case_rationale": "Neither the petition nor its questions presented nor the decision below is provisioned; the caption alone cannot establish the legal stakes.",
+              "big_case_score": null,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261103T203422Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261103T203422Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.02,
+              "run_id": "20261103T203422Z"
+            },
+            {
+              "big_case_rationale": "Pro se civil suit dismissed as patently frivolous under Bell v. Hood, with any diversity-jurisdiction question held abandoned on appeal.",
+              "big_case_score": 0.02,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261103T203422Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261103T203422Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.001,
+              "run_id": "20261103T203422Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ahmed Shaikh v. Fox News Network, LLC, et al."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se suit alleging media companies surveilled and mind-read the plaintiff, dismissed as frivolous; no stakes beyond the parties.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/claude-baseline/20261221T013707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/claude-baseline/20261221T013707Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.003,
+              "run_id": "20261221T013707Z"
+            },
+            {
+              "big_case_rationale": "A ruling could clarify how courts handle sanctions after jurisdictional dismissal. The judgment gives the Court little occasion to set a national rule for electronic surveillance.",
+              "big_case_score": 0.15,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/codex-baseline/20261221T013707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/codex-baseline/20261221T013707Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261221T013707Z"
+            },
+            {
+              "big_case_rationale": "Pro se civil suit dismissed as patently insubstantial under Bell v. Hood; even if decided on collateral Rule 11 jurisdiction (QP 2) or Rule 12(b)(1) pleading standards (QP 1), any ruling would merely reiterate settled procedural doctrine with minimal broader legal or public significance.",
+              "big_case_score": 0.04,
+              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/gemini-baseline/20261221T013707Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-disposition/predictions/gemini-baseline/20261221T013707Z",
+              "confidence": 0.98,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261221T013707Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Ahmed Shaikh v. Fox News Network, LLC, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0733,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-11-03",
+      "n": 3,
+      "other_party": "Fox News Network",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Shaikh's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Shaikh's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.15,
+      "score_min": 0.03,
+      "score_range": 0.12,
+      "short_caption": "Shaikh v. Fox News Network",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Andron Miguel Francis",
       "caption": "Andron Miguel Francis v. Allstate Insurance Company",
       "caption_event_id": "evt-petition-disposition",
@@ -74175,124 +74491,6 @@
     },
     {
       "asking_declined": null,
-      "asking_party": "Shaikh",
-      "caption": "Ahmed Shaikh v. Fox News Network, LLC, et al.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000583",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Pro se claims that media companies read the petitioner's thoughts via hidden cameras, dismissed below as wholly insubstantial; no stakes beyond the parties.",
-          "big_case_score": 0.01,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261103T203422Z"
-        },
-        {
-          "big_case_rationale": "Neither the petition nor its questions presented nor the decision below is provisioned; the caption alone cannot establish the legal stakes.",
-          "big_case_score": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261103T203422Z"
-        },
-        {
-          "big_case_rationale": "Pro se civil suit dismissed as patently frivolous under Bell v. Hood, with any diversity-jurisdiction question held abandoned on appeal.",
-          "big_case_score": 0.02,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261103T203422Z"
-        }
-      ],
-      "docket_id": 9026000583,
-      "docket_number": "26-583",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-583.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Pro se claims that media companies read the petitioner's thoughts via hidden cameras, dismissed below as wholly insubstantial; no stakes beyond the parties.",
-              "big_case_score": 0.01,
-              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261103T203422Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261103T203422Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "claude-baseline",
-              "probability": 0.002,
-              "run_id": "20261103T203422Z"
-            },
-            {
-              "big_case_rationale": "Neither the petition nor its questions presented nor the decision below is provisioned; the caption alone cannot establish the legal stakes.",
-              "big_case_score": null,
-              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261103T203422Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261103T203422Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "codex-baseline",
-              "probability": 0.02,
-              "run_id": "20261103T203422Z"
-            },
-            {
-              "big_case_rationale": "Pro se civil suit dismissed as patently frivolous under Bell v. Hood, with any diversity-jurisdiction question held abandoned on appeal.",
-              "big_case_score": 0.02,
-              "cell_path": "data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261103T203422Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000583/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261103T203422Z",
-              "confidence": null,
-              "granted": 0,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "denied",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.001,
-              "run_id": "20261103T203422Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Ahmed Shaikh v. Fox News Network, LLC, et al."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.015,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-11-03",
-      "n": 2,
-      "other_party": "Fox News Network",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Shaikh's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Shaikh's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.02,
-      "score_min": 0.01,
-      "score_range": 0.01,
-      "short_caption": "Shaikh v. Fox News Network",
-      "status": "pending"
-    },
-    {
-      "asking_declined": null,
       "asking_party": "Givey",
       "caption": "Ryan P. Givey v. Todd Blanche, Attorney General, et al.",
       "caption_event_id": "evt-motion-disposition",
@@ -74755,5 +74953,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1456
+  "scored_reads": 1457
 }
