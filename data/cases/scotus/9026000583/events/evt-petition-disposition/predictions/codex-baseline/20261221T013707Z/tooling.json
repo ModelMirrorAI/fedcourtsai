@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000583",
+  "run_id": "20261221T013707Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts paths", "fedcourts query", "metrics/statpack.md", "CourtListener MCP search", "CourtListener MCP read_document"],
+  "helpful": ["Frozen amicus comparison", "The petition appendix supplied the rehearing order missing from the appellate docket extract.", "CourtListener provided the opinions needed to test both asserted conflicts."],
+  "gaps": ["A paid-petition rate for first distributions after all respondents waive would sharpen the estimate.", "RECAP listed the sanctions filings without their text."]
+}
