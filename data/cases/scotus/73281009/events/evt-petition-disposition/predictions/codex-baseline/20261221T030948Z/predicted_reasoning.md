@@ -1,0 +1,7 @@
+# Pennsylvania v. Eakin, No. 25-967
+
+I expect the Court to grant Pennsylvania's petition and consolidate it with the Republican committees' petition in No. 25-962 for briefing and argument. Both dockets show three distributions, for April 17 and June 25, 2026, and January 8, 2027. I expect one more distribution after January 8 as the Justices settle the scope of review. The Court invited the Solicitor General's views on June 29 and received the brief on December 2. I expect no further invitation.
+
+If the Court takes the case for argument, I expect it to recast Pennsylvania's question along the lines the Solicitor General proposed. Does the Anderson–Burdick test apply to nondiscriminatory rules governing how voters cast ballots, and if so, how deferential should review be when the burden is less than severe? The Third Circuit expressly found the burden minimal and still barred rejection of ballots for date errors. That gives the Court a concrete way to address both questions.
+
+I expect plenary review over a summary order. The Third Circuit had notice of the state decision on provisional voting before rehearing ended, and the constitutional standard warrants argument. If the Pennsylvania Supreme Court independently bars enforcement in *Baxter* before the Justices act, the likeliest summary route would be to vacate the federal judgment and remand for dismissal as moot. I do not expect a summary reversal. If the Court denies review, I expect no noted dissent or statement from any Justice. Justice Alito is the likeliest exception.
