@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500251",
+  "run_id": "20261221T030948Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_courtlistener_get_endpoint_item",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Provisioned merits briefs (merits-brief-petitioner.txt and merits-brief-respondent.txt) were complete and high-signal, especially surfacing Respondent's new merits counsel and 38 U.S.C. § 5301(a) / record defenses.",
+    "CourtListener MCP cached opinion text for 2026 ND 66 (opinion_id=11270617) cleanly recovered the 15,792-character appendix cut in petition.txt and provided full texts of Howell, Mansell, Hillman, Soto, and Hunter.",
+    "fedcourts query quickly surfaced the prior denied petition in Tronsrue v. Tronsrue (No. 25-500, scotus/73278551) with minimal ranged reads."
+  ],
+  "gaps": [
+    "Provisioning merits-stage amicus curiae briefs alongside party merits briefs in record/documents/ would help since web_fetch cannot reliably extract text from supremecourt.gov DocketPDF binary URLs.",
+    "Rendering lineup-shape counts under the Per-Justice merits votes Term headings in metrics/statpack.md would save predictors from having to note their absence."
+  ],
+  "notes": "Forward-mode merits cell at the briefed moment (oral argument set for Jan. 19, 2027)."
+}
