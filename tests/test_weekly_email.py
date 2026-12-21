@@ -164,9 +164,16 @@ def test_an_untargeted_or_mis_echoed_set_of_tags_fails() -> None:
             {"id": "em_old", "subject": "S", "status": "draft", "filters": tags_filter(IDS[:2])}
         ]
     )
-    with _client(narrower) as client, pytest.raises(ButtondownError, match="not addressed"):
+    with (
+        _client(narrower) as client,
+        pytest.raises(ButtondownError, match="not addressed") as refusal,
+    ):
         post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
     assert narrower.posts() == []
+    # The refusal quotes the filter Buttondown holds, so its reader sees the
+    # audience without opening the draft.
+    assert f'"value": "{IDS[0]}"' in str(refusal.value)
+    assert IDS[2] not in str(refusal.value)
 
 
 def test_cli_renders_posts_dry_and_refuses_a_missing_tag_id(

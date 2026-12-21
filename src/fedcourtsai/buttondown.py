@@ -385,6 +385,7 @@ def _find_or_create(
         if found.get("status") == DRAFT_STATUS and not addressed(found):
             raise ButtondownError(
                 f"the week's draft {found.get('id')!r} is not addressed to {label}; "
+                f"its filter reads {_echoed_filter(found)}; "
                 "fix or delete it in Buttondown before sending"
             )
         if found.get("status") == DRAFT_STATUS:
@@ -416,10 +417,25 @@ def _find_or_create(
     if not addressed(created):
         raise ButtondownError(
             f"Buttondown created draft {created.get('id')!r} without a filter for {label} "
-            "in its answer; fix or delete it in Buttondown before sending"
+            f"in its answer, which reads {_echoed_filter(created)}; "
+            "fix or delete it in Buttondown before sending"
         )
     _confirm_settings(created, extra)
     return _draft(created, created=True)
+
+
+_ECHO_LIMIT: Final = 600
+
+
+def _echoed_filter(email: Mapping[str, Any]) -> str:
+    """An email's echoed ``filters`` as one bounded line, for a refusal to quote.
+
+    A refusal that names only the draft leaves its reader to open Buttondown to
+    learn what the audience is; the echo says it where the refusal is read. It
+    holds field names, operators and tag ids, none of them a secret.
+    """
+    text = json.dumps(email.get("filters"), sort_keys=True, default=str)
+    return text if len(text) <= _ECHO_LIMIT else text[:_ECHO_LIMIT] + "… (cut)"
 
 
 def _confirm_settings(email: Mapping[str, Any], expected: Mapping[str, Any]) -> None:
