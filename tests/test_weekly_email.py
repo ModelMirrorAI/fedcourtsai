@@ -157,8 +157,12 @@ def test_an_untargeted_or_mis_echoed_set_of_tags_fails() -> None:
                 post_draft_for_tags(client, subject="S", body="B", tag_ids=bad, sleep=_no_sleep)
     assert fake.requests == []
     dropped = FakeButtondown(echo_filters=False)
-    with _client(dropped) as client, pytest.raises(ButtondownError, match="without a filter"):
+    with (
+        _client(dropped) as client,
+        pytest.raises(ButtondownError, match="without a filter") as unechoed,
+    ):
         post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    assert "which reads " in str(unechoed.value)
     narrower = FakeButtondown(
         emails=[
             {"id": "em_old", "subject": "S", "status": "draft", "filters": tags_filter(IDS[:2])}
@@ -173,7 +177,27 @@ def test_an_untargeted_or_mis_echoed_set_of_tags_fails() -> None:
     # The refusal quotes the filter Buttondown holds, so its reader sees the
     # audience without opening the draft.
     assert f'"value": "{IDS[0]}"' in str(refusal.value)
-    assert IDS[2] not in str(refusal.value)
+
+
+def test_a_refusal_withholds_values_that_are_not_tag_ids_and_stays_bounded() -> None:
+    by_hand = {
+        "filters": [
+            {"field": "subscriber.tags", "operator": "contains", "value": IDS[0]},
+            {"field": "subscriber.metadata.note", "operator": "equals", "value": "private"},
+        ],
+        "groups": [{"filters": [], "groups": [], "predicate": "and"}] * 40,
+        "predicate": "and",
+    }
+    edited = FakeButtondown(
+        emails=[{"id": "em_old", "subject": "S", "status": "draft", "filters": by_hand}]
+    )
+    with _client(edited) as client, pytest.raises(ButtondownError) as refusal:
+        post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    message = str(refusal.value)
+    assert f'"value": "{IDS[0]}"' in message
+    assert "<withheld>" in message
+    assert "private" not in message
+    assert "… (cut)" in message
 
 
 def test_cli_renders_posts_dry_and_refuses_a_missing_tag_id(

@@ -431,11 +431,26 @@ def _echoed_filter(email: Mapping[str, Any]) -> str:
     """An email's echoed ``filters`` as one bounded line, for a refusal to quote.
 
     A refusal that names only the draft leaves its reader to open Buttondown to
-    learn what the audience is; the echo says it where the refusal is read. It
-    holds field names, operators and tag ids, none of them a secret.
+    learn what the audience is; the echo says it where the refusal is read. A
+    tag rule keeps its value, a tag id; any other rule's value is withheld,
+    since a draft edited by hand can filter on a subscriber's own details.
     """
-    text = json.dumps(email.get("filters"), sort_keys=True, default=str)
+    if "filters" not in email:
+        return "absent"
+    text = json.dumps(_without_values(email["filters"]), sort_keys=True)
     return text if len(text) <= _ECHO_LIMIT else text[:_ECHO_LIMIT] + "… (cut)"
+
+
+def _without_values(node: Any) -> Any:
+    """``node`` with the ``value`` of every rule not on ``subscriber.tags`` withheld."""
+    if isinstance(node, list):
+        return [_without_values(item) for item in node]
+    if not isinstance(node, Mapping):
+        return node
+    kept = {key: _without_values(value) for key, value in node.items()}
+    if "value" in kept and node.get("field") != "subscriber.tags":
+        kept["value"] = "<withheld>"
+    return kept
 
 
 def _confirm_settings(email: Mapping[str, Any], expected: Mapping[str, Any]) -> None:
