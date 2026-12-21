@@ -682,7 +682,7 @@
     },
     {
       "conference": "2026-06-25",
-      "petitions": 6
+      "petitions": 4
     },
     {
       "conference": "2026-06-29",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 293
+      "petitions": 295
     }
   ],
   "discovery": {
@@ -781,7 +781,7 @@
   "documents_provisioned": 168,
   "generated_on": "2026-12-21",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 293,
+  "next_conference_petitions": 295,
   "schema_version": "1.0",
   "skipped": false,
   "watchlist": 859
