@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000886",
+  "run_id": "20261221T210902Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener MCP"],
+  "helpful": ["Applicant class table", "Lower court orders in the staged appendix", "CourtListener opinion text on proof of payment"],
+  "gaps": ["A substantive application filter would help isolate interim priors from cert denials."]
+}
