@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75520029",
+  "run_id": "20261221T013707Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "courtlistener MCP (search, get_endpoint_item, call_endpoint, read_document, search_document)",
+    "google_web_search",
+    "fedcourts validate"
+  ],
+  "helpful": [
+    "Full extracted plain_text of the 90-page Complaint and Civil Cover Sheet inside record/snapshots/2026-12-21.json",
+    "CourtListener MCP read_document access to RECAP briefs and ADR stipulations in the parallel N.D. Cal. Gemini case Gavalas v. Google LLC (5:26-cv-01849-EKL) and the Garcia v. Character Technologies opinion (785 F. Supp. 3d 1157)"
+  ],
+  "gaps": [
+    "CourtListener MCP 25/min shared burst limit briefly throttled a 5-call parallel batch (resolved immediately by reducing batch concurrency to 2-3 calls)"
+  ],
+  "notes": "Provisioned snapshot held clean, complete text for all filings on the docket, and CourtListener MCP confirmed no post-snapshot filings or judge assignment as of 2026-12-21."
+}

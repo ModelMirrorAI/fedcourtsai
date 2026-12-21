@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "The Supreme Court's first plenary interpretation of RLUIPA's land-use substantial-burden provision in the statute's 26-year history, resolving an entrenched nationwide split across federal circuits and state supreme courts with direct impact on municipal zoning and religious facilities nationwide.",
+  "big_case_score": 0.68,
+  "case_id": "scotus/73281619",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.165,
+        "Barrett": 0.13,
+        "Gorsuch": 0.135,
+        "Jackson": 0.055,
+        "Kagan": 0.075,
+        "Kavanaugh": 0.12,
+        "Roberts": 0.165,
+        "Sotomayor": 0.06,
+        "Thomas": 0.085,
+        "per-curiam": 0.01
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.18,
+        "Barrett": 0.125,
+        "Gorsuch": 0.28,
+        "Jackson": 0.31,
+        "Kagan": 0.085,
+        "Kavanaugh": 0.14,
+        "Roberts": 0.02,
+        "Sotomayor": 0.25,
+        "Thomas": 0.33
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.84
+    }
+  ],
+  "confidence": 0.78,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 16,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-17",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 2,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-17",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-20T05:27:10.229112Z",
+  "engine": "gemini",
+  "event_id": "evt-brief-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-17.json",
+  "judgment": "vacated",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.84,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+    "label": "proc-v30",
+    "pipeline_sha": "859504ba012d6174849e118676acdcd0cff2414c",
+    "stamped_at": "2026-12-20T05:27:10.229112Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261220T050205Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "Construing 42 U.S.C. \u00a7 2000cc(a)(1), \u00a7 2000cc-5(7)(B), and \u00a7 2000cc-3(g)'s broad-construction mandate in line with Holt v. Hobbs, 574 U.S. 352 (2015), the majority repudiates the Kentucky Supreme Court's four-factor substantial-burden framework\u2014specifically rejecting its requirements to weigh whether zoning enforcement was arbitrary or discriminatory, whether the claimant had constructive notice of pre-existing zoning restrictions ('self-imposed burden'), or whether the claimant faced extra delay and expense\u2014holding instead that prohibiting a sincere religious use of real property imposes a substantial burden unless local law leaves open a feasible alternative that equally serves the claimant's specific religious exercise, and declines to restrict \u00a7 2000cc(a) via Landor's Spending Clause clear-statement canon."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "Rather than adopting petitioner's sweeping categorical rule that any land-use restriction preventing a desired religious structure on a specific parcel is per se a substantial burden regardless of alternatives, the majority adopts an intermediate standard governing RLUIPA land-use claims nationwide that permits consideration of genuinely feasible, religiously equivalent alternative locations while leaving strict scrutiny under \u00a7 2000cc(a)(1)(A)-(B) and the effect of Park Hills' 2026 zoning-code revision to the Kentucky courts on remand."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "majority",
+      "writing": null
+    }
+  ]
+}

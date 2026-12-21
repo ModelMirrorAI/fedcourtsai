@@ -1,0 +1,38 @@
+{
+  "available": [],
+  "available_rule": null,
+  "day": "2026-12-21",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0",
+  "state": [
+    {
+      "case": "Legal Advocates for Safe Science and Technology v. OpenAI",
+      "case_number": "CGC-26-641187",
+      "category": "computer-access",
+      "court": "ca-super-sf",
+      "kind": "motion",
+      "motion": "dismiss",
+      "register_date": "2026-11-23"
+    },
+    {
+      "case": "OpenAI ChatGPT product cases (JCCP 5431)",
+      "case_number": "CJC-25-005431",
+      "category": "product-liability",
+      "court": "ca-super-sf",
+      "kind": "motion",
+      "motion": "dismiss",
+      "register_date": "2026-12-01"
+    },
+    {
+      "case": "Irreplaceable Education Fund v. Anthropic",
+      "case_number": "CGC-26-642922",
+      "category": "product-liability",
+      "court": "ca-super-sf",
+      "kind": "motion",
+      "motion": "preliminary-injunction",
+      "register_date": "2026-12-16"
+    }
+  ],
+  "state_rule": "ai-state-register-v1"
+}

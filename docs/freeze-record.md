@@ -28134,8 +28134,8 @@ freeze commit is recorded here.
   `vertexaisearch.cloud.google` host in a query slice, and it is left as it
   is.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_blinding.py -k "vendor or provider"` is green;
@@ -28299,8 +28299,8 @@ freeze commit is recorded here.
   reporter's copy reduced from markup. The header on such an opinion says
   so in the document itself.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_decision_below.py` is green;
@@ -28321,8 +28321,8 @@ freeze commit is recorded here.
   direction, later-moment interim cells their pool and merits cells their
   similar-question list, and pays five owed sentences; recorded
   2026-12-19.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`), to be tagged **`prereg/proc-v30`**. Registered under
+  `promotion/2026-12-20` (merge commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged
+  `2026-12-20T04:40:32Z`), to be tagged **`prereg/proc-v30`**. Registered under
   the merge-stamped rule, so its counting instant, its three bless moments
   and the six window edges it moves (three closes, three opens) are the
   carrying merge's committer time. The predict prompt is edited in the ways
@@ -28663,8 +28663,8 @@ freeze commit is recorded here.
   **The amendment debt.** None is added: the prompt names the file in the
   label that releases it.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-20` (merge
+  commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged `2026-12-20T04:40:32Z`).
 
   The runnable effect check once it is live:
   - on `main` once the promotion has merged, `uv run python -c "from
@@ -28684,8 +28684,8 @@ freeze commit is recorded here.
 - **The merits stage blocks carry the prior disturbed rate split on the court
   below and on the United States' side of the caption, as unranked reference
   lines; recorded 2026-12-19.** Carried to `main` by the promotion tagged
-  `<FILL: promotion tag>` (merge commit `<FILL: merge hash>`, merged
-  `<FILL: merged-at>`). A **reading-rule** registration, rule
+  `promotion/2026-12-20` (merge commit `cf78c31c4d7416b9adac14cf633575d0a8384b2d`, merged
+  `2026-12-20T04:40:32Z`). A **reading-rule** registration, rule
   `merits-cuts-v1`, that adds one reference figure to the paired figure of
   each merits stage block and one committed fit file. No predictor or
   evaluator digest, label, window or counting instant moves, no harness

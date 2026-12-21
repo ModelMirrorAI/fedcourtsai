@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73500251",
+  "run_id": "20261221T030948Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts paths", "fedcourts query", "statpack", "CourtListener MCP search and read_document", "fedcourts validate"],
+  "helpful": ["Both merits briefs", "CourtListener supplied the missing portion of the state opinion.", "The corpus coverage note explained the empty Howell result."],
+  "gaps": ["The committed vote tables lack lineup shape counts.", "Preserving the entire decision below first when capping a petition appendix would help."]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281009",
+  "run_id": "20261221T030948Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "metrics/statpack.md",
+    "courtlistener MCP (search, get_endpoint_item)",
+    "websearch MCP (web_search)"
+  ],
+  "helpful": [
+    "Provisioned sg-invited-brief.txt and post-CVSG supplemental-brief.txt were decisive for evaluating vehicle and state-law mootness risk.",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired cleanly with metrics/statpack.md CVSG and relist cuts.",
+    "Provisioned related/25-962.json Vide companion docket made cross-checking companion posture effortless."
+  ],
+  "gaps": [
+    "A statpack split of the paid CVSG cohort by the Solicitor General's bottom-line recommendation (grant/GVR vs. deny) would sharpen post-SG-brief anchoring."
+  ],
+  "notes": "All 10 document categories in documents.json were cleanly provisioned with non-empty text."
+}

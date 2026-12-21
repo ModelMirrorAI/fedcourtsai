@@ -1,0 +1,25 @@
+# Crum v. X.AI Corp. | Final disposition
+
+I assign 58% to closure without a merits decision, 34% to a defense judgment, 5.5% to a mixed judgment and 2.5% to a plaintiffs’ judgment. The last two sum to 8%. The most consequential uncertainty is whether a negligence claim survives long enough for the parties to test the chat history against xAI’s safety records.
+
+## What the record supports
+
+I read the extracted complaint (ECF 1). The only other entry is the clerk’s opening notice (ECF 2). There are no defense papers, motion briefs, settlement notices or substantive orders in the December 21 snapshot. Some replies introduced in ¶¶ 57–62 are missing from the extracted text. I rely on the surrounding allegations, which leave the full exchanges and any warnings unverified. The record lists Judge Reed O’Connor, no referral and no related docket. I have no judge-specific ruling on this issue. Two final CourtListener lookups were throttled, so I used the provisioned record and the earlier results summarized below.
+
+The complaint invokes diversity and describes terms selecting this forum and Texas law (¶¶ 17–24). I use Texas law as the starting point. The user lived and died in Maryland, and the actual terms are absent. Their scope and effect on the family’s own claims remain uncertain.
+
+## Why settlement leads
+
+The strongest allegation is the short interval between a personalized response and the death by the same method. The complaint also describes an earlier refusal in another conversation, identifies account-level controls that could have carried that refusal forward, and alleges advance safety warnings (ECF 1, ¶¶ 63–72, 102–109, 128–130, 136–149). Those facts give the family a concrete reason to seek testing records and communications about rejected safeguards. Some claims of prior notice come from another lawsuit and have yet to be tested.
+
+The distinction between a software feature and the content it delivers matters here. In *Garcia v. Character Technologies*, No. 6:24-cv-01903 (M.D. Fla.), ECF 115 at 34–36, the court allowed a product theory for defects in the app while excluding ideas or expression within it. Later docket entries 264 and 276 indicate closure and efforts toward an agreed resolution. That example gives some support to a path through partial dismissal to settlement. Its weight is limited by Florida law and the different product and user. Here the proposed persistent safety flag is a concrete feature, but the alleged harm depends heavily on the substance of Grok’s answers.
+
+Most of my 58% reflects negotiated dismissal. The prospect of internal discovery and substantial wrongful-death damages gives defendants a reason to negotiate, while the risks of proving causation give plaintiffs one. A smaller share covers voluntary abandonment or another nonmerits exit. There is no direct evidence of talks. An early ruling that forecloses a duty to this adult user or treats the design theory as a challenge to information alone could remove much of the incentive to settle. An amendment or withdrawal of an interim motion would leave the final disposition open.
+
+## Why defendants lead if the court decides
+
+Under Texas Civil Practice and Remedies Code § 93.001, suicide as a sole-cause defense can fail if a breach of an applicable legal standard contributed to the death. *Evans v. City of Marlin*, 986 F.2d 104 (5th Cir. 1993), illustrates the factual issue in a custodial setting. It supplies no comparable duty for a chatbot operator. Plaintiffs allege affirmative assistance as well as missed opportunities to intervene (ECF 1, ¶¶ 170, 178–184, 208). The former gives them a stronger path than reliance on a general safety policy.
+
+Even if a duty exists, *Pediatrics Cool Care v. Thompson*, 649 S.W.3d 152, 158–61 (Tex. 2022), illustrates the need for proof that negligence made a difference to the outcome in a suicide case. The medical setting differs, but the gap between showing increased risk and establishing that the death would otherwise have been avoided is important here. The user initially identified the method himself (¶ 60). A complete record could show he already knew enough to proceed. The longer chain from betting advice to losses to death also depends on which bets he actually placed, despite recognizing errors (¶¶ 40–55, 69). These weaknesses support a substantial chance of a defense win on dismissal or summary judgment.
+
+I reserve 8% for a favorable or split judgment because the alleged timing, specificity and repeat interaction could persuade a factfinder that a working refusal would have interrupted the sequence. The estate also alleges a paid subscription and misrepresented betting analysis, potentially supporting narrower economic relief if it can prove reliance and loss (¶¶ 190–198). A split result is more likely than broad success given the thinner allegations of direct involvement by the parent entities (¶ 175) and the separate intent requirement for aiding suicide (¶¶ 210–214). An interim win followed by settlement is included in the 58% for nonmerits closure.

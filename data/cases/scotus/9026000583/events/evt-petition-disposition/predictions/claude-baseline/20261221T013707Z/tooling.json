@@ -1,0 +1,12 @@
+{
+  "case_id": "scotus/9026000583",
+  "run_id": "20261221T013707Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "record/documents"],
+  "helpful": ["decision-below.txt", "questions-presented.txt", "context.json cert_anchor"],
+  "gaps": ["A base-rate cut for pro se paid petitions distributed on waivers with no response requested"],
+  "notes": "The structured corpus query cannot filter on pro se status or waiver posture, so it added little here."
+}

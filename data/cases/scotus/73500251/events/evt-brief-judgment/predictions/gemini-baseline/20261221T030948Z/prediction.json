@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Resolves a 5-1 state supreme court split governing indemnification clauses across hundreds of thousands of military divorce settlements, though confined to statutory veterans-benefits preemption.",
+  "big_case_score": 0.42,
+  "case_id": "scotus/73500251",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.08,
+        "Barrett": 0.15,
+        "Gorsuch": 0.11,
+        "Jackson": 0.06,
+        "Kagan": 0.12,
+        "Kavanaugh": 0.13,
+        "Roberts": 0.1,
+        "Sotomayor": 0.07,
+        "Thomas": 0.11,
+        "per-curiam": 0.07
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.18,
+        "Barrett": 0.12,
+        "Gorsuch": 0.23,
+        "Jackson": 0.33,
+        "Kagan": 0.08,
+        "Kavanaugh": 0.14,
+        "Roberts": 0.02,
+        "Sotomayor": 0.25,
+        "Thomas": 0.38
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.66
+    }
+  ],
+  "confidence": 0.58,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-15",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-15",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-21T04:03:36.974650Z",
+  "engine": "gemini",
+  "event_id": "evt-brief-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-15.json",
+  "judgment": "reversed",
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.66,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+    "label": "proc-v30",
+    "pipeline_sha": "a3896021f5f8f7e0b32d6098cdfee0b2488d6432",
+    "stamped_at": "2026-12-21T04:03:36.974650Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261221T030948Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that 10 U.S.C. \u00a7 1408(c)(1) and Howell v. Howell, 581 U.S. 214 (2017), preempt only state-imposed marital-property divisions (and non-consensual reimbursement orders circumventing them) of waived or disability retired pay, and under the background presumption of statutory waivability (United States v. Mezzanatto; Hunter v. United States) and \u00a7 1408(e)(6)'s savings clause do not bar enforcing a veteran's voluntary contractual promise to indemnify a former spouse from unencumbered funds."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The holding is narrow and confined to threshold USFSPA preemption under 10 U.S.C. \u00a7 1408, leaving open for remand both state-law contract-formation and decree-interpretation defenses to the July 2016 order and federal anti-assignment and anti-attachment limits on reaching Title 38 VA disability payments or imposing a constructive trust under 38 U.S.C. \u00a7 5301(a)."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": "concurrence"
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "dissent",
+      "writing": "none"
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": "none"
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": "majority"
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": "dissent"
+    }
+  ]
+}

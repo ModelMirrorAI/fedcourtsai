@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "txnd/75533665",
+  "run_id": "20261221T013707Z",
+  "role": "predictor",
+  "actor_id": "gemini-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tool_manifest": [
+    "courtlistener"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Full 48-page Complaint plain_text in the provisioned snapshot",
+    "CourtListener MCP read_document for Garcia v. Character Technologies, Dugger v. Arredondo, and Rodriguez v. Academy",
+    "CourtListener MCP RECAP search confirming October 2026 voluntary dismissal with prejudice in Garcia v. Character Technologies"
+  ],
+  "gaps": [
+    "Operative Grok Consumer Terms of Service text is summarized in the Complaint rather than attached as an exhibit",
+    "Shared CourtListener MCP 300/hour rate limit tripped on the 23rd call when checking Entry 1 of X.AI LLC v. St Clair"
+  ],
+  "notes": "Provisioned snapshot held clean extracted text for the full Complaint (Entry 1). CourtListener MCP worked smoothly for the core legal and parallel-docket lookups before hitting the shared 300/hour ceiling at the end of retrieval."
+}
