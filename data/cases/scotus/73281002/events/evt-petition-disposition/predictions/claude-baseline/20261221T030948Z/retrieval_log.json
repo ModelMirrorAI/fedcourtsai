@@ -1,0 +1,175 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "8211a66df71dc476",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:01.684Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "0df156f14c068e76",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/73281002; find . -type f | head -100; cat record/context.json | head -c 6000",
+      "result_capture": "captured",
+      "result_digest": "15d78c4153a338f1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:02.570Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ff82c94b1e98fbdf",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/73281002; cat events/evt-petition-disposition/event.yaml; cat summaries/2026-12-13.md; python3 -I -c \"\nimport json\nd=json.load(open('record/snapshots/2026-12-21.json'))\nprint(d.keys())\nfor k,v in d.items():\n    if k not in('docket_entries','entries','proceedings','parties'): print(k, str(v)[:400])\nfor key in ('docket_entries','entries','proceedings'):\n    for e in d.get(key,[]) or []: print(str(e)[:400])\n\"; cat record/documents/docum",
+      "result_capture": "captured",
+      "result_digest": "e5ea6fb91ea22553",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:06.751Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "4398720ede2705d7",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/schemas/prediction.schema.json\"}",
+      "result_capture": "captured",
+      "result_digest": "45ef60031ddb8856",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:07.205Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f02c663a911a33f3",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/73281002; python3 -I -c \"\nimport json\nfor f in ('record/snapshots/2026-12-21.json','record/related/25-967.json'):\n    d=json.load(open(f))\n    print('=====',f,d.get('CaseNumber'),d.get('PetitionerTitle'),d.get('Links'))\n    for e in d['ProceedingsandOrder']: print(e['Date'],'|',e['Text'][:330])\n\"; wc -c record/documents/*; head -c 7000 record/documents/sg-invited-brief.txt",
+      "result_capture": "captured",
+      "result_digest": "491d3b8f115e4f2a",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:10.626Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a24d7e5af05fd0ca",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/73281002/record/documents; cat party-letter.txt; python3 -I -c \"\nt=open('sg-invited-brief.txt').read()\ni=t.rfind('excellent vehicle'); print(t[i-6000:i+6000])\n\"; head -c 14000 supplemental-brief.txt",
+      "result_capture": "captured",
+      "result_digest": "795ee7d500e23fd7",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:16.532Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "bf6a3241b03da2f9",
+      "query": "Baxter v. Philadelphia Board of Elections Pennsylvania Supreme Court date requirement decision Free and Equal Elections Clause",
+      "result_capture": "captured",
+      "result_digest": "d9afd60c783f7fa5",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:19.356Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "459f4909466545f4",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; grep -n -i -A14 \"by CVSG status (paid scored segment)\" metrics/statpack.md | head -40; grep -n -i -A14 \"by relist count (paid scored segment)\" metrics/statpack.md | head -30; uv run fedcourts query --help 2>&1 | head -50",
+      "result_capture": "captured",
+      "result_digest": "9d173cd7f20faeda",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:20.800Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "8aec63f89e79752e",
+      "query": "Pennsylvania Supreme Court Baxter mail ballot date requirement ruling 2026",
+      "result_capture": "captured",
+      "result_digest": "e826d421a5f2fc4f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:27.240Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "7317e92a51f3151e",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --disposition granted --era modern 2>&1 | cut -c1-300 | head -12; uv run fedcourts query --help 2>&1 | grep -E \"^\\S*.*--[a-z-]+\" | cut -c1-80 | head -30; python3 -I -c \"\nt=open('data/cases/scotus/73281002/record/documents/supplemental-brief.txt').read()\ni=t.find('=== Supplemental brief of petitioners'); print(t[i:i+200]); j=t.find('Baxter',i); \nimport re\nfor m in list(re.finditer('Baxter',t[i:]))[:6]: print('...'",
+      "result_capture": "captured",
+      "result_digest": "e60e1a10ebc8dddd",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:30.081Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b39f9e7707a1ef3c",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --disposition granted --era 2020s 2>&1 | cut -c1-260 | head -8; uv run fedcourts query --docket-number 25-967 2>&1 | cut -c1-500 | head -5",
+      "result_capture": "captured",
+      "result_digest": "15ba7d611f8fcf39",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:25:44.138Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "149d81695433b9e2",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/73281002/events/evt-petition-disposition/predictions/claude-baseline/20261221T030948Z; mkdir -p $D; cd $D\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/73281002\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261221T030948Z\",\n  \"created_at\": \"2026-12-21T03:30:00Z\",\n  \"input_snapshot\": \"2026-12",
+      "result_capture": "captured",
+      "result_digest": "3f0b545943687fd1",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-21T03:26:33.019Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/73281002",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 1,
+    "queries_ok": 1
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261221T030948Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": null
+}

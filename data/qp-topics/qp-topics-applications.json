@@ -2,12 +2,12 @@
   "agreement": {
     "floor": 0.3817427385892116,
     "gate_passed": true,
-    "overall_agree": 232,
+    "overall_agree": 224,
     "overall_n": 241,
-    "overall_rate": 0.9626556016597511,
+    "overall_rate": 0.9294605809128631,
     "per_label": [
       {
-        "agree": 8,
+        "agree": 9,
         "label": "administrative-law-and-benefit-programs",
         "n": 9,
         "rate": null
@@ -19,10 +19,10 @@
         "rate": null
       },
       {
-        "agree": 23,
+        "agree": 21,
         "label": "civil-procedure",
         "n": 24,
-        "rate": 0.9583333333333334
+        "rate": 0.875
       },
       {
         "agree": 6,
@@ -31,10 +31,10 @@
         "rate": null
       },
       {
-        "agree": 24,
+        "agree": 16,
         "label": "criminal-law",
         "n": 24,
-        "rate": 1.0
+        "rate": 0.6666666666666666
       },
       {
         "agree": 13,
@@ -91,10 +91,10 @@
         "rate": null
       },
       {
-        "agree": 86,
+        "agree": 87,
         "label": "unclassifiable",
         "n": 92,
-        "rate": 0.9347826086956522
+        "rate": 0.9456521739130435
       }
     ],
     "triangle": [
@@ -111,21 +111,21 @@
       {
         "counts": [
           0,
-          24,
+          16,
           0
         ],
         "n": 24,
-        "other": 0,
+        "other": 8,
         "reference": "criminal-law"
       },
       {
         "counts": [
           0,
           0,
-          23
+          21
         ],
         "n": 24,
-        "other": 1,
+        "other": 3,
         "reference": "civil-procedure"
       }
     ],
@@ -311,9 +311,29 @@
       "policy_published": 3,
       "published": 6,
       "superseded": 0
+    },
+    {
+      "agree": 224,
+      "batch": 10,
+      "disagreements": 1,
+      "fired": 2,
+      "floor": 0.3817427385892116,
+      "frame_rows": 2265,
+      "labeler": "claude-code/claude-opus-5-5",
+      "labeler_rows": 5,
+      "measured": 246,
+      "n": 241,
+      "policy_agree": null,
+      "policy_gate_passed": null,
+      "policy_gate_rule": null,
+      "policy_n": null,
+      "policy_prompt_sha256": null,
+      "policy_published": null,
+      "published": 5,
+      "superseded": 0
     }
   ],
-  "cases": 2260,
+  "cases": 2265,
   "entries": [
     {
       "batch": 2,
@@ -29694,6 +29714,71 @@
       "secondary": null,
       "source": "labeler",
       "vehicle": false
+    },
+    {
+      "batch": 10,
+      "case_id": "scotus/9526000855",
+      "docket_number": "26A855",
+      "input_kind": "docket-only",
+      "label": "unclassifiable",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 10,
+      "case_id": "scotus/9526000857",
+      "docket_number": "26A857",
+      "input_kind": "application-text",
+      "label": "constitutional-rights",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 10,
+      "case_id": "scotus/9526000859",
+      "docket_number": "26A859",
+      "input_kind": "application-text",
+      "label": "civil-procedure",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 10,
+      "case_id": "scotus/9526000861",
+      "docket_number": "26A861",
+      "input_kind": "application-text",
+      "label": "constitutional-rights",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
+    },
+    {
+      "batch": 10,
+      "case_id": "scotus/9526000873",
+      "docket_number": "26A873",
+      "input_kind": "docket-only",
+      "label": "unclassifiable",
+      "policy_area": null,
+      "policy_batch": null,
+      "policy_source": null,
+      "secondary": null,
+      "source": "labeler",
+      "vehicle": false
     }
   ],
   "extract_rule": "application-extract-v1",
@@ -29787,9 +29872,9 @@
   },
   "schema_version": "1.0",
   "shadow": {
-    "disagreements": 2,
+    "disagreements": 1,
     "fired": 2,
-    "texts": 247
+    "texts": 246
   },
   "vocabulary": "qp-topic-v1"
 }

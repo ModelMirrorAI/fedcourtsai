@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281002",
+  "run_id": "20261221T030948Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_websearch_web_search"
+  ],
+  "helpful": [
+    "Provisioned sg-invited-brief.txt, supplemental-brief.txt, brief-in-support.txt, decision-below.txt, and related/25-967.json gave complete visibility into post-CVSG briefing and companion-docket posture.",
+    "Frozen cert_anchor and cert_amicus_line in context.json alongside metrics/statpack.md made baseline anchoring exact.",
+    "fedcourts query over 2020s SCOTUS granted/denied rows surfaced recent post-CVSG relist trajectories (e.g. 24-1068, 24-889, 25-944), and web_search surfaced companion No. 25-967's Dec. 16, 2026 supplemental brief."
+  ],
+  "gaps": [
+    "A --has-cvsg filter on fedcourts query would allow direct querying of historical CVSG cohorts without scanning broader --disposition slices.",
+    "Staging post-CVSG supplemental briefs filed on a Vide companion docket (such as Pennsylvania's Dec. 16, 2026 supplemental brief in No. 25-967) alongside related/25-967.json would save a web lookup."
+  ],
+  "notes": "All provisioned documents extracted cleanly with zero OCR or empty-text issues; Baxter v. Philadelphia Board of Elections (Pa. Nos. 1 & 2 EAP 2025) was verified as still pending as of 2026-12-21."
+}

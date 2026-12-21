@@ -1,0 +1,17 @@
+# Predicted Court Trajectory and Reasoning
+
+## Conference Trajectory, Relists, and CVSG
+
+The petition sits at a single distribution (distributed December 16, 2026, for the Conference of January 8, 2027) and has never been relisted. All five corporate respondents waived their right to respond, and no call for a response preceded distribution. The Court will deny the petition outright on the regular order list following the January 8, 2027 Conference, with **zero further distributions or relists** (`P(relist-increment) = 0.01`).
+
+The Court **will not call for the views of the Solicitor General** (`P(cvsg-increment) = 0.0005`). Although the underlying *pro se* complaint asserted claims under a federal statute (the Electronic Communications Privacy Act, 18 U.S.C. § 2511) and invoked the Federal Rules of Civil Procedure, no federal agency program, treaty, or regulatory interest is implicated by the dismissal of a private civil complaint under *Bell v. Hood*, 327 U.S. 678 (1946).
+
+## Question Selection and Summary-Disposition Route (Conditional on Grant)
+
+If the Court were to grant review at all, it would **leave Question Presented 1 behind entirely and take only a narrowed version of Question Presented 2**: whether a federal district court that dismisses an action for lack of subject-matter jurisdiction under Rule 12(b)(1) retains collateral authority under *Willy v. Coastal Corp.*, 503 U.S. 131 (1992), to adjudicate a pending Rule 11 or inherent-authority sanctions motion rather than being jurisdictionally "powerless to continue." Question Presented 1—which attempts to frame a *Bell v. Hood* insubstantiality dismissal of fantastical surveillance and mind-reading allegations as a circuit split over network-layer versus application-layer packet interception under the Wiretap Act—was never passed upon below and presents an unviable factual record.
+
+**Conditional on a grant, summary disposition is substantially likelier than plenary review** (`P(summary-disposition-route | grant) = 0.75`). The Court would not set a *pro se* civil action resting on implausible mass-surveillance and government mind-reading allegations down for full merits briefing and oral argument. In the remote event the Court intervened—after first requesting a response from respondent The Walt Disney Company—it would do so via a narrow **grant, vacate, and remand (GVR)** (or brief *per curiam* vacatur) limited to Footnote 4 of the Eleventh Circuit's opinion, remanding for consideration in light of *Willy v. Coastal Corp.*, 503 U.S. 131, 137–38 (1992), and *Cooter & Gell v. Hartmarx Corp.*, 496 U.S. 384, 395–96 (1990), so that the denial of sanctions rests on lack of merit or discretion rather than an absence of jurisdictional power.
+
+## Separate Writings on Denial
+
+Upon denial of certiorari, **no Justice will file a dissent from denial or a statement respecting the denial** (`P(dissent-from-denial | deny) = 0.002`). While individual Justices (most plausibly Justice Thomas or Justice Gorsuch) occasionally write separately on jurisdictional or procedural overstatements in lower-court opinions, Footnote 4's loose reliance on *University of South Alabama v. American Tobacco Co.*, 168 F.3d 405, 410 (11th Cir. 1999), creates at most an intra-circuit tension with binding Eleventh Circuit precedent in *Hyde v. Irish*, 962 F.3d 1306, 1309–10 (11th Cir. 2020), and arises in a *Bell v. Hood* dismissal that no Justice will treat as an appropriate vehicle for separate commentary.

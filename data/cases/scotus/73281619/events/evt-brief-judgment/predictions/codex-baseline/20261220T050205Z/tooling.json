@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73281619",
+  "run_id": "20261220T050205Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack", "CourtListener search", "CourtListener read_document", "websearch (attempted)"],
+  "helpful": ["Staged federal amicus brief", "Kentucky briefs excerpted in the cert reply", "CourtListener opinion text"],
+  "gaps": ["The statpack lacks lineup-shape counts.", "Web search required interactive approval in a headless run.", "Site plan images would help evaluate alternative locations."]
+}

@@ -1,0 +1,25 @@
+# Predicted Court Action — *Pennsylvania v. Bette Eakin, et al.* (No. 25-967)
+
+## Disposition and Conference Trajectory
+
+The Court will **deny** the petition for a writ of certiorari (together with `Vide` companion No. 25-962, *Republican National Committee, et al. v. Bette Eakin, et al.*).
+
+The docket currently records **three distributions** (`distribution_count: 3`): the initial March 25, 2026 distribution for the April 17, 2026 conference (short-circuited by the April 1, 2026 call for a response), the June 9, 2026 distribution for the June 25, 2026 conference (which produced the June 29, 2026 CVSG order), and the December 16, 2026 post-CVSG distribution for the **January 8, 2027 conference**. The most likely procedural trajectory (64% probability; `relist-increment` = 0.36) is that the Court denies review directly out of the January 8, 2027 conference without a fourth distribution, following the Solicitor General's recommendation to deny certiorari on vehicle and state-law pendency grounds. There is a 36% chance of at least one further distribution beyond the three currently recorded — typically one or two January relists if four Justices consider granting plenary review over the Solicitor General's vehicle objections, if a Justice circulates a dissent from or statement respecting denial, or if the Court pauses briefly to check whether the Pennsylvania Supreme Court issues its long-pending state constitutional decision in *Baxter v. Philadelphia Board of Elections* (Nos. 1 & 2 EAP 2025).
+
+## Solicitor General Invitation (CVSG)
+
+The docket already records a CVSG order entered on June 29, 2026, and the United States filed its invited amicus brief on December 2, 2026. No further CVSG will issue (`cvsg-increment` = 0.0).
+
+## Question Presented and Vehicle Scope (If Granted)
+
+If the Court instead grants review, it will grant No. 25-967 alongside (or consolidated with) companion No. 25-962 and set the case for plenary briefing and oral argument rather than disposing of it summarily. On a plenary grant, the Court will take **Pennsylvania's single Question Presented as written** (or a closely aligned formulation tracking the Solicitor General's second reformulated question: what form of scrutiny applies under *Anderson*-*Burdick* to nondiscriminatory ballot-casting rules that impose only a minimal burden, and whether Pennsylvania's handwritten-date requirement violates the First and Fourteenth Amendments). The Court will **not** adopt the Solicitor General's first reformulated threshold question — whether *Anderson*-*Burdick* applies to nondiscriminatory time, place, or manner ballot-casting rules at all — because petitioners agreed below that *Anderson*-*Burdick* governed and Pennsylvania expressly declined to press that broader threshold question in its post-CVSG supplemental brief.
+
+If granted and decided on the merits, the Court would likely reverse the Third Circuit, holding that under *Burdick v. Takushi*, 504 U.S. 428 (1992), and *Crawford v. Marion County Election Board*, 553 U.S. 181 (2008), a nondiscriminatory requirement to handwrite a date when signing a mail-ballot declaration imposes at most a minimal burden that triggers deferential review satisfied by the Commonwealth's interests in solemnity, election administration, and fraud deterrence.
+
+## Summary Disposition Route (Conditional on Grant)
+
+Conditional on a grant, **plenary review is substantially more likely than a summary disposition** (83% plenary vs. 17% summary disposition; `summary-disposition-route` = 0.17). The Court is unlikely to GVR in light of *Center for Coalfield Justice v. Washington County Board of Elections*, 343 A.3d 1178 (Pa. 2025), because that decision issued before the Third Circuit denied rehearing en banc (where the en banc dissents specifically raised it) and addresses procedural notice of ballot rejection rather than curing undated ballots. A summary GVR would primarily materialize only if the Pennsylvania Supreme Court decides *Baxter* while the petitions remain pending and invalidates the date requirement on state constitutional grounds, prompting a *Munsingwear* or intervening-state-law vacatur and remand.
+
+## Separate Writings on the Certiorari Order
+
+Conditional on denial, the modal outcome (78%) is an unsigned denial order with no separate opinions, but there is a meaningfully elevated **22% probability** (`dissent-from-denial` = 0.22) that at least one Justice authors a dissent from denial or statement respecting denial. If a separate writing accompanies denial, **Justice Alito** (Circuit Justice for the Third Circuit and author of the stay dissent on this same statutory requirement in *Ritter v. Migliori*, 142 S. Ct. 1824 (2022)) or **Justice Thomas** (joined by Justices Alito and/or Gorsuch) is the likeliest author of a dissent criticizing the Third Circuit's invalidation of a state election statute under *Anderson*-*Burdick*, with a smaller chance of a brief statement by **Justice Kavanaugh** noting that denial turns on the pending state constitutional litigation in *Baxter* rather than endorsement of the Third Circuit's constitutional reasoning.
