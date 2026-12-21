@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "cand/75520029",
+  "run_id": "20261221T013707Z",
+  "role": "predictor",
+  "actor_id": "codex-trial",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": ["fedcourts paths", "Python snapshot inspection", "CourtListener MCP search, call_endpoint and read_document", "fedcourts validate"],
+  "helpful": ["Searchable complaint text", "Docket entries and orders in comparable litigation"],
+  "gaps": ["No judge identified in the intake record", "Gavalas ECF 48 unavailable in RECAP", "One RECAP search was rate limited"]
+}
