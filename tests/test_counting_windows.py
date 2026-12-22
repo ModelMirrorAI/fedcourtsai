@@ -766,12 +766,43 @@ def test_proc_v30_closes_every_predictor_window_and_opens_one_for_each() -> None
         assert closed.digest == digest
         assert closed.closes is not None and closed.closes.at == v30
         opened = by_label[("proc-v30", predictor)]
+        assert opened.digest == PROC_V30_PREDICTOR_DIGESTS[predictor] != closed.digest
+        assert opened.opens.at == v30
+
+
+PROC_V30_PREDICTOR_DIGESTS = {
+    "claude-baseline": "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
+    "codex-baseline": "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
+    "gemini-baseline": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+}
+
+
+def test_proc_v31_closes_every_predictor_window_and_opens_one_for_each() -> None:
+    """proc-v31's registry shape, as the freeze record's proc-v31 entry registers it.
+
+    proc-v31 tells a predict cell that the CourtListener server is connected
+    and asks it to check its reasoning for an unread authority, and moves the
+    web search sidecar's pinned library, so all three SCOTUS predictor digests
+    move (the judges' move too, and a judge has no window). Each predictor's
+    proc-v30 window closes at the proc-v31 instant and a proc-v31 window opens
+    there for each live digest. Pending rows compare by their null instants
+    until the merge stamps them.
+    """
+    v31 = _label_since("proc-v31")
+    live = _live_predictor_digests()
+    rows = process_version._REGISTRY.windows
+    by_label = {(w.label, w.predictor_id): w for w in rows}
+    for predictor, digest in PROC_V30_PREDICTOR_DIGESTS.items():
+        closed = by_label[("proc-v30", predictor)]
+        assert closed.digest == digest
+        assert closed.closes is not None and closed.closes.at == v31
+        opened = by_label[("proc-v31", predictor)]
         assert opened.digest == live[predictor] != closed.digest
-        assert opened.opens.at == v30 and opened.closes is None
-    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 61
+        assert opened.opens.at == v31 and opened.closes is None
+    assert len([w for w in rows if process_version.label_ordinal(w.label) is not None]) == 64
     # The rest are a prediction slice's: three under its first label and one
     # under its second.
-    assert len(rows) == 65
+    assert len(rows) == 68
 
 
 AI_WATCHLIST_V1_PREDICTOR_DIGESTS = {

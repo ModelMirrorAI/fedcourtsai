@@ -28844,3 +28844,127 @@ freeze commit is recorded here.
     select(.key | startswith("merits@")) | [.key, .value.paired.events,
     .value.paired.merits_cuts]' metrics/leaderboard.json` prints each merits
     block's paired event count and its lines.
+
+- **`proc-v31`, the predict prompt says the CourtListener server is
+  connected and asks a cell to check its reasoning for an authority it has
+  not read, and the web search sidecar's library moves; recorded
+  2026-12-22.** Registered pending under the merge-stamped rule, so its
+  counting instant, its six bless moments and the six window edges it moves
+  (three closes, three opens) are the carrying merge's committer time. No
+  committed prediction or grading is re-stamped, no window is revoked, and
+  no scored value is recomputed.
+
+  **Why.** `uv run fedcourts tool-reach --days 14` at `origin/main`
+  `6efc27ea1` (run ids 2026-12-09 to 2026-12-22, every cell under `proc-v26`
+  or a later label) counted a CourtListener call in 4 of 52
+  `claude-baseline` cells, against 52 of 52 for `codex-baseline` and 52 of
+  52 for `gemini-baseline` on the same prompt, and 0 of 97 for
+  `claude-baseline` in the 14 days before. All 52 `claude-baseline`
+  `retrieval.md` files of that window name the server, 48 to say no call
+  was made, and none reports it missing or failing; the four cells that
+  called it got answers. So the cells know the server is there and choose
+  not to use it. The maintainer chose on 2026-12-22 to try a somewhat
+  stronger wording, on the terms that the prompt makes it apparent the
+  server can be reached and that not calling it stays the model's choice.
+
+  **What changes.**
+  - *The retrieval paragraph of `.github/prompts/predict.md`.* After the
+    sentence that the server's tools are in the tool list it now says: "It
+    is connected and ready in this cell: a call needs no set-up and no
+    credential from you, so take it to be working unless a call of your own
+    errors." After the sentence that a forecast resting on an opinion or a
+    lower-court record should rest on a reading of it, it now says: "So
+    before you settle your number, look through your reasoning for a
+    precedent, a decision below or a claimed split it leans on that you
+    have not read, and read it there. Whether to call is your judgment, and
+    a cell whose record answers every such question needs no call; where
+    you make none, say in `retrieval.md`, in a line, why none was needed."
+    The `retrieval.md` item under *Outputs* points to that line. No call is
+    required of a cell. The replay and forward rules, the no-REST-fallback
+    rule and the retrieval budget are not edited, and neither are the trial
+    prompts or the evaluate prompt.
+  - *The pinned library.* `fastmcp==4.2.7` becomes `fastmcp==4.2.9` in the
+    lockfile's `sidecar` group and in the `websearch` entry of
+    `config/predictors.yaml` and `config/evaluators.yaml`. The server's code
+    and its one tool are unchanged; the sidecar under 4.2.9 has not been
+    executed and is owed to the promotion gate's `mcp-sidecar` and engine
+    smoke legs. The maintainer chose on 2026-12-09 to carry a move of this
+    library in the next label that moved the SCOTUS digests rather than in
+    a label of its own.
+
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v31` was run on 2026-12-22 over `staging` at `b5b4dd4dc` with the
+  branch's edits, with `proc-v30` stamped. Six digests move: the three
+  predictors' for the prompt and the pin, the three judges' for the pin
+  alone.
+
+  | Predictor | Closes at this label's instant | Opens |
+  | --- | --- | --- |
+  | `claude-baseline` | `proc-v30`, `sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14` | `sha256:2507d6735001cb0e30d7edfc52e8ccf8c141d26675aaa292ecde410e74901ab5` |
+  | `codex-baseline` | `proc-v30`, `sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0` | `sha256:c3985e52dd29b8740716c9fdf4973b50a94b41a72618d2c63f3f6017e18c70c1` |
+  | `gemini-baseline` | `proc-v30`, `sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963` | `sha256:f70b2390837c47d35d106c0e3e0118a527d7675c07a53933a04ce6fa20659b5f` |
+
+  | Judge | Blessed under `proc-v28` | Blessed under this label |
+  | --- | --- | --- |
+  | `claude-judge` | `sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6` | `sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c` |
+  | `codex-judge` | `sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305` | `sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e` |
+  | `gemini-judge` | `sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031` | `sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42` |
+
+  The AI-watchlist slice's rows are not touched. Earlier windows keep the
+  closes earlier labels gave them, and the registry holds 68 windows where
+  it held 65, four of them the `ai-watchlist` slice's.
+
+  **What was made under the retiring digests.** At `origin/main`
+  `f5b2530e8` (`2026-12-22T21:07:55Z`), 8 committed files under
+  `data/cases` name each of the three `proc-v30` predictor digests, and 45,
+  45 and 48 name the `claude-judge`, `codex-judge` and `gemini-judge`
+  digests blessed under `proc-v28`. Cells made under the three predictor
+  digests between that read and this label's instant count in the windows
+  that close here, which will be short ones: a figure from a `proc-v30`
+  window says how few cells it holds.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the six new
+  digests, and **6242** files there carry a `process_version` stamp.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v30 --successor proc-v31` is run once the carrying merge has stamped
+  the registry, and a dated follow-up entry quotes it before any figure from
+  a window closing here is quoted outside the committed board.
+
+  **Unchanged.** The models, the tool manifest but for the library's
+  version, the evaluate prompt, the claim sets, the salience scorer, every
+  moment's trigger and membership, and the statpack.
+
+  **Pre-registered.** The one expectation is about tool use, not skill:
+  the share of `claude-baseline` cells that call the CourtListener server
+  may rise. No direction of skill movement is predicted for any predictor
+  at any stage, and a rise in calls is not evidence of a better forecast.
+  The tool-reach counts above are of calls, not of scored outcomes, and no
+  figure from a window closing here informed the edit. All three
+  predictors read the edited paragraph, so a movement in a `proc-v31`
+  window is not Claude's alone to explain, and the wording and the library
+  move land in one label, so it is not split between them. An event open
+  at the instant keeps the forecast it has: the closing windows are not
+  revoked, nothing is re-owed and no re-prediction is declared, so the
+  `proc-v31` windows hold the events earlier windows did not reach and
+  later moments of events they did, a selected population. A figure pooled
+  across the instant names it.
+
+  **The runnable effect check once it is live:**
+  - on `main`, `uv run python -c "from fedcourtsai.process_version import
+    CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v31`, and `uv run
+    fedcourts process-digest --all` prints the six digests in the tables
+    above;
+  - on the first predict run's collect PR after the merge, each baseline
+    predictor's `retrieval_log.json` lists `websearch=fastmcp==4.2.9` in
+    `mcp_servers`;
+  - fourteen days of runs later, `uv run fedcourts tool-reach --days 14` on
+    `main`: quote the `courtlistener` count over cells for the three
+    baseline predictors. For `claude-baseline`, a share above the 4 of 52
+    read here says the wording moved it; a share at or below it over 30 or
+    more cells says it did not, and is reported as the model's choice with
+    no further wording owed; under 30 cells is thin and is read again a
+    week later. Over the same cells, count the `claude-baseline`
+    `retrieval.md` files with no CourtListener call that give the line
+    saying why.
