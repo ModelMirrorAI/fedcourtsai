@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000775",
+  "run_id": "20261222T141735Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json", "CourtListener MCP search and read_document", "websearch MCP (cancelled)"],
+  "helpful": ["Frozen arrival rate", "Appendix with the district court’s description of the original claim", "CourtListener opinions for testing the claimed custody conflict"],
+  "gaps": ["The web search required interactive approval unavailable in this headless run."],
+  "notes": "The corpus confirmed the route in McKesson. The CourtListener opinion provided the reasons for certification."
+}

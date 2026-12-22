@@ -1,0 +1,31 @@
+# Why I put any grant at 1%
+
+The strongest point for review is that deciding whether probable cause exists is different from choosing whether to act once it exists. Correcting that part of the Eighth Circuit’s reasoning would still leave a substantial obstacle to the family’s federal claim. The panel separately explained why even a mandatory arrest rule need not give the protected person a property interest in enforcement.
+
+## Starting point
+
+This is a paid private petition at arrival. In the 2026-12-22 snapshot the Court docketed the December 17 petition on December 21 after a time extension. A response is due January 20, 2027. There is no opposition in this record, so I have only petitioners’ presentation of the arguments at this stage. The extension carries no weight. I matched the published June 24 opinion in `decision-below.txt` and the number in `lower-court-docket.txt` to Appendix A, No. 25-1287. Appendix D, 66a, confirms denial of panel and en banc rehearing on July 20 without a recorded dissent.
+
+The frozen sal-v10 baseline in `context.json` is **657 grants including vacaturs out of 12,675 resolved private petitions (5.18%)**. That pools the reached counts in the statpack for OT2017–25. For comparison, those Terms had 913/13,557 paid grants and 360/30,735 among those filing without paying. The modern docket overall has 1,297/45,628 grants including vacaturs. The Eighth Circuit has about 2.6% across fee classes (n=2,203 resolved). I give the private arrival rate priority because it matches the petitioner and includes cases that later attract attention.
+
+No amicus brief appears yet. The frozen no-brief reference is 2.69% (n=10,350). The paid statpack shows 3.7% with zero briefs (n=11,311), 14.9% with one (n=1,175) and 22.5% with two or more (n=1,486). These counts run through disposition. Advocacy groups could still weigh in, so I give the current zero little weight. The reasons to go below both references come from the questions and the judgments.
+
+## How much turns on Iowa law?
+
+Question 1 and the petition at 6–12 make a credible distinction from *Town of Castle Rock v. Gonzales*, 545 U.S. 748, 759–62 & n.8 (2005). Iowa Code § 664A.6(1) lacks Colorado’s express warrant alternative, and § 4.1(30) generally makes “shall” obligatory. The permanent order itself directed immediate arrest on probable cause (App. 22a, 69a–71a). The related § 236.11 does provide alternatives if officers cannot make an arrest within 24 hours. *Schley v. Sioux County*, No. 22-2096, slip op. 10–11 (Iowa Ct. App. 2024), confirms warrantless arrest authority under § 664A.6. It leaves open the consequences of failing to exercise it.
+
+The panel also relied on competing duties, limited liability under Iowa law and the indirect nature of the benefit of arrest (App. 6a–8a). *Castle Rock*, 764–68, expressly doubts that even mandatory enforcement confers an individual entitlement or that such an entitlement qualifies as property. The Third Circuit reached a similar result despite Pennsylvania’s arrest command in *Burella v. City of Philadelphia*, 501 F.3d 134, 145–46 (2007). This makes a conflict over the federal result difficult to show.
+
+Petitioners expressly prefer a remand for certification (Pet. 12, 22). In *McKesson v. Doe*, 592 U.S. 1, 4–6 (2020), unsettled Louisiana tort liability was a prerequisite to the First Amendment problem. Here, Iowa’s answer could affect the separate statutory claim but still leave the federal dismissal intact. The family first sought certification after losing on dismissal, and the panel addressed the request in discussing a private cause of action (App. 8a n.4, 55a–56a). Those differences make the exceptional *McKesson* remedy unlikely. Its availability still accounts for just over half my small grant probability (56% conditional), since it would let the Court correct the sequence of decision without expanding constitutional liability.
+
+## The custody issue
+
+Question 2 has broad stakes, but petitioners acknowledge at 14 that the cited disagreement would not resolve this case. *Wyatt B. v. Kotek*, 146 F.4th 1267, 1275–78 (9th Cir. 2025), involved Oregon’s extensive control over wards living at home. In *Wooten v. Campbell*, 49 F.3d 696, 699–701 (11th Cir. 1995), the mother retained practical control and the agency largely supervised visitation. Even accepting a conflict there, Prichard was in neither kind of custody. The order restrained her assailant. *DeShaney*, 489 U.S. 189, 199–202 (1989), ties the duty to restraints on the victim’s ability to act for herself.
+
+There is also uncertainty about how squarely the theory was presented. The district court identified the claim as state-created danger and considered procedural due process in the alternative (App. 25a–30a). The panel found no affirmative increase in danger (App. 4a–5a). It did not expressly decide the full scope of special relationships. Much of the alleged favoritism appears in a proposed amendment the courts refused (Pet. 3–5, App. 12a–13a). The published decision, concrete arrest order and recurring harm leave a small chance of review, but the Court would have to reach beyond the dispute the lower courts analyzed to announce the broader duty.
+
+## Procedure and uncertainty
+
+From zero distributions the first one counts toward the increment. I assign 99.1% to that routine step, allowing for early termination. Of 13,972 resolved paid petitions, 10,431 ended with zero relists, 2,549 with one, 501 with two and 491 with three or more. That supports expecting no repeat conference. Only 167 of 13,972 drew an invitation to the Solicitor General. I put this case lower at 0.2% given the local police defendants and state-law focus. The record shows no linked merits case, and `same-question.json` has no matches at 0.5. A web search for a separate *Kotek* petition was unavailable, so I cannot rule out related litigation from the text match alone.
+
+I allow 1.3% for a noted dissent or statement conditional on denial. The repeated warnings and unexecuted warrant could draw attention from Justices Sotomayor or Jackson, but the absence of a square conflict or a separate opinion below gives little reason to expect a writing. A noted dissent can occur without an authored opinion.

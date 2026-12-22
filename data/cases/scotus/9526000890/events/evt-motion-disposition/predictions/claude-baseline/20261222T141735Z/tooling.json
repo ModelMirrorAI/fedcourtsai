@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000890",
+  "run_id": "20261222T141735Z",
+  "role": "predictor",
+  "actor_id": "claude-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "metrics/statpack.md", "metrics/statpack.json"],
+  "helpful": ["Applicant-class table in the interim section", "Per-Term finer counts in statpack.json"],
+  "gaps": ["No cut for self-represented applicants", "No base rate for renewal/referral of single-Justice denials", "--case-name unavailable for application dockets"],
+  "notes": "--era modern was rejected; the accepted era values were not obvious from the error."
+}

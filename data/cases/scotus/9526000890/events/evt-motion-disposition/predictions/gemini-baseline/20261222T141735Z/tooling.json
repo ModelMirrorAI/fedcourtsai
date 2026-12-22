@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000890",
+  "run_id": "20261222T141735Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search"
+  ],
+  "helpful": [
+    "Provisioned OCR application.txt included all five appended Arizona Supreme Court and Court of Appeals orders",
+    "statpack.md and statpack.json per-Term finer_* and applicant_cuts tables enabled exact OT2016-OT2025 base-rate pooling",
+    "fedcourts query --disposition granted --decided-before surfaced comparable OT2026 substantive interim grants"
+  ],
+  "gaps": [
+    "A dedicated --application-kind substantive filter on fedcourts query would let interim cells retrieve resolved stay/injunction applications directly without mixing in cert petitions"
+  ],
+  "notes": "Provisioned record and statpack base-rate slices were clean and well-aligned with the interim-v3 contract."
+}
