@@ -758,7 +758,6 @@ def test_proc_v30_closes_every_predictor_window_and_opens_one_for_each() -> None
     until the merge stamps them.
     """
     v30 = _label_since("proc-v30")
-    live = _live_predictor_digests()
     rows = process_version._REGISTRY.windows
     by_label = {(w.label, w.predictor_id): w for w in rows}
     for predictor, digest in PROC_V29_PREDICTOR_DIGESTS.items():
