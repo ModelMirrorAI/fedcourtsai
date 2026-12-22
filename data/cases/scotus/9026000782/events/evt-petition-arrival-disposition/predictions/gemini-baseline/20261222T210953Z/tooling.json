@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000782",
+  "run_id": "20261222T210953Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Provisioned petition.txt and appendix.txt with complete state-court orders and hearing transcripts",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json",
+    "CourtListener MCP opinion text for 2026 authorities (Mirabelli v. Bonta and International Partners for Ethical Care v. Ferguson)",
+    "fedcourts query --docket-number lookup for cited pending/prior SCOTUS dockets (25-840 and 20-618)"
+  ],
+  "gaps": [
+    "fedcourts query --merits-judgment does not cover emergency-docket per curiam opinions like Mirabelli v. Bonta (25A810), though CourtListener MCP filled the gap cleanly",
+    "Committed statpack does not yet publish a per-Term initial-distribution vs. pre-distribution Rule 46 dismissal hazard for arrival-moment relist-increment calibration"
+  ],
+  "notes": "Provisioned inputs and CourtListener MCP worked smoothly; reading the underlying Ninth Circuit opinion in No. 25-840 directly refuted petitioner's claim of companion-case overlap."
+}
