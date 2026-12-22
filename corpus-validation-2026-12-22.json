@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 21187,
+      "checked": 21193,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30809,
+      "checked": 30812,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 5532,
+      "checked": 5544,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2561,
+      "checked": 2567,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
