@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000890",
+  "run_id": "20261222T141735Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "data-quality",
+      "severity": "warning",
+      "event_id": "evt-motion-disposition",
+      "message": "The OCR text of the attached state emergency motion retains a contact detail for a self-represented filer near its opening. documents.json reports contact_scrubbed=false and one residual. Please review redaction of embedded filings. No contact detail was used or reproduced in the prediction."
+    }
+  ]
+}
