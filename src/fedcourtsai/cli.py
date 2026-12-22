@@ -22129,6 +22129,14 @@ def ai_follow_ons_command(
             help="How far back a follow-on docket's filing date may lie.",
         ),
     ] = ai_follow_ons.LOOKBACK_DAYS,
+    deadline_seconds: Annotated[
+        float,
+        typer.Option(
+            min=1.0,
+            help="Seconds of wall clock inside which the run may start a request; "
+            "past it the run stops and defers the rest.",
+        ),
+    ] = ai_follow_ons.DEADLINE_SECONDS,
     plan: Annotated[
         bool,
         typer.Option("--plan", help="Print the searches, sending no request."),
@@ -22163,8 +22171,12 @@ def ai_follow_ons_command(
     PR. No corpus, content-store, ledger or `data/` write, no RECAP Fetch
     purchase, no GitHub call. It spends one request per listed district docket
     and one per new circuit hit, from the `ai-candidates` lane's share, which
-    reserves one run a day, so it must not run on a day `ai-candidates` does;
-    `--plan` shows the searches first and needs no token. Exits 1 after
+    reserves one run a day, so it must not run on a day `ai-candidates` does.
+    The searches take at most the cap less a reserve kept for the reads, in an
+    order rotated that many dockets further each calendar week, and the run
+    starts no request after `--deadline-seconds`, so a list longer than the
+    cap or a slow upstream defers dockets to a later week's run. `--plan`
+    shows the searches in the week's order and needs no token. Exits 1 after
     printing the report when the credential was refused, the run stopped
     before any search answered, or no search answered.
     """
@@ -22201,7 +22213,12 @@ def ai_follow_ons_command(
         raise typer.Exit(code=2)
     with _client("ai-candidates") as client:
         report = ai_follow_ons.check(
-            client, watchlist, raised=raised_ids, max_requests=cap, lookback_days=lookback_days
+            client,
+            watchlist,
+            raised=raised_ids,
+            max_requests=cap,
+            lookback_days=lookback_days,
+            deadline_seconds=deadline_seconds,
         )
     typer.echo(report.model_dump_json(indent=2))
     for line in ai_follow_ons.summary_lines(report):

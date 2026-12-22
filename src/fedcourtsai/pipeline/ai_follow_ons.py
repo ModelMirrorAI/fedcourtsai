@@ -47,7 +47,8 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Iterable, Mapping
+import time
+from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, date, datetime, timedelta
 from typing import Any, Final, Literal
 
@@ -78,6 +79,15 @@ LOOKBACK_DAYS: Final = 45
 #: The most requests one run spends: the ``ai-candidates`` lane's share. The
 #: lane reserves one run a day, so the caller must not run both checks on one day.
 MAX_REQUESTS: Final = 40
+#: Requests of a run's cap kept back from the searches for reading new circuit
+#: hits, so a list longer than the cap still raises what its searches found.
+READ_RESERVE: Final = 5
+#: Seconds of wall clock inside which a run may start a request, so a slow
+#: upstream ends the run with its report written rather than at its caller's
+#: cap with none. A request started just inside it can still take the limiter's
+#: pacing wait (up to a minute) and a full retry cycle (four attempts at the
+#: request timeout, about two minutes), which is what a caller's cap must leave.
+DEADLINE_SECONDS: Final = 390.0
 #: Days without a successful refresh after which a listed docket is stale.
 STALE_AFTER_DAYS: Final = 7
 #: Days after which a stored check is too old to stand for today: the corpus
@@ -198,6 +208,29 @@ def searched_dockets(watchlist: AiWatchlist) -> list[ListedDocket]:
     ]
 
 
+def search_share(max_requests: int) -> int:
+    """The most searches a run capped at ``max_requests`` makes; the rest is kept for reads."""
+    return max_requests - min(READ_RESERVE, max_requests // 8)
+
+
+def search_order(dockets: list[ListedDocket], *, max_requests: int, on: date) -> list[ListedDocket]:
+    """The searched dockets in the order a run on ``on`` takes them.
+
+    The list is rotated one :func:`search_share` further each calendar week
+    (Sunday to Saturday), whatever the last run reached, so no tail of a list
+    longer than the share is skipped every week. While the list is no longer
+    than twice the share and each week's run makes its full share of searches,
+    every docket is searched at least every second week, well inside the
+    lookback window. A run stopped earlier leaves dockets for a later week, and
+    a run in the same calendar week, or one under another cap, takes the order
+    its own week and cap give.
+    """
+    if not dockets:
+        return []
+    start = (on.toordinal() // 7 * search_share(max_requests)) % len(dockets)
+    return dockets[start:] + dockets[:start]
+
+
 class FollowOn(BaseModel):
     """One circuit or panel docket that follows a listed case and is not yet listed."""
 
@@ -254,6 +287,13 @@ class FollowOnReport(BaseModel):
 
 class _RunCapReached(Exception):
     """The next request would pass the run's request cap."""
+
+
+class _TimeBudgetSpent(_RunCapReached):
+    """The run's wall-clock budget ran out before the next request.
+
+    A wall of the run's own, like its request cap, and handled wherever that is.
+    """
 
 
 def _stop_reason(exc: Exception) -> str | None:
@@ -327,7 +367,11 @@ def read_origin(payload: Mapping[str, Any], listed: ListedDocket) -> Origin | No
     return "confirmed"
 
 
-def _spend(report: FollowOnReport) -> None:
+def _spend(report: FollowOnReport, out_of_time: Callable[[], bool]) -> None:
+    if report.stopped is not None:
+        raise _RunCapReached(report.stopped)
+    if out_of_time():
+        raise _TimeBudgetSpent("time budget spent before the next request")
     if report.requests >= report.max_requests:
         raise _RunCapReached(f"run cap of {report.max_requests} requests reached")
     report.requests += 1
@@ -377,7 +421,12 @@ def _follow_on(hit: _Hit, listed: ListedDocket, relation: Relation, origin: Orig
     )
 
 
-def _judge(client: CourtListenerClient, report: FollowOnReport, hit: _Hit) -> FollowOn | None:
+def _judge(
+    client: CourtListenerClient,
+    report: FollowOnReport,
+    hit: _Hit,
+    out_of_time: Callable[[], bool],
+) -> FollowOn | None:
     """One new hit's verdict: a panel docket by its number, a circuit docket by one read.
 
     The docket is compared with every listed docket it surfaced under, so one
@@ -392,7 +441,7 @@ def _judge(client: CourtListenerClient, report: FollowOnReport, hit: _Hit) -> Fo
     if not reviewable:
         report.other_origin += 1
         return None
-    _spend(report)
+    _spend(report, out_of_time)
     payload = client.get_docket(hit.docket_id)
     verdicts = [(read_origin(payload, listed), listed) for listed in reviewable]
     for wanted in ("confirmed", "unrecorded"):
@@ -404,16 +453,21 @@ def _judge(client: CourtListenerClient, report: FollowOnReport, hit: _Hit) -> Fo
 
 
 def _search_all(
-    client: CourtListenerClient, report: FollowOnReport, watchlist: AiWatchlist, filed_after: date
+    client: CourtListenerClient,
+    report: FollowOnReport,
+    dockets: list[ListedDocket],
+    filed_after: date,
+    out_of_time: Callable[[], bool],
 ) -> dict[int, _Hit]:
     found: dict[int, _Hit] = {}
-    for listed in searched_dockets(watchlist):
+    share = search_share(report.max_requests)
+    for listed in dockets:
         label = f"{listed.court} {listed.docket_number}"
-        if report.stopped is not None:
+        if report.stopped is not None or report.requests >= share:
             report.deferred.append(label)
             continue
         try:
-            _spend(report)
+            _spend(report, out_of_time)
             page = client.search(search_params(listed, filed_after))
             results = page.get("results")
             if not isinstance(results, list):
@@ -441,17 +495,23 @@ def check(
     raised: Iterable[int] = (),
     max_requests: int = MAX_REQUESTS,
     lookback_days: int = LOOKBACK_DAYS,
+    deadline_seconds: float = DEADLINE_SECONDS,
     now: datetime | None = None,
+    clock: Callable[[], float] = time.monotonic,
 ) -> FollowOnReport:
     """Search above every listed district docket and keep the follow-ons nobody knows yet.
 
     ``raised`` is the docket ids earlier comments raised
     (:func:`~fedcourtsai.pipeline.ai_candidates.raised_docket_ids`). Every
-    search runs before any docket is read, and the new hits are then read
-    newest first. A wall (the run cap, the rate budget, persistent throttling,
-    a refused credential) stops the run with the searches it did not finish
-    reported deferred and the hits it did not read counted unread; what was
-    found before it is kept, and the rest is still inside the next run's window.
+    search runs before any docket is read, in :func:`search_order`'s order for
+    the run's day, and the new hits are then read newest first. The searches spend at
+    most :func:`search_share` of the cap and defer the rest of the list, so the
+    reads keep a share of their own. A wall (the run cap, ``deadline_seconds``
+    of wall clock, the rate budget, persistent throttling, a refused
+    credential) stops every further request: the searches it did not finish
+    are reported deferred and the hits it did not read counted unread, while a
+    hit that needs no read is still judged. What was found before it is kept,
+    and the rest is still inside a later run's window.
     """
     moment = now or datetime.now(UTC)
     filed_after = moment.date() - timedelta(days=lookback_days)
@@ -462,7 +522,13 @@ def check(
     )
     known = {docket.docket_id for docket in listed_dockets(watchlist)}
     raised_ids = set(raised)
-    hits = _search_all(client, report, watchlist, filed_after)
+    started = clock()
+
+    def out_of_time() -> bool:
+        return clock() - started >= deadline_seconds
+
+    dockets = search_order(searched_dockets(watchlist), max_requests=max_requests, on=moment.date())
+    hits = _search_all(client, report, dockets, filed_after, out_of_time)
     report.hits = len(hits)
     report.on_watchlist = sum(docket_id in known for docket_id in hits)
     report.already_raised = sum(d in raised_ids and d not in known for d in hits)
@@ -471,18 +537,17 @@ def check(
         key=lambda hit: (hit.date_filed or "", hit.court, hit.docket_number),
         reverse=True,
     )
-    for index, hit in enumerate(fresh):
-        if report.stopped is not None:
-            report.unread = len(fresh) - index
-            break
+    for hit in fresh:
         try:
-            follow_on = _judge(client, report, hit)
+            follow_on = _judge(client, report, hit, out_of_time)
         except (_RunCapReached, RateBudgetExceeded, httpx.HTTPError) as exc:
             stop = _stop_reason(exc)
             if stop is not None:
-                report.stopped = stop
-                report.unread = len(fresh) - index
-                break
+                # A wall costs this hit its read and every later one theirs;
+                # the loop goes on for the hits `_judge` settles without one.
+                report.stopped = report.stopped or stop
+                report.unread += 1
+                continue
             report.read_errors.append(
                 f"{hit.court} docket {hit.docket_id}: {type(exc).__name__}: {exc}"
             )
@@ -605,13 +670,14 @@ def summary_lines(report: FollowOnReport) -> list[str]:
 def plan_lines(
     watchlist: AiWatchlist, *, max_requests: int, lookback_days: int, today: date
 ) -> list[str]:
-    """The searches a run would make, with no request sent."""
-    searched = searched_dockets(watchlist)
+    """The searches a run would make, in the order it would make them, with no request sent."""
+    searched = search_order(searched_dockets(watchlist), max_requests=max_requests, on=today)
     filed_after = today - timedelta(days=lookback_days)
     lines = [
         f"ai-follow-ons plan: {len(searched)} searches (one per listed district docket) over "
         + f"circuit and JPML dockets filed since {filed_after}, plus one read per new circuit "
-        + f"hit; run cap {max_requests}",
+        + f"hit; run cap {max_requests}, at most {search_share(max_requests)} of it searches, "
+        + "in this week's order",
     ]
     lines += [f"  {d.court} {d.docket_number}: {d.case}" for d in searched]
     return lines
