@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 295
+      "petitions": 303
     }
   ],
   "discovery": {
@@ -726,14 +726,14 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-12-21",
-        "cursor": 773,
-        "frontier": 773,
+        "checked_on": "2026-12-22",
+        "cursor": 777,
+        "frontier": 777,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-18",
+        "newest_filed": "2026-12-21",
         "outside_serial": 641,
         "outside_source": "order-list 2026-12-14",
         "problems": [],
@@ -743,10 +743,10 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-21",
-        "cursor": 6471,
-        "frontier": 6471,
-        "holes": 1,
+        "checked_on": "2026-12-22",
+        "cursor": 6478,
+        "frontier": 6478,
+        "holes": 0,
         "holes_reprobed": 1,
         "holes_serving": [],
         "lookahead_hits": [],
@@ -760,14 +760,14 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-21",
-        "cursor": 883,
-        "frontier": 883,
+        "checked_on": "2026-12-22",
+        "cursor": 892,
+        "frontier": 892,
         "holes": 2,
-        "holes_reprobed": 2,
+        "holes_reprobed": 3,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-18",
+        "newest_filed": "2026-12-21",
         "outside_serial": 815,
         "outside_source": "miscellaneous-order 2026-12-10",
         "problems": [],
@@ -779,10 +779,10 @@
     "term": 26
   },
   "documents_provisioned": 168,
-  "generated_on": "2026-12-21",
+  "generated_on": "2026-12-22",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 295,
+  "next_conference_petitions": 303,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 859
+  "watchlist": 867
 }
