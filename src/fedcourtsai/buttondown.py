@@ -16,7 +16,10 @@ Four rules shape the rest:
   filter would go to the whole list when sent. The weekly email, whose body
   shows each section by tag, is addressed to the subscribers carrying any one
   of a set of tag ids (:func:`post_draft_for_tags`), and an empty set or an
-  empty id in it refuses the post the same way.
+  empty id in it refuses the post the same way. The weekly email narrowed by
+  each reader's choices is addressed by a filter tree over tags and stored
+  choices (:func:`post_draft_for_filter`), refused where any part of the tree
+  tests nothing.
 * **One draft per subject.** The subject names the week, so before creating a
   draft the module looks for any email with that exact subject that is not
   deleted — a draft, a scheduled send or one already sent — and returns it
@@ -28,7 +31,7 @@ Four rules shape the rest:
   dropped or renamed surfaces before anyone presses send. A draft for a set of
   tags is held to the stricter reading: its echo names exactly that set, joined
   by "or", and nothing else, and it must also echo the archive setting it was
-  created with.
+  created with. A draft for a filter tree must echo that tree, rule for rule.
 * **Reads retry, the write does not.** The lookups are retried on a transport
   error, a server error or a rate limit; the create is attempted once, because a retried
   ``POST`` whose first attempt reached Buttondown would make a duplicate. A
@@ -282,6 +285,60 @@ def targets_exactly(email: Mapping[str, Any], tags: Sequence[str]) -> bool:
     return sorted(echoed) == sorted(tags)
 
 
+#: The operators that test a field against nothing, so carry no value.
+_VALUELESS: Final = frozenset({"is_empty", "is_not_empty"})
+
+
+def _leaf(rule: object) -> tuple[str, str, str] | None:
+    """One filter rule as (field, operator, value), or ``None`` where it tests nothing."""
+    if not isinstance(rule, Mapping):
+        return None
+    field, operator, value = rule.get("field"), rule.get("operator"), rule.get("value")
+    if not isinstance(field, str) or not field or not isinstance(operator, str) or not operator:
+        return None
+    if operator in _VALUELESS:
+        return (field, operator, "")
+    return (field, operator, value) if isinstance(value, str) and value else None
+
+
+def _canonical(group: object) -> tuple[Any, ...] | None:
+    """A filter group in one comparable form, or ``None`` where it is not a selective one.
+
+    Selective means every group, at every depth, holds at least one rule or
+    group, every rule names a field and an operator, and every rule but an
+    emptiness test names a value: a group or rule that tests nothing would
+    address the whole list, and every group names "and" or "or". The order of
+    rules and groups is dropped, and a group with a single member compares
+    equal under either predicate, since it decides nothing there.
+    """
+    if not isinstance(group, Mapping):
+        return None
+    rules = group.get("filters") or []
+    nested = group.get("groups") or []
+    predicate = str(group.get("predicate") or "").lower()
+    if not isinstance(rules, list) or not isinstance(nested, list) or not (rules or nested):
+        return None
+    leaves = [_leaf(rule) for rule in rules]
+    groups = [_canonical(sub) for sub in nested]
+    if predicate not in ("and", "or") or None in leaves or None in groups:
+        return None
+    if len(leaves) + len(groups) == 1:
+        predicate = "and"
+    return (predicate, tuple(sorted(map(repr, leaves))), tuple(sorted(map(repr, groups))))
+
+
+def same_audience(email: Mapping[str, Any], filters: Mapping[str, Any]) -> bool:
+    """Whether an email's echoed filters are exactly ``filters``, read as a tree.
+
+    Order within a group is not compared; every rule and group is, and every
+    predicate that joins more than one member.
+    A rule Buttondown dropped would widen or narrow the audience and an added
+    one would change it, and either fails here.
+    """
+    sent = _canonical(filters)
+    return sent is not None and _canonical(email.get("filters")) == sent
+
+
 def _draft(email: Mapping[str, Any], *, created: bool) -> Draft:
     email_id = email.get("id")
     if not isinstance(email_id, str) or not email_id:
@@ -363,6 +420,40 @@ def post_draft_for_tags(
         addressed=lambda email: targets_exactly(email, tags),
         label=f"exactly the {len(tags)} tag(s) of this week's sections "
         "(a week whose sections changed since the draft was made reads the same way)",
+        extra={"archival_mode": NO_ARCHIVE},
+        sleep=sleep,
+    )
+
+
+def post_draft_for_filter(
+    client: httpx.Client,
+    *,
+    subject: str,
+    body: str,
+    filters: Mapping[str, Any],
+    sleep: Callable[[float], None] = time.sleep,
+) -> Draft:
+    """Create the week's draft for the subscribers ``filters`` selects, or return it.
+
+    For a body whose blocks show by the recipient's tags and stored choices:
+    the audience is every subscriber who would see at least one block, which
+    the caller spells as a filter tree. A tree with a group or rule that tests
+    nothing is refused, since a draft it addressed would go to the whole list
+    when sent. The draft's web archive copy is turned off, since that copy has
+    no recipient to render for.
+    """
+    if _canonical(filters) is None:
+        raise ButtondownError("a filter that tests nothing; refusing an untargeted draft")
+    if body.lstrip().startswith("---"):
+        raise ButtondownError("the body opens with a front-matter fence, which Buttondown refuses")
+    return _find_or_create(
+        client,
+        subject=subject,
+        body=body,
+        filters=filters,
+        addressed=lambda email: same_audience(email, filters),
+        label="exactly the readers this week's blocks show to "
+        "(a week whose blocks changed since the draft was made reads the same way)",
         extra={"archival_mode": NO_ARCHIVE},
         sleep=sleep,
     )

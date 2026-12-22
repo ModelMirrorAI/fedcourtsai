@@ -105,7 +105,7 @@ _QUESTION: Final[dict[Stage, str]] = {
 
 #: What a forecast's ``probability`` is the chance of, by stage — the binary
 #: the stage names (``Prediction.probability``).
-_CHANCE_OF: Final[dict[Stage, str]] = {
+CHANCE_OF: Final[dict[Stage, str]] = {
     Stage.cert: "a grant",
     Stage.interim: "a grant",
     Stage.merits: "reversal or vacatur",
@@ -139,7 +139,7 @@ _MERITS_WORDS: Final[dict[Judgment, str]] = {
     Judgment.equally_divided: "Affirmed by an equally divided Court",
 }
 
-_MOMENT_WORDS: Final[dict[Moment, str]] = {
+MOMENT_WORDS: Final[dict[Moment, str]] = {
     Moment.distribution: "when it was distributed for conference",
     Moment.relist: "after the Court first relisted it",
     Moment.cvsg: "after the Court invited the Solicitor General's views",
@@ -154,7 +154,7 @@ _MOMENT_WORDS: Final[dict[Moment, str]] = {
 
 _MOMENT_VALUES: Final = frozenset(m.value for m in Moment)
 
-_FOOTER: Final = (
+FOOTER: Final = (
     "Every forecast above was committed to a public git ledger before the outcome "
     "existed, and its timestamp there is the proof. A forecast is not a claim of "
     "accuracy: scored results, and the rules for reading them, are on the "
@@ -181,7 +181,7 @@ _FAMILY_NAMES: Final[dict[str, str]] = {
 }
 
 #: What a lay reader needs to know to read a stage's percentages.
-_STAGE_NOTE: Final[dict[Stage, str]] = {
+STAGE_NOTE: Final[dict[Stage, str]] = {
     Stage.cert: " A grant, vacate and remand (GVR) counts as a grant.",
 }
 
@@ -517,12 +517,12 @@ def escape_text(text: str) -> str:
 def _heading(stage: Stage | None, moment: Moment | None) -> str:
     """One group's heading: the question, then when it was forecast."""
     question = _QUESTION.get(stage, "Other events") if stage is not None else "Other events"
-    when = _MOMENT_WORDS.get(moment) if moment is not None else None
+    when = MOMENT_WORDS.get(moment) if moment is not None else None
     return f"### {question} Forecast {when}" if when else f"### {question}"
 
 
 def _chance_of(stage: Stage | None) -> str:
-    return _CHANCE_OF.get(stage, "the outcome") if stage is not None else "the outcome"
+    return CHANCE_OF.get(stage, "the outcome") if stage is not None else "the outcome"
 
 
 def _item_line(item: EventItem, repo_url: str) -> str:
@@ -530,7 +530,7 @@ def _item_line(item: EventItem, repo_url: str) -> str:
     docket = f" (No. {item.docket_number})" if item.docket_number else ""
     outcome = f" — {item.outcome}." if item.outcome is not None else "."
     forecasts = " · ".join(
-        f"{_display_name(forecast.predictor_id)} {_percent(forecast.probability)}"
+        f"{display_name(forecast.predictor_id)} {percent(forecast.probability)}"
         for forecast in item.forecasts
     )
     return (
@@ -539,14 +539,14 @@ def _item_line(item: EventItem, repo_url: str) -> str:
     )
 
 
-def _display_name(predictor_id: str) -> str:
+def display_name(predictor_id: str) -> str:
     """The predictor as a reader knows it: its family's name for a ``-baseline`` id."""
     family, _, variant = predictor_id.partition("-")
     name = _FAMILY_NAMES.get(family)
     return name if name is not None and variant == "baseline" else predictor_id
 
 
-def _percent(probability: float) -> str:
+def percent(probability: float) -> str:
     """A probability as a whole percentage, never rounded to certainty."""
     percent = round(probability * 100)
     if percent < 1:
@@ -659,7 +659,7 @@ def _section(
             ""
             if stage in explained
             else f"Each percentage is a model's committed chance of {_chance_of(stage)}."
-            + (_STAGE_NOTE.get(stage, "") if stage is not None else "")
+            + (STAGE_NOTE.get(stage, "") if stage is not None else "")
         )
         explained.add(stage)
         count = _outcome_count(stage, members) if resolved else ""
@@ -727,5 +727,5 @@ def render_public_update(
             top=top,
             full_url=full_url,
         )
-    lines += ["---", "", _FOOTER, ""]
+    lines += ["---", "", FOOTER, ""]
     return "\n".join(lines)

@@ -14,7 +14,7 @@ four rules:
 * **The pipeline writes one draft and never reads the list.** Which sections a
   reader sees is decided by Buttondown from that reader's tags when the email
   is sent. The conditions name tags, the only subscriber fact used.
-* **Only this module writes template syntax.** A section's body is rendered
+* **Only this module writes this body's template syntax.** A section's body is rendered
   from committed data and model-written sentences, so every template delimiter
   in it is neutralized (:func:`neutralize`) before the conditions go around
   it. Buttondown accepts a malformed template when a draft is created and can
