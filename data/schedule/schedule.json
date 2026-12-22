@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "court_next_conference": "2027-01-08",
   "entries": [
     {
@@ -1580,7 +1580,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -1602,7 +1602,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -1641,7 +1641,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -1663,7 +1663,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -1889,7 +1889,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2074,7 +2074,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2113,7 +2113,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2135,7 +2135,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2201,7 +2201,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2346,7 +2346,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2479,7 +2479,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2608,7 +2608,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2625,7 +2625,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2668,8 +2668,8 @@
       "relists": 0,
       "response_due": {
         "set_for": "2026-12-21",
-        "stale_reason": null,
-        "upcoming": "2026-12-21"
+        "stale_reason": "passed",
+        "upcoming": null
       },
       "stale_reason": "conference_passed"
     },
@@ -2722,7 +2722,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -2986,7 +2986,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3024,7 +3024,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3138,7 +3138,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3224,8 +3224,8 @@
       "relists": 0,
       "response_due": {
         "set_for": "2026-12-21",
-        "stale_reason": null,
-        "upcoming": "2026-12-21"
+        "stale_reason": "passed",
+        "upcoming": null
       },
       "stale_reason": "conference_passed"
     },
@@ -3330,7 +3330,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3431,7 +3431,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3516,7 +3516,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3542,7 +3542,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3580,7 +3580,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3601,7 +3601,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3639,7 +3639,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3656,7 +3656,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3673,7 +3673,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3694,7 +3694,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3715,7 +3715,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3774,7 +3774,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -3791,7 +3791,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3854,7 +3854,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3875,7 +3875,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -3896,7 +3896,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -4001,7 +4001,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4051,21 +4051,6 @@
     },
     {
       "argument": null,
-      "case_id": "scotus/9026000589",
-      "conferences": [],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-14",
-      "next_conference": null,
-      "relists": 0,
-      "response_due": {
-        "set_for": "2026-12-15",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
-      "stale_reason": null
-    },
-    {
-      "argument": null,
       "case_id": "scotus/9026000592",
       "conferences": [
         {
@@ -4084,21 +4069,6 @@
         "upcoming": "2027-01-29"
       },
       "stale_reason": "conference_passed"
-    },
-    {
-      "argument": null,
-      "case_id": "scotus/9026000594",
-      "conferences": [],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-14",
-      "next_conference": null,
-      "relists": 0,
-      "response_due": {
-        "set_for": "2026-12-15",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
-      "stale_reason": null
     },
     {
       "argument": null,
@@ -4126,7 +4096,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4170,21 +4140,6 @@
     },
     {
       "argument": null,
-      "case_id": "scotus/9026000624",
-      "conferences": [],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-14",
-      "next_conference": null,
-      "relists": 0,
-      "response_due": {
-        "set_for": "2026-12-14",
-        "stale_reason": "passed",
-        "upcoming": null
-      },
-      "stale_reason": null
-    },
-    {
-      "argument": null,
       "case_id": "scotus/9026000628",
       "conferences": [
         {
@@ -4194,7 +4149,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -4236,7 +4191,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4253,7 +4208,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -4304,25 +4259,10 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
-      "stale_reason": null
-    },
-    {
-      "argument": null,
-      "case_id": "scotus/9026000654",
-      "conferences": [],
-      "distributed_for_conference": null,
-      "last_live_polled": "2026-12-14",
-      "next_conference": null,
-      "relists": 0,
-      "response_due": {
-        "set_for": "2026-12-21",
-        "stale_reason": null,
-        "upcoming": "2026-12-21"
-      },
       "stale_reason": null
     },
     {
@@ -4336,7 +4276,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4353,7 +4293,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4385,7 +4325,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
@@ -4406,7 +4346,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4423,7 +4363,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4485,7 +4425,7 @@
         }
       ],
       "distributed_for_conference": "2027-01-08",
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": null,
@@ -4556,7 +4496,7 @@
       "case_id": "scotus/9026000775",
       "conferences": [],
       "distributed_for_conference": null,
-      "last_live_polled": "2026-12-21",
+      "last_live_polled": "2026-12-22",
       "next_conference": null,
       "relists": 0,
       "response_due": {
