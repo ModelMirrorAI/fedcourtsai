@@ -501,8 +501,11 @@ Free-form markdown, not schema-validated: what the cell consulted beyond the
 provisioned inputs — each corpus lookup (the `fedcourts` command line and the
 `ranged corpus reads: …` line it printed), each CourtListener MCP lookup, and
 any web searches, the engine's own or the `websearch` sidecar's. What a cell consults is logged, not
-limited. A cell that consulted nothing writes the single line "No retrieval
-beyond the provisioned inputs."
+limited. A cell that consulted nothing writes the line "No retrieval
+beyond the provisioned inputs." A SCOTUS predict cell that made no
+CourtListener call adds one line saying why none was needed or why none
+could be made; that line is the cell's own account of a choice, and nothing
+checks it.
 
 It is the cell's own account, and it sits beside the harness's independent
 capture in `retrieval_log.json`.

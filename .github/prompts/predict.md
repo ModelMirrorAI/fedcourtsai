@@ -339,7 +339,8 @@ the output directory you will write to.
 configured with the official **CourtListener MCP server** (search, endpoint
 access, citation tools); its tools are in your tool list. It is connected
 and ready in this cell: a call needs no set-up and no credential from you,
-so take it to be working unless a call of your own errors. It holds the
+so take it to be working unless its tools are missing from your tool list
+or a call of your own errors (the fallback for both is below). It holds the
 opinions of the federal and state courts, this Court's own included, and the
 federal lower courts' dockets with the filings the RECAP archive has for
 them. Use it where the record leaves a question a lookup can answer: the text
@@ -352,7 +353,7 @@ So before you settle your number, look through your reasoning for a
 precedent, a decision below or a claimed split it leans on that you have not
 read, and read it there. Whether to call is your judgment, and a cell whose
 record answers every such question needs no call; where you make none, say in
-`retrieval.md`, in a line, why none was needed.
+`retrieval.md`, in a line, why none was needed or why none could be made.
 Search for an opinion by its case name and court, not by its citation alone:
 a citation-only search can return an unrelated case where the name finds the
 right one. In
@@ -1583,9 +1584,9 @@ willing to be scored on, not a hedge.
   failed or refused one included, with what came back: the harness logs your
   calls, and a call missing here reads as an undisclosed one. Free-form markdown,
   not schema-validated. If you attempted no call beyond the provisioned inputs,
-  write the one line "No retrieval beyond the provisioned inputs."
-  Where you made no CourtListener call, the line saying why none was needed
-  (*Retrieval*, above) goes here too.
+  write the line "No retrieval beyond the provisioned inputs." Whatever else
+  you list, if you made no CourtListener call, add one line saying why none
+  was needed or why none could be made (*Retrieval*, above).
 - **`flags.json`** *(optional — write it only when you have a durable note to
   surface)* — must validate against `schemas/agent_flags.schema.json` (the
   `AgentFlags` model). This is the **durable channel** for a question, a
