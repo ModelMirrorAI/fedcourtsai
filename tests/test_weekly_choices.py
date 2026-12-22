@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import replace
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from itertools import product
 from pathlib import Path
 from typing import Any
@@ -87,6 +87,18 @@ runner = CliRunner()
 TAG_IDS = {FORECASTS_TAG: "id_forecasts", AI_CASES_TAG: "id_ai"}
 ARRIVAL = "evt-petition-arrival-disposition"
 APPLICATION = "evt-motion-disposition"
+
+
+def _early_in_a_week() -> datetime:
+    """An instant inside the frozen window with two later days left in its ISO week.
+
+    The frozen window opens on whatever weekday the newest registration was
+    stamped, and a test that decides a case two days after its forecast needs
+    both days in one week.
+    """
+    base = _base()
+    late = base.isoweekday() - 5
+    return base + timedelta(days=8 - base.isoweekday()) if late > 0 else base
 
 
 def _levels(**levels: str) -> dict[str, str]:
@@ -274,7 +286,7 @@ def test_the_draft_carries_a_quota_per_type_and_two_more_per_topic(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     data = tmp_path / "data"
-    base = _base()
+    base = _early_in_a_week()
     day = base.date()
     week = _week_of(day)
     # Ten petitions, rated 0.95 downward; the two lowest and one unrated carry a topic.
@@ -341,11 +353,10 @@ def test_the_draft_carries_a_quota_per_type_and_two_more_per_topic(
 
 def test_a_grant_leads_the_ranking_whatever_its_score(tmp_path: Path) -> None:
     data = tmp_path / "data"
-    base = _base()
+    base = _early_in_a_week()
     day = base.date()
     week = _week_of(day)
-    # A later day of the same ISO week, wherever in the week the frozen window opens.
-    later = day + timedelta(days=min(2, 7 - day.isoweekday()))
+    later = day + timedelta(days=2)
     assert _week_of(later) == week
     # More higher-rated petitions with only a filing than the quota holds.
     for index in range(TYPE_QUOTA + 1):
@@ -414,11 +425,10 @@ def test_forecast_lines_show_only_with_the_tag_and_counts_cover_the_whole_type(
     tmp_path: Path,
 ) -> None:
     data = tmp_path / "data"
-    base = _base()
+    base = _early_in_a_week()
     day = base.date()
     week = _week_of(day)
-    # A later day of the same ISO week, wherever in the week the frozen window opens.
-    later = day + timedelta(days=min(2, 7 - day.isoweekday()))
+    later = day + timedelta(days=2)
     assert _week_of(later) == week
     # Decided this week with a forecast made before it; and a forecast with no news.
     _event(data, 101, "Alpha v. Beta")
@@ -453,7 +463,7 @@ def test_every_reader_shown_something_is_addressed_and_no_one_else(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     data = tmp_path / "data"
-    base = _base()
+    base = _early_in_a_week()
     day = base.date()
     _filed(data, 101, "Big Tax v. State", score=0.9, on=day)
     _filed(data, 102, "Small Tax v. State", score=0.1, on=day)
@@ -686,7 +696,7 @@ def test_the_cli_renders_reads_back_and_posts_the_narrowed_email(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     data = tmp_path / "data"
-    base = _base()
+    base = _early_in_a_week()
     day = base.date()
     week = _week_of(day)
     _filed(data, 101, "Alpha v. Beta", score=0.9, on=day)
