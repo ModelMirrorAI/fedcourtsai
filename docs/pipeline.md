@@ -572,8 +572,16 @@ queues behind the production run of the same mode. The modes:
   candidate check's and a dispatch belongs on a day that check does not run.
   Credentials, the `main`-only posting fence and the rehearsal behaviour
   match the candidate job's. The run fails when the credential is refused, the run
-  stopped before any search answered, or no search answered; hits the cap
-  left unread are counted in the step summary and read by the next run.
+  stopped before any search answered, or no search answered. The searches
+  take at most 35 of the 40 requests, so the reads of new circuit hits keep
+  five; the search order advances that many dockets each calendar week, so
+  a list longer than one run's share is searched across weeks rather than
+  losing one tail to every run. The command starts no request after six and
+  a half minutes of wall clock; a request started just inside that can still
+  take a pacing wait and a full retry cycle, about three minutes, which the
+  search step's ten-minute cap leaves. Searches a run did not reach are
+  deferred to a later week's run, and hits it did not read are counted unread
+  in the step summary; both are still inside the 45-day window then.
 - **`order-reconcile`** (daily, 15:33 UTC, or dispatch) reconciles the corpus
   with the Court's order lists. Its first job runs `fedcourts order-reconcile`
   over today and the 14 days before it: every docket an order list, a
