@@ -449,6 +449,7 @@ state_cases:
       - {date: 2026-10-07, kind: complaint}
       - {date: 2026-11-18, kind: complaint}
       - {date: 2026-12-01, kind: motion, motion: dismiss}
+      - {date: 2026-12-17, kind: complaint}
 
   - name: Wan v. OpenAI
     court: ca-super-sf
