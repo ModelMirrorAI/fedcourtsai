@@ -3879,9 +3879,9 @@
       "next_conference": "2027-01-08",
       "relists": 0,
       "response_due": {
-        "set_for": "2027-01-15",
+        "set_for": "2027-02-16",
         "stale_reason": null,
-        "upcoming": "2027-01-15"
+        "upcoming": "2027-02-16"
       },
       "stale_reason": null
     },
@@ -4503,6 +4503,21 @@
         "set_for": "2027-01-20",
         "stale_reason": null,
         "upcoming": "2027-01-20"
+      },
+      "stale_reason": null
+    },
+    {
+      "argument": null,
+      "case_id": "scotus/9026000782",
+      "conferences": [],
+      "distributed_for_conference": null,
+      "last_live_polled": "2026-12-22",
+      "next_conference": null,
+      "relists": 0,
+      "response_due": {
+        "set_for": "2027-01-21",
+        "stale_reason": null,
+        "upcoming": "2027-01-21"
       },
       "stale_reason": null
     }
