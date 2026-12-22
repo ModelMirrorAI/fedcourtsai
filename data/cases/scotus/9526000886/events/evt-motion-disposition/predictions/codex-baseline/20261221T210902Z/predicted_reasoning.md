@@ -1,0 +1,5 @@
+I expect Justice Kagan to deny the stay in a short order within days of the December 17 submission, most likely by the December 21 date set for the Ninth Circuit's mandate. I expect no separate administrative pause or written opinion.
+
+At submission there was no request for a response, no referral to the full Court and no amicus filing. I expect Kagan to act without calling for a response from Ma or referring the application, and I expect zero additional amicus submissions. The short interval and the dispute over what one borrower paid leave little reason or time for outsiders to participate.
+
+The main obstacle is the prospect of Supreme Court review. Even if a federal court can give credit for payment after it confirms a foreign award, the district judge had grounds to decline to decide whether transfers to a third party satisfied Ma's loan. The unpublished affirmance leaves room for a different result on clearer evidence. The likely difficulty of recovering money sent abroad gives the stay request some force, but the record leaves uncertain when the bankruptcy estate would actually pay creditors.

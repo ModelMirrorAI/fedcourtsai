@@ -1,0 +1,153 @@
+{
+  "big_case_rationale": "Resolves an acknowledged state-court split on enforcing agreed indemnification for waived military retired pay; matters to many military divorces but is a narrow statutory-preemption question with modest amicus interest.",
+  "big_case_score": 0.35,
+  "case_id": "scotus/73500251",
+  "claim_distributions": [
+    {
+      "claim_id": "majority-author",
+      "probabilities": {
+        "Alito": 0.09,
+        "Barrett": 0.14,
+        "Gorsuch": 0.09,
+        "Jackson": 0.09,
+        "Kagan": 0.14,
+        "Kavanaugh": 0.13,
+        "Roberts": 0.08,
+        "Sotomayor": 0.12,
+        "Thomas": 0.11,
+        "per-curiam": 0.01
+      }
+    },
+    {
+      "claim_id": "separate-writers",
+      "probabilities": {
+        "Alito": 0.15,
+        "Barrett": 0.1,
+        "Gorsuch": 0.3,
+        "Jackson": 0.3,
+        "Kagan": 0.07,
+        "Kavanaugh": 0.12,
+        "Roberts": 0.03,
+        "Sotomayor": 0.15,
+        "Thomas": 0.3
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "judgment-disturbed",
+      "probability": 0.6
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": null,
+    "cert_anchor": null,
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-15",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-15",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:351c6b3d1145245d70d2d84589afd6ccc750e468efaa225785dacf02e4241cf0",
+    "term": 2025,
+    "vide_links": []
+  },
+  "created_at": "2026-12-21T03:27:43.542703Z",
+  "engine": "claude-code",
+  "event_id": "evt-brief-judgment",
+  "granted": 1,
+  "input_snapshot": "2026-12-15.json",
+  "judgment": "reversed",
+  "model": "claude-fable-5-2",
+  "predicted_disposition": "other",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "claude-baseline",
+  "probability": 0.6,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
+    "label": "proc-v30",
+    "pipeline_sha": "a3896021f5f8f7e0b32d6098cdfee0b2488d6432",
+    "stamped_at": "2026-12-21T03:27:43.542703Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261221T030948Z",
+  "schema_version": "1.0",
+  "semantic_claims": [
+    {
+      "claim_id": "majority-ground",
+      "proposition": "The majority holds that the USFSPA, 10 U.S.C. 1408(c)(1), as read in Mansell and Howell, limits only a state court's power to treat non-disposable retired pay as divisible marital property under state law, and so does not preempt enforcing a veteran's own voluntary promise, made in a divorce settlement, to pay a former spouse amounts measured by waived or disability-based retired pay; Howell is confined to court-imposed indemnification rather than extended to agreed indemnification."
+    },
+    {
+      "claim_id": "ground-breadth",
+      "proposition": "The majority states a categorical rule for the USFSPA (it never bars state courts from enforcing agreed indemnification provisions in divorce settlements) but keeps the holding narrow in reach: it does not decide whether the anti-assignment clause of 38 U.S.C. 5301(a) separately bars enforcement as to VA disability pay, and leaves that and any state-law issues for the North Dakota courts on remand."
+    }
+  ],
+  "votes": [
+    {
+      "justice": "Roberts",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Thomas",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Alito",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Sotomayor",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Kagan",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Gorsuch",
+      "vote": "dissent",
+      "writing": null
+    },
+    {
+      "justice": "Kavanaugh",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Barrett",
+      "vote": "majority",
+      "writing": null
+    },
+    {
+      "justice": "Jackson",
+      "vote": "dissent",
+      "writing": null
+    }
+  ]
+}

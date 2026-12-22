@@ -1,0 +1,14 @@
+{
+  "case_id": "scotus/73281619",
+  "run_id": "20261220T050205Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "category": "other",
+      "severity": "info",
+      "event_id": "evt-brief-judgment",
+      "message": "The websearch MCP cancelled a search for Park Hills zoning provisions because interactive approval was unavailable in exec mode. The forecast uses respondents’ account of the revised code at pages 12 and 50. The prediction was completed."
+    }
+  ]
+}

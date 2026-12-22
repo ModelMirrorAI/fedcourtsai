@@ -476,6 +476,7 @@ def _find_or_create(
         if found.get("status") == DRAFT_STATUS and not addressed(found):
             raise ButtondownError(
                 f"the week's draft {found.get('id')!r} is not addressed to {label}; "
+                f"its filter reads {_echoed_filter(found)}; "
                 "fix or delete it in Buttondown before sending"
             )
         if found.get("status") == DRAFT_STATUS:
@@ -507,10 +508,40 @@ def _find_or_create(
     if not addressed(created):
         raise ButtondownError(
             f"Buttondown created draft {created.get('id')!r} without a filter for {label} "
-            "in its answer; fix or delete it in Buttondown before sending"
+            f"in its answer, which reads {_echoed_filter(created)}; "
+            "fix or delete it in Buttondown before sending"
         )
     _confirm_settings(created, extra)
     return _draft(created, created=True)
+
+
+_ECHO_LIMIT: Final = 600
+
+
+def _echoed_filter(email: Mapping[str, Any]) -> str:
+    """An email's echoed ``filters`` as one bounded line, for a refusal to quote.
+
+    A refusal that names only the draft leaves its reader to open Buttondown to
+    learn what the audience is; the echo says it where the refusal is read. A
+    tag rule keeps its value, a tag id; any other rule's value is withheld,
+    since a draft edited by hand can filter on a subscriber's own details.
+    """
+    if "filters" not in email:
+        return "absent"
+    text = json.dumps(_without_values(email["filters"]), sort_keys=True)
+    return text if len(text) <= _ECHO_LIMIT else text[:_ECHO_LIMIT] + "… (cut)"
+
+
+def _without_values(node: Any) -> Any:
+    """``node`` with the ``value`` of every rule not on ``subscriber.tags`` withheld."""
+    if isinstance(node, list):
+        return [_without_values(item) for item in node]
+    if not isinstance(node, Mapping):
+        return node
+    kept = {key: _without_values(value) for key, value in node.items()}
+    if "value" in kept and node.get("field") != "subscriber.tags":
+        kept["value"] = "<withheld>"
+    return kept
 
 
 def _confirm_settings(email: Mapping[str, Any], expected: Mapping[str, Any]) -> None:

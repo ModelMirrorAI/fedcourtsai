@@ -1,0 +1,5901 @@
+{
+  "cases": [
+    {
+      "case_id": "scotus/14564957",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14564958",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/14579685",
+      "court_below": "ca4",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14579686",
+      "court_below": "ca10",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/14579687",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/14579688",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14581864",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14778052",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14778053",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14778054",
+      "court_below": "district",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14778055",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14833515",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/14833516",
+      "court_below": "district",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14833517",
+      "court_below": "district",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14833518",
+      "court_below": "ca4",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14833519",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14967886",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/14967887",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14967888",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14967889",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/14967891",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/14967892",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15006766",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15006768",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/15006773",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/15006774",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15006775",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/15006776",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15006777",
+      "court_below": "ca8",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15013727",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15682002",
+      "court_below": "ca4",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/15714963",
+      "court_below": "cadc",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/16325225",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16325226",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16325227",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16325228",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/16325229",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16351622",
+      "court_below": "ca3",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16351623",
+      "court_below": "ca4",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16351624",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16351625",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446936",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446937",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446938",
+      "court_below": "ca3",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446939",
+      "court_below": "ca4",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446940",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16446941",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16473439",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16473440",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16473441",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16473442",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/16556417",
+      "court_below": "ca9",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16556418",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16556419",
+      "court_below": "ca10",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16556420",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16556421",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16556422",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16584784",
+      "court_below": "ca6",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16584785",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16584786",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16584788",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16584789",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16584790",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16719089",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16719092",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16719095",
+      "court_below": "ca3",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16719096",
+      "court_below": "ca8",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16719097",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16757132",
+      "court_below": "state",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16757137",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16757138",
+      "court_below": "ca11",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16905123",
+      "court_below": "ca10",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16905124",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/16905125",
+      "court_below": "ca4",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/16905130",
+      "court_below": "cadc",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16938424",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/16938425",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16938426",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16938427",
+      "court_below": "ca11",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/16938428",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/17001685",
+      "court_below": "ca5",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/17125335",
+      "court_below": "ca4",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/17128564",
+      "court_below": "ca2",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/17132127",
+      "court_below": "ca3",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17134483",
+      "court_below": "ca4",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/17146442",
+      "court_below": "state",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17147222",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17150604",
+      "court_below": "cadc",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17151336",
+      "court_below": "ca2",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17158793",
+      "court_below": "ca10",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/17158794",
+      "court_below": "state",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18505808",
+      "court_below": "ca3",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18509738",
+      "court_below": "ca2",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18509739",
+      "court_below": "ca8",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18514882",
+      "court_below": "cafc",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18514883",
+      "court_below": "state",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18531097",
+      "court_below": "other-federal",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/18531466",
+      "court_below": "ca7",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18536045",
+      "court_below": "ca10",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18536046",
+      "court_below": "ca8",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/18597474",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/18597765",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18601687",
+      "court_below": "state",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18601688",
+      "court_below": "ca6",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/18605651",
+      "court_below": "ca3",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18617288",
+      "court_below": "ca6",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/18617648",
+      "court_below": "ca6",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18619488",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18697686",
+      "court_below": "district",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/18698273",
+      "court_below": "ca11",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/18703714",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18704183",
+      "court_below": "ca6",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/18708155",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18720482",
+      "court_below": "cadc",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18720848",
+      "court_below": "cadc",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18724323",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18724331",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/18727889",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/29095980",
+      "court_below": "ca4",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/29099275",
+      "court_below": "ca11",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/29103174",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/30091430",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/30148752",
+      "court_below": "ca4",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59675692",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59679429",
+      "court_below": "state",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59693549",
+      "court_below": "cafc",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59697353",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59700793",
+      "court_below": "ca10",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59752064",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59755752",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59760261",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59773836",
+      "court_below": "ca2",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59777721",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59780419",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59834051",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59834052",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/59837932",
+      "court_below": "ca4",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59837933",
+      "court_below": "ca11",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/59841576",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59842213",
+      "court_below": "cafc",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59853505",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/59853506",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59857052",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/59857054",
+      "court_below": "ca10",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59861662",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59862945",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/59879849",
+      "court_below": "ca11",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/60621924",
+      "court_below": "ca6",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/60624678",
+      "court_below": "ca6",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60624925",
+      "court_below": "state",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60627806",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/60637911",
+      "court_below": "ca6",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60637968",
+      "court_below": "ca2",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60643670",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/60644072",
+      "court_below": "ca6",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60690068",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60690282",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/60692983",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60692984",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60696082",
+      "court_below": "ca2",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60807764",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/60809128",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60829884",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/60829889",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/60864943",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/61578868",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/61582630",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/61583060",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/61586820",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/61595150",
+      "court_below": "ca11",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/61595192",
+      "court_below": "ca7",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/61600149",
+      "court_below": "ca4",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/61603304",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/61603305",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/62051884",
+      "court_below": "ca11",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/62150023",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/62150024",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/62302389",
+      "court_below": "ca8",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/62605534",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/62605535",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/62608359",
+      "court_below": "district",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/62608360",
+      "court_below": "ca1",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63106103",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63106440",
+      "court_below": "ca10",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63109252",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63120685",
+      "court_below": "cadc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63125631",
+      "court_below": "ca11",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63125632",
+      "court_below": "ca6",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63128933",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6314540",
+      "court_below": "ca10",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63174633",
+      "court_below": "ca8",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63174912",
+      "court_below": "ca4",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63177530",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63181156",
+      "court_below": "ca6",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63192006",
+      "court_below": "ca7",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63192575",
+      "court_below": "ca7",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63195851",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63200225",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6323009",
+      "court_below": "ca2",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/6323010",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63243622",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/63243738",
+      "court_below": "ca4",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63246653",
+      "court_below": "cafc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63246916",
+      "court_below": "ca11",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/63250148",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63261020",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63261333",
+      "court_below": "ca11",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63264047",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/63264749",
+      "court_below": "ca6",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/63268072",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6343921",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6350889",
+      "court_below": "district",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6350890",
+      "court_below": "ca8",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/6350891",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/6350892",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/6350893",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6368740",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/6368742",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/6368744",
+      "court_below": "ca7",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/6375111",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/65396115",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/65400636",
+      "court_below": "cafc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/65414967",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65414968",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65419071",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65419072",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65652504",
+      "court_below": "ca8",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65652781",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65661340",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/65737166",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/65737393",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/65740073",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65740707",
+      "court_below": "ca7",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/65743884",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66514681",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66528499",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66573480",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66576049",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66612657",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66612658",
+      "court_below": "ca10",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66614594",
+      "court_below": "ca3",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66615187",
+      "court_below": "ca9",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66618471",
+      "court_below": "state",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66645745",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66646187",
+      "court_below": "ca8",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66648525",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66648528",
+      "court_below": "ca4",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66648804",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66659514",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66659516",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66659518",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66659519",
+      "court_below": "ca1",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66659520",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66659523",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66659531",
+      "court_below": "ca4",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66708336",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66708626",
+      "court_below": "ca6",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66711083",
+      "court_below": "state",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66714377",
+      "court_below": "ca1",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66722831",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66722832",
+      "court_below": "cafc",
+      "term": 2018,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66723004",
+      "court_below": "ca2",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66723035",
+      "court_below": "cadc",
+      "term": 2018,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66725203",
+      "court_below": "other-federal",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66725205",
+      "court_below": "ca6",
+      "term": 2019,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66725756",
+      "court_below": "ca2",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66725844",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66726051",
+      "court_below": "ca9",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66726288",
+      "court_below": "state",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66726299",
+      "court_below": "ca3",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66726654",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66727166",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66735159",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66735743",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66738955",
+      "court_below": "ca6",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66829908",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66835761",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/66894239",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/66908102",
+      "court_below": "ca8",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/66909051",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67049554",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67059962",
+      "court_below": "ca10",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67061316",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67070569",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67094012",
+      "court_below": "cafc",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67094761",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67102284",
+      "court_below": "ca11",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67102775",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67106124",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67107270",
+      "court_below": "ca6",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67208878",
+      "court_below": "ca4",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67210302",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67215751",
+      "court_below": "ca3",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67216342",
+      "court_below": "ca7",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67223966",
+      "court_below": "state",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67256513",
+      "court_below": "ca4",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67257419",
+      "court_below": "ca1",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67264111",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67272277",
+      "court_below": "ca8",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67406125",
+      "court_below": "cadc",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67538851",
+      "court_below": "ca1",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67774473",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67847840",
+      "court_below": "ca8",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/67851464",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67855146",
+      "court_below": "ca1",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67868053",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67868770",
+      "court_below": "ca3",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67872308",
+      "court_below": "district",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67926028",
+      "court_below": "ca11",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67931181",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67931735",
+      "court_below": "ca6",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/67935375",
+      "court_below": "cafc",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67982323",
+      "court_below": "ca3",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67986093",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/67989807",
+      "court_below": "cafc",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68035903",
+      "court_below": "ca3",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68039948",
+      "court_below": "state",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68040246",
+      "court_below": "ca3",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68045400",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68059317",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68066792",
+      "court_below": "ca8",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68076851",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68144122",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68144123",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68146180",
+      "court_below": "state",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68147104",
+      "court_below": "ca10",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68149875",
+      "court_below": "state",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68162458",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68163060",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68166978",
+      "court_below": "ca1",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68166979",
+      "court_below": "cadc",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68237529",
+      "court_below": "state",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68264732",
+      "court_below": "ca8",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68265345",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68269823",
+      "court_below": "ca11",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68305308",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68305309",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68305310",
+      "court_below": "ca2",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68305311",
+      "court_below": "ca2",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68305312",
+      "court_below": "ca5",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68305314",
+      "court_below": "ca11",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68351236",
+      "court_below": "ca2",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68354674",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68355822",
+      "court_below": "ca4",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68359286",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68371309",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68371352",
+      "court_below": "cafc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68376724",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68381466",
+      "court_below": "ca7",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68381998",
+      "court_below": "ca8",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68436996",
+      "court_below": "ca7",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68436997",
+      "court_below": "ca6",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68441195",
+      "court_below": "cadc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68444740",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68458746",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68458751",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/68462680",
+      "court_below": "ca6",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68462681",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/68467309",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/68472798",
+      "court_below": "cadc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69231925",
+      "court_below": "state",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69232353",
+      "court_below": "ca8",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69235413",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69236429",
+      "court_below": "ca4",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69240367",
+      "court_below": "state",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69262307",
+      "court_below": "ca2",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69262312",
+      "court_below": "ca11",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69267680",
+      "court_below": "cafc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69268742",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69341255",
+      "court_below": "ca7",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69344701",
+      "court_below": "cadc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69345060",
+      "court_below": "ca4",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69348675",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69366590",
+      "court_below": "ca10",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69367030",
+      "court_below": "ca2",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69372100",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69428679",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69428986",
+      "court_below": "ca10",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69432337",
+      "court_below": "cadc",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69437012",
+      "court_below": "ca6",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69448731",
+      "court_below": "ca3",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69449215",
+      "court_below": "cafc",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69452351",
+      "court_below": "cadc",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69457007",
+      "court_below": "ca4",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69535496",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69539353",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69539698",
+      "court_below": "ca11",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69543018",
+      "court_below": "ca7",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69543332",
+      "court_below": "ca10",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69547535",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69562299",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69562300",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69566273",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69566662",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69666553",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69671470",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69671934",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69676206",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69698642",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69699012",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69702989",
+      "court_below": "ca1",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69706935",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69779623",
+      "court_below": "district",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69780300",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69787126",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69787666",
+      "court_below": "ca10",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69797216",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69822931",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69823569",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69830688",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69835441",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69920276",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69920277",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69926223",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69926779",
+      "court_below": "ca3",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/69930833",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69954840",
+      "court_below": "ca8",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/69955962",
+      "court_below": "cafc",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69979990",
+      "court_below": "ca11",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/69981163",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/70003535",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71563321",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71563327",
+      "court_below": "ca3",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71573389",
+      "court_below": "ca10",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71574136",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71584151",
+      "court_below": "ca7",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71585798",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/71644700",
+      "court_below": "ca8",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71644707",
+      "court_below": "ca11",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71658732",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71867004",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71867005",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71872250",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71872251",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71877961",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71895448",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71895450",
+      "court_below": "ca10",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71902746",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71903502",
+      "court_below": "ca3",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/7191311",
+      "court_below": "ca10",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71978741",
+      "court_below": "ca1",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/71978744",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71983743",
+      "court_below": "ca3",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/71988984",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72005945",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72010643",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72017725",
+      "court_below": "ca11",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72017726",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72132548",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72138143",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72138839",
+      "court_below": "ca4",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72143460",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72163396",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72163397",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72315900",
+      "court_below": "ca11",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72317507",
+      "court_below": "cadc",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72321650",
+      "court_below": "ca6",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72328872",
+      "court_below": "ca6",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72350770",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72356394",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72362630",
+      "court_below": "ca7",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/7239759",
+      "court_below": "ca1",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/7239760",
+      "court_below": "cadc",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72461101",
+      "court_below": "district",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72463767",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72463795",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72463817",
+      "court_below": "ca3",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72463831",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72463896",
+      "court_below": "cadc",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72464015",
+      "court_below": "cafc",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72464021",
+      "court_below": "cafc",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72464089",
+      "court_below": "ca5",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72464349",
+      "court_below": "ca7",
+      "term": 2019,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72464744",
+      "court_below": "ca5",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72465061",
+      "court_below": "ca8",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72465410",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72465416",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72465582",
+      "court_below": "cadc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72465592",
+      "court_below": "state",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72465857",
+      "court_below": "cadc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72465860",
+      "court_below": "cadc",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72466140",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72466149",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72466202",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72466223",
+      "court_below": "ca2",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72466229",
+      "court_below": "ca4",
+      "term": 2020,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72466497",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72466705",
+      "court_below": "ca9",
+      "term": 2020,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72466758",
+      "court_below": "cadc",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72469544",
+      "court_below": "ca7",
+      "term": 2020,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72470395",
+      "court_below": "ca11",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72470937",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72471190",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72471191",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72471193",
+      "court_below": "ca5",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72471509",
+      "court_below": "ca2",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72471601",
+      "court_below": "ca10",
+      "term": 2021,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72473626",
+      "court_below": "ca4",
+      "term": 2021,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72475291",
+      "court_below": "ca7",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72475659",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72475714",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72475760",
+      "court_below": "cadc",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72475948",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72477663",
+      "court_below": "ca11",
+      "term": 2022,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72479172",
+      "court_below": "ca9",
+      "term": 2022,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72479364",
+      "court_below": "ca10",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72479449",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72479621",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72479786",
+      "court_below": "ca5",
+      "term": 2023,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72479804",
+      "court_below": "ca10",
+      "term": 2023,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72482601",
+      "court_below": "ca9",
+      "term": 2023,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72483489",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483540",
+      "court_below": "state",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483576",
+      "court_below": "district",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483591",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483743",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483760",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72483856",
+      "court_below": "ca2",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72483874",
+      "court_below": "ca9",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72484107",
+      "court_below": "state",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72484126",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/72484134",
+      "court_below": "ca5",
+      "term": 2024,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72485952",
+      "court_below": "cadc",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72486825",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72487129",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72487134",
+      "court_below": "ca3",
+      "term": 2024,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/72487163",
+      "court_below": "cafc",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72487215",
+      "court_below": "ca10",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72598770",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/72610778",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/7266059",
+      "court_below": "district",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73112739",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73112741",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73129750",
+      "court_below": "ca1",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73215956",
+      "court_below": "ca4",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73215957",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73221533",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73228193",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73250786",
+      "court_below": "ca4",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73253921",
+      "court_below": "ca4",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73265897",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73272488",
+      "court_below": "ca3",
+      "term": 2026,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73274853",
+      "court_below": "ca8",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73274859",
+      "court_below": "state",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73274866",
+      "court_below": "ca11",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73275179",
+      "court_below": "ca7",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73275187",
+      "court_below": "state",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73275191",
+      "court_below": "cafc",
+      "term": 2024,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73277468",
+      "court_below": "ca11",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73277583",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73278422",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73278510",
+      "court_below": "ca6",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73278555",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73279009",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73279012",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73279024",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73279026",
+      "court_below": "ca10",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73279865",
+      "court_below": "ca11",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73280341",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73280343",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73280386",
+      "court_below": "ca2",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73280982",
+      "court_below": "ca9",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281006",
+      "court_below": "ca6",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281007",
+      "court_below": "ca3",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73281043",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281056",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281102",
+      "court_below": "ca5",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281367",
+      "court_below": "cadc",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73281386",
+      "court_below": "cadc",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73281619",
+      "court_below": "state",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73282277",
+      "court_below": "state",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73283862",
+      "court_below": "ca11",
+      "term": 2026,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/73500212",
+      "court_below": "ca9",
+      "term": 2025,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73500246",
+      "court_below": "ca4",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/73500251",
+      "court_below": "state",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/73520108",
+      "court_below": "ca4",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/7990068",
+      "court_below": "ca1",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/7990069",
+      "court_below": "ca3",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/7990070",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/7990071",
+      "court_below": "ca2",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/7990072",
+      "court_below": "ca5",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/7990073",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8021656",
+      "court_below": "ca3",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8021657",
+      "court_below": "ca6",
+      "term": 2017,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/8021658",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/8127707",
+      "court_below": "cadc",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8127708",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8127710",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8127711",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8127712",
+      "court_below": "ca5",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8159838",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8159839",
+      "court_below": "ca8",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8159840",
+      "court_below": "ca8",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8159842",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8343446",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8343448",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8343449",
+      "court_below": "ca10",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8343450",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8343451",
+      "court_below": "ca9",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8371993",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/8371994",
+      "court_below": "cafc",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8371995",
+      "court_below": "ca6",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8371996",
+      "court_below": "cadc",
+      "term": 2017,
+      "united_states": "respondent"
+    },
+    {
+      "case_id": "scotus/8371997",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8492424",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8492425",
+      "court_below": "state",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8492426",
+      "court_below": "ca11",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8492427",
+      "court_below": "ca10",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8492428",
+      "court_below": "ca3",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/8513621",
+      "court_below": "ca6",
+      "term": 2017,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/9026000012",
+      "court_below": "ca4",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/9026000096",
+      "court_below": "ca9",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000104",
+      "court_below": "ca2",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000109",
+      "court_below": "ca9",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/9026000142",
+      "court_below": "ca2",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000199",
+      "court_below": "ca5",
+      "term": 2026,
+      "united_states": "none"
+    },
+    {
+      "case_id": "scotus/9026000201",
+      "court_below": "ca5",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000204",
+      "court_below": "ca5",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000239",
+      "court_below": "cadc",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000304",
+      "court_below": "ca9",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000348",
+      "court_below": "ca2",
+      "term": 2026,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000426",
+      "court_below": "ca1",
+      "term": 2025,
+      "united_states": "petitioner"
+    },
+    {
+      "case_id": "scotus/9026000452",
+      "court_below": "ca3",
+      "term": 2026,
+      "united_states": "none"
+    }
+  ],
+  "cells": [
+    {
+      "cut": "court_below",
+      "decided_term": 2026,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2026,
+      "disturbed": 1,
+      "key": "none",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 0,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 0,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 4,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca4",
+      "parsed": 2,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 5,
+      "key": "ca5",
+      "parsed": 6,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 4,
+      "key": "ca9",
+      "parsed": 5,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "cadc",
+      "parsed": 2,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 1,
+      "term": 2025
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 12,
+      "key": "none",
+      "parsed": 15,
+      "term": 2025
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 4,
+      "key": "petitioner",
+      "parsed": 6,
+      "term": 2025
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 3,
+      "key": "respondent",
+      "parsed": 5,
+      "term": 2025
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 0,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "ca3",
+      "parsed": 4,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 3,
+      "key": "ca4",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 3,
+      "key": "ca5",
+      "parsed": 5,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "ca9",
+      "parsed": 2,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 0,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 0,
+      "key": "district",
+      "parsed": 2,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2025,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 4,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 12,
+      "key": "none",
+      "parsed": 24,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 2,
+      "key": "petitioner",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2025,
+      "disturbed": 6,
+      "key": "respondent",
+      "parsed": 10,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 3,
+      "key": "ca10",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 4,
+      "key": "ca2",
+      "parsed": 4,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca3",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 4,
+      "key": "ca4",
+      "parsed": 4,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 8,
+      "key": "ca5",
+      "parsed": 10,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 2,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 3,
+      "key": "ca9",
+      "parsed": 4,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 3,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 17,
+      "key": "none",
+      "parsed": 22,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 6,
+      "key": "petitioner",
+      "parsed": 7,
+      "term": 2024
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 9,
+      "key": "respondent",
+      "parsed": 11,
+      "term": 2024
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 2,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca2",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca3",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 3,
+      "key": "ca4",
+      "parsed": 3,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 4,
+      "key": "ca5",
+      "parsed": 5,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca6",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 0,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "ca9",
+      "parsed": 3,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 2,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 1,
+      "key": "cafc",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2024,
+      "disturbed": 2,
+      "key": "state",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 7,
+      "key": "none",
+      "parsed": 14,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 3,
+      "key": "petitioner",
+      "parsed": 4,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2024,
+      "disturbed": 5,
+      "key": "respondent",
+      "parsed": 10,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 0,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 4,
+      "key": "ca5",
+      "parsed": 5,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca6",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca7",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 0,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 4,
+      "key": "ca9",
+      "parsed": 9,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "cadc",
+      "parsed": 2,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 1,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 11,
+      "key": "none",
+      "parsed": 12,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "petitioner",
+      "parsed": 5,
+      "term": 2023
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 7,
+      "key": "respondent",
+      "parsed": 11,
+      "term": 2023
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 4,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 4,
+      "key": "ca2",
+      "parsed": 5,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca3",
+      "parsed": 4,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 4,
+      "key": "ca5",
+      "parsed": 6,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca8",
+      "parsed": 3,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "ca9",
+      "parsed": 4,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 2,
+      "key": "cafc",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 1,
+      "key": "district",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2023,
+      "disturbed": 3,
+      "key": "state",
+      "parsed": 3,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 15,
+      "key": "none",
+      "parsed": 17,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 6,
+      "key": "petitioner",
+      "parsed": 9,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2023,
+      "disturbed": 4,
+      "key": "respondent",
+      "parsed": 10,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "ca11",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca2",
+      "parsed": 3,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca3",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca4",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 3,
+      "key": "ca5",
+      "parsed": 3,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "ca7",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "ca8",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 9,
+      "key": "ca9",
+      "parsed": 12,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "cadc",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "state",
+      "parsed": 2,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 15,
+      "key": "none",
+      "parsed": 20,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 6,
+      "key": "petitioner",
+      "parsed": 6,
+      "term": 2022
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 5,
+      "key": "respondent",
+      "parsed": 11,
+      "term": 2022
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "ca11",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 3,
+      "key": "ca2",
+      "parsed": 4,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "ca3",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 1,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 7,
+      "key": "ca5",
+      "parsed": 10,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 3,
+      "key": "ca9",
+      "parsed": 5,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 0,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "state",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 8,
+      "key": "none",
+      "parsed": 18,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 2,
+      "key": "petitioner",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2022,
+      "disturbed": 8,
+      "key": "respondent",
+      "parsed": 9,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 2,
+      "key": "ca11",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 2,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 2,
+      "key": "ca4",
+      "parsed": 2,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 3,
+      "key": "ca5",
+      "parsed": 4,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 3,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 0,
+      "key": "ca7",
+      "parsed": 2,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 4,
+      "key": "ca9",
+      "parsed": 5,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 4,
+      "key": "cadc",
+      "parsed": 4,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 0,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 3,
+      "key": "state",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 16,
+      "key": "none",
+      "parsed": 19,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 2,
+      "key": "petitioner",
+      "parsed": 3,
+      "term": 2021
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 7,
+      "key": "respondent",
+      "parsed": 10,
+      "term": 2021
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 5,
+      "key": "ca1",
+      "parsed": 5,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 0,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 2,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "ca3",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 0,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 5,
+      "key": "ca5",
+      "parsed": 6,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 3,
+      "key": "ca6",
+      "parsed": 4,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 7,
+      "key": "ca9",
+      "parsed": 7,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 3,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 0,
+      "key": "district",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2021,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 17,
+      "key": "none",
+      "parsed": 20,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 8,
+      "key": "petitioner",
+      "parsed": 10,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2021,
+      "disturbed": 4,
+      "key": "respondent",
+      "parsed": 5,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 2,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 0,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca2",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 3,
+      "key": "ca3",
+      "parsed": 5,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 2,
+      "key": "ca4",
+      "parsed": 2,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 0,
+      "key": "ca5",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 12,
+      "key": "ca9",
+      "parsed": 14,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 3,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 4,
+      "key": "cafc",
+      "parsed": 4,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "district",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 1,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 19,
+      "key": "none",
+      "parsed": 23,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 11,
+      "key": "petitioner",
+      "parsed": 11,
+      "term": 2020
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "respondent",
+      "parsed": 4,
+      "term": 2020
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 2,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 0,
+      "key": "ca2",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 2,
+      "key": "ca3",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 5,
+      "key": "ca5",
+      "parsed": 7,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 4,
+      "key": "ca6",
+      "parsed": 4,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 5,
+      "key": "ca9",
+      "parsed": 5,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 3,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 1,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 2,
+      "key": "other-federal",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2020,
+      "disturbed": 0,
+      "key": "state",
+      "parsed": 3,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 16,
+      "key": "none",
+      "parsed": 22,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 6,
+      "key": "petitioner",
+      "parsed": 6,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2020,
+      "disturbed": 6,
+      "key": "respondent",
+      "parsed": 7,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 2,
+      "key": "ca2",
+      "parsed": 3,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 2,
+      "key": "ca3",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 2,
+      "key": "ca4",
+      "parsed": 4,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 2,
+      "key": "ca5",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 6,
+      "key": "ca9",
+      "parsed": 6,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 1,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "state",
+      "parsed": 2,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 10,
+      "key": "none",
+      "parsed": 13,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 5,
+      "key": "petitioner",
+      "parsed": 7,
+      "term": 2019
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 3,
+      "key": "respondent",
+      "parsed": 3,
+      "term": 2019
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 5,
+      "key": "ca1",
+      "parsed": 5,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 3,
+      "key": "ca11",
+      "parsed": 6,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 4,
+      "key": "ca2",
+      "parsed": 5,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "ca3",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 0,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 4,
+      "key": "ca5",
+      "parsed": 5,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 0,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 0,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 3,
+      "key": "ca9",
+      "parsed": 4,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 2,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 5,
+      "key": "cafc",
+      "parsed": 6,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 5,
+      "key": "state",
+      "parsed": 7,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 20,
+      "key": "none",
+      "parsed": 32,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 3,
+      "key": "petitioner",
+      "parsed": 5,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 9,
+      "key": "respondent",
+      "parsed": 12,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 3,
+      "key": "ca2",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 3,
+      "key": "ca4",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca5",
+      "parsed": 2,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 3,
+      "key": "ca9",
+      "parsed": 4,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 3,
+      "key": "cafc",
+      "parsed": 4,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "district",
+      "parsed": 2,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "state",
+      "parsed": 3,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 15,
+      "key": "none",
+      "parsed": 19,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 3,
+      "key": "petitioner",
+      "parsed": 4,
+      "term": 2018
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 4,
+      "key": "respondent",
+      "parsed": 6,
+      "term": 2018
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2019,
+      "disturbed": 0,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2019,
+      "disturbed": 0,
+      "key": "none",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 0,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 0,
+      "key": "ca10",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "ca11",
+      "parsed": 5,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 0,
+      "key": "ca2",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "ca3",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 0,
+      "key": "ca4",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "ca5",
+      "parsed": 2,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "ca6",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "ca8",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 6,
+      "key": "ca9",
+      "parsed": 8,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 0,
+      "key": "cafc",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2018,
+      "disturbed": 6,
+      "key": "state",
+      "parsed": 6,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 19,
+      "key": "none",
+      "parsed": 30,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 2,
+      "key": "petitioner",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2018,
+      "disturbed": 1,
+      "key": "respondent",
+      "parsed": 5,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 1,
+      "key": "ca1",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 0,
+      "key": "ca10",
+      "parsed": 2,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 2,
+      "key": "ca11",
+      "parsed": 2,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 1,
+      "key": "ca2",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 1,
+      "key": "ca7",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 0,
+      "key": "ca8",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 3,
+      "key": "ca9",
+      "parsed": 4,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 1,
+      "key": "cadc",
+      "parsed": 1,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 2,
+      "key": "district",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "court_below",
+      "decided_term": 2017,
+      "disturbed": 2,
+      "key": "state",
+      "parsed": 2,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2017,
+      "disturbed": 6,
+      "key": "none",
+      "parsed": 7,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2017,
+      "disturbed": 3,
+      "key": "petitioner",
+      "parsed": 3,
+      "term": 2017
+    },
+    {
+      "cut": "united_states",
+      "decided_term": 2017,
+      "disturbed": 4,
+      "key": "respondent",
+      "parsed": 8,
+      "term": 2017
+    }
+  ],
+  "court_below_rule": "court-below-v1",
+  "min_parsed": 30,
+  "party_rule": "party-v1",
+  "rule": "merits-cuts-v1",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,25 @@
+# Why settlement leads
+
+The December 21 snapshot has the complaint and an unnumbered intake entry. I read the complaint's factual account, design allegations, choice-of-law discussion, claims and requested relief in ECF 1, and checked the cover sheet. No defense brief, opposition, reply or judge's name appears in the record. There is no indication of negotiations. This is a forecast from the allegations at filing, with considerable uncertainty about both the governing law and what the full conversations will show.
+
+## Closure without a merits decision — 65%
+
+Dean sues individually and as guardian. She describes two hospitalizations, quotes exchanges surrounding an attempt to leave home, and alleges treatment expenses and lost income (ECF 1, ¶¶ 10, 25–30, 50–61, 287). Those allegations give the parties a concrete damages dispute they can resolve individually. The suit involves one family, so a resolution can address its treatment costs and lost income without a class settlement. Google faces discovery into testing and engagement incentives, while the family faces the cost and uncertainty of medical expert evidence. Both have reasons to settle if even one substantial injury theory survives. The request for sweeping changes to Gemini in paragraph 310 and Google's interest in defending a widely used service give them reasons to litigate first.
+
+A useful comparison is *Garcia v. Character Technologies*, M.D. Fla. 6:24-cv-01903. The court allowed claims about the app's design to proceed, distinguished its expressive content and deferred a broad speech defense (ECF 115, pp. 26–36, 47–48). Counsel later reported settlement (ECF 244), followed by voluntary dismissal with prejudice (ECF 278, 280). Google was among the defendants. That sequence makes settlement after a contested pleading stage credible here. The different chatbot, governing law and injuries limit the comparison. Most of my 65% goes to settlement, with a small allowance for other voluntary or procedural closure. A partial dismissal followed by settlement still belongs here.
+
+## Defense judgment — 27%
+
+In *Gavalas v. Google*, N.D. Cal. 5:26-cv-01849, Google and Alphabet argue that the harm attributed to Gemini depends on the substance of its answers, that it falls outside product liability and that the First Amendment protects expressive choices (ECF 31, contents and introduction). I read the opening portion of that motion. The hearing and scheduling entries establish no holding on those issues (ECF 39, 49). I treat these as potential defenses in Dean.
+
+The distinction matters because many of Dean's strongest examples turn on the advice given (ECF 1, ¶¶ 45–56, 185–190). The Ninth Circuit's distinction between a book and the ideas it conveys in *Winter v. G.P. Putnam's Sons*, 938 F.2d 1033, 1034–36 (1991), supports a challenge to strict liability for those answers. Yet time controls and prompts to continue a session can be assessed separately. Counts II, IV and V plead duties of care independently of product status (¶¶ 144–157, 196–203, 217–219, 232–234). That limits the prospect of a complete pleading defeat.
+
+A stronger route to defense judgment is failure of proof after discovery. The chronology alone cannot isolate the effects of Gemini from other contributors to the daughter's condition. Dean acknowledges initial disclaimers and difficulty enforcing a family limit (¶¶ 21, 51–53, 150, 157). Whether a different warning or optional limit would have changed use early enough to prevent injury is a serious evidentiary question.
+
+## Mixed judgment — 5% · Plaintiff judgment — 3%
+
+The alleged exchanges, reported deterioration and cited research on dependency could persuade a jury that a particular design choice aggravated an existing vulnerability. My 8% combined estimate reflects both that possibility and the likelihood that a strong evidentiary record would prompt settlement before verdict. I put more weight on a split judgment because Google LLC's alleged operational role is clearer than Alphabet's control over particular choices, and the privacy claims depend on separate proof of what users could reasonably expect about disclosures and data use (¶¶ 170–173, 293, 301–305).
+
+There is also a geographic and timing problem for a broader recovery. The family lives in Maryland. Paragraph 175 cites 2026 terms for paid API services without establishing that they governed the consumer use described in 2024–25. California design decisions provide a separate connection, but the reach of California's statutes remains uncertain (¶¶ 10–15, 174–177). Dean alleges continuing injury after January 1, 2026, yet describes current use as limited to creative interests (¶¶ 59, 268–274). A claim under the new chatbot law would need to connect a covered violation after its effective date to harm. The earlier crises alone do little to establish that link.
+
+The CourtListener search for an additional social media order was throttled. I stopped retrieval and relied on the provisioned record and the comparisons documented above. The probabilities are case-specific estimates.
