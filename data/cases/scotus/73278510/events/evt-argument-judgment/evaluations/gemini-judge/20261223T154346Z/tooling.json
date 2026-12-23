@@ -1,0 +1,22 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/73278510",
+  "gaps": [],
+  "helpful": [
+    "provisioned opinion writings under record/opinion/writings/OT2026-3/ for forecast-document review",
+    "fedcourts statpack-at for verifying candidates' prediction-time merits base-rate counts against build d10986950e33",
+    "metrics/statpack.md for checking strictly-prior OT2017-OT2024 merits grant-Term coverage and the excluded guard"
+  ],
+  "notes": "All provisioned inputs, candidate stages, writings, and historical statpack reconstruction worked cleanly.",
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

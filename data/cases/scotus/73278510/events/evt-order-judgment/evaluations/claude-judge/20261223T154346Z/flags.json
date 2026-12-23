@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "provisioning",
+      "event_id": "evt-order-judgment",
+      "message": "record/opinion/ carried no majority-opinion.txt and no opinion.json for this merits cell, while record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (Gorsuch, sha256 824fc354..., 22230 chars) and 02-concurrence.txt (Barrett) were staged. Following the contract's rule that an absent majority slot is the mask and a substitute text is not, both semantic claims are graded not-addressed / not-ingested for codex-baseline, gemini-baseline and claude-baseline. The staged opinion-of-the-court writing addresses both axes (ground: ordinary meaning of unmodified 'goods or services' plus meaningful variation against the PII definition; breadth: a general construction of 'consumer' with other defences left for remand), so these masks would become ordinal grades if the majority slot were provisioned or if the writing is meant to stand in for it. The writings were used only for the forecast-document grades.",
+      "severity": "warning"
+    },
+    {
+      "category": "other",
+      "event_id": "evt-order-judgment",
+      "message": "vote_accuracy was computed after matching Justices by surname: codex-baseline names Justices in full form ('John G. Roberts, Jr.') and gemini-baseline in lowercase, against the outcome's surname keys. On a surname match each candidate scores 6 of 9. If the stamp or board matches on the raw string, those cells' figures will differ from the elicited ones.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

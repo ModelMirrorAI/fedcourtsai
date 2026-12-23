@@ -1,0 +1,14 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-order-judgment",
+      "message": "The complete outcome uses capitalized surnames. Full names for codex-baseline and lowercase surnames for gemini-baseline produce no exact overlaps in pipeline.evaluate.vote_accuracy, so both cell fields are null. The leaderboard's bench_vote_accuracy resolves all nine names for each and returns 6/9 in both cases.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z"
+}

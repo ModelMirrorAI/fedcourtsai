@@ -1,0 +1,1 @@
+I checked the committed interim tables in `metrics/statpack.md` and `metrics/statpack.json` against the candidates’ frozen digest and historical counts. All case evidence came from the provisioned inputs. I made no corpus, CourtListener or web queries.

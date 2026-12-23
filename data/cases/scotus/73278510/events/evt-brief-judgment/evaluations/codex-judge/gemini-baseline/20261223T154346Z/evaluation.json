@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.57,
+    "notes": "The decision resolves a two-to-two circuit split over who can invoke a federal privacy statute carrying $2,500 in liquidated damages per violation. It reaches mixed-content sites with nonvideo customers nationwide. Provider status and knowing disclosure through tracking pixels remain open, limiting the decision\u2019s reach."
+  },
+  "brier_score": 0.022500000000000006,
+  "brier_skill_score": 0.7429895048870372,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.06504506305320593
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": 0.06504506305320593,
+    "total": 0.06504506305320593
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:48:56.021710Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 forward log predates October argument and December judgment. All 46 results are unobserved. The queries show August docket and brief reads and a Salazar Paramount search described as a rate-limited Sixth Circuit lookup. The prose weighs possible outcomes and shows no knowledge of the Supreme Court disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 9 judgment reversed and remanded.",
+        "claim": "The Court will reverse the Sixth Circuit.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Part II gives \u201cgoods or services\u201d its ordinary scope and presumes different directions from different terms two subsections apart.",
+        "claim": "Ordinary meaning and Congress\u2019s selective use of \u201cvideo\u201d in the protected-information definition will defeat an audiovisual restriction.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Part II treats a candy buyer as a consumer while distinguishing information about the purchase from information about a video request.",
+        "claim": "The rule will cover nonvideo goods and services generally, beyond the newsletter at issue.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "All nine joined Gorsuch. Barrett wrote separately on Article III standing.",
+        "claim": "The Court will divide 7\u20132 or 6\u20133, with Roberts and Kavanaugh the likeliest dissenters.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:48:56.021710Z"
+  },
+  "reasoning_quality": 0.82,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Judgment entered December 9, 2026. The designated majority-opinion.txt is absent, so there is no eligible majority text for the doctrinal ground.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "Judgment entered December 9, 2026. The designated majority-opinion.txt is absent, so there is no eligible majority text for the scope of the holding.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

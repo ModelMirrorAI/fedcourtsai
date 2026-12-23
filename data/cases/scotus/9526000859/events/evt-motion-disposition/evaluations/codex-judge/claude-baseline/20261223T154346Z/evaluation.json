@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.07,
+    "notes": "The ability to seek relief from an immigration-related judgment matters to Gupta. The stay concerns one litigant\u2019s filing restrictions in the Orlando Division. The summary denial supplies no broader rule on access to court."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000859",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.25,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.002,
+          "Gorsuch": 0.002,
+          "Jackson": 0.004,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.004,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:57:32.387129Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 16 forward log captured all eight calls. The corpus command targets the linked petition 26-5900 and a general denied-case sample that the retrieval note reports was refused. The recorded document date is October 22. The rationale describes the December 4 submission and treats this application as pending. Nothing points to prior access to the December 22 order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The docket records submission December 4 and denial by Thomas December 22, 18 days later.",
+        "claim": "Thomas will deny the stay himself in December within a few weeks of submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes directly from submission to denial and interim_signals.response_requested is false.",
+        "claim": "The application will be decided without calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The final referral signal is false and the December 22 entry attributes the denial to Thomas alone.",
+        "claim": "Thomas will decide the initial application without referring it to the Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The two docket entries record submission and denial only. The final interim_signals count is zero.",
+        "claim": "No amicus brief will be submitted before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 22 entry lists no separate writing. The outcome has null writing_roles and no staged text independently settles authorship.",
+        "claim": "No Justice will write separately about the denial.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T030317Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:57:32.387129Z"
+  },
+  "reasoning_quality": 0.61,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

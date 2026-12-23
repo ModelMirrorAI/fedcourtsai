@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "flags": [
+    {
+      "category": "provisioning",
+      "severity": "warning",
+      "event_id": "evt-argument-judgment",
+      "message": "record/opinion/majority-opinion.txt and opinion.json are absent, but the opinion of the Court is staged at record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (writings.json, sha256 824fc354...). The contract makes the majority-opinion slot the only text semantic grades may rest on, so both semantic-v1 claims are masked not-addressed/not-ingested for all three candidates even though the staged writing addresses both axes directly. Staging the majority slot and re-running would turn six masked rows into substantive grades."
+    }
+  ]
+}

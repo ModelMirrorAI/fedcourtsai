@@ -1,0 +1,187 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.55,
+    "notes": "Resolves a 2-2 circuit split on who is a VPPA 'consumer', the threshold element in a large wave of tracking-pixel class actions with $2,500-per-violation statutory damages; heavy business amicus interest. But it is a single-clause statutory question, decided unanimously in a short opinion that calls itself 'limited, if consequential' and leaves provider status, PII and standing open, so much of the practical exposure remains to be fought in the lower courts."
+  },
+  "brier_score": 0.0625,
+  "brier_skill_score": 0.28608195801954783,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.75,
+        "score": 0.025045063053205932
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.05,
+          "Barrett": 0.12,
+          "Gorsuch": 0.13,
+          "Jackson": 0.1,
+          "Kagan": 0.17,
+          "Kavanaugh": 0.13,
+          "Roberts": 0.1,
+          "Sotomayor": 0.1,
+          "Thomas": 0.06,
+          "per-curiam": 0.04
+        },
+        "score": 0.017782460066230434,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.55,
+          "Barrett": 0.25,
+          "Gorsuch": 0.28,
+          "Jackson": 0.3,
+          "Kagan": 0.12,
+          "Kavanaugh": 0.25,
+          "Roberts": 0.08,
+          "Sotomayor": 0.18,
+          "Thomas": 0.4
+        },
+        "score": -0.02428002974353613,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.025045063053205932,
+    "total": 0.025045063053205932
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:48:41.403491Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell; prediction created 2026-10-28, before the 2026-12-09 judgment. The log is fully captured: shell and file reads of the prompt, the provisioned record (snapshot, QP, transcript, argument features, brief tables of contents), the schema and the committed statpack. No web or MCP call, no read under data/qp-topics/, no document dated on or after resolution. The reasoning states it used no retrieval beyond the provisioned inputs and forecasts a 7-2 split that did not occur, which is inconsistent with knowing the outcome.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: judgment 'reversed'; writings/OT2026-3/01-opinion-of-the-court.txt: 'its judgment is reversed and the case is remanded for further proceedings'.",
+        "claim": "The judgment is reversed and remanded, the Court rejecting the Sixth Circuit's audiovisual-only reading of 'consumer' (vacatur named as the close alternative).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "writings/OT2026-3/01-opinion-of-the-court.txt: 'from' denotes 'only its source'; Congress 'employed a narrowing modifier only in the second place'. The Court relies on the (a)(3) contrast; it does not lean on (a)(4)'s wording as a contrast.",
+        "claim": "The ground: 'goods or services' is unmodified; 'from a video tape service provider' names the source, not the subject matter; the contrast with 'video materials or services' in (a)(3) is decisive.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "writings/OT2026-3/01-opinion-of-the-court.txt, closing section: other defenses 'may remain available on remand', and 'nothing prevents Paramount from complying ... by restricting the data it discloses or by securing consent'.",
+        "claim": "The Court answers the consequences argument by pointing to the elements left for remand and to easy prospective consent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "writings/OT2026-3/01-opinion-of-the-court.txt: 'All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer'. VTSP and knowing-disclosure/PII are named as open; on standing the Court is silent rather than expressly reserving (Barrett's concurrence says so).",
+        "claim": "The holding is narrow: only the 'consumer' definition is decided; VTSP status, PII and standing are expressly reserved, with no broader rule on online video or ad-tech.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json: unanimous, Gorsuch for the Court, no dissent. One part held: Barrett did concur, and on standing, though she resolved it rather than stressing it stayed open.",
+        "claim": "The vote is 7-2 with Thomas and Alito dissenting; Kagan most likely writes, Alito writes the dissent, and a concurrence from Kavanaugh or Barrett on the open limits is plausible.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:48:41.403491Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "No majority opinion in the record's graded slot: record/opinion/majority-opinion.txt (and opinion.json) is absent, and the contract fixes that file as the only text a semantic grade may rest on. The Court's opinion does exist (decided 2026-12-09) and its text is staged only under record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt, which the contract assigns to the forecast-document grade, so this claim is masked rather than graded against a substitute slot.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "No majority opinion in the record's graded slot: record/opinion/majority-opinion.txt (and opinion.json) is absent, and the contract fixes that file as the only text a semantic grade may rest on. The Court's opinion does exist (decided 2026-12-09) and its text is staged only under record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt, which the contract assigns to the forecast-document grade, so this claim is masked rather than graded against a substitute slot.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.777778
+}

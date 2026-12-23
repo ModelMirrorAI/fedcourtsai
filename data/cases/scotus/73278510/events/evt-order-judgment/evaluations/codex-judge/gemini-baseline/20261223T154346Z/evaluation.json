@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.64,
+    "notes": "The nationwide rule resolves a four-circuit split and matters to publishers, retailers and people whose viewing histories are shared with ad platforms. The VPPA allows $2,500 in liquidated damages per violation. Provider status and knowing disclosure remain open, limiting what the decision settles about tracking pixels."
+  },
+  "brier_score": 0.42250000000000004,
+  "brier_skill_score": -3.8260859637878566,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.35,
+        "score": -0.3349549369467941
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.3349549369467941,
+    "total": -0.3349549369467941
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T15:54:19.691957Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All 34 August 16 results are unobserved, including the search for \u201cSalazar v. Paramount\u201d Supreme Court VPPA. I assessed the query and prose. The search concerns a then-pending case, the rationale discusses the circuit split, and the retrieval note anticipates October argument. None indicates access to the December 9 decision.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.04,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The recorded judgment is reversed, with a remand for further proceedings.",
+        "claim": "The Court will affirm the Sixth Circuit's judgment for Paramount.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II reads 'goods or services' broadly and rejects inserting 'video' into the consumer definition.",
+        "claim": "A newsletter subscription will be excluded because consumers must subscribe to audiovisual offerings.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II rejects the anomaly argument because the information protected by \u00a72710(b) remains a separate question even for customers purchasing nonvideo goods.",
+        "claim": "The majority will narrow consumer status to prevent liability beyond the statute's video focus.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The complete vote record shows all nine joining Gorsuch's textual reading for Salazar. Barrett alone wrote separately.",
+        "claim": "Six Justices will back Paramount while Sotomayor, Kagan and Jackson dissent on textual grounds.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket records an argued decision resolving the statutory dispute.",
+        "claim": "The Court is unlikely to dismiss the writ as improvidently granted.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:54:19.691957Z"
+  },
+  "reasoning_quality": 0.36,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "The Court entered judgment, but record/opinion/majority-opinion.txt is absent. The writings collection cannot replace the designated majority text for grading the doctrinal ground.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "The Court entered judgment, but record/opinion/majority-opinion.txt is absent. The writings collection cannot replace the designated majority text for grading the breadth of the holding.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": null
+}

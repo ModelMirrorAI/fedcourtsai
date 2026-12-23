@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "Private two-party judgment-debt dispute: a stay of the Ninth Circuit's mandate pending a cert petition on whether Rule 60(b)(5) satisfaction relief reaches a judgment confirming a foreign arbitral award. Unpublished memorandum below, no en banc interest, no response called for, no amicus, denied by the Circuit Justice alone in five days. Stakes are real to the parties (about $19M and a Chapter 7 claims fight) but negligible beyond them."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000886",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.001,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:00:57.515728Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, predicted 2026-12-21, one day before the 2026-12-22 denial. Log is outcome_only on every call (coverage 0.0), so graded on queries: provisioned record, statpack, fedcourts queries bounded --decided-before 2026-12-18, and CourtListener opinion searches/reads for AIG Baker, Thai-Lao Lignite, Steel Corp. of the Philippines and Wells Fargo v. WMR e-PIN (all 2009-2017 circuit precedents). No query targets this docket's own disposition, no web search, no data/qp-topics read. Reasoning treats the outcome as open.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.85,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Application (26A886) denied by Justice Kagan' on 2026-12-22; outcome.json actual_disposition denied, interim_granted 0. No administrative-stay entry appears on the docket.",
+        "claim": "Justice Kagan will deny the application in full, alone in chambers, with no administrative stay or partial relief.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested false, referred_to_court false, amicus_briefs 0; the docket carries only the Dec 17 submission and the Dec 22 denial by Justice Kagan.",
+        "claim": "No response will be called for from respondent Ma.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested false, referred_to_court false, amicus_briefs 0; the docket carries only the Dec 17 submission and the Dec 22 denial by Justice Kagan.",
+        "claim": "The application will not be referred to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested false, referred_to_court false, amicus_briefs 0; the docket carries only the Dec 17 submission and the Dec 22 denial by Justice Kagan.",
+        "claim": "No amicus filings will be made through disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Submitted Dec 17, denied Dec 22 (five days); outcome.json records no votes, no writing roles and no noted dissent.",
+        "claim": "Denial comes within roughly one to five days of submission (Dec 18-23, 2026), with no opinion, statement or noted dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261221T210902Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:00:57.515728Z"
+  },
+  "reasoning_quality": 0.9,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

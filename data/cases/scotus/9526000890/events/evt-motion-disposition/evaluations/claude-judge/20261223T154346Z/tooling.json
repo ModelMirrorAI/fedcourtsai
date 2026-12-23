@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000890",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": false,
+  "tools_used": [
+    "shell",
+    "file-read"
+  ],
+  "helpful": [
+    "Blinded staging with retrieval_log.json per candidate",
+    "outcome.json interim_reading / interim_signals"
+  ],
+  "gaps": [
+    "Captured logs carry result digests only, so whether a candidate's corpus query returned this case's own row cannot be checked directly"
+  ],
+  "notes": "Did not rebuild candidates' statpack; their pooled figures agreed with each other and no base-rate figure was marked wrong."
+}

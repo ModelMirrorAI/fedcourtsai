@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "Pro se application to stay a single-division vexatious-litigant filing injunction affirmed in an unpublished Eleventh Circuit opinion; denied by the Circuit Justice alone in 18 days with no response, referral, amicus or writing. No stakes beyond the applicant."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000859",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.001,
+          "Jackson": 0.001,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:52:56.398706Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell, run 2026-12-16, six days before the 2026-12-22 denial. Every log row is outcome_only (result contents not captured), so each is graded on its query: provisioned-record and statpack reads, corpus queries on 26-5900 and on 2020s rows decided before 2026-12-04, and CourtListener citation lookups (912 F.2d 1144, 792 F.2d 1069, 709 F.3d 1062). No query targets 26A859's own disposition; no web search. Reasoning treats the application as pending and the candidate's retrieval.md says no lookup queried the disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.9,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "Docket: 'Application (26A859) denied by Justice Thomas.' on 2026-12-22; outcome.json interim_reading=denied, interim_granted=0.",
+        "claim": "The application will be denied by an unsigned one-line order of Justice Thomas acting alone in chambers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Submitted 2026-12-04, denied 2026-12-22 (18 days).",
+        "claim": "Disposition within roughly one to three weeks of submission, most likely mid-to-late December 2026, before the January 8 conference.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested=false, referred_to_court=false, amicus_briefs=0.",
+        "claim": "No response will be requested from either set of respondents.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested=false, referred_to_court=false, amicus_briefs=0.",
+        "claim": "Thomas will not refer the application to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals: response_requested=false, referred_to_court=false, amicus_briefs=0. Outcome records no writing roles.",
+        "claim": "No amicus entry and no separate opinion, statement or dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261216T030317Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:52:56.398706Z"
+  },
+  "reasoning_quality": 0.85,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

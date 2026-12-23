@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "A unanimous, short statutory-interpretation ruling resolving a 2-2 circuit split on the VPPA's 'consumer' definition. Doctrinally modest and expressly limited by the Court, but commercially significant: it keeps alive a large body of tracking-pixel class actions against websites with $2,500-per-violation liquidated damages, and drew a heavy business and media amicus field. Mid-scale: consequential for an industry, not a landmark."
+  },
+  "brier_score": 0.3364000000000001,
+  "brier_skill_score": -2.8425924691555866,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.42,
+        "score": -0.24885493694679417
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.24885493694679417,
+    "total": -0.24885493694679417
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T15:49:02.494463Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction made 2026-08-16, before argument; the judgment issued 2026-12-09. The staged log is fully captured but narrow: it shows a base-rate review step reading the committed statpack, repo docs and source, and the candidate's own draft files; a '[redacted:fernet-token]' marker is the harness removing a credential-shaped string, not outcome material. The retrieval note reports nine CourtListener opinion searches for circuit VPPA cases, all failing with HTTP 429, and no web search. Nothing touches this case's judgment, and the reasoning does not presuppose it.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.05,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed', nine Justices in the majority.",
+        "claim": "The Court will affirm the Sixth Circuit, most likely 6-3.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Opinion Part II rejects the verb-association argument and holds any good or service suffices.",
+        "claim": "The majority holds a person is a 'consumer' only by renting, purchasing or subscribing to audiovisual goods or services, reading (a)(1) with (a)(4)'s parallel verbs.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Opinion's closing section: general consumer rule; provider-status and knowing-disclosure defenses 'may remain available on remand' \u2014 though the rule is the opposite one.",
+        "claim": "The rule will be categorical within the VPPA, without deciding the other VPPA elements or announcing a general internet-tracking rule.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "No dissent in writings.json. The reasoning the document assigned to a dissent is the reasoning of the unanimous Court; Barrett concurred separately on standing only.",
+        "claim": "Sotomayor, Kagan and Barrett will dissent, reading 'from a video tape service provider' as source-only and relying on (a)(3)'s express video modifier.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:49:02.494463Z"
+  },
+  "reasoning_quality": 0.4,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "The opinion addresses the axis and holds the opposite: 'goods or services' is unqualified; the 'renter, purchaser, or subscriber' verbs are not distinctly tied to video ('people in 1988 routinely rented, purchased, or subscribed to all manner of things'); 'from a video tape service provider' names the source, not the nature, of the goods; and (a)(3)'s express 'video' modifier shows the omission in (a)(1) is meaningful. Consumer status is not limited to audiovisual goods or services. [Graded against record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (sha256 824fc354\u2026, Gorsuch, J., for the Court).]",
+        "claim_id": "majority-ground",
+        "grade": "unsupported",
+        "mask_ground": null
+      },
+      {
+        "basis": "On the breadth axis the opinion matches the proposition's shape: a general rule on who is a 'consumer', with the Act's other liability elements (provider status, knowing disclosure of PII) expressly left unresolved for remand. But the categorical rule the Court adopted is the reverse of the one stated \u2014 a purchaser of a nonvideo good 'can qualify as a consumer under our reading of the Act' \u2014 so the breadth is right and the rule it attaches to is not. [Graded against record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (sha256 824fc354\u2026, Gorsuch, J., for the Court).]",
+        "claim_id": "ground-breadth",
+        "grade": "partially-supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.666667
+}

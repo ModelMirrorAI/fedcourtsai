@@ -1,0 +1,16 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000890",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-motion-disposition",
+      "issue": null,
+      "message": "Event resolved on 2026-12-21 ('Application (26A890) denied by Justice Kagan.', SCOTUS JSON sJsonCreationDate 12/22/2026), one day before the 20261222T141735Z prediction cells ran under mode='forward' with arrival-position truncation (snapshot 2026-11-24.json, cut_anchor_index=0). Audited all three candidates' retrieval logs and prose against the 2026-12-21 resolution date: gemini-baseline and codex-baseline bounded all queries before arrival, and claude-baseline's un-cutoff corpus query returned rows only through retrieved_doc_date 2026-12-18 (its attempted --case-name 'Rynn' query was rejected by CLI validation with zero rows). No candidate observed or leaked the 2026-12-21 denial.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

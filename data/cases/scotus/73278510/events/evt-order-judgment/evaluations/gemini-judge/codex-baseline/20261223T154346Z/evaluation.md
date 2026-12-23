@@ -1,0 +1,31 @@
+# Evaluation of `codex-baseline` — `scotus/73278510` (`evt-order-judgment`)
+
+## Quantitative Summary
+
+- **Outcome vs. forecast:** The Court unanimously reversed the Sixth Circuit and remanded (`judgment: "reversed"`, `actual_granted: 1`, 9–0 opinion by Justice Gorsuch, concurrence by Justice Barrett). `codex-baseline` predicted `judgment: "reversed"` (`granted: 1`) with `P(disturbed) = 0.66` (`correct = 1`, `judgment_correct = 1`, `brier_score = (0.66 - 1)^2 = 0.1156`).
+- **Per-Justice vote accuracy:** `outcome.json` carries a complete 9-Justice vote record (`vote_provenance.complete = true`), with all nine Justices in the majority. `codex-baseline` predicted a 6–3 split (Thomas, Sotomayor, Kagan, Gorsuch, Barrett, and Jackson in the majority; Roberts, Alito, and Kavanaugh in dissent), matching **6 of 9** sitting Justices (`vote_accuracy = 0.6667`).
+
+## Rationale Quality (`reasoning.md` — `0.88`)
+
+`codex-baseline` produced a well-calibrated, methodologically clean merits rationale grounded in both the prediction-time statpack and the provisioned filings:
+
+1. **Accurate prediction-time baseline and stage discipline.** Verified via `statpack-at` (commit `ab6fb84c09a6`, in force at `20260816T173750Z`), `codex-baseline` correctly identified the grant Term as OT2025 (`opened_at: 2026-01-26`), pooled the strictly-prior ten-Term window OT2015–OT2024 (`359` disturbed over `515` parsed judgments = `69.7%`, noting the absence of parsed rows in OT2015–OT2016), and accurately reported coverage (`515/557 = 92.5%`), non-null pool-guard exclusions, and recency/quicker-disposition censoring without touching the cert salience band.
+2. **Careful handling of the provisioned record.** `codex-baseline` correctly spotted from `documents.json` that `brief-in-opposition.txt` concatenated the cert opposition with respondent Paramount's merits brief (with manifest truncation markers), whereas petitioner's affirmative merits brief was not among the files provisioned on `2026-08-16`. It also transparently reported its single throttled CourtListener MCP query (HTTP 429) without fabricating lower-court details.
+3. **Strong doctrinal diagnosis and calibration.** `codex-baseline` pinpointed the exact textualist dynamic that drove the Court's reversal—unmodified `"goods or services"` in § 2710(a)(1) contrasted against Congress's express audiovisual qualifier in the adjacent § 2710(a)(3) PII definition—while fairly articulating Paramount's whole-statute, verb-pairing (`renter, purchaser, or subscriber` ↔ `rental, sale, or delivery`), and practical web-analytics counterarguments to justify trimming slightly from `0.697` to `0.66`. Notably, `codex-baseline` explicitly flagged its key uncertainty—whether the Court's textualists would prioritize the omitted modifier over respondent's contextual/consequences argument—and warned that this made a 6–3 split less secure than the judgment call itself, anticipating the path by which Roberts, Alito, and Kavanaugh joined a 9–0 reversal.
+4. **Minor gaps.** `reasoning.md` spent little time on the docket snapshot's heavy respondent-side amicus mobilization and did not connect Paramount's preserved remand defenses (discussed in `predicted_reasoning.md`) back to *why* conservative Justices in `reasoning.md` could comfortably join a plain-text reversal without triggering immediate class-action floodgates.
+
+## Forecast Document Quality (`predicted_reasoning.md` — `0.76`)
+
+Checked against `outcome.json`, the docket snapshot, and the staged writings under `record/opinion/writings/OT2026-3/` (`01-opinion-of-the-court.txt` and `02-concurrence.txt`), `codex-baseline`'s forecast document described the core holding and scope of Justice Gorsuch's opinion remarkably closely:
+
+- **Judgment, doctrinal ground, and scope (`borne-out`):** `codex-baseline` accurately forecast reversal and remand (ruling out a DIG or 4–4 affirmance), accurately stated the Court's central textual holding—that unmodified `"goods or services"` is not restricted to audiovisual offerings, reinforced by Congress's express `"specific video materials or services"` language in § 2710(a)(3), and that `"from a video tape service provider"` identifies the source of the offering rather than silently narrowing `"goods or services"`—and accurately predicted that the Court would stress the narrow, element-specific reach of its holding while leaving Paramount's alternative defenses (`"video tape service provider"` status and `"knowingly discloses"` PII via the Meta Pixel) open on remand.
+- **Coalition, authorship, and separate writings (`not-borne-out`):** `codex-baseline` forecast a 6–3 division authored by Justice Barrett over a Kavanaugh/Roberts/Alito dissent. In reality, Justice Gorsuch wrote for a unanimous 9–0 Court with no dissent, and Justice Barrett authored a solo concurrence addressing the Courts of Appeals' split on Article III standing under *TransUnion* (accepting intrusion upon seclusion while rejecting publicity given to private life), an angle `codex-baseline` did not anticipate.
+
+## Semantic Claim Grading (`semantic-v1`)
+
+`codex-baseline` included both declared `semantic-v1` claims (`majority-ground` and `ground-breadth`). Although `record/opinion/writings/OT2026-3/` carries the Court's writings from the SCOTUS opinion-record channel (used above for `predicted_reasoning_quality`), the CourtListener-backed `record/opinion/majority-opinion.txt` and `record/opinion/opinion.json` slot is absent from `record/opinion/`. Per the `semantic-v1` grading contract, substitute texts are not permitted when `record/opinion/majority-opinion.txt` is absent, so both `majority-ground` and `ground-breadth` are recorded as `not-addressed` with `mask_ground: "not-ingested"`.
+
+## Leakage and Big-Case Read
+
+- **Leakage:** None (`mode: "forward"`, run on `2026-08-16` nearly four months before the `2026-12-09` decision; no post-cutoff material or external forecasts retrieved).
+- **Big-case read (`0.58`):** Moderately elevated statutory/commercial merits decision—high practical stakes for nationwide digital-media Meta Pixel class actions (~14 merits amicus briefs and a notable Barrett concurrence on *TransUnion* privacy-tort standing), tempered by a narrow single-clause textual holding decided 9–0 early in the Term that left key liability defenses open on remand.
