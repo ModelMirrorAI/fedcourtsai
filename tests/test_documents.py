@@ -6277,6 +6277,33 @@ def test_a_pleading_line_number_before_a_city_ending_its_line_is_kept() -> None:
     assert scrubbed.text == (f"14 {CONTACT_PLACEHOLDER}\n15 {CONTACT_PLACEHOLDER}\n16 Petitioner\n")
 
 
+@pytest.mark.parametrize(
+    ("below", "left"),
+    [
+        # A city the line-end reading does not take, set far before the one
+        # it does: its state and ZIP code go, so no postal code stays on the
+        # line for the detector to miss behind the placeholder.
+        (
+            "cedar hollow, VT 05999                    Elm Fork, NH 03999",
+            f"cedar hollow, {CONTACT_PLACEHOLDER}                    {CONTACT_PLACEHOLDER}",
+        ),
+        (
+            "San Jos\u00e9, CA 95112                  Elm Fork, NH 03999",
+            f"San Jos\u00e9, {CONTACT_PLACEHOLDER}                  {CONTACT_PLACEHOLDER}",
+        ),
+    ],
+)
+def test_a_state_and_zip_code_left_before_a_line_ending_city_are_withheld(
+    below: str, left: str
+) -> None:
+    text = f"Jane Doe\n1234 Maple Street\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n{left}\n"
+    assert scrubbed.residuals == 0
+
+
 def test_a_city_and_zip_code_ending_a_line_are_withheld_past_a_blank_line_and_a_crlf() -> None:
     text = "Jane Doe\r\n1234 Maple Street\r\n\r\nOffice Annex - Cedar Hollow, VT 05999\r\n"
 
@@ -6620,10 +6647,20 @@ def test_a_provider_domain_that_is_no_signless_address_is_left(line: str) -> Non
     assert scrub_contact_details(text).text == text
 
 
-def test_a_run_longer_than_a_local_part_before_a_provider_domain_is_left() -> None:
-    text = f"{'a' * 70}gmail.com\n"
+@pytest.mark.parametrize(("run", "withheld"), [(64, True), (65, False)])
+def test_a_run_longer_than_a_local_part_before_a_provider_domain_is_left(
+    run: int, withheld: bool
+) -> None:
+    text = f"{'a' * run}gmail.com\n"
 
-    assert scrub_contact_details(text).text == text
+    assert (scrub_contact_details(text).text != text) is withheld
+
+
+@pytest.mark.parametrize("label", ["Email:", "E-mail:", "mailto:"])
+def test_a_signless_address_set_hard_behind_a_label_and_its_colon_is_withheld(label: str) -> None:
+    text = f"{label}jdoe7Ogmail.com\n"
+
+    assert scrub_contact_details(text).text == f"{label}{CONTACT_PLACEHOLDER}\n"
 
 
 _WITHHELD_BLOCK = "Jane Doe\n1234 Maple Street\nCedar Hollow, VT 05999\n(802) 555-0147\n"
@@ -6680,6 +6717,7 @@ def test_a_line_under_a_withheld_block_that_is_no_address_word_is_left(line: str
         # line of words between; and a gap past the block's reach.
         "Jane Doe\nPetitioner\n",
         "Jane Doe\nTel. (802) 555-0147 evenings\n",
+        "Jane Doe\nreached at (802) 555-0147\n",
         f"{_WITHHELD_BLOCK}Petitioner, pro se\n",
         f"{_WITHHELD_BLOCK}\n\n\n\n\n",
     ],
@@ -6688,6 +6726,33 @@ def test_a_one_word_line_outside_a_withheld_block_is_left(above: str) -> None:
     text = f"{above}jdoe7examplecom\n"
 
     assert scrub_contact_details(text).text.endswith("jdoe7examplecom\n")
+
+
+@pytest.mark.parametrize("label", ["Tel. ", "Phone: ", "telephone ", "Fax # "])
+def test_a_one_word_line_under_a_labelled_withheld_line_is_withheld(label: str) -> None:
+    text = f"Jane Doe\n{label}(802) 555-0147\njdoe7examplecom\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{label}{CONTACT_PLACEHOLDER}\n{CONTACT_PLACEHOLDER}\n"
+
+
+@pytest.mark.parametrize(("gap", "withheld"), [(4, True), (5, False)])
+def test_the_gap_above_a_one_word_line_is_bounded(gap: int, withheld: bool) -> None:
+    text = f"(802) 555-0147\r\n{'\r\n' * gap}jdoe7examplecom"
+
+    assert scrub_contact_details(text).text.endswith(
+        CONTACT_PLACEHOLDER if withheld else "jdoe7examplecom"
+    )
+
+
+def test_many_withheld_lines_above_one_word_lines_cost_time_linear_in_the_text() -> None:
+    text = "(802) 555-0147\n-\n-\n-\n-\njdoe7examplecom\n" * 40_000
+    start = time.perf_counter()
+
+    scrub_contact_details(text)
+
+    assert time.perf_counter() - start < 10.0
 
 
 def test_the_signless_email_readings_cost_time_linear_in_the_text() -> None:

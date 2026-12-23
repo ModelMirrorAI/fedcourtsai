@@ -1377,15 +1377,18 @@ whose dot was dropped or read as a comma, a hyphen or (set hard between its
 labels) a colon; an email address whose `@` the scan lost, in two readings
 that need no sign: one set hard against a mail provider's domain anywhere in
 the text (`jdoeOgmail.com`, `jdoegmailcom`: the provider is one of a closed
-list, the run before it two or more address characters that do not end on a
-dot, open on `www` or a URL's scheme, or sit behind an `@`, a slash or a
-colon, so a web address on the provider's domain is left), and one word alone
+list, its top-level label `com` or `net`, the run before it two to sixty-four
+address characters that do not end on a dot or sit behind an `@` or a slash,
+and a domain with a slash or an `@` behind it is left, so a web address on
+the provider's domain is left), and one word alone
 on its line ending on `com`, `net` or `org` where the nearest line above it,
-past no more than four lines that are blank or hold only marks, is withheld
-whole (a caption or signature block sets the email under the address and the
-telephone number; the word is nine or more address characters, with a dot
-before the label, or twelve or more, or holding a digit, and a firm's or a
-court's web address set the same way goes with it); a telephone number whose opening parenthesis was dropped or
+past no more than four lines that are blank or hold only marks (three at
+most), is withheld whole: nothing on it but withheld details, blanks and
+commas, behind at most a contact label such as `Tel.` or `Phone:` (a caption
+or signature block sets the email under the address and the telephone
+number; the word is nine or more address characters, with a dot before the
+label, or twelve or more, or holding a digit, and a web address set the same
+way goes with it unless it opens on `www` or a URL's scheme); a telephone number whose opening parenthesis was dropped or
 read as a bracket, bar or letter, with blanks around its separators, a letter
 read for a digit (`O` for zero, `l` for one) but never opening inside a word,
 or the blank-separated spelling after a telephone label on the same line,
@@ -1427,12 +1430,15 @@ code: a service list set in two columns is read across
 them, so a filer's city line sits behind the other column's words, and an
 address that wraps sets its suite on the line with its city. That reading is
 as narrow as the one-line tail's (a postal code, initials or a name for the
-state), the city is the capitalised words set directly before the state, four
-at most, so a word of the other column's can go with it where no mark stands
-between the two; a city, a state and a ZIP code set earlier on such a line
-(the other column's own city line) are withheld too, as a placeholder of
-their own, and a unit that is all the line holds before the city is withheld
-with it. A line that goes on in words past its last ZIP code is left whole.
+state), the city is the words set directly before the state, four at most
+and the first of them capitalised, so up to three of the other column's words
+can go with it where no comma or other separating mark stands between the two
+(a dot, an apostrophe or a hyphen inside a word does not count); a city, a
+state and a ZIP code set earlier on such a line (the other column's own city
+line) are withheld too, as a placeholder of their own, a state and a ZIP code
+left earlier on it behind a city that reading does not take (one in lower
+case) are withheld on their own, and a unit that is all the line holds before
+the city is withheld with it. A line that goes on in words past its last ZIP code is left whole.
 The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
@@ -1571,10 +1577,12 @@ that shape is also how the Court's own address line is set — a city line more
 than two blank lines below a withheld street address or box, a city line below
 a withheld one whose spelling the city-line shapes do not read (a word after
 its ZIP code or a city in lower case, which the residual detector counts on
-the opening and closing; what stands before a city withheld at the end of its
-line, a bare suite or box number that wrapped with it among it, which it does
-not count; a state code in lower case or a `+4` set off by a
-blank alone, which it does not), the city, state and ZIP code behind a
+the opening and closing, as it does a `+4` set off by a blank alone; what
+stands before a city withheld at the end of its line (a suite or box number
+that wrapped onto it, a city in lower case whose state and ZIP code went) and
+a city and ZIP code ending such a line where the state is two capitals that
+are no postal code, none of which the detector counts; a state code in lower
+case, which it does not count either), the city, state and ZIP code behind a
 withheld detail on the same line where words stand between the two, the city
 is in lower case, or the detail is a telephone number or an email (the
 detector counts each on the opening and closing, within 80 characters of the
