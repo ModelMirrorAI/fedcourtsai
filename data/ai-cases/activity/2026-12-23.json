@@ -1,0 +1,20 @@
+{
+  "available": [],
+  "available_rule": null,
+  "day": "2026-12-23",
+  "entries": [],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0",
+  "state": [
+    {
+      "case": "OpenAI ChatGPT product cases (JCCP 5431)",
+      "case_number": "CJC-25-005431",
+      "category": "product-liability",
+      "court": "ca-super-sf",
+      "kind": "complaint",
+      "motion": null,
+      "register_date": "2026-12-17"
+    }
+  ],
+  "state_rule": "ai-state-register-v1"
+}
