@@ -1,0 +1,7 @@
+The Court will likely hold *Herzon v. Arias* for *Nielsen v. Watanabe*, then grant the petition, vacate the First Circuit’s judgment and remand for reconsideration in light of *Nielsen*. The docket shows one distribution, for January 8, 2027, and no relist. Expect one more distribution when *Nielsen* comes down, with a gap between conferences. There has been no call for the Solicitor General’s views. None is likely because he already represents the officers.
+
+Both cases turn on how courts decide whether a damages claim differs meaningfully from an earlier claim the Supreme Court allowed. Guidance on that threshold could require a fresh look at the First Circuit’s analysis even if *Nielsen* leaves the arrest question open. A remand would let the First Circuit do that without the Court deciding whether Arias can sue.
+
+Conditional on a grant, a disposition in the order itself is about three times as likely as full briefing and argument. A remand is much more likely than outright summary reversal given the close resemblance to the narcotics arrest in *Bivens*. If the Court grants plenary review, expect it to take the single question in substance, phrased neutrally as whether *Bivens* permits a Fourth Amendment excessive-force suit against federal narcotics officers executing an arrest warrant outside the home. The failure-to-intervene claim will stay out.
+
+If the Court denies review, expect no noted dissent or statement. Justice Thomas is the likeliest exception on denial, given his emphasis in *Egbert* on the limits of judicially created remedies.
