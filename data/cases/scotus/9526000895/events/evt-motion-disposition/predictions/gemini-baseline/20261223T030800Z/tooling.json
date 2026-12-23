@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000895",
+  "run_id": "20261223T030800Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "metrics/statpack.md",
+    "metrics/statpack.json",
+    "courtlistener MCP (search, read_document, search_document)"
+  ],
+  "helpful": [
+    "Full provisioned OCR text of the 63-page stay application and all state-court orders (Appendices A-AA) in record/documents/application.txt made the procedural history and double jurisdictional bar unmistakable.",
+    "The statpack interim section and Substantive applications by applicant class table (pooling OT2016-OT2025 finer counts and splitting out private unmarked applications at 63/906 = 7.0%) provided an immediate, leak-free quantitative anchor.",
+    "CourtListener MCP opinion lookup and document search allowed rapid direct verification of the controlling Georgia discretionary-appeal precedents (Bullock v. Sand; Lemcon USA Corp.) and U.S. Supreme Court stay/preservation standards."
+  ],
+  "gaps": [
+    "A structured filter on fedcourts query for interim application dockets alone (e.g., --stage interim or --application-kind stay) would make it easier to pull resolved substantive stay applications without cert petitions dominating recency-sorted results."
+  ],
+  "notes": "Clean provisioning on a forward arrival interim cell; contact scrubbing on the pro se filing worked smoothly."
+}
