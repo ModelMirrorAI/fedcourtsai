@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 318
+      "petitions": 321
     }
   ],
   "discovery": {
@@ -745,7 +745,7 @@
         "alarms": [],
         "checked_on": "2026-12-23",
         "cursor": 6492,
-        "frontier": 6488,
+        "frontier": 6492,
         "holes": 2,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -781,8 +781,8 @@
   "documents_provisioned": 169,
   "generated_on": "2026-12-23",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 318,
+  "next_conference_petitions": 321,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 876
+  "watchlist": 879
 }

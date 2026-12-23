@@ -102,7 +102,7 @@
       "problems": []
     },
     {
-      "checked": 21205,
+      "checked": 21209,
       "detail": "",
       "failures": 0,
       "name": "ledger_references_exist",
@@ -118,7 +118,7 @@
       "problems": []
     },
     {
-      "checked": 30823,
+      "checked": 30826,
       "detail": "",
       "failures": 0,
       "name": "event_dirs_hold_only_ledger_entries",
@@ -142,7 +142,7 @@
       "problems": []
     },
     {
-      "checked": 5562,
+      "checked": 5568,
       "detail": "",
       "failures": 0,
       "name": "prediction_docs_exist",
@@ -150,7 +150,7 @@
       "problems": []
     },
     {
-      "checked": 2576,
+      "checked": 2579,
       "detail": "",
       "failures": 0,
       "name": "prediction_claims_scoreable",
@@ -198,7 +198,7 @@
       "problems": []
     },
     {
-      "checked": 14532,
+      "checked": 14533,
       "detail": "",
       "failures": 0,
       "name": "outcome_votes_await_a_registered_source",
@@ -214,7 +214,7 @@
       "problems": []
     },
     {
-      "checked": 14521,
+      "checked": 14522,
       "detail": "",
       "failures": 0,
       "name": "judgment_only_on_merits_outcomes",
