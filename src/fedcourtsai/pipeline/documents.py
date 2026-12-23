@@ -3839,6 +3839,31 @@ _CITY_LINE = (
 )
 _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 
+# A city, a state and a ZIP code ending a line that opens on other text: a
+# service list set in two columns is read across them, so the line below a
+# filer's withheld street address opens on the other column's words and ends
+# on the filer's city line, and an address that wraps sets its suite on the
+# line with its city. It is withheld, from the city to the end of the line,
+# only on the line below a line holding a withheld street address or box
+# (`_city_line_spans`). The line's opening is not the city's, so the shape is
+# read more narrowly than the city line, which owns its whole line: the state
+# is a postal code, initials or a name, never any two capitals, and the city
+# is the capitalised words set directly before it, four at most, which can
+# take a word of the other column's with them where no mark stands between
+# the two. On a line that ends so, a city, a state and a ZIP code set earlier
+# on it (`_CITY_ZIP_RE`: the other column's city line, read across with this
+# one) are withheld too, each as a span of its own, and so is a unit that is
+# all the line holds before the city (`_UNIT_OPENING_RE`, the one-line tail's
+# reading of a unit). A line that goes on in words past its last ZIP code is
+# left whole, as a city line that does is.
+_CITY_ZIP = (
+    rf"(?<![\w'\u2019.-]){_CITY_WORDS}[ \t]*+,?[ \t]*+"
+    rf"(?:(?:{_STATE_CODES})|{_STATE_INITIALS_OR_NAME})[.,]{{0,2}}+"
+    rf"[ \t]++{_ZIP_CODE}"
+)
+_CITY_ZIP_RE = re.compile(rf"{_CITY_ZIP}(?![\w-])")
+_CITY_LINE_END_RE = re.compile(rf"{_CITY_ZIP}{_CITY_LINE_TAIL}", re.MULTILINE)
+
 # A mailing block's unit set on a line of its own between the street line and
 # the city line (`Suite 12`, `Apt. 4B`, `# 12`), the whole of its line. It is
 # withheld, with the city line below it, only where the line above it (past
@@ -3887,6 +3912,7 @@ _TAIL_UNIT = (
     r"|[A-Za-z]{1,12}\b\.?[ \t]*+#?[ \t]*+(?=[\w-]{0,7}\d)[\w-]{1,8}"
     r"|#[ \t]*+[\w-]{1,8})"
 )
+_UNIT_OPENING_RE = re.compile(rf"[ \t]*+{_TAIL_UNIT}(?![\w-])[ \t.,]*+")
 _TAIL_ZIP_CODE = r"\d{5}(?:[ \t]?[-'\u2019*][ \t]?\d{4}|\.\d{4})?"
 _ADDRESS_TAIL_RE = re.compile(
     r"[ \t.,]*+(?:(?:[NS]\.?[ \t]?[EW]\.?|[NSEW]\.?)(?![\w])[ \t.,]*+)?"
@@ -4490,6 +4516,13 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
     set the same way with no street line above it; under a court or clerk
     street address it is withheld like any other, and so is one under a
     sentence that names a street address and runs on to the end of its line.
+
+    The line below a line holding one of ``spans`` that is no city line and
+    no unit line, but ends on a city, a state and a ZIP code behind other
+    text (`_CITY_LINE_END_RE`: a two-column list read across its columns, a
+    wrapped address), is withheld from the city to its end; a city, a state
+    and a ZIP code set earlier on that line are withheld as spans of their
+    own, and a unit that is all the line holds before the city goes with it.
     """
     found: list[tuple[int, int]] = []
 
@@ -4513,6 +4546,39 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
                 return above_start, above_end
             line_start = above_start
         return None
+
+    def line_below(line_end: int) -> tuple[int, int] | None:
+        # The nearest line below that is not blank, within the block's gap.
+        for _ in range(MAILING_BLOCK_BLANK_LINES + 1):
+            if line_end >= len(text):
+                return None
+            below_start = line_end + 1
+            below_end = text.find("\n", below_start)
+            if below_end == -1:
+                below_end = len(text)
+            if text[below_start:below_end].strip(" \t\r"):
+                return below_start, below_end
+            line_end = below_end
+        return None
+
+    seen: set[int] = set()
+    for _, end in spans:
+        street_end = text.find("\n", end)
+        below = line_below(street_end) if street_end != -1 else None
+        if below is None or below[0] in seen:
+            continue
+        seen.add(below[0])
+        if _CITY_LINE_RE.match(text, *below):
+            continue
+        ending = _CITY_LINE_END_RE.search(text, *below)
+        if ending is None:
+            continue
+        opening = _UNIT_OPENING_RE.match(text, below[0], ending.start())
+        if opening is not None and opening.end() == ending.start():
+            found.append(trimmed(*below))
+            continue
+        found.append((ending.start(), trimmed(*below)[1]))
+        found.extend(m.span() for m in _CITY_ZIP_RE.finditer(text, below[0], ending.start()))
 
     for match in _CITY_LINE_RE.finditer(text):
         line_start = match.start()
@@ -4583,7 +4649,10 @@ def scrub_contact_details(
     (`Suite 12`) below one, which is then
     withheld too, each read directly below or past the one or two blank lines
     of a double-spaced block — each withheld as a span of its own, so each
-    line keeps its placeholder. Where the address is written on one line, the
+    line keeps its placeholder. A city, a state and a ZIP code that end the
+    line below a line holding a withheld street address or box, behind other
+    text on it (the other column of a list read across its columns), are
+    withheld from the city to the end of the line. Where the address is written on one line, the
     rest of it behind the withheld street address or box (an optional unit,
     then the city, state and ZIP code) is withheld in the same span
     (`_address_tail_spans`).

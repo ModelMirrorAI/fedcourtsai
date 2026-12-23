@@ -1408,7 +1408,20 @@ compass quadrant and punctuation read between. That tail can end
 mid-sentence, so its state is a postal code, initials or a name and never any
 two capitals, its `+4` is set off by a hyphen (or the mark a scan reads one
 as) or by a dot with no blank beside it, and what follows the ZIP code on the
-line is left. The city line's state is read as a two-letter
+line is left. Where the line below a line holding a withheld street address
+or box (directly, or past the same one or two blank lines) opens on other
+text and ends on a city, a state and a ZIP code, they are withheld from the
+city to the end of the line: a service list set in two columns is read across
+them, so a filer's city line sits behind the other column's words, and an
+address that wraps sets its suite on the line with its city. That reading is
+as narrow as the one-line tail's (a postal code, initials or a name for the
+state), the city is the capitalised words set directly before the state, four
+at most, so a word of the other column's can go with it where no mark stands
+between the two; a city, a state and a ZIP code set earlier on such a line
+(the other column's own city line) are withheld too, as a placeholder of
+their own, and a unit that is all the line holds before the city is withheld
+with it. A line that goes on in words past its last ZIP code is left whole.
+The city line's state is read as a two-letter
 code, as initials or spelled out, and the line is read with what a scan or a
 filer's typing adds to it: one or two marks before the city, a comma, a dot
 or both between the state and the ZIP code, a `+4` whose hyphen has a blank
@@ -1544,9 +1557,11 @@ ZIP" line directly below it or below a unit line under it, a city/state/ZIP
 line under anything but a withheld street address or box (or under one on a docket the value pass alone scrubs) —
 that shape is also how the Court's own address line is set — a city line more
 than two blank lines below a withheld street address or box, a city line below
-a withheld one whose spelling the city-line shape does not read (a word after
+a withheld one whose spelling the city-line shapes do not read (a word after
 its ZIP code or a city in lower case, which the residual detector counts on
-the opening and closing; a state code in lower case or a `+4` set off by a
+the opening and closing; what stands before a city withheld at the end of its
+line, a bare suite or box number that wrapped with it among it, which it does
+not count; a state code in lower case or a `+4` set off by a
 blank alone, which it does not), the city, state and ZIP code behind a
 withheld detail on the same line where words stand between the two, the city
 is in lower case, or the detail is a telephone number or an email (the

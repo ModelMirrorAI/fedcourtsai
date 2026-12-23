@@ -5700,11 +5700,10 @@ def test_the_city_line_is_withheld_with_scan_marks_after_its_zip_code(city: str)
 @pytest.mark.parametrize(
     "below",
     [
-        # A word after the ZIP code, a lower-case city and a second comma in
-        # the city are each past the scrub's city-line shape.
+        # A word after the ZIP code and a lower-case city are each past the
+        # scrub's city-line shapes.
         "Cedar Hollow, Vermont 05999-0001 USA",
         "cedar hollow, vermont 05999 - 0001",
-        "Cedar Hollow, Upper Township, VT 05999",
         "Suite 12\nCedar Hollow Vermont 05999 Tel",
     ],
 )
@@ -6209,6 +6208,132 @@ def test_the_city_line_below_a_street_line_with_scan_debris_and_a_crlf_is_withhe
     scrubbed = scrub_contact_details(text)
 
     assert scrubbed.text == (f"Jane Doe\r\n{CONTACT_PLACEHOLDER} ~ |\r\n{CONTACT_PLACEHOLDER}\r\n")
+
+
+@pytest.mark.parametrize(
+    ("street_line", "below", "kept"),
+    [
+        # A service list in two columns read across them: the line below the
+        # filer's street opens on the other column's words.
+        (
+            "Pat Roe Counsel 1234 Maple Street VT",
+            "Office Annex B - Elm Fork, NH Cedar Hollow, VT 05999",
+            "Office Annex B - Elm Fork, ",
+        ),
+        ("1234 Maple Street", "Clerk of the Court; Cedar Hollow, VT 05999", "Clerk of the Court; "),
+        # A second comma in the city: the words behind it are the city read.
+        ("1234 Maple Street", "Cedar Hollow, Upper Township, VT 05999", "Cedar Hollow, "),
+        (
+            "P.O. Box 4417",
+            "served by mail on Cedar Hollow, Vermont 05999-1234 .",
+            "served by mail on ",
+        ),
+        ("POB 4417", "respondent's counsel, at Cedar Hollow VT 05999", "respondent's counsel, at "),
+    ],
+)
+def test_a_city_and_zip_code_ending_the_line_below_a_withheld_address_are_withheld(
+    street_line: str, below: str, kept: str
+) -> None:
+    text = f"Jane Doe\n{street_line}\n{below}\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.split("\n")[2] == f"{kept}{CONTACT_PLACEHOLDER}"
+    assert scrubbed.text.endswith("\nPetitioner\n")
+    assert scrubbed.replacements == 2
+    assert scrubbed.residuals == 0
+
+
+def test_both_columns_city_lines_read_across_onto_one_line_are_withheld() -> None:
+    text = (
+        "Jane Doe Pat Roe\n1234 Maple Street 77 Birch Avenue\n"
+        "Cedar Hollow, VT 05999  Elm Fork, NH 03999\nPetitioner Respondent\n"
+    )
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.split("\n")[2] == f"{CONTACT_PLACEHOLDER}  {CONTACT_PLACEHOLDER}"
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize("unit", ["Suite 4800", "# 12B,", "Lot 52", "12th Floor,"])
+def test_a_unit_opening_the_line_of_a_wrapped_address_is_withheld_with_its_city(unit: str) -> None:
+    text = f"Jane Doe, 1234 Maple Street,\n{unit} Cedar Hollow, VT 05999\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe, {CONTACT_PLACEHOLDER},\n{CONTACT_PLACEHOLDER}\nPetitioner\n"
+    )
+
+
+def test_a_pleading_line_number_before_a_city_ending_its_line_is_kept() -> None:
+    text = "14 P.O. Box 4417\n15 Cedar Hollow, VT 05999\n16 Petitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (f"14 {CONTACT_PLACEHOLDER}\n15 {CONTACT_PLACEHOLDER}\n16 Petitioner\n")
+
+
+def test_a_city_and_zip_code_ending_a_line_are_withheld_past_a_blank_line_and_a_crlf() -> None:
+    text = "Jane Doe\r\n1234 Maple Street\r\n\r\nOffice Annex - Cedar Hollow, VT 05999\r\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\r\n{CONTACT_PLACEHOLDER}\r\n\r\nOffice Annex - {CONTACT_PLACEHOLDER}\r\n"
+    )
+
+
+def test_a_city_and_zip_code_ending_the_line_below_an_address_value_are_withheld() -> None:
+    text = "Jane Doe\n12345 Oak Ridge Ln\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("12345 Oak Ridge Lane",))
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER}\nOffice Annex - {CONTACT_PLACEHOLDER}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("above", "below"),
+    [
+        # No withheld street or box on the line above.
+        ("Clerk of the Court", "Office Annex - Cedar Hollow, VT 05999"),
+        ("Tel. (802) 555-0147", "Office Annex - Cedar Hollow, VT 05999"),
+        # Two capitals that are no postal code, and a reporter's page.
+        ("1234 Maple Street", "the panel relied on Roe, 42 US 12345"),
+        ("1234 Maple Street", "as held in Cedar Hollow, XQ 05999"),
+        # A line of words between the two ends the block.
+        ("1234 Maple Street\nwas her address until", "she moved to Cedar Hollow, VT 05999"),
+    ],
+)
+def test_a_city_and_zip_code_ending_a_line_are_left_outside_a_mailing_block(
+    above: str, below: str
+) -> None:
+    text = f"Jane Doe\n{above}\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.endswith(f"\n{below}\n")
+
+
+def test_a_line_ending_on_a_city_and_zip_code_far_below_a_street_is_left() -> None:
+    text = "1234 Maple Street\n\n\n\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"{CONTACT_PLACEHOLDER}\n\n\n\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+
+def test_many_streets_above_long_lines_cost_time_linear_in_the_text() -> None:
+    line = "1234 Maple Street\n" + "Word " * 400 + "Cedar Hollow, VT 0599\n"
+    text = line * 300
+    start = time.perf_counter()
+
+    scrub_contact_details(text)
+
+    assert time.perf_counter() - start < 5.0
 
 
 @pytest.mark.parametrize(
