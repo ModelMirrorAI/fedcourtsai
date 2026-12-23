@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000379",
+  "run_id": "20261223T010719Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts open-events",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_call_endpoint",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_read_document",
+    "mcp_websearch_web_search",
+    "web_fetch"
+  ],
+  "helpful": [
+    "Frozen cert_anchor and cert_amicus_line in record/context.json provided an exact, leakage-safe baseline for a federal-petitioner cell with cert-stage amicus support.",
+    "lower-court-docket.txt linked directly to CourtListener CA2 docket 73412762, which revealed the cross-requests for summary affirmance under Black v. Decker and led directly to Judge Engelmayer's published SDNY opinion (825 F. Supp. 3d 309).",
+    "fedcourts query allowed rapid verification of No. 25-886 (Genalo v. Black), No. 21-401 (ZF Automotive), No. 25-1415 (Putra v. Lopez-Campos), and distribution_count patterns across OT2026 SG cert grants."
+  ],
+  "gaps": [
+    "When paper_only_filings is true on supremecourt.gov for a federal-petitioner case (leaving petition.txt unstaged and same-question.json null), the Office of the Solicitor General often posts a redacted public PDF of the cert petition on justice.gov/osg/briefs; fallback provisioning from OSG would allow staging petition.txt and populating same-question.json.",
+    "A --counsel or --party filter on fedcourts query would streamline finding related dockets involving the same government official or repeat institutional counsel."
+  ],
+  "notes": "CourtListener's 25 requests/minute rate limit briefly throttled parallel opinion/docket-entry calls (HTTP 429) before succeeding on retry after a 10-second pause."
+}
