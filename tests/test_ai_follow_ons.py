@@ -6,7 +6,9 @@ answering from canned pages, and the corpus is a temporary database.
 
 from __future__ import annotations
 
+import itertools
 import json
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -301,6 +303,144 @@ def test_the_run_cap_defers_the_searches_it_did_not_reach() -> None:
         report = check(client, _watchlist(), max_requests=1, now=_NOW)
     assert report.searched == 1
     assert report.deferred == ["nysd 1:24-cv-00200"]
+
+
+def _clock(*ticks: float) -> Callable[[], float]:
+    """A clock that reads each tick once and then stays at the last."""
+    left = list(ticks)
+    return lambda: left.pop(0) if len(left) > 1 else left[0]
+
+
+def _long_watchlist(count: int) -> AiWatchlist:
+    case = _watchlist().cases[0].model_dump(mode="json", exclude={"related"})
+    return AiWatchlist.model_validate(
+        {
+            "categories": {"copyright": "Training on works."},
+            "cases": [
+                case | {"name": f"Case {i}", "docket_id": 1000 + i, "docket_number": _number(i)}
+                for i in range(count)
+            ],
+        }
+    )
+
+
+def _number(i: int) -> str:
+    return f"3:23-cv-{i:05d}"
+
+
+def test_a_spent_deadline_stops_the_run_and_defers_the_rest() -> None:
+    with _client(_Upstream()) as client:
+        report = check(
+            client, _watchlist(), now=_NOW, deadline_seconds=390.0, clock=_clock(0.0, 10.0, 500.0)
+        )
+    assert report.searched == 1
+    assert report.requests == 1
+    assert report.stopped == "time budget spent before the next request"
+    assert report.deferred == ["nysd 1:24-cv-00200"]
+    assert failure(report) is None
+
+
+def test_a_deadline_spent_before_any_search_fails_the_job() -> None:
+    with _client(_Upstream()) as client:
+        report = check(
+            client, _watchlist(), now=_NOW, deadline_seconds=390.0, clock=_clock(0.0, 500.0)
+        )
+    assert report.searched == 0
+    assert failure(report) == "time budget spent before the next request"
+
+
+def test_a_deadline_spent_in_the_reads_still_raises_what_needs_no_read() -> None:
+    upstream = _Upstream(
+        searches={
+            "3:23-cv-00100": [
+                _hit(301, "ca9", "26-301", "2026-11-05"),
+                _hit(305, "jpml", "MDL No. 3200", "2026-10-30"),
+            ]
+        },
+    )
+    with _client(upstream) as client:
+        report = check(
+            client,
+            _watchlist(),
+            now=_NOW,
+            deadline_seconds=390.0,
+            clock=_clock(0.0, 10.0, 20.0, 500.0),
+        )
+    assert report.searched == 2
+    assert upstream.docket_reads == []
+    assert report.unread == 1
+    assert [h.docket_id for h in report.follow_ons] == [305]
+    assert "305" in render_comment(report)
+
+
+def test_a_list_longer_than_the_cap_keeps_requests_for_its_reads() -> None:
+    watchlist = _long_watchlist(12)
+    first = ai_follow_ons.search_order(
+        ai_follow_ons.searched_dockets(watchlist), max_requests=8, on=_TODAY
+    )[0]
+    upstream = _Upstream(
+        searches={first.docket_number: [_hit(301, "ca9", "26-301")]},
+        dockets={301: _docket(first.docket_number, "cand")},
+    )
+    with _client(upstream) as client:
+        report = check(client, watchlist, max_requests=8, now=_NOW)
+    # Seven of the eight requests are searches; the eighth reads the hit.
+    assert (report.searched, len(report.deferred), report.requests) == (7, 5, 8)
+    assert report.stopped is None
+    assert [h.docket_id for h in report.follow_ons] == [301]
+
+
+def test_check_searches_in_the_weeks_rotated_order() -> None:
+    watchlist = _long_watchlist(5)
+    on = next(
+        _TODAY + timedelta(weeks=n)
+        for n in range(5)
+        if (_TODAY + timedelta(weeks=n)).toordinal() // 7 * 3 % 5
+    )
+    order = ai_follow_ons.search_order(
+        ai_follow_ons.searched_dockets(watchlist), max_requests=3, on=on
+    )
+    assert order[0].docket_number != _number(0)
+    upstream = _Upstream()
+    with _client(upstream) as client:
+        report = check(
+            client, watchlist, max_requests=3, now=datetime(on.year, on.month, on.day, tzinfo=UTC)
+        )
+    asked = [request["q"].strip('"') for request in upstream.search_requests]
+    assert asked == [d.docket_number for d in order[:3]]
+    assert report.deferred == [f"cand {d.docket_number}" for d in order[3:]]
+
+
+def test_the_search_order_rotates_one_share_a_week_and_covers_a_long_list() -> None:
+    dockets = ai_follow_ons.searched_dockets(_long_watchlist(59))
+    share = ai_follow_ons.search_share(40)
+    assert share == 35
+    assert (ai_follow_ons.search_share(3), ai_follow_ons.search_share(1)) == (3, 1)
+    week = [
+        ai_follow_ons.search_order(dockets, max_requests=40, on=_TODAY + timedelta(weeks=n))
+        for n in range(4)
+    ]
+    assert all(sorted(d.docket_id for d in order) == list(range(1000, 1059)) for order in week)
+    assert week[0] == ai_follow_ons.search_order(dockets, max_requests=40, on=_TODAY)
+    for this, following in itertools.pairwise(week):
+        assert following[0] == this[share]
+        reached = {d.docket_id for d in this[:share]} | {d.docket_id for d in following[:share]}
+        assert len(reached) == 59
+    assert ai_follow_ons.search_order([], max_requests=40, on=_TODAY) == []
+
+
+def test_the_deadline_leaves_the_search_step_room_for_a_started_request() -> None:
+    workflow = Path(".github/workflows/run-analytics.yml").read_text(encoding="utf-8")
+    step = workflow.split("- name: Search for follow-on dockets", 1)[1]
+    cap = 60 * int(step.split("timeout-minutes:", 1)[1].split()[0])
+    # A pacing wait of a minute, then four attempts at the request timeout and their backoff.
+    started_request = 60 + 4 * 30 + 7
+    assert ai_follow_ons.DEADLINE_SECONDS + started_request <= cap
+
+
+def test_follow_ons_command_refuses_a_deadline_under_a_second() -> None:
+    result = CliRunner().invoke(app, ["ai-follow-ons", "--plan", "--deadline-seconds", "0"])
+    assert result.exit_code == 2
 
 
 def test_a_docket_is_attributed_to_the_listed_case_it_reviews_whatever_the_order() -> None:

@@ -98,14 +98,14 @@ _DECISION_HEADING: Final[dict[Stage, str]] = {
 }
 
 #: The two halves of a group's count: the stage's usual decision, and the rest.
-_COUNT_LABEL: Final[dict[Stage, tuple[str, str]]] = {
+COUNT_LABEL: Final[dict[Stage, tuple[str, str]]] = {
     Stage.interim: ("denied", "granted or resolved another way"),
     Stage.cert: ("denied", "granted or resolved another way"),
 }
 
 #: The Court's steps short of a decision, by the forecast moment the pipeline
 #: opens on each, in the order they are listed.
-_ACTION_HEADING: Final[dict[Moment, str]] = {
+ACTION_HEADING: Final[dict[Moment, str]] = {
     Moment.argued: "Argued",
     Moment.cvsg: "Solicitor General's views invited",
     Moment.relist: "Relisted for the first time",
@@ -120,7 +120,7 @@ _FILING_HEADING: Final[dict[Stage, str]] = {
 
 _MOMENT_VALUES: Final = frozenset(m.value for m in Moment)
 
-_FOOTER: Final = (
+FOOTER: Final = (
     "This update covers the cases FedCourtsAI follows, not every matter on the "
     "Court's docket, and is generated from the project's public ledger. Each "
     "one-sentence case description is written by an AI model from the case's "
@@ -169,6 +169,9 @@ class Action:
 
     case: CourtCase
     moment: Moment
+    #: The stage of the event the step was read from, which is the docket type
+    #: the case is listed under.
+    stage: Stage
 
 
 @dataclass(frozen=True)
@@ -199,7 +202,7 @@ class CourtUpdate:
         return not (self.decisions or self.actions or self.filings)
 
 
-def _stakes(data_root: Path) -> dict[str, float]:
+def case_stakes(data_root: Path) -> dict[str, float]:
     """Each case's mean big-case score over its counted forward forecasts."""
     rows = iter_predictions(data_root)
     reads: dict[str, list[float]] = {}
@@ -217,7 +220,7 @@ def _stakes(data_root: Path) -> dict[str, float]:
     return {case_id: sum(scores) / len(scores) for case_id, scores in reads.items()}
 
 
-def _brief(data_root: Path, docket_id: int, through: date) -> str | None:
+def in_brief(data_root: Path, docket_id: int, through: date) -> str | None:
     """The *In brief* sentence of the case's newest summary dated by ``through``, if it reads.
 
     A summary written from a later snapshot can describe what the Court did
@@ -291,13 +294,13 @@ def build_court_update(data_root: Path, week: str) -> CourtUpdate:
         nonlocal stakes
         if docket_id not in cases:
             if stakes is None:
-                stakes = _stakes(data_root)
+                stakes = case_stakes(data_root)
             case_id = f"{_COURT}/{docket_id}"
             cases[docket_id] = CourtCase(
                 case_id=case_id,
                 caption=short_caption(event.title) or event.title,
                 docket_number=reserved_docket_number(docket_id),
-                brief=_brief(data_root, docket_id, end),
+                brief=in_brief(data_root, docket_id, end),
                 stakes=stakes.get(case_id),
             )
         return cases[docket_id]
@@ -335,8 +338,10 @@ def build_court_update(data_root: Path, week: str) -> CourtUpdate:
             continue
         declared = normalized_moment(stage, event.moment)
         moment = Moment(declared) if declared in _MOMENT_VALUES else None
-        if moment in _ACTION_HEADING:
-            actions.setdefault((docket_id, moment), Action(case_of(docket_id, event), moment))
+        if moment in ACTION_HEADING:
+            actions.setdefault(
+                (docket_id, moment), Action(case_of(docket_id, event), moment, stage)
+            )
         elif moment == Moment.arrival and stage in _FILING_HEADING:
             filings.setdefault((docket_id, stage), Filing(case_of(docket_id, event), stage))
 
@@ -405,7 +410,7 @@ def _decision_lines(update: CourtUpdate, top: int | None) -> list[str]:
         usual = [d for d in members if d.usual]
         # Argued cases are all listed, and counted on neither side: a judgment
         # the record does not classify cannot honestly be put on one.
-        counted = stage in _COUNT_LABEL
+        counted = stage in COUNT_LABEL
         keep = (
             _biggest([d.case for d in usual], top)
             if counted and top is not None and len(usual) > top
@@ -414,13 +419,13 @@ def _decision_lines(update: CourtUpdate, top: int | None) -> list[str]:
         lines += [f"### {_DECISION_HEADING[stage]}", ""]
         intro: list[str] = []
         if len(members) > 1 and counted:
-            usual_label, other_label = _COUNT_LABEL[stage]
+            usual_label, other_label = COUNT_LABEL[stage]
             intro.append(
                 f"{len(members)} decided: {len(usual)} {usual_label}, "
                 f"{len(members) - len(usual)} {other_label}."
             )
         if keep is not None:
-            intro.append(_cut_note(len(keep), len(usual), f"cases {_COUNT_LABEL[stage][0]}"))
+            intro.append(_cut_note(len(keep), len(usual), f"cases {COUNT_LABEL[stage][0]}"))
         if intro:
             lines += [" ".join(intro), ""]
         lines += [_case_line(d.case, said=d.words) for d in members if not d.usual]
@@ -473,7 +478,7 @@ def render_court_update(
         lines += ["## Decisions", "", *_decision_lines(update, top)]
     if update.actions:
         lines += ["## Other actions by the Court", ""]
-        for moment, heading in _ACTION_HEADING.items():
+        for moment, heading in ACTION_HEADING.items():
             cases = [a.case for a in update.actions if a.moment == moment]
             if cases:
                 lines += _listed(heading, cases, None, "cases")
@@ -491,5 +496,5 @@ def render_court_update(
             f"The Court's next scheduled conference is {day:%A}, {day:%B} {day.day}, {day.year}.",
             "",
         ]
-    lines += ["---", "", _FOOTER + (_FORECASTS_NOTE if forecasts_note else ""), ""]
+    lines += ["---", "", FOOTER + (_FORECASTS_NOTE if forecasts_note else ""), ""]
     return "\n".join(lines)
