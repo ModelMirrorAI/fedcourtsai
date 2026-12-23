@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "Decides the major Fifth Amendment Due Process question reserved in Jennings v. Rodriguez (2018)\u2014whether prolonged mandatory detention under 8 U.S.C. \u00a7 1226(c) requires an individualized bond hearing with a clear-and-convincing burden on the government\u2014across an entrenched Second/Third vs. Eighth Circuit split.",
+  "big_case_score": 0.72,
+  "case_id": "scotus/9026000379",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.016,
+        "Barrett": 0.002,
+        "Gorsuch": 0.008,
+        "Jackson": 0.005,
+        "Kagan": 0.002,
+        "Kavanaugh": 0.008,
+        "Roberts": 0.001,
+        "Sotomayor": 0.007,
+        "Thomas": 0.015
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.8
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.74
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.002
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.04
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.18
+    }
+  ],
+  "confidence": 0.8,
+  "context": {
+    "amicus_briefs": null,
+    "band": "federal",
+    "band_refused": null,
+    "cert_amicus_briefs": 1,
+    "cert_amicus_line": {
+      "arm": "some",
+      "arm_resolved": 61,
+      "basis": "arm",
+      "fit_digest": "sha256:f6a67f1cab60a0f4be16af27451e8c09dd6936a242cffcaee9ab37f19f4a2edb",
+      "rate": 0.8360655737704918,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.7311320754716981,
+      "statpack_digest": "sha256:bb386e6ec890a7cca0aaf4dff2b25f02a8dff970d8fdc5eae607968172ffe177"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": null,
+    "cutoff": null,
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 1,
+    "mode": "forward",
+    "paper_only_filings": true,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-23",
+    "snapshot_provenance": "as-stored",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:bb386e6ec890a7cca0aaf4dff2b25f02a8dff970d8fdc5eae607968172ffe177",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-23T01:36:39.300790Z",
+  "engine": "gemini",
+  "event_id": "evt-petition-disposition",
+  "granted": 1,
+  "input_snapshot": "2026-12-23.json",
+  "judgment": null,
+  "model": "gemini-4-carbon",
+  "predicted_disposition": "granted",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "gemini-baseline",
+  "probability": 0.8,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+    "label": "proc-v30",
+    "pipeline_sha": "c5bd89bd45e872801ffd514ae5cf583a9f21f5c9",
+    "stamped_at": "2026-12-23T01:36:39.300790Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261223T010719Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

@@ -1,12 +1,12 @@
 {
-  "cases": 498,
+  "cases": 499,
   "cases_at_court_next_conference": 43,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 463,
+      "cases": 464,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1491,
+  "current_reads": 1494,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -45779,12 +45779,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-21",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.46,
       "score_min": 0.3,
@@ -55974,12 +55969,7 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [
-        {
-          "date": "2026-12-21",
-          "kind": "response_due"
-        }
-      ],
+      "schedule": [],
       "scheduled": null,
       "score_max": 0.46,
       "score_min": 0.18,
@@ -68076,6 +68066,124 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Fang",
+      "caption": "Qingming Fang, et al. v. Junping Ma",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000886",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Private judgment-debt dispute over Rule 60(b)(5) satisfaction relief from a New York Convention confirmation judgment; unpublished memorandum below, no wider stakes.",
+          "big_case_score": 0.05,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261221T210902Z"
+        },
+        {
+          "big_case_rationale": "A roughly $19 million judgment affects several bankruptcy claims. The treatment of foreign arbitration awards matters to other creditors, but the unpublished decision turns on a disputed repayment.",
+          "big_case_score": 0.18,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261221T210902Z"
+        },
+        {
+          "big_case_rationale": "Private bilateral post-judgment dispute over pre-arbitration payment offsets under Rule 60(b)(5) against a confirmed New York Convention arbitral award, appealed from an unpublished Ninth Circuit memorandum.",
+          "big_case_score": 0.06,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261221T210902Z"
+        }
+      ],
+      "docket_id": 9526000886,
+      "docket_number": "26A886",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a886.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Private judgment-debt dispute over Rule 60(b)(5) satisfaction relief from a New York Convention confirmation judgment; unpublished memorandum below, no wider stakes.",
+              "big_case_score": 0.05,
+              "cell_path": "data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/claude-baseline/20261221T210902Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/claude-baseline/20261221T210902Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261221T210902Z"
+            },
+            {
+              "big_case_rationale": "A roughly $19 million judgment affects several bankruptcy claims. The treatment of foreign arbitration awards matters to other creditors, but the unpublished decision turns on a disputed repayment.",
+              "big_case_score": 0.18,
+              "cell_path": "data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/codex-baseline/20261221T210902Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/codex-baseline/20261221T210902Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.005,
+              "run_id": "20261221T210902Z"
+            },
+            {
+              "big_case_rationale": "Private bilateral post-judgment dispute over pre-arbitration payment offsets under Rule 60(b)(5) against a confirmed New York Convention arbitral award, appealed from an unpublished Ninth Circuit memorandum.",
+              "big_case_score": 0.06,
+              "cell_path": "data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/gemini-baseline/20261221T210902Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000886/events/evt-motion-disposition/predictions/gemini-baseline/20261221T210902Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.015,
+              "run_id": "20261221T210902Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Qingming Fang, et al. v. Junping Ma"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0967,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-17",
+      "n": 3,
+      "other_party": "Ma",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Fang gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Fang does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.18,
+      "score_min": 0.05,
+      "score_range": 0.13,
+      "short_caption": "Fang v. Ma",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "John Paul Gomez",
       "caption": "John Paul Gomez v. David Ryan, et al.",
       "caption_event_id": "evt-petition-disposition",
@@ -74953,5 +75061,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1457
+  "scored_reads": 1460
 }

@@ -1,0 +1,110 @@
+{
+  "big_case_rationale": "A constitutional limit on supervised visitation could change custody practice nationwide. A ruling confined to review of temporary orders would have a narrower reach.",
+  "big_case_score": 0.58,
+  "case_id": "scotus/9026000782",
+  "claim_distributions": [
+    {
+      "claim_id": "order-writers",
+      "probabilities": {
+        "Alito": 0.0006,
+        "Barrett": 0.0002,
+        "Gorsuch": 0.0006,
+        "Jackson": 0.0003,
+        "Kagan": 0.0001,
+        "Kavanaugh": 0.0002,
+        "Roberts": 0.0001,
+        "Sotomayor": 0.0003,
+        "Thomas": 0.0015
+      }
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "disposition",
+      "probability": 0.002
+    },
+    {
+      "claim_id": "relist-increment",
+      "probability": 0.985
+    },
+    {
+      "claim_id": "cvsg-increment",
+      "probability": 0.001
+    },
+    {
+      "claim_id": "summary-disposition-route",
+      "probability": 0.18
+    },
+    {
+      "claim_id": "dissent-from-denial",
+      "probability": 0.004
+    }
+  ],
+  "confidence": null,
+  "context": {
+    "amicus_briefs": null,
+    "band": "baseline",
+    "band_refused": null,
+    "cert_amicus_briefs": 0,
+    "cert_amicus_line": {
+      "arm": "none",
+      "arm_resolved": 10350,
+      "basis": "arm",
+      "fit_digest": "sha256:f6a67f1cab60a0f4be16af27451e8c09dd6936a242cffcaee9ab37f19f4a2edb",
+      "rate": 0.026859903381642514,
+      "rule": "amicus-line-v2"
+    },
+    "cert_anchor": {
+      "lookback_terms": 10,
+      "rate": 0.05183431952662722,
+      "statpack_digest": "sha256:bb386e6ec890a7cca0aaf4dff2b25f02a8dff970d8fdc5eae607968172ffe177"
+    },
+    "cut_anchor_index": null,
+    "cut_kind": "date",
+    "cutoff": "2026-12-23",
+    "cvsg_date": null,
+    "decided_before": null,
+    "distribution_count": 0,
+    "mode": "forward",
+    "paper_only_filings": false,
+    "referred_to_court": null,
+    "response_requested": null,
+    "salience_version": "sal-v10",
+    "schema_version": "1.0",
+    "signals_observable": true,
+    "snapshot_contact_scrub": {
+      "blocks": 0,
+      "fields": 0,
+      "sides": []
+    },
+    "snapshot_date": "2026-12-23",
+    "snapshot_provenance": "truncated",
+    "snapshot_uptake": "read",
+    "statpack_digest": "sha256:bb386e6ec890a7cca0aaf4dff2b25f02a8dff970d8fdc5eae607968172ffe177",
+    "term": 2026,
+    "vide_links": []
+  },
+  "created_at": "2026-12-22T21:31:32.073239Z",
+  "engine": "codex",
+  "event_id": "evt-petition-arrival-disposition",
+  "granted": 0,
+  "input_snapshot": "2026-12-23.json",
+  "judgment": null,
+  "model": "gpt-6.3-astra",
+  "predicted_disposition": "denied",
+  "predicted_reasoning_doc": "predicted_reasoning.md",
+  "predictor_id": "codex-baseline",
+  "probability": 0.002,
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
+    "label": "proc-v30",
+    "pipeline_sha": "f5b2530e8d7bb5a15f7d50c49356e6a018d82db0",
+    "stamped_at": "2026-12-22T21:31:32.073239Z"
+  },
+  "reasoning_doc": "reasoning.md",
+  "run_id": "20261222T210953Z",
+  "schema_version": "1.0",
+  "semantic_claims": null,
+  "votes": []
+}

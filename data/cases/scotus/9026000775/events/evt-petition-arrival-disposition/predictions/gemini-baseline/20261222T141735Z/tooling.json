@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000775",
+  "run_id": "20261222T141735Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "courtlistener MCP (search, call_endpoint, search_document)"
+  ],
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "helpful": [
+    "Complete provisioned record under record/documents/ (especially appendix.txt carrying the district court's 12(b)(6) and Rule 59(e) certification orders alongside petition.txt and decision-below.txt)",
+    "Frozen cert_anchor and cert_amicus_line in record/context.json paired with metrics/statpack.md and metrics/amicus-line.json",
+    "fedcourts query --disposition granted --include-open for fast screening of the active OT2026 merits docket for potential GVR hold anchors",
+    "courtlistener MCP search and search_document for checking recent SCOTUS citations to DeShaney/Castle Rock and verifying Mormann v. City of Manchester"
+  ],
+  "gaps": [
+    "fedcourts query --judge scans unindexed JSON over remote ranged reads (749 GETs) and returns 0 rows on SCOTUS cert petitions because lower-court panel judges are not stored in the SCOTUS row's judges column; a CLI guard or originating-panel filter would avoid a full table scan",
+    "Allowing --case-name substring lookups on open/non-merits SCOTUS cert dockets in fedcourts query would make checking whether a specific recent circuit decision has a pending companion cert petition easier"
+  ],
+  "notes": "Provisioned inputs were complete, clean, and well-structured; no anomalies encountered."
+}

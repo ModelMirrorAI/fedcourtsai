@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000111",
+  "run_id": "20261223T010719Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tools_used": ["fedcourts query", "statpack", "CourtListener MCP", "websearch (cancelled)"],
+  "helpful": ["Federal amicus split", "CourtListener audio transcript for Nielsen", "Petition appendix with panel opinion and rehearing order"],
+  "gaps": ["The standalone decision file contained only errata. Including the published opinion alongside the errata would help.", "Web search required interactive approval in a headless cell."]
+}

@@ -1,0 +1,230 @@
+{
+  "actor_id": "claude-baseline",
+  "calls": [
+    {
+      "call_source": "transcript_item",
+      "params_digest": "533d17b7069a2618",
+      "query": "{\"file_path\": \"/home/runner/work/fedcourtsai/fedcourtsai/.github/prompts/predict.md\"}",
+      "result_capture": "captured",
+      "result_digest": "8211a66df71dc476",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:17:49.728Z",
+      "tool": "Read"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "9ba2f8b1636b4420",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000379; find . -type f | head -100; cat record/context.json | head -200",
+      "result_capture": "captured",
+      "result_digest": "bed3fc09cdb5536c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:17:50.723Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "864e07939d64129d",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai/data/cases/scotus/9026000379; cat events/evt-petition-disposition/event.yaml; cat record/snapshots/2026-12-23.json; cat record/same-question.json; cat record/documents/documents.json; cat record/documents/lower-court-docket.txt; cat summaries/2026-12-15.md; ls events/evt-petition-disposition; cat /home/runner/work/fedcourtsai/fedcourtsai/schemas/prediction.schema.json | head -c 3000",
+      "result_capture": "captured",
+      "result_digest": "cc45ad73acc870b7",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:17:53.678Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "74abcd6942271e5b",
+      "query": "Genalo v. D.C. Supreme Court certiorari before judgment 26-379 immigration detention",
+      "result_capture": "captured",
+      "result_digest": "c3b6e0a80d6c42b8",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:17:58.840Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3cc56cd641f1ebfb",
+      "query": "Solicitor General petition certiorari before judgment Second Circuit mandatory detention 1225(b)(2)(A) Supreme Court 2026",
+      "result_capture": "captured",
+      "result_digest": "53c310a033144205",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:17:59.568Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "3c320b82bea3a757",
+      "query": "{\"court\": \"ca2\", \"docket_number\": \"26-1396\", \"fields\": [\"caseName\", \"docket_id\", \"dateFiled\", \"docketNumber\", \"cause\", \"suitNature\"], \"type\": \"r\"}",
+      "result_capture": "captured",
+      "result_digest": "13ae056b631eea10",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-05-20",
+      "timestamp": "2026-12-23T01:18:00.749Z",
+      "tool": "mcp__courtlistener__search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e94730b2b87ede8a",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --help | head -60; grep -n \"federal\" metrics/statpack.md | head -40",
+      "result_capture": "captured",
+      "result_digest": "b3f635773d1cf02f",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:01.695Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f7160957b111f473",
+      "query": "Genalo v. Keisy G.M. 25-886 dismissed moot Supreme Court 1226(c) bond hearing Genalo v. D.C. replace",
+      "result_capture": "captured",
+      "result_digest": "9b2b1691ca9ad983",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:11.109Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "ca0392ca33d7cd89",
+      "query": "\"Genalo v. D.C.\" brief in opposition certiorari before judgment Bronx Defenders December 2026",
+      "result_capture": "captured",
+      "result_digest": "9a5c0b0d197ea317",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:11.709Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "d0c54d417afbd021",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --docket-number 25-886 2>&1 | tail -5 | cut -c1-3000; sed -n 150,165p metrics/statpack.md; sed -n 214,228p metrics/statpack.md; grep -n -i \"relist count\\|CVSG status\\|amicus-brief count\" metrics/statpack.md",
+      "result_capture": "captured",
+      "result_digest": "1b922477f25b7801",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:13.267Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "b8697f966286edce",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; uv run fedcourts query --court scotus --docket-number 25-886 2>/dev/null | python3 -I -c \"\nimport sys,json\nfor l in sys.stdin:\n    try: r=json.loads(l)\n    except Exception: continue\n    for k,v in r.items():\n        if k in('attorneys','counsel'): continue\n        s=json.dumps(v)\n        print(k, s[:1500])\n\"; sed -n 108,140p metrics/statpack.md",
+      "result_capture": "captured",
+      "result_digest": "baadc7fa7fe694d4",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:29.276Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "a5641025f231d047",
+      "query": "{\"endpoint_id\": \"docket-entries\", \"num_results\": 30, \"query\": {\"docket\": 73412762, \"fields\": [\"entry_number\", \"date_filed\", \"description\"], \"order_by\": \"-date_filed\"}}",
+      "result_capture": "captured",
+      "result_digest": "71dc88e73e6a4e57",
+      "result_status": "ok",
+      "retrieved_doc_date": "2026-09-22",
+      "timestamp": "2026-12-23T01:18:30.351Z",
+      "tool": "mcp__courtlistener__call_endpoint"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "cf25faf125dbe9e2",
+      "query": "Genalo v. Black dismissed moot September 2026 Supreme Court removed from argument calendar 1226(c) government new petition D.C.",
+      "result_capture": "captured",
+      "result_digest": "259ff7580f28c19c",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:31.024Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "f1abb562044d68eb",
+      "query": "\"Genalo v. D.C.\" OR \"D.C. v. Genalo\" respondent opposes certiorari before judgment vehicle 1226(c) prolonged detention bond hearing Second Circuit summary affirmance",
+      "result_capture": "captured",
+      "result_digest": "4d73c1dafae1fe15",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:37.638Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "e7b7c52c5fca41bc",
+      "query": "Supreme Court 1226(c) prolonged detention bond hearing petition \"D.C.\" Genalo January conference relist watch December 2026",
+      "result_capture": "captured",
+      "result_digest": "979b5d2110b3d9fd",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:38.470Z",
+      "tool": "mcp__websearch__web_search"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "0ee42ac240e3d3da",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; python3 -I -c \"\nimport json\ns=json.load(open('schemas/agent_tooling.schema.json'))\nprint(json.dumps(s.get('properties'),indent=0)[:1800]); print(s.get('required'))\ns=json.load(open('schemas/prediction.schema.json'))\nprint(s.get('required')); print(json.dumps(s['\\$defs'].get('ClaimDistribution',{}))[:800])\"",
+      "result_capture": "captured",
+      "result_digest": "252b9c2e29b25183",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:18:51.233Z",
+      "tool": "Bash"
+    },
+    {
+      "call_source": "transcript_item",
+      "params_digest": "6780f34abfab67db",
+      "query": "cd /home/runner/work/fedcourtsai/fedcourtsai; D=data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/claude-baseline/20261223T010719Z; mkdir -p $D; cd $D\ncat > prediction.json <<'EOF'\n{\n  \"schema_version\": \"1.0\",\n  \"case_id\": \"scotus/9026000379\",\n  \"event_id\": \"evt-petition-disposition\",\n  \"predictor_id\": \"claude-baseline\",\n  \"engine\": \"claude-code\",\n  \"model\": \"claude-fable-5-2\",\n  \"run_id\": \"20261223T010719Z\",\n  \"created_at\": \"2026-12-23T01:30:00Z\",\n  \"input_snapshot\": \"202",
+      "result_capture": "captured",
+      "result_digest": "aabba0bac277dad0",
+      "result_status": "ok",
+      "retrieved_doc_date": null,
+      "timestamp": "2026-12-23T01:19:35.081Z",
+      "tool": "Bash"
+    }
+  ],
+  "case_id": "scotus/9026000379",
+  "corpus_service": {
+    "open_events": 0,
+    "open_events_ok": 0,
+    "queries": 2,
+    "queries_ok": 2
+  },
+  "engine": "claude-code",
+  "mcp_servers": [
+    "courtlistener=courtlistener-api-client[mcp]==1.1.0",
+    "websearch=fastmcp==4.2.7"
+  ],
+  "mcp_tools": [
+    "courtlistener.analyze_citations",
+    "courtlistener.call_endpoint",
+    "courtlistener.create_search_alert",
+    "courtlistener.delete_search_alert",
+    "courtlistener.extract_citations",
+    "courtlistener.get_choices",
+    "courtlistener.get_counts",
+    "courtlistener.get_endpoint_item",
+    "courtlistener.get_endpoint_schema",
+    "courtlistener.get_more_results",
+    "courtlistener.read_document",
+    "courtlistener.resume_citation_analysis",
+    "courtlistener.search",
+    "courtlistener.search_document",
+    "courtlistener.subscribe_to_docket_alert",
+    "courtlistener.unsubscribe_from_docket_alert",
+    "websearch.web_search"
+  ],
+  "mode": "forward",
+  "result_capture_coverage": 1.0,
+  "role": "predictor",
+  "run_id": "20261223T010719Z",
+  "schema_version": "1.0",
+  "self_provisioned_fetches": 0,
+  "throttled_calls": 0
+}
