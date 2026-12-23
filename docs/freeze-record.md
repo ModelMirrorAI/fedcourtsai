@@ -29177,3 +29177,78 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('scrub-line-end-city-signless-email' in {b.name for b in H})"`
     prints `True`.
+- **Readings the `proc-v31` entry owes, recorded 2026-12-23.** No rule moves
+  here. The `proc-v31` entry (dated 2026-12-22), carried to `main` by
+  `promotion/2026-12-23-2` (merge `c108ba16e`, registry stamped by
+  `56992fde4`) and tagged `prereg/proc-v31`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure from a window closing at the
+  label's instant is quoted outside the committed board. That entry is not
+  otherwise edited. The readings the `proc-v30` entry owes for the windows
+  that label closed, and the later quotation the `proc-v29` readings entry
+  owes, are those entries' and are not discharged here.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `56992fde4` (`2026-12-23T22:42:49Z`).
+
+  **`proc-v31` closes the three `proc-v30` windows.** `uv run fedcourts
+  successor-disclosures --closed proc-v30 --successor proc-v31` prints:
+
+  ```
+  successor proc-v31 closes proc-v30 at 2026-12-23T22:41:44+00:00
+    closed proc-v30 claude-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 codex-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 gemini-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 6 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 6 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 6 grading(s), 0 at or after the instant
+  ```
+
+  At the stamped instant, `2026-12-23T22:41:44Z`, each of the three
+  `proc-v30` windows holds 12 counted events, 2 resolved at the close and 10
+  pending, by the outcomes committed at this read. The windows were open
+  for under four days, from `2026-12-20T04:40:32Z`, and at this read the
+  three hold the same 12 events, so the 10 pending are one set of 10, not
+  three. The windows are short ones, as the `proc-v31` entry said they
+  would be, and a figure from any of them says how few cells it holds.
+
+  **The split-event line.** It prints 0. No commit on `main` at this read
+  follows the registry stamp, so no committed file under `data/cases` names
+  one of the six `proc-v31` digests and no event can yet hold counted cells
+  on both sides of the instant. The 0 is therefore the count before any
+  successor cell exists, not a finding that no event will be split. The 10
+  events pending at the close are the ones a later moment's cell could
+  split.
+
+  **The judge lines.** The run prints one line for each of the three judge
+  digests blessed under `proc-v28`, which are the digests this label
+  retires. A line pools the three closed windows and counts one grading for
+  each graded cell. The 6 on each line are the three predictors' cells of
+  the two events resolved at the close, `scotus/9526000886`'s and
+  `scotus/9526000890`'s `evt-motion-disposition`, all graded on 2026-12-23
+  before the instant, so each window holds 2 graded cells of its 2 resolved
+  and the `0 at or after the instant` is this read's count, not a final
+  one. The lines are a census by the counting rule and apply no scoring
+  membership rule, so they can exceed what a scored figure holds, and here
+  they do. `scotus/9526000890`'s event resolved on 2026-12-21 and its three
+  cells, which claim forward mode, carry a harness clock of 2026-12-22;
+  `integrity.forward_claim_breach` returns a breach for each of the three
+  at this read and for none of `scotus/9526000886`'s, and a breaching cell
+  is excluded from every scored stratum. So of each window's 2 resolved
+  events, 1 can enter a scored figure at this read. No line prints
+  for the three judge digests blessed under this label: no grading under
+  them is committed. An evaluator digest records and never partitions. At
+  this read each judge has graded the closed windows' cells under one
+  digest, so no closed window's figure pools two rubrics yet. The 10 pending
+  events' cells will be graded after the instant, under the digests this
+  label blessed or a later label's; this label's differ from the retired
+  ones by the web search sidecar's library pin alone. A `proc-v30` window's
+  graded figure then spans at least two digests of each judge and says so.
+
+  **Not yet observable.** No successor-counted line prints, for the same
+  reason the split-event line reads 0: no `proc-v31` cell is committed at
+  this read. The four buckets of that line are unobservable here rather
+  than zero and are not discharged: a later dated entry quotes the same
+  command again once `proc-v31` cells of all three predictors have landed
+  on `main`.
