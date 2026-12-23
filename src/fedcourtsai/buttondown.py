@@ -260,12 +260,17 @@ def _unwrapped(group: object) -> object:
     """A filter group with any wrapper around it taken off.
 
     Buttondown echoes a flat group inside an outer one that holds no rule and
-    that group alone. Such a wrapper selects exactly what the group inside it
-    selects, whatever its predicate, so the two read as one audience.
+    that group alone. Such a wrapper, joined by "and" or "or", selects exactly
+    what the group inside it selects, so the two read as one audience. A
+    wrapper of any other shape is left in place for the caller to refuse.
     """
     while isinstance(group, Mapping):
-        nested = group.get("groups")
-        if group.get("filters") or not isinstance(nested, list) or len(nested) != 1:
+        rules, nested = group.get("filters"), group.get("groups")
+        if not isinstance(rules, list) or rules:
+            break
+        if not isinstance(nested, list) or len(nested) != 1:
+            break
+        if str(group.get("predicate") or "").lower() not in ("and", "or"):
             break
         group = nested[0]
     return group

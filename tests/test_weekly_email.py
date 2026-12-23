@@ -145,6 +145,7 @@ def _wrapped(group: dict[str, Any]) -> dict[str, Any]:
 def test_a_wrapper_around_the_group_reads_as_the_group() -> None:
     assert targets_exactly({"filters": _wrapped(tags_filter(IDS))}, IDS)
     assert targets_exactly({"filters": _wrapped(_wrapped(tags_filter(IDS)))}, IDS)
+    assert targets_exactly({"filters": {**_wrapped(tags_filter(IDS)), "predicate": "or"}}, IDS)
     assert not targets_exactly({"filters": _wrapped(tags_filter(IDS[:2]))}, IDS)
     assert not targets_exactly({"filters": _wrapped({**tags_filter(IDS), "predicate": "and"})}, IDS)
     beside_a_rule = {**_wrapped(tags_filter(IDS)), "filters": [tags_filter(IDS[:1])["filters"][0]]}
@@ -153,7 +154,30 @@ def test_a_wrapper_around_the_group_reads_as_the_group() -> None:
     assert not targets_exactly({"filters": two_groups}, IDS)
     assert same_audience({"filters": _wrapped(tags_filter(IDS))}, tags_filter(IDS))
     assert not same_audience({"filters": _wrapped(tags_filter(IDS[:2]))}, tags_filter(IDS))
-    assert not same_audience({"filters": _wrapped({"filters": [], "groups": []})}, tags_filter(IDS))
+
+
+def test_a_wrapper_that_is_not_a_plain_and_or_group_is_not_taken_off() -> None:
+    # Only an "and" or an "or" over one member decides nothing; any other
+    # wrapper could select a different audience, so it is compared as it stands.
+    for odd in (
+        {**_wrapped(tags_filter(IDS)), "predicate": "nor"},
+        {"filters": [], "groups": [tags_filter(IDS)]},
+        {"filters": None, "groups": [tags_filter(IDS)], "predicate": "and"},
+        {"groups": [tags_filter(IDS)], "predicate": "and"},
+    ):
+        assert not targets_exactly({"filters": odd}, IDS)
+        assert not same_audience({"filters": odd}, tags_filter(IDS))
+
+
+def test_the_draft_buttondown_answers_with_a_wrapped_filter_is_accepted() -> None:
+    fake = FakeButtondown()
+    fake.wrap_filters = True
+    with _client(fake) as client:
+        draft = post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+        again = post_draft_for_tags(client, subject="S", body="B", tag_ids=IDS, sleep=_no_sleep)
+    assert draft.created
+    assert not again.created
+    assert len(fake.posts()) == 1
 
 
 def test_the_draft_for_a_set_of_tags_is_one_unarchived_draft() -> None:
