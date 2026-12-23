@@ -1374,7 +1374,18 @@ matches what a contact detail looks like, including the spellings a scan's text
 layer leaves: an email address with a blank beside the `@` or a dot, a
 letter-spaced local part, `(at)`, a blank inside a domain label, or a domain
 whose dot was dropped or read as a comma, a hyphen or (set hard between its
-labels) a colon; a telephone number whose opening parenthesis was dropped or
+labels) a colon; an email address whose `@` the scan lost, in two readings
+that need no sign: one set hard against a mail provider's domain anywhere in
+the text (`jdoeOgmail.com`, `jdoegmailcom`: the provider is one of a closed
+list, the run before it two or more address characters that do not end on a
+dot, open on `www` or a URL's scheme, or sit behind an `@`, a slash or a
+colon, so a web address on the provider's domain is left), and one word alone
+on its line ending on `com`, `net` or `org` where the nearest line above it,
+past no more than four lines that are blank or hold only marks, is withheld
+whole (a caption or signature block sets the email under the address and the
+telephone number; the word is nine or more address characters, with a dot
+before the label, or twelve or more, or holding a digit, and a firm's or a
+court's web address set the same way goes with it); a telephone number whose opening parenthesis was dropped or
 read as a bracket, bar or letter, with blanks around its separators, a letter
 read for a digit (`O` for zero, `l` for one) but never opening inside a word,
 or the blank-separated spelling after a telephone label on the same line,
@@ -1410,8 +1421,9 @@ two capitals, its `+4` is set off by a hyphen (or the mark a scan reads one
 as) or by a dot with no blank beside it, and what follows the ZIP code on the
 line is left. Where the line below a line holding a withheld street address
 or box (directly, or past the same one or two blank lines) opens on other
-text and ends on a city, a state and a ZIP code, they are withheld from the
-city to the end of the line: a service list set in two columns is read across
+text and ends on a city, a state and a ZIP code (with only the stray marks a
+city line may carry behind it), they are withheld from the city to the ZIP
+code: a service list set in two columns is read across
 them, so a filer's city line sits behind the other column's words, and an
 address that wraps sets its suite on the line with its city. That reading is
 as narrow as the one-line tail's (a postal code, initials or a name for the
@@ -1574,7 +1586,9 @@ a street line ending on `Dr`, `Ct` or `Pl` with anything but punctuation
 between it and its line's end, a unit in a word the unit list lacks left
 beside a withheld street with the city on the line below,
 an email whose `@` the scan dropped with no blank left, set as a line break,
-more than three blanks or another mark, or spelled `at`, and any one-line tail on a docket the value pass alone scrubs
+more than three blanks or another mark, or spelled `at`, where it is neither
+set hard against a listed mail provider's domain nor alone on its line under
+a line withheld whole, and any one-line tail on a docket the value pass alone scrubs
 (none of which the detector counts), an email whose `@` is a blank where the
 docket serves no such value, the value is below the blank reading's floor or
 a blank follows the mark between its domain's labels (counted on the opening

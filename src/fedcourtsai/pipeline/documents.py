@@ -47,6 +47,7 @@ extractor fix onto the rows an unchanged petition URL would otherwise freeze.
 
 from __future__ import annotations
 
+import bisect
 import dataclasses
 import io
 import itertools
@@ -3843,8 +3844,9 @@ _CITY_LINE_RE = re.compile(rf"^{_CITY_LINE}", re.MULTILINE)
 # service list set in two columns is read across them, so the line below a
 # filer's withheld street address opens on the other column's words and ends
 # on the filer's city line, and an address that wraps sets its suite on the
-# line with its city. It is withheld, from the city to the end of the line,
-# only on the line below a line holding a withheld street address or box
+# line with its city. It is withheld, from the city to the ZIP code (the
+# marks a scan sets behind it stay), only on the line below a line holding a
+# withheld street address or box
 # (`_city_line_spans`). The line's opening is not the city's, so the shape is
 # read more narrowly than the city line, which owns its whole line: the state
 # is a postal code, initials or a name, never any two capitals, and the city
@@ -3862,7 +3864,7 @@ _CITY_ZIP = (
     rf"[ \t]++{_ZIP_CODE}"
 )
 _CITY_ZIP_RE = re.compile(rf"{_CITY_ZIP}(?![\w-])")
-_CITY_LINE_END_RE = re.compile(rf"{_CITY_ZIP}{_CITY_LINE_TAIL}", re.MULTILINE)
+_CITY_LINE_END_RE = re.compile(rf"(?P<city>{_CITY_ZIP}){_CITY_LINE_TAIL}", re.MULTILINE)
 
 # A mailing block's unit set on a line of its own between the street line and
 # the city line (`Suite 12`, `Apt. 4B`, `# 12`), the whole of its line. It is
@@ -3967,6 +3969,51 @@ _SHORT_SUFFIX_STREET_RE = _street_pattern(
     _BLOCK_TAIL,
     name=r"[A-Z][A-Za-z][\w'\u2019.-]{0,39}",
 )
+
+# An email address whose `@` the scan lost, which no shape above reads, since
+# each anchors on the sign. Two readings, neither needing one.
+#
+# The first is an address on a mail provider's domain with its local part
+# set hard against the provider's name: the `@` read as a letter or two
+# (`jdoeOgmail.com`, `jdoeffiyahoo.com`) or dropped (`jdoegmail.com`), the
+# dot before the top-level label kept, dropped or read as a comma. It is read
+# anywhere in the text (`_signless_email_spans`). The providers are a closed
+# list of the mail domains filers sign with whose names prose does not end
+# words on; the local part is the run of address characters before the name,
+# two or more, ending on a letter, a digit or one of `_%+-` (a dot there is a
+# web address's subdomain, `mail.yahoo.com`), not opening on `www` or a URL's
+# scheme and not set behind an `@`, a slash or a colon.
+#
+# The second is one word on a line of its own in a contact block
+# (`_block_email_spans`): a filer's caption or signature block sets the email
+# on its own line under the address and telephone number, and with every line
+# above it withheld a word ending on `com`, `net` or `org` there is the
+# address, whatever the scan made of the rest of it (`jdoe7gmailcom`). The
+# line holds one run of address characters of nine or more, with up to two
+# marks on either side, and ends on one of the three labels behind a dot, or
+# with no dot where the word is twelve characters or longer or holds a digit
+# (no word of prose a caption sets alone is either). Above it, past no more
+# than `BLOCK_EMAIL_GAP_LINES` lines that are blank or hold only marks, a line
+# must be withheld whole. A firm's or a court's web address set the same way
+# under a withheld block is withheld with it.
+_MAIL_PROVIDERS = (
+    "gmail|yahoo|hotmail|outlook|icloud|comcast|sbcglobal|bellsouth|ymail|aol|"
+    "protonmail|verizon|earthlink|msn"
+)
+_PROVIDER_DOMAIN_RE = re.compile(rf"(?:{_MAIL_PROVIDERS})[.,]?(?:com|net)(?![\w/@])", re.IGNORECASE)
+_SIGNLESS_LOCAL_RE = re.compile(r"[A-Za-z0-9._%+-]{2,65}\Z")
+_SIGNLESS_LOCAL_MIN = 2
+_SIGNLESS_LOCAL_MAX = 64
+_URL_OPENING_RE = re.compile(r"(?:www|https?)(?![A-Za-z0-9])", re.IGNORECASE)
+BLOCK_EMAIL_GAP_LINES = 4
+_BLOCK_EMAIL_LINE_RE = re.compile(
+    r"^[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,2}+"
+    r"(?P<num>[A-Za-z0-9][A-Za-z0-9._%+-]{5,60}(?:com|net|org))"
+    r"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,2}+\r?$",
+    re.MULTILINE | re.IGNORECASE,
+)
+_BLOCK_EMAIL_UNDOTTED_MIN = 12
+_MARK_LINE_RE = re.compile(r"[ \t]*+(?:(?:[^\w\s]|_)[ \t]*+){0,3}+\r?\Z")
 
 # Every pattern here, and every value pattern below, is matched against the
 # **original** text, and overlapping matches are merged into one withheld span
@@ -4516,13 +4563,6 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
     set the same way with no street line above it; under a court or clerk
     street address it is withheld like any other, and so is one under a
     sentence that names a street address and runs on to the end of its line.
-
-    The line below a line holding one of ``spans`` that is no city line and
-    no unit line, but ends on a city, a state and a ZIP code behind other
-    text (`_CITY_LINE_END_RE`: a two-column list read across its columns, a
-    wrapped address), is withheld from the city to its end; a city, a state
-    and a ZIP code set earlier on that line are withheld as spans of their
-    own, and a unit that is all the line holds before the city goes with it.
     """
     found: list[tuple[int, int]] = []
 
@@ -4547,39 +4587,6 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
             line_start = above_start
         return None
 
-    def line_below(line_end: int) -> tuple[int, int] | None:
-        # The nearest line below that is not blank, within the block's gap.
-        for _ in range(MAILING_BLOCK_BLANK_LINES + 1):
-            if line_end >= len(text):
-                return None
-            below_start = line_end + 1
-            below_end = text.find("\n", below_start)
-            if below_end == -1:
-                below_end = len(text)
-            if text[below_start:below_end].strip(" \t\r"):
-                return below_start, below_end
-            line_end = below_end
-        return None
-
-    seen: set[int] = set()
-    for _, end in spans:
-        street_end = text.find("\n", end)
-        below = line_below(street_end) if street_end != -1 else None
-        if below is None or below[0] in seen:
-            continue
-        seen.add(below[0])
-        if _CITY_LINE_RE.match(text, *below):
-            continue
-        ending = _CITY_LINE_END_RE.search(text, *below)
-        if ending is None:
-            continue
-        opening = _UNIT_OPENING_RE.match(text, below[0], ending.start())
-        if opening is not None and opening.end() == ending.start():
-            found.append(trimmed(*below))
-            continue
-        found.append((ending.start(), trimmed(*below)[1]))
-        found.extend(m.span() for m in _CITY_ZIP_RE.finditer(text, below[0], ending.start()))
-
     for match in _CITY_LINE_RE.finditer(text):
         line_start = match.start()
         above = line_above(line_start)
@@ -4595,6 +4602,131 @@ def _city_line_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int,
             if adjacent or not _NUMBER_UNIT_LINE_RE.match(text, *above):
                 found.append(trimmed(*above))
                 found.append(trimmed(line_start, line_start + len(match.group())))
+    return found
+
+
+def _city_line_end_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """A city, a state and a ZIP code ending the line below a line holding one of ``spans``.
+
+    ``spans`` are the withheld street addresses and boxes. The line below the
+    line one of them ends on (the nearest line that is not blank, no more
+    than `MAILING_BLOCK_BLANK_LINES` blank lines down) that is no city line
+    of its own, but ends on a city, a state and a ZIP code behind other text
+    (`_CITY_LINE_END_RE`: a two-column list read across its columns, a
+    wrapped address), is withheld from the city to the ZIP code. A city, a state
+    and a ZIP code set earlier on that line are withheld as spans of their
+    own, and a unit that is all the line holds before the city goes with it,
+    so the line then keeps one placeholder.
+    """
+    found: list[tuple[int, int]] = []
+    seen: set[int] = set()
+    for _, end in spans:
+        line_end = text.find("\n", end)
+        below: tuple[int, int] | None = None
+        for _ in range(MAILING_BLOCK_BLANK_LINES + 1):
+            if line_end == -1 or line_end >= len(text):
+                break
+            start = line_end + 1
+            line_end = text.find("\n", start)
+            stop = len(text) if line_end == -1 else line_end
+            if text[start:stop].strip(" \t\r"):
+                below = (start, stop)
+                break
+        if below is None or below[0] in seen:
+            continue
+        seen.add(below[0])
+        if _CITY_LINE_RE.match(text, *below):
+            continue
+        ending = _CITY_LINE_END_RE.search(text, *below)
+        if ending is None:
+            continue
+        line = text[below[0] : below[1]]
+        lead = len(line) - len(line.lstrip(" \t"))
+        opening = _UNIT_OPENING_RE.match(text, below[0], ending.start())
+        if opening is not None and opening.end() == ending.start():
+            found.append((below[0] + lead, ending.end("city")))
+            continue
+        found.append(ending.span("city"))
+        found.extend(m.span() for m in _CITY_ZIP_RE.finditer(text, below[0], ending.start()))
+    return found
+
+
+def _signless_email_spans(text: str) -> list[tuple[int, int]]:
+    """Addresses on a mail provider's domain whose `@` the scan lost.
+
+    Each is the provider's domain (`_PROVIDER_DOMAIN_RE`) with the run of
+    address characters set hard before it: see the comment on
+    `_MAIL_PROVIDERS` for what that run must be. Withheld from the run's
+    start to the domain's end.
+    """
+    found: list[tuple[int, int]] = []
+    for match in _PROVIDER_DOMAIN_RE.finditer(text):
+        floor = max(0, match.start() - _SIGNLESS_LOCAL_MAX - 1)
+        run = _SIGNLESS_LOCAL_RE.search(text, floor, match.start())
+        if run is None or len(run.group()) > _SIGNLESS_LOCAL_MAX:
+            continue  # no run, or one longer than any local part
+        local = run.group().lstrip("._%+-")
+        start = match.start() - len(local)
+        if len(local) < _SIGNLESS_LOCAL_MIN or local[-1] == ".":
+            continue
+        if run.start() > 0 and text[run.start() - 1] in "@/:":
+            continue
+        if _URL_OPENING_RE.match(text, start):
+            continue
+        found.append((start, match.end()))
+    return found
+
+
+def _block_email_spans(text: str, spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """A one-word line ending on a mail domain's label, under a withheld line.
+
+    ``spans`` are the merged withheld spans. See the comment on
+    `_MAIL_PROVIDERS`: the word is withheld where, past no more than
+    `BLOCK_EMAIL_GAP_LINES` lines that are blank or hold only marks, the
+    nearest line above is withheld whole (nothing on it but withheld spans,
+    blanks and commas).
+    """
+    if not spans:
+        return []
+    starts = [start for start, _ in spans]
+
+    def withheld_whole(line_start: int, line_end: int) -> bool:
+        cursor = line_start
+        index = max(0, bisect.bisect_right(starts, line_start) - 1)
+        covered = False
+        for start, end in spans[index:]:
+            if start >= line_end:
+                break
+            if end <= cursor:
+                continue
+            if text[cursor : max(cursor, start)].strip(" \t,\r"):
+                return False
+            covered = True
+            cursor = max(cursor, end)
+        return covered and not text[cursor:line_end].strip(" \t,\r")
+
+    found: list[tuple[int, int]] = []
+    for match in _BLOCK_EMAIL_LINE_RE.finditer(text):
+        word = match.group("num")
+        dotted = word[-4] == "."
+        if not (
+            dotted or len(word) >= _BLOCK_EMAIL_UNDOTTED_MIN or any(ch.isdigit() for ch in word)
+        ):
+            continue
+        if _URL_OPENING_RE.match(word):
+            continue
+        line_start = match.start()
+        for _ in range(BLOCK_EMAIL_GAP_LINES + 1):
+            if line_start == 0:
+                break
+            above_end = line_start - 1
+            above_start = text.rfind("\n", 0, above_end) + 1
+            if withheld_whole(above_start, above_end):
+                found.append(match.span("num"))
+                break
+            if not _MARK_LINE_RE.match(text, above_start, above_end):
+                break
+            line_start = above_start
     return found
 
 
@@ -4639,7 +4771,10 @@ def scrub_contact_details(
     The **shape** pass matches five kinds of detail: an email address in its
     contiguous spelling and as OCR fragments it (a blank beside the `@` or a
     dot, a letter-spaced local part, `(at)` / `(dot)`, a blank inside a domain
-    label, a domain whose dot was dropped or misread), a North American
+    label, a domain whose dot was dropped or misread; and, with the sign
+    lost, an address set hard against a mail provider's domain anywhere in
+    the text and a one-word line ending on `com`, `net` or `org` under a line
+    withheld whole: `_signless_email_spans`, `_block_email_spans`), a North American
     telephone number (with the parenthesis, separator and letter-for-digit
     readings a scan makes, and the blank-separated spelling where a label or a
     line of its own says what it is), a post-office box, and a street address
@@ -4652,7 +4787,7 @@ def scrub_contact_details(
     line keeps its placeholder. A city, a state and a ZIP code that end the
     line below a line holding a withheld street address or box, behind other
     text on it (the other column of a list read across its columns), are
-    withheld from the city to the end of the line. Where the address is written on one line, the
+    withheld from the city to the ZIP code. Where the address is written on one line, the
     rest of it behind the withheld street address or box (an optional unit,
     then the city, state and ZIP code) is withheld in the same span
     (`_address_tail_spans`).
@@ -4711,7 +4846,9 @@ def scrub_contact_details(
     enough to be specific; with no such value the detector counts that
     spelling behind an email label and its colon alone, and an `@` dropped
     with no blank left, set as a line break or another mark, or spelled
-    `at`, is read by neither), as is a detail the docket does not carry. The
+    `at`, is read only by the shape pass's two sign-less readings: on a mail
+    provider's domain, or alone on its line under a withheld one), as is a
+    detail the docket does not carry. The
     scrub narrows what reaches the ledger; it does not make a filing anonymous.
 
     Where the shape pass ran, ``residuals`` counts what the looser residual
@@ -4751,7 +4888,10 @@ def scrub_contact_details(
     if shape:
         streets = [span for p, span in matched if p in addresses]
         withheld += _city_line_spans(text, streets)
+        withheld += _city_line_end_spans(text, streets)
         withheld += _address_tail_spans(text, streets)
+        withheld += _signless_email_spans(text)
+        withheld += _block_email_spans(text, _merged_spans(withheld))
     spans = _merged_spans(withheld)
     parts: list[str] = []
     cursor = 0

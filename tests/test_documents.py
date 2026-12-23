@@ -6238,7 +6238,9 @@ def test_a_city_and_zip_code_ending_the_line_below_a_withheld_address_are_withhe
 
     scrubbed = scrub_contact_details(text)
 
-    assert scrubbed.text.split("\n")[2] == f"{kept}{CONTACT_PLACEHOLDER}"
+    # The marks a scan sets behind the ZIP code stay where they are.
+    marks = below[len(below.rstrip(" .")) :]
+    assert scrubbed.text.split("\n")[2] == f"{kept}{CONTACT_PLACEHOLDER}{marks}"
     assert scrubbed.text.endswith("\nPetitioner\n")
     assert scrubbed.replacements == 2
     assert scrubbed.residuals == 0
@@ -6569,6 +6571,130 @@ def test_the_blank_gap_shapes_scan_runs_of_blank_lines_in_linear_time() -> None:
     start = time.perf_counter()
     scrub_contact_details("1234 Maple Street\n" + text)
     documents_module.residual_shape_matches(text)
+
+    assert time.perf_counter() - start < 5.0
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        # The sign read as a letter or two, or dropped; the dot kept, dropped
+        # or read as a comma.
+        "jdoe7Ogmail.com",
+        "jane.doeQgmail.com",
+        "jdoeffiyahoo.com",
+        "JDOEHOTMAIL.COM",
+        "jdoe7gmailcom",
+        "jane_doecomcast,net",
+        "jdoeiaaol.com",
+    ],
+)
+def test_an_address_on_a_mail_provider_with_its_sign_lost_is_withheld_anywhere(
+    address: str,
+) -> None:
+    text = f"The clerk wrote to <{address}> on the day the order issued.\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace(address, CONTACT_PLACEHOLDER)
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # A web address on a provider's domain, a subdomain of one, and words
+        # that end as a provider's name and a label do.
+        "see https://mail.yahoo.com/d/folders/1 (last visited May 1)",
+        "see www.gmail.com and finance.yahoo.com/news for the report",
+        "printed from outlook.live.com/mail/0/inbox on that day",
+        "the Whatcom County court and the telecom carrier",
+        "Roe v. Yahoo.com, Inc., and Doe v. Hotmail.com",
+        "a gmail.com account and an aol.com account",
+        "quoting //x.example/jdoegmail.com/page",
+    ],
+)
+def test_a_provider_domain_that_is_no_signless_address_is_left(line: str) -> None:
+    text = f"{line}\n"
+
+    assert scrub_contact_details(text).text == text
+
+
+def test_a_run_longer_than_a_local_part_before_a_provider_domain_is_left() -> None:
+    text = f"{'a' * 70}gmail.com\n"
+
+    assert scrub_contact_details(text).text == text
+
+
+_WITHHELD_BLOCK = "Jane Doe\n1234 Maple Street\nCedar Hollow, VT 05999\n(802) 555-0147\n"
+_WITHHELD_BLOCK_SCRUBBED = "Jane Doe\n" + f"{CONTACT_PLACEHOLDER}\n" * 3
+
+
+@pytest.mark.parametrize(
+    ("line", "kept"),
+    [
+        ("\u00bbjdoe7dopmiailcom", "\u00bb{}"),
+        ("jdoe7examplecom", "{}"),
+        ("janedoeatexamplecom", "{}"),
+        ("jdoe.example.org", "{}"),
+        ("  JaneDoeLaw.com .", "  {} ."),
+    ],
+)
+@pytest.mark.parametrize("gap", ["", "\n", "\n\u2014\n\n", "_\n"])
+def test_a_one_word_line_ending_on_a_mail_label_under_a_withheld_block_is_withheld(
+    line: str, kept: str, gap: str
+) -> None:
+    text = f"{_WITHHELD_BLOCK}{gap}{line}\n\nRequest for oral argument\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"{_WITHHELD_BLOCK_SCRUBBED}{gap}{kept.format(CONTACT_PLACEHOLDER)}"
+        "\n\nRequest for oral argument\n"
+    )
+    assert scrubbed.replacements == 4
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # A word of prose, a short undotted word, a web address by its
+        # opening, and two words.
+        "Internet",
+        "telecom",
+        "Intercom",
+        "www.janedoelaw.com",
+        "see janedoelaw.com",
+    ],
+)
+def test_a_line_under_a_withheld_block_that_is_no_address_word_is_left(line: str) -> None:
+    text = f"{_WITHHELD_BLOCK}{line}\n"
+
+    assert scrub_contact_details(text).text == f"{_WITHHELD_BLOCK_SCRUBBED}{line}\n"
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        # No withheld line above; a withheld detail with words beside it; a
+        # line of words between; and a gap past the block's reach.
+        "Jane Doe\nPetitioner\n",
+        "Jane Doe\nTel. (802) 555-0147 evenings\n",
+        f"{_WITHHELD_BLOCK}Petitioner, pro se\n",
+        f"{_WITHHELD_BLOCK}\n\n\n\n\n",
+    ],
+)
+def test_a_one_word_line_outside_a_withheld_block_is_left(above: str) -> None:
+    text = f"{above}jdoe7examplecom\n"
+
+    assert scrub_contact_details(text).text.endswith("jdoe7examplecom\n")
+
+
+def test_the_signless_email_readings_cost_time_linear_in_the_text() -> None:
+    text = ("x" * 60 + "gmail.com " + "jdoe7examplecom\n" + "-\n" * 6) * 4_000
+    start = time.perf_counter()
+
+    scrub_contact_details("1234 Maple Street\n" + text)
 
     assert time.perf_counter() - start < 5.0
 
