@@ -1,12 +1,12 @@
 {
-  "cases": 499,
-  "cases_at_court_next_conference": 43,
+  "cases": 503,
+  "cases_at_court_next_conference": 50,
   "cases_out_of_scope": 0,
   "cases_without_score": 1,
   "court_next_conference": "2027-01-08",
   "coverage": [
     {
-      "cases": 464,
+      "cases": 468,
       "n": 3
     },
     {
@@ -18,7 +18,7 @@
       "n": 1
     }
   ],
-  "current_reads": 1494,
+  "current_reads": 1506,
   "declared_no_view": 25,
   "frozen_process": {
     "digests": [
@@ -12946,124 +12946,6 @@
       "status": "resolved"
     },
     {
-      "asking_declined": null,
-      "asking_party": "Genalo",
-      "caption": "Kenneth Genalo, in His Official Capacity as Director of the New York Field Office of U.S. Immigration and Customs Enforcement, et al. v. D. C.",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000379",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Nationwide rule on bond hearings and burden of proof for prolonged immigration detention of noncitizens with criminal records; the Court already granted the question once.",
-          "big_case_score": 0.6,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        },
-        {
-          "big_case_rationale": "Potentially consequential limits on judicial intervention in immigration enforcement.",
-          "big_case_score": 0.85,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        },
-        {
-          "big_case_rationale": "Major nationwide constitutional question on whether the Fifth Amendment Due Process Clause requires individualized bond hearings during prolonged mandatory immigration detention under 8 U.S.C. \u00a7 1226(c), left open in Jennings v. Rodriguez (2018) and already granted in Genalo v. Black (No. 25-886).",
-          "big_case_score": 0.78,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        }
-      ],
-      "docket_id": 9026000379,
-      "docket_number": "26-379",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-379.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Nationwide rule on bond hearings and burden of proof for prolonged immigration detention of noncitizens with criminal records; the Court already granted the question once.",
-              "big_case_score": 0.6,
-              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "claude-baseline",
-              "probability": 0.75,
-              "run_id": "20261105T213502Z"
-            },
-            {
-              "big_case_rationale": "Potentially consequential limits on judicial intervention in immigration enforcement.",
-              "big_case_score": 0.85,
-              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "codex-baseline",
-              "probability": 0.87,
-              "run_id": "20261105T213502Z"
-            },
-            {
-              "big_case_rationale": "Major nationwide constitutional question on whether the Fifth Amendment Due Process Clause requires individualized bond hearings during prolonged mandatory immigration detention under 8 U.S.C. \u00a7 1226(c), left open in Jennings v. Rodriguez (2018) and already granted in Genalo v. Black (No. 25-886).",
-              "big_case_score": 0.78,
-              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.88,
-              "run_id": "20261105T213502Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Kenneth Genalo, in His Official Capacity as Director of the New York Field Office of U.S. Immigration and Customs Enforcement, et al. v. D. C."
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.7433,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-09-21",
-      "n": 3,
-      "other_party": "D. C.",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Genalo's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Genalo's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.85,
-      "score_min": 0.6,
-      "score_range": 0.25,
-      "short_caption": "Genalo v. D. C.",
-      "status": "pending"
-    },
-    {
       "asking_declined": "short_form",
       "asking_party": null,
       "caption": "Markwayne Mullin, Secretary, Department of Homeland Security, et al. v. Jose Arnulfo Guerrero Orellana",
@@ -15500,6 +15382,182 @@
       "score_min": 0.7,
       "score_range": 0.02,
       "short_caption": "Johnson v. Fleming",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Genalo",
+      "caption": "Kenneth Genalo, in His Official Capacity as Director of the New York Field Office of U.S. Immigration and Customs Enforcement, et al. v. D. C.",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000379",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Constitutional limit on prolonged mandatory immigration detention under 8 U.S.C. 1226(c); a question the Court already granted once (Genalo v. Black) and that affects thousands of detainees, but narrower than the headline immigration cases of the Term.",
+          "big_case_score": 0.62,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        },
+        {
+          "big_case_rationale": "A constitutional ruling could determine when people held for months under mandatory immigration detention can seek release and who must justify continued confinement nationwide.",
+          "big_case_score": 0.8,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        },
+        {
+          "big_case_rationale": "Decides the major Fifth Amendment Due Process question reserved in Jennings v. Rodriguez (2018)\u2014whether prolonged mandatory detention under 8 U.S.C. \u00a7 1226(c) requires an individualized bond hearing with a clear-and-convincing burden on the government\u2014across an entrenched Second/Third vs. Eighth Circuit split.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        }
+      ],
+      "docket_id": 9026000379,
+      "docket_number": "26-379",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-379.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Nationwide rule on bond hearings and burden of proof for prolonged immigration detention of noncitizens with criminal records; the Court already granted the question once.",
+              "big_case_score": 0.6,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.75,
+              "run_id": "20261105T213502Z"
+            },
+            {
+              "big_case_rationale": "Potentially consequential limits on judicial intervention in immigration enforcement.",
+              "big_case_score": 0.85,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.87,
+              "run_id": "20261105T213502Z"
+            },
+            {
+              "big_case_rationale": "Major nationwide constitutional question on whether the Fifth Amendment Due Process Clause requires individualized bond hearings during prolonged mandatory immigration detention under 8 U.S.C. \u00a7 1226(c), left open in Jennings v. Rodriguez (2018) and already granted in Genalo v. Black (No. 25-886).",
+              "big_case_score": 0.78,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.88,
+              "run_id": "20261105T213502Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Kenneth Genalo, in His Official Capacity as Director of the New York Field Office of U.S. Immigration and Customs Enforcement, et al. v. D. C."
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Constitutional limit on prolonged mandatory immigration detention under 8 U.S.C. 1226(c); a question the Court already granted once (Genalo v. Black) and that affects thousands of detainees, but narrower than the headline immigration cases of the Term.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/claude-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/claude-baseline/20261223T010719Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "claude-baseline",
+              "probability": 0.78,
+              "run_id": "20261223T010719Z"
+            },
+            {
+              "big_case_rationale": "A constitutional ruling could determine when people held for months under mandatory immigration detention can seek release and who must justify continued confinement nationwide.",
+              "big_case_score": 0.8,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/codex-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/codex-baseline/20261223T010719Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "codex-baseline",
+              "probability": 0.8,
+              "run_id": "20261223T010719Z"
+            },
+            {
+              "big_case_rationale": "Decides the major Fifth Amendment Due Process question reserved in Jennings v. Rodriguez (2018)\u2014whether prolonged mandatory detention under 8 U.S.C. \u00a7 1226(c) requires an individualized bond hearing with a clear-and-convincing burden on the government\u2014across an entrenched Second/Third vs. Eighth Circuit split.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/gemini-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000379/events/evt-petition-disposition/predictions/gemini-baseline/20261223T010719Z",
+              "confidence": 0.8,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.8,
+              "run_id": "20261223T010719Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Kenneth Genalo, in His Official Capacity as Director of the New York Field Office of U.S. Immigration and Customs Enforcement, et al. v. D. C."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.7133,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-09-21",
+      "n": 3,
+      "other_party": "D. C.",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Genalo's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Genalo's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.8,
+      "score_min": 0.62,
+      "score_range": 0.18,
+      "short_caption": "Genalo v. D. C.",
       "status": "pending"
     },
     {
@@ -26345,6 +26403,182 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Herzon",
+      "caption": "Noah A. Herzon, et al. v. Robert Arias",
+      "caption_event_id": "evt-petition-disposition",
+      "case_id": "scotus/9026000111",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Scope of Bivens for ordinary Fourth Amendment excessive-force claims against federal agents; significant for federal-officer accountability, but likely resolved in the shadow of Nielsen v. Watanabe rather than on its own.",
+          "big_case_score": 0.4,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        },
+        {
+          "big_case_rationale": "A decision on the question could determine whether people arrested in public under a warrant can sue federal narcotics officers personally for excessive force nationwide.",
+          "big_case_score": 0.77,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        },
+        {
+          "big_case_rationale": "If decided on the merits, the case would determine whether Bivens retains practical force for Fourth Amendment excessive-force claims against federal narcotics agents executing arrest warrants in public places.",
+          "big_case_score": 0.62,
+          "event_id": "evt-petition-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261223T010719Z"
+        }
+      ],
+      "docket_id": 9026000111,
+      "docket_number": "26-111",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-111.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Scope of Bivens for Fourth Amendment excessive-force claims against federal officers; a recurring question under a 3-2-1 circuit split, though likely resolved derivatively via Nielsen v. Watanabe.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.78,
+              "run_id": "20261105T213502Z"
+            },
+            {
+              "big_case_rationale": "The availability of damages for excessive force by federal officers affects ordinary policing nationwide, although this petition presents a bounded extension question rather than a request to overrule Bivens outright.",
+              "big_case_score": 0.64,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.78,
+              "run_id": "20261105T213502Z"
+            },
+            {
+              "big_case_rationale": "Solicitor General petition seeking to resolve a 3-2-1 circuit split on whether Bivens extends to Fourth Amendment excessive-force claims arising from warrant-authorized arrests outside the home, or whether the DOJ Inspector General Act forecloses Bivens in its core DEA arrest context.",
+              "big_case_score": 0.65,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "granted",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.78,
+              "run_id": "20261105T213502Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Noah A. Herzon, et al. v. Robert Arias"
+        },
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Scope of Bivens for ordinary Fourth Amendment excessive-force claims against federal agents; significant for federal-officer accountability, but likely resolved in the shadow of Nielsen v. Watanabe rather than on its own.",
+              "big_case_score": 0.4,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/claude-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/claude-baseline/20261223T010719Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "claude-baseline",
+              "probability": 0.72,
+              "run_id": "20261223T010719Z"
+            },
+            {
+              "big_case_rationale": "A decision on the question could determine whether people arrested in public under a warrant can sue federal narcotics officers personally for excessive force nationwide.",
+              "big_case_score": 0.77,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/codex-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/codex-baseline/20261223T010719Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "codex-baseline",
+              "probability": 0.69,
+              "run_id": "20261223T010719Z"
+            },
+            {
+              "big_case_rationale": "If decided on the merits, the case would determine whether Bivens retains practical force for Fourth Amendment excessive-force claims against federal narcotics agents executing arrest warrants in public places.",
+              "big_case_score": 0.62,
+              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/gemini-baseline/20261223T010719Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-disposition/predictions/gemini-baseline/20261223T010719Z",
+              "confidence": null,
+              "granted": 1,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "gvr",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.72,
+              "run_id": "20261223T010719Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Noah A. Herzon, et al. v. Robert Arias"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5967,
+      "moment": "evt-petition-disposition",
+      "moment_opened_at": "2026-07-23",
+      "n": 3,
+      "other_party": "Arias",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Herzon's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Herzon's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
+      "score_max": 0.77,
+      "score_min": 0.4,
+      "score_range": 0.37,
+      "short_caption": "Herzon v. Arias",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "Mohan",
       "caption": "Brij Mohan, et al. v. Jordan Watkins",
       "caption_event_id": "evt-petition-disposition",
@@ -26909,8 +27143,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.64,
       "score_min": 0.5,
       "score_range": 0.14,
@@ -29477,8 +29719,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.68,
       "score_min": 0.45,
       "score_range": 0.23,
@@ -29720,124 +29970,6 @@
       "score_range": 0.2,
       "short_caption": "Council For Responsible Nutrition v. James",
       "status": "resolved"
-    },
-    {
-      "asking_declined": null,
-      "asking_party": "Herzon",
-      "caption": "Noah A. Herzon, et al. v. Robert Arias",
-      "caption_event_id": "evt-petition-arrival-disposition",
-      "case_id": "scotus/9026000111",
-      "court_id": "scotus",
-      "current_reads": [
-        {
-          "big_case_rationale": "Scope of Bivens for Fourth Amendment excessive-force claims against federal officers; a recurring question under a 3-2-1 circuit split, though likely resolved derivatively via Nielsen v. Watanabe.",
-          "big_case_score": 0.4,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "claude-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        },
-        {
-          "big_case_rationale": "The availability of damages for excessive force by federal officers affects ordinary policing nationwide, although this petition presents a bounded extension question rather than a request to overrule Bivens outright.",
-          "big_case_score": 0.64,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "codex-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        },
-        {
-          "big_case_rationale": "Solicitor General petition seeking to resolve a 3-2-1 circuit split on whether Bivens extends to Fourth Amendment excessive-force claims arising from warrant-authorized arrests outside the home, or whether the DOJ Inspector General Act forecloses Bivens in its core DEA arrest context.",
-          "big_case_score": 0.65,
-          "event_id": "evt-petition-arrival-disposition",
-          "leakage_suspected": false,
-          "predictor_id": "gemini-baseline",
-          "process_window": null,
-          "run_id": "20261105T213502Z"
-        }
-      ],
-      "docket_id": 9026000111,
-      "docket_number": "26-111",
-      "docket_number_source": "case_id",
-      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-111.html",
-      "events": [
-        {
-          "actual_disposition": null,
-          "event_id": "evt-petition-arrival-disposition",
-          "reads": [
-            {
-              "big_case_rationale": "Scope of Bivens for Fourth Amendment excessive-force claims against federal officers; a recurring question under a 3-2-1 circuit split, though likely resolved derivatively via Nielsen v. Watanabe.",
-              "big_case_score": 0.4,
-              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "claude-baseline",
-              "probability": 0.78,
-              "run_id": "20261105T213502Z"
-            },
-            {
-              "big_case_rationale": "The availability of damages for excessive force by federal officers affects ordinary policing nationwide, although this petition presents a bounded extension question rather than a request to overrule Bivens outright.",
-              "big_case_score": 0.64,
-              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "gvr",
-              "predictor_id": "codex-baseline",
-              "probability": 0.78,
-              "run_id": "20261105T213502Z"
-            },
-            {
-              "big_case_rationale": "Solicitor General petition seeking to resolve a 3-2-1 circuit split on whether Bivens extends to Fourth Amendment excessive-force claims arising from warrant-authorized arrests outside the home, or whether the DOJ Inspector General Act forecloses Bivens in its core DEA arrest context.",
-              "big_case_score": 0.65,
-              "cell_path": "data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
-              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000111/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261105T213502Z",
-              "confidence": null,
-              "granted": 1,
-              "leakage_suspected": false,
-              "mode": "forward",
-              "predicted_disposition": "granted",
-              "predictor_id": "gemini-baseline",
-              "probability": 0.78,
-              "run_id": "20261105T213502Z"
-            }
-          ],
-          "resolved_at": null,
-          "title": "Noah A. Herzon, et al. v. Robert Arias"
-        }
-      ],
-      "leakage_suspected": false,
-      "mean_big_case_score": 0.5633,
-      "moment": "evt-petition-arrival-disposition",
-      "moment_opened_at": "2026-07-23",
-      "n": 3,
-      "other_party": "Arias",
-      "outcome_lines": [
-        {
-          "action": "granted",
-          "line": "The Court takes up Herzon's case. A grant alone decides nothing yet about who is right.",
-          "side": "granted"
-        },
-        {
-          "action": "denied",
-          "line": "Herzon's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
-          "side": "not-granted"
-        }
-      ],
-      "schedule": [],
-      "scheduled": null,
-      "score_max": 0.65,
-      "score_min": 0.4,
-      "score_range": 0.25,
-      "short_caption": "Herzon v. Arias",
-      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -31206,8 +31338,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.72,
       "score_min": 0.3,
       "score_range": 0.42,
@@ -32722,6 +32862,129 @@
       "score_min": 0.45,
       "score_range": 0.15,
       "short_caption": "Southern Company Services v. Drummond",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Joshua Lee Close",
+      "caption": "Joshua Lee Close, Individually and as Administrator of the Estate of Angela Marie Prichard, et al. v. City of Bellevue, Iowa, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000775",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Asks the Court to open DeShaney's special-relationship exception beyond custody and to revisit Castle Rock's reading of mandatory-arrest laws; doctrinally large if taken, but a single-incident section 1983 damages suit between private plaintiffs and a small city.",
+          "big_case_score": 0.3,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        },
+        {
+          "big_case_rationale": "A constitutional duty to protect people named in domestic violence orders could change police practice and civil liability nationwide. A ruling limited to certification would have narrower effects.",
+          "big_case_score": 0.72,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        },
+        {
+          "big_case_rationale": "Revisiting DeShaney and Castle Rock on whether domestic-violence protective-order arrest mandates create Fourteenth Amendment duties would reshape municipal and police liability nationwide, tempered by a narrower state-law certification path.",
+          "big_case_score": 0.58,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        }
+      ],
+      "docket_id": 9026000775,
+      "docket_number": "26-775",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-775.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Asks the Court to open DeShaney's special-relationship exception beyond custody and to revisit Castle Rock's reading of mandatory-arrest laws; doctrinally large if taken, but a single-incident section 1983 damages suit between private plaintiffs and a small city.",
+              "big_case_score": 0.3,
+              "cell_path": "data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261222T141735Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.02,
+              "run_id": "20261222T141735Z"
+            },
+            {
+              "big_case_rationale": "A constitutional duty to protect people named in domestic violence orders could change police practice and civil liability nationwide. A ruling limited to certification would have narrower effects.",
+              "big_case_score": 0.72,
+              "cell_path": "data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261222T141735Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.01,
+              "run_id": "20261222T141735Z"
+            },
+            {
+              "big_case_rationale": "Revisiting DeShaney and Castle Rock on whether domestic-violence protective-order arrest mandates create Fourteenth Amendment duties would reshape municipal and police liability nationwide, tempered by a narrower state-law certification path.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000775/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261222T141735Z",
+              "confidence": 0.88,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.012,
+              "run_id": "20261222T141735Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Joshua Lee Close, Individually and as Administrator of the Estate of Angela Marie Prichard, et al. v. City of Bellevue, Iowa, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.5333,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-21",
+      "n": 3,
+      "other_party": "City of Bellevue",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Joshua Lee Close's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Joshua Lee Close's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-20",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.72,
+      "score_min": 0.3,
+      "score_range": 0.42,
+      "short_caption": "Joshua Lee Close v. City of Bellevue",
       "status": "pending"
     },
     {
@@ -38789,8 +39052,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.6,
       "score_min": 0.35,
       "score_range": 0.25,
@@ -50978,6 +51249,129 @@
     },
     {
       "asking_declined": null,
+      "asking_party": "Johnson",
+      "caption": "Clinton Johnson v. Superior Court of California, San Diego County, et al.",
+      "caption_event_id": "evt-petition-arrival-disposition",
+      "case_id": "scotus/9026000782",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "A private custody dispute over a temporary order; the level-of-scrutiny question for parental rights is important in the abstract, but this vehicle would not carry it.",
+          "big_case_score": 0.08,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261222T210953Z"
+        },
+        {
+          "big_case_rationale": "A constitutional limit on supervised visitation could change custody practice nationwide. A ruling confined to review of temporary orders would have a narrower reach.",
+          "big_case_score": 0.58,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261222T210953Z"
+        },
+        {
+          "big_case_rationale": "A merits ruling establishing federal strict scrutiny and clear-and-convincing evidentiary requirements for state child-custody restrictions post-Troxel\u2014or expanding 28 U.S.C. \u00a7 1257(a) finality to temporary family-court orders\u2014would reshape routine domestic-relations litigation nationwide, though the dispute arrives as an unpublicized private divorce/DVRO custody order with no institutional participation.",
+          "big_case_score": 0.38,
+          "event_id": "evt-petition-arrival-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261222T210953Z"
+        }
+      ],
+      "docket_id": 9026000782,
+      "docket_number": "26-782",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-782.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-petition-arrival-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "A private custody dispute over a temporary order; the level-of-scrutiny question for parental rights is important in the abstract, but this vehicle would not carry it.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261222T210953Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/claude-baseline/20261222T210953Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.005,
+              "run_id": "20261222T210953Z"
+            },
+            {
+              "big_case_rationale": "A constitutional limit on supervised visitation could change custody practice nationwide. A ruling confined to review of temporary orders would have a narrower reach.",
+              "big_case_score": 0.58,
+              "cell_path": "data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261222T210953Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/codex-baseline/20261222T210953Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261222T210953Z"
+            },
+            {
+              "big_case_rationale": "A merits ruling establishing federal strict scrutiny and clear-and-convincing evidentiary requirements for state child-custody restrictions post-Troxel\u2014or expanding 28 U.S.C. \u00a7 1257(a) finality to temporary family-court orders\u2014would reshape routine domestic-relations litigation nationwide, though the dispute arrives as an unpublicized private divorce/DVRO custody order with no institutional participation.",
+              "big_case_score": 0.38,
+              "cell_path": "data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261222T210953Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9026000782/events/evt-petition-arrival-disposition/predictions/gemini-baseline/20261222T210953Z",
+              "confidence": 0.95,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.004,
+              "run_id": "20261222T210953Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Clinton Johnson v. Superior Court of California, San Diego County, et al."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.3467,
+      "moment": "evt-petition-arrival-disposition",
+      "moment_opened_at": "2026-12-22",
+      "n": 3,
+      "other_party": "Superior Court of California",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "The Court takes up Johnson's case. A grant alone decides nothing yet about who is right.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Johnson's petition ends and the lower court's decision stands. That is not a ruling that the lower court was right.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [
+        {
+          "date": "2027-01-21",
+          "kind": "response_due"
+        }
+      ],
+      "scheduled": null,
+      "score_max": 0.58,
+      "score_min": 0.08,
+      "score_range": 0.5,
+      "short_caption": "Johnson v. Superior Court of California",
+      "status": "pending"
+    },
+    {
+      "asking_declined": null,
       "asking_party": "RiseandShine",
       "caption": "RiseandShine Corporation, dba Rise Brewing v. PepsiCo, Inc.",
       "caption_event_id": "evt-brief-judgment",
@@ -53490,8 +53884,16 @@
           "side": "not-granted"
         }
       ],
-      "schedule": [],
-      "scheduled": null,
+      "schedule": [
+        {
+          "date": "2027-01-08",
+          "kind": "conference"
+        }
+      ],
+      "scheduled": {
+        "date": "2027-01-08",
+        "kind": "conference"
+      },
       "score_max": 0.43,
       "score_min": 0.22,
       "score_range": 0.21,
@@ -68106,7 +68508,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a886.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -68152,7 +68554,7 @@
               "run_id": "20261221T210902Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-22",
           "title": "Qingming Fang, et al. v. Junping Ma"
         }
       ],
@@ -68180,7 +68582,7 @@
       "score_min": 0.05,
       "score_range": 0.13,
       "short_caption": "Fang v. Ma",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -71194,7 +71596,7 @@
       "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a859.html",
       "events": [
         {
-          "actual_disposition": null,
+          "actual_disposition": "denied",
           "event_id": "evt-motion-disposition",
           "reads": [
             {
@@ -71240,7 +71642,7 @@
               "run_id": "20261216T030317Z"
             }
           ],
-          "resolved_at": null,
+          "resolved_at": "2026-12-22",
           "title": "Anesh Gupta v. Walt Disney Company, et al."
         }
       ],
@@ -71268,7 +71670,7 @@
       "score_min": 0.03,
       "score_range": 0.09,
       "short_caption": "Gupta v. Walt Disney",
-      "status": "pending"
+      "status": "resolved"
     },
     {
       "asking_declined": null,
@@ -72333,6 +72735,113 @@
       "status": "resolved"
     },
     {
+      "asking_declined": "in_re",
+      "asking_party": null,
+      "caption": "In Re Dependency of M.R.",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000890",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Self-represented family's stay application against Arizona Supreme Court filing restrictions arising from a closed dependency case; stakes are confined to the applicants.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        },
+        {
+          "big_case_rationale": "The restrictions matter to the family's access to court, but the requested stay concerns particular Arizona proceedings and would leave custody and treatment unchanged.",
+          "big_case_score": 0.08,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        },
+        {
+          "big_case_rationale": "Fact-bound pro se collateral challenge to a closed 2017-2018 state juvenile dependency proceeding and an interlocutory state supreme court vexatious-litigant show-cause notice affecting a single family, carrying negligible doctrinal or national significance beyond routine court-access administration.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261222T141735Z"
+        }
+      ],
+      "docket_id": 9526000890,
+      "docket_number": "26A890",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a890.html",
+      "events": [
+        {
+          "actual_disposition": "denied",
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Self-represented family's stay application against Arizona Supreme Court filing restrictions arising from a closed dependency case; stakes are confined to the applicants.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/claude-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/claude-baseline/20261222T141735Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261222T141735Z"
+            },
+            {
+              "big_case_rationale": "The restrictions matter to the family's access to court, but the requested stay concerns particular Arizona proceedings and would leave custody and treatment unchanged.",
+              "big_case_score": 0.08,
+              "cell_path": "data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/codex-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/codex-baseline/20261222T141735Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.002,
+              "run_id": "20261222T141735Z"
+            },
+            {
+              "big_case_rationale": "Fact-bound pro se collateral challenge to a closed 2017-2018 state juvenile dependency proceeding and an interlocutory state supreme court vexatious-litigant show-cause notice affecting a single family, carrying negligible doctrinal or national significance beyond routine court-access administration.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/gemini-baseline/20261222T141735Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000890/events/evt-motion-disposition/predictions/gemini-baseline/20261222T141735Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.002,
+              "run_id": "20261222T141735Z"
+            }
+          ],
+          "resolved_at": "2026-12-21",
+          "title": "In Re Dependency of M.R."
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0467,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-11-23",
+      "n": 3,
+      "other_party": null,
+      "outcome_lines": null,
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.08,
+      "score_min": 0.03,
+      "score_range": 0.05,
+      "short_caption": "In re Dependency of M.R.",
+      "status": "resolved"
+    },
+    {
       "asking_declined": null,
       "asking_party": "Trimble",
       "caption": "Aisha Trimble v. Markwayne Mullin, Secretary of Homeland Security, et al.",
@@ -72572,6 +73081,124 @@
       "score_range": 0.06,
       "short_caption": "Brannberg v. Sterling Rach Development",
       "status": "resolved"
+    },
+    {
+      "asking_declined": null,
+      "asking_party": "Blount-Winborne",
+      "caption": "Micah Blount-Winborne v. Rockdale Corwyn, LLC",
+      "caption_event_id": "evt-motion-disposition",
+      "case_id": "scotus/9526000895",
+      "court_id": "scotus",
+      "current_reads": [
+        {
+          "big_case_rationale": "Pro se tenant's stay of a state-court eviction writ over a roughly $6,400 judgment; no question of general importance.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "claude-baseline",
+          "process_window": null,
+          "run_id": "20261223T030800Z"
+        },
+        {
+          "big_case_rationale": "The family faces loss of its home. The requested order concerns one writ and a dispute over notice in one state appeal, with little direct effect on other tenants.",
+          "big_case_score": 0.07,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "codex-baseline",
+          "process_window": null,
+          "run_id": "20261223T030800Z"
+        },
+        {
+          "big_case_rationale": "Individual pro se state-court residential eviction stay application turning on fact-bound Georgia appellate filing defaults with no broader doctrinal, institutional, or national policy reach.",
+          "big_case_score": 0.03,
+          "event_id": "evt-motion-disposition",
+          "leakage_suspected": false,
+          "predictor_id": "gemini-baseline",
+          "process_window": null,
+          "run_id": "20261223T030800Z"
+        }
+      ],
+      "docket_id": 9526000895,
+      "docket_number": "26A895",
+      "docket_number_source": "case_id",
+      "docket_url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a895.html",
+      "events": [
+        {
+          "actual_disposition": null,
+          "event_id": "evt-motion-disposition",
+          "reads": [
+            {
+              "big_case_rationale": "Pro se tenant's stay of a state-court eviction writ over a roughly $6,400 judgment; no question of general importance.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/claude-baseline/20261223T030800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/claude-baseline/20261223T030800Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "claude-baseline",
+              "probability": 0.01,
+              "run_id": "20261223T030800Z"
+            },
+            {
+              "big_case_rationale": "The family faces loss of its home. The requested order concerns one writ and a dispute over notice in one state appeal, with little direct effect on other tenants.",
+              "big_case_score": 0.07,
+              "cell_path": "data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/codex-baseline/20261223T030800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/codex-baseline/20261223T030800Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "codex-baseline",
+              "probability": 0.001,
+              "run_id": "20261223T030800Z"
+            },
+            {
+              "big_case_rationale": "Individual pro se state-court residential eviction stay application turning on fact-bound Georgia appellate filing defaults with no broader doctrinal, institutional, or national policy reach.",
+              "big_case_score": 0.03,
+              "cell_path": "data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/gemini-baseline/20261223T030800Z",
+              "cell_url": "https://github.com/ModelMirrorAI/fedcourtsai/tree/main/data/cases/scotus/9526000895/events/evt-motion-disposition/predictions/gemini-baseline/20261223T030800Z",
+              "confidence": null,
+              "granted": 0,
+              "leakage_suspected": false,
+              "mode": "forward",
+              "predicted_disposition": "denied",
+              "predictor_id": "gemini-baseline",
+              "probability": 0.003,
+              "run_id": "20261223T030800Z"
+            }
+          ],
+          "resolved_at": null,
+          "title": "Micah Blount-Winborne v. Rockdale Corwyn, LLC"
+        }
+      ],
+      "leakage_suspected": false,
+      "mean_big_case_score": 0.0433,
+      "moment": "evt-motion-disposition",
+      "moment_opened_at": "2026-12-10",
+      "n": 3,
+      "other_party": "Rockdale Corwyn",
+      "outcome_lines": [
+        {
+          "action": "granted",
+          "line": "Blount-Winborne gets the relief requested for now, while the case continues in the lower courts.",
+          "side": "granted"
+        },
+        {
+          "action": "denied",
+          "line": "Blount-Winborne does not get the relief requested for now, and things stay as the lower courts left them while the case continues.",
+          "side": "not-granted"
+        }
+      ],
+      "schedule": [],
+      "scheduled": null,
+      "score_max": 0.07,
+      "score_min": 0.03,
+      "score_range": 0.04,
+      "short_caption": "Blount-Winborne v. Rockdale Corwyn",
+      "status": "pending"
     },
     {
       "asking_declined": null,
@@ -75061,5 +75688,5 @@
   ],
   "rows_with_leakage_flag": 5,
   "schema_version": "1.5",
-  "scored_reads": 1460
+  "scored_reads": 1472
 }
