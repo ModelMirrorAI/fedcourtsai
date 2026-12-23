@@ -694,7 +694,7 @@
     },
     {
       "conference": "2026-10-09",
-      "petitions": 18
+      "petitions": 17
     },
     {
       "conference": "2026-10-16",
@@ -706,7 +706,7 @@
     },
     {
       "conference": "2026-11-13",
-      "petitions": 14
+      "petitions": 9
     },
     {
       "conference": "2026-12-04",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 303
+      "petitions": 318
     }
   ],
   "discovery": {
@@ -726,14 +726,14 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-12-22",
-        "cursor": 777,
-        "frontier": 777,
+        "checked_on": "2026-12-23",
+        "cursor": 783,
+        "frontier": 783,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-21",
+        "newest_filed": "2026-12-22",
         "outside_serial": 641,
         "outside_source": "order-list 2026-12-14",
         "problems": [],
@@ -743,14 +743,14 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-22",
-        "cursor": 6478,
-        "frontier": 6478,
-        "holes": 0,
-        "holes_reprobed": 1,
+        "checked_on": "2026-12-23",
+        "cursor": 6492,
+        "frontier": 6488,
+        "holes": 2,
+        "holes_reprobed": 0,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-21",
+        "newest_filed": "2026-12-22",
         "outside_serial": 6349,
         "outside_source": "miscellaneous-order 2026-12-10",
         "problems": [],
@@ -760,14 +760,14 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-22",
-        "cursor": 893,
-        "frontier": 893,
-        "holes": 2,
+        "checked_on": "2026-12-23",
+        "cursor": 904,
+        "frontier": 904,
+        "holes": 3,
         "holes_reprobed": 3,
         "holes_serving": [],
         "lookahead_hits": [],
-        "newest_filed": "2026-12-21",
+        "newest_filed": "2026-12-22",
         "outside_serial": 815,
         "outside_source": "miscellaneous-order 2026-12-10",
         "problems": [],
@@ -778,11 +778,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 168,
-  "generated_on": "2026-12-22",
+  "documents_provisioned": 169,
+  "generated_on": "2026-12-23",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 303,
+  "next_conference_petitions": 318,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 867
+  "watchlist": 876
 }
