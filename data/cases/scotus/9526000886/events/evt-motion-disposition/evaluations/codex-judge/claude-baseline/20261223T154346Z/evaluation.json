@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "The $19.15 million judgment affects Fang\u2019s Chapter 7 estate and the position of other creditors. The scope of relief from judgments confirming foreign awards has wider commercial interest, but disputed payments and an unpublished affirmance limit the reach of this dispute. The individual denial sets out no rule for other cases."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000886",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:59:11.141523Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "All ten calls in the December 21 forward log were captured. The general query for recent denials has a December 18 document date and the retrieval note identifies other applications. The case materials cited are the arrival snapshot and application, including the earlier lower-court denial. Neither the queries nor the prose show access to the December 22 disposition.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.93,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 22 docket entry reads \u201cApplication (26A886) denied by Justice Kagan.\u201d The outcome records a denial and no referral.",
+        "claim": "Justice Kagan will deny the application herself on first presentation without referral.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Neither of the two docket entries records a temporary stay. The denial is one sentence with no accompanying writing or noted dissent on the docket.",
+        "claim": "The docket will show a one-line denial without an opinion or an administrative stay.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes straight from submission to denial. The outcome records response_requested as false.",
+        "claim": "There will be no call for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs and the December 22 snapshot lists only submission and denial.",
+        "claim": "No amicus briefs will be filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The application at page 4 gives a scheduled date of December 21. Neither the Supreme Court docket nor the outcome establishes actual issuance.",
+        "claim": "The Ninth Circuit mandate will issue while the application is pending.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261221T210902Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:59:11.141523Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "The $19.15 million judgment affects Fang\u2019s Chapter 7 estate and the position of other creditors. The scope of relief from judgments confirming foreign awards has wider commercial interest, but disputed payments and an unpublished affirmance limit the reach of this dispute. The individual denial sets out no rule for other cases."
+  },
+  "brier_score": 0.000225,
+  "brier_skill_score": 0.9834729197485207,
+  "case_id": "scotus/9526000886",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": 0.013389019934335404
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.06,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.015,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.002,
+          "Barrett": 0.001,
+          "Gorsuch": 0.003,
+          "Jackson": 0.001,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013389019934335404,
+    "total": 0.013389019934335404
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:59:11.141523Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The December 21 forward run preceded the December 22 denial. All 69 calls record only execution status, so I assessed the queries and prose. They identify the December 18 snapshot, the application, corpus comparisons bounded before December 18 and searches for earlier arbitration authorities. The December 14 denial discussed in the rationale was the Ninth Circuit\u2019s. Nothing indicates access to Justice Kagan\u2019s order.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 1.0,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 22 docket entry reads \u201cApplication (26A886) denied by Justice Kagan.\u201d The outcome records a denial and no referral.",
+        "claim": "Justice Kagan will deny the entire application herself without referring it to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket goes straight from submission to denial. The outcome records response_requested as false.",
+        "claim": "Ma will receive no request for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records zero amicus briefs and the December 22 snapshot lists only submission and denial.",
+        "claim": "No amicus will file before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket dates submission to December 17 and denial to December 22, five days apart.",
+        "claim": "Denial will come within roughly one to five days, most likely December 18\u201323.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Neither of the two docket entries records a temporary stay. The denial is one sentence with no accompanying writing or noted dissent on the docket.",
+        "claim": "There will be no administrative stay or accompanying opinion, statement or noted dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261221T210902Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:59:11.141523Z"
+  },
+  "reasoning_quality": 0.8,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

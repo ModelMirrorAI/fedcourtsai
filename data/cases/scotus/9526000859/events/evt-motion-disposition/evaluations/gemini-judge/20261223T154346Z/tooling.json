@@ -1,0 +1,26 @@
+{
+  "actor_id": "gemini-judge",
+  "case_id": "scotus/9526000859",
+  "gaps": [],
+  "helpful": [
+    "fedcourts statpack-at reconstructed exact prediction-time statpack build 6189fd055f41 (matching all three candidates' context.statpack_digest), proving claude-baseline's 885/1635 referral citation exact against its build while pinpointing gemini-baseline's manual JSON summation slip on federal/state unmarked contrast cells",
+    "fedcourts query quickly verified candidate-cited prior applications (18A1230, 21A190, 26A752) and linked cert petition 26-5900 metadata",
+    "staged application.txt carried the complete 87-page application and Appendices A-E untruncated, allowing direct textual verification of Judge Berger's operative Paragraphs 7 and 8"
+  ],
+  "notes": "Clean forward interim evaluation cell; all staged records, schemas, and prediction-time statpack history resolved cleanly.",
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts statpack-at",
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": true
+}

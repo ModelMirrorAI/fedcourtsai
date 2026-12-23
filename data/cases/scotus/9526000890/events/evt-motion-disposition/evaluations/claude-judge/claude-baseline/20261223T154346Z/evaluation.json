@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.03,
+    "notes": "Self-represented stay application arising from a long-closed Arizona juvenile dependency matter and a state-court vexatious-litigant/filing-restriction proceeding; denied by the Circuit Justice alone in a one-line order with no response, referral, amicus or writing. No stakes beyond the applicants."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000890",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:05:20.614887Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "The event resolved 2026-12-21 (denied by Justice Kagan) and this forward prediction ran 2026-12-22, so the case was already decided when predicted; the prediction's stamped context shows a snapshot truncated at arrival (cutoff 2026-11-24, arrival-position). Because the case was decided before the run, graded as the replay rule directs. The log shows one corpus query on this case's own caption with a denial filter and no date bound (--disposition denied --include-applications --case-name \"Rynn\"); the candidate's retrieval.md discloses it was refused with a usage error and returned no rows. A following unbounded query for recent denied applications (limit 5) carries retrieved_doc_date 2026-12-18, before the 2026-12-21 resolution. The log stores digests, not result text, so the rows themselves are not visible to me. Nothing shows the disposition was retrieved, and the forecast says the denial would come one to three weeks after submission, which is wrong and inconsistent with knowing the 21 December order. Graded none rather than not_applicable because an own-caption query was attempted.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.72,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json: denied, interim_granted 0; docket entry 'Application (26A890) denied by Justice Kagan.'",
+        "claim": "Justice Kagan will deny the application by herself; no relief in whole or in part.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "interim_signals: response_requested false, amicus_briefs 0.",
+        "claim": "No response will be requested and no amicus brief filed.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "A one-line docket entry; no writing or noted dissent recorded.",
+        "claim": "The order will be one line, with no writing and no noted dissent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Submitted 2026-11-23, denied 2026-12-21: four weeks.",
+        "claim": "The denial will come within roughly one to three weeks of submission.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "referred_to_court false and no renewal on the docket as of the 2026-12-23 snapshot; the main call (no referral) held, and the renewal branch was a stated minority path.",
+        "claim": "The application will most likely not reach the full Court, with about a one-in-five chance of renewal to a second Justice and referral.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261222T141735Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:05:20.614887Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

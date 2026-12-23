@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Resolves an active 2-2 circuit split over the Video Privacy Protection Act's 'consumer' definition (18 U.S.C. \u00a7 2710(a)(1)) with major threshold pleading consequences for nationwide Meta Pixel and web-tracking class actions (~14 merits amicus briefs from major tech, media, and retail groups, plus a separate Barrett concurrence addressing a circuit split on TransUnion standing for privacy torts), but turns on a narrow single-clause statutory text question resolved 9-0 while leaving provider status and knowing-disclosure defenses open on remand."
+  },
+  "brier_score": 0.11559999999999998,
+  "brier_skill_score": -0.32046281044704394,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.66,
+        "score": -0.02805493694679405
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.02805493694679405,
+    "total": -0.02805493694679405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:03:23.878812Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction recorded on 2026-08-16, prior to the 2026-10-14 oral argument and 2026-12-09 merits decision. Retrieval log shows local workspace/statpack reads and one pre-grant Sixth Circuit CourtListener MCP search that returned HTTP 429; no outcome material or third-party forecasts were accessed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.76,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment='reversed', and Justice Gorsuch's opinion of the Court (writings/OT2026-3/01-opinion-of-the-court.txt) reverses the Sixth Circuit and remands for further proceedings.",
+        "claim": "The Court will reverse the Sixth Circuit's judgment and remand for further proceedings rather than dismiss as improvidently granted or affirm by an equally divided Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Gorsuch's opinion (01-opinion-of-the-court.txt, Part II) holds that 'goods or services' carries its broad ordinary meaning, contrasts \u00a7 2710(a)(1)'s unmodified phrase with \u00a7 2710(a)(3)'s 'specific video materials or services' and \u00a7 2710(a)(4)'s 'audio visual materials', and explains that 'from a video tape service provider' identifies from whom the consumer obtains goods or services rather than limiting which goods or services count.",
+        "claim": "The majority will hold on plain-text grounds that unmodified 'goods or services from a video tape service provider' in 18 U.S.C. \u00a7 2710(a)(1) is not restricted to audiovisual offerings, contrasting it with Congress's express 'specific video materials or services' limit elsewhere in the VPPA and reading 'from a video tape service provider' as identifying the source rather than narrowing the goods or services.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Gorsuch's opinion (01-opinion-of-the-court.txt, concluding paragraphs of Part II) stresses that qualifying as a 'consumer' is 'hardly the end of the road for a VPPA plaintiff' and expressly leaves open for remand Paramount's alternative arguments that 247Sports is not a 'video tape service provider' and did not 'knowingly disclos[e]' PII.",
+        "claim": "The majority will emphasize that its holding resolves only 'consumer' status and will leave Paramount's preserved alternative defenses \u2014 including covered 'video tape service provider' status and whether the Meta Pixel transmission knowingly disclosed protected PII \u2014 open for remand rather than deciding ultimate liability.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json show a unanimous 9-0 reversal authored by Justice Gorsuch with no dissent; Justice Barrett wrote a solo concurrence on Article III standing (02-concurrence.txt) rather than the majority opinion.",
+        "claim": "The Court will likely split 6-3, with Justice Barrett authoring the majority opinion (joined by Thomas, Sotomayor, Kagan, Gorsuch, and Jackson) and Justice Kavanaugh authoring a dissent (joined by Chief Justice Roberts and Justice Alito) advancing a whole-statute contextual reading.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:03:23.878812Z"
+  },
+  "reasoning_quality": 0.88,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

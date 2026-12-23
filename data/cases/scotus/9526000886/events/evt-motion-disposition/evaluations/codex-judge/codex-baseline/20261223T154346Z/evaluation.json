@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.12,
+    "notes": "The $19.15 million judgment affects Fang\u2019s Chapter 7 estate and the position of other creditors. The scope of relief from judgments confirming foreign awards has wider commercial interest, but disputed payments and an unpublished affirmance limit the reach of this dispute. The individual denial sets out no rule for other cases."
+  },
+  "brier_score": 2.5e-05,
+  "brier_skill_score": 0.9981636577498356,
+  "case_id": "scotus/9526000886",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": 0.013589019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.045,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.006,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0005,
+          "Barrett": 0.0003,
+          "Gorsuch": 0.0006,
+          "Jackson": 0.0005,
+          "Kagan": 0.0015,
+          "Kavanaugh": 0.0004,
+          "Roberts": 0.0002,
+          "Sotomayor": 0.0003,
+          "Thomas": 0.0006
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013589019934335403,
+    "total": 0.013589019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:59:11.141523Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The forward forecast was made on December 21. Of 40 calls, 34 were captured. The six unobserved rows were assessed from their queries and surrounding calls, including searches of *AIG Baker* and *Thai-Lao*. Other lookups concern earlier denials and 23A78. The latest legible retrieved date is June 8, 2026. The reasoning treats December 21 as the expected mandate date and shows no knowledge of the December 22 denial.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.92,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 22 docket entry reads \u201cApplication (26A886) denied by Justice Kagan.\u201d The outcome records a denial and no referral.",
+        "claim": "Justice Kagan will deny the stay herself in a short order without a full Court referral.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 22 entry came five days after submission, one day later than the forecast\u2019s preferred date.",
+        "claim": "Kagan will most likely act by December 21, the scheduled mandate date.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Neither of the two docket entries records a temporary stay. The denial is one sentence with no accompanying writing or noted dissent on the docket.",
+        "claim": "There will be no administrative pause or written opinion.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome records no response request and zero amicus briefs. No filing intervenes between the two docket entries.",
+        "claim": "Kagan will act without requesting a response and no amicus will file.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket states only that Justice Kagan denied the application. It does not identify the controlling stay factor.",
+        "claim": "The main obstacle will be the low prospect of review given the district judge\u2019s discretion over disputed repayment.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261221T210902Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:59:11.141523Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "The immediate stakes concern three applicants\u2019 access to Arizona courts. The stay would leave the dependency dismissal and care arrangements intact. The single-Justice denial announces no rule for other litigants."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000890",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.09,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.003,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.0002,
+          "Barrett": 0.0001,
+          "Gorsuch": 0.0003,
+          "Jackson": 0.0005,
+          "Kagan": 0.001,
+          "Kavanaugh": 0.0002,
+          "Roberts": 0.0001,
+          "Sotomayor": 0.0006,
+          "Thomas": 0.0004
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:05:19.751410Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "The forward run took place December 22, after the December 21 denial. Corpus searches were bounded to older cases, the caption search targeted the Arizona appellate court in June, and the other lookups concerned Hollingsworth and De Long. Some nested calls were unobserved, but their enclosing queries and the retrieval note identify those targets. Nothing indicates the Supreme Court disposition was retrieved. The late-December forecast alone does not show exposure.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.98,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 21 docket entry records the denial by Kagan in one sentence, with no separate writing indicated.",
+        "claim": "Justice Kagan will deny the stay herself in a short order in late December 2026.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The two-entry docket goes directly from submission to denial. All three interim signals are negative or zero.",
+        "claim": "The application will end without a response request, referral or additional amicus submission.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The only ruling recorded in 26A890 denies interim relief and makes no merits determination.",
+        "claim": "The denial will leave the underlying allegations undecided by the Supreme Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The October 30 and November 4 orders document the fee waiver route and Richard\u2019s response opportunity. Kagan gave no reason for the denial.",
+        "claim": "The limited threat to later review and the opportunity to contest the preliminary findings will make the notice objection insufficient for a stay.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261222T141735Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:05:19.751410Z"
+  },
+  "reasoning_quality": 0.95,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,1 @@
+No external corpus query, CourtListener MCP lookup, or web search was run beyond the provisioned cell inputs and `uv run fedcourts statpack-at` against `origin/main` (`build_sha = ab6fb84c09a602f661fc4b436c922fdc8de9c7fc`, `digest = sha256:f8abdb31530370551ced5a16ef3db2ecf512b450e040799d9ec5d03b7b9f48c4`) to verify the candidates' prediction-time statpack base-rate citations.

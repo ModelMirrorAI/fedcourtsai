@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Resolves an active 2-2 circuit split over the Video Privacy Protection Act's 'consumer' definition (18 U.S.C. \u00a7 2710(a)(1)) with major threshold pleading consequences for nationwide Meta Pixel and web-tracking class actions (~14 merits amicus briefs from major tech, media, and retail groups, plus a separate Barrett concurrence addressing a circuit split on TransUnion standing for privacy torts), but turns on a narrow single-clause statutory text question resolved 9-0 while leaving provider status and knowing-disclosure defenses open on remand."
+  },
+  "brier_score": 0.30250000000000005,
+  "brier_skill_score": -2.455363323185389,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.45,
+        "score": -0.21495493694679413
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.21495493694679413,
+    "total": -0.21495493694679413
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T16:03:23.878812Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction recorded on 2026-08-16, nearly four months before the 2026-12-09 merits decision. Retrieval log shows local workspace/statpack reads and one failed CLI syntax check on fedcourts query (returning no rows); no external MCP/web calls or outcome material.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.24,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment='reversed' (actual_granted=1), and Justice Gorsuch's opinion (writings/OT2026-3/01-opinion-of-the-court.txt) reverses the Sixth Circuit and remands, siding with the broad reading.",
+        "claim": "The Court will affirm the Sixth Circuit's dismissal, adopting the Sixth and D.C. Circuits' narrow reading of 'consumer' over the Second and Seventh Circuits' broad reading.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Justice Gorsuch's opinion (01-opinion-of-the-court.txt, Part II) rejects the prepositional-capacity, verb-triad pairing, \u00a7 2710(a)(3) spillover, and policy arguments (never citing Duguid) and adopts the opposite categorical rule on 'consumer', though it does leave 'video tape service provider' status open on remand.",
+        "claim": "The majority will hold categorically on contextual-textualist grounds \u2014 pairing \u00a7 2710(a)(1)'s 'renter, purchaser, or subscriber' triad with \u00a7 2710(a)(4)'s 'rental, sale, or delivery' of audiovisual materials, reinforcing with \u00a7 2710(a)(3)'s 'specific video materials or services' limit, and invoking Facebook v. Duguid \u2014 that a VPPA 'consumer' must obtain audiovisual goods or services, while leaving open whether Paramount is a 'video tape service provider'.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json record a unanimous 9-0 reversal with no dissent and Justice Barrett concurring separately on Article III standing rather than writing the majority, though the subsidiary hedge accurately identified Justice Gorsuch leading a cross-ideological plain-text reversal.",
+        "claim": "The Court will divide 6-3 with Justice Barrett authoring the majority (joined by Roberts, Thomas, Alito, Kagan, and Kavanaugh) and Justice Gorsuch authoring a plain-text dissent (joined by Sotomayor and Jackson), with a Gorsuch- or Kagan-led cross-ideological textualist coalition noted as the main path if a reversal occurs.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "writings.json and 02-concurrence.txt show no dissent (Justice Gorsuch wrote for a unanimous Court) and a solo concurrence by Justice Barrett addressing Article III standing under TransUnion (intrusion upon seclusion vs. publicity given to private life), not \u00a7 2710(a)(3).",
+        "claim": "A Justice Gorsuch plain-text dissent is the likeliest separate writing, with a possible short concurrence noting that \u00a7 2710(a)(3)'s PII definition independently limits liability.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records merits_decision_method='argued-signed', vote_provenance.participating=9, and judgment='reversed', deciding the statutory question on the merits without a DIG.",
+        "claim": "A dismissal as improvidently granted (DIG) or equally divided affirmance is unlikely (~2%) because the case arrives from a final judgment on a clean record with a full bench, so the Court will decide the statutory question on the merits.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:03:23.878812Z"
+  },
+  "reasoning_quality": 0.78,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

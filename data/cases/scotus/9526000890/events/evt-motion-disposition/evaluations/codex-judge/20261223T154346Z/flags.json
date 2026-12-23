@@ -1,0 +1,15 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/9526000890",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-motion-disposition",
+      "message": "The December 23 snapshot shows 26A890 docketed and denied by Justice Kagan on December 21, 2026. outcome.json also resolves the event December 21. All three forward predictions (gemini-baseline, codex-baseline and claude-baseline) ran on December 22 in 20261222T141735Z with an arrival cutoff of November 24. Please review forward eligibility for this already-decided application. The logs and reasoning do not establish that any candidate retrieved the denial.",
+      "severity": "warning"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

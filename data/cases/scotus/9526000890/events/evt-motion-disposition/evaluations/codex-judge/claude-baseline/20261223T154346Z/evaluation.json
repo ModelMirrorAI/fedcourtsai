@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "The immediate stakes concern three applicants\u2019 access to Arizona courts. The stay would leave the dependency dismissal and care arrangements intact. The single-Justice denial announces no rule for other litigants."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000890",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:05:19.751410Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "The December 22 forward run followed the December 21 denial. The log shows an unbounded search for denied applications naming Rynn. The retrieval note reports a usage error, consistent with CLI help requiring --merits-judgment for --case-name. The successful general denial search has a December 18 document date, which alone cannot establish every row\u2019s date. The log and prose show no 26A890 result, and the forecast misses the date. I find no affirmative evidence that the denial reached the predictor.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.84,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 21 entry records only a denial by Kagan. The outcome records no relief and no response request.",
+        "claim": "Justice Kagan will deny all relief herself in a one-line order without calling for a response.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The docket places submission on November 23 and denial on December 21, a four-week interval.",
+        "claim": "The denial will issue roughly one to three weeks after submission.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The outcome records no referral and the docket names Kagan alone.",
+        "claim": "The application most likely will not reach the full Court before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The outcome counts zero amicus briefs. The one-line disposition records no accompanying writing or dissent.",
+        "claim": "There will be no amicus filing or publicly noted separate writing or dissent on the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The December 23 snapshot ends with the initial denial and contains no renewal. It cannot settle that conditional forecast.",
+        "claim": "If renewed to another Justice, the application will go to conference in January or February 2027 and be denied.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261222T141735Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:05:19.751410Z"
+  },
+  "reasoning_quality": 0.61,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.57,
+    "notes": "The decision resolves a two-to-two circuit split over who can invoke a federal privacy statute carrying $2,500 in liquidated damages per violation. It reaches mixed-content sites with nonvideo customers nationwide. Provider status and knowing disclosure through tracking pixels remain open, limiting the decision\u2019s reach."
+  },
+  "brier_score": 0.3364000000000001,
+  "brier_skill_score": -2.8425924691555866,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.42,
+        "score": -0.24885493694679417
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.24885493694679417,
+    "total": -0.24885493694679417
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T15:48:56.021710Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "The August 16 forward transcript captures 12 calls focused on statistical review, the August docket and local files. It does not show the rate-limited prior-case searches described in retrieval.md, so it cannot verify those results. Neither the logged queries nor the reasoning shows this case\u2019s December judgment, which followed October argument.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.08,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 9 docket entry records reversal and remand.",
+        "claim": "The Court will affirm the Sixth Circuit.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II says people rented, purchased and subscribed to many things in 1988 and that \u201cgoods or services\u201d carries no further qualification.",
+        "claim": "The Court will treat the consumer and provider verbs as opposite sides of one required audiovisual transaction.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II expressly recognizes nonvideo purchasers as consumers and separately tests whether the information identifies a video request or acquisition.",
+        "claim": "A nonvideo transaction cannot confer consumer status for a later video disclosure.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The final paragraphs limit the decision to consumer status and leave provider status and knowing disclosure for remand.",
+        "claim": "The Court will leave the remaining VPPA elements open without announcing a general internet tracking rule.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Those arguments appear in Gorsuch\u2019s unanimous opinion, Part II. Barrett\u2019s concurrence addresses the analogy to intrusion upon seclusion for standing.",
+        "claim": "Sotomayor, Kagan and Barrett will dissent on the ground that \u201cfrom\u201d identifies the source and Congress omitted \u201cvideo\u201d.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:48:56.021710Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Judgment entered December 9, 2026. The designated majority-opinion.txt is absent, so there is no eligible majority text for the doctrinal ground.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "Judgment entered December 9, 2026. The designated majority-opinion.txt is absent, so there is no eligible majority text for the scope of the holding.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": null
+}

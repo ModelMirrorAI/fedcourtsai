@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000886",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "file reads of the staged record",
+    "grep of metrics/statpack.md",
+    "python for schema inspection and validation"
+  ],
+  "helpful": [
+    "staged application.txt with appendices, which let me verify candidates' record citations",
+    "result_capture markers in the blinded retrieval logs",
+    "interim_signals in outcome.json"
+  ],
+  "gaps": [
+    "a per-model schema validation command for a single alias-keyed evaluation.json"
+  ],
+  "notes": "Simple interim cell: single-Justice denial, three forward candidates all correct. The staged record was sufficient; no corpus or MCP lookup was needed."
+}

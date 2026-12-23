@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000886",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Shell",
+    "Python",
+    "jsonschema",
+    "metrics/statpack.md",
+    "metrics/statpack.json"
+  ],
+  "helpful": [
+    "The two docket entries establish timing and who acted.",
+    "The application appendices distinguish the district court’s reasons from the panel’s narrower explanation."
+  ]
+}

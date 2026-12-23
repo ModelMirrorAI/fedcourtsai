@@ -1,0 +1,126 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.02,
+    "notes": "Self-represented single-household emergency stay application arising from an eight-year-closed Arizona juvenile dependency case and interlocutory state supreme court vexatious-filing directives that preserve fee-waiver access for new proceedings; summarily denied in chambers by Justice Kagan with no response call, referral, amicus interest, or broader doctrinal or institutional reach."
+  },
+  "brier_score": 0.0001,
+  "brier_skill_score": 0.9926546309993426,
+  "case_id": "scotus/9526000890",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": 0.013514019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.2,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013514019934335405,
+    "total": 0.013514019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:19:13.642872Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Audited closely because run_id 20261222T141735Z executed one day after the 2026-12-21 chambers denial under arrival-position truncation (snapshot 2026-11-24.json) and claude-baseline ran un-cutoff fedcourts query commands. An attempted --case-name 'Rynn' query was refused by CLI validation (zero rows), and the one successful query (--disposition denied --include-applications --limit 5) returned rows only up to retrieved_doc_date 2026-12-18, before 26A890's 2026-12-21 denial. No CourtListener or web calls ran, and no outcome material surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.74,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied', interim_granted 0, response_requested false, and referred_to_court false; snapshot 2026-12-23.json carries the one-line entry 'Application (26A890) denied by Justice Kagan.'",
+        "claim": "Justice Kagan will deny the application by herself, without calling for a response, in a one-line order, with no relief granted in whole or in part.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json resolved_at is 2026-12-21 and snapshot 2026-12-23.json records denial on Dec. 21, 2026 \u2014 four weeks (28 days) after the Nov. 23, 2026 submission.",
+        "claim": "Denial will issue within roughly one to three weeks of submission.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json interim_signals.referred_to_court is false and snapshot 2026-12-23.json shows no referral or renewal through Dec. 23, 2026.",
+        "claim": "The application will most likely not reach the full Court (with roughly a one-in-five chance of renewal to a second Justice after denial leading to referral and conference denial in early 2027).",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records amicus_briefs 0, noted_dissent_from_denial null, and writing_roles null; snapshot 2026-12-23.json records no amicus filings or separate writings.",
+        "claim": "No amicus brief will be filed, and no Justice will write on the order or note a dissent.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261222T141735Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:19:13.642872Z"
+  },
+  "reasoning_quality": 0.68,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

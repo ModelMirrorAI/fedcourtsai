@@ -1,0 +1,187 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.61,
+    "notes": "The decision resolves a four-circuit divide over who may invoke federal video privacy protections. Even a nonvideo purchase can qualify, which matters for mixed retailers and websites given $2,500 in liquidated damages per violation. The Court leaves open whether short clips make a site a covered provider and whether the pixel disclosed protected information."
+  },
+  "brier_score": 0.04839999999999999,
+  "brier_skill_score": 0.447141868290338,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.78,
+        "score": 0.03914506305320594
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.035,
+          "Barrett": 0.11,
+          "Gorsuch": 0.2,
+          "Jackson": 0.07,
+          "Kagan": 0.25,
+          "Kavanaugh": 0.14,
+          "Roberts": 0.09,
+          "Sotomayor": 0.06,
+          "Thomas": 0.04,
+          "per-curiam": 0.005
+        },
+        "score": 0.11893246006623034,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.52,
+          "Barrett": 0.24,
+          "Gorsuch": 0.18,
+          "Jackson": 0.11,
+          "Kagan": 0.07,
+          "Kavanaugh": 0.12,
+          "Roberts": 0.05,
+          "Sotomayor": 0.08,
+          "Thomas": 0.29
+        },
+        "score": 0.009531081367574988,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.03914506305320594,
+    "total": 0.03914506305320594
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T15:49:39.976920Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "This forward run on October 28 preceded the December 9 judgment. All 13 logged calls have captured results and concern statistics or local review. The retrieval note separately describes a House Code search for \u00a72710, predecision coverage in snippets and opening only the statute. The log does not independently show those web calls. Nothing in the disclosed search, logged queries or analysis indicates that the judgment surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.59,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The judgment was reversed and remanded. The Court did leave liability unresolved, but it chose a different judgment.",
+        "claim": "The Court will vacate and remand without deciding liability.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II gives goods or services its ordinary breadth, using even a purchase of candy as a qualifying transaction.",
+        "claim": "A nonvideo subscription can qualify under a general rule independent of any link between this newsletter and video content.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The complete vote record shows nine majority votes. Gorsuch wrote the opinion and Barrett filed the sole concurrence.",
+        "claim": "Kagan will most likely write for six, with Thomas, Alito and Barrett dissenting and Alito writing the principal dissent.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Part II contrasts the two uses of the provider phrase and treats a candy purchase and a request for Die Hard as satisfying different elements.",
+        "claim": "The repeated provider phrase identifies source, and the video modifier in the information definition allows a qualifying transaction separate from the video request.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The Court resolves the statutory question and identifies both defenses as potentially available on remand. Barrett\u2019s concurrence explicitly notes the Court\u2019s silence on standing.",
+        "claim": "The Court will reach the consumer issue despite the standing concern and leave provider coverage and the Facebook disclosure for further proceedings.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "codex-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:49:39.976920Z"
+  },
+  "reasoning_quality": 0.91,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Judgment was entered, but record/opinion/majority-opinion.txt was not staged. The separate writings cannot substitute for that file when grading the doctrinal ground.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "Judgment was entered, but record/opinion/majority-opinion.txt was not staged. The separate writings cannot substitute for that file when grading the reach of the holding.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}

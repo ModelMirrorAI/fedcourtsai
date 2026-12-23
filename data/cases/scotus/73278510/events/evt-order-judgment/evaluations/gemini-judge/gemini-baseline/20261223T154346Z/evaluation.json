@@ -1,0 +1,101 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.58,
+    "notes": "Resolves an active 2-2 circuit split over the Video Privacy Protection Act's 'consumer' definition (18 U.S.C. \u00a7 2710(a)(1)) with major threshold pleading consequences for nationwide Meta Pixel and web-tracking class actions (~14 merits amicus briefs from major tech, media, and retail groups, plus a separate Barrett concurrence addressing a circuit split on TransUnion standing for privacy torts), but turns on a narrow single-clause statutory text question resolved 9-0 while leaving provider status and knowing-disclosure defenses open on remand."
+  },
+  "brier_score": 0.42250000000000004,
+  "brier_skill_score": -3.8260859637878566,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.35,
+        "score": -0.3349549369467941
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": -0.3349549369467941,
+    "total": -0.3349549369467941
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T16:03:23.878812Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-order-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction recorded on 2026-08-16, nearly four months before the 2026-12-09 merits decision. Retrieval log shows local file/statpack reads and one general web search ('\"Salazar v. Paramount\" Supreme Court VPPA') while the case was pending; no outcome material existed.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.12,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment='reversed' (actual_granted=1), and Justice Gorsuch's opinion (writings/OT2026-3/01-opinion-of-the-court.txt) reverses the Sixth Circuit and remands.",
+        "claim": "The Court will affirm the Sixth Circuit, leaving the judgment below undisturbed.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "Justice Gorsuch's opinion (01-opinion-of-the-court.txt, Part II) rejects the audiovisual-only limitation and holds that 'goods or services' encompasses any goods or services from a video tape service provider, including non-video offerings like an online newsletter.",
+        "claim": "The majority will adopt the narrow reading of the VPPA, holding that 'goods or services from a video tape service provider' limits 'consumer' status to subscribers to audiovisual offerings and excludes subscribers to non-video content such as a free digital newsletter.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings.json show a unanimous 9-0 decision for reversal authored by Justice Gorsuch with no dissent and a solo concurrence by Justice Barrett on Article III standing (02-concurrence.txt); the plain-text reading carried all nine Justices.",
+        "claim": "The Court will split 6-3 along ideological lines, with the six conservative Justices ruling for Paramount and Justices Sotomayor, Kagan, and Jackson dissenting on plain-text grounds.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json records merits_decision_method='argued-signed' and judgment='reversed', resolving the circuit split on the merits rather than dismissing the writ.",
+        "claim": "A dismissal as improvidently granted (DIG) is unlikely given the clear circuit split, so the Court will resolve the issue on the merits.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:03:23.878812Z"
+  },
+  "reasoning_quality": 0.46,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "No majority opinion text is staged at record/opinion/majority-opinion.txt (and record/opinion/opinion.json is absent); per the semantic-v1 protocol, substitute texts may not be used for semantic_grades when the majority-opinion.txt slot is empty.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.6666666666666666
+}
