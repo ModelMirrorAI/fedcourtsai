@@ -46,7 +46,7 @@ dev = [
 # all, in the process that holds the search provider's key. The pin is the
 # `websearch` manifest entry's `package`, and a test holds the two equal.
 sidecar = [
-    "fastmcp==4.2.9",
+    "fastmcp==4.2.10",
 ]
 [tool.uv]
 # Install `dev` on a bare `uv sync`, so the gate commands work locally without
