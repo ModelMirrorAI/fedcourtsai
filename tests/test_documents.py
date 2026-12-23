@@ -5700,11 +5700,10 @@ def test_the_city_line_is_withheld_with_scan_marks_after_its_zip_code(city: str)
 @pytest.mark.parametrize(
     "below",
     [
-        # A word after the ZIP code, a lower-case city and a second comma in
-        # the city are each past the scrub's city-line shape.
+        # A word after the ZIP code and a lower-case city are each past the
+        # scrub's city-line shapes.
         "Cedar Hollow, Vermont 05999-0001 USA",
         "cedar hollow, vermont 05999 - 0001",
-        "Cedar Hollow, Upper Township, VT 05999",
         "Suite 12\nCedar Hollow Vermont 05999 Tel",
     ],
 )
@@ -6212,6 +6211,161 @@ def test_the_city_line_below_a_street_line_with_scan_debris_and_a_crlf_is_withhe
 
 
 @pytest.mark.parametrize(
+    ("street_line", "below", "kept"),
+    [
+        # A service list in two columns read across them: the line below the
+        # filer's street opens on the other column's words.
+        (
+            "Pat Roe Counsel 1234 Maple Street VT",
+            "Office Annex B - Elm Fork, NH Cedar Hollow, VT 05999",
+            "Office Annex B - Elm Fork, ",
+        ),
+        ("1234 Maple Street", "Clerk of the Court; Cedar Hollow, VT 05999", "Clerk of the Court; "),
+        # A second comma in the city: the words behind it are the city read.
+        ("1234 Maple Street", "Cedar Hollow, Upper Township, VT 05999", "Cedar Hollow, "),
+        (
+            "P.O. Box 4417",
+            "served by mail on Cedar Hollow, Vermont 05999-1234 .",
+            "served by mail on ",
+        ),
+        ("POB 4417", "respondent's counsel, at Cedar Hollow VT 05999", "respondent's counsel, at "),
+    ],
+)
+def test_a_city_and_zip_code_ending_the_line_below_a_withheld_address_are_withheld(
+    street_line: str, below: str, kept: str
+) -> None:
+    text = f"Jane Doe\n{street_line}\n{below}\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    # The marks a scan sets behind the ZIP code stay where they are.
+    marks = below[len(below.rstrip(" .")) :]
+    assert scrubbed.text.split("\n")[2] == f"{kept}{CONTACT_PLACEHOLDER}{marks}"
+    assert scrubbed.text.endswith("\nPetitioner\n")
+    assert scrubbed.replacements == 2
+    assert scrubbed.residuals == 0
+
+
+def test_both_columns_city_lines_read_across_onto_one_line_are_withheld() -> None:
+    text = (
+        "Jane Doe Pat Roe\n1234 Maple Street 77 Birch Avenue\n"
+        "Cedar Hollow, VT 05999  Elm Fork, NH 03999\nPetitioner Respondent\n"
+    )
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.split("\n")[2] == f"{CONTACT_PLACEHOLDER}  {CONTACT_PLACEHOLDER}"
+    assert scrubbed.residuals == 0
+
+
+@pytest.mark.parametrize("unit", ["Suite 4800", "# 12B,", "Lot 52", "12th Floor,"])
+def test_a_unit_opening_the_line_of_a_wrapped_address_is_withheld_with_its_city(unit: str) -> None:
+    text = f"Jane Doe, 1234 Maple Street,\n{unit} Cedar Hollow, VT 05999\nPetitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe, {CONTACT_PLACEHOLDER},\n{CONTACT_PLACEHOLDER}\nPetitioner\n"
+    )
+
+
+def test_a_pleading_line_number_before_a_city_ending_its_line_is_kept() -> None:
+    text = "14 P.O. Box 4417\n15 Cedar Hollow, VT 05999\n16 Petitioner\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (f"14 {CONTACT_PLACEHOLDER}\n15 {CONTACT_PLACEHOLDER}\n16 Petitioner\n")
+
+
+@pytest.mark.parametrize(
+    ("below", "left"),
+    [
+        # A city the line-end reading does not take, set far before the one
+        # it does: its state and ZIP code go, so no postal code stays on the
+        # line for the detector to miss behind the placeholder.
+        (
+            "cedar hollow, VT 05999                    Elm Fork, NH 03999",
+            f"cedar hollow, {CONTACT_PLACEHOLDER}                    {CONTACT_PLACEHOLDER}",
+        ),
+        (
+            "San Jos\u00e9, CA 95112                  Elm Fork, NH 03999",
+            f"San Jos\u00e9, {CONTACT_PLACEHOLDER}                  {CONTACT_PLACEHOLDER}",
+        ),
+    ],
+)
+def test_a_state_and_zip_code_left_before_a_line_ending_city_are_withheld(
+    below: str, left: str
+) -> None:
+    text = f"Jane Doe\n1234 Maple Street\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{CONTACT_PLACEHOLDER}\n{left}\n"
+    assert scrubbed.residuals == 0
+
+
+def test_a_city_and_zip_code_ending_a_line_are_withheld_past_a_blank_line_and_a_crlf() -> None:
+    text = "Jane Doe\r\n1234 Maple Street\r\n\r\nOffice Annex - Cedar Hollow, VT 05999\r\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"Jane Doe\r\n{CONTACT_PLACEHOLDER}\r\n\r\nOffice Annex - {CONTACT_PLACEHOLDER}\r\n"
+    )
+
+
+def test_a_city_and_zip_code_ending_the_line_below_an_address_value_are_withheld() -> None:
+    text = "Jane Doe\n12345 Oak Ridge Ln\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text, ("12345 Oak Ridge Lane",))
+
+    assert scrubbed.text == (
+        f"Jane Doe\n{CONTACT_PLACEHOLDER}\nOffice Annex - {CONTACT_PLACEHOLDER}\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("above", "below"),
+    [
+        # No withheld street or box on the line above.
+        ("Clerk of the Court", "Office Annex - Cedar Hollow, VT 05999"),
+        ("Tel. (802) 555-0147", "Office Annex - Cedar Hollow, VT 05999"),
+        # Two capitals that are no postal code, and a reporter's page.
+        ("1234 Maple Street", "the panel relied on Roe, 42 US 12345"),
+        ("1234 Maple Street", "as held in Cedar Hollow, XQ 05999"),
+        # A line of words between the two ends the block.
+        ("1234 Maple Street\nwas her address until", "she moved to Cedar Hollow, VT 05999"),
+    ],
+)
+def test_a_city_and_zip_code_ending_a_line_are_left_outside_a_mailing_block(
+    above: str, below: str
+) -> None:
+    text = f"Jane Doe\n{above}\n{below}\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text.endswith(f"\n{below}\n")
+
+
+def test_a_line_ending_on_a_city_and_zip_code_far_below_a_street_is_left() -> None:
+    text = "1234 Maple Street\n\n\n\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"{CONTACT_PLACEHOLDER}\n\n\n\nOffice Annex - Cedar Hollow, VT 05999\n"
+
+
+def test_many_streets_above_long_lines_cost_time_linear_in_the_text() -> None:
+    line = "1234 Maple Street\n" + "Word " * 400 + "Cedar Hollow, VT 0599\n"
+    text = line * 300
+    start = time.perf_counter()
+
+    scrub_contact_details(text)
+
+    assert time.perf_counter() - start < 5.0
+
+
+@pytest.mark.parametrize(
     "line",
     [
         "To: jdoe example.com",
@@ -6444,6 +6598,168 @@ def test_the_blank_gap_shapes_scan_runs_of_blank_lines_in_linear_time() -> None:
     start = time.perf_counter()
     scrub_contact_details("1234 Maple Street\n" + text)
     documents_module.residual_shape_matches(text)
+
+    assert time.perf_counter() - start < 5.0
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        # The sign read as a letter or two, or dropped; the dot kept, dropped
+        # or read as a comma.
+        "jdoe7Ogmail.com",
+        "jane.doeQgmail.com",
+        "jdoeffiyahoo.com",
+        "JDOEHOTMAIL.COM",
+        "jdoe7gmailcom",
+        "jane_doecomcast,net",
+        "jdoeiaaol.com",
+    ],
+)
+def test_an_address_on_a_mail_provider_with_its_sign_lost_is_withheld_anywhere(
+    address: str,
+) -> None:
+    text = f"The clerk wrote to <{address}> on the day the order issued.\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == text.replace(address, CONTACT_PLACEHOLDER)
+    assert scrubbed.replacements == 1
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # A web address on a provider's domain, a subdomain of one, and words
+        # that end as a provider's name and a label do.
+        "see https://mail.yahoo.com/d/folders/1 (last visited May 1)",
+        "see www.gmail.com and finance.yahoo.com/news for the report",
+        "printed from outlook.live.com/mail/0/inbox on that day",
+        "the Whatcom County court and the telecom carrier",
+        "Roe v. Yahoo.com, Inc., and Doe v. Hotmail.com",
+        "a gmail.com account and an aol.com account",
+        "quoting //x.example/jdoegmail.com/page",
+    ],
+)
+def test_a_provider_domain_that_is_no_signless_address_is_left(line: str) -> None:
+    text = f"{line}\n"
+
+    assert scrub_contact_details(text).text == text
+
+
+@pytest.mark.parametrize(("run", "withheld"), [(64, True), (65, False)])
+def test_a_run_longer_than_a_local_part_before_a_provider_domain_is_left(
+    run: int, withheld: bool
+) -> None:
+    text = f"{'a' * run}gmail.com\n"
+
+    assert (scrub_contact_details(text).text != text) is withheld
+
+
+@pytest.mark.parametrize("label", ["Email:", "E-mail:", "mailto:"])
+def test_a_signless_address_set_hard_behind_a_label_and_its_colon_is_withheld(label: str) -> None:
+    text = f"{label}jdoe7Ogmail.com\n"
+
+    assert scrub_contact_details(text).text == f"{label}{CONTACT_PLACEHOLDER}\n"
+
+
+_WITHHELD_BLOCK = "Jane Doe\n1234 Maple Street\nCedar Hollow, VT 05999\n(802) 555-0147\n"
+_WITHHELD_BLOCK_SCRUBBED = "Jane Doe\n" + f"{CONTACT_PLACEHOLDER}\n" * 3
+
+
+@pytest.mark.parametrize(
+    ("line", "kept"),
+    [
+        ("\u00bbjdoe7dopmiailcom", "\u00bb{}"),
+        ("jdoe7examplecom", "{}"),
+        ("janedoeatexamplecom", "{}"),
+        ("jdoe.example.org", "{}"),
+        ("  JaneDoeLaw.com .", "  {} ."),
+    ],
+)
+@pytest.mark.parametrize("gap", ["", "\n", "\n\u2014\n\n", "_\n"])
+def test_a_one_word_line_ending_on_a_mail_label_under_a_withheld_block_is_withheld(
+    line: str, kept: str, gap: str
+) -> None:
+    text = f"{_WITHHELD_BLOCK}{gap}{line}\n\nRequest for oral argument\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == (
+        f"{_WITHHELD_BLOCK_SCRUBBED}{gap}{kept.format(CONTACT_PLACEHOLDER)}"
+        "\n\nRequest for oral argument\n"
+    )
+    assert scrubbed.replacements == 4
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        # A word of prose, a short undotted word, a web address by its
+        # opening, and two words.
+        "Internet",
+        "telecom",
+        "Intercom",
+        "www.janedoelaw.com",
+        "see janedoelaw.com",
+    ],
+)
+def test_a_line_under_a_withheld_block_that_is_no_address_word_is_left(line: str) -> None:
+    text = f"{_WITHHELD_BLOCK}{line}\n"
+
+    assert scrub_contact_details(text).text == f"{_WITHHELD_BLOCK_SCRUBBED}{line}\n"
+
+
+@pytest.mark.parametrize(
+    "above",
+    [
+        # No withheld line above; a withheld detail with words beside it; a
+        # line of words between; and a gap past the block's reach.
+        "Jane Doe\nPetitioner\n",
+        "Jane Doe\nTel. (802) 555-0147 evenings\n",
+        "Jane Doe\nreached at (802) 555-0147\n",
+        f"{_WITHHELD_BLOCK}Petitioner, pro se\n",
+        f"{_WITHHELD_BLOCK}\n\n\n\n\n",
+    ],
+)
+def test_a_one_word_line_outside_a_withheld_block_is_left(above: str) -> None:
+    text = f"{above}jdoe7examplecom\n"
+
+    assert scrub_contact_details(text).text.endswith("jdoe7examplecom\n")
+
+
+@pytest.mark.parametrize("label", ["Tel. ", "Phone: ", "telephone ", "Fax # "])
+def test_a_one_word_line_under_a_labelled_withheld_line_is_withheld(label: str) -> None:
+    text = f"Jane Doe\n{label}(802) 555-0147\njdoe7examplecom\n"
+
+    scrubbed = scrub_contact_details(text)
+
+    assert scrubbed.text == f"Jane Doe\n{label}{CONTACT_PLACEHOLDER}\n{CONTACT_PLACEHOLDER}\n"
+
+
+@pytest.mark.parametrize(("gap", "withheld"), [(4, True), (5, False)])
+def test_the_gap_above_a_one_word_line_is_bounded(gap: int, withheld: bool) -> None:
+    text = f"(802) 555-0147\r\n{'\r\n' * gap}jdoe7examplecom"
+
+    assert scrub_contact_details(text).text.endswith(
+        CONTACT_PLACEHOLDER if withheld else "jdoe7examplecom"
+    )
+
+
+def test_many_withheld_lines_above_one_word_lines_cost_time_linear_in_the_text() -> None:
+    text = "(802) 555-0147\n-\n-\n-\n-\njdoe7examplecom\n" * 40_000
+    start = time.perf_counter()
+
+    scrub_contact_details(text)
+
+    assert time.perf_counter() - start < 10.0
+
+
+def test_the_signless_email_readings_cost_time_linear_in_the_text() -> None:
+    text = ("x" * 60 + "gmail.com " + "jdoe7examplecom\n" + "-\n" * 6) * 4_000
+    start = time.perf_counter()
+
+    scrub_contact_details("1234 Maple Street\n" + text)
 
     assert time.perf_counter() - start < 5.0
 

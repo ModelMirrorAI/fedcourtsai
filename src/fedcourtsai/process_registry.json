@@ -2193,6 +2193,14 @@
       "predictors": null,
       "reach": "granted dockets",
       "gradual": false
+    },
+    {
+      "name": "scrub-line-end-city-signless-email",
+      "merge": null,
+      "at": null,
+      "predictors": null,
+      "reach": "self-represented dockets",
+      "gradual": false
     }
   ]
 }

@@ -29011,3 +29011,169 @@ freeze commit is recorded here.
     same cells, count the `claude-baseline` `retrieval.md` files with no
     CourtListener call that give the line saying why: that line is the
     cell's own account, not evidence that it checked.
+- **A city and ZIP code ending the line below a withheld address are
+  withheld, and an email address is read with its `@` lost; recorded
+  2026-12-23.** A **provisioning** change with a harness boundary, recorded
+  ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict runs `20261222T141735Z` and
+  `20261223T030800Z`, two staged applications on self-represented dockets
+  that kept a contact detail. Read from the content store: the application
+  of `scotus/9526000890` closes on a service list set in two columns that the
+  text layer reads across, so the line below the filer's withheld street
+  opens on the other column's words and ends on the filer's city, state and
+  ZIP code, which no city-line reading took (its manifest row read
+  `contact_residuals: 1`); and the application of `scotus/9526000895`
+  reproduces a brief whose caption sets the filer's email on a line of its
+  own under three withheld lines, read by the scan as one word with its `@`
+  and its dot lost, which no shape read and no residual shape counted.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`):
+  - **A city, a state and a ZIP code ending the line below a line holding a
+    withheld street address or box are withheld behind other text on that
+    line**, from the city to the ZIP code, directly below or past the one or
+    two blank lines of a double-spaced block. The state is a postal code,
+    initials or a name; the city is the words set directly before it, four
+    at most and the first capitalised. A city, a state and a ZIP code set
+    earlier on such a line are withheld as a span of their own, a state and
+    a ZIP code left earlier on it behind a city that reading does not take
+    are withheld on their own, and a unit that is all the line holds before
+    the city goes with it. A line that goes on in words past its last ZIP
+    code is left whole and counted as before.
+  - **An address set hard against a mail provider's domain with no `@` is
+    withheld anywhere in the text**: one of a closed list of fourteen
+    providers, `com` or `net`, the dot kept, dropped or read as a comma,
+    behind a run of two to sixty-four address characters that does not end
+    on a dot or sit behind an `@` or a slash.
+  - **One word alone on its line ending on `com`, `net` or `org` is withheld
+    under a line withheld whole**, past no more than four lines that are
+    blank or hold up to three marks: nine or more address characters with a
+    dot before the label, or twelve or more, or holding a digit, and not
+    opening on `www` or a URL's scheme. The line above holds nothing but
+    withheld details, blanks and commas, behind at most a contact label.
+  - **The residual detector is unchanged.**
+  - **Not withheld**: an address with its `@` lost that is neither on a
+    listed provider's domain nor alone on its line under a withheld one; a
+    city and ZIP code ending a line where the state is two capitals that
+    are no postal code or the line goes on in words; what stands before a
+    city withheld at the end of its line.
+  - **Withheld beyond a filer's own details**: up to three words of the
+    other column's set directly before a line-ending city with no comma
+    between; a city and ZIP code ending the line below a sentence that names
+    a street address; a firm's or a court's web address set as one word
+    under a withheld block; a word of prose ending on a provider's name and
+    `com` or `net`.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v31` with the Court's six digests and
+  `ai-watchlist-v2` with the six trial digests, byte for byte the same with
+  and without the change.
+
+  **The executed check.** Both dockets, read from the production content
+  store on 2026-12-23 (each one's latest live snapshot and its stored
+  documents), through `unrepresented_sides`, `party_contact_values` and the
+  scrub as `provision.staged_scrub` calls it. The application of
+  `scotus/9526000890` (fetched 2026-12-22): at the parent the scrub
+  withholds 14 spans and reports 1 residual; at this change it withholds 15
+  and reports 0, and the one line that differs is the line below the
+  filer's street in the closing service list. The application of
+  `scotus/9526000895` (fetched 2026-12-23): 72 spans and 0 residuals at the
+  parent, 73 and 0 here, and the one line that differs is the one-word line
+  under the embedded brief's caption block.
+
+  **The population**, over `main`'s corpus pointer (blob
+  `8366629a551ffad216961abae6457ad2bfb3cdc415a195dcc2dafac03cd12d85`, newest
+  pull 2026-12-23, newest snapshot row the index itself stores 2026-07-13)
+  with `scripts/checks/contact_scrub_residual_census.py --base` the parent:
+  of the 60,476 live-slice SCOTUS rows, 10,323 dockets are read as
+  self-represented and 24,552 of their documents are shape-scrubbed, each
+  shape-scrubbed at the parent too. The scrubbed text differs from the
+  parent's on 253 of them, across 325 lines, with 368 more spans
+  across 251 documents and none fewer. None of the 863
+  documents scrubbed by the value pass alone differs. By the parent's own
+  detector on the parent's scrub 993 documents are recorded
+  `contact_scrubbed: false`; at this change 898 are, with 95
+  moving from `false` to `true` and none the other way: each was flagged on
+  a postal code the scrub now withholds.
+
+  **What was read beside the census**, in the session that ran it, from
+  each of the 325 lines that differ; the committed script reports none
+  of these. 263 lines on 209 documents lose a city, state and ZIP
+  code: service lists read across two columns, addresses that wrap with a
+  suite or a box number before the city, and form lines that label the
+  city. 62 lines on 49 documents lose a word: 24 are an
+  address on a listed provider's domain with its `@` read as a letter or
+  dropped, and 38 are a one-word line under a withheld line, of which about
+  22 are an email address with its sign lost and about 16 a firm's, a
+  reporter's or a court's web address. No line read is legal prose. On the
+  95 documents that move to `true`, what stays before the withheld
+  city on the line was read in masked shape (letters and digits replaced):
+  nothing or blanks on about half, a pleading's line number or a wrapped
+  suite or box number on about a fifth, and on the rest a name, an office
+  or a scan's marks from the other column; a wrapped suite or box number
+  left with no street beside it is the one contact fragment among them, and
+  the detector does not count it.
+
+  **What is in-sample.** The three readings were set from the two flagged
+  filings and from two exploratory passes over the same population, which
+  is where the provider list, the word's length floors and the choice to
+  stop the city's span at the ZIP code come from; the reviewers' synthetic
+  cases then added the state-and-ZIP reading, the contact label and the
+  colon. The figures above are from one run after the last of those. No
+  held-out population exists for this change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-line-end-city-signless-email`: every
+    predictor, reach `self-represented dockets`, not gradual, since
+    provisioning reads the stored documents and the next cell provisioned on
+    an affected docket reads the change. It is registered **pending** in the
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration. Its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "ending_the_line or signless
+    or one_word_line"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9526000890 --event evt-motion-disposition` writes
+    `application.txt` with `contact_replacements: 15` and
+    `contact_residuals: 0` on its manifest row; and the same command on
+    docket `9526000895` writes `application.txt` with
+    `contact_replacements: 73` and `contact_residuals: 0`, and no line of
+    that file under a line holding only the placeholder is one word ending
+    on `com`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-line-end-city-signless-email' in {b.name for b in H})"`
+    prints `True`.
