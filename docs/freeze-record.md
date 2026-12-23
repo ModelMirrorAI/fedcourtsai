@@ -29207,11 +29207,11 @@ freeze commit is recorded here.
 
   At the stamped instant, `2026-12-23T22:41:44Z`, each of the three
   `proc-v30` windows holds 12 counted events, 2 resolved at the close and 10
-  pending, by the outcomes committed at this read. The windows were open for under four days, from
-  `2026-12-20T04:40:32Z`, and at this read the three hold the same 12
-  events, so the 10 pending are one set of 10, not three. The windows are
-  short ones, as the `proc-v31` entry said they would be, and a figure from
-  any of them says how few cells it holds.
+  pending, by the outcomes committed at this read. The windows were open
+  for under four days, from `2026-12-20T04:40:32Z`, and at this read the
+  three hold the same 12 events, so the 10 pending are one set of 10, not
+  three. The windows are short ones, as the `proc-v31` entry said they
+  would be, and a figure from any of them says how few cells it holds.
 
   **The split-event line.** It prints 0. No commit on `main` at this read
   follows the registry stamp, so no committed file under `data/cases` names
