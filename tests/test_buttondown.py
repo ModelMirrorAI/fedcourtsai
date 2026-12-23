@@ -51,6 +51,8 @@ class FakeButtondown:
         self.post_status = post_status
         self.answer_status = answer_status
         self.echo_filters = echo_filters
+        #: Set to answer a create with the filter inside an outer, rule-less group.
+        self.wrap_filters = False
         self.page_size = page_size
         self.requests: list[httpx.Request] = []
 
@@ -80,6 +82,11 @@ class FakeButtondown:
             payload = json.loads(request.content)
             if not self.echo_filters:
                 payload.pop("filters", None)
+            elif self.wrap_filters:
+                # The shape Buttondown answers a flat group with: that group
+                # alone inside an outer one that holds no rule.
+                wrapper = {"filters": [], "groups": [payload["filters"]], "predicate": "and"}
+                payload["filters"] = wrapper
             email = {
                 **payload,
                 "id": "em_new",

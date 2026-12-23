@@ -28844,3 +28844,336 @@ freeze commit is recorded here.
     select(.key | startswith("merits@")) | [.key, .value.paired.events,
     .value.paired.merits_cuts]' metrics/leaderboard.json` prints each merits
     block's paired event count and its lines.
+
+- **`proc-v31`, the predict prompt says the CourtListener server is
+  connected and asks a cell to check its reasoning for an authority it has
+  not read, and the web search sidecar's library moves; recorded
+  2026-12-22.** Registered pending under the merge-stamped rule, so its
+  counting instant, its six bless moments and the six window edges it moves
+  (three closes, three opens) are the carrying merge's committer time. No
+  committed prediction or grading is re-stamped, no window is revoked, and
+  no scored value is recomputed.
+
+  **Why.** `uv run fedcourts tool-reach --days 14` at `origin/main`
+  `6efc27ea1` (run ids 2026-12-09 to 2026-12-22, every cell under `proc-v26`
+  or a later label) counted a CourtListener call in 4 of 52
+  `claude-baseline` cells, against 52 of 52 for `codex-baseline` and 52 of
+  52 for `gemini-baseline` on the same prompt. Over the 14 days before, the
+  counts were 0, 67 and 93 of 97. The 52 cells are the same at
+  `origin/main` `f5b2530e8`, where the counts below were read: no retrieval
+  log differs between the two commits. By moment, the four calls fall in
+  the 20 cells of the motion and merits moments (`motion-disposition` 1 of
+  8, `order-judgment` 1 of 8, `argument-judgment` 1 of 2, `brief-judgment`
+  1 of 2) and none in the 32 petition-stage cells (`petition-disposition`
+  22, `petition-arrival-disposition` 4, `brief-sg-disposition` 4,
+  `order-call-for-response-disposition` 2). By label, they are 2 of 15
+  under `proc-v26`, 1 of 18 under `proc-v27`, 0 of 10 under `proc-v28`, 0
+  of 1 under `proc-v29` and 1 of 8 under `proc-v30`. All 52 `claude-baseline`
+  `retrieval.md` files of that window name the server, 48 to say no call
+  was made, and none reports it missing or failing; the four cells that
+  called it got answers. So the cells know the server is there and choose
+  not to use it. The maintainer chose on 2026-12-22 to try a somewhat
+  stronger wording, on the terms that the prompt makes it apparent the
+  server can be reached and that not calling it stays the model's choice.
+
+  **What changes.**
+  - *The retrieval paragraph of `.github/prompts/predict.md`.* After the
+    sentence that the server's tools are in the tool list it now says: "It
+    is connected and ready in this cell: a call needs no set-up and no
+    credential from you, so take it to be working unless its tools are
+    missing from your tool list or a call of your own errors (the fallback
+    for both is below)." After the sentence that a forecast resting on an opinion or a
+    lower-court record should rest on a reading of it, it now says: "So
+    before you settle your number, look through your reasoning for a
+    precedent, a decision below or a claimed split it leans on that you
+    have not read, and read it there. Whether to call is your judgment, and
+    a cell whose record answers every such question needs no call; where
+    you make none, say in `retrieval.md`, in a line, why none was needed or
+    why none could be made." The `retrieval.md` item under *Outputs* asks
+    for the same line, and `docs/predicted-artifacts.md` records it. No call is
+    required of a cell. The replay and forward rules, the no-REST-fallback
+    rule and the retrieval budget are not edited, and neither are the trial
+    prompts or the evaluate prompt.
+  - *The pinned library.* `fastmcp==4.2.7` becomes `fastmcp==4.2.9` in the
+    lockfile's `sidecar` group and in the `websearch` entry of
+    `config/predictors.yaml` and `config/evaluators.yaml`. The server's code
+    and its one tool are unchanged. The 4.2.9 release notes, as the
+    dependency update that proposed the move quoted them, describe security
+    fixes and one change that reaches this server: a server started with
+    `run()` on a loopback address now answers `421` to a request whose
+    `Host` or `Origin` names another host. The sidecar is started that way
+    on `127.0.0.1`, and the cell configs `mcp-config --sidecar` writes name
+    it at `http://127.0.0.1:8379/mcp`. Run on 2026-12-22 on the branch with
+    no search key, `fedcourts mcp-serve --server websearch --unbounded`
+    answered `/health` at `127.0.0.1` and at `localhost`, answered `421`
+    to a `Host` of another name, and passed `fedcourts
+    mcp-integration-check --server websearch` on `initialize` (server
+    version 4.2.9), `tools/list` and the manifest comparison. A search
+    through it has not been made and is owed to the promotion gate's
+    `mcp-sidecar` and engine smoke legs. On 2026-12-09 the maintainer chose
+    to carry the move to 4.2.7 in the next label that moved the SCOTUS
+    digests rather than in a label of its own; this entry applies the same
+    routing to 4.2.9 as a proposal, and the maintainer's review of the
+    carrying pull request is the decision on it.
+
+  **The registration.** `uv run fedcourts register-process --label
+  proc-v31` was run on 2026-12-22 over `staging` at `b5b4dd4dc` with the
+  branch's edits, with `proc-v30` stamped. Six digests move: the three
+  predictors' for the prompt and the pin, the three judges' for the pin
+  alone.
+
+  | Predictor | Closes at this label's instant | Opens |
+  | --- | --- | --- |
+  | `claude-baseline` | `proc-v30`, `sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14` | `sha256:fc9624d5200b7e781fce6813faa7905fd0c1c92d47dfff1e744b2a2afcb545e4` |
+  | `codex-baseline` | `proc-v30`, `sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0` | `sha256:738e95ec4584a818ebe8b3b3fe4ed15b21267683a2517c87d5c037100448cdcc` |
+  | `gemini-baseline` | `proc-v30`, `sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963` | `sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0` |
+
+  | Judge | Blessed under `proc-v28` | Blessed under this label |
+  | --- | --- | --- |
+  | `claude-judge` | `sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6` | `sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c` |
+  | `codex-judge` | `sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305` | `sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e` |
+  | `gemini-judge` | `sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031` | `sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42` |
+
+  The AI-watchlist slice's rows are not touched. Earlier windows keep the
+  closes earlier labels gave them, and the registry holds 68 windows where
+  it held 65, four of them the `ai-watchlist` slice's.
+
+  **What was made under the retiring digests.** At `origin/main`
+  `f5b2530e8` (`2026-12-22T21:07:55Z`), 8 committed `prediction.json` files under
+  `data/cases`, one a cell, name each of the three `proc-v30` predictor
+  digests, and 45,
+  45 and 48 name the `claude-judge`, `codex-judge` and `gemini-judge`
+  digests blessed under `proc-v28`. Cells made under the three predictor
+  digests between that read and this label's instant count in the windows
+  that close here, which will be short ones: a figure from a `proc-v30`
+  window says how few cells it holds.
+
+  **Step 0.** At the same commit, the count of committed files under
+  `data/cases` naming `sha256:<digest>` is **0** for each of the six new
+  digests, and **6242** files there carry a `process_version` stamp.
+
+  **What the close owes.** `uv run fedcourts successor-disclosures --closed
+  proc-v30 --successor proc-v31` is run once the carrying merge has stamped
+  the registry, and a dated follow-up entry quotes it before any figure from
+  a window closing here is quoted outside the committed board.
+
+  **What it costs.** CourtListener calls are not billed. They draw on the
+  account's rate limits, which the other two predictors' cells already draw
+  on at no less than the rate this change invites from the third.
+
+  **No harness boundary is registered:** the label is the boundary.
+
+  **Unchanged.** The models, the tool manifest but for the library's
+  version, the evaluate prompt, the claim sets, the salience scorer, every
+  moment's trigger and membership, and the statpack.
+
+  **Pre-registered.** The one expectation is about tool use, not skill:
+  the share of `claude-baseline` cells that call the CourtListener server
+  may rise. No direction of skill movement is predicted for any predictor
+  at any stage, and a rise in calls is not evidence of a better forecast.
+  The tool-reach counts above are of calls, not of scored outcomes. They
+  include the 8 `proc-v30` cells, which sit in the windows closing here
+  (1 of the 8 called); no scored figure from a closing window informed the
+  edit. All three predictors read the edited paragraph and the other two
+  already call in every cell, so the comparison is before and after with
+  no control: a movement in a `proc-v31` window is not Claude's alone to
+  explain, and the wording and the library move land in one label, so it
+  is not split between them. An event open
+  at the instant keeps the forecast it has: the closing windows are not
+  revoked, nothing is re-owed and no re-prediction is declared, so the
+  `proc-v31` windows hold the events earlier windows did not reach and
+  later moments of events they did, a selected population. A figure pooled
+  across the instant names it.
+
+  **The runnable effect check once it is live:**
+  - on `main`, `uv run python -c "from fedcourtsai.process_version import
+    CURRENT_PROCESS_LABEL as L; print(L)"` prints `proc-v31`, and `uv run
+    fedcourts process-digest --all` prints the six digests in the tables
+    above;
+  - on the first predict run's collect PR after the merge, each baseline
+    predictor's `retrieval_log.json` lists `websearch=fastmcp==4.2.9` in
+    `mcp_servers`;
+  - on `main`, once 14 run-id days have passed that all fall after the
+    carrying merge's day, `uv run fedcourts tool-reach --days 14` with
+    `--as-of` set to the last of them, so that every counted cell carries
+    the `proc-v31` stamp: quote the `courtlistener` count over cells for
+    the three baseline predictors, and for `claude-baseline` quote it split
+    into petition-stage moments and the others, beside the 0 of 32 and 4
+    of 20 read here. The reading, in this order: under 30
+    `claude-baseline` cells is thin, says nothing either way, and is read
+    again a week later over the longer window; with 30 or more, a share
+    above 2 of 15 (the highest share under any one label above) in the
+    whole window, or a call in any petition-stage cell, is a rise
+    consistent with the wording, and is not attributed to it, since
+    nothing here separates it from the mix of moments or from spread
+    between labels; anything else says the wording did not move it, and is
+    reported as the model's choice with no further wording owed. Over the
+    same cells, count the `claude-baseline` `retrieval.md` files with no
+    CourtListener call that give the line saying why: that line is the
+    cell's own account, not evidence that it checked.
+- **A city and ZIP code ending the line below a withheld address are
+  withheld, and an email address is read with its `@` lost; recorded
+  2026-12-23.** A **provisioning** change with a harness boundary, recorded
+  ahead of the promotion that carries it.
+
+  **Why.** A predictor flagged, in predict runs `20261222T141735Z` and
+  `20261223T030800Z`, two staged applications on self-represented dockets
+  that kept a contact detail. Read from the content store: the application
+  of `scotus/9526000890` closes on a service list set in two columns that the
+  text layer reads across, so the line below the filer's withheld street
+  opens on the other column's words and ends on the filer's city, state and
+  ZIP code, which no city-line reading took (its manifest row read
+  `contact_residuals: 1`); and the application of `scotus/9526000895`
+  reproduces a brief whose caption sets the filer's email on a line of its
+  own under three withheld lines, read by the scan as one word with its `@`
+  and its dot lost, which no shape read and no residual shape counted.
+
+  **What changes**, in `pipeline/documents.py` (`scrub_contact_details`):
+  - **A city, a state and a ZIP code ending the line below a line holding a
+    withheld street address or box are withheld behind other text on that
+    line**, from the city to the ZIP code, directly below or past the one or
+    two blank lines of a double-spaced block. The state is a postal code,
+    initials or a name; the city is the words set directly before it, four
+    at most and the first capitalised. A city, a state and a ZIP code set
+    earlier on such a line are withheld as a span of their own, a state and
+    a ZIP code left earlier on it behind a city that reading does not take
+    are withheld on their own, and a unit that is all the line holds before
+    the city goes with it. A line that goes on in words past its last ZIP
+    code is left whole and counted as before.
+  - **An address set hard against a mail provider's domain with no `@` is
+    withheld anywhere in the text**: one of a closed list of fourteen
+    providers, `com` or `net`, the dot kept, dropped or read as a comma,
+    behind a run of two to sixty-four address characters that does not end
+    on a dot or sit behind an `@` or a slash.
+  - **One word alone on its line ending on `com`, `net` or `org` is withheld
+    under a line withheld whole**, past no more than four lines that are
+    blank or hold up to three marks: nine or more address characters with a
+    dot before the label, or twelve or more, or holding a digit, and not
+    opening on `www` or a URL's scheme. The line above holds nothing but
+    withheld details, blanks and commas, behind at most a contact label.
+  - **The residual detector is unchanged.**
+  - **Not withheld**: an address with its `@` lost that is neither on a
+    listed provider's domain nor alone on its line under a withheld one; a
+    city and ZIP code ending a line where the state is two capitals that
+    are no postal code or the line goes on in words; what stands before a
+    city withheld at the end of its line.
+  - **Withheld beyond a filer's own details**: up to three words of the
+    other column's set directly before a line-ending city with no comma
+    between; a city and ZIP code ending the line below a sentence that names
+    a street address; a firm's or a court's web address set as one word
+    under a withheld block; a word of prose ending on a provider's name and
+    `com` or `net`.
+
+  No prompt byte and no field a digest reads moves: `uv run fedcourts
+  process-digest --all` prints `proc-v31` with the Court's six digests and
+  `ai-watchlist-v2` with the six trial digests, byte for byte the same with
+  and without the change.
+
+  **The executed check.** Both dockets, read from the production content
+  store on 2026-12-23 (each one's latest live snapshot and its stored
+  documents), through `unrepresented_sides`, `party_contact_values` and the
+  scrub as `provision.staged_scrub` calls it. The application of
+  `scotus/9526000890` (fetched 2026-12-22): at the parent the scrub
+  withholds 14 spans and reports 1 residual; at this change it withholds 15
+  and reports 0, and the one line that differs is the line below the
+  filer's street in the closing service list. The application of
+  `scotus/9526000895` (fetched 2026-12-23): 72 spans and 0 residuals at the
+  parent, 73 and 0 here, and the one line that differs is the one-word line
+  under the embedded brief's caption block.
+
+  **The population**, over `main`'s corpus pointer (blob
+  `8366629a551ffad216961abae6457ad2bfb3cdc415a195dcc2dafac03cd12d85`, newest
+  pull 2026-12-23, newest snapshot row the index itself stores 2026-07-13)
+  with `scripts/checks/contact_scrub_residual_census.py --base` the parent:
+  of the 60,476 live-slice SCOTUS rows, 10,323 dockets are read as
+  self-represented and 24,552 of their documents are shape-scrubbed, each
+  shape-scrubbed at the parent too. The scrubbed text differs from the
+  parent's on 253 of them, across 325 lines, with 368 more spans
+  across 251 documents and none fewer. None of the 863
+  documents scrubbed by the value pass alone differs. By the parent's own
+  detector on the parent's scrub 993 documents are recorded
+  `contact_scrubbed: false`; at this change 898 are, with 95
+  moving from `false` to `true` and none the other way: each was flagged on
+  a postal code the scrub now withholds.
+
+  **What was read beside the census**, in the session that ran it, from
+  each of the 325 lines that differ; the committed script reports none
+  of these. 263 lines on 209 documents lose a city, state and ZIP
+  code: service lists read across two columns, addresses that wrap with a
+  suite or a box number before the city, and form lines that label the
+  city. 62 lines on 49 documents lose a word: 24 are an
+  address on a listed provider's domain with its `@` read as a letter or
+  dropped, and 38 are a one-word line under a withheld line, of which about
+  22 are an email address with its sign lost and about 16 a firm's, a
+  reporter's or a court's web address. No line read is legal prose. On the
+  95 documents that move to `true`, what stays before the withheld
+  city on the line was read in masked shape (letters and digits replaced):
+  nothing or blanks on about half, a pleading's line number or a wrapped
+  suite or box number on about a fifth, and on the rest a name, an office
+  or a scan's marks from the other column; a wrapped suite or box number
+  left with no street beside it is the one contact fragment among them, and
+  the detector does not count it.
+
+  **What is in-sample.** The three readings were set from the two flagged
+  filings and from two exploratory passes over the same population, which
+  is where the provider list, the word's length floors and the choice to
+  stop the city's span at the ZIP code come from; the reviewers' synthetic
+  cases then added the state-and-ZIP reading, the contact label and the
+  colon. The figures above are from one run after the last of those. No
+  held-out population exists for this change.
+
+  **A harness boundary under the 2026-10-11 pooled rule.** The change moves
+  what a predict cell reads under unchanged digests, so it is composition and
+  not a cut: the pooled default and the paired figure keep both sides and list
+  each engine's `n` before and after.
+  - **The registry row** is `scrub-line-end-city-signless-email`: every
+    predictor, reach `self-represented dockets`, not gradual, since
+    provisioning reads the stored documents and the next cell provisioned on
+    an affected docket reads the change. It is registered **pending** in the
+    change's own PR (`fedcourts register-boundary`), under the 2026-10-14
+    merge-stamping declaration. Its `merge` and `at` stay null until the
+    promotion merge that carries it to `main` stamps them
+    (`promotion-record`); until then it is left out of
+    `process_version.HARNESS_BOUNDARIES`, so no cell has a side of it.
+  - **The side test** is the registered one: a stamped cell is after the
+    change if the carrying merge is an ancestor of, or equal to, its
+    `process_version.pipeline_sha`; a cell with no `pipeline_sha` is on
+    neither side, and its number is listed.
+  - **Evaluate cells are dated by this entry, not partitioned**: the boundary
+    registry splits predictor cells only, and an evaluate cell provisioned
+    after the carrying merge reads the narrower text under the same evaluator
+    digests.
+
+  **What a post-change cell reads.** A predict or evaluate cell provisioned
+  on a self-represented docket after the carrying merge reads the wider
+  withholding, and the case-summary lane's staging reads the same text from
+  then on; cells already run stay as they are, and nothing is written to the
+  corpus.
+
+  **What does not move.** No base rate re-prices, no membership rule moves
+  and no scored figure moves. No skill movement is predicted, and a movement
+  in **either** direction across this boundary may not be read as a model
+  effect.
+
+  **The amendment debt.** It is unchanged. This entry adds no new token.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_documents.py -k "ending_the_line or signless
+    or one_word_line"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is pulled, `uv run fedcourts provision-snapshot --court
+    scotus --docket 9526000890 --event evt-motion-disposition` writes
+    `application.txt` with `contact_replacements: 15` and
+    `contact_residuals: 0` on its manifest row; and the same command on
+    docket `9526000895` writes `application.txt` with
+    `contact_replacements: 73` and `contact_residuals: 0`, and no line of
+    that file under a line holding only the placeholder is one word ending
+    on `com`;
+  - on `main` once the promotion has merged, `uv run python -c "from
+    fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
+    print('scrub-line-end-city-signless-email' in {b.name for b in H})"`
+    prints `True`.

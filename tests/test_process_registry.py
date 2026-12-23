@@ -64,15 +64,14 @@ _V27 = datetime(2026, 12, 10, 23, 42, 0, tzinfo=UTC)
 _V28 = datetime(2026, 12, 15, 22, 41, 10, tzinfo=UTC)
 _AI_WATCHLIST_V2 = datetime(2026, 12, 17, 4, 39, 26, tzinfo=UTC)
 _V29 = datetime(2026, 12, 18, 23, 38, 29, tzinfo=UTC)
+_V30 = datetime(2026, 12, 20, 4, 40, 32, tzinfo=UTC)
 _CODEX_AND_GEMINI = frozenset({"codex-baseline", "gemini-baseline"})
 
-# proc-v30 replaces proc-v29's three SCOTUS predictor blessings with its own
-# pending three, which bless nothing until the carrying merge stamps them, so
-# the carried map holds the SCOTUS docket's three judges and the slice's six.
+# proc-v31 replaces all six SCOTUS blessings (proc-v30's three predictors and
+# the three judges carried from proc-v28) with its own pending six, which bless
+# nothing until the carrying merge stamps them, so the carried map holds the
+# slice's six alone.
 GOLDEN_DIGESTS: dict[str, datetime] = {
-    "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6": _V28,
-    "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305": _V28,
-    "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031": _V28,
     "sha256:2f02233129d28e4a4ef84ee669a3f282dd65745fbfb84724e20143654c356595": _AI_WATCHLIST_V1,
     "sha256:252637923098f82a0f12c6bb04e87f5ea97555ce32d016118a5fe0d63d03d192": _AI_WATCHLIST_V2,
     "sha256:18ea23c9c65685cb5a21d3203997aa1ac1f9448956b9f2afbd684841d7e4a2f6": _AI_WATCHLIST_V1,
@@ -497,18 +496,39 @@ GOLDEN_WINDOWS = (
         digest="sha256:f785c3dd98ac5459a8ded246f97889c9f4ef12d7147ae4b0ab67c9de830ad251",
         predictor_id="claude-baseline",
         opens=_V29,
+        closes=_V30,
     ),
     CountingWindow(
         label="proc-v29",
         digest="sha256:1756dad72ce8b1f7f50ca183278f10a1c29afecb9a10bee2f7317ea1e2e6db07",
         predictor_id="codex-baseline",
         opens=_V29,
+        closes=_V30,
     ),
     CountingWindow(
         label="proc-v29",
         digest="sha256:3d930cd5814f5cda548674120eba85954a71d78b45ccf66ede2dee24b50b1601",
         predictor_id="gemini-baseline",
         opens=_V29,
+        closes=_V30,
+    ),
+    CountingWindow(
+        label="proc-v30",
+        digest="sha256:2a09eb72fbe823d651265b824a2d17a676ece818fac72dc606f0bca3d6af4b14",
+        predictor_id="claude-baseline",
+        opens=_V30,
+    ),
+    CountingWindow(
+        label="proc-v30",
+        digest="sha256:8bf59c902b4540e65f79d028a59eb91d39015a02b597ca6e4df0d257a3b8f8c0",
+        predictor_id="codex-baseline",
+        opens=_V30,
+    ),
+    CountingWindow(
+        label="proc-v30",
+        digest="sha256:b1805712edc5894481a9adaca43f7159b8e112355ce654ffeaead5d73827b963",
+        predictor_id="gemini-baseline",
+        opens=_V30,
     ),
 )
 
@@ -614,6 +634,9 @@ GOLDEN_BLESSING_LABELS = {
     "sha256:b1f1f9e7245150c16b03ee71cde97cda2b3a886c34d05d7d8226d5b4a43eacb9": ("ai-watchlist-v2",),
     "sha256:0499bed8e94cd689ad7b0372fd480a995fe5cacfe10c26c1bd8cc7001db78077": ("ai-watchlist-v2",),
     "sha256:83cd084deac2b9b3ecd0cc179c0085710bc58a06e5426fd3f3b82cecd44c0dd3": ("ai-watchlist-v2",),
+    "sha256:e99089a40bdaefec535ded10dc11d22993cf98e8a3d8045274f16bc5c942b55c": ("proc-v31",),
+    "sha256:619fcb221047c6b25ba5361720d8d40260f657a7f412ce0662f8cbfe51efb72e": ("proc-v31",),
+    "sha256:8a30d52b9a590f88dadf7e42c8255f658eff720c3ee6fa871fec8e612dbcec42": ("proc-v31",),
 }
 
 _SCRUB_0921 = "a2f84f2eedb4e3b3dcc222522a55b8a93ae1eff0"
@@ -817,6 +840,7 @@ _GOLDEN_MERGES = frozenset(
         "bcff317208bb333c2cfa9502084d5ccbe2da392a",
         "5638148c74478a48953c3263ebae07db01b7c010",
         "faaf6b93ccc84cc6e2659ba909473d6528b20f4e",
+        "cf78c31c4d7416b9adac14cf633575d0a8384b2d",
     }
 )
 
@@ -850,9 +874,9 @@ def test_the_bless_map_reproduces_its_golden_values_in_order() -> None:
 
 
 def test_the_counting_instant_reproduces_its_golden_value() -> None:
-    assert counting_instant(_as_the_goldens_know_it()) == _V29
+    assert counting_instant(_as_the_goldens_know_it()) == _V30
     assert FROZEN_SINCE is not None and FROZEN_SINCE.tzinfo is UTC
-    assert FROZEN_SINCE >= _V29
+    assert FROZEN_SINCE >= _V30
 
 
 def test_the_counting_windows_reproduce_their_golden_values_in_order() -> None:
