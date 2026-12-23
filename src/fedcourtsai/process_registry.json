@@ -207,8 +207,8 @@
     {
       "label": "proc-v31",
       "since": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     }
@@ -220,8 +220,8 @@
       "actor_id": "claude-baseline",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -231,8 +231,8 @@
       "actor_id": "codex-baseline",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -242,8 +242,8 @@
       "actor_id": "gemini-baseline",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -253,8 +253,8 @@
       "actor_id": "claude-judge",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -264,8 +264,8 @@
       "actor_id": "codex-judge",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -275,8 +275,8 @@
       "actor_id": "gemini-judge",
       "label": "proc-v31",
       "blessed": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       }
     },
@@ -1338,8 +1338,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "revoked_at": null
@@ -1354,8 +1354,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "revoked_at": null
@@ -1370,8 +1370,8 @@
         "source": "merge"
       },
       "closes": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "revoked_at": null
@@ -1381,8 +1381,8 @@
       "digest": "sha256:fc9624d5200b7e781fce6813faa7905fd0c1c92d47dfff1e744b2a2afcb545e4",
       "predictor_id": "claude-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "closes": null,
@@ -1393,8 +1393,8 @@
       "digest": "sha256:738e95ec4584a818ebe8b3b3fe4ed15b21267683a2517c87d5c037100448cdcc",
       "predictor_id": "codex-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "closes": null,
@@ -1405,8 +1405,8 @@
       "digest": "sha256:d35f63ecb00d66bed2bac3ad7c5d531a17cbdbc3ffce07c2463cff8b685b66d0",
       "predictor_id": "gemini-baseline",
       "opens": {
-        "at": null,
-        "merge": null,
+        "at": "2026-12-23T22:41:44Z",
+        "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
         "source": "merge"
       },
       "closes": null,
@@ -2196,8 +2196,8 @@
     },
     {
       "name": "scrub-line-end-city-signless-email",
-      "merge": null,
-      "at": null,
+      "merge": "c108ba16eb58cc3b577db09838e847fca63155d8",
+      "at": "2026-12-23T22:41:44Z",
       "predictors": null,
       "reach": "self-represented dockets",
       "gradual": false
