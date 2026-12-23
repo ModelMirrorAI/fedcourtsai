@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000895",
+  "run_id": "20261223T030800Z",
+  "role": "predictor",
+  "actor_id": "codex-baseline",
+  "flags": [
+    {
+      "event_id": "evt-motion-disposition",
+      "category": "data-quality",
+      "severity": "info",
+      "message": "The OCR text in application.txt appears to retain a garbled contact fragment in the self-represented applicant's contact block on the opening page of Appendix V despite zero reported residuals. Consider checking the scrub of embedded filings. No contact details were used or reproduced."
+    }
+  ]
+}
