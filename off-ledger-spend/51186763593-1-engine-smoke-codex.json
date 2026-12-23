@@ -1,0 +1,28 @@
+{
+  "conclusion": "success",
+  "environment": "staging",
+  "estimated_cost_usd": 0.42521440000000005,
+  "lane": "engine-smoke",
+  "leg": "engine-smoke-codex",
+  "lines": [
+    {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 230816,
+      "engine": "codex",
+      "estimated_cost_usd": 0.42521440000000005,
+      "input_tokens": 32176,
+      "model": "gpt-6.3-astra",
+      "output_tokens": 1887,
+      "priced_as": null,
+      "records": null,
+      "source": "codex-sessions"
+    }
+  ],
+  "recorded_at": "2026-12-22T22:32:53.093621Z",
+  "ref": "promote/2026-12-22",
+  "run_attempt": 1,
+  "run_id": "51186763593",
+  "schema_version": "1.0",
+  "selection": "gate",
+  "workflow": "integration-test"
+}
