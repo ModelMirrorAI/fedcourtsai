@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import httpx
 import pytest
@@ -14,6 +15,7 @@ from fedcourtsai.buttondown import (
     NO_ARCHIVE,
     ButtondownError,
     post_draft_for_tags,
+    same_audience,
     tags_filter,
     targets_exactly,
 )
@@ -133,6 +135,25 @@ def test_the_audience_is_any_of_the_tags_and_the_echo_must_be_exactly_that() -> 
     assert not targets_exactly({"filters": nested}, IDS)
     assert not targets_exactly({}, IDS)
     assert not targets_exactly({"filters": tags_filter([])}, [])
+
+
+def _wrapped(group: dict[str, Any]) -> dict[str, Any]:
+    """A group as Buttondown echoes it: alone inside an outer group with no rule."""
+    return {"filters": [], "groups": [group], "predicate": "and"}
+
+
+def test_a_wrapper_around_the_group_reads_as_the_group() -> None:
+    assert targets_exactly({"filters": _wrapped(tags_filter(IDS))}, IDS)
+    assert targets_exactly({"filters": _wrapped(_wrapped(tags_filter(IDS)))}, IDS)
+    assert not targets_exactly({"filters": _wrapped(tags_filter(IDS[:2]))}, IDS)
+    assert not targets_exactly({"filters": _wrapped({**tags_filter(IDS), "predicate": "and"})}, IDS)
+    beside_a_rule = {**_wrapped(tags_filter(IDS)), "filters": [tags_filter(IDS[:1])["filters"][0]]}
+    assert not targets_exactly({"filters": beside_a_rule}, IDS)
+    two_groups = {"filters": [], "groups": [tags_filter(IDS), tags_filter(IDS)], "predicate": "and"}
+    assert not targets_exactly({"filters": two_groups}, IDS)
+    assert same_audience({"filters": _wrapped(tags_filter(IDS))}, tags_filter(IDS))
+    assert not same_audience({"filters": _wrapped(tags_filter(IDS[:2]))}, tags_filter(IDS))
+    assert not same_audience({"filters": _wrapped({"filters": [], "groups": []})}, tags_filter(IDS))
 
 
 def test_the_draft_for_a_set_of_tags_is_one_unarchived_draft() -> None:

@@ -256,15 +256,31 @@ def tags_filter(tags: Sequence[str]) -> dict[str, Any]:
     }
 
 
+def _unwrapped(group: object) -> object:
+    """A filter group with any wrapper around it taken off.
+
+    Buttondown echoes a flat group inside an outer one that holds no rule and
+    that group alone. Such a wrapper selects exactly what the group inside it
+    selects, whatever its predicate, so the two read as one audience.
+    """
+    while isinstance(group, Mapping):
+        nested = group.get("groups")
+        if group.get("filters") or not isinstance(nested, list) or len(nested) != 1:
+            break
+        group = nested[0]
+    return group
+
+
 def targets_exactly(email: Mapping[str, Any], tags: Sequence[str]) -> bool:
     """Whether an email's echoed filters are exactly "carries any of ``tags``".
 
     Stricter than :func:`targets`: one flat group whose rules are the tag rules
     for ``tags`` and no other, with no nested group, joined by "or" when there
-    is more than one. A rule Buttondown dropped would narrow the audience, an
-    added one or an "and" would change it, and either fails here.
+    is more than one. A wrapper that holds that group alone is read as the
+    group. A rule Buttondown dropped would narrow the audience, an added one or
+    an "and" would change it, and either fails here.
     """
-    group = email.get("filters")
+    group = _unwrapped(email.get("filters"))
     if not isinstance(group, Mapping) or not tags:
         return False
     rules = group.get("filters")
@@ -308,9 +324,11 @@ def _canonical(group: object) -> tuple[Any, ...] | None:
     group, every rule names a field and an operator, and every rule but an
     emptiness test names a value: a group or rule that tests nothing would
     address the whole list, and every group names "and" or "or". The order of
-    rules and groups is dropped, and a group with a single member compares
-    equal under either predicate, since it decides nothing there.
+    rules and groups is dropped, a group with a single member compares equal
+    under either predicate, since it decides nothing there, and a group that
+    holds one group and no rule compares as that group.
     """
+    group = _unwrapped(group)
     if not isinstance(group, Mapping):
         return None
     rules = group.get("filters") or []
