@@ -166,8 +166,8 @@ opinion in a decided case — its order in the document, kind, author, joiners
 and length — for the opinion-authorship and opinion-length figures a Term's
 statistics count per opinion rather than per case. It is held corpus-side and
 read by nothing a predict cell sees. An evaluate cell is given each decision's
-writings, and the opinion of the Court among them fills its majority slot
-(`provision-opinion --writings`). Its
+writings (`provision-opinion --writings`), and the opinion of the Court among
+them fills its majority slot. Its
 apply runs as run-repair's `opinion-record` pass over OT2018–OT2025, and as a
 standing sweep on run-seed's daily window over the current and previous Term,
 each fetching in a job that holds no credential

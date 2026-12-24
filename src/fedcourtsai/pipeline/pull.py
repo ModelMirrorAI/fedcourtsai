@@ -794,12 +794,7 @@ def derive_evaluate_backlog(
             cert_granted=row.date_cert_granted is not None,
             court_opinion_stored=merits_owed
             and not row.has_opinion
-            and has_court_opinion(
-                conn,
-                case_id=row.case_id,
-                docket_number=row.docket_number,
-                decided=row.merits_decided,
-            ),
+            and _court_opinion_stored(conn, row),
         )
         if any(
             opinion_hold(data_root, court, docket, event_id, has_opinion=presence, today=day)
@@ -809,6 +804,24 @@ def derive_evaluate_backlog(
             counted += 1
 
     return EvaluateBacklog(entries=tuple(entries), day=day)
+
+
+def _court_opinion_stored(conn: corpus.ReadConnection, row: corpus.CorpusRow) -> bool:
+    """Whether the per-opinion record stores the Court's opinion deciding ``row``'s case.
+
+    A read that fails answers False, so the case is held as one with no body
+    yet rather than taking the derivation down: the hold is a deferral, and it
+    ends on its release day whatever this read did.
+    """
+    try:
+        return has_court_opinion(
+            conn,
+            case_id=row.case_id,
+            docket_number=row.docket_number,
+            decided=row.merits_decided,
+        )
+    except Exception:  # broad by design: one unreadable table must not stop the deriver
+        return False
 
 
 def evaluate_backlog(

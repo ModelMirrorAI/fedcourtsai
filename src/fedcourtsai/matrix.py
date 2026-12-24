@@ -1210,8 +1210,8 @@ class OpinionHold:
         """The plan's reason string: what is awaited, and when the wait ends."""
         return (
             "held: awaiting opinion — the merits event resolved "
-            + f"{self.resolved_at.isoformat()} and the corpus row carries no opinion "
-            + "body yet, so a grading now would mask every semantic claim on "
+            + f"{self.resolved_at.isoformat()} and the corpus holds no majority opinion "
+            + "body for its case yet, so a grading now would mask every semantic claim on "
             + f"not-ingested; graded from {self.release_on.isoformat()} with or without one"
         )
 

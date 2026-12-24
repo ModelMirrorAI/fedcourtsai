@@ -2024,8 +2024,9 @@ def _case_text_rows(
             "WHERE o.position = 1 AND t.object_key IS NOT NULL "
             "ORDER BY o.decided, o.term, o.listing_number"
         ).fetchall()
-    except sqlite3.OperationalError as exc:
-        if "no such table" not in str(exc):
+    except Exception as exc:
+        # sqlite3's OperationalError locally, the ranged backend's own error type remotely.
+        if "no such table" not in str(exc).lower():
             raise
         return []
     found: list[tuple[int, str, str, date, str, str]] = []
@@ -2033,9 +2034,12 @@ def _case_text_rows(
         printed = {corpus.normalize_docket_number(d) for d in json.loads(dockets or "[]")}
         if linked != case_id and (wanted is None or wanted not in printed):
             continue
-        found.append(
-            (int(term), str(number), str(kind), date.fromisoformat(decided), str(key), str(digest))
-        )
+        try:
+            decided_on = date.fromisoformat(str(decided))
+        except ValueError:
+            # A row whose date does not read names no decision a judgment date can pick.
+            continue
+        found.append((int(term), str(number), str(kind), decided_on, str(key), str(digest)))
     return found
 
 
@@ -2058,7 +2062,9 @@ def has_court_opinion(
     The row-level twin of :func:`court_opinion`, under the same rule and
     without reading an object: one stored decision of the case led by an
     opinion of the Court or a per curiam (:data:`COURT_OPINION_KINDS`), decided
-    on ``decided`` where the case's row dates its judgment.
+    on ``decided`` where the case's row dates its judgment. It answers from the
+    pointer rows, so it says the text is stored, not that the object will
+    read: an object that fails its digest is true here and absent there.
     """
     rows = _case_text_rows(conn, case_id, docket_number)
     leads = [(row[3], row) for row in rows if row[2] in COURT_OPINION_KINDS]
@@ -2074,8 +2080,9 @@ def court_opinion(
     a per curiam leads (:data:`COURT_OPINION_KINDS`) and that was decided on
     ``decided``, the date the case's row gives its merits judgment. Where the
     row carries no such date, a case with exactly one such decision has that
-    one. Anything else is ``None``: no decision led that way, or more than one
-    with nothing to tell them apart.
+    one, on the reading that a case the Court decided once has one opinion
+    deciding it. Anything else is ``None``: no decision led that way, or more
+    than one with nothing to tell them apart.
     """
     leads: list[tuple[date, tuple[StoredText, WritingText]]] = []
     for item in stored:

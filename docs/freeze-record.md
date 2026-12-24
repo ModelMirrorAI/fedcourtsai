@@ -29265,15 +29265,17 @@ freeze commit is recorded here.
   corpus row, and that pass refuses a docket that links more than one
   upstream cluster. This docket links three: one dated to the grant with no
   text, and two copies of the decision. Its row reads `has_opinion` false
-  with `merits_decided` 2026-12-09, on the corpus blob whose latest pull is
-  2026-12-24, read under `origin/main`'s pointer. The 14-day hold ran out
+  with `merits_decided` 2026-12-09 and a null `last_pulled` of its own, on
+  the corpus blob `corpus-info` reports as `latest pull 2026-12-24, latest
+  snapshot 2026-07-13`, read under `origin/main`'s pointer. The 14-day hold
+  ran out
   and released the event with the slot empty. The Court's own text of the
   decision had been in the per-opinion record since 2026-12-10 and was
   staged beside the empty slot, under `record/opinion/writings/OT2026-3/`.
   The refusal was set to recur: the sweep that reported this case read
   CourtListener on 2026-12-24 and found 4 of the 20 undecided dockets holding
   a committed `evt-argument-judgment` event already linking one cluster, so
-  each would link at least two once its decision posts.
+  each can link two or more once its decision posts.
 
   **What moved.** Two things, on one rule.
   - **The slot.** `provision-opinion` fills the majority slot from the
@@ -29287,8 +29289,12 @@ freeze commit is recorded here.
     rule and the writing. Only where the record stores no such writing does
     the slot take the linked body, as before. A decision a plurality
     announces has no opinion of the Court, so its slot is the linked body or
-    empty. Two stored decisions that the row's date does not tell apart fill
-    nothing.
+    empty, and so is the slot of a case with two stored decisions that the
+    row's date does not tell apart, or whose row dates the judgment to a day
+    no stored decision carries. Where the record's rows say the opinion is
+    stored and its object does not read, the command says so, and exits 3 if
+    nothing else filled the slot, which the evaluate step notes on the run
+    summary.
   - **The hold.** `evaluate-matrix` and the backlog deriver hold a decided
     merits event until either source has a body (`matrix.body_presence`), so
     the hold ends when the record stores the Court's opinion, which its daily
@@ -29304,17 +29310,38 @@ freeze commit is recorded here.
   opinion of the Court and every separate writing in one text. The Court's
   own writing is the opinion of the Court alone, cut by the per-opinion
   record's text rule (`scotus-opinion-text/2`), with the separate writings
-  in their own files beside it. For 25-459 the two upstream copies run
-  45,106 and 45,101 characters and the staged opinion of the Court 22,230.
+  in their own files beside it. For 25-459 the two upstream copies ran
+  45,106 and 45,101 characters when the sweep read CourtListener on
+  2026-12-24, and the staged opinion of the Court runs 22,230.
   So a semantic grade formed on the Court's writing has read the majority
   and not the syllabus, and a grade formed on a linked body has read both.
   Both declared claims are about what the majority says, which is what the
-  first now hands the judge exactly. The census does not record which source
-  a grading read; `opinion.json` does, on the runner, and is not committed.
-  From the carrying promotion a Supreme Court case decided by an opinion of
-  the Court or a per curiam reads the Court's writing whenever the record
-  holds it, so the two sources mix only across this boundary and on the
-  plurality cases.
+  first now hands the judge exactly. **Which source a grading read is not
+  recoverable from the ledger**: `opinion.json` names it on the runner and is
+  not committed. From the carrying promotion a grading reads the Court's
+  writing whenever the record holds it and its object reads at that moment,
+  and the linked body otherwise. So after the boundary a grading can still
+  have read a linked body on five routes: a decision a plurality announces;
+  a linked body that lands before the record's daily read, since the hold
+  ends on either source; a store read that fails, or an object that fails
+  its digest; a row whose `merits_decided` differs from the listing's date;
+  and a row with no date and two stored decisions. A census of semantic
+  grades therefore pools the two sources and cannot split them, and says so.
+
+  **How it is registered.** Under the rule for what the pipeline provisions
+  (`docs/process-version.md`): an information set that moves under an
+  unchanged digest, with nothing in the artifact to say so, is dated by a
+  freeze-record entry because the record is the only place the boundary can
+  exist. The blind-grading discipline's preferred route, a prompt sentence in
+  the same change so that the digest moves with it, is deferred as the
+  amendment debt below. Every grading before the boundary at this entry
+  carries a `proc-v30` judge digest (`935bf238…` claude-judge, `39c02530…`
+  codex-judge, `78a32575…` gemini-judge; `proc-v31` was carried at
+  `2026-12-23T22:41:44Z`, after they were made), so a census's `rubrics`
+  list separates them from every later grading, unless a merits grading
+  under a `proc-v31` judge digest lands before the carrying merge. Any that
+  does sits on the earlier side inside one rubric, and the last effect check
+  below counts them.
 
   **What did not move.** No digest input. The change touches no prompt
   template, neither `config/predictors.yaml` nor `config/evaluators.yaml`,
@@ -29325,10 +29352,27 @@ freeze commit is recorded here.
   reads anything new: `record/opinion/` is still written by this command or
   by nothing, and the predict provisioner still clears it. So this is not a
   harness boundary and no registry row is added. No membership rule moves
-  and no scored figure moves: a semantic grade enters no score, and the
-  mechanical claims, the Brier and the vote accuracy never read the slot.
-  The forecast document's grade already read every writing staged under
-  `writings/`, and still does.
+  and no scored figure moves at convergence: a semantic grade enters no
+  score, and the mechanical claims, the Brier and the vote accuracy never
+  read the slot. The forecast document's grade already read every writing
+  staged under `writings/`, and still does.
+
+  **What moves in a cut made near a decision.** The hold defers the whole
+  event, so the mechanical merits claims, the merits Brier and the vote
+  accuracy of a held event wait with its semantic grades, as the 2026-10-16
+  entry recorded. Who waits has changed. A decision with an opinion of the
+  Court or a per curiam is now graded once the record reads it, about a day
+  after it posts, where a docket linking several clusters waited the full 14
+  days. A row enrichment cannot walk now waits for the Court's opinion where
+  it was graded at once. What is held longest is now a decision a plurality
+  announces with no linked body, and a row whose judgment date matches no
+  stored decision. A plurality is a fractured Court by construction, so a
+  cut built inside 14 days of a decision selectively lacks cases whose vote
+  lines and authorship are the hard ones: that leans `mean_vote_accuracy`
+  and the `majority-author` claim upward inside the window, a direction and
+  not a size. The 2026-10-16 entry's reading still binds: quote a merits
+  figure only from a cut built 14 or more days after the last decision it
+  covers, or name the held events beside it.
 
   **The census at authoring.** On `origin/main` at `743124c6a429` the ledger
   holds 27 evaluations of a decided merits event, all of `scotus/73278510`:
@@ -29341,16 +29385,32 @@ freeze commit is recorded here.
   (`provision-opinion --court scotus --docket 73278510 --writings` over the
   ranged backend stages both, and `cmp` finds them equal), so those 6 rows
   read the text this entry registers by a route the prompt did not give
-  them. All 27 sit before the boundary. This entry re-grades none of them;
-  nothing re-grades an event unprompted, so they stay the gradings the census
-  counts until a later change, with its own entry, says otherwise. A census
-  that pools them with gradings made after the carrying promotion mixes "no
-  body was staged for a docket linking several clusters" into `not-ingested`,
-  and says so if it quotes that bucket.
+  them. All 27 sit before the boundary, under the `proc-v30` judge digests.
+  The semantic census reads one moment of a stage, `evt-order-judgment`, so
+  9 of the 27 are its inputs: `uv run fedcourts semantic-summary
+  --all-versions` prints, for `forward/all`, `9 block(s), 0 refused; 0
+  graded / 6 masked / 0 mask-disputed unit(s) over 3 cell(s) on 1 case(s);
+  masked on not-ingested 6`, and the default frozen scope prints `0
+  block(s)`. The 6 ordinal rows
+  are on `evt-brief-judgment` and are never census units. This entry
+  re-grades none of the 27; nothing re-grades an event unprompted, so they
+  stay as committed until a later change, with its own entry, says
+  otherwise. A census that pools the 6 masked units with gradings made after
+  the carrying promotion mixes "no body was staged for a docket linking
+  several clusters" into `not-ingested`, and says so if it quotes that
+  bucket. The census floor is 10 units and one case's first-moment cells
+  supply 6, so the second decided case can clear it with this case's masks
+  among its units.
 
-  The per-opinion record on the same blob stores the text of 496 decisions
-  led by an opinion of the Court or a per curiam, OT2018 through OT2026, and
-  8 led by a plurality. 37 Supreme Court rows carry `has_opinion`.
+  **Coverage on the same blob.** 637 Supreme Court rows carry
+  `merits_decided`. The record stores the Court's opinion for 451 of them
+  under the rule above, every one among the 613 dated on or after
+  2018-10-01, which is where the record's Terms begin. 33 of the 637 carry
+  `has_opinion`, and 453 have a body from one source or the other. The
+  record stores the text of 496 decisions led by an opinion of the Court or
+  a per curiam, OT2018 through OT2026, and 8 led by a plurality; 496 is a
+  ceiling on slot fills, since a fill also needs the case link and the
+  judgment date to match.
 
   **The amendment debt.** One token is added, owed to the next evaluator
   re-bless: the evaluate prompt says the slot is staged "only where the
@@ -29376,4 +29436,8 @@ freeze commit is recorded here.
     `writings/OT2026-3/01-opinion-of-the-court.txt`;
   - on the first evaluate round that grades a merits event decided after the
     promotion, the cell's job log shows the same line for its case, and its
-    committed `semantic_grades` rows are not all `not-ingested`.
+    committed `semantic_grades` rows are not all `not-ingested`;
+  - at the carrying merge's first parent, the count of committed evaluations
+    of a merits event whose `process_version.digest` is one of the three
+    `proc-v31` judge digests is stated beside this entry's placeholders when
+    they are filled: 0 means the `rubrics` list separates the two sides.

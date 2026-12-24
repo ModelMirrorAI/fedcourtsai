@@ -16,7 +16,7 @@ import pytest
 from fedcourtsai import casestore, corpus, voids
 from fedcourtsai.matrix import OPINION_HOLD_DAYS
 from fedcourtsai.paths import CasePaths
-from fedcourtsai.pipeline import opinion_record
+from fedcourtsai.pipeline import opinion_record, pull
 from fedcourtsai.pipeline.lineup import WritingKind
 from fedcourtsai.pipeline.pull import PullQueues, derive_evaluate_backlog, evaluate_backlog
 from fedcourtsai.registry import enabled_evaluators
@@ -644,6 +644,33 @@ def test_a_supreme_court_case_is_held_whatever_enrichment_can_reach(tmp_path: Pa
     # The Court's own opinion is stored: gradeable at once, with no enriched body.
     _store_court_opinion(db, "scotus/1", decided)
     assert _derive() == ("scotus/1",)
+
+
+def test_a_stored_opinion_read_that_fails_holds_the_case(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A fault reading the record leaves the case held as one with no body yet,
+    rather than taking the derivation down."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    data = tmp_path / "data"
+    decided = date(2026, 12, 9)
+    _resolved_event(db, "scotus", 1, MERITS_EVENT)
+    seed_prediction(data, "scotus", 1, MERITS_EVENT)
+    seed_merits_outcome(data, "scotus", 1, resolved_at=decided)
+    _resolved_event(db, "scotus", 2)
+    seed_prediction(data, "scotus", 2, "evt-petition-disposition")
+    _store_court_opinion(db, "scotus/1", decided)
+
+    def _refuse(*_args: object, **_kwargs: object) -> bool:
+        raise RuntimeError("unreadable")
+
+    monkeypatch.setattr(pull, "has_court_opinion", _refuse)
+    with corpus.connect_readonly(db) as conn:
+        backlog = derive_evaluate_backlog(
+            conn, data, EVALUATORS, cap=1, max_attempts=5, today=decided + timedelta(days=1)
+        )
+
+    assert backlog.case_ids == ("scotus/1", "scotus/2")
 
 
 def _store_court_opinion(db: Path, case_id: str, decided: date) -> None:

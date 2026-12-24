@@ -936,9 +936,10 @@ does not hold, and two readers need it: `query --full`, which hydrates each prio
 shaper so the CLI and the query service behave identically — the sidecar is the
 credentialed process, which is what lets a credential-free cell ask for a body
 at all — and `provision-opinion`, which stages one case's body into its
-`record/` slot. Both go through `corpus.opinion_body`, the single definition of
-which half of the estate holds the text, so provisioning and a `--full` query
-can never disagree about it. The hydration is gated on
+`record/` slot where the per-opinion record stores no opinion of the Court for
+it. Both go through `corpus.opinion_body`, the single definition of
+which half of the estate holds the text, so the two can never disagree about
+that body. The hydration is gated on
 `full` *and* on the row's retained `has_opinion` bit, so the default path never
 leaves the index and an opinion-less prior costs no store request. It degrades
 rather than fails: a case whose `case.json` was never mirrored, and a store that

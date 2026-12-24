@@ -13343,12 +13343,11 @@ def semantic_summary_command(
     null coefficient is not an agreement figure. Below either, nothing is
     written and the state is printed, naming which precondition failed.
 
-    So today it writes nothing and says so. The evaluate prompt asks a merits
-    grader for a block and the cell is handed its case's majority opinion
-    wherever the corpus holds one, but opinion coverage is a rounding error
-    against the granted slice and both declared claims require a majority
-    opinion, so essentially every unit is the availability mask and the census
-    carries no ordinal grades to publish.
+    So it writes nothing until both hold, and says so. The evaluate prompt asks
+    a merits grader for a block and the cell is handed its case's majority
+    opinion wherever the corpus holds one, the Court's own text first; both
+    declared claims require a majority opinion, so a unit graded with no staged
+    body is the availability mask.
     """
     if stratum not in get_args(Stratum):
         raise typer.BadParameter(
@@ -26860,7 +26859,11 @@ def provision_opinion(
 
     Exits **1** where the corpus holds no row for the case at all, which is a
     different fact from a case with no opinion — the first says the coordinates
-    are wrong, the second that this case has not been enriched yet.
+    are wrong, the second that the corpus holds no body for this case yet.
+    Exits **3** where the per-opinion record's rows say the Court's opinion is
+    stored, its object could not be read, and nothing else filled the slot:
+    the empty slot is then a fault, and the workflow step notes it on the run
+    summary rather than letting it pose as a case with no opinion.
     """
     settings = get_settings()
     db_path = corpus.corpus_db_path(settings.corpus_root)
@@ -26888,6 +26891,9 @@ def provision_opinion(
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         row = corpus.get_row(conn, case)
         stored = _read_writings(conn, case, row) if row is not None else []
+        recorded = row is not None and opinion_record.has_court_opinion(
+            conn, case_id=case, docket_number=row.docket_number, decided=row.merits_decided
+        )
         _echo_read_stats(conn)
     if row is None:
         typer.echo(f"No corpus row for {case} (corpus-pull the corpus first?)", err=True)
@@ -26900,7 +26906,18 @@ def provision_opinion(
     if court_opinion is not None:
         _stage_court_opinion(paths, court, docket, row, *court_opinion)
         return
+    if recorded:
+        # The pointer rows say the Court's opinion is stored and the object did
+        # not read. Said by name, and failed below where nothing else fills the
+        # slot: an empty slot here is a fault, not a case with no opinion.
+        typer.echo(
+            f"::warning::{case}: the per-opinion record stores the Court's opinion "
+            "but it could not be read from the content store; not staged from it",
+            err=True,
+        )
     if not row.has_opinion:
+        if recorded:
+            raise typer.Exit(code=3)
         typer.echo(
             f"{case} has no stored opinion of the Court and no linked opinion; nothing staged"
         )
@@ -26921,6 +26938,8 @@ def provision_opinion(
             f"body was readable from the {backend} backend; nothing staged",
             err=True,
         )
+        if recorded:
+            raise typer.Exit(code=3)
         return
     # Digest and count exactly the bytes that land on disk, so the manifest
     # identifies the body a grade was formed from rather than approximately it.
@@ -30939,8 +30958,8 @@ def _opinion_presence(
 ) -> dict[str, bool]:
     """Whether each requested case has a majority body to stage, for the opinion hold.
 
-    True where ``provision-opinion`` would fill the slot: the per-opinion record
-    stores the Court's own opinion deciding the case
+    True where the corpus's rows say ``provision-opinion`` can fill the slot: the
+    per-opinion record stores the Court's own opinion deciding the case
     (:func:`fedcourtsai.pipeline.opinion_record.has_court_opinion`), or the row
     carries the ``has_opinion`` bit of an enriched body. False where neither
     holds yet and one can still arrive (:func:`fedcourtsai.matrix.body_presence`).
@@ -30978,7 +30997,8 @@ def _opinion_presence(
                     case.docket,
                     has_opinion=row.has_opinion,
                     cert_granted=row.date_cert_granted is not None,
-                    court_opinion_stored=opinion_record.has_court_opinion(
+                    court_opinion_stored=not row.has_opinion
+                    and opinion_record.has_court_opinion(
                         conn,
                         case_id=cid,
                         docket_number=row.docket_number,
@@ -31323,8 +31343,8 @@ def evaluate_matrix_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options m
     committed grading among them is withheld and reported
     (:func:`fedcourtsai.matrix.read_gradings_on_main`).
 
-    A third gate defers rather than drops: a decided merits event whose case's
-    corpus row carries no opinion body is **held** for up to
+    A third gate defers rather than drops: a decided merits event whose case
+    has no majority body to stage is **held** for up to
     ``OPINION_HOLD_DAYS`` (14) days after its outcome's ``resolved_at``, then
     graded with or without one, so its first grading is not the
     ``not-ingested`` availability mask (:func:`fedcourtsai.matrix.opinion_hold`).

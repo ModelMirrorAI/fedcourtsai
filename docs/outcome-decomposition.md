@@ -37,10 +37,10 @@ semantic family, alpha*) declares two claims on the merits moments and is an
 commitment of the kind the rest of this document makes. It is
 elicited, graded and staged — the predict prompt asks a merits cell for the two
 propositions, the evaluate prompt asks a grader for the grades, and the evaluate
-cell is handed the case's own majority opinion wherever the corpus holds one —
-and it still produces nothing: opinion coverage is a rounding error against the
-granted slice, so on almost every cell there is no body to read and every
-declared claim masks.
+cell is handed the case's own majority opinion wherever the corpus holds one,
+the Court's own text first — and it has published nothing: the census is
+withheld until it clears its floor and carries an agreement figure, and the
+decided merits docket it grades is only beginning.
 
 Everything else — the whole document up to *The semantic family, alpha* — is
 pre-registration: the decomposition and the rule are settled before there is
@@ -1483,10 +1483,9 @@ digest**: the digest is the prompt bytes plus the resolved actor config, and
 both prompts carry this section's contract in theirs. The label is not a claim
 about whether anything asks. It is a claim about whether the design has been
 tested against the thing it grades, and it has not: the staging step delivers
-whatever the corpus row holds and coverage is a rounding error against the
-granted slice, and both declared claims require a majority opinion, so
-essentially every unit masks and the methodology has never met a single real
-opinion.
+the Court's own opinion where the per-opinion record stores it, both declared
+claims require a majority opinion, and no census of grades formed against one
+has cleared its floor, so the methodology is unproven against real opinions.
 
 **The set id and the process label answer different questions, and turning the
 elicitation on is the second one's business.** A *set* version names what was
@@ -2031,10 +2030,12 @@ grade needs. In dependency order, most binding first, what is still owed:
    everything below it.
 2. **Opinion coverage.** The slot takes the Court's own opinion from the
    per-opinion record, which reads every document of the Court's opinions
-   listing: on the corpus blob whose latest pull is 2026-12-24 it stores the
-   text of 496 decisions led by an opinion of the Court or a per curiam,
-   OT2018 through OT2026. The second source is the body enrichment links to a
-   row, which 37 Supreme Court rows carry on the same blob (`fedcourts
+   listing: on the corpus blob `corpus-info` reports as latest pull
+   2026-12-24, latest snapshot 2026-07-13, the record stores the Court's
+   opinion for 451 of the 637 Supreme Court rows carrying `merits_decided`,
+   and for 451 of the 613 dated on or after 2018-10-01, where its Terms
+   begin. The second source is the body enrichment links to a
+   row, which 33 of the 637 carry on the same blob (`fedcourts
    enrich-opinions`, `docs/data-pipeline.md`); its yield is low because a walk
    converges only the grants whose opinion cluster it resolves, and it refuses
    a docket that links more than one. So a decided case masks on

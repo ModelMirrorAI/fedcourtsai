@@ -1543,7 +1543,8 @@ of the Court or a per curiam has a body once the record reads its document,
 and both declared claims require a majority opinion, so a cell graded with no
 staged body is graded `not-addressed`: the availability mask, a property of
 the record.
-Blocks accumulate; ordinal grades do not. `fedcourts
+Blocks accumulate in the ledger and no ordinal grade is published from them
+yet. `fedcourts
 semantic-summary` is the surface that publishes them, and it writes
 `semantic-grades-<stratum>-<scope>.json` only where **both** preconditions below
 are met — the floor *and* a non-null agreement coefficient. Below either it
@@ -1616,11 +1617,12 @@ the corpus within two weeks of the decision*; a round that could not read the
 presence grades unheld, and the artifact does not record which applied. The
 bucket also holds events that were never held (body-less judgments), and the
 artifact does not record which reading applies
-to a given grading. Which body the slot takes, and which cases the hold waits
-on, moved once: the freeze-record entry dated 2026-12-24 records the change to
-the Court's own opinion, and the 27 gradings made before it, all of one case,
-read the earlier rule, under which a docket linking several upstream clusters
-got no body at all. The
+to a given grading. A merits grading made before the promotion that carried
+the freeze-record entry dated 2026-12-24 reads a narrower rule, under which the
+slot took only a body enrichment linked to the row and a docket linking several
+upstream clusters got none, so a `not-ingested` total that spans that promotion
+pools the two and says so. The entry counts the gradings on that side at its
+authoring. The
 ground itself remains the grader's word, not a harness fact. The hold begins at
 that promotion's merge, which the freeze-record entry dated 2026-10-16 records.
 The ledger held no merits grading at all when that entry was written (0), so

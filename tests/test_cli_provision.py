@@ -2467,11 +2467,59 @@ def test_the_presence_read_agrees_with_what_would_be_staged(
                 conn, case_id=case_id, docket_number=None, decided=decided
             )
 
-        assert present("ca9/103", None)
-        assert present("ca9/103", date(2026, 6, 30))
-        assert not present("ca9/103", date(2026, 7, 1))
-        assert not present("ca9/102", None)
-        assert not present("ca9/999", None)
+        def staged(case_id: str, decided: date | None) -> bool:
+            texts = opinion_record.case_texts(conn, store, case_id=case_id, docket_number=None)
+            return opinion_record.court_opinion(texts, decided=decided) is not None
+
+        for case_id, decided, expected in [
+            ("ca9/103", None, True),
+            ("ca9/103", date(2026, 6, 30), True),
+            ("ca9/103", date(2026, 7, 1), False),
+            ("ca9/102", None, False),
+            ("ca9/999", None, False),
+        ]:
+            assert present(case_id, decided) is expected
+            assert staged(case_id, decided) is expected
+
+
+def test_a_stored_opinion_that_does_not_read_fails_an_otherwise_empty_slot(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    """The record says the opinion is there, so an empty slot is a fault and not a mask."""
+    _store_decision(fixture_corpus, _decision("ca9/103", ["25-12"]))
+    casestore.set_active_transport(_RefusingStore())
+
+    result = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
+
+    assert result.exit_code == 3, result.output
+    assert "stores the Court's opinion but it could not be read" in result.output
+    assert not _opinion(fixture_corpus, "ca9", 103).opinion_dir.exists()
+
+
+def test_a_stored_opinion_that_does_not_read_leaves_the_linked_body_and_says_so(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    _store_decision(fixture_corpus, _decision("ca9/101", ["25-12"]))
+    casestore.set_active_transport(_RefusingStore())
+
+    result = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "101"])
+
+    assert result.exit_code == 0, result.output
+    assert "stores the Court's opinion but it could not be read" in result.output
+    paths = _opinion(fixture_corpus, "ca9", 101)
+    assert paths.opinion_text.read_text().startswith("The panel reverses")
+
+
+def test_a_decision_row_whose_date_does_not_read_is_no_decision(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    _store_decision(fixture_corpus, _decision("ca9/103", ["25-12"]))
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        conn.execute("UPDATE opinions SET decided = 'June 30'")
+        conn.commit()
+        assert not opinion_record.has_court_opinion(
+            conn, case_id="ca9/103", docket_number=None, decided=None
+        )
 
 
 def test_a_consolidated_decision_reaches_a_case_by_its_docket_number(
