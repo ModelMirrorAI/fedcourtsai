@@ -250,7 +250,10 @@ def test_a_batch_carrying_two_new_labels_is_refused(tmp_path: Path) -> None:
 
 
 def _stamped_boundary(registry: dict[str, Any]) -> dict[str, Any]:
-    return next(b for b in registry["harness_boundaries"] if b["merge"] is not None)
+    boundary: dict[str, Any] = next(
+        b for b in registry["harness_boundaries"] if b["merge"] is not None
+    )
+    return boundary
 
 
 def test_a_batch_that_unstamps_a_boundary_is_refused(tmp_path: Path) -> None:
@@ -304,15 +307,19 @@ def test_a_batch_that_reopens_a_stamped_close_is_refused(tmp_path: Path) -> None
 
 
 def _closed_window(registry: dict[str, Any]) -> dict[str, Any]:
-    return next(w for w in registry["windows"] if (w["closes"] or {}).get("merge"))
+    window: dict[str, Any] = next(
+        w for w in registry["windows"] if (w["closes"] or {}).get("merge")
+    )
+    return window
 
 
 def _open_window(registry: dict[str, Any], predictor: str = "codex-baseline") -> dict[str, Any]:
-    return next(
+    window: dict[str, Any] = next(
         w
         for w in registry["windows"]
         if w["predictor_id"] == predictor and w["closes"] is None and w["opens"]["merge"]
     )
+    return window
 
 
 def _refusals(tmp_path: Path, registry: dict[str, Any], *fragments: str) -> list[str]:

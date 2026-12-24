@@ -2383,7 +2383,8 @@ _WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 
 def _step(workflow: str, job: str, predicate: Any) -> Mapping[str, Any]:
     wf = yaml.safe_load((_WORKFLOWS / workflow).read_text())
-    return next(s for s in wf["jobs"][job]["steps"] if predicate(s))
+    step: Mapping[str, Any] = next(s for s in wf["jobs"][job]["steps"] if predicate(s))
+    return step
 
 
 @pytest.mark.parametrize(
