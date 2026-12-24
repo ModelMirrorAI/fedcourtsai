@@ -29420,8 +29420,8 @@ freeze commit is recorded here.
   prompt describes them, and the manifest's `source` says where the body
   came from.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-24` (merge
+  commit `ec5804a23498e755de60da9ba11b42d6bc078f1e`, merged `2026-12-24T21:00:31Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_cli_provision.py tests/test_matrix.py
