@@ -13,9 +13,11 @@ from pathlib import Path
 
 import pytest
 
-from fedcourtsai import corpus, voids
+from fedcourtsai import casestore, corpus, voids
 from fedcourtsai.matrix import OPINION_HOLD_DAYS
 from fedcourtsai.paths import CasePaths
+from fedcourtsai.pipeline import opinion_record, pull
+from fedcourtsai.pipeline.lineup import WritingKind
 from fedcourtsai.pipeline.pull import PullQueues, derive_evaluate_backlog, evaluate_backlog
 from fedcourtsai.registry import enabled_evaluators
 from fedcourtsai.schemas import CellFailure, EventKind, VoidedEvent
@@ -617,10 +619,11 @@ def test_a_partly_held_case_takes_a_slot_and_lists_every_owed_event(tmp_path: Pa
     assert set(backlog.entries[0].events) == {MERITS_EVENT, "evt-petition-disposition"}
 
 
-def test_an_unreachable_case_is_never_held_so_it_takes_a_slot(tmp_path: Path) -> None:
-    """A row enrichment can never walk — here, no cert grant on record — would
-    wait the whole window for a body nothing fetches, so it is not held and
-    competes for the cap like ordinary owed work."""
+def test_a_supreme_court_case_is_held_whatever_enrichment_can_reach(tmp_path: Path) -> None:
+    """The Court's opinions listing reaches every decision it publishes, so a
+    decided case waits for the Court's own opinion even on a row enrichment can
+    never walk (here, no cert grant on record), and is graded once the
+    per-opinion record stores it."""
     db = corpus.corpus_db_path(tmp_path / "corpus")
     data = tmp_path / "data"
     decided = date(2026, 12, 9)
@@ -630,9 +633,77 @@ def test_an_unreachable_case_is_never_held_so_it_takes_a_slot(tmp_path: Path) ->
     _resolved_event(db, "scotus", 2)
     seed_prediction(data, "scotus", 2, "evt-petition-disposition")
 
+    def _derive() -> tuple[str, ...]:
+        with corpus.connect_readonly(db) as conn:
+            return derive_evaluate_backlog(
+                conn, data, EVALUATORS, cap=1, max_attempts=5, today=decided + timedelta(days=1)
+            ).case_ids
+
+    # Held: listed, and the cert case still takes the one slot.
+    assert _derive() == ("scotus/1", "scotus/2")
+    # The Court's own opinion is stored: gradeable at once, with no enriched body.
+    _store_court_opinion(db, "scotus/1", decided)
+    assert _derive() == ("scotus/1",)
+
+
+def test_a_stored_opinion_read_that_fails_holds_the_case(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A fault reading the record leaves the case held as one with no body yet,
+    rather than taking the derivation down."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    data = tmp_path / "data"
+    decided = date(2026, 12, 9)
+    _resolved_event(db, "scotus", 1, MERITS_EVENT)
+    seed_prediction(data, "scotus", 1, MERITS_EVENT)
+    seed_merits_outcome(data, "scotus", 1, resolved_at=decided)
+    _resolved_event(db, "scotus", 2)
+    seed_prediction(data, "scotus", 2, "evt-petition-disposition")
+    _store_court_opinion(db, "scotus/1", decided)
+
+    def _refuse(*_args: object, **_kwargs: object) -> bool:
+        raise RuntimeError("unreadable")
+
+    monkeypatch.setattr(pull, "has_court_opinion", _refuse)
     with corpus.connect_readonly(db) as conn:
         backlog = derive_evaluate_backlog(
             conn, data, EVALUATORS, cap=1, max_attempts=5, today=decided + timedelta(days=1)
         )
 
-    assert backlog.case_ids == ("scotus/1",)
+    assert backlog.case_ids == ("scotus/1", "scotus/2")
+
+
+def _store_court_opinion(db: Path, case_id: str, decided: date) -> None:
+    """Record the Court's own opinion deciding ``case_id`` in the per-opinion record."""
+    lead = opinion_record.OpinionEntry(
+        position=1,
+        kind=WritingKind.opinion_of_the_court,
+        author="Kagan",
+        header="JUSTICE KAGAN delivered the opinion of the Court.",
+        words=6,
+        footnote_words=0,
+        text="The judgment is reversed and remanded.",
+        footnotes="",
+    )
+    reading = opinion_record.OpinionDocumentReading(
+        term=2026,
+        listing_number="3",
+        docket="25-459",
+        dockets=["25-459"],
+        case_id=case_id,
+        name="A v. B",
+        url="https://www.supremecourt.gov/opinions/26pdf/x.pdf",
+        decided=decided,
+        status="read",
+        source_format="slip",
+        lineup="scotus-syllabus/2",
+        opinions=[lead],
+    )
+    with corpus.connect(db) as conn:
+        opinion_record.insert_opinions(
+            conn,
+            [(reading, lead)],
+            [reading],
+            [(reading, True)],
+            store=casestore.InMemoryObjectTransport(),
+        )

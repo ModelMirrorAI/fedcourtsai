@@ -184,7 +184,10 @@ def test_the_caller_keeps_the_security_posture_visible() -> None:
 
 def _download_step() -> dict[str, Any]:
     action = _load(COLLECT_ACTION)
-    return next(s for s in action["runs"]["steps"] if s["name"] == "Download cell artifacts")
+    step: dict[str, Any] = next(
+        s for s in action["runs"]["steps"] if s["name"] == "Download cell artifacts"
+    )
+    return step
 
 
 def test_artifacts_are_fetched_one_at_a_time_not_as_one_fail_fast_unit() -> None:

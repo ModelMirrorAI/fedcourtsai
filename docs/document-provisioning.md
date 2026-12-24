@@ -12,7 +12,8 @@ moment saw it ([data-pipeline.md](data-pipeline.md), *Provisioning: how a cell
 gets its record*). The **documents** are the filings' text beside it, under
 `record/documents/`. This page covers the second half. Opinions are not
 documents: `provision-opinion` stages a majority opinion in its own slot
-(`record/opinion/`).
+(`record/opinion/`), from the Court's own document where the per-opinion record
+stores it.
 
 ## The path, in order
 

@@ -10,6 +10,7 @@ from fedcourtsai.matrix import (
     OPINION_HOLD_DAYS,
     CaseRequest,
     awaited_presence,
+    body_presence,
     cap_predict_cells,
     cases_awaiting_opinion,
     cell_failure_count,
@@ -943,3 +944,22 @@ def test_a_case_enrichment_can_never_reach_has_no_awaited_body() -> None:
     assert awaited_presence(7, has_opinion=True, cert_granted=True) is True
     assert awaited_presence(7, has_opinion=False, cert_granted=False) is None
     assert awaited_presence(LIVE_DOCKET_ID_BASE, has_opinion=False, cert_granted=True) is None
+
+
+def test_a_body_is_present_from_either_source_and_awaited_on_every_scotus_case() -> None:
+    def present(court: str, docket: int, **facts: bool) -> bool | None:
+        given = {"has_opinion": False, "cert_granted": True, "court_opinion_stored": False}
+        return body_presence(court, docket, **{**given, **facts})
+
+    # The Court's own stored opinion is a body whatever the row says.
+    assert present("scotus", 7, court_opinion_stored=True) is True
+    assert present("scotus", LIVE_DOCKET_ID_BASE, court_opinion_stored=True) is True
+    assert present("scotus", 7, has_opinion=True) is True
+    # A Supreme Court case with neither waits: the Court's listing reaches it
+    # even where enrichment cannot.
+    assert present("scotus", 7) is False
+    assert present("scotus", 7, cert_granted=False) is False
+    assert present("scotus", LIVE_DOCKET_ID_BASE) is False
+    # Another court's case follows enrichment's reach alone.
+    assert present("ca9", 7) is False
+    assert present("ca9", 7, cert_granted=False) is None

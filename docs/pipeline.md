@@ -4014,7 +4014,9 @@ the cell's own event directory — and so never reaches the ledger.
 That same `record/` carries the cell's one evaluate-only input: `fedcourts
 provision-opinion` stages the case's majority opinion at `record/opinion/` for
 the semantic grades to be formed against, on a best-effort step that runs before
-the agent on every cell. It stages nothing where the corpus row holds no body,
+the agent on every cell. The body is the Court's own opinion where the
+per-opinion record stores it, and otherwise the body enrichment linked to the
+row. It stages nothing where the corpus holds neither,
 which is most cases, so an **absent** slot is the ordinary state and the grader
 masks. When a round's semantic claims all mask, read that step's outcome first:
 a failed staging and genuine non-coverage leave the same empty slot, and the
@@ -5062,13 +5064,14 @@ next daily tick would otherwise grade the event before the opinion reaches the
 corpus, and every semantic claim would mask on `not-ingested` — a grade about
 the pipeline's coverage, not the opinion. So `evaluate-matrix` **holds** a
 decided merits event (a declared merits moment whose committed outcome records a
-judgment) while its case's corpus row carries no `has_opinion` bit, for up to
+judgment) while its case has no majority body to stage, for up to
 `OPINION_HOLD_DAYS` (14) days after the outcome's `resolved_at`
-(`matrix.opinion_hold`). It waits only for a body that can arrive: a DIG or an
-equally divided affirmance publishes no majority opinion
-(`matrix.BODILESS_JUDGMENTS`), and a row the enrichment pass can never walk —
-no cert grant on record, or a live-channel docket id that addresses nothing
-upstream — gets no body from it (`matrix.awaited_presence`), so neither is held. The moment the body lands it is graded on the next
+(`matrix.opinion_hold`). A body is there once the per-opinion record stores the
+Court's own opinion deciding the case, which its daily read of the Court's
+opinions listing usually does the day after the decision, or once the row
+carries an enriched body (`matrix.body_presence`). It waits only for a body that
+can arrive: a DIG or an equally divided affirmance publishes no majority opinion
+(`matrix.BODILESS_JUDGMENTS`), so neither is held. The moment the body lands it is graded on the next
 tick; on the release day it is graded regardless, masking on `not-ingested` if
 the body never came. The hold, and the backlog derivation under it, are counted
 on the run id's day, so the plan report re-derives exactly the cases and held

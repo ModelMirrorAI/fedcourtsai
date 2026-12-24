@@ -29177,3 +29177,267 @@ freeze commit is recorded here.
     fedcourtsai.process_version import HARNESS_BOUNDARIES as H;
     print('scrub-line-end-city-signless-email' in {b.name for b in H})"`
     prints `True`.
+- **Readings the `proc-v31` entry owes, recorded 2026-12-23.** No rule moves
+  here. The `proc-v31` entry (dated 2026-12-22), carried to `main` by
+  `promotion/2026-12-23-2` (merge `c108ba16e`, registry stamped by
+  `56992fde4`) and tagged `prereg/proc-v31`, quoted no provisional
+  `successor-disclosures` run and owed the lines once the carrying merge had
+  stamped the registry, before any figure from a window closing at the
+  label's instant is quoted outside the committed board. That entry is not
+  otherwise edited. The readings the `proc-v30` entry owes for the windows
+  that label closed, and the later quotation the `proc-v29` readings entry
+  owes, are those entries' and are not discharged here.
+
+  The run reads the stamped registry and the ledger at `origin/main`'s
+  `56992fde4` (`2026-12-23T22:42:49Z`).
+
+  **`proc-v31` closes the three `proc-v30` windows.** `uv run fedcourts
+  successor-disclosures --closed proc-v30 --successor proc-v31` prints:
+
+  ```
+  successor proc-v31 closes proc-v30 at 2026-12-23T22:41:44+00:00
+    closed proc-v30 claude-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 codex-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    closed proc-v30 gemini-baseline: 12 counted event(s) — 2 resolved, 10 pending at close
+    split events: 0 (0 resolved) — in no complete grid
+    graded by claude-judge @ sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6: 6 grading(s), 0 at or after the instant
+    graded by codex-judge @ sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305: 6 grading(s), 0 at or after the instant
+    graded by gemini-judge @ sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031: 6 grading(s), 0 at or after the instant
+  ```
+
+  At the stamped instant, `2026-12-23T22:41:44Z`, each of the three
+  `proc-v30` windows holds 12 counted events, 2 resolved at the close and 10
+  pending, by the outcomes committed at this read. The windows were open
+  for under four days, from `2026-12-20T04:40:32Z`, and at this read the
+  three hold the same 12 events, so the 10 pending are one set of 10, not
+  three. The windows are short ones, as the `proc-v31` entry said they
+  would be, and a figure from any of them says how few cells it holds.
+
+  **The split-event line.** It prints 0. No commit on `main` at this read
+  follows the registry stamp, so no committed file under `data/cases` names
+  one of the six `proc-v31` digests and no event can yet hold counted cells
+  on both sides of the instant. The 0 is therefore the count before any
+  successor cell exists, not a finding that no event will be split. The 10
+  events pending at the close are the ones a later moment's cell could
+  split.
+
+  **The judge lines.** The run prints one line for each of the three judge
+  digests blessed under `proc-v28`, which are the digests this label
+  retires. A line pools the three closed windows and counts one grading for
+  each graded cell. The 6 on each line are the three predictors' cells of
+  the two events resolved at the close, `scotus/9526000886`'s and
+  `scotus/9526000890`'s `evt-motion-disposition`, all graded on 2026-12-23
+  before the instant, so each window holds 2 graded cells of its 2 resolved
+  and the `0 at or after the instant` is this read's count, not a final
+  one. The lines are a census by the counting rule and apply no scoring
+  membership rule, so they can exceed what a scored figure holds, and here
+  they do. `scotus/9526000890`'s event resolved on 2026-12-21 and its three
+  cells, which claim forward mode, carry a harness clock of 2026-12-22;
+  `integrity.forward_claim_breach` returns a breach for each of the three
+  at this read and for none of `scotus/9526000886`'s, and a breaching cell
+  is excluded from every scored stratum. So of each window's 2 resolved
+  events, 1 can enter a scored figure at this read. No line prints
+  for the three judge digests blessed under this label: no grading under
+  them is committed. An evaluator digest records and never partitions. At
+  this read each judge has graded the closed windows' cells under one
+  digest, so no closed window's figure pools two rubrics yet. The 10 pending
+  events' cells will be graded after the instant, under the digests this
+  label blessed or a later label's; this label's differ from the retired
+  ones by the web search sidecar's library pin alone. A `proc-v30` window's
+  graded figure then spans at least two digests of each judge and says so.
+
+  **Not yet observable.** No successor-counted line prints, for the same
+  reason the split-event line reads 0: no `proc-v31` cell is committed at
+  this read. The four buckets of that line are unobservable here rather
+  than zero and are not discharged: a later dated entry quotes the same
+  command again once `proc-v31` cells of all three predictors have landed
+  on `main`.
+- **An evaluate cell's majority slot takes the Court's own opinion, and the
+  opinion hold waits for it; recorded 2026-12-24.** A change to **what a
+  judge grades a semantic claim against**, under unchanged digests. It is
+  recorded ahead of the promotion that carries it, after the first decided
+  merits case was graded under the earlier rule.
+
+  **Why.** The first argued merits decision in the ledger, `scotus/73278510`
+  (25-459, decided 2026-12-09), was graded on 2026-12-23 in evaluate run
+  `20261223T154346Z` with nothing in `record/opinion/majority-opinion.txt`.
+  The slot was filled only from the body the enrichment pass links to the
+  corpus row, and that pass refuses a docket that links more than one
+  upstream cluster. This docket links three: one dated to the grant with no
+  text, and two copies of the decision. Its row reads `has_opinion` false
+  with `merits_decided` 2026-12-09 and a null `last_pulled` of its own, on
+  the corpus blob `corpus-info` reports as `latest pull 2026-12-24, latest
+  snapshot 2026-07-13`, read under `origin/main`'s pointer. The 14-day hold
+  ran out
+  and released the event with the slot empty. The Court's own text of the
+  decision had been in the per-opinion record since 2026-12-10 and was
+  staged beside the empty slot, under `record/opinion/writings/OT2026-3/`.
+  The refusal was set to recur: the sweep that reported this case read
+  CourtListener on 2026-12-24 and found 4 of the 20 undecided dockets holding
+  a committed `evt-argument-judgment` event already linking one cluster, so
+  each can link two or more once its decision posts.
+
+  **What moved.** Two things, on one rule.
+  - **The slot.** `provision-opinion` fills the majority slot from the
+    per-opinion record where it stores the Court's opinion deciding the case
+    (`opinion_record.court_opinion`): the lead writing of the stored decision
+    that an opinion of the Court or a per curiam leads, dated to the row's
+    `merits_decided`, or the case's only such decision where the row carries
+    no judgment date. The staged bytes are that writing's text and footnotes,
+    the same bytes as its file under `writings/`, and `opinion.json` names
+    the listing row, the document URL, the stored object's digest, the text
+    rule and the writing. Only where the record stores no such writing does
+    the slot take the linked body, as before. A decision a plurality
+    announces has no opinion of the Court, so its slot is the linked body or
+    empty, and so is the slot of a case with two stored decisions that the
+    row's date does not tell apart, or whose row dates the judgment to a day
+    no stored decision carries. Where the record's rows say the opinion is
+    stored and its object does not read, the command says so, and exits 3 if
+    nothing else filled the slot, which the evaluate step notes on the run
+    summary.
+  - **The hold.** `evaluate-matrix` and the backlog deriver hold a decided
+    merits event until either source has a body (`matrix.body_presence`), so
+    the hold ends when the record stores the Court's opinion, which its daily
+    read of the Court's opinions listing does. Every Supreme Court case with a
+    decided merits event is now held for it, including a row enrichment
+    cannot walk (no cert grant on record, or a live-channel docket id), which
+    the 2026-10-16 entry left unheld. The window is still 14 days, a DIG and
+    an equally divided affirmance are still never held, and the event is
+    still graded on day 14 regardless.
+
+  **The two bodies differ.** The linked body, where one lands, is
+  CourtListener's extraction of the whole slip opinion: the syllabus, the
+  opinion of the Court and every separate writing in one text. The Court's
+  own writing is the opinion of the Court alone, cut by the per-opinion
+  record's text rule (`scotus-opinion-text/2`), with the separate writings
+  in their own files beside it. For 25-459 the two upstream copies ran
+  45,106 and 45,101 characters when the sweep read CourtListener on
+  2026-12-24, and the staged opinion of the Court runs 22,230.
+  So a semantic grade formed on the Court's writing has read the majority
+  and not the syllabus, and a grade formed on a linked body has read both.
+  Both declared claims are about what the majority says, which is what the
+  first now hands the judge exactly. **Which source a grading read is not
+  recoverable from the ledger**: `opinion.json` names it on the runner and is
+  not committed. From the carrying promotion a grading reads the Court's
+  writing whenever the record holds it and its object reads at that moment,
+  and the linked body otherwise. So after the boundary a grading can still
+  have read a linked body on five routes: a decision a plurality announces;
+  a linked body that lands before the record's daily read, since the hold
+  ends on either source; a store read that fails, or an object that fails
+  its digest; a row whose `merits_decided` differs from the listing's date;
+  and a row with no date and two stored decisions. A census of semantic
+  grades therefore pools the two sources and cannot split them, and says so.
+
+  **How it is registered.** Under the rule for what the pipeline provisions
+  (`docs/process-version.md`): an information set that moves under an
+  unchanged digest, with nothing in the artifact to say so, is dated by a
+  freeze-record entry because the record is the only place the boundary can
+  exist. The blind-grading discipline's preferred route, a prompt sentence in
+  the same change so that the digest moves with it, is deferred as the
+  amendment debt below. Every grading before the boundary at this entry
+  carries a `proc-v30` judge digest (`935bf238…` claude-judge, `39c02530…`
+  codex-judge, `78a32575…` gemini-judge; `proc-v31` was carried at
+  `2026-12-23T22:41:44Z`, after they were made), so a census's `rubrics`
+  list separates them from every later grading, unless a merits grading
+  under a `proc-v31` judge digest lands before the carrying merge. Any that
+  does sits on the earlier side inside one rubric, and the last effect check
+  below counts them.
+
+  **What did not move.** No digest input. The change touches no prompt
+  template, neither `config/predictors.yaml` nor `config/evaluators.yaml`,
+  and not `src/fedcourtsai/process_version.py`; `uv run fedcourts
+  process-digest --all` prints the same twelve lines with the change as
+  without it, the `proc-v31` judges at `e99089a4…` (claude-judge),
+  `619fcb22…` (codex-judge) and `8a30d52b…` (gemini-judge). No predict cell
+  reads anything new: `record/opinion/` is still written by this command or
+  by nothing, and the predict provisioner still clears it. So this is not a
+  harness boundary and no registry row is added. No membership rule moves
+  and no scored figure moves at convergence: a semantic grade enters no
+  score, and the mechanical claims, the Brier and the vote accuracy never
+  read the slot. The forecast document's grade already read every writing
+  staged under `writings/`, and still does.
+
+  **What moves in a cut made near a decision.** The hold defers the whole
+  event, so the mechanical merits claims, the merits Brier and the vote
+  accuracy of a held event wait with its semantic grades, as the 2026-10-16
+  entry recorded. Who waits has changed. A decision with an opinion of the
+  Court or a per curiam is now graded once the record reads it, about a day
+  after it posts, where a docket linking several clusters waited the full 14
+  days. A row enrichment cannot walk now waits for the Court's opinion where
+  it was graded at once. What is held longest is now a decision a plurality
+  announces with no linked body, and a row whose judgment date matches no
+  stored decision. A plurality is a fractured Court by construction, so a
+  cut built inside 14 days of a decision selectively lacks cases whose vote
+  lines and authorship are the hard ones: that leans `mean_vote_accuracy`
+  and the `majority-author` claim upward inside the window, a direction and
+  not a size. The 2026-10-16 entry's reading still binds: quote a merits
+  figure only from a cut built 14 or more days after the last decision it
+  covers, or name the held events beside it.
+
+  **The census at authoring.** On `origin/main` at `743124c6a429` the ledger
+  holds 27 evaluations of a decided merits event, all of `scotus/73278510`:
+  three merits events, three judges, three predictors, one run. They carry
+  54 `semantic-v1` rows. 48 are `not-addressed` on `not-ingested`. The other
+  6 are `claude-judge`'s rows on `evt-brief-judgment`, graded against the
+  opinion-of-the-court file under `writings/` with the slot empty, which the
+  evaluate prompt does not allow as a basis; the same judge masked its other
+  two events. That file holds the bytes the slot now takes
+  (`provision-opinion --court scotus --docket 73278510 --writings` over the
+  ranged backend stages both, and `cmp` finds them equal), so those 6 rows
+  read the text this entry registers by a route the prompt did not give
+  them. All 27 sit before the boundary, under the `proc-v30` judge digests.
+  The semantic census reads one moment of a stage, `evt-order-judgment`, so
+  9 of the 27 are its inputs: `uv run fedcourts semantic-summary
+  --all-versions` prints, for `forward/all`, `9 block(s), 0 refused; 0
+  graded / 6 masked / 0 mask-disputed unit(s) over 3 cell(s) on 1 case(s);
+  masked on not-ingested 6`, and the default frozen scope prints `0
+  block(s)`. The 6 ordinal rows
+  are on `evt-brief-judgment` and are never census units. This entry
+  re-grades none of the 27; nothing re-grades an event unprompted, so they
+  stay as committed until a later change, with its own entry, says
+  otherwise. A census that pools the 6 masked units with gradings made after
+  the carrying promotion mixes "no body was staged for a docket linking
+  several clusters" into `not-ingested`, and says so if it quotes that
+  bucket. The census floor is 10 units and one case's first-moment cells
+  supply 6, so the second decided case can clear it with this case's masks
+  among its units.
+
+  **Coverage on the same blob.** 637 Supreme Court rows carry
+  `merits_decided`. The record stores the Court's opinion for 451 of them
+  under the rule above, every one among the 613 dated on or after
+  2018-10-01, which is where the record's Terms begin. 33 of the 637 carry
+  `has_opinion`, and 453 have a body from one source or the other. The
+  record stores the text of 496 decisions led by an opinion of the Court or
+  a per curiam, OT2018 through OT2026, and 8 led by a plurality; 496 is a
+  ceiling on slot fills, since a fill also needs the case link and the
+  judgment date to match.
+
+  **The amendment debt.** One token is added, owed to the next evaluator
+  re-bless: the evaluate prompt says the slot is staged "only where the
+  corpus row carries a body" and that `opinion.json` gives "the citation the
+  corpus row holds", and its semantic-grading section says "on most merits
+  cells nothing is staged". The slot and its manifest are otherwise as the
+  prompt describes them, and the manifest's `source` says where the body
+  came from.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_cli_provision.py tests/test_matrix.py
+    tests/test_cli_matrix.py tests/test_evaluate_backlog.py -k "opinion or
+    court or presence or held or hold"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is readable, `uv run fedcourts provision-opinion --court
+    scotus --docket 73278510 --writings --corpus-backend ranged` prints
+    `opinion of the Court, from the Court's own document (OT2026 listing 3,
+    22230 chars)`, and the staged `majority-opinion.txt` is byte-equal to
+    `writings/OT2026-3/01-opinion-of-the-court.txt`;
+  - on the first evaluate round that grades a merits event decided after the
+    promotion, the cell's job log shows the same line for its case, and its
+    committed `semantic_grades` rows are not all `not-ingested`;
+  - at the carrying merge's first parent, the count of committed evaluations
+    of a merits event whose `process_version.digest` is one of the three
+    `proc-v31` judge digests is stated beside this entry's placeholders when
+    they are filled: 0 means the `rubrics` list separates the two sides.

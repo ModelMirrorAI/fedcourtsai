@@ -37,10 +37,10 @@ semantic family, alpha*) declares two claims on the merits moments and is an
 commitment of the kind the rest of this document makes. It is
 elicited, graded and staged — the predict prompt asks a merits cell for the two
 propositions, the evaluate prompt asks a grader for the grades, and the evaluate
-cell is handed the case's own majority opinion wherever the corpus holds one —
-and it still produces nothing: opinion coverage is a rounding error against the
-granted slice, so on almost every cell there is no body to read and every
-declared claim masks.
+cell is handed the case's own majority opinion wherever the corpus holds one,
+the Court's own text first — and it has published nothing: the census is
+withheld until it clears its floor and carries an agreement figure, and the
+decided merits docket it grades is only beginning.
 
 Everything else — the whole document up to *The semantic family, alpha* — is
 pre-registration: the decomposition and the rule are settled before there is
@@ -1033,12 +1033,10 @@ authorship or separate writings yet (`Outcome.merits_author` and
 `Outcome.writing_roles` exist and the opinions writer fills them, but no merits
 outcome has been stamped); the per-Justice forms also
 fail the redundancy and volume conditions (`docs/decision-model.md` records
-the full test-by-test analysis). All semantic claims wait on opinion
-coverage — the operator-run channel that fills it (`fedcourts
-enrich-opinions`) has set the `has_opinion` bit an ingested body carries on 37
-of the 1,282 rows carrying a cert-grant date, on the corpus blob pulled
-2026-11-16 — the body itself living in the content store, since the index is
-payload-free. Their blind-grading
+the full test-by-test analysis). All semantic claims rest on opinion
+coverage, which follows the Court's own documents as the per-opinion record
+stores them (*What remains unbuilt* below) — the body itself living in the
+content store, since the index is payload-free. Their blind-grading
 precondition above is met on the explicit-identifier channel and on the
 engine channel's tool *names* — the staged retrieval log respells each call's
 `tool` as an engine-neutral class
@@ -1485,10 +1483,9 @@ digest**: the digest is the prompt bytes plus the resolved actor config, and
 both prompts carry this section's contract in theirs. The label is not a claim
 about whether anything asks. It is a claim about whether the design has been
 tested against the thing it grades, and it has not: the staging step delivers
-whatever the corpus row holds and coverage is a rounding error against the
-granted slice, and both declared claims require a majority opinion, so
-essentially every unit masks and the methodology has never met a single real
-opinion.
+the Court's own opinion where the per-opinion record stores it, both declared
+claims require a majority opinion, and no census of grades formed against one
+has cleared its floor, so the methodology is unproven against real opinions.
 
 **The set id and the process label answer different questions, and turning the
 elicitation on is the second one's business.** A *set* version names what was
@@ -2031,25 +2028,25 @@ grade needs. In dependency order, most binding first, what is still owed:
    the 93 committed merits events, none of them on a resolved event. Nothing is owed
    here but the Court's own calendar; it is listed because it binds ahead of
    everything below it.
-2. **Opinion coverage.** 37 rows carry the `has_opinion` bit an ingested body
-   sets, against the 1,282 rows carrying a cert-grant date on the corpus blob
-   pulled 2026-11-16. The
-   channel that fills them —
-   `fedcourts enrich-opinions`, operator-run over that slice
-   (`docs/data-pipeline.md`) — has run, so what is missing is neither a design
-   nor a dispatch but *yield*: a walk converges only the grants whose opinion
-   cluster it resolves, and re-walks the rest every run. The staging step hands
-   a cell whatever the row holds and nothing where it holds nothing, so until
-   coverage is a slice rather than a rounding error, nothing can be graded
-   against text that is not there, and no amount of methodology substitutes:
-   every declared claim requires a majority opinion, so almost every unit masks
-   — on `not-ingested`, which is exactly the shape a coverage gap should leave
-   in the census. For a newly decided case, the timing half of that gap
-   is closed structurally rather than by dispatch: the live window fetches a
-   just-decided case's body in a scoped enrichment step, and the evaluate lane
-   holds a decided merits event for up to 14 days until the body lands
+2. **Opinion coverage.** The slot takes the Court's own opinion from the
+   per-opinion record, which reads every document of the Court's opinions
+   listing: on the corpus blob `corpus-info` reports as latest pull
+   2026-12-24, latest snapshot 2026-07-13, the record stores the Court's
+   opinion for 451 of the 637 Supreme Court rows carrying `merits_decided`,
+   and for 451 of the 613 dated on or after 2018-10-01, where its Terms
+   begin. The second source is the body enrichment links to a
+   row, which 33 of the 637 carry on the same blob (`fedcourts
+   enrich-opinions`, `docs/data-pipeline.md`); its yield is low because a walk
+   converges only the grants whose opinion cluster it resolves, and it refuses
+   a docket that links more than one. So a decided case masks on
+   `not-ingested` only where the Court's document is not yet read, or where
+   the decision has no opinion of the Court (a plurality) and no linked body.
+   For a newly decided case the timing is closed structurally rather than by
+   dispatch: the record's daily read stores the opinion, the live window
+   fetches a linked body in a scoped enrichment step, and the evaluate lane
+   holds a decided merits event for up to 14 days until a body lands
    ([pipeline.md](pipeline.md#the-evaluate-queue-is-level-triggered-too)), so a
-   `not-ingested` mask on a newly decided case means the body did not reach the
+   `not-ingested` mask on a newly decided case means no body reached the
    corpus within the window, not that the grading outran it.
 3. **Any baseline.** Left open as an empirical question above.
 4. **An argument date.** `majority-ground`'s forecastability decays across the
@@ -2069,7 +2066,12 @@ The **text** and the **ground** are both wired. `fedcourts provision-opinion`
 stages a decided case's majority opinion at `record/opinion/` — the body plus a
 manifest carrying its digest, its length, and the citation the corpus row holds
 — on a `run-evaluate` step that runs unconditionally, writing nothing where the
-row carries no body so the slot's absence is what tells a grader to mask. It is
+corpus holds no body so the slot's absence is what tells a grader to mask. The
+body is the Court's own opinion of the Court or per curiam, as the per-opinion
+record stores it from the Court's document, and only where the record stores
+none the body the enrichment pass linked to the row; the manifest says which.
+So a semantic grade rests on the text the Court published, whatever the docket
+links upstream. It is
 an **evaluate**-lane command by construction rather than by wiring: the body
 postdates every predict moment by construction, so it is deliberately not a
 filed document (`record/documents/` is cut by date, and an opinion has no docket

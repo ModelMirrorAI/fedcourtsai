@@ -1994,6 +1994,104 @@ class StoredText:
     digest: str
 
 
+#: The lead writings that speak for the Court: a signed opinion of the Court and
+#: a per curiam. A plurality announces the judgment without a majority behind
+#: its reasoning, so it is not one, and neither is a separate writing that
+#: leads a document of opinions relating to orders.
+COURT_OPINION_KINDS: Final = frozenset({WritingKind.opinion_of_the_court, WritingKind.per_curiam})
+
+
+def _case_text_rows(
+    conn: corpus.ReadConnection, case_id: str, docket_number: str | None
+) -> list[tuple[int, str, str, date, str, str]]:
+    """The pointer rows of one case's stored decisions, oldest first.
+
+    Each is ``(term, listing_number, lead_kind, decided, object_key, digest)``.
+    A decision is the case's when its record row names the case, or when its
+    listing prints the case's docket number among its dockets: the second
+    covers a consolidated decision, whose rows link only the lead docket's
+    case, and is asked only of a Supreme Court case, since a lower court's
+    docket numbers share the Court's shape.
+    """
+    scotus = case_id.partition("/")[0] == "scotus"
+    wanted = corpus.normalize_docket_number(docket_number) if docket_number and scotus else None
+    try:
+        rows = conn.execute(
+            "SELECT o.term, o.listing_number, o.dockets, o.case_id, o.kind, o.decided, "
+            "t.object_key, t.digest "
+            "FROM opinions AS o JOIN opinion_texts AS t "
+            "ON o.term = t.term AND o.listing_number = t.listing_number "
+            "WHERE o.position = 1 AND t.object_key IS NOT NULL "
+            "ORDER BY o.decided, o.term, o.listing_number"
+        ).fetchall()
+    except Exception as exc:
+        # sqlite3's OperationalError locally, the ranged backend's own error type remotely.
+        if "no such table" not in str(exc).lower():
+            raise
+        return []
+    found: list[tuple[int, str, str, date, str, str]] = []
+    for term, number, dockets, linked, kind, decided, key, digest in rows:
+        printed = {corpus.normalize_docket_number(d) for d in json.loads(dockets or "[]")}
+        if linked != case_id and (wanted is None or wanted not in printed):
+            continue
+        try:
+            decided_on = date.fromisoformat(str(decided))
+        except ValueError:
+            # A row whose date does not read names no decision a judgment date can pick.
+            continue
+        found.append((int(term), str(number), str(kind), decided_on, str(key), str(digest)))
+    return found
+
+
+def _the_decision[T](candidates: Sequence[tuple[date, T]], decided: date | None) -> T | None:
+    """The one candidate decided on ``decided``, or the only candidate where no date is known."""
+    if decided is not None:
+        candidates = [item for item in candidates if item[0] == decided]
+    return candidates[0][1] if len(candidates) == 1 else None
+
+
+def has_court_opinion(
+    conn: corpus.ReadConnection,
+    *,
+    case_id: str,
+    docket_number: str | None,
+    decided: date | None,
+) -> bool:
+    """Whether the record stores the text of the Court's opinion deciding this case.
+
+    The row-level twin of :func:`court_opinion`, under the same rule and
+    without reading an object: one stored decision of the case led by an
+    opinion of the Court or a per curiam (:data:`COURT_OPINION_KINDS`), decided
+    on ``decided`` where the case's row dates its judgment. It answers from the
+    pointer rows, so it says the text is stored, not that the object will
+    read: an object that fails its digest is true here and absent there.
+    """
+    rows = _case_text_rows(conn, case_id, docket_number)
+    leads = [(row[3], row) for row in rows if row[2] in COURT_OPINION_KINDS]
+    return _the_decision(leads, decided) is not None
+
+
+def court_opinion(
+    stored: Sequence[StoredText], *, decided: date | None
+) -> tuple[StoredText, WritingText] | None:
+    """The Court's opinion deciding a case, among its stored decisions, or ``None``.
+
+    The lead writing of the one stored decision that an opinion of the Court or
+    a per curiam leads (:data:`COURT_OPINION_KINDS`) and that was decided on
+    ``decided``, the date the case's row gives its merits judgment. Where the
+    row carries no such date, a case with exactly one such decision has that
+    one, on the reading that a case the Court decided once has one opinion
+    deciding it. Anything else is ``None``: no decision led that way, or more
+    than one with nothing to tell them apart.
+    """
+    leads: list[tuple[date, tuple[StoredText, WritingText]]] = []
+    for item in stored:
+        lead = next((w for w in item.text.writings if w.position == 1), None)
+        if lead is not None and lead.kind in COURT_OPINION_KINDS:
+            leads.append((item.text.decided, (item, lead)))
+    return _the_decision(leads, decided)
+
+
 def case_texts(
     conn: corpus.ReadConnection,
     transport: casestore.ObjectTransport | None,
@@ -2003,44 +2101,23 @@ def case_texts(
 ) -> list[StoredText]:
     """Every stored decision of one case, oldest first: what an evaluate cell may stage.
 
-    A decision is the case's when its record row names the case, or when its
-    listing prints the case's docket number among its dockets — the second
-    covers a consolidated decision, whose rows link only the lead docket's
-    case, and is asked only of a Supreme Court case, since a lower court's
-    docket numbers share the Court's shape. An object is taken only where its
-    bytes match the pointer row's digest and parse as an :class:`OpinionText`
-    for that same listing row; anything else is left out, as is every decision
-    whose text is not stored.
+    Which decisions are the case's is :func:`_case_text_rows`. An object is
+    taken only where its bytes match the pointer row's digest and parse as an
+    :class:`OpinionText` for that same listing row; anything else is left out,
+    as is every decision whose text is not stored.
     """
     if transport is None:
         return []
-    scotus = case_id.partition("/")[0] == "scotus"
-    wanted = corpus.normalize_docket_number(docket_number) if docket_number and scotus else None
-    try:
-        rows = conn.execute(
-            "SELECT o.term, o.listing_number, o.dockets, o.case_id, t.object_key, t.digest "
-            "FROM opinions AS o JOIN opinion_texts AS t "
-            "ON o.term = t.term AND o.listing_number = t.listing_number "
-            "WHERE o.position = 1 AND t.object_key IS NOT NULL "
-            "ORDER BY o.decided, o.term, o.listing_number"
-        ).fetchall()
-    except sqlite3.OperationalError as exc:
-        if "no such table" not in str(exc):
-            raise
-        return []
     found: list[StoredText] = []
-    for term, number, dockets, linked, key, digest in rows:
-        printed = {corpus.normalize_docket_number(d) for d in json.loads(dockets or "[]")}
-        if linked != case_id and (wanted is None or wanted not in printed):
-            continue
-        body = casestore.read_pinned(transport, str(key), str(digest))
+    for term, number, _kind, _decided, key, digest in _case_text_rows(conn, case_id, docket_number):
+        body = casestore.read_pinned(transport, key, digest)
         if body is None:
             continue
         try:
             text = OpinionText.model_validate_json(body)
         except ValueError:
             continue
-        if (text.term, text.listing_number) != (int(term), str(number)):
+        if (text.term, text.listing_number) != (term, number):
             continue
-        found.append(StoredText(text=text, digest=str(digest)))
+        found.append(StoredText(text=text, digest=digest))
     return found
