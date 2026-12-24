@@ -557,8 +557,9 @@ stays outside the gate:
   cells** — the two agreement views collapse separately, over their own scope,
   and are not in the figure. It is the board's only trace of a re-grade: a
   survivor is indistinguishable from a cell graded once, and every figure
-  around it is already post-collapse, so re-grading — a maintainer-reachable
-  operation — could otherwise move a standing with nothing on any published
+  around it is already post-collapse, so re-grading — reachable by a maintainer,
+  and by the evaluate lane itself for a decided merits event whose opinion
+  landed after a grading that masked for want of it — could otherwise move a standing with nothing on any published
   artifact recording that it happened. It does **not** cover an **in-place
   rewrite**: running `stamp-cell` again over an existing `evaluation.json`
   rewrites `correct` — the first rank key — *in place*, on the same file, so no
@@ -566,7 +567,8 @@ stays outside the gate:
   stays where it was. Two operations hide under that, and they part on whether
   a **judgment** changed.
   A new judgment — the same cell graded again under a changed rubric, prompt,
-  or registry — is a second observation, and its honest route is a second
+  or registry, or against a majority slot that was empty the first time — is a
+  second observation, and its honest route is a second
   `evaluation.json` from a new evaluator run, which the collapse counts and
   this figure then records; never a bare re-stamp of the existing one, which
   would move a standing with nothing published saying so.
@@ -614,6 +616,10 @@ stays outside the gate:
   nonzero count. Nonzero is not by itself a fault — a
   re-grade is a legitimate operation — but it is the cue to ask **why** a cell
   was graded twice before reading a standing that a re-grade could have moved.
+  One standing answer is the opinion-landed second grading
+  ([pipeline.md](../docs/pipeline.md#the-evaluate-queue-is-level-triggered-too)),
+  whose first firing the freeze-record entry "A decided merits event graded
+  without its opinion is graded once more when the opinion lands" sizes.
   Read it beside the scope, because a zero has two meanings: on an empty
   frozen board nothing was in scope to supersede, so `0` is the
   shakedown state rather than a clean audit, and re-grades in the shakedown
@@ -631,8 +637,8 @@ stays outside the gate:
 
   **Check coverage before comparing two engines.** Grading is gated at
   `(evaluator, event)` grain: a run gives a judge the events it has not graded
-  yet, so a prediction committed after that judge graded its event is never
-  scored by that judge — only a judge still to reach the event can pick it up.
+  yet, so a prediction committed after that judge graded its event is not
+  scored by that judge, short of an opinion-landed second grading of the event — only a judge still to reach the event can pick it up.
   The scored set
   is therefore **selected, not sampled**, and the selection can fall
   differentially — an engine whose cells backfill late accumulates
@@ -1614,11 +1620,19 @@ a DIG and an equally divided affirmance are never
 held, since no body will come. For a merits grading made after the promotion
 that carried the hold, `not-ingested` ordinarily reads *the body did not reach
 the corpus within two weeks of the decision*; a round that could not read the
-presence grades unheld, and the artifact does not record which applied. The
+presence grades unheld, and the artifact does not record which applied. A body
+that lands after a masked grading buys the event one more grading from each
+judge that graded in or before the newest masked run, which supersedes the
+first, so a `not-ingested` row that survives on a case with a stored opinion is
+ordinarily a second grading's own word or a cell that has not landed yet; it
+can also be a cell retired at its attempt cap, or a judge that already held two
+runs. Until every judge's second grading lands, the panel of one cell mixes
+slots, and an agreement view reads graded against masked as a disputed mask. The
 bucket also holds events that were never held (body-less judgments), and the
 artifact does not record which reading applies
 to a given grading. A merits grading made before the promotion that carried
-the freeze-record entry dated 2026-12-24 reads a narrower rule, under which the
+the freeze-record entry titled "An evaluate cell's majority slot takes the
+Court's own opinion", recorded 2026-12-24, reads a narrower rule, under which the
 slot took only a body enrichment linked to the row and a docket linking several
 upstream clusters got none, so a `not-ingested` total that spans that promotion
 pools the two and says so. The entry counts the gradings on that side at its

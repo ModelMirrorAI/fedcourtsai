@@ -1,3 +1,4 @@
+import json
 from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -7,6 +8,7 @@ import pytest
 
 from fedcourtsai.blinding import assign_aliases
 from fedcourtsai.matrix import (
+    BODY_ABSENT_MASK,
     OPINION_HOLD_DAYS,
     CaseRequest,
     awaited_presence,
@@ -18,9 +20,13 @@ from fedcourtsai.matrix import (
     event_has_evaluations,
     event_has_predictions,
     fanout_order,
+    graded_without_body,
+    grading_runs,
     last_predicted_dates,
     merits_event_case_ids,
+    newest_run_graded_without_body,
     opinion_hold,
+    owes_grading_with_body,
     parse_cases,
     predict_matrix,
     predicted_case_ids,
@@ -881,6 +887,181 @@ def test_force_does_not_lift_the_hold(tmp_path: Path) -> None:
         opinion_present={"scotus/7": False},
     )
     assert forced["include"] == []
+
+
+# A second grading once the body lands: a decided merits event released from
+# the hold with an empty slot was graded on the `not-ingested` mask, and owes
+# each judge one more grading when the opinion is there.
+
+
+def _mask_for_missing_body(
+    data_root: Path, docket: int, evaluator_id: str, run_id: str = "20260101T000000Z"
+) -> None:
+    """Commit a grading of the merits event that masked a semantic claim for want of a body."""
+    seed_evaluation(
+        data_root, "scotus", docket, MERITS_EVENT, evaluator_id=evaluator_id, run_id=run_id
+    )
+    path = (
+        CasePaths(data_root, "scotus", docket)
+        .event(MERITS_EVENT)
+        .evaluation(evaluator_id, "claude-baseline", run_id)
+    )
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["semantic_grades"] = {
+        "declared_set_version": "semantic-v1",
+        "grades": [
+            {
+                "claim_id": "majority-ground",
+                "grade": "not-addressed",
+                "mask_ground": BODY_ABSENT_MASK,
+                "basis": "no majority opinion in the slot",
+            }
+        ],
+    }
+    path.write_text(json.dumps(record), encoding="utf-8")
+
+
+def _graded_without_a_body(data_root: Path, docket: int = 7) -> list[CaseRequest]:
+    cases = _decided_merits_case(data_root, docket)
+    judges = evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)
+    # One judge masked; the others graded the same event with no mask of their own.
+    _mask_for_missing_body(data_root, docket, judges[0].id)
+    for judge in judges[1:]:
+        seed_evaluation(data_root, "scotus", docket, MERITS_EVENT, evaluator_id=judge.id)
+    return cases
+
+
+def test_a_body_that_lands_after_a_masked_grading_owes_every_judge_a_second_one(
+    tmp_path: Path,
+) -> None:
+    data_root = tmp_path / "data"
+    cases = _graded_without_a_body(data_root)
+    run = _run_id(_DECIDED + timedelta(days=20))
+    judges = {e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)}
+
+    # No body yet, an unknown presence, and no presence mapping: the grading stands.
+    for presence in ({"scotus/7": False}, {}, None):
+        stands = evaluate_matrix(
+            EVALUATORS, cases, run, data_root=data_root, opinion_present=presence
+        )
+        assert stands["include"] == []
+
+    landed = evaluate_matrix(
+        EVALUATORS, cases, run, data_root=data_root, opinion_present={"scotus/7": True}
+    )
+    assert {c["evaluator_id"] for c in landed["include"]} == judges
+
+
+def test_a_judge_grades_a_second_time_at_most_once(tmp_path: Path) -> None:
+    # The bound on the spend: a judge holding two runs is settled whatever the
+    # second says, and the judges still on one run stay owed while a round lands.
+    data_root = tmp_path / "data"
+    cases = _graded_without_a_body(data_root)
+    judges = [e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)]
+    _mask_for_missing_body(data_root, 7, judges[0], run_id="20261229T153900Z")
+    seed_evaluation(
+        data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judges[1], run_id="20261229T153900Z"
+    )
+
+    partial = evaluate_matrix(
+        EVALUATORS,
+        cases,
+        _run_id(_DECIDED + timedelta(days=21)),
+        data_root=data_root,
+        opinion_present={"scotus/7": True},
+    )
+    assert {c["evaluator_id"] for c in partial["include"]} == set(judges[2:])
+    assert not owes_grading_with_body(
+        data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judges[0], body_present=True
+    )
+    assert grading_runs(data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judges[0]) == {
+        "20260101T000000Z",
+        "20261229T153900Z",
+    }
+
+
+def test_a_judge_that_first_graded_after_the_masked_run_is_not_asked_again(
+    tmp_path: Path,
+) -> None:
+    # One judge's first cell failed on the release day and landed in a later
+    # run, after the gradings that found the slot empty: it owes nothing, and
+    # the judges of the masked run still do.
+    data_root = tmp_path / "data"
+    cases = _decided_merits_case(data_root)
+    judges = [e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)]
+    for judge in judges[:-1]:
+        _mask_for_missing_body(data_root, 7, judge)
+    seed_evaluation(
+        data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judges[-1], run_id="20260105T153900Z"
+    )
+
+    assert newest_run_graded_without_body(data_root, "scotus", 7, MERITS_EVENT) == (
+        "20260101T000000Z"
+    )
+    owed = evaluate_matrix(
+        EVALUATORS,
+        cases,
+        _run_id(_DECIDED + timedelta(days=20)),
+        data_root=data_root,
+        opinion_present={"scotus/7": True},
+    )
+    assert {c["evaluator_id"] for c in owed["include"]} == set(judges[:-1])
+
+
+def test_only_a_masked_decided_merits_event_owes_a_second_grading(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    run = _run_id(_DECIDED + timedelta(days=20))
+    judges = evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)
+
+    # Graded with the body in the slot: no mask, so nothing is owed.
+    unmasked = _decided_merits_case(data_root, 7)
+    for judge in judges:
+        seed_evaluation(data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judge.id)
+    assert not graded_without_body(data_root, "scotus", 7, MERITS_EVENT)
+    assert (
+        evaluate_matrix(
+            EVALUATORS, unmasked, run, data_root=data_root, opinion_present={"scotus/7": True}
+        )["include"]
+        == []
+    )
+
+    # A merits outcome that publishes no opinion has no body to grade against.
+    seed_prediction(data_root, "scotus", 8, MERITS_EVENT)
+    seed_merits_outcome(data_root, "scotus", 8, resolved_at=_DECIDED, judgment=Judgment.dig)
+    for judge in judges:
+        _mask_for_missing_body(data_root, 8, judge.id)
+    bodiless = [CaseRequest(court="scotus", docket=8, events=(MERITS_EVENT,))]
+    assert (
+        evaluate_matrix(
+            EVALUATORS, bodiless, run, data_root=data_root, opinion_present={"scotus/8": True}
+        )["include"]
+        == []
+    )
+
+    # A grading that does not parse carries no mask.
+    broken = (
+        CasePaths(data_root, "scotus", 7)
+        .event(MERITS_EVENT)
+        .evaluation(judges[0].id, "codex-baseline", "20260101T000000Z")
+    )
+    broken.parent.mkdir(parents=True)
+    broken.write_text("{", encoding="utf-8")
+    assert not graded_without_body(data_root, "scotus", 7, MERITS_EVENT)
+
+
+def test_a_second_grading_main_already_holds_is_withheld(tmp_path: Path) -> None:
+    data_root = tmp_path / "data"
+    cases = _graded_without_a_body(data_root)
+    judges = [e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)]
+    queued = evaluate_matrix(
+        EVALUATORS,
+        cases,
+        _run_id(_DECIDED + timedelta(days=20)),
+        data_root=data_root,
+        opinion_present={"scotus/7": True},
+        graded_on_main={(judges[0], "scotus", 7, MERITS_EVENT)},
+    )
+    assert {c["evaluator_id"] for c in queued["include"]} == set(judges[1:])
 
 
 def test_opinion_hold_names_the_resolution_and_the_release_day(tmp_path: Path) -> None:
