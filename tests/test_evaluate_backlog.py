@@ -8,8 +8,10 @@ them from committed ledger state (resolved event + prediction + no evaluation).
 
 from __future__ import annotations
 
+import json
 from datetime import date, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -18,8 +20,14 @@ from fedcourtsai.matrix import OPINION_HOLD_DAYS
 from fedcourtsai.paths import CasePaths
 from fedcourtsai.pipeline import opinion_record, pull
 from fedcourtsai.pipeline.lineup import WritingKind
-from fedcourtsai.pipeline.pull import PullQueues, derive_evaluate_backlog, evaluate_backlog
-from fedcourtsai.registry import enabled_evaluators
+from fedcourtsai.pipeline.pull import (
+    BacklogEntry,
+    PullQueues,
+    derive_evaluate_backlog,
+    evaluate_backlog,
+)
+from fedcourtsai.prediction_slices import SCOTUS_POPULATION_KEY
+from fedcourtsai.registry import enabled_evaluators, evaluators_for
 from fedcourtsai.schemas import CellFailure, EventKind, VoidedEvent
 from fedcourtsai.serialize import write_json
 from fedcourtsai.store import resolved_events
@@ -671,6 +679,80 @@ def test_a_stored_opinion_read_that_fails_holds_the_case(
         )
 
     assert backlog.case_ids == ("scotus/1", "scotus/2")
+
+
+def _mask_for_missing_body(data: Path, docket: int, evaluator_id: str) -> None:
+    """Commit a grading of the merits event that masked a semantic claim for want of a body."""
+    seed_evaluation(data, "scotus", docket, MERITS_EVENT, evaluator_id=evaluator_id)
+    path = (
+        CasePaths(data, "scotus", docket)
+        .event(MERITS_EVENT)
+        .evaluation(evaluator_id, "claude-baseline", "20260101T000000Z")
+    )
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["semantic_grades"] = {
+        "declared_set_version": "semantic-v1",
+        "grades": [
+            {
+                "claim_id": "majority-ground",
+                "grade": "not-addressed",
+                "mask_ground": "not-ingested",
+                "basis": "no majority opinion in the slot",
+            }
+        ],
+    }
+    path.write_text(json.dumps(record), encoding="utf-8")
+
+
+def test_a_body_landing_after_a_masked_grading_puts_the_case_back_on_the_backlog(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A decided merits event released from the hold with an empty slot was
+    graded on the mask. It is owed again once the Court's opinion is stored,
+    and settled once each judge holds a second run."""
+    db = corpus.corpus_db_path(tmp_path / "corpus")
+    data = tmp_path / "data"
+    decided = date(2026, 12, 9)
+    _resolved_event(db, "scotus", 1, MERITS_EVENT)
+    seed_prediction(data, "scotus", 1, MERITS_EVENT)
+    seed_merits_outcome(data, "scotus", 1, resolved_at=decided)
+    judges = [e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)]
+    for judge in judges:
+        _mask_for_missing_body(data, 1, judge)
+    # A fully graded cert case beside it, which must cost no corpus read.
+    _resolved_event(db, "scotus", 2)
+    seed_prediction(data, "scotus", 2, "evt-petition-disposition")
+    for judge in judges:
+        seed_evaluation(data, "scotus", 2, "evt-petition-disposition", evaluator_id=judge)
+
+    asked: list[str] = []
+    stored = pull.has_court_opinion
+
+    def _counted(conn: corpus.ReadConnection, **kwargs: Any) -> bool:
+        asked.append(kwargs["case_id"])
+        return stored(conn, **kwargs)
+
+    monkeypatch.setattr(pull, "has_court_opinion", _counted)
+
+    def _derive() -> tuple[BacklogEntry, ...]:
+        with corpus.connect_readonly(db) as conn:
+            return derive_evaluate_backlog(
+                conn, data, EVALUATORS, cap=5, max_attempts=5, today=decided + timedelta(days=20)
+            ).entries
+
+    # No body anywhere: the masked grading stands.
+    assert _derive() == ()
+    _store_court_opinion(db, "scotus/1", decided)
+    owed = _derive()
+    assert [(entry.case_id, entry.events) for entry in owed] == [("scotus/1", (MERITS_EVENT,))]
+    assert set(asked) == {"scotus/1"}
+
+    # Each judge's second run settles its cell, whatever it says.
+    for judge in judges:
+        seed_evaluation(
+            data, "scotus", 1, MERITS_EVENT, evaluator_id=judge, run_id="20261229T153900Z"
+        )
+    assert _derive() == ()
 
 
 def _store_court_opinion(db: Path, case_id: str, decided: date) -> None:

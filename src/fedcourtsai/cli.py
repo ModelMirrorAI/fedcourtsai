@@ -298,9 +298,10 @@ from .matrix import (
     classify_stranded_cells,
     drop_stranded_cells,
     evaluate_matrix,
-    event_has_evaluations,
     event_has_predictions,
+    grading_stands,
     opinion_hold,
+    owes_grading_with_body,
     parse_cases,
     predict_matrix,
     predicted_case_ids,
@@ -30935,6 +30936,11 @@ class _EvaluateFanout:
     its opinion body) — because collapsed, a fully-graded re-queue reads as a
     run with no predictions, and a held decision reads as one nobody owes.
 
+    ``second_gradings`` names no drop: each is a cell the matrix mints for a
+    judge that already graded its event, because the case's majority opinion
+    landed after a grading that masked for want of it
+    (:func:`fedcourtsai.matrix.owes_grading_with_body`).
+
     ``main_ledger_checked`` says whether the round was handed the listing of
     what `main` gained after its checkout: an empty ``graded_on_main`` means
     nothing only where it is true.
@@ -30949,6 +30955,7 @@ class _EvaluateFanout:
     graded_on_main: tuple[_DropRecord, ...]
     main_ledger_checked: bool
     held_awaiting_opinion: tuple[_DropRecord, ...]
+    second_gradings: tuple[_DropRecord, ...]
     candidates: int
     matrix: dict[str, list[dict[str, Any]]]
 
@@ -31117,6 +31124,7 @@ def _evaluate_fanout(
     already: list[_DropRecord] = []
     landed: list[_DropRecord] = []
     held: list[_DropRecord] = []
+    second: list[_DropRecord] = []
     for case in cases:
         case_id = ids.case_id(case.court, case.docket)
         # The judges of the case's own population, as `evaluate_matrix` routes.
@@ -31143,15 +31151,52 @@ def _evaluate_fanout(
                 else {
                     evaluator.id
                     for evaluator in evaluators
-                    if event_has_evaluations(
+                    if grading_stands(
                         settings.data_root,
                         case.court,
                         case.docket,
                         event_id,
                         evaluator_id=evaluator.id,
+                        body_present=presence.get(case_id),
                     )
                 }
             )
+            # A judge owed a second grading because the opinion landed after a
+            # grading that masked for want of it. Not a drop: the cell is
+            # minted, and named so a reader can tell it from a first grading.
+            # A held or voided event mints nothing, so it names none.
+            if (
+                not force
+                and not is_voided(case_id, event_id)
+                and opinion_hold(
+                    settings.data_root,
+                    case.court,
+                    case.docket,
+                    event_id,
+                    has_opinion=presence.get(case_id),
+                    today=today,
+                )
+                is None
+            ):
+                second.extend(
+                    _DropRecord(
+                        case_id,
+                        "graded again: the case's majority opinion landed after a grading "
+                        "that masked a semantic claim on not-ingested",
+                        event_id=event_id,
+                        actor_id=evaluator.id,
+                    )
+                    for evaluator in evaluators
+                    if (evaluator.id, case.court, case.docket, event_id) not in (on_main or ())
+                    and owes_grading_with_body(
+                        settings.data_root,
+                        case.court,
+                        case.docket,
+                        event_id,
+                        evaluator_id=evaluator.id,
+                        body_present=presence.get(case_id),
+                    )
+                )
             already.extend(
                 _DropRecord(
                     case_id,
@@ -31218,6 +31263,12 @@ def _evaluate_fanout(
             "opinion body",
             err=True,
         )
+    if report and second:
+        typer.echo(
+            f"{stage}: {len(second)} cell(s) grade an event a second time, its majority "
+            "opinion having landed after a grading that masked for want of it",
+            err=True,
+        )
     return _EvaluateFanout(
         requested=requested_cases,
         resolved=cases,
@@ -31228,6 +31279,7 @@ def _evaluate_fanout(
         graded_on_main=tuple(landed),
         main_ledger_checked=on_main is not None,
         held_awaiting_opinion=tuple(held),
+        second_gradings=tuple(second),
         candidates=candidates,
         matrix=matrix,
     )
@@ -33168,6 +33220,8 @@ def evaluate_plan_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map
                 "withheld_graded_on_main_cells": len(fanout.graded_on_main),
                 "held_awaiting_opinion_cells": len(fanout.held_awaiting_opinion),
                 "would_mint_cells": len(would_mint),
+                # Of those, the cells grading an event a second time.
+                "second_grading_cells": len(fanout.second_gradings),
                 "would_mint_cells_after_spend_gate": (0 if verdict.breached else len(would_mint)),
             },
             # Event grain: resolved events some enabled predictor never
@@ -33194,6 +33248,9 @@ def evaluate_plan_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map
         # read: a withheld count of zero is a finding only where it was.
         "main_ledger_guard": {"checked": fanout.main_ledger_checked},
         "held_awaiting_opinion": [r.as_json() for r in fanout.held_awaiting_opinion],
+        # Cells in `would_mint` that grade an event its judge already graded,
+        # because the opinion landed after a grading that masked for want of it.
+        "second_gradings_opinion_landed": [r.as_json() for r in fanout.second_gradings],
         "spend_gate": _spend_verdict_json(verdict),
         "would_mint": would_mint,
         **_plan_spend(would_mint, seam="evaluate", breached=verdict.breached),

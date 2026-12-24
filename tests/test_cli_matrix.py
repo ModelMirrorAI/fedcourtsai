@@ -2791,6 +2791,79 @@ def test_a_stored_opinion_of_the_court_releases_the_hold(tmp_path: Path) -> None
     _assert_evaluate_balances(landed)
 
 
+def test_a_plan_names_the_second_gradings_a_late_opinion_owes(tmp_path: Path) -> None:
+    # A decided merits event graded on the `not-ingested` mask, whose opinion
+    # the per-opinion record now stores: the plan mints every judge again and
+    # says which cells are second gradings, and the minting command agrees.
+    body = tmp_path / "issue-body.md"
+    body.write_text(
+        f'```json\n{{"court": "scotus", "docket": 24001, "events": ["{MERITS_EVENT}"]}}\n```\n'
+    )
+    env = _env(tmp_path, scope="scotus_docket", cases=("scotus/24001",), seed_predictions=False)
+    data_root = Path(env["FEDCOURTS_DATA_ROOT"])
+    decided = date(2026, 12, 9)
+    seed_prediction(data_root, "scotus", 24001, MERITS_EVENT)
+    seed_merits_outcome(data_root, "scotus", 24001, resolved_at=decided)
+    judges = ("claude-judge", "codex-judge", "gemini-judge")
+    for judge in judges:
+        seed_evaluation(data_root, "scotus", 24001, MERITS_EVENT, evaluator_id=judge)
+    masked = (
+        CasePaths(data_root, "scotus", 24001)
+        .event(MERITS_EVENT)
+        .evaluation("codex-judge", "claude-baseline", "20260101T000000Z")
+    )
+    record = json.loads(masked.read_text(encoding="utf-8"))
+    record["semantic_grades"] = {
+        "declared_set_version": "semantic-v1",
+        "grades": [
+            {
+                "claim_id": "majority-ground",
+                "grade": "not-addressed",
+                "mask_ground": "not-ingested",
+                "basis": "no majority opinion in the slot",
+            }
+        ],
+    }
+    masked.write_text(json.dumps(record), encoding="utf-8")
+    run_id = "20261229T153900Z"
+    plan_args = ["evaluate-plan", "--body-file", str(body), "--run-id", run_id]
+
+    standing = _plan(runner.invoke(app, plan_args, env=env).stdout)
+    assert standing["counts"]["cell_ledger"]["would_mint_cells"] == 0
+    assert standing["counts"]["cell_ledger"]["dropped_already_evaluated_cells"] == 3
+    assert standing["second_gradings_opinion_landed"] == []
+
+    db = corpus.corpus_db_path(Path(env["FEDCOURTS_CORPUS_ROOT"]))
+    _store_court_opinion(db, "scotus/24001", decided)
+    planned = runner.invoke(app, plan_args, env=env)
+    minted = runner.invoke(
+        app, ["evaluate-matrix", "--body-file", str(body), "--run-id", run_id], env=env
+    )
+
+    assert planned.exit_code == 0, planned.output
+    plan = _plan(planned.stdout)
+    ledger = plan["counts"]["cell_ledger"]
+    assert ledger["would_mint_cells"] == 3
+    assert ledger["second_grading_cells"] == 3
+    assert ledger["dropped_already_evaluated_cells"] == 0
+    assert {d["actor_id"] for d in plan["second_gradings_opinion_landed"]} == set(judges)
+    _assert_evaluate_balances(plan)
+    assert minted.exit_code == 0, minted.output
+    assert {c["evaluator_id"] for c in _cells(minted.stdout)} == set(judges)
+    assert "3 cell(s) grade an event a second time" in minted.stderr
+
+    # A second run settles a judge, and the plan stops naming it.
+    seed_evaluation(
+        data_root, "scotus", 24001, MERITS_EVENT, evaluator_id="codex-judge", run_id=run_id
+    )
+    partial = _plan(runner.invoke(app, plan_args, env=env).stdout)
+    assert {d["actor_id"] for d in partial["second_gradings_opinion_landed"]} == {
+        "claude-judge",
+        "gemini-judge",
+    }
+    _assert_evaluate_balances(partial)
+
+
 def _store_court_opinion(db: Path, case_id: str, decided: date) -> None:
     """Record the Court's own opinion deciding ``case_id`` in the per-opinion record."""
     lead = opinion_record.OpinionEntry(

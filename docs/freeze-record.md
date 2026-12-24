@@ -29441,3 +29441,130 @@ freeze commit is recorded here.
     of a merits event whose `process_version.digest` is one of the three
     `proc-v31` judge digests is stated beside this entry's placeholders when
     they are filled: 0 means the `rubrics` list separates the two sides.
+- **A decided merits event graded without its opinion is graded once more
+  when the opinion lands; recorded 2026-12-24.** A change to **which
+  gradings the evaluate lane owes**, under unchanged digests. It is recorded
+  ahead of the promotion that carries it, and it names in advance the
+  gradings it replaces.
+
+  **Why.** The entry before this one fills the majority slot from the
+  Court's own opinion and left the 27 gradings of `scotus/73278510` as
+  committed, saying a later change with its own entry would say otherwise.
+  This is that change. The maintainer chose on 2026-12-24 to grade the case
+  again, all nine cells of it, because a merits grading that never read the
+  opinion grades the pipeline's coverage and not the forecast's reasoning.
+  The lane takes no case list, by design, so the second grading is a rule on
+  committed state and not a dispatch that names the case.
+
+  **What moved.** The already-graded gate, in the one place the fan-out and
+  the backlog deriver both ask it (`matrix.grading_stands`). A judge's
+  committed grading of an event no longer settles the cell when all four
+  hold (`matrix.owes_grading_with_body`):
+  - the event is a decided merits moment whose judgment publishes an opinion
+    (`matrix.decided_merits_resolution`; a DIG and an equally divided
+    affirmance never qualify);
+  - the case now has a majority body to stage (`matrix.body_presence`, the
+    presence the hold already reads: the per-opinion record stores the
+    Court's opinion deciding the case, or the row carries an enriched body);
+  - some committed grading of the event, by any judge and superseded or not,
+    carries a `semantic_grades` row masked on `not-ingested`
+    (`matrix.graded_without_body`); and
+  - this judge has committed a grading of the event under exactly one run.
+
+  The event is then owed to every judge of its population, including a judge
+  whose own first grading carried no such mask, so that all of them read the
+  same slot. The last condition bounds it: a judge grades an event a second
+  time at most once, whatever the second grading says, so a judge that masks
+  again with the body staged does not re-queue the event. A cell that fails
+  commits no grading and stays owed until it lands or meets the per-cell
+  attempt cap, as a first grading does. The round's listing of what `main`
+  gained after its checkout withholds a second grading another round already
+  landed, as it withholds a first.
+
+  **What the trigger is conditioned on.** The mask is the judge's own word
+  (`mask_ground` is not a harness fact), so the rule selects on a grader's
+  output. It does not select on a predictor's score, on the outcome, or on
+  what any grading said about a forecast: the mask says only that the slot
+  was empty. A judge that graded a semantic claim from another file with the
+  slot empty wrote no mask of its own and is still graded again, because the
+  trigger is read at the event and not at the judge. The second grading
+  cannot read the first: the evaluate cell removes the committed
+  `evaluations/` tree from the agent's checkout before the engine starts.
+
+  **What a second grading replaces, and what it does not.** Nothing is
+  deleted. Every board counts one grading per (case, event, predictor,
+  evaluator), newest on the harness clock
+  (`integrity.latest_evaluation_runs`), and the semantic census collapses the
+  same way, so the second grading supersedes the first wherever a figure is
+  built. It is a whole evaluation, so it replaces the judge-written fields
+  together: `semantic_grades`, `reasoning_quality`,
+  `predicted_reasoning_quality` and its review, `leakage` and the notes. The
+  harness-computed fields are recomputed at the second stamp from the same
+  prediction and the same outcome; a base-rate figure follows the statpack
+  the second stamp reads, which need not be the first's. The second grading
+  carries the judge digest live on the day it runs, so the superseded and
+  the surviving grading of one cell can sit under different labels, and the
+  frozen scope reads whichever its label admits.
+
+  **How it is registered.** No digest moves: `uv run fedcourts
+  process-digest --all` prints the same labels and digests with and without
+  the change (`proc-v31` judges `e99089a40bda`, `619fcb221047`,
+  `8a30d52b9a59`). The evaluate prompt is untouched and no boundary row is
+  added, since the harness boundaries are the predictor side's. This entry is
+  the registration. The rule takes effect at the first evaluate round planned
+  on a `main` that holds it.
+
+  **The census at authoring.** On `origin/main` at `3b3243a13` the ledger
+  holds a `not-ingested` mask on exactly three events, all of
+  `scotus/73278510`: `evt-argument-judgment`, `evt-brief-judgment` and
+  `evt-order-judgment`, 48 masked rows across 27 evaluations, each of the
+  three judges holding one run of each event (`20261223T154346Z`). The
+  per-opinion record stores the Court's opinion for the case. Planned under
+  `origin/main`'s corpus pointer over the ranged backend (`corpus-info`:
+  latest pull 2026-12-24, latest snapshot 2026-07-13) against that ledger,
+  `uv run fedcourts evaluate-plan --court scotus --docket 73278510` prints
+  `candidate_cells=12, dropped_predictionless_cells=3,
+  dropped_already_evaluated_cells=0, withheld_graded_on_main_cells=0,
+  held_awaiting_opinion_cells=0, would_mint_cells=9, second_grading_cells=9`
+  and prices the nine cells at $36.21 at the planning rates, which for the
+  evaluate seam are an assumption and not a measurement. So the rule's whole
+  reach at authoring is the nine cells the maintainer chose, and they are
+  graded on the first backlog round after the carrying promotion, behind the
+  review hold like any round.
+
+  **What a reader may claim.** The 27 first gradings were made under the
+  `proc-v30` judge digests with an empty slot, and the 27 that replace them
+  are made under the digests live at that round with the Court's opinion in
+  the slot, so the two sets differ in rubric label and in what was read at
+  once, and a comparison of them separates neither. The first set stays in
+  the ledger and is quotable only as that: gradings made without the
+  opinion. Six of its semantic rows, `claude-judge`'s on
+  `evt-brief-judgment`, were graded against the same bytes by a route the
+  prompt did not give, and they are superseded with the rest. The semantic
+  census reads `evt-order-judgment` alone among merits moments, so after the
+  second gradings land its `forward/all` reading of this case is the three
+  judges' second gradings of that event over three predictors, and the six
+  masked units the previous entry counted leave the `not-ingested` bucket
+  unless a second grading masks again. Looking ahead, a second grading can
+  only follow a first made on or after the hold's release day, or by a round
+  that could not read the presence, so with the record's daily read of the
+  Court's opinions listing the rule is expected to fire rarely; each firing
+  is visible in the plan (`second_gradings_opinion_landed`) and in the ledger
+  as a second run directory under the judge.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_matrix.py tests/test_cli_matrix.py
+    tests/test_evaluate_backlog.py -k "second or masked or body"` is green;
+  - `uv run fedcourts process-digest --all` prints the same labels and
+    digests at the carrying merge as at its first parent;
+  - the first backlog round after the promotion lists nine cells of
+    `scotus/73278510` under `second_gradings_opinion_landed` in its plan
+    report, and its collect PR adds 27 `evaluation.json` files under a
+    second run directory for the three merits events;
+  - on `main` after that PR merges, `uv run fedcourts evaluate-plan --court
+    scotus --docket 73278510` prints `would_mint_cells=0` and
+    `second_grading_cells=0`, and the surviving `semantic_grades` rows of
+    the case are not all `not-ingested`.

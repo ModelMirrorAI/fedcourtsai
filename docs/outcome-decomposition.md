@@ -2047,7 +2047,9 @@ grade needs. In dependency order, most binding first, what is still owed:
    holds a decided merits event for up to 14 days until a body lands
    ([pipeline.md](pipeline.md#the-evaluate-queue-is-level-triggered-too)), so a
    `not-ingested` mask on a newly decided case means no body reached the
-   corpus within the window, not that the grading outran it.
+   corpus within the window, not that the grading outran it. Where a body
+   lands after such a grading, each judge grades the event once more and the
+   second grading supersedes the first.
 3. **Any baseline.** Left open as an empirical question above.
 4. **An argument date.** `majority-ground`'s forecastability decays across the
    Term and no artifact records the vantage, so the caveat above travels as

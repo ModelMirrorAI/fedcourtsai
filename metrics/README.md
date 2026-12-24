@@ -1614,7 +1614,11 @@ a DIG and an equally divided affirmance are never
 held, since no body will come. For a merits grading made after the promotion
 that carried the hold, `not-ingested` ordinarily reads *the body did not reach
 the corpus within two weeks of the decision*; a round that could not read the
-presence grades unheld, and the artifact does not record which applied. The
+presence grades unheld, and the artifact does not record which applied. A body
+that lands after a masked grading buys the event one more grading from each
+judge, which supersedes the first, so a `not-ingested` row that survives on a
+case with a stored opinion is a second grading's own word or a cell that has
+not landed yet. The
 bucket also holds events that were never held (body-less judgments), and the
 artifact does not record which reading applies
 to a given grading. A merits grading made before the promotion that carried

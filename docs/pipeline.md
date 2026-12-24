@@ -5073,7 +5073,14 @@ carries an enriched body (`matrix.body_presence`). It waits only for a body that
 can arrive: a DIG or an equally divided affirmance publishes no majority opinion
 (`matrix.BODILESS_JUDGMENTS`), so neither is held. The moment the body lands it is graded on the next
 tick; on the release day it is graded regardless, masking on `not-ingested` if
-the body never came. The hold, and the backlog derivation under it, are counted
+the body never came. A body that lands after such a grading puts the event back
+on the backlog once: every judge of its population that has graded it under a
+single run grades it again, so all of them read the same full slot, and a judge
+holding a second run is settled whatever that run says
+(`matrix.owes_grading_with_body`). The second grading supersedes the first on
+every board and deletes nothing; `evaluate-plan` lists those cells under
+`second_gradings_opinion_landed` and counts them in
+`counts.cell_ledger.second_grading_cells`, inside `would_mint_cells`. The hold, and the backlog derivation under it, are counted
 on the run id's day, so the plan report re-derives exactly the cases and held
 cells the matrix step derived; `--force` does
 not lift it, since a re-grade inside the window would read the same empty slot;
@@ -5144,7 +5151,9 @@ grading supersedes rather than double-counts (a fresh `evaluation.json` the
 collapse counts, not the in-place recompute a `regrade-stale` repair dispatches), and the
 `evaluate-matrix` plan gate drops a
 cell whose judge has already graded the event (per evaluator) so a re-derivation
-spends model tokens only on the *missing* judges. The gate works at (evaluator,
+spends model tokens only on the *missing* judges. The one grading the gate lets
+through twice is a decided merits event's, graded on the `not-ingested` mask
+before its opinion body landed (above). The gate works at (evaluator,
 event) grain, which carries one accepted limitation: a prediction committed
 *after* a judge graded the event is not re-scored by that judge. What the coarse
 grain buys is the spend, and what it costs is a coverage gap that falls
