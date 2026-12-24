@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Read",
+    "Bash"
+  ],
+  "helpful": [
+    "record/opinion/writings/ with writings.json: both the opinion of the Court and the concurrence, with digests",
+    "complete vote record in outcome.json",
+    "blinded retrieval logs with result_capture markers"
+  ],
+  "gaps": [
+    "majority-opinion.txt/opinion.json were not staged although writings/ held the opinion of the Court; the prompt's semantic-grading rule keys on the missing slot",
+    "vote_accuracy compares the label 'majority' without regard to which judgment the predicted majority was for, and matches Justice names by exact string"
+  ],
+  "notes": "Statpack used only to describe parsed/granted coverage of the merits pool; no rate written."
+}

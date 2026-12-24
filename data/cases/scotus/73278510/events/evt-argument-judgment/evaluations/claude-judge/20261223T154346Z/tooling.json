@@ -1,0 +1,23 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/73278510",
+  "gaps": [
+    "record/opinion/majority-opinion.txt was not staged although the opinion of the Court is present under writings/, which forced a semantic mask on a decided, ingested opinion",
+    "the argument transcript the candidates quote is not in the evaluator's record, so page-cited argument quotations could not be verified"
+  ],
+  "helpful": [
+    "statpack-at: let me check candidates' base-rate figures against the build they actually read",
+    "staged writings with writings.json made the forecast-document grade straightforward"
+  ],
+  "notes": "gemini-baseline's retrieval log is entirely unobserved; graded on queries.",
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "tools_used": [
+    "shell",
+    "file-read",
+    "fedcourts statpack-at"
+  ],
+  "used_base_rates": true,
+  "used_corpus_query": false
+}

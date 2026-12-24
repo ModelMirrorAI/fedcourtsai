@@ -1,0 +1,187 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.45,
+    "notes": "Resolves a clean 2-2 circuit split on the meaning of 'goods or services' in the VPPA's 'consumer' definition (18 U.S.C. 2710(a)(1)), with meaningful class-action and statutory-damages exposure for digital publishers and retailers using ad-tracking pixels (reflected in 14 amicus filings). However, as the unanimous 9-0 opinion underscores, it is a narrow single-phrase statutory ruling that decides no constitutional question and leaves major threshold VPPA defenses (video tape service provider status under 2710(a)(4) and knowing PII disclosure under 2710(a)(3)) open on remand, placing it near the middle of the SCOTUS argued merits docket."
+  },
+  "brier_score": 0.07840000000000001,
+  "brier_skill_score": 0.10446120813972071,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.72,
+        "score": 0.00914506305320592
+      }
+    ],
+    "declared_set_version": "merits-v2",
+    "distributions": [
+      {
+        "baseline": {
+          "Alito": 0.10223890322309027,
+          "Barrett": 0.10663016071331759,
+          "Gorsuch": 0.11679630341295441,
+          "Jackson": 0.09865052470497307,
+          "Kagan": 0.11055741761729834,
+          "Kavanaugh": 0.10639816042019432,
+          "Roberts": 0.11055741761729834,
+          "Sotomayor": 0.10639816042019432,
+          "Thomas": 0.11471667481440238,
+          "per-curiam": 0.027056277056277056
+        },
+        "claim_id": "majority-author",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 0,
+          "Gorsuch": 1,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0,
+          "per-curiam": 0
+        },
+        "probabilities": {
+          "Alito": 0.08,
+          "Barrett": 0.11,
+          "Gorsuch": 0.11,
+          "Jackson": 0.11,
+          "Kagan": 0.22,
+          "Kavanaugh": 0.12,
+          "Roberts": 0.08,
+          "Sotomayor": 0.09,
+          "Thomas": 0.07,
+          "per-curiam": 0.01
+        },
+        "score": -0.03241753993376956,
+        "scored": true
+      },
+      {
+        "baseline": {
+          "Alito": 0.19193971692166636,
+          "Barrett": 0.12499357285422923,
+          "Gorsuch": 0.20436476242201299,
+          "Jackson": 0.27700369752012655,
+          "Kagan": 0.08912333910540811,
+          "Kavanaugh": 0.1289278036286514,
+          "Roberts": 0.040468882411343325,
+          "Sotomayor": 0.21227504981222436,
+          "Thomas": 0.3135966357153081
+        },
+        "claim_id": "separate-writers",
+        "outcome": {
+          "Alito": 0,
+          "Barrett": 1,
+          "Gorsuch": 0,
+          "Jackson": 0,
+          "Kagan": 0,
+          "Kavanaugh": 0,
+          "Roberts": 0,
+          "Sotomayor": 0,
+          "Thomas": 0
+        },
+        "probabilities": {
+          "Alito": 0.28,
+          "Barrett": 0.14,
+          "Gorsuch": 0.24,
+          "Jackson": 0.26,
+          "Kagan": 0.06,
+          "Kavanaugh": 0.3,
+          "Roberts": 0.02,
+          "Sotomayor": 0.18,
+          "Thomas": 0.36
+        },
+        "score": -0.012068918632425003,
+        "scored": true
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.00914506305320592,
+    "total": 0.00914506305320592
+  },
+  "correct": 0,
+  "created_at": "2026-12-23T15:59:54.961603Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-argument-judgment",
+  "judgment_correct": 0,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward-mode prediction run on 2026-10-28 over the 2026-10-15 post-argument snapshot, six weeks before the 2026-12-09 merits decision. All 37 logged calls were local workspace reads, writes, and validation checks over provisioned inputs and metrics/statpack.md (result_capture_coverage is 0.0 as an engine standing capture shape); no external retrieval or outcome material existed or surfaced.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.68,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records judgment='reversed', and writings/OT2026-3/01-opinion-of-the-court.txt concludes that the Sixth Circuit's judgment is 'reversed, and the case is remanded for further proceedings' rather than vacated.",
+        "claim": "The Court vacates the Sixth Circuit's judgment rather than reversing outright and remands for further proceedings.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "outcome.json and writings/OT2026-3/ show a unanimous 9-0 decision authored by Justice Gorsuch, with no dissents and a solo concurrence by Justice Barrett on Article III standing.",
+        "claim": "The Court divides 7-2, with Justice Kagan authoring the majority opinion, Justice Kavanaugh concurring on open remand defenses, and Justice Alito dissenting joined by Justice Thomas.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "In writings/OT2026-3/01-opinion-of-the-court.txt (Parts II-A and II-B), Justice Gorsuch gives unmodified 'goods or services' its ordinary 1988 dictionary meaning, contrasts it with the explicit video modifiers in 2710(a)(3) and (a)(4) within the same statutory sentence, reads 'from a video tape service provider' as identifying the source rather than restricting the offerings, and notes Paramount's reading would render 'video' superfluous in (a)(3).",
+        "claim": "The majority holds that 'goods or services' in 18 U.S.C. 2710(a)(1) carries its ordinary 1988 meaning covering all offerings of a video tape service provider, relying on meaningful variation against 2710(a)(3) and (a)(4) and reading the 'from' clause as specifying source rather than subject matter.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "In writings/OT2026-3/01-opinion-of-the-court.txt (Part II-B), the Court specifically rejects Paramount's 2710(b)(2)(B)(ii)(I) ongoing-consent objection, relies on 2710(d) and (e)'s broader 'any person' phrasing to show Congress deliberately calibrated who may sue for private damages separately from what video PII is protected, and rejects narrowing the statutory text to 1988 brick-and-mortar expectations.",
+        "claim": "The majority rejects Paramount's 2710(b)(2)(B) consent-mismatch and 1988 brick-and-mortar purpose arguments and invokes 2710(d) and (e)'s consumer-independent PII provisions to confirm that consumer status and protected video PII serve distinct statutory functions.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "In writings/OT2026-3/01-opinion-of-the-court.txt (Part II-B), the Court confines its ruling to 'who can qualify as a consumer under the Act,' expressly leaves open on remand whether Paramount is a 'video tape service provider' under 2710(a)(4) and whether pixel transmissions 'knowingly disclose' PII under 2710(a)(3), and silently exercises jurisdiction without disturbing standing.",
+        "claim": "The opinion confines its holding to the 'consumer' definition in 2710(a)(1), expressly leaving open for remand whether Paramount is a covered video tape service provider under 2710(a)(4) and whether Meta Pixel transmissions knowingly disclose PII under 2710(a)(3), without disturbing Article III standing.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261028T011516Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:59:54.961603Z"
+  },
+  "reasoning_quality": 0.86,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "The Court issued a signed merits opinion on 2026-12-09 (merits_decision_method='argued-signed'), but record/opinion/majority-opinion.txt is absent from the staged record (not ingested into the corpus majority-opinion slot), and substitute texts are excluded under the semantic-v1 contract.",
+        "claim_id": "majority-ground",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      },
+      {
+        "basis": "The Court issued a signed merits opinion on 2026-12-09 (merits_decision_method='argued-signed'), but record/opinion/majority-opinion.txt is absent from the staged record (not ingested into the corpus majority-opinion slot), and substitute texts are excluded under the semantic-v1 contract.",
+        "claim_id": "ground-breadth",
+        "grade": "not-addressed",
+        "mask_ground": "not-ingested"
+      }
+    ]
+  },
+  "vote_accuracy": 0.7777777777777778
+}

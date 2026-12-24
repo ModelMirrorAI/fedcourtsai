@@ -1,0 +1,25 @@
+{
+  "available": [],
+  "available_rule": null,
+  "day": "2026-12-24",
+  "entries": [
+    {
+      "case": "Kadrey v. Meta Platforms",
+      "category": "copyright",
+      "court": "cand",
+      "date_filed": "2026-12-23",
+      "docket_id": 67569326,
+      "docket_number": "3:23-cv-03417",
+      "entry_id": 490317738,
+      "entry_number": 911,
+      "kind": "motion",
+      "motion": "summary-judgment",
+      "supersedes": null,
+      "url": "https://www.courtlistener.com/docket/67569326/911/kadrey-v-meta-platforms-inc/"
+    }
+  ],
+  "rule": "ai-activity-v2",
+  "schema_version": "1.0",
+  "state": [],
+  "state_rule": null
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "claude-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "file reads of the staged record",
+    "fedcourts statpack-at",
+    "metrics/statpack.md"
+  ],
+  "helpful": [
+    "record/opinion/writings/ with writings.json made the forecast-document grade checkable against the Court's own text",
+    "statpack-at reproduced the build the candidates quoted (359/515 parsed, 557 granted)"
+  ],
+  "gaps": [
+    "majority-opinion.txt slot was empty although the opinion of the Court was staged as a writing; the contract does not say whether the writing may stand in for the slot on semantic grading",
+    "no stated rule for matching Justice name spellings in vote_accuracy"
+  ],
+  "notes": "All three candidates were forward cells; leakage check was a confirmation, not a finding."
+}

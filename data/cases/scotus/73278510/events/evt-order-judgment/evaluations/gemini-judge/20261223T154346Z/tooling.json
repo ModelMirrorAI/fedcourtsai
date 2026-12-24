@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "read_file",
+    "list_directory",
+    "grep_search",
+    "write_file",
+    "run_shell_command (fedcourts statpack-at, fedcourts paths, schema validation)"
+  ],
+  "helpful": [
+    "fedcourts statpack-at rebuilt commit ab6fb84c09a6 so all three candidates' 359/515 (69.7%) merits baseline figures could be checked against the exact pack in force at prediction time.",
+    "record/opinion/writings/OT2026-3/ staged both Justice Gorsuch's opinion of the Court and Justice Barrett's standing concurrence, providing complete opinion text for grading predicted_reasoning.md."
+  ],
+  "gaps": [],
+  "notes": "record/opinion/writings/ carried both writings from the SCOTUS opinion-record channel while record/opinion/majority-opinion.txt remained unpopulated, so predicted_reasoning_quality was graded against the staged writings and semantic_grades masked on not-ingested per protocol."
+}

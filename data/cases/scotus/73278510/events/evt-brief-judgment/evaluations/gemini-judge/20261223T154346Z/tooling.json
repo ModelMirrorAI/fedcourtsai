@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "gemini-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts statpack-at"
+  ],
+  "helpful": [
+    "Staged slip writings under record/opinion/writings/OT2026-3/ with writings.json manifest allowed direct, exact checking of predicted_reasoning.md claims against both Justice Gorsuch's opinion of the Court and Justice Barrett's concurrence.",
+    "fedcourts statpack-at resolved the exact prediction-time statpack build (ab6fb84c09a6) to verify all three candidates' 2026-08-16 merits base-rate citations cleanly inside the blind."
+  ],
+  "gaps": [],
+  "notes": "record/opinion/majority-opinion.txt was absent on this day-14 release run while record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt was staged via --writings; semantic_grades masked on not-ingested per the prompt contract while predicted_reasoning_quality used the staged writings."
+}

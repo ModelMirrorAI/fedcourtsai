@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/9526000890",
+  "flags": [
+    {
+      "category": "provisioning",
+      "event_id": "evt-motion-disposition",
+      "message": "The event resolved 2026-12-21 (application denied by Justice Kagan) but all three forward predictions ran 2026-12-22 on a snapshot truncated at arrival (cutoff 2026-11-24): a decided case was provisioned as a forward cell. I found no sign the disposition reached any candidate and marked none as leakage-suspected, but the forward label does not describe an open case here.",
+      "severity": "warning"
+    },
+    {
+      "category": "leakage-disclosure",
+      "event_id": "evt-motion-disposition",
+      "message": "claude-baseline ran an unbounded corpus query on this case's own caption with a denial filter (--case-name \"Rynn\"); its retrieval.md discloses the query was refused with a usage error and returned no rows. Graded influenced_prediction none; the log holds digests only, so the refusal rests on the candidate's disclosure.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

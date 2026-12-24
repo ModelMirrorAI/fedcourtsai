@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.05,
+    "notes": "The immediate stakes concern three applicants\u2019 access to Arizona courts. The stay would leave the dependency dismissal and care arrangements intact. The single-Justice denial announces no rule for other litigants."
+  },
+  "brier_score": 4e-06,
+  "brier_skill_score": 0.9997061852399737,
+  "case_id": "scotus/9526000890",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.002,
+        "score": 0.013610019934335403
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.012,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.025,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.005,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.001,
+          "Barrett": 0.001,
+          "Gorsuch": 0.002,
+          "Jackson": 0.001,
+          "Kagan": 0.002,
+          "Kavanaugh": 0.001,
+          "Roberts": 0.001,
+          "Sotomayor": 0.001,
+          "Thomas": 0.002
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013610019934335403,
+    "total": 0.013610019934335403
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:05:19.751410Z",
+  "engine": "codex",
+  "evaluator_id": "codex-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "none",
+    "mode": "forward",
+    "notes": "The log says forward, but the December 22 run followed the December 21 denial. Calls record status only, so their contents cannot be verified from missing dates. The queries show the arrival snapshot, application, corpus searches bounded before November 23 and precedent lookups for Hollingsworth and Cox. Neither the queries nor the prose show retrieval or use of the denial. The forecast even places it in early to mid-December.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gpt-6.3-astra",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.63,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "The December 21 entry says \u201cApplication (26A890) denied by Justice Kagan.\u201d The outcome records no referral.",
+        "claim": "Justice Kagan will deny the application herself in a single line without referral.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "The only entries are submission and denial. The interim signals show no request and zero amicus briefs.",
+        "claim": "There will be no response request or amicus filing before disposition.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "November 23 to December 21 was four weeks. The docket lists December 21 as the docketing date as well.",
+        "claim": "The denial will come in early to mid-December, about one to three weeks after submission.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The June 2 memorandum, paragraphs 5\u20136 and footnote 2, recognizes time-bar exceptions, applies law of the case and assumes the claims are not moot. The October 7 and 30 orders expressly restrict filings.",
+        "claim": "Mootness and untimeliness independently foreclose the underlying claims, leaving only preliminary notice with no operative filing restraint to stay.",
+        "status": "not-borne-out"
+      },
+      {
+        "basis": "The docket supplies no explanation for the denial. It cannot establish which stay factors Kagan considered dispositive.",
+        "claim": "Justice Kagan will deny relief for lack of finality, prospects of reversal and irreparable harm.",
+        "status": "unresolved"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261222T141735Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:39c025303e37997bda7ec1b3a504cea03bebdf4df9050dd66abc286b3cfb5305",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:05:19.751410Z"
+  },
+  "reasoning_quality": 0.31,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

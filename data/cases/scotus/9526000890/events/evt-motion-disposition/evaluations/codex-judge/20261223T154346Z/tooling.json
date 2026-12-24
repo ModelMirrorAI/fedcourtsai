@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9526000890",
+  "run_id": "20261223T154346Z",
+  "role": "evaluator",
+  "actor_id": "codex-judge",
+  "used_corpus_query": false,
+  "used_base_rates": true,
+  "tools_used": [
+    "Blinded retrieval logs",
+    "Staged docket and application",
+    "Committed statpack",
+    "fedcourts statpack-at",
+    "fedcourts query --help",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "The dated docket exposed a forward run after resolution.",
+    "The appended state orders allowed independent checks of the filing restrictions and response dates."
+  ]
+}

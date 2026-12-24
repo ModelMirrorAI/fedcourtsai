@@ -1,0 +1,1 @@
+No retrieval beyond the provisioned inputs (plus local reconstruction of the prediction-time statpack build `d10986950e33d4e4eded89ca015d38a17a7b55d7` via `uv run fedcourts statpack-at` from git history).

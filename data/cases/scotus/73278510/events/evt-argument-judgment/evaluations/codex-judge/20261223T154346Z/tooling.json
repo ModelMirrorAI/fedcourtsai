@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/73278510",
+  "run_id": "20261223T154346Z",
+  "actor_id": "codex-judge",
+  "role": "evaluator",
+  "used_base_rates": true,
+  "used_corpus_query": false,
+  "tools_used": [
+    "Staged case files and blinded logs",
+    "metrics/statpack.md and metrics/statpack.json",
+    "Python jsonschema"
+  ],
+  "helpful": [
+    "Complete votes",
+    "Separate opinion files with verifiable digests",
+    "Grant date in the first merits event"
+  ],
+  "gaps": [
+    "The argument transcript and features used by the candidates were unavailable for comparing their reported counts."
+  ]
+}

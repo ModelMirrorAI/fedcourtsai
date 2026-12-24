@@ -1,0 +1,131 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.08,
+    "notes": "Routine private stay-of-mandate application arising out of an unpublished Ninth Circuit memorandum affirming a discretionary Rule 60(b)(5) denial in a bilateral ~$19.15M foreign-arbitration judgment-debt and Chapter 7 bankruptcy dispute; zero amicus participation, no government party, no genuine circuit split (the district court expressly declined to reach categorical unavailability and rested on disputed pre-arbitration third-party payment evidence and international comity), and summary single-Justice denial by Justice Kagan five days after submission without calling for a response or referring to the Court."
+  },
+  "brier_score": 0.0004,
+  "brier_skill_score": 0.9706185239973701,
+  "case_id": "scotus/9526000886",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.11667913238593867,
+        "claim_id": "interim-disposition",
+        "outcome": 0,
+        "probability": 0.02,
+        "score": 0.013214019934335405
+      },
+      {
+        "baseline": null,
+        "claim_id": "response-requested-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "referral-increment",
+        "outcome": 0,
+        "probability": 0.05,
+        "score": null
+      },
+      {
+        "baseline": null,
+        "claim_id": "amicus-increment",
+        "outcome": 0,
+        "probability": 0.01,
+        "score": null
+      }
+    ],
+    "declared_set_version": "interim-v3",
+    "distributions": [
+      {
+        "baseline": null,
+        "claim_id": "order-writers",
+        "outcome": null,
+        "probabilities": {
+          "Alito": 0.003,
+          "Barrett": 0.002,
+          "Gorsuch": 0.003,
+          "Jackson": 0.004,
+          "Kagan": 0.003,
+          "Kavanaugh": 0.002,
+          "Roberts": 0.002,
+          "Sotomayor": 0.003,
+          "Thomas": 0.003
+        },
+        "score": null,
+        "scored": false
+      }
+    ],
+    "floor": 0.0,
+    "lift": 0.013214019934335405,
+    "total": 0.013214019934335405
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T16:21:23.718485Z",
+  "engine": "gemini",
+  "evaluator_id": "gemini-judge",
+  "event_id": "evt-motion-disposition",
+  "judgment_correct": null,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward prediction placed on 2026-12-21 against snapshot 2026-12-18.json, one day before the December 22, 2026 denial order existed. All 10 calls in retrieval_log.json are captured (result_capture_coverage 1.0): retrieval was limited to local provisioned files, committed statpack files, and a corpus query for recently denied 2020s applications (latest retrieved_doc_date 2026-12-18 on unrelated dockets), with no web or CourtListener queries.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "gemini-4-carbon",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.86,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json records actual_disposition 'denied', interim_reading 'denied', interim_granted 0, and writing_roles null; snapshot 2026-12-22.json records 'Application (26A886) denied by Justice Kagan.' with no administrative stay or opinion link.",
+        "claim": "Justice Kagan will deny the application herself in a one-line order with no opinion, granting neither a stay pending certiorari nor an administrative stay.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.response_requested as false, and snapshot 2026-12-22.json contains no response call.",
+        "claim": "No response will be called for from the respondent.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.referred_to_court as false, and snapshot 2026-12-22.json shows single-Justice disposition by Justice Kagan.",
+        "claim": "The application will not be referred to the full Court.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json records interim_signals.amicus_briefs as 0, writing_roles null, and noted_dissent_from_denial null.",
+        "claim": "No amicus briefs will be filed and no Justice will write on the order.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Justice Kagan denied the application on the merits on December 22, 2026 (five days after submission, one day past the scheduled December 21 mandate date) rather than dismissing it as moot.",
+        "claim": "The application will be disposed of within about one to two weeks of submission (around the holiday break) rather than mooted by the December 21 Ninth Circuit mandate date.",
+        "status": "borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20261221T210902Z",
+  "predictor_id": "claude-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:78a32575cc610eb1804c6f59df2fd1f5a53eb18b0f64eba6d42b9f612c43a031",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T16:21:23.718485Z"
+  },
+  "reasoning_quality": 0.72,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.11667913238593867,
+  "semantic_grades": null,
+  "vote_accuracy": null
+}

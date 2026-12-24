@@ -29157,8 +29157,8 @@ freeze commit is recorded here.
 
   **The amendment debt.** It is unchanged. This entry adds no new token.
 
-  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
-  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+  Carried to `main` by the promotion tagged `promotion/2026-12-23-2` (merge
+  commit `c108ba16eb58cc3b577db09838e847fca63155d8`, merged `2026-12-23T22:41:44Z`).
 
   The runnable effect check once it is live:
   - `uv run pytest tests/test_documents.py -k "ending_the_line or signless

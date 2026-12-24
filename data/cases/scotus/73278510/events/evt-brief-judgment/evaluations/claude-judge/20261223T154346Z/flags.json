@@ -1,0 +1,21 @@
+{
+  "actor_id": "claude-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "provisioning",
+      "event_id": "evt-brief-judgment",
+      "message": "record/opinion/majority-opinion.txt and opinion.json are absent, but record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (with sha256 in writings.json) carries the Court's opinion. The prompt says an absent majority slot masks semantic claims as not-ingested; that ground is factually false here, so I graded semantic_grades for all three candidates against the staged opinion-of-the-court writing instead of masking. If the mask was intended, those six rows should be not-addressed/not-ingested; other evaluators may have chosen differently, which would show up as inter-grader disagreement on this unit.",
+      "severity": "warning"
+    },
+    {
+      "category": "data-quality",
+      "event_id": "evt-brief-judgment",
+      "message": "codex-baseline's vote block names Justices in full ('John G. Roberts, Jr.') while outcome.json uses surnames. pipeline.evaluate.vote_accuracy matches on the exact string and would return null; I wrote 0.6667 by matching names as a reader would. Separately, for claude-baseline and codex-baseline (affirm forecasts) the literal 'majority' label matches a 9-0 majority to reverse, so vote_accuracy credits six calls each that were wrong on direction.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

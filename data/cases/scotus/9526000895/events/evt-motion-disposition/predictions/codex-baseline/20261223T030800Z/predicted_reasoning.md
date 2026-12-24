@@ -1,0 +1,5 @@
+I expect Justice Thomas to deny application 26A895 himself in a brief order, without an administrative pause, a stay pending review, or a separate writing. I expect action within a few business days of the application reaching chambers, by late December.
+
+The submission entry shows no response request, no referral to the full Court and zero amicus filings. I expect no request for a response, no referral and zero additional amicus filings, including submissions. The state orders give the Circuit Justice enough information to act without briefing. The narrow dispute over service in this case gives outside groups little reason to intervene on an emergency schedule.
+
+Loss of the home could cause lasting harm. Even if the applicant should have had another opportunity to oppose dismissal, Georgia's filing deadline and its requirement to seek permission to appeal would still stand in the way of Supreme Court review and reversal. I expect those obstacles to dispose of the stay request without any ruling on the rent dispute or on whether the applicant received the motion.

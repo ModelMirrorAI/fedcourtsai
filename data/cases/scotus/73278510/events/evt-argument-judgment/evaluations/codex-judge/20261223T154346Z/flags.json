@@ -1,0 +1,21 @@
+{
+  "actor_id": "codex-judge",
+  "case_id": "scotus/73278510",
+  "flags": [
+    {
+      "category": "data-quality",
+      "event_id": "evt-argument-judgment",
+      "message": "The rationales report conflicting argument features for the same October 14 argument. For example, gemini-baseline gives Kagan 396 words to respondent and claude-baseline gives 587. gemini-baseline gives Kavanaugh 17 petitioner turns and 11 respondent turns while codex-baseline gives 18 and 9. The evaluator record lacks the transcript and feature file. I made no finding about which counts were correct.",
+      "severity": "info"
+    },
+    {
+      "category": "capture-gap",
+      "event_id": "evt-argument-judgment",
+      "message": "codex-baseline discloses a statutory search and opening the House Code page for 18 U.S.C. \u00a72710 in retrieval.md. Neither appears among the 13 logged calls despite full result capture for those rows. The disclosed activity preceded judgment and shows no outcome exposure.",
+      "severity": "info"
+    }
+  ],
+  "role": "evaluator",
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0"
+}

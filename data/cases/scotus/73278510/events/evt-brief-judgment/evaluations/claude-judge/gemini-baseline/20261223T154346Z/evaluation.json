@@ -1,0 +1,106 @@
+{
+  "amicus_line_rate": null,
+  "base_rate_basis": null,
+  "base_rate_lookback_terms": null,
+  "base_rate_salience_version": null,
+  "base_rate_statpack_digest": null,
+  "big_case": {
+    "evaluator_score": 0.5,
+    "notes": "A unanimous, short statutory-interpretation ruling resolving a 2-2 circuit split on the VPPA's 'consumer' definition. Doctrinally modest and expressly limited by the Court, but commercially significant: it keeps alive a large body of tracking-pixel class actions against websites with $2,500-per-violation liquidated damages, and drew a heavy business and media amicus field. Mid-scale: consequential for an industry, not a landmark."
+  },
+  "brier_score": 0.022500000000000006,
+  "brier_skill_score": 0.7429895048870372,
+  "case_id": "scotus/73278510",
+  "claim_scores": {
+    "claims": [
+      {
+        "baseline": 0.704119850187266,
+        "claim_id": "judgment-disturbed",
+        "outcome": 1,
+        "probability": 0.85,
+        "score": 0.06504506305320593
+      }
+    ],
+    "declared_set_version": "merits-v1",
+    "floor": 0.0,
+    "lift": 0.06504506305320593,
+    "total": 0.06504506305320593
+  },
+  "correct": 1,
+  "created_at": "2026-12-23T15:49:02.494463Z",
+  "engine": "claude-code",
+  "evaluator_id": "claude-judge",
+  "event_id": "evt-brief-judgment",
+  "judgment_correct": 1,
+  "leakage": {
+    "influenced_prediction": "not_applicable",
+    "mode": "forward",
+    "notes": "Forward cell: prediction made 2026-08-16, before argument; the judgment issued 2026-12-09. Log result capture is 0.0 (every call unobserved), so graded on queries: provisioned record files, the committed statpack, and one CourtListener search ('Salazar Paramount') that the candidate reports failed with HTTP 429. No query reaches for this case's disposition and none could have found one; reasoning does not presuppose the result.",
+    "retrieved_outcome_material": false
+  },
+  "leakage_suspected": false,
+  "model": "claude-fable-5-2",
+  "notes_doc": "evaluation.md",
+  "predicted_reasoning_quality": 0.75,
+  "predicted_reasoning_review": {
+    "central_claims": [
+      {
+        "basis": "outcome.json judgment 'reversed'; opinion: 'its judgment is reversed and the case is remanded'.",
+        "claim": "The Court will reverse the Sixth Circuit.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Opinion Part II: ordinary public meaning of 'goods or services' is broad; no listener would read it as video goods alone.",
+        "claim": "The majority rests on the plain text: 'goods or services' in the consumer definition is unqualified and reaches all goods or services a provider offers.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Opinion Part II, discussing \u00a72710(a)(3) and citing Stanley v. City of Sanford for the different-terms presumption.",
+        "claim": "The majority applies meaningful variation: Congress limited the PII definition to 'video materials' and omitted that limit from 'consumer'.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "Opinion: any renter, purchaser or subscriber of any good or service qualifies; titles/headings and the 'anomaly' argument rejected.",
+        "claim": "The Court sets a categorical rule that anyone transacting with a covered provider is a consumer, rejecting the Sixth Circuit's narrower purposive reading.",
+        "status": "borne-out"
+      },
+      {
+        "basis": "outcome.json votes and writings.json: nine Justices in the majority, no dissent; the only separate writing is Barrett's concurrence on standing, which the document did not forecast.",
+        "claim": "The vote will be 7-2 or 6-3, with Roberts and Kavanaugh the likely dissenters.",
+        "status": "not-borne-out"
+      }
+    ],
+    "not_gradeable": null
+  },
+  "prediction_run_id": "20260816T173750Z",
+  "predictor_id": "gemini-baseline",
+  "process_version": {
+    "algo": "sha256",
+    "digest": "sha256:935bf23880d464612bfa837e92e7a3f52b53bad58cb1a8b424b684eb4e9f09b6",
+    "label": "proc-v30",
+    "pipeline_sha": "f762e91f6b8cd6b1fc5e863d7638159e1c422374",
+    "stamped_at": "2026-12-23T15:49:02.494463Z"
+  },
+  "reasoning_quality": 0.7,
+  "run_id": "20261223T154346Z",
+  "schema_version": "1.0",
+  "segment_base_rate": 0.704119850187266,
+  "semantic_grades": {
+    "declared_set_version": "semantic-v1",
+    "grades": [
+      {
+        "basis": "Opinion of the Court, Part II: 'goods or services' takes its ordinary, unqualified meaning ('we would have to pencil the word \"video\" into the statute ourselves'), and Congress's use of 'video materials or services' in \u00a72710(a)(3) but not in (a)(1) shows it 'knew exactly how to narrow the law's attention to video goods or services when it wished'; the Court applies the presumption that different terms in the same setting convey different directions (citing Stanley v. City of Sanford). That is the proposition's ground and its canon. [Graded against record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (sha256 824fc354\u2026, Gorsuch, J., for the Court).]",
+        "claim_id": "majority-ground",
+        "grade": "supported",
+        "mask_ground": null
+      },
+      {
+        "basis": "The Court adopts the rule that obtaining any good or service from a provider suffices ('an individual who buys nonvideo goods or services can qualify as a consumer under our reading'), rejects Paramount's title/headings and anomaly arguments for a video limitation, and states the rule generally rather than tying it to Salazar's newsletter. The closing caveat ('All we resolve today is a limited, if consequential, dispute about who can qualify as a consumer') reserves other elements but does not narrow the consumer rule itself. [Graded against record/opinion/writings/OT2026-3/01-opinion-of-the-court.txt (sha256 824fc354\u2026, Gorsuch, J., for the Court).]",
+        "claim_id": "ground-breadth",
+        "grade": "supported",
+        "mask_ground": null
+      }
+    ]
+  },
+  "vote_accuracy": 0.777778
+}
