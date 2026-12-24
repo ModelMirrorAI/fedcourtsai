@@ -29252,3 +29252,128 @@ freeze commit is recorded here.
   than zero and are not discharged: a later dated entry quotes the same
   command again once `proc-v31` cells of all three predictors have landed
   on `main`.
+- **An evaluate cell's majority slot takes the Court's own opinion, and the
+  opinion hold waits for it; recorded 2026-12-24.** A change to **what a
+  judge grades a semantic claim against**, under unchanged digests. It is
+  recorded ahead of the promotion that carries it, after the first decided
+  merits case was graded under the earlier rule.
+
+  **Why.** The first argued merits decision in the ledger, `scotus/73278510`
+  (25-459, decided 2026-12-09), was graded on 2026-12-23 in evaluate run
+  `20261223T154346Z` with nothing in `record/opinion/majority-opinion.txt`.
+  The slot was filled only from the body the enrichment pass links to the
+  corpus row, and that pass refuses a docket that links more than one
+  upstream cluster. This docket links three: one dated to the grant with no
+  text, and two copies of the decision. Its row reads `has_opinion` false
+  with `merits_decided` 2026-12-09, on the corpus blob whose latest pull is
+  2026-12-24, read under `origin/main`'s pointer. The 14-day hold ran out
+  and released the event with the slot empty. The Court's own text of the
+  decision had been in the per-opinion record since 2026-12-10 and was
+  staged beside the empty slot, under `record/opinion/writings/OT2026-3/`.
+  The refusal was set to recur: the sweep that reported this case read
+  CourtListener on 2026-12-24 and found 4 of the 20 undecided dockets holding
+  a committed `evt-argument-judgment` event already linking one cluster, so
+  each would link at least two once its decision posts.
+
+  **What moved.** Two things, on one rule.
+  - **The slot.** `provision-opinion` fills the majority slot from the
+    per-opinion record where it stores the Court's opinion deciding the case
+    (`opinion_record.court_opinion`): the lead writing of the stored decision
+    that an opinion of the Court or a per curiam leads, dated to the row's
+    `merits_decided`, or the case's only such decision where the row carries
+    no judgment date. The staged bytes are that writing's text and footnotes,
+    the same bytes as its file under `writings/`, and `opinion.json` names
+    the listing row, the document URL, the stored object's digest, the text
+    rule and the writing. Only where the record stores no such writing does
+    the slot take the linked body, as before. A decision a plurality
+    announces has no opinion of the Court, so its slot is the linked body or
+    empty. Two stored decisions that the row's date does not tell apart fill
+    nothing.
+  - **The hold.** `evaluate-matrix` and the backlog deriver hold a decided
+    merits event until either source has a body (`matrix.body_presence`), so
+    the hold ends when the record stores the Court's opinion, which its daily
+    read of the Court's opinions listing does. Every Supreme Court case with a
+    decided merits event is now held for it, including a row enrichment
+    cannot walk (no cert grant on record, or a live-channel docket id), which
+    the 2026-10-16 entry left unheld. The window is still 14 days, a DIG and
+    an equally divided affirmance are still never held, and the event is
+    still graded on day 14 regardless.
+
+  **The two bodies differ.** The linked body, where one lands, is
+  CourtListener's extraction of the whole slip opinion: the syllabus, the
+  opinion of the Court and every separate writing in one text. The Court's
+  own writing is the opinion of the Court alone, cut by the per-opinion
+  record's text rule (`scotus-opinion-text/2`), with the separate writings
+  in their own files beside it. For 25-459 the two upstream copies run
+  45,106 and 45,101 characters and the staged opinion of the Court 22,230.
+  So a semantic grade formed on the Court's writing has read the majority
+  and not the syllabus, and a grade formed on a linked body has read both.
+  Both declared claims are about what the majority says, which is what the
+  first now hands the judge exactly. The census does not record which source
+  a grading read; `opinion.json` does, on the runner, and is not committed.
+  From the carrying promotion a Supreme Court case decided by an opinion of
+  the Court or a per curiam reads the Court's writing whenever the record
+  holds it, so the two sources mix only across this boundary and on the
+  plurality cases.
+
+  **What did not move.** No digest input. The change touches no prompt
+  template, neither `config/predictors.yaml` nor `config/evaluators.yaml`,
+  and not `src/fedcourtsai/process_version.py`; `uv run fedcourts
+  process-digest --all` prints the same twelve lines with the change as
+  without it, the `proc-v31` judges at `e99089a4…` (claude-judge),
+  `619fcb22…` (codex-judge) and `8a30d52b…` (gemini-judge). No predict cell
+  reads anything new: `record/opinion/` is still written by this command or
+  by nothing, and the predict provisioner still clears it. So this is not a
+  harness boundary and no registry row is added. No membership rule moves
+  and no scored figure moves: a semantic grade enters no score, and the
+  mechanical claims, the Brier and the vote accuracy never read the slot.
+  The forecast document's grade already read every writing staged under
+  `writings/`, and still does.
+
+  **The census at authoring.** On `origin/main` at `743124c6a429` the ledger
+  holds 27 evaluations of a decided merits event, all of `scotus/73278510`:
+  three merits events, three judges, three predictors, one run. They carry
+  54 `semantic-v1` rows. 48 are `not-addressed` on `not-ingested`. The other
+  6 are `claude-judge`'s rows on `evt-brief-judgment`, graded against the
+  opinion-of-the-court file under `writings/` with the slot empty, which the
+  evaluate prompt does not allow as a basis; the same judge masked its other
+  two events. That file holds the bytes the slot now takes
+  (`provision-opinion --court scotus --docket 73278510 --writings` over the
+  ranged backend stages both, and `cmp` finds them equal), so those 6 rows
+  read the text this entry registers by a route the prompt did not give
+  them. All 27 sit before the boundary. This entry re-grades none of them;
+  nothing re-grades an event unprompted, so they stay the gradings the census
+  counts until a later change, with its own entry, says otherwise. A census
+  that pools them with gradings made after the carrying promotion mixes "no
+  body was staged for a docket linking several clusters" into `not-ingested`,
+  and says so if it quotes that bucket.
+
+  The per-opinion record on the same blob stores the text of 496 decisions
+  led by an opinion of the Court or a per curiam, OT2018 through OT2026, and
+  8 led by a plurality. 37 Supreme Court rows carry `has_opinion`.
+
+  **The amendment debt.** One token is added, owed to the next evaluator
+  re-bless: the evaluate prompt says the slot is staged "only where the
+  corpus row carries a body" and that `opinion.json` gives "the citation the
+  corpus row holds", and its semantic-grading section says "on most merits
+  cells nothing is staged". The slot and its manifest are otherwise as the
+  prompt describes them, and the manifest's `source` says where the body
+  came from.
+
+  Carried to `main` by the promotion tagged `<FILL: promotion tag>` (merge
+  commit `<FILL: merge hash>`, merged `<FILL: merged-at>`).
+
+  The runnable effect check once it is live:
+  - `uv run pytest tests/test_cli_provision.py tests/test_matrix.py
+    tests/test_cli_matrix.py tests/test_evaluate_backlog.py -k "opinion or
+    court or presence or held or hold"` is green;
+  - `uv run fedcourts process-digest --all` prints the same label and digests
+    at the carrying merge as at its first parent;
+  - where the corpus is readable, `uv run fedcourts provision-opinion --court
+    scotus --docket 73278510 --writings --corpus-backend ranged` prints
+    `opinion of the Court, from the Court's own document (OT2026 listing 3,
+    22230 chars)`, and the staged `majority-opinion.txt` is byte-equal to
+    `writings/OT2026-3/01-opinion-of-the-court.txt`;
+  - on the first evaluate round that grades a merits event decided after the
+    promotion, the cell's job log shows the same line for its case, and its
+    committed `semantic_grades` rows are not all `not-ingested`.

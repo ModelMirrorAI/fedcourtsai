@@ -1534,14 +1534,15 @@ stays outside the gate:
 do.** No artifact here carries a semantic claim grade. The merits moments
 declare `semantic-v1`, both prompts ask for it — a merits cell for the
 propositions, a grader for the grades — and the evaluate cell is handed its
-case's majority opinion wherever the corpus holds one. But **opinion coverage is
-a rounding error** — 37 rows carry the `has_opinion` bit an ingested body sets,
-against the 1,282 rows carrying a cert-grant date on the corpus blob pulled
-2026-11-16, the figure
+case's majority opinion wherever the corpus holds one: the Court's own opinion
+where the per-opinion record stores it, and otherwise the body enrichment
+linked to the row. **Coverage follows the Court's opinions listing**, as
 [outcome-decomposition.md](../docs/outcome-decomposition.md) states and
-maintains under *What remains unbuilt* — and both declared claims require a
-majority opinion, so on essentially every cell there is no staged body and the
-grade is `not-addressed`: the availability mask, a property of the record.
+maintains under *What remains unbuilt*: a case the Court decides by an opinion
+of the Court or a per curiam has a body once the record reads its document,
+and both declared claims require a majority opinion, so a cell graded with no
+staged body is graded `not-addressed`: the availability mask, a property of
+the record.
 Blocks accumulate; ordinal grades do not. `fedcourts
 semantic-summary` is the surface that publishes them, and it writes
 `semantic-grades-<stratum>-<scope>.json` only where **both** preconditions below
@@ -1606,16 +1607,20 @@ resolved rather than agreed.
 
 **`not-ingested` on a newly decided case is bounded by a grading-timing rule.**
 The evaluate lane holds a decided merits event for up to 14 days after its
-outcome resolves while the case's corpus row carries no opinion body, and grades
+outcome resolves while the corpus holds no majority body for its case, and grades
 it the moment one lands ([pipeline.md](../docs/pipeline.md#the-evaluate-queue-is-level-triggered-too));
-a DIG, an equally divided affirmance, and a row enrichment cannot walk are never
+a DIG and an equally divided affirmance are never
 held, since no body will come. For a merits grading made after the promotion
 that carried the hold, `not-ingested` ordinarily reads *the body did not reach
 the corpus within two weeks of the decision*; a round that could not read the
-presence bit grades unheld, and the artifact does not record which applied. The
-bucket also holds events that were never held (body-less judgments and rows
-enrichment cannot walk), and the artifact does not record which reading applies
-to a given grading. The
+presence grades unheld, and the artifact does not record which applied. The
+bucket also holds events that were never held (body-less judgments), and the
+artifact does not record which reading applies
+to a given grading. Which body the slot takes, and which cases the hold waits
+on, moved once: the freeze-record entry dated 2026-12-24 records the change to
+the Court's own opinion, and the 27 gradings made before it, all of one case,
+read the earlier rule, under which a docket linking several upstream clusters
+got no body at all. The
 ground itself remains the grader's word, not a harness fact. The hold begins at
 that promotion's merge, which the freeze-record entry dated 2026-10-16 records.
 The ledger held no merits grading at all when that entry was written (0), so

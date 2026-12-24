@@ -1170,14 +1170,16 @@ def cell_failure_count(
 #: masks on ``not-ingested``, a grade about the pipeline's coverage rather than
 #: about the opinion, and the honest grade needs a re-grade once the body lands.
 #: The hold trades that for a bounded delay. Two weeks is long enough for the
-#: live job's enrichment step (which runs on four of the twelve live windows a
-#: day, so it retries four times a day over this same window) or an operator's
-#: enrich dispatch to land a body that exists upstream, and short enough that a
-#: body which never arrives despite being expected (a per curiam upstream
-#: carries no opinion for, a cluster the pass refuses as ambiguous) costs a
-#: fortnight's delay on the event's grading rather than a grading that never
-#: happens. A body known never to arrive is not waited for
-#: at all (:data:`BODILESS_JUDGMENTS`, :func:`awaited_presence`).
+#: per-opinion record's read of the Court's opinions listing to store the
+#: Court's own opinion, which is the body the slot takes first, or failing that
+#: for the live job's enrichment step (which runs on four of the twelve live
+#: windows a day) or an operator's enrich dispatch to land a body that exists
+#: upstream, and short enough that a body which never arrives despite being
+#: expected (a decision announced by a plurality, whose lead writing is not the
+#: Court's opinion, on a docket whose clusters enrichment refuses as ambiguous)
+#: costs a fortnight's delay on the event's grading rather than a grading that
+#: never happens. A body known never to arrive is not waited for
+#: at all (:data:`BODILESS_JUDGMENTS`, :func:`body_presence`).
 OPINION_HOLD_DAYS = 14
 
 #: Judgments that publish no majority opinion for a grader to read, so a merits
@@ -1260,6 +1262,32 @@ def awaited_presence(docket: int, *, has_opinion: bool, cert_granted: bool) -> b
     return has_opinion
 
 
+def body_presence(
+    court: str,
+    docket: int,
+    *,
+    has_opinion: bool,
+    cert_granted: bool,
+    court_opinion_stored: bool,
+) -> bool | None:
+    """Whether a case has a majority body to stage, or ``None`` where none can ever arrive.
+
+    The presence the hold keys on, over both channels that fill the slot
+    ``provision-opinion`` stages. True where the per-opinion record stores the
+    Court's own opinion deciding the case (``court_opinion_stored``) or the row
+    carries an enriched body. Otherwise False for every Supreme Court case,
+    since the Court's opinions listing reaches each decision the Court
+    publishes whatever the case's docket id, and for a case of another court
+    what enrichment's reach answers (:func:`awaited_presence`).
+    """
+    if court_opinion_stored:
+        return True
+    awaited = awaited_presence(docket, has_opinion=has_opinion, cert_granted=cert_granted)
+    if awaited is None and court == "scotus":
+        return False
+    return awaited
+
+
 def opinion_hold(
     data_root: Path,
     court: str,
@@ -1272,15 +1300,16 @@ def opinion_hold(
     """Whether this event's grading waits for its opinion body, and why.
 
     Held exactly when the event is a decided merits moment
-    (:func:`decided_merits_resolution`), the corpus row's ``has_opinion`` bit is
-    clear, and ``today`` falls fewer than :data:`OPINION_HOLD_DAYS` days after
+    (:func:`decided_merits_resolution`), its case has no majority body to stage
+    (``has_opinion`` false, as :func:`body_presence` answers), and ``today``
+    falls fewer than :data:`OPINION_HOLD_DAYS` days after
     the outcome's ``resolved_at``. From the release day the event is graded with
     or without a body, masking on ``not-ingested`` if it is still absent; the
-    moment the bit is set it is graded at once, however early in the window.
+    moment a body is there it is graded at once, however early in the window.
 
     ``has_opinion=None`` means no body is awaitable — the caller could not read
-    the row (no corpus row for the case, or a read that failed), or the row is
-    one enrichment can never reach (:func:`awaited_presence`) — and is not held:
+    the row (no corpus row for the case, or a read that failed), or the case is
+    one no channel can reach (:func:`body_presence`) — and is not held:
     such an event is graded exactly as an unheld one, so neither a read fault
     nor an unreachable case can delay anything.
 
@@ -1374,8 +1403,8 @@ def evaluate_matrix(
       the half of the idempotency a read of the checkout cannot give. Off under
       ``skip_evaluated=False``, as the gate above is.
     * **held: awaiting opinion** — given ``opinion_present`` (each case id's
-      awaited presence bit, :func:`awaited_presence`; a case whose body
-      enrichment can never land is left out), a decided merits event whose case carries no
+      presence, :func:`body_presence`; a case no channel can land a body
+      for is left out), a decided merits event whose case carries no
       opinion body is deferred for up to :data:`OPINION_HOLD_DAYS` days after
       its ``resolved_at`` (:func:`opinion_hold`), so its first grading is not
       the ``not-ingested`` availability mask. A deferral rather than a drop:

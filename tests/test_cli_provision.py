@@ -2120,7 +2120,7 @@ def test_a_case_with_no_opinion_writes_nothing_and_exits_clean(
     result = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
 
     assert result.exit_code == 0, result.output
-    assert "no linked opinion" in result.output
+    assert "no stored opinion of the Court and no linked opinion" in result.output
     paths = _opinion(fixture_corpus, "ca9", 103)
     assert not paths.opinion_dir.exists()
     assert not paths.opinion_manifest.exists()
@@ -2327,6 +2327,151 @@ def test_writings_are_staged_one_file_each_with_their_digests(
         assert writing["length"] == len(body.decode("utf-8"))
     # The majority slot is staged beside it, as it is without the flag.
     assert paths.opinion_text.exists()
+
+
+# --- the Court's own opinion in the majority slot -----------------------------------
+#
+# Where the per-opinion record stores the opinion that decided the case, the slot
+# takes that writing, whatever the row links; the linked body is what is left for a
+# case the record holds no such writing for.
+
+
+def _plurality(case_id: str) -> opinion_record.OpinionDocumentReading:
+    reading = _decision(case_id, ["25-12"])
+    lead = reading.opinions[0].model_copy(update={"kind": WritingKind.plurality})
+    return reading.model_copy(update={"opinions": [lead, reading.opinions[1]]})
+
+
+def _set_merits_decided(fixture_corpus: FixtureCorpus, case_id: str, decided: date) -> None:
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        row = corpus.get_row(conn, case_id)
+        assert row is not None
+        corpus.upsert_rows(
+            conn,
+            [row.model_copy(update={"merits_judgment": "reversed", "merits_decided": decided})],
+        )
+
+
+def test_the_courts_own_opinion_fills_the_majority_slot(fixture_corpus: FixtureCorpus) -> None:
+    _store_decision(fixture_corpus, _decision("ca9/101", ["25-12"]))
+
+    result = _provision_writings()
+
+    assert result.exit_code == 0, result.output
+    assert "from the Court's own document (OT2025 listing 12" in result.output
+    paths = _opinion(fixture_corpus, "ca9", 101)
+    body = "The judgment is reversed and remanded.\n\nFootnotes\n\nSee below.\n"
+    assert paths.opinion_text.read_text() == body
+    # The same bytes as the writing's own file, so one digest names both.
+    lead = paths.opinion_writings_dir / "OT2025-12" / "01-opinion-of-the-court.txt"
+    assert lead.read_text() == body
+    manifest = json.loads(paths.opinion_manifest.read_text())
+    assert manifest["has_opinion"] is True
+    assert manifest["sha256"] == hashlib.sha256(body.encode("utf-8")).hexdigest()
+    assert manifest["length"] == len(body)
+    source = manifest["source"]
+    assert source["origin"] == "supreme-court-opinions-listing"
+    assert (source["term"], source["listing_number"]) == (2025, "12")
+    assert source["document_url"] == "https://www.supremecourt.gov/opinions/25pdf/x.pdf"
+    assert source["date_decided"] == "2026-06-30"
+    assert source["text_rule"] == "scotus-opinion-text/2"
+    assert source["writing"] == {
+        "position": 1,
+        "kind": "opinion-of-the-court",
+        "author": "Kagan",
+    }
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        [(digest,)] = conn.execute("SELECT digest FROM opinion_texts").fetchall()
+    assert source["object_digest"] == digest
+
+
+def test_the_courts_own_opinion_fills_the_slot_of_a_case_with_no_linked_body(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    """The case the slot was empty on: a row enrichment never gave a body."""
+    _store_decision(fixture_corpus, _decision("ca9/103", ["25-12"]))
+
+    result = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
+
+    assert result.exit_code == 0, result.output
+    paths = _opinion(fixture_corpus, "ca9", 103)
+    assert paths.opinion_text.read_text().startswith("The judgment is reversed and remanded.")
+    assert not paths.opinion_writings_dir.exists()
+
+
+def test_a_plurality_lead_leaves_the_slot_to_the_linked_body(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    _store_decision(fixture_corpus, _plurality("ca9/101"))
+
+    result = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "101"])
+
+    assert result.exit_code == 0, result.output
+    paths = _opinion(fixture_corpus, "ca9", 101)
+    assert paths.opinion_text.read_text().startswith("The panel reverses")
+    assert "origin" not in json.loads(paths.opinion_manifest.read_text())["source"]
+
+
+def test_the_decision_is_the_one_the_row_dates_the_judgment_to(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    first = _decision("ca9/103", ["25-12"])
+    second = _decision("ca9/103", ["25-12"], listing="40").model_copy(
+        update={"decided": date(2027, 1, 20)}
+    )
+    store = _store_decision(fixture_corpus, first)
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        opinion_record.insert_opinions(
+            conn,
+            [(second, entry) for entry in second.opinions],
+            [second],
+            [(second, True)],
+            store=store,
+        )
+    paths = _opinion(fixture_corpus, "ca9", 103)
+
+    # Two decisions and no judgment date on the row: nothing tells them apart.
+    undated = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
+    assert undated.exit_code == 0, undated.output
+    assert "nothing staged" in undated.output
+    assert not paths.opinion_dir.exists()
+
+    _set_merits_decided(fixture_corpus, "ca9/103", date(2027, 1, 20))
+    dated = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
+    assert dated.exit_code == 0, dated.output
+    source = json.loads(paths.opinion_manifest.read_text())["source"]
+    assert (source["listing_number"], source["date_decided"]) == ("40", "2027-01-20")
+
+    # A judgment date no stored decision carries selects none.
+    _set_merits_decided(fixture_corpus, "ca9/103", date(2027, 3, 3))
+    other = runner.invoke(app, ["provision-opinion", "--court", "ca9", "--docket", "103"])
+    assert other.exit_code == 0, other.output
+    assert not paths.opinion_dir.exists()
+
+
+def test_the_presence_read_agrees_with_what_would_be_staged(
+    fixture_corpus: FixtureCorpus,
+) -> None:
+    store = _store_decision(fixture_corpus, _decision("ca9/103", ["25-12"]))
+    with corpus.connect(fixture_corpus.db_path) as conn:
+        opinion_record.insert_opinions(
+            conn,
+            [(r, entry) for r in [_plurality("ca9/102")] for entry in r.opinions],
+            [],
+            [],
+            store=store,
+        )
+
+        def present(case_id: str, decided: date | None) -> bool:
+            return opinion_record.has_court_opinion(
+                conn, case_id=case_id, docket_number=None, decided=decided
+            )
+
+        assert present("ca9/103", None)
+        assert present("ca9/103", date(2026, 6, 30))
+        assert not present("ca9/103", date(2026, 7, 1))
+        assert not present("ca9/102", None)
+        assert not present("ca9/999", None)
 
 
 def test_a_consolidated_decision_reaches_a_case_by_its_docket_number(

@@ -12,7 +12,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from fedcourtsai import cli, corpus, planning_rates
+from fedcourtsai import casestore, cli, corpus, planning_rates
 from fedcourtsai.cli import app
 from fedcourtsai.collect import ExpectedCell, cell_artifact_name, run_branch
 from fedcourtsai.config import SpendConfig
@@ -20,7 +20,8 @@ from fedcourtsai.corpus_ranged import RangedBackendError
 from fedcourtsai.finalize import FinalizeRole
 from fedcourtsai.matrix import _in_checkout
 from fedcourtsai.paths import CasePaths
-from fedcourtsai.pipeline import moments
+from fedcourtsai.pipeline import moments, opinion_record
+from fedcourtsai.pipeline.lineup import WritingKind
 from fedcourtsai.pipeline.outcome import MERITS_EVENT_ID
 from fedcourtsai.prediction_slices import SCOTUS_POPULATION_KEY
 from fedcourtsai.registry import evaluators_for
@@ -2763,6 +2764,67 @@ def test_evaluate_plan_names_a_decided_merits_case_held_for_its_opinion(
     assert landed["held_awaiting_opinion"] == []
     assert landed["counts"]["cell_ledger"]["would_mint_cells"] == 3
     _assert_evaluate_balances(landed)
+
+
+def test_a_stored_opinion_of_the_court_releases_the_hold(tmp_path: Path) -> None:
+    # The body the slot takes first is the Court's own opinion, so the hold ends
+    # when the per-opinion record stores it, on a row no enriched body reached.
+    body = tmp_path / "issue-body.md"
+    body.write_text(
+        f'```json\n{{"court": "scotus", "docket": 24001, "events": ["{MERITS_EVENT}"]}}\n```\n'
+    )
+    env = _env(tmp_path, scope="scotus_docket", cases=("scotus/24001",), seed_predictions=False)
+    data_root = Path(env["FEDCOURTS_DATA_ROOT"])
+    decided = date(2026, 12, 9)
+    seed_prediction(data_root, "scotus", 24001, MERITS_EVENT)
+    seed_merits_outcome(data_root, "scotus", 24001, resolved_at=decided)
+    plan_args = ["evaluate-plan", "--body-file", str(body), "--run-id", "20261210T153900Z"]
+
+    held = _plan(runner.invoke(app, plan_args, env=env).stdout)
+    assert held["counts"]["cell_ledger"]["held_awaiting_opinion_cells"] == 3
+
+    db = corpus.corpus_db_path(Path(env["FEDCOURTS_CORPUS_ROOT"]))
+    _store_court_opinion(db, "scotus/24001", decided)
+    landed = _plan(runner.invoke(app, plan_args, env=env).stdout)
+    assert landed["held_awaiting_opinion"] == []
+    assert landed["counts"]["cell_ledger"]["would_mint_cells"] == 3
+    _assert_evaluate_balances(landed)
+
+
+def _store_court_opinion(db: Path, case_id: str, decided: date) -> None:
+    """Record the Court's own opinion deciding ``case_id`` in the per-opinion record."""
+    lead = opinion_record.OpinionEntry(
+        position=1,
+        kind=WritingKind.opinion_of_the_court,
+        author="Kagan",
+        header="JUSTICE KAGAN delivered the opinion of the Court.",
+        words=6,
+        footnote_words=0,
+        text="The judgment is reversed and remanded.",
+        footnotes="",
+    )
+    reading = opinion_record.OpinionDocumentReading(
+        term=2026,
+        listing_number="3",
+        docket="25-459",
+        dockets=["25-459"],
+        case_id=case_id,
+        name="A v. B",
+        url="https://www.supremecourt.gov/opinions/26pdf/x.pdf",
+        decided=decided,
+        status="read",
+        source_format="slip",
+        lineup="scotus-syllabus/2",
+        opinions=[lead],
+    )
+    with corpus.connect(db) as conn:
+        opinion_record.insert_opinions(
+            conn,
+            [(reading, lead)],
+            [reading],
+            [(reading, True)],
+            store=casestore.InMemoryObjectTransport(),
+        )
 
 
 def _grant_row(env: dict[str, str], case_id: str) -> None:

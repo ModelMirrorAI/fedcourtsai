@@ -1424,10 +1424,9 @@ class StagedOpinion(_Strict):
 
     case_id: str = Field(description="The case whose opinion is staged, `<court_id>/<docket_id>`")
     has_opinion: bool = Field(
-        description="Always true on a written manifest — the corpus row's "
-        "retained presence bit, restated here so the file is readable on its "
-        "own. Absence of the file, not a false here, is how 'no opinion' is "
-        "recorded"
+        description="Always true on a written manifest: a body is staged "
+        "beside it, restated here so the file is readable on its own. Absence "
+        "of the file, not a false here, is how 'no opinion' is recorded"
     )
     sha256: str = Field(
         description="Hex SHA-256 of the staged text, UTF-8 encoded, so a "
@@ -1445,9 +1444,14 @@ class StagedOpinion(_Strict):
         default_factory=dict,
         description="Where the body came from, as the corpus records it — the "
         "court, the case name, the decision date, the reporter citations and "
-        "the precedential status the row carries. Open-shaped because it is a "
-        "citation for a reader rather than a field anything computes on; keys "
-        "whose corpus value is null are omitted rather than carried as nulls",
+        "the precedential status the row carries. A body read from the Court's "
+        "own document also carries `origin` (`supreme-court-opinions-listing`), "
+        "the listing row (`term`, `listing_number`), the `document_url`, the "
+        "stored object's `object_digest`, the `text_rule` that cut it, and the "
+        "`writing` staged (its position, kind and author). Open-shaped because "
+        "it is a citation for a reader rather than a field anything computes "
+        "on; keys whose corpus value is null are omitted rather than carried "
+        "as nulls",
     )
 
 

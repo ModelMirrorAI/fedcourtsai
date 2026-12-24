@@ -892,8 +892,10 @@ A third command writes into that same `record/` and reads the store a different
 way: `provision-opinion` stages a decided case's majority opinion at
 `record/opinion/` for an **evaluate** cell to grade a semantic claim against,
 on a `run-evaluate` step that runs on every cell and stages nothing where the
-row holds nothing (on every cell it also stages every writing of the
-decision, read from the `opinion_texts` pointers and the content store). It
+corpus holds no body. The body is the Court's own opinion where the per-opinion
+record stores it, read from the `opinion_texts` pointers and the content store,
+and otherwise the body enrichment linked to the row (on every cell the step
+also stages every writing of the decision, from the same pointers). It
 does *not* take `casestore` — the presence bit and the citation it stages are
 index facts and the content store exposes no rows — so it reads the row over
 `local`/`ranged` while the body half routes itself through the payload read

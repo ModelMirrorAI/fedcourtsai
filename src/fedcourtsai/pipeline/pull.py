@@ -39,7 +39,7 @@ from ..courtlistener import (
     is_transient,
 )
 from ..matrix import (
-    awaited_presence,
+    body_presence,
     cell_failure_count,
     event_has_evaluations,
     event_has_predictions,
@@ -66,8 +66,9 @@ from .documents import holds_docket_documents
 from .entry_reads import full_read_owed, merge_entries
 from .events import AmbiguousEntry, extract_events
 from .ingest import from_api_docket, upsert_to_corpus
-from .moments import spec_for
+from .moments import declares, spec_for
 from .ocr_recovery import fetchable_document_url, is_recoverable_scan
+from .opinion_record import has_court_opinion
 from .outcome import (
     UnrecordedOutcome,
     disposition_basis,
@@ -696,8 +697,8 @@ def derive_evaluate_backlog(
     has other owed events at all.
 
     A case whose every owed event is a decided merits moment under the opinion
-    hold (:func:`fedcourtsai.matrix.opinion_hold`, read on the row's awaited
-    presence bit, :func:`fedcourtsai.matrix.awaited_presence`, and ``today``)
+    hold (:func:`fedcourtsai.matrix.opinion_hold`, read on the case's body
+    presence, :func:`fedcourtsai.matrix.body_presence`, and ``today``)
     is listed but takes no ``cap`` slot: the
     fan-out mints nothing for it this cycle, and since the deriver re-derives the
     same head every cycle, counting it would let the held cases crowd out every
@@ -783,8 +784,22 @@ def derive_evaluate_backlog(
         entries.append(
             BacklogEntry(case_id=row.case_id, court=court, docket=docket, events=tuple(owed))
         )
-        presence = awaited_presence(
-            docket, has_opinion=row.has_opinion, cert_granted=row.date_cert_granted is not None
+        # The stored-opinion read is asked only where it can change the answer:
+        # of a case with an owed merits moment whose row carries no body.
+        merits_owed = any(declares(event_id, Stage.merits) for event_id in owed)
+        presence = body_presence(
+            court,
+            docket,
+            has_opinion=row.has_opinion,
+            cert_granted=row.date_cert_granted is not None,
+            court_opinion_stored=merits_owed
+            and not row.has_opinion
+            and has_court_opinion(
+                conn,
+                case_id=row.case_id,
+                docket_number=row.docket_number,
+                decided=row.merits_decided,
+            ),
         )
         if any(
             opinion_hold(data_root, court, docket, event_id, has_opinion=presence, today=day)
