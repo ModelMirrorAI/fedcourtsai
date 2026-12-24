@@ -690,19 +690,19 @@
     },
     {
       "conference": "2026-09-28",
-      "petitions": 40
+      "petitions": 36
     },
     {
       "conference": "2026-10-09",
-      "petitions": 17
+      "petitions": 14
     },
     {
       "conference": "2026-10-16",
-      "petitions": 7
+      "petitions": 5
     },
     {
       "conference": "2026-11-06",
-      "petitions": 30
+      "petitions": 26
     },
     {
       "conference": "2026-11-13",
@@ -718,7 +718,7 @@
     },
     {
       "conference": "2027-01-08",
-      "petitions": 321
+      "petitions": 339
     }
   ],
   "discovery": {
@@ -726,9 +726,9 @@
     "streams": [
       {
         "alarms": [],
-        "checked_on": "2026-12-23",
-        "cursor": 784,
-        "frontier": 784,
+        "checked_on": "2026-12-24",
+        "cursor": 791,
+        "frontier": 791,
         "holes": 0,
         "holes_reprobed": 0,
         "holes_serving": [],
@@ -743,11 +743,11 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-23",
-        "cursor": 6497,
-        "frontier": 6497,
-        "holes": 3,
-        "holes_reprobed": 0,
+        "checked_on": "2026-12-24",
+        "cursor": 6503,
+        "frontier": 6503,
+        "holes": 0,
+        "holes_reprobed": 3,
         "holes_serving": [],
         "lookahead_hits": [],
         "newest_filed": "2026-12-23",
@@ -760,9 +760,9 @@
       },
       {
         "alarms": [],
-        "checked_on": "2026-12-23",
-        "cursor": 909,
-        "frontier": 909,
+        "checked_on": "2026-12-24",
+        "cursor": 920,
+        "frontier": 920,
         "holes": 3,
         "holes_reprobed": 3,
         "holes_serving": [],
@@ -778,11 +778,11 @@
     ],
     "term": 26
   },
-  "documents_provisioned": 169,
-  "generated_on": "2026-12-23",
+  "documents_provisioned": 170,
+  "generated_on": "2026-12-24",
   "next_conference": "2027-01-08",
-  "next_conference_petitions": 321,
+  "next_conference_petitions": 339,
   "schema_version": "1.0",
   "skipped": false,
-  "watchlist": 879
+  "watchlist": 884
 }
