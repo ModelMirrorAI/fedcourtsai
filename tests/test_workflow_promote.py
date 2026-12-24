@@ -1402,7 +1402,10 @@ def _promotion_gate_job() -> dict[str, Any]:
 
 
 def _waiver_step() -> dict[str, Any]:
-    return next(s for s in _promotion_gate_job()["steps"] if s.get("id") == "waiver")
+    step: dict[str, Any] = next(
+        s for s in _promotion_gate_job()["steps"] if s.get("id") == "waiver"
+    )
+    return step
 
 
 def test_the_merge_gate_waiver_is_derived_from_the_label_never_hardcoded() -> None:
