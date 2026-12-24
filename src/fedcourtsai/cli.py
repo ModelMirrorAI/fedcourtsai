@@ -293,7 +293,7 @@ from .matrix import (
     GuardedMatrix,
     StrandedCell,
     StrandedReason,
-    awaited_presence,
+    body_presence,
     cap_predict_cells,
     classify_stranded_cells,
     drop_stranded_cells,
@@ -13343,12 +13343,11 @@ def semantic_summary_command(
     null coefficient is not an agreement figure. Below either, nothing is
     written and the state is printed, naming which precondition failed.
 
-    So today it writes nothing and says so. The evaluate prompt asks a merits
-    grader for a block and the cell is handed its case's majority opinion
-    wherever the corpus holds one, but opinion coverage is a rounding error
-    against the granted slice and both declared claims require a majority
-    opinion, so essentially every unit is the availability mask and the census
-    carries no ordinal grades to publish.
+    So it writes nothing until both hold, and says so. The evaluate prompt asks
+    a merits grader for a block and the cell is handed its case's majority
+    opinion wherever the corpus holds one, the Court's own text first; both
+    declared claims require a majority opinion, so a unit graded with no staged
+    body is the availability mask.
     """
     if stratum not in get_args(Stratum):
         raise typer.BadParameter(
@@ -26694,8 +26693,8 @@ def _read_writings(
 ) -> list[opinion_record.StoredText] | None:
     """A case's stored writings, or ``None`` where the store could not be read.
 
-    Best-effort beside the majority slot: a throttled or refused store read
-    warns and stages no writings rather than costing the cell its majority.
+    Best-effort: a throttled or refused store read warns, stages no writings,
+    and leaves the majority slot to the body the row links.
     """
     try:
         return opinion_record.case_texts(
@@ -26723,6 +26722,73 @@ def _stage_writings(paths: CasePaths, case: str, stored: list[opinion_record.Sto
     typer.echo(
         f"{case} writings ({count} across {len(staged.decisions)} decision(s)) "
         f"-> {paths.opinion_writings_dir}"
+    )
+
+
+def _opinion_citation(court: str, docket: int, row: corpus.CorpusRow) -> dict[str, object]:
+    """The citation a staged body's manifest opens with, as the corpus row carries it.
+
+    Null fields are dropped rather than carried: this block is a citation a
+    grader reads, and a run of nulls reads as missing provenance instead of as
+    a corpus that never recorded a reporter cite for this case.
+    """
+    source: dict[str, object] = {"court": court, "docket_id": docket}
+    if row.case_name:
+        source["case_name"] = row.case_name
+    if row.citations:
+        source["citations"] = list(row.citations)
+    if row.precedential_status:
+        source["precedential_status"] = row.precedential_status
+    return source
+
+
+def _stage_court_opinion(
+    paths: CasePaths,
+    court: str,
+    docket: int,
+    row: corpus.CorpusRow,
+    stored: opinion_record.StoredText,
+    writing: opinion_record.WritingText,
+) -> None:
+    """Stage the Court's own opinion as the majority body, with a manifest naming its document.
+
+    The body is the writing as :func:`fedcourtsai.provision.writing_body`
+    renders it, so the slot holds the same bytes as that writing's file under
+    ``record/opinion/writings/`` where the cell is staged both. The manifest's
+    source names the document of the Court's opinions listing the text was read
+    from and the digest of the stored object, which is what a grade's basis
+    resolves against.
+    """
+    case = ids.case_id(court, docket)
+    text = stored.text
+    staged = provision.writing_body(writing)
+    write_text(paths.opinion_text, staged)
+    source = _opinion_citation(court, docket, row)
+    source["date_decided"] = text.decided.isoformat()
+    source["origin"] = "supreme-court-opinions-listing"
+    source["term"] = text.term
+    source["listing_number"] = text.listing_number
+    source["document_url"] = text.document_url
+    source["object_digest"] = stored.digest
+    source["text_rule"] = text.text_rule
+    source["writing"] = {
+        "position": writing.position,
+        "kind": writing.kind.value,
+        "author": writing.author,
+    }
+    write_json(
+        paths.opinion_manifest,
+        StagedOpinion(
+            case_id=case,
+            has_opinion=True,
+            sha256=hashlib.sha256(staged.encode("utf-8")).hexdigest(),
+            length=len(staged),
+            source=source,
+        ),
+    )
+    typer.echo(
+        f"{case} opinion of the Court, from the Court's own document "
+        f"(OT{text.term} listing {text.listing_number}, {len(staged)} chars) -> {paths.opinion_dir}"
     )
 
 
@@ -26763,15 +26829,24 @@ def provision_opinion(
     pass a flag whose default happened to change. ``record/opinion/`` is written
     here or by nothing.
 
-    Writes **nothing** and exits 0 where the row's ``has_opinion`` bit is clear
-    or the body cannot be read, reporting which. That is the ordinary state on
+    **The body is the Court's own opinion wherever the per-opinion record stores
+    it.** The slot takes the lead writing of the stored decision that decided
+    the case, an opinion of the Court or a per curiam read from the Court's own
+    document (:func:`fedcourtsai.pipeline.opinion_record.court_opinion`), and
+    its manifest names that document and the stored object's digest. Only where
+    the record stores no such writing does the slot take the body the
+    enrichment pass linked to the row, read through the one registered payload
+    path (:func:`fedcourtsai.corpus.opinion_body`): the blob's own column with
+    the corpus split off, the per-case content store under it. The first source
+    does not depend on how many clusters the docket links upstream, which is
+    what the second can be refused on.
+
+    Writes **nothing** and exits 0 where neither source holds a body, or the
+    body cannot be read, reporting which. That is the ordinary state on
     most cases — coverage is a slice of the granted docket, not all of it — so a
     workflow step can run this unconditionally and the absence of the slot,
     rather than a failed step, is what tells a grader there is nothing to grade
     against.
-    The body is read through the one registered payload path
-    (:func:`fedcourtsai.corpus.opinion_body`): the blob's own column with the
-    corpus split off, the per-case content store under it.
 
     ``--writings`` also stages **every writing** of each decision the per-opinion
     record stores text for — the majority, each concurrence and each dissent, from
@@ -26784,7 +26859,11 @@ def provision_opinion(
 
     Exits **1** where the corpus holds no row for the case at all, which is a
     different fact from a case with no opinion — the first says the coordinates
-    are wrong, the second that this case has not been enriched yet.
+    are wrong, the second that the corpus holds no body for this case yet.
+    Exits **3** where the per-opinion record's rows say the Court's opinion is
+    stored, its object could not be read, and nothing else filled the slot:
+    the empty slot is then a fault, and the workflow step notes it on the run
+    summary rather than letting it pose as a case with no opinion.
     """
     settings = get_settings()
     db_path = corpus.corpus_db_path(settings.corpus_root)
@@ -26811,7 +26890,10 @@ def provision_opinion(
         raise typer.Exit(code=2)
     with corpus.connect_readonly(db_path, backend=backend) as conn:
         row = corpus.get_row(conn, case)
-        stored = _read_writings(conn, case, row) if writings and row is not None else []
+        stored = _read_writings(conn, case, row) if row is not None else []
+        recorded = row is not None and opinion_record.has_court_opinion(
+            conn, case_id=case, docket_number=row.docket_number, decided=row.merits_decided
+        )
         _echo_read_stats(conn)
     if row is None:
         typer.echo(f"No corpus row for {case} (corpus-pull the corpus first?)", err=True)
@@ -26820,8 +26902,25 @@ def provision_opinion(
     provision.clear_opinion_slot(paths)
     if writings and stored is not None:
         _stage_writings(paths, case, stored)
+    court_opinion = opinion_record.court_opinion(stored or [], decided=row.merits_decided)
+    if court_opinion is not None:
+        _stage_court_opinion(paths, court, docket, row, *court_opinion)
+        return
+    if recorded:
+        # The pointer rows say the Court's opinion is stored and the object did
+        # not read. Said by name, and failed below where nothing else fills the
+        # slot: an empty slot here is a fault, not a case with no opinion.
+        typer.echo(
+            f"::warning::{case}: the per-opinion record stores the Court's opinion "
+            "but it could not be read from the content store; not staged from it",
+            err=True,
+        )
     if not row.has_opinion:
-        typer.echo(f"{case} has no linked opinion; nothing staged")
+        if recorded:
+            raise typer.Exit(code=3)
+        typer.echo(
+            f"{case} has no stored opinion of the Court and no linked opinion; nothing staged"
+        )
         return
     body = corpus.opinion_body(row)
     # Whitespace-only counts as no body, on the reasoning the documents manifest
@@ -26839,23 +26938,16 @@ def provision_opinion(
             f"body was readable from the {backend} backend; nothing staged",
             err=True,
         )
+        if recorded:
+            raise typer.Exit(code=3)
         return
     # Digest and count exactly the bytes that land on disk, so the manifest
     # identifies the body a grade was formed from rather than approximately it.
     staged = body if body.endswith("\n") else body + "\n"
     write_text(paths.opinion_text, staged)
-    # Null fields are dropped rather than carried: this block is a citation a
-    # grader reads, and a run of nulls reads as missing provenance instead of as
-    # a corpus that never recorded a reporter cite for this case.
-    source: dict[str, object] = {"court": court, "docket_id": docket}
-    if row.case_name:
-        source["case_name"] = row.case_name
+    source = _opinion_citation(court, docket, row)
     if row.date_decided is not None:
         source["date_decided"] = row.date_decided.isoformat()
-    if row.citations:
-        source["citations"] = list(row.citations)
-    if row.precedential_status:
-        source["precedential_status"] = row.precedential_status
     write_json(
         paths.opinion_manifest,
         StagedOpinion(
@@ -30864,14 +30956,19 @@ class _EvaluateFanout:
 def _opinion_presence(
     cases: Sequence[CaseRequest], *, stage: str, findings: _BacklogFindings | None
 ) -> dict[str, bool]:
-    """Each requested case's awaited presence bit, for the opinion hold.
+    """Whether each requested case has a majority body to stage, for the opinion hold.
+
+    True where the corpus's rows say ``provision-opinion`` can fill the slot: the
+    per-opinion record stores the Court's own opinion deciding the case
+    (:func:`fedcourtsai.pipeline.opinion_record.has_court_opinion`), or the row
+    carries the ``has_opinion`` bit of an enriched body. False where neither
+    holds yet and one can still arrive (:func:`fedcourtsai.matrix.body_presence`).
 
     Read only for a case carrying a declared merits moment, since no other event
     can be held, so a fan-out with none opens no connection at all. A case the
     corpus holds no row for is left out of the mapping, which the hold reads as
-    unknown and does not hold on, and so is a row enrichment can never reach
-    (:func:`fedcourtsai.matrix.awaited_presence`: no cert grant, or a
-    live-channel docket id), whose body would never arrive. A failed read
+    unknown and does not hold on, and so is a case of another court that
+    enrichment can never reach, whose body would never arrive. A failed read
     degrades the same way, with a warning (``::warning::`` for the minting
     command, a plain marker for a plan, :func:`_warn_prefix`): the hold is a
     deferral, and a fault reading the bit it keys on must grade the events
@@ -30895,13 +30992,21 @@ def _opinion_presence(
                 row = corpus.get_row(conn, cid)
                 if row is None:
                     continue
-                awaited = awaited_presence(
+                present = body_presence(
+                    case.court,
                     case.docket,
                     has_opinion=row.has_opinion,
                     cert_granted=row.date_cert_granted is not None,
+                    court_opinion_stored=not row.has_opinion
+                    and opinion_record.has_court_opinion(
+                        conn,
+                        case_id=cid,
+                        docket_number=row.docket_number,
+                        decided=row.merits_decided,
+                    ),
                 )
-                if awaited is not None:
-                    presence[cid] = awaited
+                if present is not None:
+                    presence[cid] = present
     except Exception as exc:  # any read failure degrades to no hold, loudly
         typer.echo(
             f"{_warn_prefix(findings)}{stage}: could not read the opinion presence bit, so no "
@@ -31238,8 +31343,8 @@ def evaluate_matrix_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options m
     committed grading among them is withheld and reported
     (:func:`fedcourtsai.matrix.read_gradings_on_main`).
 
-    A third gate defers rather than drops: a decided merits event whose case's
-    corpus row carries no opinion body is **held** for up to
+    A third gate defers rather than drops: a decided merits event whose case
+    has no majority body to stage is **held** for up to
     ``OPINION_HOLD_DAYS`` (14) days after its outcome's ``resolved_at``, then
     graded with or without one, so its first grading is not the
     ``not-ingested`` availability mask (:func:`fedcourtsai.matrix.opinion_hold`).

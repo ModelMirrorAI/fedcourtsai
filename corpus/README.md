@@ -381,7 +381,8 @@ and per-Justice votes sections, which roll it up per Term; it is read by no `que
 retrieval row, outcome, mint or scoring gate, and provisioning reads it only for
 the tally a post-argument merits cell would be given, which is held back from
 every cell (`provision.AUTHORSHIP_TALLY_WITHHELD`), and to pick the decisions whose
-writings `provision-opinion --writings` stages into a pilot round's evaluate cell;
+writings `provision-opinion` stages into an evaluate cell, and the evaluate
+lane's opinion hold asks it whether the Court's opinion deciding a case is stored;
 a test pins which modules may name it. It is metadata, not payload, so it stays in the index blob under the
 corpus-split mode and has no content-store mirror; the writings' text, which
 is payload, goes to the content store instead (`opinion_texts`, below). The source, the cross-check
@@ -458,8 +459,9 @@ store addressed stores no text and writes no text row for a document whose
 text it would store, so the document stays owed.
 Held on the same terms as `opinions`: corpus-side, read by no `query` row,
 outcome, mint or score. One provisioning step reads it: `fedcourts
-provision-opinion --writings`, which stages a decided case's writings into a
-pilot round's evaluate cell and no other. The text is the Court's, but it
+provision-opinion`, which stages a decided case's opinion of the Court into an
+evaluate cell's majority slot and, with `--writings`, every writing beside it,
+and stages nothing into any other cell. The text is the Court's, but it
 reached the store through the parse job's plan, whose check is only that the
 text recounts to its own word counts, so a reader takes the object only when
 its bytes match the row's digest (`casestore.read_pinned`) and treats it as

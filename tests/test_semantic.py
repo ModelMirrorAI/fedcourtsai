@@ -1,11 +1,10 @@
 """Tests for the semantic claim family's declaration and descriptive roll-up.
 
-`pipeline.semantic` declares `semantic-v1` on the merits moments and still
-produces nothing: the prompts ask a merits cell for the propositions and a
+`pipeline.semantic` declares `semantic-v1` on the merits moments and publishes
+nothing: the prompts ask a merits cell for the propositions and a
 grader for the grades, and the evaluate cell is handed its case's majority
-opinion wherever the corpus holds one, but coverage is a rounding error against
-the granted slice, so essentially every declared claim masks and no census
-publishes. The invariants worth pinning are therefore of two kinds.
+opinion wherever the corpus holds one, but no census has cleared its floor.
+The invariants worth pinning are therefore of two kinds.
 
 The **declaration**: that `semantic-v1` is exactly two claims, each naming the
 axis its mask is checked against and the document class it needs, on exactly the

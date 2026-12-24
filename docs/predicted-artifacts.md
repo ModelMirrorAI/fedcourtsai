@@ -174,10 +174,10 @@ fields that mean the same thing at every stage:
   ([outcome-decomposition.md](outcome-decomposition.md), *The semantic family,
   alpha*). The set is mandatory as the mechanical one is, and `validate` holds
   the block to the declaration, so a claim the harness never asked for fails
-  the cell rather than travelling unread. Every grade the block earns today is
-  the availability mask: both claims require a majority opinion body, and the
-  corpus holds one for a rounding error of the granted slice — 37 of the 1,282
-  rows carrying a cert-grant date on the corpus blob pulled 2026-11-16.
+  the cell rather than travelling unread. Both claims require a majority
+  opinion body, which the grader is staged from the Court's own document once
+  the per-opinion record has read it, so a block is graded only after its case
+  is decided and masks where no body was staged.
 - **`process_version` / `context`** — harness-written, never the agent's; see
   *What the cell does not write*.
 
@@ -389,8 +389,7 @@ and a summary reversal, which terminate at the cert order, mint nothing.
   `semantic-v1` set's two propositions, `majority-ground` and `ground-breadth`,
   each on its declared axis and each carrying no probability. They are graded
   by a reader against the majority opinion, never scored, and mask on every
-  case the opinion coverage has not reached — which is all but 37 of the 1,282
-  cert-granted rows on the corpus blob pulled 2026-11-16.
+  case no majority body was staged for.
 
 ```json
 {

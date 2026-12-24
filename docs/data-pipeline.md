@@ -892,8 +892,10 @@ A third command writes into that same `record/` and reads the store a different
 way: `provision-opinion` stages a decided case's majority opinion at
 `record/opinion/` for an **evaluate** cell to grade a semantic claim against,
 on a `run-evaluate` step that runs on every cell and stages nothing where the
-row holds nothing (on every cell it also stages every writing of the
-decision, read from the `opinion_texts` pointers and the content store). It
+corpus holds no body. The body is the Court's own opinion where the per-opinion
+record stores it, read from the `opinion_texts` pointers and the content store,
+and otherwise the body enrichment linked to the row (on every cell the step
+also stages every writing of the decision, from the same pointers). It
 does *not* take `casestore` — the presence bit and the citation it stages are
 index facts and the content store exposes no rows — so it reads the row over
 `local`/`ranged` while the body half routes itself through the payload read
@@ -934,9 +936,10 @@ does not hold, and two readers need it: `query --full`, which hydrates each prio
 shaper so the CLI and the query service behave identically — the sidecar is the
 credentialed process, which is what lets a credential-free cell ask for a body
 at all — and `provision-opinion`, which stages one case's body into its
-`record/` slot. Both go through `corpus.opinion_body`, the single definition of
-which half of the estate holds the text, so provisioning and a `--full` query
-can never disagree about it. The hydration is gated on
+`record/` slot where the per-opinion record stores no opinion of the Court for
+it. Both go through `corpus.opinion_body`, the single definition of
+which half of the estate holds the text, so the two can never disagree about
+that body. The hydration is gated on
 `full` *and* on the row's retained `has_opinion` bit, so the default path never
 leaves the index and an opinion-less prior costs no store request. It degrades
 rather than fails: a case whose `case.json` was never mirrored, and a store that

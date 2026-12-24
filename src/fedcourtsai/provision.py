@@ -74,7 +74,7 @@ from .pipeline.documents import (
     scrub_snapshot_contacts,
     unrepresented_sides,
 )
-from .pipeline.opinion_record import StoredText
+from .pipeline.opinion_record import StoredText, WritingText
 from .pipeline.vide_links import (
     MAX_RELATED_DOCKETS,
     VIDE_RELATION,
@@ -1748,6 +1748,19 @@ def clear_opinion_slot(paths: CasePaths) -> None:
 _LISTING = re.compile(r"[0-9A-Za-z][0-9A-Za-z.\-]{0,15}")
 
 
+def writing_body(writing: WritingText) -> str:
+    """One stored writing as it is staged: its text, then its footnotes under a ``Footnotes`` line.
+
+    One rendering for both places a writing lands, its own file under
+    ``record/opinion/writings/`` and the majority slot where it is the Court's
+    opinion, so the two hold the same bytes and a digest of one names the other.
+    """
+    body = writing.text
+    if writing.footnotes:
+        body += "\n\nFootnotes\n\n" + writing.footnotes
+    return body + "\n"
+
+
 def stage_writings(
     paths: CasePaths, case_id: str, stored: Sequence[StoredText]
 ) -> StagedWritings | None:
@@ -1771,10 +1784,7 @@ def stage_writings(
         folder = f"OT{text.term}-{text.listing_number}"
         writings: list[StagedWriting] = []
         for writing in text.writings:
-            body = writing.text
-            if writing.footnotes:
-                body += "\n\nFootnotes\n\n" + writing.footnotes
-            body += "\n"
+            body = writing_body(writing)
             name = f"{folder}/{writing.position:02d}-{writing.kind.value}.txt"
             write_text(paths.opinion_writings_dir / name, body)
             writings.append(
