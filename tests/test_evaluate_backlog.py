@@ -726,7 +726,7 @@ def test_a_body_landing_after_a_masked_grading_puts_the_case_back_on_the_backlog
         seed_evaluation(data, "scotus", 2, "evt-petition-disposition", evaluator_id=judge)
 
     asked: list[str] = []
-    stored = pull.has_court_opinion
+    stored = opinion_record.has_court_opinion
 
     def _counted(conn: corpus.ReadConnection, **kwargs: Any) -> bool:
         asked.append(kwargs["case_id"])
