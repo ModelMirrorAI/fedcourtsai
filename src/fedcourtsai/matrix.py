@@ -1334,18 +1334,26 @@ def opinion_hold(
 BODY_ABSENT_MASK = "not-ingested"
 
 
-def graded_without_body(data_root: Path, court: str, docket: int, event_id: str) -> bool:
-    """Whether any committed grading of this event masked a semantic claim for want of a body.
+def newest_run_graded_without_body(
+    data_root: Path, court: str, docket: int, event_id: str
+) -> str | None:
+    """The newest run in which a grading of this event masked a semantic claim for want of a body.
 
-    True where some judge's ``evaluation.json`` for the event, superseded or
-    not, carries a semantic grade whose ``mask_ground`` is
-    :data:`BODY_ABSENT_MASK`. Every run is read rather than each judge's newest,
-    so the answer does not flip while a second grading of the event is still
-    landing judge by judge. A file that does not parse counts as carrying no
-    such mask: ``validate`` is where a malformed evaluation fails.
+    The run id of the latest committed ``evaluation.json`` for the event, by
+    any judge and superseded or not, carrying a semantic grade whose
+    ``mask_ground`` is :data:`BODY_ABSENT_MASK`; ``None`` where no grading
+    carries one. Every run is read rather than each judge's newest, so the
+    answer does not flip while a second grading of the event is still landing
+    judge by judge. Run ids are UTC timestamps, so the greatest is the newest.
+    A file that does not parse counts as carrying no such mask: ``validate`` is
+    where a malformed evaluation fails.
     """
     root = CasePaths(data_root, court, docket).event(event_id).base / "evaluations"
+    newest: str | None = None
     for path in sorted(root.glob("*/*/*/evaluation.json")):
+        run_id = path.parent.name
+        if newest is not None and run_id <= newest:
+            continue
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -1356,8 +1364,13 @@ def graded_without_body(data_root: Path, court: str, docket: int, event_id: str)
             isinstance(grade, dict) and grade.get("mask_ground") == BODY_ABSENT_MASK
             for grade in grades
         ):
-            return True
-    return False
+            newest = run_id
+    return newest
+
+
+def graded_without_body(data_root: Path, court: str, docket: int, event_id: str) -> bool:
+    """Whether any committed grading of this event masked a semantic claim for want of a body."""
+    return newest_run_graded_without_body(data_root, court, docket, event_id) is not None
 
 
 def grading_runs(
@@ -1382,33 +1395,45 @@ def owes_grading_with_body(
     The opinion hold releases a decided merits event after its window whether
     or not a body arrived, and a grading taken on an empty slot masks every
     semantic claim on :data:`BODY_ABSENT_MASK`. When the body lands afterwards
-    the event is owed one more grading, by every judge of its population, so
-    that all of them read the same slot. True exactly when:
+    the event is owed one more grading by each judge that graded it in or
+    before the newest masked run, so that all of them read the same slot. True
+    exactly when:
 
     * the event is a decided merits moment whose judgment publishes an opinion
       (:func:`decided_merits_resolution`);
     * its case now has a majority body to stage (``body_present`` true, as
       :func:`body_presence` answers; ``None`` and false both answer no);
     * some committed grading of the event carries the mask
-      (:func:`graded_without_body`), by this judge or another; and
-    * this judge has graded the event under exactly one run.
+      (:func:`newest_run_graded_without_body`), by this judge or another; and
+    * this judge has graded the event under exactly one run, no newer than the
+      newest run that carries the mask.
 
-    The last condition is what bounds the spend: each judge grades the event a
-    second time at most once, whatever that second grading says, so a judge
-    that masks again with the body staged cannot re-queue the event forever. A
-    cell that fails leaves no grading behind, so it stays owed until it lands
-    or meets the per-cell attempt cap, as a first grading does.
+    The last condition is what bounds the spend and keeps the second grading
+    to the judges it is for. Each judge grades the event a second time at most
+    once, whatever that second grading says, so a judge that masks again with
+    the body staged cannot re-queue the event forever. A judge whose only run
+    came after every masked one (its first cell failed and landed later, or it
+    was enabled later) graded after the gradings that found the slot empty,
+    and is not asked again. A judge already holding two runs for another
+    reason is settled too. A cell that fails leaves no grading behind, so it
+    stays owed until it lands or meets the per-cell attempt cap, which counts
+    every failure of the cell, a first grading's among them.
+
+    The trigger is the judges' own word: an event graded on an empty slot
+    where no judge wrote the mask is never owed a second grading.
 
     The second grading supersedes the first on every board
     (:func:`fedcourtsai.integrity.latest_evaluation_runs`); nothing is deleted.
     """
     if not body_present:
         return False
+    runs = grading_runs(data_root, court, docket, event_id, evaluator_id=evaluator_id)
+    if len(runs) != 1:
+        return False
     if decided_merits_resolution(data_root, court, docket, event_id) is None:
         return False
-    if len(grading_runs(data_root, court, docket, event_id, evaluator_id=evaluator_id)) != 1:
-        return False
-    return graded_without_body(data_root, court, docket, event_id)
+    masked = newest_run_graded_without_body(data_root, court, docket, event_id)
+    return masked is not None and next(iter(runs)) <= masked
 
 
 def grading_stands(
@@ -1526,7 +1551,9 @@ def evaluate_matrix(
       per event, but the idempotency gate is per judge, so the judges of one
       event can still read different slots: on the release day a judge whose
       cell lands grades against an empty slot, and one whose cell failed is
-      re-minted later, after the body may have landed.
+      re-minted later, after the body may have landed. A body that lands after
+      a masked grading closes that split: each judge that graded in or before
+      the newest masked run grades once more (:func:`owes_grading_with_body`).
 
     ``data_root=None`` skips every gate (callers that assemble their own ledger).
     ``skip_evaluated=False`` keeps the second gate off for a deliberate

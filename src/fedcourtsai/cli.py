@@ -31164,20 +31164,9 @@ def _evaluate_fanout(
             # A judge owed a second grading because the opinion landed after a
             # grading that masked for want of it. Not a drop: the cell is
             # minted, and named so a reader can tell it from a first grading.
-            # A held or voided event mints nothing, so it names none.
-            if (
-                not force
-                and not is_voided(case_id, event_id)
-                and opinion_hold(
-                    settings.data_root,
-                    case.court,
-                    case.docket,
-                    event_id,
-                    has_opinion=presence.get(case_id),
-                    today=today,
-                )
-                is None
-            ):
+            # A voided event mints nothing, so it names none, and a held event
+            # cannot owe one: a hold needs the body absent, this needs it there.
+            if not force and not is_voided(case_id, event_id):
                 second.extend(
                     _DropRecord(
                         case_id,
@@ -32077,6 +32066,20 @@ def _render_approval_report(plan: dict[str, Any], *, stage: str, run_url: str = 
         )
     lines.extend(["", "### Would mint", ""])
     lines.extend(_approval_report_table(plan))
+    second = plan.get("second_gradings_opinion_landed") or []
+    if second:
+        # An approver reads the table as new gradings unless told otherwise,
+        # and these replace committed ones on every board.
+        events = len({(record["case_id"], record["event_id"]) for record in second})
+        lines.extend(
+            [
+                "",
+                f"{len(second)} of those cell(s), on {events} event(s), grade an event its judge "
+                "already graded: a decided merits event graded on the `not-ingested` mask whose "
+                "majority opinion has since landed. Each second grading supersedes the first on "
+                "every board, and the first stays in the ledger.",
+            ]
+        )
     dropped = [
         f"- {len(plan[key])} {label}" for key, label in _APPROVAL_DROP_CLASSES if plan.get(key)
     ]
@@ -33119,7 +33122,10 @@ def evaluate_plan_cmd(  # noqa: PLR0913, PLR0917 - a CLI entrypoint; options map
 
     The dry run of ``evaluate-matrix``, through the same pipeline and its
     plan-time gates — an event with no committed prediction has nothing to
-    score, a judge that already graded the event is not re-minted, and a
+    score, a judge whose grading of the event stands is not re-minted (a decided merits
+    event graded on the ``not-ingested`` mask is graded once more when its
+    opinion lands, each such cell listed under
+    ``second_gradings_opinion_landed``), and a
     decided merits event still awaiting its opinion body is held, each held
     cell listed under ``held_awaiting_opinion`` with a ``held: awaiting
     opinion`` reason naming the day it is graded regardless. Given

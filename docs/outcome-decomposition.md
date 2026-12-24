@@ -2387,7 +2387,10 @@ The already-resolved forward documents are graded **once**, in new evaluation
 runs stamped with the grading's process version; committed evaluations are
 never edited. The backlog does not owe those runs: its idempotency gate asks
 whether a judge has graded the event, under any digest, so an event every
-judge graded before the registering label is never re-minted by the schedule.
+judge graded before the registering label is never re-minted by the schedule,
+save a decided merits event graded on the `not-ingested` mask whose opinion
+has since landed, which each judge grades once more under the label then live
+([pipeline.md](pipeline.md#the-evaluate-queue-is-level-triggered-too)).
 No lane offers the back-grade either: run-evaluate's dispatch input picks a
 derivation, never a case, and only the pilot derivations pass `--force`,
 whose output is uploaded rather than committed. It needs a new derivation,

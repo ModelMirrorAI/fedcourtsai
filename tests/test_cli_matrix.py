@@ -2852,6 +2852,31 @@ def test_a_plan_names_the_second_gradings_a_late_opinion_owes(tmp_path: Path) ->
     assert {c["evaluator_id"] for c in _cells(minted.stdout)} == set(judges)
     assert "3 cell(s) grade an event a second time" in minted.stderr
 
+    # The approval report says which of the cells it prices replace a grading.
+    report, _ = _report(tmp_path, plan_args, env)
+    assert "3 of those cell(s), on 1 event(s), grade an event its judge already graded" in report
+
+    # A second grading `main` already holds is withheld, and named as that.
+    listing = tmp_path / "main-gained.txt"
+    listing.write_text(
+        CasePaths(Path("data"), "scotus", 24001)
+        .event(MERITS_EVENT)
+        .evaluation("claude-judge", "claude-baseline", "20261228T153900Z")
+        .as_posix()
+        + "\n"
+    )
+    queued = _plan(
+        runner.invoke(app, [*plan_args, "--graded-on-main-file", str(listing)], env=env).stdout
+    )
+    assert queued["counts"]["cell_ledger"]["second_grading_cells"] == 2
+    assert {d["actor_id"] for d in queued["withheld_graded_on_main"]} == {"claude-judge"}
+    _assert_evaluate_balances(queued)
+
+    # A deliberate re-grade is its own request, so it names no second grading.
+    forced = _plan(runner.invoke(app, [*plan_args, "--force"], env=env).stdout)
+    assert forced["counts"]["cell_ledger"]["would_mint_cells"] == 3
+    assert forced["counts"]["cell_ledger"]["second_grading_cells"] == 0
+
     # A second run settles a judge, and the plan stops naming it.
     seed_evaluation(
         data_root, "scotus", 24001, MERITS_EVENT, evaluator_id="codex-judge", run_id=run_id

@@ -24,6 +24,7 @@ from fedcourtsai.matrix import (
     grading_runs,
     last_predicted_dates,
     merits_event_case_ids,
+    newest_run_graded_without_body,
     opinion_hold,
     owes_grading_with_body,
     parse_cases,
@@ -977,6 +978,34 @@ def test_a_judge_grades_a_second_time_at_most_once(tmp_path: Path) -> None:
         "20260101T000000Z",
         "20261229T153900Z",
     }
+
+
+def test_a_judge_that_first_graded_after_the_masked_run_is_not_asked_again(
+    tmp_path: Path,
+) -> None:
+    # One judge's first cell failed on the release day and landed in a later
+    # run, after the gradings that found the slot empty: it owes nothing, and
+    # the judges of the masked run still do.
+    data_root = tmp_path / "data"
+    cases = _decided_merits_case(data_root)
+    judges = [e.id for e in evaluators_for(EVALUATORS, SCOTUS_POPULATION_KEY)]
+    for judge in judges[:-1]:
+        _mask_for_missing_body(data_root, 7, judge)
+    seed_evaluation(
+        data_root, "scotus", 7, MERITS_EVENT, evaluator_id=judges[-1], run_id="20260105T153900Z"
+    )
+
+    assert newest_run_graded_without_body(data_root, "scotus", 7, MERITS_EVENT) == (
+        "20260101T000000Z"
+    )
+    owed = evaluate_matrix(
+        EVALUATORS,
+        cases,
+        _run_id(_DECIDED + timedelta(days=20)),
+        data_root=data_root,
+        opinion_present={"scotus/7": True},
+    )
+    assert {c["evaluator_id"] for c in owed["include"]} == set(judges[:-1])
 
 
 def test_only_a_masked_decided_merits_event_owes_a_second_grading(tmp_path: Path) -> None:

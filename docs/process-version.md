@@ -436,7 +436,7 @@ in-place **recompute** of the harness-owned fields on the records that exist,
 under the stamp they already carry. The sense the leaderboard's collapse counts
 — a second `evaluation.json` from a new evaluator run, which supersedes the
 first and shows up in `superseded_gradings` — is the route for a changed
-*judgment*, and it is the only one of the two that is a second observation.
+*judgment*, and for a decided merits event graded before its opinion landed, and it is the only one of the two that is a second observation.
 An outcome correction is not a changed judgment, and minting a run for it would
 fabricate an observation; a changed rubric is not an outcome correction, and
 recomputing in place for it would rewrite a standing invisibly. See

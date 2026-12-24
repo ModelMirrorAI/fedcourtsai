@@ -768,8 +768,9 @@ def derive_evaluate_backlog(
             break
         court, docket_str = row.case_id.split("/", 1)
         docket = int(docket_str)
-        # An (evaluator, event) cell is owed when it is ungraded AND has not hit
-        # the per-cell attempt cap. Checking the cap per cell — not per case or
+        # An (evaluator, event) cell is owed when its grading does not stand
+        # (ungraded, or a second grading owed now that the opinion landed) AND
+        # it has not hit the per-cell attempt cap. Checking the cap per cell — not per case or
         # per event — is what keeps one poison-pill evaluator from suppressing a
         # sibling evaluator still owed the same event. A voided event owes no
         # grading at all: its outcome records another petition, so a grading of
