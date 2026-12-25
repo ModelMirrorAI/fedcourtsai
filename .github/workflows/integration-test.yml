@@ -570,7 +570,7 @@ jobs:
 
       - name: Configure AWS credentials (read-only)
         if: ${{ env.RESOLVE_CASE == 'true' }}
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME_READONLY }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -788,7 +788,7 @@ jobs:
       # composite, whose pull serves jobs that read the local file.
       - name: Configure AWS credentials (read-only)
         if: ${{ matrix.scenario == 'ranged-reads' || matrix.scenario == 'stub-cascade' }}
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME_READONLY }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -1771,7 +1771,7 @@ jobs:
         # The cells' engine deadline; the watchdog armed above fires ahead of
         # it and is what ends a step the runner cannot.
         timeout-minutes: ${{ fromJSON(env.ENGINE_DEADLINE_MINUTES) }}
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         env:
           COURT_ID: ${{ steps.repro.outputs.court }}
           DOCKET_ID: ${{ steps.repro.outputs.docket }}
@@ -2452,7 +2452,7 @@ jobs:
         id: actions_smoke_codex
         if: ${{ contains(fromJSON('["engine-actions-smoke", "engine-tool-smoke"]'), matrix.scenario) && matrix.engine == 'codex' }}
         timeout-minutes: ${{ fromJSON(env.ENGINE_DEADLINE_MINUTES) }}
-        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1.14
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1.16
         # No `CODEX_HOME` env: as on the cells, the `sudo -u` hop cannot carry
         # it, so the action derives codexcell's own `~/.codex`; the teardown step
         # surfaces the rollout into the workspace `.codex/sessions` the assertion
