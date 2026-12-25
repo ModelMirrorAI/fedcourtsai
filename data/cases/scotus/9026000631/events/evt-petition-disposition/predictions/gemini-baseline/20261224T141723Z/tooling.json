@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "case_id": "scotus/9026000631",
+  "run_id": "20261224T141723Z",
+  "role": "predictor",
+  "actor_id": "gemini-baseline",
+  "used_corpus_query": true,
+  "used_base_rates": true,
+  "tool_manifest": [
+    "courtlistener",
+    "websearch"
+  ],
+  "tools_used": [
+    "fedcourts paths",
+    "fedcourts query",
+    "fedcourts validate",
+    "mcp_courtlistener_search",
+    "mcp_courtlistener_get_endpoint_item",
+    "mcp_courtlistener_read_document"
+  ],
+  "helpful": [
+    "Provisioned petition.txt included the complete appendix (CAFC en banc order, CAFC panel dismissal, Veterans Court decision, and Board decision), exposing the threshold 38 U.S.C. § 7292(d)(2) jurisdictional dismissal and abandoned § 5121 accrued-benefits issue.",
+    "context.json cert_anchor and cert_amicus_line provided pre-pooled risk-set baselines directly aligned with metrics/statpack.md.",
+    "fedcourts query --docket-number quickly confirmed the first-distribution denial after SG waiver in Crews v. McDonough (No. 23-137) and recent 2026 VA petitions."
+  ],
+  "gaps": [
+    "An originating-court filter (e.g. --originating-court cafc) on fedcourts query would streamline pulling recent cert petitions from the same circuit without first listing docket numbers via CourtListener."
+  ],
+  "notes": "All provisioned inputs were complete and clean; no flags.json required."
+}
